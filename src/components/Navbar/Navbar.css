@@ -61,7 +61,6 @@ nav ul li a:not(.active):hover {
 .right_section {
   display: flex;
   gap: 1.2rem;
-  height: 7vh;
 }
 
 .search {
@@ -99,6 +98,7 @@ nav ul li a:not(.active):hover {
 .login_signup {
   display: flex;
   align-items: center;
+  height: 6vh;
   border: 1px solid var(--secondaryColor);
   padding: 10px 15px;
   border-radius: 4px;
@@ -109,6 +109,8 @@ nav ul li a:not(.active):hover {
   font-weight: 600;
   cursor: pointer;
   color: var(--primaryColor);
+
+  margin: auto;
 }
 
 .explore_exam_btn > p {
@@ -120,7 +122,7 @@ nav ul li a:not(.active):hover {
   font-size: 15px;
 }
 
-.hamburger {
+/* .hamburger {
   display: none;
   position: absolute;
   top: 1rem;
@@ -128,7 +130,7 @@ nav ul li a:not(.active):hover {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
-}
+} */
 
 @media (max-width: 1000px) {
   .search,
