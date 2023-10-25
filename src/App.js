@@ -1,11 +1,19 @@
-import "./App.css";
+import React from "react";
+import Navbar from "./components/Navbar/Navbar";
+import { Routes, Route } from "react-router-dom";
+import HomePage from "./pages/home/HomePage";
 
-function App() {
+const App = () => {
   return (
-    <div className="App">
-      <h1>SD CAMPUS</h1>
-    </div>
+    <>
+      <div>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+        </Routes>
+      </div>
+    </>
   );
-}
+};
 
 export default App;
