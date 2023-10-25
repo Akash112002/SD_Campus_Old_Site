@@ -1,42 +1,64 @@
 import React from "react";
+import "./Explore.css";
+import common from "../../../assets/common.png";
+import banking from "../../../assets/bank.png";
+import defence from "../../../assets/defence.png";
+import railway from "../../../assets/railway.png";
+import teaching from "../../../assets/teaching.png";
 
 const Explore = () => {
   const explore_courses = [
     {
       title: "SSC",
-      img: "",
+      img: common,
+      alt: "SSC",
     },
     {
       title: "Railway",
-      img: "",
+      img: railway,
+      alt: "railway",
     },
     {
       title: "CGL",
-      img: "",
+      img: common,
+      alt: "CGL",
     },
     {
       title: "Banking",
-      img: "",
+      img: banking,
+      alt: "banking",
     },
     {
       title: "Defence",
-      img: "",
+      img: defence,
+      alt: "defence",
     },
 
     {
       title: "Teching Exam",
-      img: "",
+      img: teaching,
+      alt: "teaching",
     },
     {
       title: "CHSL",
-      img: "",
+      img: common,
+      alt: "CHSL",
     },
   ];
   return (
     <>
       <div className="explore_wrapper">
-        <p>Explore Learning</p>
-        <div className="explore_courses_box"></div>
+        <p>
+          Explore <span style={{ color: "#9603f2" }}>Learning</span>
+        </p>
+        <div className="explore_courses_container">
+          {explore_courses.map((item, index) => (
+            <div className="explore_box" key={index}>
+              <img src={item.img} alt={item.alt} />
+              <p>{item.title}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </>
   );
