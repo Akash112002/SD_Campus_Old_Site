@@ -9,6 +9,8 @@ import WhySD from "./sdCampus/WhySD";
 import PopularExams from "./popularExams/PopularExams";
 import Love from "./love/Love";
 import Testimonial from "./testimonial/Testimonial";
+import Refer from "./refer/Refer";
+import LearningJunction from "./learningJunction/LearningJunction";
 
 const HomePage = () => {
   return (
@@ -51,6 +53,16 @@ const HomePage = () => {
       <section className="testimonials_section">
         <Wrapper>
           <Testimonial />
+        </Wrapper>
+      </section>
+      <section className="refer_section">
+        <Wrapper>
+          <Refer />
+        </Wrapper>
+      </section>
+      <section className="learning_junction_section">
+        <Wrapper>
+          <LearningJunction />
         </Wrapper>
       </section>
     </>
