@@ -1,44 +1,50 @@
 import React from "react";
 import "./TopEducators.css";
-import image1 from "../../../assets/image1.png";
+import TaskAltIcon from "@mui/icons-material/TaskAlt";
+import aruna_mam from "../../../assets/profilepic/aruna_mam.png";
+import agar_sir from "../../../assets/profilepic/agar_sir.png";
+import niharika_mam from "../../../assets/profilepic/niharika_mam.png";
+import mohit_sir from "../../../assets/profilepic/mohit_sir.png";
+import ruchi_mam from "../../../assets/profilepic/ruchi_mam.png";
+import sanjay_sir from "../../../assets/profilepic/sanjay_sir.png";
 
 const TopEducators = () => {
   const educators = [
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Aruna Mam",
+      profile: aruna_mam,
+      students_count: "50000+ Students Taught",
+      subject: "Subject Name",
     },
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Agar Sir",
+      profile: agar_sir,
+      students_count: "20000+ Students Taught",
+      subject: "Subject Name",
     },
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Niharika Mam",
+      profile: niharika_mam,
+      students_count: "35000+ Students Taught",
+      subject: "Subject Name",
     },
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Mohit Sir",
+      profile: mohit_sir,
+      students_count: "40000+ Students Taught",
+      subject: "Subject Name",
     },
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Ruchi Mam",
+      profile: ruchi_mam,
+      students_count: "30000+ Students Taught",
+      subject: "Subject Name",
     },
     {
-      educator_name: "",
-      profile: "",
-      students_count: "",
-      subject: "",
+      educator_name: "Sanjay Sir",
+      profile: sanjay_sir,
+      students_count: "20000+ Students Taught",
+      subject: "Subject Name",
     },
   ];
   return (
@@ -49,19 +55,30 @@ const TopEducators = () => {
           from
         </h1>
         <div className="keys">
-          <p>Proven history of delivering results</p>
-          <p>Mentored past rankers</p>
-          <p>Unique style of teaching</p>
+          <p>
+            <TaskAltIcon style={{ color: "  #9603f2" }} />
+            Proven history of delivering results
+          </p>
+          <p>
+            <TaskAltIcon style={{ color: "  #9603f2" }} />
+            Mentored past rankers
+          </p>
+          <p>
+            <TaskAltIcon style={{ color: "  #9603f2" }} />
+            Unique style of teaching
+          </p>
         </div>
         <div className="educators">
-          <div>
-            <img src="" alt="" />
-            <div className="details">
-              <p></p>
-              <p></p>
-              <p></p>
+          {educators.map((item, index) => (
+            <div className="educator_profile" key={index}>
+              <img src={item.profile} alt="profile" />
+              <div className="details">
+                <p className="name">{item.educator_name}</p>
+                <p className="std_count">{item.students_count}</p>
+                <p className="sub">{item.subject}</p>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </>
