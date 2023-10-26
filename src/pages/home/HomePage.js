@@ -7,6 +7,7 @@ import TopCourses from "./top_courses/TopCourses";
 import Banner from "./banner/Banner";
 import TopEducators from "./topEducators/TopEducators";
 import WhySD from "./sdCampus/WhySD";
+import PopularExams from "./popularExams/PopularExams";
 
 const HomePage = () => {
   return (
@@ -30,11 +31,14 @@ const HomePage = () => {
         </Wrapper>
       </section>
       <section className="why_sd_section">
-        <div className="bg">
-          <Wrapper>
-            <WhySD />
-          </Wrapper>
-        </div>
+        <Wrapper>
+          <WhySD />
+        </Wrapper>
+      </section>
+      <section className="popular_exams">
+        <Wrapper>
+          <PopularExams />
+        </Wrapper>
       </section>
     </>
   );
