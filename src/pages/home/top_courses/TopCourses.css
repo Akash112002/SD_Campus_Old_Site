@@ -1,5 +1,9 @@
 .top_courses_wrapper {
   margin-top: 5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
 .top_courses_wrapper > p {
@@ -8,10 +12,8 @@
 }
 
 .courses_names {
-  margin-top: 2rem;
   display: flex;
   align-items: center;
-
   justify-content: center;
   gap: 2rem;
 }
@@ -31,11 +33,10 @@
 
 .courses_and_materials {
   width: 100%;
-  margin-top: 2rem;
+  margin-top: 0.5rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(410px, 3fr));
   gap: 30px 15px;
-
   /* display: flex;
   flex-wrap: wrap;
   gap: 0.5rem; */
@@ -92,4 +93,21 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--textGray);
+}
+
+.explore_course_btn {
+  margin-top: 2rem;
+  margin: 0 auto;
+  outline: none;
+  border: none;
+  padding: 10px 40px;
+  background: var(--secondaryColor);
+  color: var(--textWhite);
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  font-weight: 500;
+  font-size: 14px;
 }

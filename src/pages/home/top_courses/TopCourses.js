@@ -109,6 +109,7 @@ const TopCourses = () => {
             </div>
           ))}
         </div>
+        <button className="explore_course_btn">Explore Courses</button>
       </div>
     </>
   );
