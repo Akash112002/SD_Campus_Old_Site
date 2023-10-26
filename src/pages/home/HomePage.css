@@ -4,5 +4,9 @@
 .top_educators {
   background: #f4e6fe;
   margin-top: 5rem;
-  height: 60vh;
+  height: 100vh;
+}
+
+.why_sd_section {
+  margin-top: 15rem;
 }

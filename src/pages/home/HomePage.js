@@ -5,9 +5,8 @@ import Wrapper from "../../components/Wrapper/Wrapper";
 import Explore from "./explore/Explore";
 import TopCourses from "./top_courses/TopCourses";
 import Banner from "./banner/Banner";
-import image1 from "../../assets/image1.png";
-import image2 from "../../assets/image2.png";
 import TopEducators from "./topEducators/TopEducators";
+import WhySD from "./sdCampus/WhySD";
 
 const HomePage = () => {
   return (
@@ -29,6 +28,13 @@ const HomePage = () => {
         <Wrapper>
           <TopEducators />
         </Wrapper>
+      </section>
+      <section className="why_sd_section">
+        <div className="bg">
+          <Wrapper>
+            <WhySD />
+          </Wrapper>
+        </div>
       </section>
     </>
   );

@@ -46,6 +46,18 @@ const TopEducators = () => {
       students_count: "20000+ Students Taught",
       subject: "Subject Name",
     },
+    {
+      educator_name: "Sanjay Sir",
+      profile: sanjay_sir,
+      students_count: "20000+ Students Taught",
+      subject: "Subject Name",
+    },
+    {
+      educator_name: "Sanjay Sir",
+      profile: sanjay_sir,
+      students_count: "20000+ Students Taught",
+      subject: "Subject Name",
+    },
   ];
   return (
     <>
