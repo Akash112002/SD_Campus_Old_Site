@@ -1,0 +1,41 @@
+.love_wrapper {
+  height: 50vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+}
+
+.counts_container {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.counts_box {
+  height: 130px;
+  width: 280px;
+  background: var(--secondaryColor);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+  color: #fff;
+}
+
+.counts_box > h1 {
+  font-size: 2.5rem;
+}
+
+.counts_box > p {
+  font-size: 1.5rem;
+  font-weight: 600;
+}

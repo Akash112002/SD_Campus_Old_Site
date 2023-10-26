@@ -1,6 +1,5 @@
 import React from "react";
 import "./HomePage.css";
-import banner from "../../assets/banner.png";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Explore from "./explore/Explore";
 import TopCourses from "./top_courses/TopCourses";
@@ -8,6 +7,8 @@ import Banner from "./banner/Banner";
 import TopEducators from "./topEducators/TopEducators";
 import WhySD from "./sdCampus/WhySD";
 import PopularExams from "./popularExams/PopularExams";
+import Love from "./love/Love";
+import Testimonial from "./testimonial/Testimonial";
 
 const HomePage = () => {
   return (
@@ -17,7 +18,9 @@ const HomePage = () => {
       </section>
 
       <section className="explore_learning">
-        <Wrapper>{/* <Explore /> */}</Wrapper>
+        <Wrapper>
+          <Explore />
+        </Wrapper>
       </section>
 
       <section className="top_courses_study_material">
@@ -38,6 +41,16 @@ const HomePage = () => {
       <section className="popular_exams">
         <Wrapper>
           <PopularExams />
+        </Wrapper>
+      </section>
+      <section className="our_students_parents_love">
+        <Wrapper>
+          <Love />
+        </Wrapper>
+      </section>
+      <section className="testimonials_section">
+        <Wrapper>
+          <Testimonial />
         </Wrapper>
       </section>
     </>
