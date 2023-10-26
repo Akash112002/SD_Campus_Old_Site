@@ -1,0 +1,95 @@
+.top_courses_wrapper {
+  margin-top: 5rem;
+}
+
+.top_courses_wrapper > p {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.courses_names {
+  margin-top: 2rem;
+  display: flex;
+  align-items: center;
+
+  justify-content: center;
+  gap: 2rem;
+}
+
+.courses_names > p {
+  border: 1px solid grey;
+  border-radius: 3rem;
+  -webkit-border-radius: 3rem;
+  -moz-border-radius: 3rem;
+  -ms-border-radius: 3rem;
+  -o-border-radius: 3rem;
+  padding: 8px 19px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.courses_and_materials {
+  width: 100%;
+  margin-top: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(410px, 3fr));
+  gap: 30px 15px;
+
+  /* display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem; */
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 155px;
+  width: 420px;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  padding: 10px 20px;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+  cursor: pointer;
+  position: relative;
+}
+
+.card > span {
+  position: absolute;
+  top: -0.7rem;
+  background: #f04354;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 3px 10px;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--textWhite);
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+  justify-content: start;
+}
+
+.description > h1 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.description p {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--textGray);
+}

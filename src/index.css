@@ -15,3 +15,7 @@
   --textWhite: #ffffff;
   --textGray: #626262;
 }
+
+.primary_color {
+  color: var(--primaryColor);
+}

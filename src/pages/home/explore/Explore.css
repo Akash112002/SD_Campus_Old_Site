@@ -8,10 +8,11 @@
 }
 
 .explore_courses_container {
-  margin-top: 2rem;
+  margin-top: 1rem;
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 5rem;
 }
 
 .explore_box {

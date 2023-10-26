@@ -24,12 +24,6 @@ const Banner = () => {
           <div className="banner">
             <img src={banner} alt="banner" />
           </div>
-          <div className="banner">
-            <img src={banner} alt="banner" />
-          </div>
-          <div className="banner">
-            <img src={banner} alt="banner" />
-          </div>
         </Slider>
       </div>
     </>
