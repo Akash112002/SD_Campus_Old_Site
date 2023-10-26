@@ -40,7 +40,7 @@
 .refer_btn {
   outline: none;
   border: none;
-  padding: 15px 40px;
+  padding: 12px 35px;
   background: var(--primaryColor);
   color: var(--textWhite);
   border-radius: 5px;
