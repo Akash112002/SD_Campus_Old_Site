@@ -130,4 +130,23 @@ footer {
   .upper_right {
     gap: 1rem;
   }
+  .upper_part {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .upper_left {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer_down {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }

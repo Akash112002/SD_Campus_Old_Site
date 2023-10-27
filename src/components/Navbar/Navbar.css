@@ -227,11 +227,6 @@ nav ul li a:not(.active):hover {
 @media (max-width: 768px) {
   nav ul {
     display: none;
-    /* flex-direction: column;
-    margin-bottom: 0.5rem;
-    margin-top: 12rem;
-    width: 100%;
-    background: #fff; */
     flex-direction: column;
     background-color: #333;
     position: absolute;
@@ -257,6 +252,7 @@ nav ul li a:not(.active):hover {
   nav {
     justify-content: space-around;
     height: 8vh;
+    padding: 0 1rem;
   }
 
   .login_signup {
@@ -269,5 +265,19 @@ nav ul li a:not(.active):hover {
 
   nav ul.open {
     display: flex;
+  }
+}
+
+@media (max-width: 500px) {
+  .gift,
+  .search {
+    display: none;
+  }
+
+  .logo > img {
+    width: 2.5rem;
+  }
+  nav {
+    padding: 0 1rem;
   }
 }

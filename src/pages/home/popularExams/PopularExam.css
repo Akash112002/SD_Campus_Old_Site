@@ -109,22 +109,19 @@
   .popular_exam_box {
     overflow-x: auto;
     white-space: nowrap;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
   }
 
-  .popular_exam_box::-webkit-scrollbar {
-    width: 0.1rem;
+  .exam_box > h1 {
+    font-size: 12px;
+    font-weight: 700;
+    text-align: center;
+    padding: 0px 20px;
   }
 
-  .popular_exam_box::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .popular_exam_box::-webkit-scrollbar-thumb {
-    background: transparent;
-  }
-
-  .explore_exam {
-    margin-top: -20rem;
+  .popular_exam_box {
+    display: flex;
+    flex-direction: column;
   }
 }

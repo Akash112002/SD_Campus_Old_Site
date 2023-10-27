@@ -86,3 +86,54 @@
     gap: 1.5rem;
   }
 }
+
+@media (max-width: 500px) {
+  .counts_box {
+    height: 85px;
+    width: 210px;
+  }
+
+  .counts_box > h1 {
+    font-size: 1.8rem;
+  }
+
+  .counts_box > p {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .counts_container {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 580px) {
+  .counts_container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .love_wrapper > h1 {
+    text-align: center;
+  }
+}
+
+@media (max-width: 450px) {
+  .counts_box {
+    height: 70px;
+    width: 170px;
+  }
+
+  .counts_box > h1 {
+    font-size: 1.6rem;
+  }
+
+  .counts_box > p {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .counts_container {
+    gap: 1rem;
+  }
+}

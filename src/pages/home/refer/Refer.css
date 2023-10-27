@@ -73,3 +73,41 @@
     width: 15rem;
   }
 }
+
+@media (max-width: 500px) {
+  .refer_wrapper {
+    height: 22vh;
+  }
+  .refer_left_side > h1 {
+    font-size: 1rem;
+  }
+
+  .refer_left_side > p {
+    font-size: 0.8rem;
+  }
+
+  .refer_right_side > img {
+    width: 8rem;
+    margin-top: 0.6rem;
+  }
+
+  .refer_left_side {
+    gap: 0.9rem;
+  }
+
+  .refer_btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+
+  .refer_wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    height: 40vh;
+  }
+
+  .refer_left_side {
+    width: 100%;
+  }
+}

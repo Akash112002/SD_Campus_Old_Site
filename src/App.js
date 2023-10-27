@@ -7,7 +7,7 @@ import Footer from "./components/Footer/Footer";
 const App = () => {
   return (
     <>
-      <div>
+      <div style={{ width: "100%" }}>
         <Navbar />
         <Routes>
           <Route path="/" element={<HomePage />} />

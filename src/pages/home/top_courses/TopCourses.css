@@ -133,3 +133,10 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 600px) {
+  .courses_and_materials {
+    padding: 0px 10px;
+    width: 100%;
+  }
+}
