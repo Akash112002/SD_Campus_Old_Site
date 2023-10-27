@@ -57,6 +57,7 @@
   font-weight: 600;
   font-size: 15px;
   color: var(--primaryColor);
+  cursor: pointer;
 }
 
 .explore_more_btn {

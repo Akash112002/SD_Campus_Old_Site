@@ -1,5 +1,6 @@
 import React from "react";
 import "./Testimonial.css";
+import StarOutlinedIcon from "@mui/icons-material/StarOutlined";
 
 const Testimonial = () => {
   return (
@@ -13,35 +14,55 @@ const Testimonial = () => {
         </h1>
         <div className="testimonial_box_wrapper">
           <div className="testimonial_box">
-            <p className="description">
+            <p className="testimonial_description">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
               consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin{" "}
+              sollicitudin .
             </p>
             <p className="student_name">Student Name</p>
             <p className="bio">Bio</p>
+            <div className="stars">
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+            </div>
           </div>
           <div className="testimonial_box">
-            <p className="description">
+            <p className="testimonial_description">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
               consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin{" "}
+              sollicitudin .
             </p>
             <p className="student_name">Student Name</p>
             <p className="bio">Bio</p>
+            <div className="stars">
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+            </div>
           </div>
           <div className="testimonial_box">
-            <p className="description">
+            <p className="testimonial_description">
               Lorem ipsum dolor sit amet, consectetur adipiscing elit.
               Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
               consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin{" "}
+              sollicitudin .
             </p>
             <p className="student_name">Student Name</p>
             <p className="bio">Bio</p>
-            <div className="stars"></div>
+            <div className="stars">
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+            </div>
           </div>
         </div>
       </div>

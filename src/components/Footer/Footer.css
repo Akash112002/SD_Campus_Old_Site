@@ -1,0 +1,102 @@
+footer {
+  margin-top: 5rem;
+  background: #f4e6fe;
+  padding: 1rem;
+  width: 100%;
+}
+
+.upper_part {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 2rem;
+}
+
+.upper_left,
+.upper_right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.upper_left > p {
+  font-weight: 600;
+  color: var(--primaryColor);
+  font-size: 15px;
+}
+.upper_right > p {
+  font-weight: 600;
+  color: var(--primaryColor);
+  font-size: 15px;
+}
+
+.upper_right .whatsapp {
+  font-size: 25px !important;
+  color: #55d66f;
+}
+
+.socials {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.socials > a {
+  border: 1px solid var(--primaryColor);
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  color: var(--primaryColor);
+}
+
+.footer_down {
+  width: 100%;
+  margin-top: 4rem;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2rem;
+}
+
+.footer_down .descrip {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 1rem;
+}
+
+.call_us,
+.company,
+.courses,
+.other_courses,
+.policies {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.call_us > h3,
+.company > h3,
+.courses > h3,
+.other_courses > h3,
+.policies > h3 {
+  color: var(--primaryColor);
+  font-size: 17px;
+}
+
+.call_us > p,
+.company > p,
+.courses > p,
+.other_courses > p,
+.policies > p {
+  color: var(--dimBlack);
+  font-size: 15px;
+  font-weight: 500;
+}
