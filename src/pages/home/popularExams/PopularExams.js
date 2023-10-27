@@ -55,16 +55,6 @@ const PopularExams = () => {
       img: exams,
       language: "Hindi / English",
     },
-    {
-      exam_name: "Delhi Police Constable2023 Mock Test",
-      tests: "216 Total Tests",
-      chapter_test: "107 Chapter Test",
-      sectional_test: "40 Sectional Test",
-      full_test: "107 Chapter Test",
-      more_test: "+24 more tests",
-      img: exams,
-      language: "Hindi / English",
-    },
   ];
   return (
     <>

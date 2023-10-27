@@ -11,16 +11,18 @@
 }
 
 .testimonial_box_wrapper {
-  display: flex;
+  /* display: flex;
   justify-content: center;
   align-items: center;
-  gap: 3rem;
+  gap: 3rem; */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 30px;
 }
 
 .testimonial_box {
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
-  height: 350px;
-  width: 550px;
+  height: 330px;
   padding: 15px;
   display: flex;
   flex-direction: column;
@@ -29,7 +31,7 @@
 
 .testimonial_description {
   font-size: 1.1rem;
-  margin-top: 2.5rem;
+  margin-top: 1rem;
   font-weight: 600;
   color: var(--primaryColor);
   line-height: 1.8rem;
@@ -49,3 +51,10 @@
   margin-top: 0.5rem;
 }
 
+@media (max-width: 768px) {
+  .testimonial_box_wrapper {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  }
+
+  
+}

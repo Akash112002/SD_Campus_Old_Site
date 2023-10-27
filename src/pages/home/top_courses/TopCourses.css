@@ -1,5 +1,4 @@
 .top_courses_wrapper {
-  margin-top: 5rem;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -16,6 +15,21 @@
   align-items: center;
   justify-content: center;
   gap: 2rem;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.courses_names::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.courses_names::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.courses_names::-webkit-scrollbar-thumb {
+  background: transparent;
 }
 
 .courses_names > p {
@@ -35,11 +49,10 @@
   width: 100%;
   margin-top: 0.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(410px, 3fr));
-  gap: 30px 15px;
-  /* display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem; */
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 25px;
+  justify-content: center;
+  align-items: center;
 }
 
 .card {
@@ -110,4 +123,13 @@
   font-weight: 600;
   font-size: 14px;
   cursor: pointer;
+}
+
+@media (max-width: 840px) {
+  .courses_and_materials {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
 }

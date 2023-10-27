@@ -1,5 +1,4 @@
 .top_educators_wrapper {
-  margin-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 3rem;
@@ -8,7 +7,7 @@
 }
 
 .top_educators_wrapper > h1 {
-  margin-top: 4rem;
+  margin-top: 3rem;
   font-size: 2rem;
   text-transform: capitalize;
 }
@@ -29,16 +28,18 @@
 }
 
 .educators {
-  display: flex;
   width: 100%;
   align-items: center;
-  /* justify-content: space-between; */
   justify-content: center;
-  margin-top: 0.5rem;
-  gap: 1.2rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px 5px;
+  margin-bottom: 3rem;
 }
+
 .educator_profile {
+  height: 300px;
+  width: 230px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -81,4 +82,39 @@
   font-size: 12px;
   color: #4788f4;
   font-weight: 600;
+}
+
+@media (max-width: 888px) {
+  .keys {
+    gap: 3rem;
+  }
+  .keys > p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .educators {
+    overflow-x: auto;
+    white-space: nowrap;
+    grid-template-columns: repeat(6, 1fr);
+    width: 100%;
+  }
+  .educators::-webkit-scrollbar {
+    width: 0.1rem;
+  }
+  .educators::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .educators:-webkit-scrollbar-thumb {
+    background: transparent;
+  }
+
+  .keys {
+    gap: 2rem;
+  }
+  .keys > p {
+    font-size: 12px;
+  }
 }

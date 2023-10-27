@@ -2,21 +2,19 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
-  /* padding: 0px 20px; */
 }
 
 .left_side {
   width: 60%;
 }
 
-.left_side .teaching_img {
-  width: 45%;
+.left_side > img {
+  width: 85%;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  position: absolute;
 }
 
 .right_side {
@@ -55,6 +53,33 @@
   font-weight: 500;
 }
 
-.left_side .tag_img {
-  position: absolute;
+@media (max-width: 900px) {
+  .sd_detail > p {
+    font-size: 15px;
+  }
+
+  .points > p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .why_sd_wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+  .left_side > img {
+    width: 100%;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    margin-top: 3rem;
+  }
+
+  .left_side,
+  .right_side {
+    width: 100%;
+  }
 }

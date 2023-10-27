@@ -25,7 +25,7 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      <section className="top_courses_study_material">
+      <section className="top_courses">
         <Wrapper>
           <TopCourses />
         </Wrapper>

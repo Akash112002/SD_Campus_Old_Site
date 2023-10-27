@@ -1,5 +1,5 @@
 .love_wrapper {
-  height: 50vh;
+  height: 55vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,13 +14,15 @@
 
 .counts_container {
   display: flex;
-  gap: 2rem;
+  gap: 1.8rem;
   align-items: center;
   justify-content: center;
+  padding: 0px 20px;
+  flex-wrap: wrap;
 }
 
 .counts_box {
-  height: 125px;
+  height: 120px;
   width: 280px;
   background: var(--secondaryColor);
   display: flex;
@@ -43,4 +45,44 @@
 .counts_box > p {
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+@media (max-width: 950px) {
+  .counts_box {
+    height: 100px;
+    width: 250px;
+  }
+
+  .counts_box > h1 {
+    font-size: 2rem;
+  }
+
+  .counts_box > p {
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .counts_container {
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .counts_box {
+    height: 100px;
+    width: 240px;
+  }
+
+  .counts_box > h1 {
+    font-size: 2rem;
+  }
+
+  .counts_box > p {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .counts_container {
+    gap: 1.5rem;
+  }
 }

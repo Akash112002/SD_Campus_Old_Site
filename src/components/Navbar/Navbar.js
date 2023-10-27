@@ -3,11 +3,9 @@ import "./Navbar.css";
 import logo from "../../assets/logo.png";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
-import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { NavLink } from "react-router-dom";
-import Wrapper from "../Wrapper/Wrapper";
-// import MenuIcon from "@mui/icons-material/Menu";
 import gift from "../../assets/gift.png";
+import { HiMenu } from "react-icons/hi";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -33,19 +31,19 @@ const Navbar = () => {
         </div>
 
         <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-          {/* <MenuIcon style={{ fontSize: "30px" }} /> */}
+          <HiMenu style={{ fontSize: "35px" }} />
         </div>
-        <div className="menu_items">
-          <ul className={menuOpen ? "open" : ""}>
-            {menuOptions.map((item, index, icon) => (
-              <li key={index}>
-                <NavLink className="title" to={item.path} icon={icon}>
-                  {item.title}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
+
+        <ul className={menuOpen ? "open" : ""}>
+          {menuOptions.map((item, index, icon) => (
+            <li key={index}>
+              <NavLink className="title" to={item.path} icon={icon}>
+                {item.title}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+
         <div className="right_section">
           <div className="search">
             <SearchIcon />

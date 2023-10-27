@@ -32,13 +32,6 @@ const LearningJunction = () => {
         "Lorem Ipsum is simply dummy text of the printing and types etting industry.",
       button: "Read More ➜",
     },
-    {
-      title: "Railway",
-      img: poster1,
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and types etting industry.",
-      button: "Read More ➜",
-    },
   ];
   return (
     <>

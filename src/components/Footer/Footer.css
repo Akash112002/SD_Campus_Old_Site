@@ -100,3 +100,34 @@ footer {
   font-size: 15px;
   font-weight: 500;
 }
+
+@media (max-width: 940px) {
+  .upper_left > p {
+    font-weight: 600;
+    color: var(--primaryColor);
+    font-size: 14px;
+  }
+  .upper_right > p {
+    font-weight: 600;
+    color: var(--primaryColor);
+    font-size: 14px;
+  }
+
+  .upper_right .whatsapp {
+    font-size: 22px !important;
+    color: #55d66f;
+  }
+
+  .socials {
+    gap: 0.8rem;
+  }
+
+  .footer_down {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .upper_left,
+  .upper_right {
+    gap: 1rem;
+  }
+}
