@@ -11,6 +11,13 @@ import {
 } from "react-icons/md";
 
 import { FiTrendingUp } from "react-icons/fi";
+import TopCourses from "../home/top_courses/TopCourses";
+import FreeLive from "./free_live_classes/FreeLive";
+import TopEducators from "../home/topEducators/TopEducators";
+import Refer from "../home/refer/Refer";
+import Testimonial from "../home/testimonial/Testimonial";
+import Faq from "./asked_Ques/Faq";
+import ExamPrepration from "./start_exam_prepration/ExamPrepration";
 
 const Courses = () => {
   return (
@@ -66,6 +73,48 @@ const Courses = () => {
               <img src={courseBanner} alt="banner" />
             </div>
           </div>
+        </Wrapper>
+      </div>
+
+      <div className="top_courses">
+        <Wrapper>
+          <TopCourses />
+        </Wrapper>
+      </div>
+
+      <div className="free_live_classess">
+        <Wrapper>
+          <FreeLive />
+        </Wrapper>
+      </div>
+
+      <div className="top_educators">
+        <Wrapper>
+          <TopEducators />
+        </Wrapper>
+      </div>
+
+      <div className="refer_section">
+        <Wrapper>
+          <Refer />
+        </Wrapper>
+      </div>
+
+      <div className="testimonials_section">
+        <Wrapper>
+          <Testimonial />
+        </Wrapper>
+      </div>
+
+      <div className="FAQ_Section">
+        <Wrapper>
+          <Faq />
+        </Wrapper>
+      </div>
+
+      <div className="exam_prepration">
+        <Wrapper>
+          <ExamPrepration />
         </Wrapper>
       </div>
     </>
