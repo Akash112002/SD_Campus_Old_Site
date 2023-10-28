@@ -1,0 +1,86 @@
+.courses {
+  background: #f5e6fe;
+  width: 100%;
+}
+
+.courses_wrapper {
+  margin-top: 9rem;
+  display: flex;
+  margin-bottom: 4rem;
+  width: 100%;
+}
+
+.key_points {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.key_points > p {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.key_points_icon {
+  color: var(--secondaryColor);
+  font-size: 1.5rem;
+}
+
+.courses_left_side {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.exams {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.exams_left_side,
+.exams_right_side {
+  display: flex;
+  flex-direction: column;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.exams_upper_side {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  width: 100%;
+  border-radius: 10px 10px 0px 0px;
+  -webkit-border-radius: 10px 10px 0px 0px;
+  -moz-border-radius: 10px 10px 0px 0px;
+  -ms-border-radius: 10px 10px 0px 0px;
+  -o-border-radius: 10px 10px 0px 0px;
+  padding: 10px 20px;
+  gap: 0.7rem;
+  font-weight: 600;
+}
+
+.exams_lower_side {
+  background: #fedd3d;
+  border-radius: 0px 0px 10px 10px;
+  -webkit-border-radius: 0px 0px 10px 10px;
+  -moz-border-radius: 0px 0px 10px 10px;
+  -ms-border-radius: 0px 0px 10px 10px;
+  -o-border-radius: 0px 0px 10px 10px;
+  padding: 12px 20px;
+  font-weight: 600;
+}
+
+.course_right_side {
+  width: 50%;
+}
+
+.course_right_side > img {
+  width: 100%;
+}

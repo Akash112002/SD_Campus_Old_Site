@@ -124,4 +124,8 @@
     display: flex;
     flex-direction: column;
   }
+
+  .language {
+    margin-top: 1.3rem;
+  }
 }
