@@ -6,8 +6,8 @@
 }
 
 .top_courses_wrapper > p {
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.8rem;
+  font-weight: 600;
 }
 
 .courses_names {
@@ -166,5 +166,9 @@
   }
   .description > p {
     font-size: 1rem;
+  }
+
+  .top_courses_wrapper > p {
+    text-align: center;
   }
 }

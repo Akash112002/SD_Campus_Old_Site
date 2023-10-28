@@ -34,7 +34,7 @@
 
 .sd_detail > p {
   font-size: 18px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 2rem;
   text-transform: capitalize;
 }
@@ -81,5 +81,9 @@
   .left_side,
   .right_side {
     width: 100%;
+  }
+
+  .sd_detail > p {
+    text-align: center;
   }
 }

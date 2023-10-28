@@ -35,6 +35,7 @@ footer {
 .upper_right .whatsapp {
   font-size: 25px !important;
   color: #55d66f;
+  cursor: pointer;
 }
 
 .socials {

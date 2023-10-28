@@ -118,3 +118,15 @@
     font-size: 12px;
   }
 }
+
+@media (max-width: 550px) {
+  .top_educators_wrapper > h1 {
+    text-align: center;
+    font-size: 1.8rem;
+  }
+
+  .keys {
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}

@@ -1,8 +1,8 @@
 import React from "react";
 import "./WhySD.css";
 import teachingimg from "../../../assets/teachingimg.png";
-// import tab from "../../../assets/tabview.png";
-// import phone from "../../../assets/phoneview.png";
+import tab from "../../../assets/tabview.png";
+import phone from "../../../assets/phoneview.png";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 
 const WhySD = () => {
@@ -11,10 +11,7 @@ const WhySD = () => {
       <div className="why_sd_wrapper">
         <div className="left_side">
           <img src={teachingimg} alt="" className="teaching_img" />
-          <div className="phone_tab">
-            {/* <img src={tab} alt="" className="tab_img" />
-            <img src={phone} alt="" className="phone_img" /> */}
-          </div>
+          
         </div>
         <div className="right_side">
           <div className="sd_detail">
