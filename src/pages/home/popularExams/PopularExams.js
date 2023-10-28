@@ -2,7 +2,7 @@ import React from "react";
 import "./PopularExam.css";
 import exams from "../../../assets/exams.png";
 
-const PopularExams = () => {
+const PopularExams = ({ title }) => {
   const popular_exams = [
     {
       exam_name: "Delhi Police Constable2023 Mock Test",
@@ -59,7 +59,7 @@ const PopularExams = () => {
   return (
     <>
       <div className="popular_exams_wrapper">
-        <h1>Popular Exams</h1>
+        <h1>Popular <span style={{ color: ' rgba(150, 3, 242, 0.75)' }}>{title}</span></h1>
         <div className="popular_exam_box">
           {popular_exams.map((item, index) => (
             <div className="exam_box" key={index}>
@@ -80,7 +80,7 @@ const PopularExams = () => {
             </div>
           ))}
         </div>
-        <button className="explore_exam">Explore Exam</button>
+        <button className="explore_exam">Explore  {title}</button>
       </div>
     </>
   );

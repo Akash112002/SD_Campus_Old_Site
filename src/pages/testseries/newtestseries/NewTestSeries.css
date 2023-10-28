@@ -1,0 +1,31 @@
+.new_testseries_card_container {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    overflow-x: scroll;
+    margin-top: 40px;
+}
+
+
+.new_testseries_card_container::-webkit-scrollbar {
+    width: 0.1rem;
+}
+
+.new_testseries_card_container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.new_testseries_card_container::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+.new_testseries_title {
+    color: #000;
+
+    font-family: Quicksand;
+    font-size: 30px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 33.6px;
+    /* 112% */
+}
