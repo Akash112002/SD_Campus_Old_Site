@@ -42,7 +42,7 @@ const HomePage = () => {
       </section>
       <section className="popular_exams">
         <Wrapper>
-          <PopularExams />
+          <PopularExams title="Exams" />
         </Wrapper>
       </section>
       <section className="our_students_parents_love">
