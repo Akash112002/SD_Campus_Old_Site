@@ -89,7 +89,7 @@ const FreeLive = () => {
                   <h1>SSC CGL English Expect</h1>
 
                   <p>
-                    Start On: <span className="live_date">18th Sep</span>
+                    Start On: &nbsp;<span className="live_date">18th Sep</span>
                     <span className="live_time">8.30 AM</span>
                   </p>
                 </div>
@@ -98,7 +98,14 @@ const FreeLive = () => {
                 </div>
               </div>
               <div className="live_class_buttons">
-                <button className="remind-me">Remind Me</button>
+                <button
+                  style={{
+                    color: "var(--primaryColor)",
+                    border: "2px solid var(--primaryColor)",
+                  }}
+                >
+                  Remind Me
+                </button>
                 <button>View Series</button>
               </div>
             </div>
