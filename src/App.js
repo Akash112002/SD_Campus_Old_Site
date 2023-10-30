@@ -5,6 +5,7 @@ import HomePage from "./pages/home/HomePage";
 import Footer from "./components/Footer/Footer";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
+import CourseDetails from "./pages/course_details/CourseDetails";
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/courses_details" element={<CourseDetails />} />
         </Routes>
         <Footer />
       </div>
