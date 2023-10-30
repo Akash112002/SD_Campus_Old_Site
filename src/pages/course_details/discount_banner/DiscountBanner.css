@@ -1,0 +1,66 @@
+.discount_wrapper {
+  display: flex;
+  align-items: center;
+
+  justify-content: space-between;
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 184, 0, 1),
+    rgba(255, 227, 179, 0.5)
+  );
+
+  width: 70%;
+  margin: 0 auto;
+  margin-top: -2.5rem;
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.discount_left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.discount_left > h1 {
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.discount_left > h2 {
+  font-weight: 600;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.old_price {
+  color: #86a1ae;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.saved_amount {
+  color: #f31858;
+  font-size: 1rem;
+}
+
+.discount_right > button {
+  outline: none;
+  border: none;
+  padding: 0.6rem 6rem;
+  background: var(--secondaryColor);
+  color: #fff;
+  font-weight: 500;
+  font-family: "segoe UI";
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  cursor: pointer;
+}

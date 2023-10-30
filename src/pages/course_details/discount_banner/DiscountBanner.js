@@ -9,14 +9,14 @@ const DiscountBanner = () => {
           <h1>SSC Foundation Mastery - Live Course</h1>
           <h2>
             ₹1,499
-            <span>
+            <span className="old_price">
               <del>₹7,999</del>
             </span>
-            <span>(Saved ₹6,500)</span>
+            <span className="saved_amount">(Saved ₹6,500)</span>
           </h2>
         </div>
         <div className="discount_right">
-          <button>Buy Now</button>
+          <button className="buy_now">Buy Now</button>
         </div>
       </div>
     </>

@@ -73,8 +73,7 @@
 }
 
 .card > span {
-  position: absolute;
-  top: -0.7rem;
+ 
   background: #f04354;
   display: flex;
   align-items: center;
