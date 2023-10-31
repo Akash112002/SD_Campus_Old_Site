@@ -1,0 +1,21 @@
+@media (max-width:400px) {
+    .accordian_ques {
+        color: #333;
+
+        font-family: Quicksand;
+        font-size: 10px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: normal;
+    }
+
+    .accordian_ans {
+        color: #626262;
+
+        font-family: Quicksand;
+        font-size: 14px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: normal;
+    }
+}

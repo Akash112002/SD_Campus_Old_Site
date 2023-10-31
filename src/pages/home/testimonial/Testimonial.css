@@ -61,9 +61,14 @@
 }
 
 @media (max-width: 400px) {
+  .testimonial_box_wrapper {
+    align-items: center;
+    justify-content: center;
+  }
 
   .testimonial_box {
-    width: 340px !important;
+    /* width: 300px !important; */
+    align-items: center;
   }
 
 

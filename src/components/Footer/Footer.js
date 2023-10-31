@@ -11,10 +11,10 @@ import logo from "../../assets/logo.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 
-const Footer = ({ display }) => {
+const Footer = () => {
   return (
     <>
-      <footer style={{ display: display ? 'none' : '' }}>
+      <footer >
         <Wrapper>
           <div className="footer_down">
             <div className="descrip">

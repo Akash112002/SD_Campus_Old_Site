@@ -139,7 +139,7 @@ const TestSeriesCategory = () => {
                     </div>
                     <div className='testseries_category_card_container'>
                         {popular_exams.map((item, index) => (
-                            <div className="exam_box" key={index}>
+                            <div className="exam_box" id='exam_box' key={index}>
                                 <img src={item.img} alt="" />
                                 <h1>{item.exam_name}</h1>
                                 <div className="test_count">

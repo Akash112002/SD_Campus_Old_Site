@@ -17,11 +17,79 @@
     row-gap: 20px;
 }
 
+.live_test_chips {
+    display: flex;
+    gap: 20px;
+}
+
+.live_test_chips_alltest {
+    display: flex;
+    /* width: 110.88px; */
+    height: 36.39px;
+    padding: 10px 24.8px 10.39px 25px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 60px;
+    background: var(--Primary--Color, rgba(150, 3, 242, 0.75));
+    color: #FFF;
+
+    text-align: center;
+    font-family: Segoe UI;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 22.4px;
+    /* 160% */
+    text-transform: capitalize;
+    margin-top: 20px;
+}
+
 @media (max-width: 800px) {
 
     .live_testseries_card_container {
 
         grid-template-columns: auto;
+
+    }
+}
+
+@media (max-width: 400px) {
+    .live_testseries_title {
+        color: #000;
+
+        font-family: Quicksand;
+        font-size: 18px !important;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 33.6px;
+        /* margin-left: -40px !important; */
+        width: 100%;
+        /* 112% */
+    }
+
+    .live_test_chips {
+        display: flex;
+        /* gap: 10px; */
+        justify-content: space-between;
+        align-items: center;
+        /* margin-left: -40px !important; */
+        width: 100%;
+    }
+
+    .live_test_chips_alltest {
+        height: 30px;
+        /* width: 100%; */
+
+        font-size: 10px;
+    }
+
+    .live_testseries_card_container {
+        justify-content: center;
+        align-items: center;
 
     }
 }

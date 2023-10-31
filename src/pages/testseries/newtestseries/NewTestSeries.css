@@ -29,3 +29,27 @@
     line-height: 33.6px;
     /* 112% */
 }
+
+
+@media (max-width: 400px) {
+
+    .testseries_category_card_container {
+
+        grid-template-columns: auto;
+
+
+    }
+
+    .new_testseries_title {
+        font-size: 20px !important;
+        /* 112% */
+    }
+
+
+
+    .testseries_category_card_container {
+
+        flex: 1;
+
+    }
+}

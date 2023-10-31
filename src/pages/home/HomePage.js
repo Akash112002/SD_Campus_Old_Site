@@ -11,10 +11,13 @@ import Love from "./love/Love";
 import Testimonial from "./testimonial/Testimonial";
 import Refer from "./refer/Refer";
 import LearningJunction from "./learningJunction/LearningJunction";
+import Footer from "../../components/Footer/Footer";
+import Navbar from "../../components/Navbar/Navbar";
 
 const HomePage = () => {
   return (
     <>
+      <Navbar />
       <section className="hero_section">
         <Banner />
       </section>
@@ -65,6 +68,7 @@ const HomePage = () => {
           <LearningJunction />
         </Wrapper>
       </section>
+      <Footer />
     </>
   );
 };

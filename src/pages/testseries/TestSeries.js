@@ -21,12 +21,15 @@ import {
     MdOutlineVerified,
 } from "react-icons/md";
 import { FiTrendingUp } from "react-icons/fi";
+import Navbar from '../../components/Navbar/Navbar'
+import Footer from '../../components/Footer/Footer'
 
 
 const TestSeries = () => {
+
     return (
         <>
-
+            <Navbar />
             <div className="courses">
                 <Wrapper>
                     <div className="courses_wrapper">
@@ -80,7 +83,7 @@ const TestSeries = () => {
                     </div>
                 </Wrapper>
             </div>
-            <div style={{ marginLeft: '60px', marginRight: '60px    ' }}>
+            <div className='test_series_page_cont' style={{ marginLeft: '60px', marginRight: '60px' }}>
                 <section className="new_test_series">
                     <Wrapper>
                         <NewTestSeries />
@@ -124,7 +127,7 @@ const TestSeries = () => {
                     <ExamPrepration />
                 </Wrapper>
             </div>
-
+            <Footer />
         </>
     )
 }
