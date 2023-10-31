@@ -33,6 +33,14 @@
 
 @media (max-width: 400px) {
 
+    .new_testseries_parent {
+        margin-top: -70px;
+    }
+
+    .new_testseries_card_container {
+        margin-top: 0px;
+    }
+
     .testseries_category_card_container {
 
         grid-template-columns: auto;
