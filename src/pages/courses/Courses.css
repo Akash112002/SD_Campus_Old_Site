@@ -8,6 +8,7 @@
   display: flex;
   margin-bottom: 4rem;
   width: 100%;
+  padding: 0px 10px;
 }
 
 .key_points {
@@ -15,7 +16,7 @@
   gap: 1.5rem;
 }
 
-.key_points>p {
+.key_points > p {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -34,8 +35,8 @@
   gap: 3rem;
 }
 
-.courses_left_side>h1 {
-  font-size: 2rem;
+.courses_left_side > h1 {
+  font-size: 1.9rem;
   font-weight: 600;
 }
 
@@ -83,7 +84,7 @@
   font-weight: 600;
 }
 
-.course_right_side>img {
+.course_right_side > img {
   width: 100%;
 }
 
@@ -106,10 +107,7 @@
   background-size: cover;
 }
 
-
-
 @media (max-width: 800px) {
-
   .courses_wrapper {
     flex-direction: column;
     margin-bottom: 150px;
@@ -119,13 +117,13 @@
     display: flex;
     /* align-items: center; */
     justify-content: center;
+    margin-bottom: 5rem;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     position: absolute;
     width: 60%;
-    margin-top: 20px;
-
+    margin-top: 1.5rem;
   }
 
   .courses_left_side {
@@ -134,28 +132,21 @@
     /* justify-content: center; */
   }
 
-  .courses_left_side>h1 {
-    text-align: center;
-  }
-
   .new_test_series {
     margin-top: 150px;
   }
-
 }
 
-
-@media (max-width:400px) {
+@media (max-width: 500px) {
   .course_right_side {
     position: relative;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     position: absolute;
     width: 60%;
     margin-top: 20px;
     top: 80px;
-
   }
 
   .exams {
@@ -167,8 +158,21 @@
     gap: 0.5rem;
   }
 
-  .key_points>p {
-
+  .key_points > p {
     font-size: 0.8rem;
+  }
+
+  .course_right_side > img {
+    width: 100%;
+    margin-top: -2rem;
+  }
+
+  .courses_left_side {
+    gap: 2rem;
+  }
+
+  .courses_left_side > h1 {
+    font-size: 1.6rem;
+    font-weight: 600;
   }
 }

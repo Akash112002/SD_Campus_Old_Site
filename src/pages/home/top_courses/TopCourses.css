@@ -57,6 +57,9 @@
   margin-bottom: 1rem;
 }
 
+.poster > img {
+  margin-top: 1rem;
+}
 .card {
   display: flex;
   align-items: center;
@@ -153,6 +156,10 @@
 
   .poster {
     margin-top: 0.8rem;
+  }
+
+  .poster > img {
+    margin-top: 0;
   }
 
   .description {
