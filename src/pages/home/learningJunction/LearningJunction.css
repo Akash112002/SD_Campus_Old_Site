@@ -82,3 +82,10 @@
   font-size: 14px;
   cursor: pointer;
 }
+
+@media (max-width: 550px) {
+  .heading {
+    width: 100%;
+    font-size: 1.1rem;
+  }
+}
