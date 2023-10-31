@@ -2,10 +2,25 @@
   width: 100%;
   display: flex;
   justify-content: space-between;
+  padding: 0px 10px;
 }
 
 .left_side {
   width: 60%;
+  position: relative;
+}
+
+.float_device {
+  position: absolute;
+  top: 5rem;
+  left: -4rem;
+  width: 16rem;
+}
+
+.phone {
+  position: absolute;
+  top: 11rem;
+  left: 1.5rem;
 }
 
 .left_side > img {
@@ -53,13 +68,23 @@
   font-weight: 500;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 990px) {
   .sd_detail > p {
     font-size: 15px;
   }
 
   .points > p {
     font-size: 14px;
+  }
+  .float_device {
+    top: 5rem;
+    left: -3rem;
+    width: 13rem;
+  }
+
+  .phone {
+    top: 11rem;
+    left: 1.5rem;
   }
 }
 
@@ -83,7 +108,27 @@
     width: 100%;
   }
 
-  .sd_detail > p {
-    text-align: center;
+  .float_device {
+    top: 10rem;
+    left: -4rem;
+    width: 18rem;
+  }
+
+  .phone {
+    top: 17rem;
+    left: 1.5rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .float_device {
+    top: 7rem;
+    left: -3rem;
+    width: 12rem;
+  }
+
+  .phone {
+    top: 12rem;
+    left: 1.5rem;
   }
 }
