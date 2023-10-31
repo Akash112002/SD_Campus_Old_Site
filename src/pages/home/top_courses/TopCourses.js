@@ -30,9 +30,7 @@ const TopCourses = () => {
     {
       title: "SSC GD",
     },
-    {
-      title: "SSC GD",
-    },
+ 
   ];
 
   const top_courses = [
@@ -83,10 +81,10 @@ const TopCourses = () => {
   return (
     <>
       <div className="top_courses_wrapper">
-        <p>
+        <h1>
           Top <span className="primary_color">Courses</span> and Complete{" "}
           <span className="primary_color">Study Material</span> Included
-        </p>
+        </h1>
         <div className="courses_names">
           {top_courses_names.map((item, index) => (
             <p key={index}>{item.title}</p>
