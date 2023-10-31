@@ -4,9 +4,9 @@
   height: 55vh;
 }
 .course_details_header {
-  margin-top: 5rem;
+  margin-top: 4.5rem;
   display: flex;
-  padding: 20px;
+  padding: 35px 15px;
   gap: 5rem;
 }
 
@@ -48,6 +48,10 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: space-evenly;
+  width: 60%;
+}
+.course_details_rightside > img {
+  width: 100%;
 }
 
 .course_details_leftside > h1 {
@@ -92,4 +96,45 @@
   border: 1px solid var(--primaryColor);
   background: transparent;
   cursor: pointer;
+}
+
+@media (max-width: 1200px) {
+  .course_details_leftside > h1 {
+    font-size: 1.6rem;
+  }
+
+  .download_course_btn {
+    gap: 3rem;
+  }
+  .download_course_btn {
+    flex-direction: column;
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .course_details_leftside {
+    gap: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .course_details_leftside {
+    width: 100%;
+  }
+
+  .course_details_rightside {
+    display: none;
+  }
+
+  .download_course_btn {
+    flex-direction: row;
+  }
+}
+
+@media (max-width: 600px) {
+  .download_course_btn {
+    flex-direction: column;
+    /* margin-top: 1rem;
+    gap: 1rem; */
+  }
 }
