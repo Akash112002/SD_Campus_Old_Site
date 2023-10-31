@@ -91,7 +91,7 @@ nav ul li a:not(.active):hover {
   cursor: pointer;
 }
 
-.gift>img {
+.gift > img {
   width: 2rem;
 }
 
@@ -114,12 +114,12 @@ nav ul li a:not(.active):hover {
   margin: auto;
 }
 
-.explore_exam_btn>p {
+.explore_exam_btn > p {
   display: flex;
   align-items: center;
 }
 
-.login_signup>p {
+.login_signup > p {
   font-size: 15px;
 }
 
@@ -132,7 +132,6 @@ nav ul li a:not(.active):hover {
   justify-content: space-between;
   cursor: pointer;
 }
-
 
 .login_link {
   text-decoration: none;
@@ -148,38 +147,7 @@ nav ul li a:not(.active):hover {
   .explore_exam_btn,
   .login_signup {
     height: 5.2vh;
-    padding: 18px 5px;
-  }
-}
-
-@media (max-width: 1128px) {
-  nav .title {
-    font-size: 0.7rem;
-  }
-
-  .explore_exam_btn>p {
-    font-size: 13px;
-  }
-
-  .login_signup>p {
-    font-size: 13px;
-  }
-
-  .explore_exam_btn,
-  .login_signup {
-    height: 5.2vh;
-    padding: 10px 5px;
-  }
-
-  .gift,
-  .search {
-    width: 45px;
-    height: 45px;
-  }
-
-  nav ul li a {
-    padding: 0.3rem;
-    margin: 0 0.3rem;
+    padding: 18px 10px;
   }
 }
 
@@ -188,11 +156,11 @@ nav ul li a:not(.active):hover {
     font-size: 0.6rem;
   }
 
-  .explore_exam_btn>p {
+  .explore_exam_btn > p {
     font-size: 11px;
   }
 
-  .login_signup>p {
+  .login_signup > p {
     font-size: 11px;
   }
 
@@ -212,17 +180,17 @@ nav ul li a:not(.active):hover {
     font-size: 0.7rem;
   }
 
-  .explore_exam_btn>p {
+  .explore_exam_btn > p {
     font-size: 12px;
   }
 
-  .login_signup>p {
+  .login_signup > p {
     font-size: 12px;
   }
 
   .login_signup {
     height: 5vh;
-    padding: 10px 5px;
+    padding: 10px 10px;
   }
 
   nav {
@@ -263,11 +231,11 @@ nav ul li a:not(.active):hover {
   nav {
     justify-content: space-around;
     height: 8vh;
-    padding: 0 1rem;
+    padding: 0 3rem;
   }
 
   .login_signup {
-    height: 4.5vh;
+    height: 5vh;
     padding: 10px 10px;
   }
 
@@ -280,18 +248,17 @@ nav ul li a:not(.active):hover {
   }
 }
 
-@media (max-width: 500px) {
-
+@media (max-width: 550px) {
   .gift,
   .search {
     display: none;
   }
 
-  .logo>img {
+  .logo > img {
     width: 2.5rem;
   }
 
   nav {
-    padding: 0 1rem;
+    padding: 0 3rem;
   }
 }

@@ -32,7 +32,7 @@ const SimilarCourses = () => {
     <>
       <div className="similar_courses_wrapper">
         <h1>
-          Similar <span className="primary_color">Courses</span>
+          Similar <span className="primary_color"></span>
         </h1>
         <div className="courses_and_materials">
           {top_courses.map((item, index) => (
