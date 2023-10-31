@@ -6,6 +6,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { NavLink } from "react-router-dom";
 import gift from "../../assets/gift.png";
 import { HiMenu } from "react-icons/hi";
+import DropdownOption from "../Dropdown_option/DropdownOption";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -28,9 +29,10 @@ const Navbar = () => {
             <img src={logo} alt="logo"></img>
           </div>
           <div className="explore_exam_btn">
-            <p>
+            {/* <p>
               Explore Exam <ArrowDropDownIcon />
-            </p>
+            </p> */}
+            <DropdownOption />
           </div>
         </div>
 

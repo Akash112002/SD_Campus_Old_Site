@@ -33,3 +33,25 @@
 .explore_box > img {
   width: 5rem;
 }
+
+@media (max-width: 550px) {
+  .explore_courses_container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .explore_box {
+    height: 130px;
+    width: 130px;
+  }
+  .explore_box > img {
+    width: 3.2rem;
+  }
+
+  .explore_box > p {
+    font-size: 0.8rem;
+  }
+  .explore_wrapper > p {
+    font-size: 1.6rem;
+  }
+}

@@ -11,7 +11,10 @@ const WhySD = () => {
       <div className="why_sd_wrapper">
         <div className="left_side">
           <img src={teachingimg} alt="" className="teaching_img" />
-          
+          <div>
+            <img src={tab} alt="" className="float_device tablet" />
+            <img src={phone} alt="" className="float_device phone" />
+          </div>
         </div>
         <div className="right_side">
           <div className="sd_detail">

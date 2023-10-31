@@ -75,7 +75,7 @@ const FreeLive = () => {
               </div>
             </div>
             <div className="live_class_buttons">
-              <button>Join This Class</button>
+              <button className="join_class">Join This Class</button>
               <button>View Series</button>
             </div>
           </div>
@@ -101,7 +101,7 @@ const FreeLive = () => {
                 <button
                   style={{
                     color: "var(--primaryColor)",
-                    border: "2px solid var(--primaryColor)",
+                    border: "1px solid var(--primaryColor)",
                   }}
                 >
                   Remind Me

@@ -1,3 +1,6 @@
+.similar_courses_wrapper {
+  margin-top: 5rem;
+}
 .similar_courses_wrapper > h1 {
   font-size: 1.8rem;
   font-weight: 600;

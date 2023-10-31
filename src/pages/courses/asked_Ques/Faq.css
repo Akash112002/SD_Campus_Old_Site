@@ -2,9 +2,16 @@
   margin-top: 3rem;
 }
 
+
 .FAQ_wrapper>h1 {
-  font-size: 1.9rem;
-  font-weight: 700;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+@media (max-width: 550px) {
+  .FAQ_wrapper>h1 {
+    font-size: 1.6rem;
+  }
 }
 
 
