@@ -28,7 +28,12 @@ export const LiveTestQuizCard = () => {
                 <div className='live_test_quiz_card_right'>
 
 
-                    <Button className='live_test_quiz_card_right_button'>Start Now</Button>
+                    <Button className='live_test_quiz_card_right_button' sx={{
+                        bordeRadius: '4px',
+                        background: 'var(--Primary--Color, rgba(150, 3, 242, 0.75))',
+                        color: 'white',
+                        fontSize: '10px'
+                    }}>Start Now</Button>
                 </div>
             </div>
             <div className='live_test_quiz_card_bottom'>
@@ -38,6 +43,6 @@ export const LiveTestQuizCard = () => {
 
             </div>
 
-        </div>
+        </div >
     )
 }

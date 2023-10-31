@@ -32,6 +32,7 @@ nav ul {
 nav ul li {
   list-style: none;
 }
+
 nav ul li a {
   display: block;
   padding: 0.5rem;
@@ -90,7 +91,7 @@ nav ul li a:not(.active):hover {
   cursor: pointer;
 }
 
-.gift > img {
+.gift>img {
   width: 2rem;
 }
 
@@ -113,12 +114,12 @@ nav ul li a:not(.active):hover {
   margin: auto;
 }
 
-.explore_exam_btn > p {
+.explore_exam_btn>p {
   display: flex;
   align-items: center;
 }
 
-.login_signup > p {
+.login_signup>p {
   font-size: 15px;
 }
 
@@ -130,6 +131,11 @@ nav ul li a:not(.active):hover {
   flex-direction: column;
   justify-content: space-between;
   cursor: pointer;
+}
+
+
+.login_link {
+  text-decoration: none;
 }
 
 /* ------------- styling hfor responsivness-------------  */
@@ -145,15 +151,17 @@ nav ul li a:not(.active):hover {
     padding: 18px 5px;
   }
 }
+
 @media (max-width: 1128px) {
   nav .title {
     font-size: 0.7rem;
   }
-  .explore_exam_btn > p {
+
+  .explore_exam_btn>p {
     font-size: 13px;
   }
 
-  .login_signup > p {
+  .login_signup>p {
     font-size: 13px;
   }
 
@@ -179,11 +187,12 @@ nav ul li a:not(.active):hover {
   nav .title {
     font-size: 0.6rem;
   }
-  .explore_exam_btn > p {
+
+  .explore_exam_btn>p {
     font-size: 11px;
   }
 
-  .login_signup > p {
+  .login_signup>p {
     font-size: 11px;
   }
 
@@ -202,11 +211,12 @@ nav ul li a:not(.active):hover {
   nav .title {
     font-size: 0.7rem;
   }
-  .explore_exam_btn > p {
+
+  .explore_exam_btn>p {
     font-size: 12px;
   }
 
-  .login_signup > p {
+  .login_signup>p {
     font-size: 12px;
   }
 
@@ -235,6 +245,7 @@ nav ul li a:not(.active):hover {
     height: 30vh;
     background: #fff;
   }
+
   ul li {
     width: 100%;
     padding: 0px 30px;
@@ -259,6 +270,7 @@ nav ul li a:not(.active):hover {
     height: 4.5vh;
     padding: 10px 10px;
   }
+
   .hamburger {
     display: flex;
   }
@@ -269,14 +281,16 @@ nav ul li a:not(.active):hover {
 }
 
 @media (max-width: 500px) {
+
   .gift,
   .search {
     display: none;
   }
 
-  .logo > img {
+  .logo>img {
     width: 2.5rem;
   }
+
   nav {
     padding: 0 1rem;
   }

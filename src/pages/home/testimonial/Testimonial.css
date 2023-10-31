@@ -1,4 +1,4 @@
-.testimonial_wrapper > h1 {
+.testimonial_wrapper>h1 {
   margin-top: 2rem;
 }
 
@@ -47,6 +47,7 @@
   margin-top: 0.5rem;
   font-weight: 600;
 }
+
 .stars {
   margin-top: 0.5rem;
 }
@@ -56,5 +57,14 @@
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   }
 
-  
+
+}
+
+@media (max-width: 400px) {
+
+  .testimonial_box {
+    width: 340px !important;
+  }
+
+
 }

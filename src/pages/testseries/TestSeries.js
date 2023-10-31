@@ -9,47 +9,122 @@ import PopularExams from '../home/popularExams/PopularExams'
 import TestSeriesCategory from './testseriescategory/TestSeriesCategory'
 import Testimonial from '../home/testimonial/Testimonial'
 import LiveTestQuiz from './livetestquiz/LiveTestQuiz'
+import ExamPrepration from '../courses/start_exam_prepration/ExamPrepration'
+import Faq from '../courses/asked_Ques/Faq'
+import '../courses/Courses.css'
+import courseBanner from "../../assets/coursebanner.png";
+import sscicon from "../../assets/sscicon.png";
+import delhipoliceicon from "../../assets/delhipoliceicon.png";
+import {
+    MdOutlineTrackChanges,
+    MdOutlineMenuBook,
+    MdOutlineVerified,
+} from "react-icons/md";
+import { FiTrendingUp } from "react-icons/fi";
+
 
 const TestSeries = () => {
     return (
-        <><div style={{ marginLeft: '60px', marginRight: '60px    ' }}>
-            <section className="hero_section">
-                <Banner />
-            </section>
-            <section className="new_test_series">
-                <Wrapper>
-                    <NewTestSeries />
-                </Wrapper>
-            </section>
-            <section className="test_series_category">
-                <Wrapper>
-                    <TestSeriesCategory />
-                </Wrapper>
-            </section>
-            <section className="popular_exams">
-                <Wrapper>
-                    <PopularExams title="Test Series" />
-                </Wrapper>
-            </section>
+        <>
 
-            <section className="refer_section">
+            <div className="courses">
                 <Wrapper>
-                    <Refer />
+                    <div className="courses_wrapper">
+                        <div className="courses_left_side">
+                            <h1>
+                                One <span className="primary_color">Destination</span> for
+                                Complete Exam <span className="primary_color">Preparation</span>
+                            </h1>
+                            <div className="key_points">
+                                <p>
+                                    <MdOutlineMenuBook className="key_points_icon" />
+                                    Learn
+                                </p>
+                                <p>
+                                    <MdOutlineTrackChanges className="key_points_icon" />
+                                    Practice
+                                </p>
+                                <p>
+                                    <FiTrendingUp className="key_points_icon" />
+                                    Improve
+                                </p>
+                                <p>
+                                    <MdOutlineVerified className="key_points_icon" />
+                                    Succeed
+                                </p>
+                            </div>
+                            <div className="exams">
+                                <div className="exams_left_side">
+                                    <span className="exams_upper_side">
+                                        <img src={delhipoliceicon} alt="delhipolice" />
+                                        <p>Delhi Police Constable</p>
+                                    </span>
+                                    <span className="exams_lower_side">
+                                        <p>Exam Date: 21 October 2023</p>
+                                    </span>
+                                </div>
+                                <div className="exams_right_side">
+                                    <span className="exams_upper_side">
+                                        <img src={sscicon} alt="delhipolice" />
+                                        <p>SSC GD Constable</p>
+                                    </span>
+                                    <span className="exams_lower_side">
+                                        <p>Exam Date: 21 October 2023</p>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="course_right_side">
+                            <img src={courseBanner} alt="banner" className='test_series_banner' />
+                        </div>
+                    </div>
                 </Wrapper>
-            </section>
-            <section className="live_test_quiz">
-                <Wrapper>
-                    <LiveTestQuiz />
-                </Wrapper>
-            </section>
+            </div>
+            <div style={{ marginLeft: '60px', marginRight: '60px    ' }}>
+                <section className="new_test_series">
+                    <Wrapper>
+                        <NewTestSeries />
+                    </Wrapper>
+                </section>
+                <section className="test_series_category">
+                    <Wrapper>
+                        <TestSeriesCategory />
+                    </Wrapper>
+                </section>
+                <section className="popular_exams">
+                    <Wrapper>
+                        <PopularExams title="Test Series" />
+                    </Wrapper>
+                </section>
 
-            <section className="testimonials_section">
-                <Wrapper>
-                    <Testimonial />
-                </Wrapper>
-            </section>
+                <section className="refer_section">
+                    <Wrapper>
+                        <Refer />
+                    </Wrapper>
+                </section>
+                <section className="live_test_quiz">
+                    <Wrapper>
+                        <LiveTestQuiz />
+                    </Wrapper>
+                </section>
 
-        </div>
+                <section className="testimonials_section">
+                    <Wrapper>
+                        <Testimonial />
+                    </Wrapper>
+                </section>
+                <div className="FAQ_Section">
+                    <Wrapper>
+                        <Faq />
+                    </Wrapper>
+                </div>
+            </div>
+            <div className="exam_prepration">
+                <Wrapper>
+                    <ExamPrepration />
+                </Wrapper>
+            </div>
+
         </>
     )
 }
