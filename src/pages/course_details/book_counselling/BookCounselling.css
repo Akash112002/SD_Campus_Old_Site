@@ -18,7 +18,7 @@
   flex-direction: column;
   justify-content: space-around;
   gap: 2rem;
-  width: 50%;
+  width: 55%;
 }
 
 .counselling_leftside > h1 {
@@ -36,9 +36,59 @@
 .book_call {
   display: flex;
   align-items: center;
+  gap: 1rem;
 }
 
 .contact_call {
   display: flex;
   flex-direction: column;
+}
+
+.call_input_box {
+  background: #fff;
+  padding: 8px 20px;
+  display: flex;
+  gap: 1rem;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  width: 45%;
+  align-items: center;
+}
+
+.call_input_box > input {
+  outline: none;
+  border: none;
+  padding: 2px 5px;
+  font-size: 1rem;
+}
+
+.book_call > button {
+  outline: none;
+  border: none;
+  background: #ffb800;
+  padding: 10px 20px;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.book_call > p {
+  color: #fff;
+}
+
+.contact_call {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.or_contact {
+  font-size: 12px;
 }

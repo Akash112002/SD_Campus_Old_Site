@@ -11,12 +11,17 @@ const BookCounselling = () => {
           <h1>Book Free Counselling Session with Experts</h1>
           <p>Enter your mobile number and recieve a call from our expert</p>
           <div className="book_call">
-            +91 <input type="text" placeholder="Mobile No." />
+            <div className="call_input_box">
+              +91 <input type="text" placeholder="Mobile No." />
+            </div>
+
             <button>Book a Free Call</button>
             <p className="contact_call">
-              <span>Or Contact</span>
-              <span>
-                <FiPhoneCall />
+              <span className="or_contact">Or Contact</span>
+              <span
+                style={{ display: "flex", gap: "7px", alignItems: "center" }}
+              >
+                <FiPhoneCall style={{ fontSize: "15px" }} />
                 1800 203 0577
               </span>
             </p>
