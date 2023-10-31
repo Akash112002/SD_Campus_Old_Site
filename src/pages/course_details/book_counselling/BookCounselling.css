@@ -1,0 +1,94 @@
+.book_counselling_wrapper {
+  margin-top: 5rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--secondaryColor);
+  padding: 0px 3rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.counselling_leftside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 2rem;
+  width: 55%;
+}
+
+.counselling_leftside > h1 {
+  font-size: 2.2rem;
+  color: #fff;
+  font-weight: 600;
+}
+
+.counselling_leftside > p {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.book_call {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.contact_call {
+  display: flex;
+  flex-direction: column;
+}
+
+.call_input_box {
+  background: #fff;
+  padding: 8px 20px;
+  display: flex;
+  gap: 1rem;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  width: 45%;
+  align-items: center;
+}
+
+.call_input_box > input {
+  outline: none;
+  border: none;
+  padding: 2px 5px;
+  font-size: 1rem;
+}
+
+.book_call > button {
+  outline: none;
+  border: none;
+  background: #ffb800;
+  padding: 10px 20px;
+  border-radius: 3px;
+  -webkit-border-radius: 3px;
+  -moz-border-radius: 3px;
+  -ms-border-radius: 3px;
+  -o-border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.book_call > p {
+  color: #fff;
+}
+
+.contact_call {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.or_contact {
+  font-size: 12px;
+}

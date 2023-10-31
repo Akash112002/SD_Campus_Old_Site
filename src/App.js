@@ -5,11 +5,15 @@ import HomePage from "./pages/home/HomePage";
 import Footer from "./components/Footer/Footer";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
+<<<<<<< HEAD
 import Login from "./pages/auth/login/Login";
 import { ClosedCaptionDisabledOutlined } from "@mui/icons-material";
 import OTP from "./pages/auth/otp/OTP";
 import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
+=======
+import CourseDetails from "./pages/course_details/CourseDetails";
+>>>>>>> eed8def667305b0f0ffca041dc453647d1157672
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false)
@@ -33,6 +37,10 @@ const App = () => {
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
           <Route exact path="/courses" element={<Courses />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/testseries" element={<TestSeries />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses_details" element={<CourseDetails />} />
         </Routes>
         <Footer display={fromLogin} />
       </div>
