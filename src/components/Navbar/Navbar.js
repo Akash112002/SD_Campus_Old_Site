@@ -6,6 +6,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { NavLink } from "react-router-dom";
 import gift from "../../assets/gift.png";
 import { HiMenu } from "react-icons/hi";
+import DropdownOption from "../Dropdown_option/DropdownOption";
 
 const Navbar = ({ display, setFromLogin, fromLogin }) => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -17,20 +18,20 @@ const Navbar = ({ display, setFromLogin, fromLogin }) => {
     { title: "More", path: "/menu", icon: ArrowDropDownIcon },
   ];
   useEffect(() => {
-    if (window.location.pathname !== '/login') setFromLogin(false)
-
-  }, [fromLogin])
+    if (window.location.pathname !== "/login") setFromLogin(false);
+  }, [fromLogin]);
   return (
     <>
-      <nav style={{ display: display ? 'none' : '' }}>
+      <nav style={{ display: display ? "none" : "" }}>
         <div className="left_section">
           <div className="logo">
             <img src={logo} alt="logo"></img>
           </div>
           <div className="explore_exam_btn">
-            <p>
+            {/* <p>
               Explore Exam <ArrowDropDownIcon />
-            </p>
+            </p> */}
+            <DropdownOption />
           </div>
         </div>
 
@@ -55,10 +56,13 @@ const Navbar = ({ display, setFromLogin, fromLogin }) => {
           <div className="gift">
             <img src={gift} alt="" />
           </div>
-          <div className="login_signup" onClick={() => {
-            setFromLogin(true)
-          }}>
-            < NavLink className='login_link' to='/login' >
+          <div
+            className="login_signup"
+            onClick={() => {
+              setFromLogin(true);
+            }}
+          >
+            <NavLink className="login_link" to="/login">
               <p>Login / Signup</p>
             </NavLink>
           </div>

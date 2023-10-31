@@ -95,7 +95,7 @@ nav ul li a:not(.active):hover {
   width: 2rem;
 }
 
-.explore_exam_btn,
+/* .explore_exam_btn, */
 .login_signup {
   display: flex;
   align-items: center;
@@ -114,10 +114,10 @@ nav ul li a:not(.active):hover {
   margin: auto;
 }
 
-.explore_exam_btn > p {
+/* .explore_exam_btn > p {
   display: flex;
   align-items: center;
-}
+} */
 
 .login_signup > p {
   font-size: 15px;
@@ -144,7 +144,7 @@ nav ul li a:not(.active):hover {
     font-size: 0.8rem;
   }
 
-  .explore_exam_btn,
+  /* .explore_exam_btn, */
   .login_signup {
     height: 5.2vh;
     padding: 18px 10px;
@@ -156,15 +156,15 @@ nav ul li a:not(.active):hover {
     font-size: 0.6rem;
   }
 
-  .explore_exam_btn > p {
+  /* .explore_exam_btn > p {
     font-size: 11px;
-  }
+  } */
 
   .login_signup > p {
     font-size: 11px;
   }
 
-  .explore_exam_btn,
+  /* .explore_exam_btn, */
   .login_signup {
     height: 4.5vh;
     padding: 10px 5px;
@@ -180,9 +180,9 @@ nav ul li a:not(.active):hover {
     font-size: 0.7rem;
   }
 
-  .explore_exam_btn > p {
+  /* .explore_exam_btn > p {
     font-size: 12px;
-  }
+  } */
 
   .login_signup > p {
     font-size: 12px;
