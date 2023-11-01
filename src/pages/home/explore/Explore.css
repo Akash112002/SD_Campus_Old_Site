@@ -38,6 +38,8 @@
   .explore_courses_container {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
+    justify-content: center;
+    margin-left: 2rem;
   }
 
   .explore_box {
