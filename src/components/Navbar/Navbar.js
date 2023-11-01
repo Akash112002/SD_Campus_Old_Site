@@ -5,9 +5,9 @@ import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink } from "react-router-dom";
 import gift from "../../assets/gift.png";
-import { HiMenu } from "react-icons/hi";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 import hamburgerMenu from "../../assets/hamburger.png";
+import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -52,6 +52,10 @@ const Navbar = () => {
         <div className="right_section">
           <div className="search">
             <SearchIcon />
+          </div>
+          <div className="nav_store">
+            <MdOutlineShoppingCartCheckout className="store_icon" />
+            Store
           </div>
           <div className="gift">
             <img src={gift} alt="" />
