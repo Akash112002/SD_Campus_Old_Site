@@ -179,6 +179,7 @@
   }
   .counselling_rightside > img {
     width: 20rem;
+    margin-top: 2rem;
   }
 
   .counselling_leftside {
@@ -203,7 +204,7 @@
 
   .book_counselling_wrapper {
     padding: 1rem 2rem;
-    height: 70vh;
+    height: 55vh;
     flex-direction: column;
   }
 }

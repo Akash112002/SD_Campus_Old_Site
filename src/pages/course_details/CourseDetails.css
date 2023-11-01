@@ -138,4 +138,11 @@
     /* margin-top: 1rem;
     gap: 1rem; */
   }
+
+  .course_details_wrapper {
+    height: 40vh;
+  }
+  .course_details_leftside {
+    margin-top: 1rem;
+  }
 }
