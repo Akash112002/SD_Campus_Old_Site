@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Explore.css";
 import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
@@ -6,8 +6,16 @@ import banking from "../../../assets/bank.png";
 import defence from "../../../assets/defence.png";
 import railway from "../../../assets/railway.png";
 import teaching from "../../../assets/teaching.png";
+import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
+import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
 const Explore = () => {
+  const [size, setSize] = useState(0);
+  const handleClick = (to) => {
+    if (to == "forward") setSize(size - 350) ;
+    else setSize(size + 350);
+  };
+
   const explore_courses = [
     {
       title: "SSC",
@@ -40,20 +48,52 @@ const Explore = () => {
       img: teaching,
       alt: "teaching",
     },
+    {
+      title: "Banking",
+      img: banking,
+      alt: "banking",
+    },
+    {
+      title: "Defence",
+      img: defence,
+      alt: "defence",
+    },
+
+    {
+      title: "Teching Exam",
+      img: teaching,
+      alt: "teaching",
+    },
   ];
   return (
     <>
-      <div className="explore_wrapper">
+      <div className="explore_wrapper" style={{ position: "relative" }}>
         <p>
           Explore <span className="primary_color">Learning</span>
         </p>
-        <div className="explore_courses_container">
-          {explore_courses.map((item, index) => (
-            <div className="explore_box" key={index}>
-              <img src={item.img} alt="common" />
-              <p>{item.title}</p>
+        <div>
+          <ArrowCircleLeftIcon
+            fontSize="large"
+            onClick={() => handleClick("forward")}
+            className="explore_left_icon"
+          />
+          <div className="explore_courses_wrapper">
+            <div className="explore_courses_container">
+              {explore_courses.map((item, index) => (
+                <>
+                  <div className="explore_box" key={index}>
+                    <img src={item.img} alt="common" />
+                    <p>{item.title}</p>
+                  </div>
+                </>
+              ))}
             </div>
-          ))}
+          </div>
+          <ArrowCircleRightIcon
+            fontSize="large"
+            className="explore_right_icon"
+            onClick={() => handleClick("backward")}
+          />
         </div>
       </div>
     </>

@@ -7,6 +7,7 @@ import { NavLink } from "react-router-dom";
 import gift from "../../assets/gift.png";
 import { HiMenu } from "react-icons/hi";
 import DropdownOption from "../Dropdown_option/DropdownOption";
+import hamburgerMenu from "../../assets/hamburger.png";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -23,21 +24,19 @@ const Navbar = () => {
   // }, [fromLogin])
   return (
     <>
-      <nav >
+      <nav>
         <div className="left_section">
           <div className="logo">
             <img src={logo} alt="logo"></img>
           </div>
           <div className="explore_exam_btn">
-            {/* <p>
-              Explore Exam <ArrowDropDownIcon />
-            </p> */}
             <DropdownOption />
           </div>
         </div>
 
         <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-          <HiMenu style={{ fontSize: "35px" }} />
+          {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+          <img src={hamburgerMenu} alt="hamburgermenu" />
         </div>
 
         <ul className={menuOpen ? "open" : ""}>
@@ -57,8 +56,8 @@ const Navbar = () => {
           <div className="gift">
             <img src={gift} alt="" />
           </div>
-          <div className="login_signup" >
-            < NavLink className='login_link' to='/login' >
+          <div className="login_signup">
+            <NavLink className="login_link" to="/login">
               <p>Login / Signup</p>
             </NavLink>
           </div>

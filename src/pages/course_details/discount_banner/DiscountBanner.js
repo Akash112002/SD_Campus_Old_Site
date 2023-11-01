@@ -1,5 +1,6 @@
 import React from "react";
 import "./DiscountBanner.css";
+import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
 const DiscountBanner = () => {
   return (
@@ -16,7 +17,8 @@ const DiscountBanner = () => {
           </h2>
         </div>
         <div className="discount_right">
-          <button className="buy_now">Buy Now</button>
+          {/* <button className="buy_now">Buy Now</button> */}
+          <CheckoutPopup />
         </div>
       </div>
     </>
