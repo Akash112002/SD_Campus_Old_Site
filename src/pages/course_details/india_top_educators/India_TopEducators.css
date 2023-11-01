@@ -4,7 +4,7 @@
 }
 
 .india_topeducators_wrapper > h1 {
-  font-size: 1.6rem;
+  font-size: 1.8rem;
   font-weight: 600;
   text-align: center;
 }
@@ -14,9 +14,25 @@
   display: flex;
   gap: 1.5rem;
   flex-wrap: wrap;
-  justify-content: center;
+  align-items: center;
+}
+.india_top_educators_img {
+  position: relative;
+}
+.india_top_educators_img > img {
+  width: 17rem;
 }
 
-.india_top_educators > img {
-  width: 15rem;
+.india_top_educators_img > .play_btn {
+  width: 4rem;
+  position: absolute;
+  z-index: 100;
+  top: 2.5rem;
+  left: 6rem;
+}
+
+@media (max-width: 768px) {
+  .india_top_educators {
+    justify-content: center;
+  }
 }

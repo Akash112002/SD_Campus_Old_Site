@@ -1,6 +1,30 @@
 import React from "react";
 import "./India_TopEducators.css";
 import poster from "../../../assets/exams.png";
+import playicon from "../../../assets/playicon.png";
+
+const top_educators_courses = [
+  {
+    poster: poster,
+    playBtn: playicon,
+  },
+  {
+    poster: poster,
+    playBtn: playicon,
+  },
+  {
+    poster: poster,
+    playBtn: playicon,
+  },
+  {
+    poster: poster,
+    playBtn: playicon,
+  },
+  {
+    poster: poster,
+    playBtn: playicon,
+  },
+];
 
 const India_TopEducators = () => {
   return (
@@ -11,11 +35,12 @@ const India_TopEducators = () => {
           from
         </h1>
         <div className="india_top_educators">
-          <img src={poster} alt="poster" />
-          <img src={poster} alt="poster" />
-          <img src={poster} alt="poster" />
-          <img src={poster} alt="poster" />
-          <img src={poster} alt="poster" />
+          {top_educators_courses.map((item, index) => (
+            <div className="india_top_educators_img" key={index}>
+              <img src={item.poster} alt="poster" />
+              <img src={item.playBtn} alt="playbutton" className="play_btn" />
+            </div>
+          ))}
         </div>
       </div>
     </>
