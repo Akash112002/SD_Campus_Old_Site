@@ -12,7 +12,7 @@ const BookCounselling = () => {
           <p>Enter your mobile number and recieve a call from our expert</p>
           <div className="book_call">
             <div className="call_input_box">
-              +91 <input type="text" placeholder="Mobile No." />
+              +91 <input type="number" placeholder="Mobile No." />
             </div>
 
             <button>Book a Free Call</button>

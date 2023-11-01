@@ -128,6 +128,7 @@
 
   .download_course_btn {
     flex-direction: row;
+    align-items: flex-start;
   }
 }
 

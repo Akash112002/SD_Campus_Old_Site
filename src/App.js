@@ -11,36 +11,29 @@ import OTP from "./pages/auth/otp/OTP";
 import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
-import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
+// import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 
 const App = () => {
-  const [fromLogin, setFromLogin] = useState(false)
-  const l = window.location.pathname
-
-
-
+  const [fromLogin, setFromLogin] = useState(false);
+  const l = window.location.pathname;
 
   return (
     <>
       <div style={{ width: "100%" }}>
-
-
         <Routes>
-
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
-          <Route exact path="/testseries_details" element={<TestSeriesDetails />} />
+          {/* <Route exact path="/testseries_details" element={<TestSeriesDetails />} /> */}
           <Route exact path="/courses" element={<Courses />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses_details" element={<CourseDetails />} />
         </Routes>
-
       </div>
     </>
   );
