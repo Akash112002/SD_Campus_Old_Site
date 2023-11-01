@@ -84,6 +84,19 @@
   cursor: pointer;
 }
 
+@media (max-width: 768px) {
+  .learning_junction_container {
+    width: 100%;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+
+    overflow-x: auto;
+  }
+}
+
 @media (max-width: 550px) {
   .heading {
     width: 100%;
