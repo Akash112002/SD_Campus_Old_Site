@@ -2,6 +2,7 @@ import React from "react";
 import "./TopCourses.css";
 import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
+import { NavLink } from "react-router-dom";
 
 const TopCourses = () => {
   const top_courses_names = [
@@ -30,7 +31,6 @@ const TopCourses = () => {
     {
       title: "SSC GD",
     },
- 
   ];
 
   const top_courses = [
@@ -40,6 +40,7 @@ const TopCourses = () => {
       language: "Hinglish",
       img: poster,
       alt: "poster",
+      path: "/courses_details",
     },
     {
       course_name: "SSC Super Pack",
@@ -90,23 +91,25 @@ const TopCourses = () => {
             <p key={index}>{item.title}</p>
           ))}
         </div>
-        <div className="courses_and_materials">
-          {top_courses.map((item, index) => (
-            <div className="card" key={index}>
-              <span>
-                <LuRadio /> LIVE CLASS
-              </span>
-              <div className="poster">
-                <img src={item.img} alt="poster" />
+        <NavLink to="/courses_details">
+          <div className="courses_and_materials">
+            {top_courses.map((item, index) => (
+              <div className="card" key={index}>
+                <span>
+                  <LuRadio /> LIVE CLASS
+                </span>
+                <div className="poster">
+                  <img src={item.img} alt="poster" />
+                </div>
+                <div className="description">
+                  <h1>{item.course_name}</h1>
+                  <p>{item.counts}</p>
+                  <p>{item.language}</p>
+                </div>
               </div>
-              <div className="description">
-                <h1>{item.course_name}</h1>
-                <p>{item.counts}</p>
-                <p>{item.language}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        </NavLink>
         <button className="explore_course_btn">Explore Courses</button>
       </div>
     </>

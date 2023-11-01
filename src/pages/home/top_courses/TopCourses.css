@@ -5,6 +5,10 @@
   gap: 2rem;
 }
 
+.top_courses_wrapper > a {
+  text-decoration: none;
+}
+
 .top_courses_wrapper > h1 {
   font-size: 1.8rem;
   font-weight: 600;
