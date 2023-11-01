@@ -1,12 +1,14 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './NewTestSeriesCard.css'
 import testseriesdemoimg from '../../../assets/testseries/newtestseries.png'
 import language from '../../../assets/testseries/language.png'
 import { Typography } from '@mui/material'
 
-const NewTestSeriesCard = () => {
+const NewTestSeriesCard = ({ size }) => {
+
+
     return (
-        <div className='new_testseries_card_parent'>
+        <div className='new_testseries_card_parent' style={{ translate: `${size}px 0px`, transition: 'all 1s' }}>
 
             <div className='new_testseries_card_img'>
                 <img src={testseriesdemoimg} alt='testseries' />

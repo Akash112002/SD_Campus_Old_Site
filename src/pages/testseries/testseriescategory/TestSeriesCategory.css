@@ -114,6 +114,7 @@
 
         grid-template-columns: auto auto auto;
         margin-left: 0px !important;
+        row-gap: 30px;
     }
 
     .exam_box_testSeries {
@@ -130,6 +131,10 @@
 
         flex: 1;
 
+    }
+
+    #exam_box {
+        width: 100%;
     }
 }
 
@@ -163,5 +168,6 @@
 
     #exam_box {
         width: 250px !important;
+        height: 100%;
     }
 }

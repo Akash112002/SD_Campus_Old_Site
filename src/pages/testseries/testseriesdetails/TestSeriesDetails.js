@@ -7,10 +7,14 @@ import courseBanner from "../../../assets/coursebanner.png";
 import sscicon from "../../../assets/sscicon.png";
 import delhipoliceicon from "../../../assets/delhipoliceicon.png";
 import TestSeriesDetailsScrollCards from './components/TestSeriesDetailsScrollCards'
+import OverviewUpdates from './overviewupdates/OverviewUpdates'
+import Navbar from '../../../components/Navbar/Navbar'
+import Footer from '../../../components/Footer/Footer'
 
 const TestSeriesDetails = () => {
     return (
         <div>
+            <Navbar />
             <div className="courses">
                 <Wrapper>
                     <div className="courses_wrapper">
@@ -65,12 +69,17 @@ const TestSeriesDetails = () => {
                 </Wrapper>
 
             </div>
+            <section className="">
+                <Wrapper>
+                    <OverviewUpdates />
+                </Wrapper>
+            </section>
             <section className="popular_exams">
                 <Wrapper>
                     <TestSeriesDetailsScrollCards />
                 </Wrapper>
             </section>
-
+            <Footer />
         </div>
     )
 }

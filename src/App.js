@@ -11,6 +11,7 @@ import OTP from "./pages/auth/otp/OTP";
 import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
+import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 
 const App = () => {
@@ -27,7 +28,7 @@ const App = () => {
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
-          {/* <Route exact path="/testseries_details" element={<TestSeriesDetails />} /> */}
+          <Route exact path="/testseries_details" element={<TestSeriesDetails />} />
           <Route exact path="/courses" element={<Courses />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
