@@ -59,17 +59,17 @@ const PopularExams = ({ title }) => {
   return (
     <>
       <div className="popular_exams_wrapper">
-        <h1>Popular <span style={{ color: ' rgba(150, 3, 242, 0.75)' }}>{title}</span></h1>
+        <h1>Popular Exams</h1>
         <div className="popular_exam_box">
           {popular_exams.map((item, index) => (
             <div className="exam_box" key={index}>
-              <img src={item.img} alt="" />
-              <h1 >{item.exam_name}</h1>
+              <img src={item.img} alt="poster" />
+              <h1>{item.exam_name}</h1>
               <div className="test_count">
                 <span style={{ fontWeight: "500" }}>{item.tests}</span> |{" "}
                 <span className="primary_color">1 Free Tests</span>
               </div>
-              {/* <span className="border"></span> */}
+
               <div className="tests">
                 <p>{item.chapter_test}</p>
                 <p>{item.sectional_test}</p>
@@ -80,7 +80,7 @@ const PopularExams = ({ title }) => {
             </div>
           ))}
         </div>
-        <button className="explore_exam">Explore  {title}</button>
+        <button className="explore_exam">Explore {title}</button>
       </div>
     </>
   );
