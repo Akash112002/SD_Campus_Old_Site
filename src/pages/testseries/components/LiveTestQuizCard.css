@@ -199,9 +199,11 @@
     .live_test_quiz_card_container {
 
 
-        width: 300px !important;
+        /* width: 320px !important; */
+        width: 100%;
+        /* margin-top: 10px ; */
         /* font-size: 10px !important; */
-        margin-left: -20px;
+        /* margin-left: -20px; */
     }
 
 

@@ -67,17 +67,57 @@
     display: grid;
     grid-template-columns: auto auto auto auto;
     column-gap: 20px;
-    row-gap: 20px;
+    row-gap: 30px;
     align-items: center;
     justify-content: center;
+}
+
+.exam_box_testSeries {
+    box-sizing: border-box;
+    border: 2px solid #eee;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* padding: 1.5rem; */
+    height: 290px;
+    /* width: 100%; */
+    width: 250px;
+    gap: 0.5rem;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    cursor: pointer;
+
+}
+
+.exam_box_testSeries>img {
+    object-fit: cover;
+    width: 100%;
+    /* margin-top: 1rem; */
+}
+
+.exam_box_testSeries>h1 {
+    word-break: break-all;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+    padding: 0px 20px;
+
 }
 
 @media (max-width: 800px) {
 
     .testseries_category_card_container {
 
-        grid-template-columns: auto auto;
+        grid-template-columns: auto auto auto;
+        margin-left: 0px !important;
+    }
 
+    .exam_box_testSeries {
+        width: 100% !important;
     }
 
     .sidebar_testseries_category {
@@ -98,8 +138,18 @@
 
     .testseries_category_card_container {
 
-        grid-template-columns: auto;
-        margin-left: -20px !important;
+        grid-template-columns: auto auto;
+        /* margin-left: -20px !important; */
+        justify-content: center;
+        align-items: center;
+        overflow-x: scroll;
+        padding-left: 200px;
+
+    }
+
+    .testseries_category_title {
+
+        font-size: 18px !important;
 
     }
 
@@ -109,5 +159,9 @@
 
         flex: 1;
 
+    }
+
+    #exam_box {
+        width: 250px !important;
     }
 }

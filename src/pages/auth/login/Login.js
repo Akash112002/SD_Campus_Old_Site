@@ -41,14 +41,14 @@ const Login = () => {
                             type='email'
                             endAdornment={
                                 <InputAdornment position="end">
-                                    <IconButton
+                                    {/* <IconButton
                                     // aria-label="toggle password visibility"
                                     // onClick={handleClickShowPassword}
                                     // onMouseDown={handleMouseDownPassword}
                                     // edge="end"
                                     >
                                         {showPassword ? <VisibilityOff /> : <Visibility />}
-                                    </IconButton>
+                                    </IconButton> */}
                                 </InputAdornment>
                             }
                             label="Email"

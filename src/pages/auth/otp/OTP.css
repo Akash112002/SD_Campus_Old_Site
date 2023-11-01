@@ -56,13 +56,13 @@
 }
 
 .otp_right_button {
-    margin-top: 20px;
-    color: #FFF;
-    width: 400px;
-    height: 50px;
-    flex-shrink: 0;
-    border-radius: 50px;
-    background: var(--Primary--Color, rgba(150, 3, 242, 0.75));
+    margin-top: 20px !important;
+    color: #FFF !important;
+    width: 400px !important;
+    height: 50px !important;
+    flex-shrink: 0 !important;
+    border-radius: 50px !important;
+    background: var(--Primary--Color, rgba(150, 3, 242, 0.75)) !important;
 }
 
 .otp_right_sign_in_with {
@@ -101,4 +101,64 @@
     font-style: normal;
     font-weight: 700;
     line-height: normal;
+}
+
+
+@media (max-width:400px) {
+    .otp_left {
+        display: none;
+    }
+
+    .otp_right {
+        align-items: center;
+        justify-content: center;
+        height: 99vh;
+    }
+
+    .otp_right_img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .otp_right_img>img {
+        height: 80% !important;
+        width: 80% !important;
+    }
+
+    .otp_right_input_container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .otp_input {
+        width: 10% !important;
+        height: 40px !important;
+    }
+
+    .otp_right_button {
+        width: 100% !important;
+    }
+
+    .otp_forgetPassword {
+        font-size: 14px;
+    }
+
+
+    .otp_right_sign_in_with {
+        font-size: 14px;
+    }
+
+
+
+    .otp_right_register {
+        font-size: 14px;
+    }
+
+    .otp_right_register span {
+        font-size: 14px;
+    }
+
+
 }

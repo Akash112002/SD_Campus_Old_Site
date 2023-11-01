@@ -12,10 +12,13 @@ import CoursesDescription from "./courses_description/CoursesDescription";
 import BookCounselling from "./book_counselling/BookCounselling";
 import SimilarCourses from "./similar_courses/SimilarCourses";
 import India_TopEducators from "./india_top_educators/India_TopEducators";
+import Navbar from "../../components/Navbar/Navbar";
+import Footer from "../../components/Footer/Footer";
 
 const CourseDetails = () => {
   return (
     <>
+      <Navbar />
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_header">
@@ -99,6 +102,7 @@ const CourseDetails = () => {
           <India_TopEducators />
         </Wrapper>
       </div>
+      <Footer />
     </>
   );
 };

@@ -8,7 +8,7 @@ import gift from "../../assets/gift.png";
 import { HiMenu } from "react-icons/hi";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 
-const Navbar = ({ display, setFromLogin, fromLogin }) => {
+const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
   const menuOptions = [
     { title: "Courses", path: "/courses" },
@@ -17,12 +17,13 @@ const Navbar = ({ display, setFromLogin, fromLogin }) => {
     { title: "Currrent Affair", path: "/currentAffair" },
     { title: "More", path: "/menu", icon: ArrowDropDownIcon },
   ];
-  useEffect(() => {
-    if (window.location.pathname !== "/login") setFromLogin(false);
-  }, [fromLogin]);
+  // useEffect(() => {
+  //   if (window.location.pathname !== '/login') setFromLogin(false)
+
+  // }, [fromLogin])
   return (
     <>
-      <nav style={{ display: display ? "none" : "" }}>
+      <nav >
         <div className="left_section">
           <div className="logo">
             <img src={logo} alt="logo"></img>
@@ -56,13 +57,8 @@ const Navbar = ({ display, setFromLogin, fromLogin }) => {
           <div className="gift">
             <img src={gift} alt="" />
           </div>
-          <div
-            className="login_signup"
-            onClick={() => {
-              setFromLogin(true);
-            }}
-          >
-            <NavLink className="login_link" to="/login">
+          <div className="login_signup" >
+            < NavLink className='login_link' to='/login' >
               <p>Login / Signup</p>
             </NavLink>
           </div>
