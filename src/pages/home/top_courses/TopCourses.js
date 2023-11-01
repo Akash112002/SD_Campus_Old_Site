@@ -31,6 +31,18 @@ const TopCourses = () => {
     {
       title: "SSC GD",
     },
+    {
+      title: "AE & JE - Civil",
+    },
+    {
+      title: "SSC CGL",
+    },
+    {
+      title: "AE & JE - Civil",
+    },
+    {
+      title: "SSC CGL",
+    },
   ];
 
   const top_courses = [
@@ -86,6 +98,7 @@ const TopCourses = () => {
           Top <span className="primary_color">Courses</span> and Complete{" "}
           <span className="primary_color">Study Material</span> Included
         </h1>
+
         <div className="courses_names">
           {top_courses_names.map((item, index) => (
             <p key={index}>{item.title}</p>
@@ -110,7 +123,7 @@ const TopCourses = () => {
             ))}
           </div>
         </NavLink>
-        <button className="explore_course_btn">Explore Courses</button>
+        {/* <button className="explore_course_btn">Explore Courses</button> */}
       </div>
     </>
   );
