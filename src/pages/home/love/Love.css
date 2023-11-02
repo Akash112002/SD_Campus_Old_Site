@@ -1,5 +1,5 @@
 .love_wrapper {
-  height: 55vh;
+  height: 60vh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -47,10 +47,14 @@
   font-weight: 600;
 }
 
-@media (max-width: 950px) {
+@media (max-width: 1200px) {
   .counts_box {
     height: 100px;
     width: 250px;
+  }
+
+  .love_wrapper {
+    margin-bottom: 3rem;
   }
 
   .counts_box > h1 {
@@ -69,21 +73,21 @@
 
 @media (max-width: 768px) {
   .counts_box {
-    height: 100px;
-    width: 240px;
+    height: 80px;
+    width: 200px;
   }
 
   .counts_box > h1 {
-    font-size: 2rem;
+    font-size: 1.5rem;
   }
 
   .counts_box > p {
-    font-size: 1.1rem;
+    font-size: 0.9rem;
     font-weight: 600;
   }
 
   .counts_container {
-    gap: 1.5rem;
+    gap: 1rem;
   }
 }
 
@@ -123,20 +127,20 @@
 
 @media (max-width: 360px) {
   .love_wrapper > h1 {
-    font-size: 1.6rem;
+    font-size: 1.3rem;
   }
   .counts_box {
-    height: 65px;
-    width: 145px;
+    height: 60px;
+    width: 130px;
     gap: 0.3rem;
   }
 
   .counts_box > h1 {
-    font-size: 1.3rem;
+    font-size: 1.2rem;
   }
 
   .counts_box > p {
-    font-size: 0.9rem;
+    font-size: 0.7rem;
     font-weight: 600;
   }
 

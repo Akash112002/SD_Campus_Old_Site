@@ -118,12 +118,11 @@
     align-items: center;
     justify-content: flex-start;
     gap: 1rem;
-    overflow-x: auto;
+    overflow-x: scroll;
     white-space: nowrap;
   }
 
   .exam_box > h1 {
-    grid-template-columns: auto auto;
     width: 100%;
   }
 
@@ -137,7 +136,7 @@
   }
 
   .popular_exams_wrapper > h1 {
-    margin-top: 3rem;
+    margin-top: 8rem;
   }
 
   .language {
@@ -146,13 +145,14 @@
 }
 
 @media (max-width: 400px) {
-  .popular_exams_wrapper {
-    margin-top: -60px;
+  .popular_exam_box {
+    height: 60vh;
   }
 
   .popular_exams_wrapper > h1 {
     font-size: 20px;
     margin-bottom: 0 !important;
+    margin-top: 4rem;
   }
 
   .tests {
@@ -160,7 +160,6 @@
   }
 
   .exam_box > img {
-    margin-top: 1rem;
     width: 90%;
   }
 }

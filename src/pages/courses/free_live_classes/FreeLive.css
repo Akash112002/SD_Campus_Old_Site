@@ -134,7 +134,7 @@
 }
 
 .live_class_buttons {
-  margin-top: 1.7rem;
+  margin-top: 1.5rem;
   display: flex;
   justify-content: space-around;
 }
@@ -168,6 +168,50 @@
 @media (max-width: 768px) {
   .free_live_wrapper > h1 {
     gap: 0.5rem;
-    font-size: 1.6rem;
+    font-size: 1.5rem;
+  }
+
+  .free_live {
+    height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    flex-wrap: nowrap;
+  }
+}
+
+@media (max-width: 500px) {
+  .free_live_wrapper > h1 {
+    gap: 0.5rem;
+    font-size: 1.4rem;
+  }
+  .free_live_class_box > .free_live_name {
+    font-size: 0.8rem;
+  }
+
+  .free2 {
+    font-size: 11px;
+  }
+
+  .live_class_left_side > h1 {
+    font-size: 1.1rem;
+  }
+
+  .live_class_buttons > button {
+    font-size: 0.7rem;
+    padding: 10px 15px;
+  }
+
+  .free_live_class_box {
+    height: 230px;
+    width: 320px;
+  }
+
+  .live_class_buttons {
+    margin-top: 1rem;
   }
 }

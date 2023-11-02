@@ -1,7 +1,7 @@
 .dropdown-button {
   display: flex;
   align-items: center;
-  height: 6vh;
+  height: 7vh;
   background: transparent;
   border: 1px solid var(--secondaryColor);
   padding: 10px 15px;

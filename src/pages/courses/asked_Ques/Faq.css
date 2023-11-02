@@ -2,23 +2,19 @@
   margin-top: 3rem;
 }
 
-
-.FAQ_wrapper>h1 {
+.FAQ_wrapper > h1 {
   font-size: 1.8rem;
   font-weight: 600;
 }
 
-@media (max-width: 550px) {
-  .FAQ_wrapper>h1 {
-    font-size: 1.6rem;
+@media (max-width: 768px) {
+  .FAQ_wrapper > h1 {
+    font-size: 1.5rem;
   }
 }
 
-
-@media (max-width: 400px) {
-  .FAQ_wrapper>h1 {
-    font-size: 25px;
-
+@media (max-width: 500px) {
+  .FAQ_wrapper > h1 {
+    font-size: 22px;
   }
-
 }
