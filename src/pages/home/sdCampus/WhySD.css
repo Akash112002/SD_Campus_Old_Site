@@ -9,6 +9,14 @@
 .left_side {
   width: 60%;
   position: relative;
+  /* overflow: ; */
+}
+
+.frame_cont {
+  width: 600px !important;
+  height: 350px !important;
+  border-radius: 30px;
+  overflow: hidden;
 }
 
 .float_device {
@@ -24,7 +32,7 @@
   left: 1.5rem;
 }
 
-.left_side > img {
+.left_side>img {
   width: 85%;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -44,11 +52,11 @@
   margin-top: -1rem;
 }
 
-.sd_detail > h1 {
+.sd_detail>h1 {
   font-weight: 600;
 }
 
-.sd_detail > p {
+.sd_detail>p {
   font-size: 18px;
   font-weight: 600;
   line-height: 2rem;
@@ -61,7 +69,7 @@
   gap: 1rem;
 }
 
-.points > p {
+.points>p {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -69,14 +77,20 @@
   font-weight: 500;
 }
 
+#frame {
+  width: 100% !important;
+  height: 100% !important;
+}
+
 @media (max-width: 990px) {
-  .sd_detail > p {
+  .sd_detail>p {
     font-size: 15px;
   }
 
-  .points > p {
+  .points>p {
     font-size: 14px;
   }
+
   .float_device {
     top: 5rem;
     left: -3rem;
@@ -94,7 +108,8 @@
     display: flex;
     flex-direction: column-reverse;
   }
-  .left_side > img {
+
+  .left_side>img {
     width: 100%;
     border-radius: 10px;
     -webkit-border-radius: 10px;

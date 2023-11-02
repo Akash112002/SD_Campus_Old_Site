@@ -5,6 +5,9 @@ import upperquote from "../../../assets/upperquote.png";
 import lowerquote from "../../../assets/lowerquote.png";
 
 const Testimonial = () => {
+
+
+  const a = [1, 2, 3, 4, 5, 6, 7, 8]
   return (
     <>
       <div className="testimonial_wrapper">
@@ -15,64 +18,30 @@ const Testimonial = () => {
         <h1>
           What They <span className="primary_color">Say?</span>
         </h1>
-        <div className="testimonial_box_wrapper">
-          <div className="testimonial_box">
-            <p className="testimonial_description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin .
-            </p>
-            <p className="student_name">Student Name</p>
-            <p className="bio">Bio</p>
-            <div className="stars">
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+        <div className="testimmonial_card_conatiner">
+          {a.map(() => <div className="testimonial_box_wrapper">
+            <div className="testimonial_box">
+              <p className="testimonial_description">
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
+                consectetur adipiscing elit. Scelerisque duis ultrices
+                sollicitudin .
+              </p>
+              <p className="student_name">Student Name</p>
+              <p className="bio">Bio</p>
+              <div className="stars">
+                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+              </div>
+              <img src={upperquote} alt="quote" className="upper_quote" />
+              <img src={lowerquote} alt="quote" className="lower_quote" />
             </div>
-            <img src={upperquote} alt="quote" className="upper_quote" />
-            <img src={lowerquote} alt="quote" className="lower_quote" />
-          </div>
-          <div className="testimonial_box">
-            <p className="testimonial_description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin .
-            </p>
-            <p className="student_name">Student Name</p>
-            <p className="bio">Bio</p>
-            <div className="stars">
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-            </div>
-            <img src={upperquote} alt="quote" className="upper_quote" />
-            <img src={lowerquote} alt="quote" className="lower_quote" />
-          </div>
-          <div className="testimonial_box">
-            <p className="testimonial_description">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-              Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
-              consectetur adipiscing elit. Scelerisque duis ultrices
-              sollicitudin .
-            </p>
-            <p className="student_name">Student Name</p>
-            <p className="bio">Bio</p>
-            <div className="stars">
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-              <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-            </div>
-            <img src={upperquote} alt="quote" className="upper_quote" />
-            <img src={lowerquote} alt="quote" className="lower_quote" />
-          </div>
+
+
+          </div>)}
         </div>
       </div>
     </>

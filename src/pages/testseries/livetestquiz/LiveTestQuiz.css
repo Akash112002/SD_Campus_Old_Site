@@ -30,12 +30,13 @@
     justify-content: center;
     align-items: center;
     flex-shrink: 0;
-    color: white;
+    /* color: white; */
+    color: black;
     font-size: 12px;
     font-weight: 600;
     border-radius: 60px;
-    background: var(--Primary--Color, rgba(150, 3, 242, 0.75));
-    color: #FFF;
+    /* background: var(--Primary--Color, rgba(150, 3, 242, 0.75)); */
+    /* color: #FFF; */
 
     text-align: center;
     font-family: Segoe UI;
@@ -46,9 +47,23 @@
     /* 160% */
     text-transform: capitalize;
     margin-top: 20px;
+    border: 0.5px solid black;
 }
 
-@media (max-width: 800px) {
+
+.chip_title_container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+}
+
+@media (max-width: 868px) {
+    .chip_title_container {
+        flex-direction: column;
+        justify-content: flex-start;
+    }
 
     .live_testseries_card_container {
 
@@ -57,7 +72,9 @@
     }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 467px) {
+
+
     .live_testseries_title {
         color: #000;
 

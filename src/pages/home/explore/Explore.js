@@ -11,10 +11,8 @@ import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
 const Explore = () => {
   const [size, setSize] = useState(0);
-  const handleClick = (to) => {
-    if (to == "forward") setSize(size - 350) ;
-    else setSize(size + 350);
-  };
+  const [count, setCount] = useState(6);
+
 
   const explore_courses = [
     {
@@ -65,6 +63,18 @@ const Explore = () => {
       alt: "teaching",
     },
   ];
+
+  console.log(count)
+  const handleClick = (to) => {
+    if (to == 'forward' && count <= explore_courses?.length) {
+      setSize(size - 200);
+      setCount(count + 1)
+    }
+    else if (to == 'backward' && count > 6) {
+      setSize(size + 200);
+      setCount(count - 1)
+    }
+  };
   return (
     <>
       <div className="explore_wrapper" style={{ position: "relative" }}>
@@ -74,14 +84,14 @@ const Explore = () => {
         <div>
           <ArrowCircleLeftIcon
             fontSize="large"
-            onClick={() => handleClick("forward")}
+            onClick={() => handleClick("backward")}
             className="explore_left_icon"
           />
           <div className="explore_courses_wrapper">
             <div className="explore_courses_container">
               {explore_courses.map((item, index) => (
                 <>
-                  <div className="explore_box" key={index}>
+                  <div className="explore_box" key={index} style={{ translate: `${size}px 0px`, transition: 'all 1s' }}>
                     <img src={item.img} alt="common" />
                     <p>{item.title}</p>
                   </div>
@@ -92,7 +102,7 @@ const Explore = () => {
           <ArrowCircleRightIcon
             fontSize="large"
             className="explore_right_icon"
-            onClick={() => handleClick("backward")}
+            onClick={() => handleClick("forward")}
           />
         </div>
       </div>
