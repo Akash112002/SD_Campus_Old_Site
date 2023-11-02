@@ -1,12 +1,13 @@
 .stepper {
-  border: 2px solid #eee;
-  padding: 12px 18px;
+  border: 2px solid #d9d9d9;
+  padding: 14px 18px;
   border-radius: 6px;
   -webkit-border-radius: 6px;
   -moz-border-radius: 6px;
   -ms-border-radius: 6px;
   -o-border-radius: 6px;
   font-weight: 600;
+  margin-top: -0.8rem;
 }
 
 .steps {
