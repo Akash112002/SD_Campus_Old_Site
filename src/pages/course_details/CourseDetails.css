@@ -103,6 +103,10 @@
     font-size: 1.6rem;
   }
 
+  .course_details_wrapper {
+    height: 85vh;
+  }
+
   .download_course_btn {
     gap: 3rem;
   }
@@ -140,7 +144,7 @@
   }
 
   .course_details_wrapper {
-    height: 40vh;
+    height: 90vh;
   }
   .course_details_leftside {
     margin-top: 1rem;

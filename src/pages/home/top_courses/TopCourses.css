@@ -107,6 +107,8 @@
 .description > h1 {
   font-size: 16px;
   font-weight: 700;
+  white-space: wrap;
+
   color: #000;
 }
 
@@ -136,7 +138,7 @@
 
 @media (max-width: 840px) {
   .courses_and_materials {
-    height: 15vh;
+    height: 35vh;
     display: flex;
     align-items: center;
     justify-content: flex-start;
@@ -150,7 +152,7 @@
 @media (max-width: 550px) {
   .courses_and_materials {
     padding: 0px 10px;
-    height: 30vh;
+    height: 50vh;
   }
 
   .card {

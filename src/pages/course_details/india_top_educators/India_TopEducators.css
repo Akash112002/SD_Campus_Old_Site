@@ -1,6 +1,7 @@
 .india_topeducators_wrapper {
   margin-top: 5rem;
   width: 100%;
+  margin-bottom: 3rem;
 }
 
 .india_topeducators_wrapper > h1 {
@@ -33,6 +34,13 @@
 
 @media (max-width: 768px) {
   .india_top_educators {
-    justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    overflow-x: scroll;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 }

@@ -13,3 +13,21 @@
   -o-border-radius: 5px;
   cursor: pointer;
 }
+
+.buy_now {
+  display: flex;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .checkout_wrapper > button {
+    padding: 0.6rem 5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .checkout_wrapper > button {
+    padding: 0.5rem 3.5rem;
+    font-size: 11px;
+  }
+}

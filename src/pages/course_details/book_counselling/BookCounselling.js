@@ -20,6 +20,7 @@ const BookCounselling = () => {
               <span className="or_contact">Or Contact</span>
               <span
                 style={{ display: "flex", gap: "7px", alignItems: "center" }}
+                className="phone_number"
               >
                 <FiPhoneCall style={{ fontSize: "15px" }} />
                 1800 203 0577
