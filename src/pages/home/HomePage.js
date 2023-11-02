@@ -53,11 +53,11 @@ const HomePage = () => {
           <Love />
         </Wrapper>
       </section>
-      {/* <section className="testimonials_section">
+      <section className="testimonials_section">
         <Wrapper>
           <Testimonial />
         </Wrapper>
-      </section> */}
+      </section>
       <section className="refer_section">
         <Wrapper>
           <Refer />

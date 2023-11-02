@@ -102,12 +102,11 @@ const Courses = () => {
           <Refer />
         </Wrapper>
       </div>
-
-      {/* <div className="testimonials_section">
+ <div className="testimonials_section">
         <Wrapper>
           <Testimonial />
         </Wrapper>
-      </div> */}
+      </div> 
 
       <div className="FAQ_Section">
         <Wrapper>
