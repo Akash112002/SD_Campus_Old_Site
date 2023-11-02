@@ -30,6 +30,11 @@
     /* 112% */
 }
 
+.newtest_title_arrow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
 
 
 

@@ -7,27 +7,39 @@ import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
 
 const NewTestSeries = () => {
     const [size, setSize] = useState(0)
+    const [count, setCount] = useState(3)
+    let test_series = [1, 2, 3, 4, 5]
+    // let count = 3
     const handleClick = (to) => {
 
-        if (to == 'forward')
-            setSize(size - 350)
-        else setSize(size + 350)
+        if (to == 'forward' && count <= test_series?.length) {
+            setSize(size - 350);
+            setCount(count + 1)
+        }
+        else if (to == 'backward' && count > 3) {
+            setSize(size + 350);
+            setCount(count - 1)
+        }
 
     }
+    console.log(count)
     return (
         <div className='new_testseries_parent'>
             <Stack direction='column' mt={5} >
-
-                <Typography className='new_testseries_title' sx={{ fontSize: '30px', fontWeight: '600' }}>New Test Series <span style={{ color: ' rgba(150, 3, 242, 0.75)' }}>for you</span></Typography>
+                <div className='newtest_title_arrow'>
+                    <Typography className='new_testseries_title' sx={{ fontSize: '30px', fontWeight: '600' }}>New Test Series <span style={{ color: ' rgba(150, 3, 242, 0.75)' }}>for you</span></Typography>
+                    <div style={{
+                        display: 'flex', gap: '20px'
+                    }}  >
+                        <KeyboardArrowLeftIcon fontSize="large" sx={{ border: '1px solid black', borderRadius: '50%' }} className='left_icon' onClick={() => handleClick('backward')} />
+                        <KeyboardArrowRightIcon fontSize="large" sx={{ border: '1px solid black', borderRadius: '50%', zIndex: 100 }} className='right_icon' onClick={() => handleClick('forward')} />
+                    </div>
+                </div>
                 <div className='new_testseries_card_container' style={{ display: 'flex', alignItems: 'center' }}>
-                    <KeyboardArrowRightIcon fontSize="large" sx={{ position: 'absolute', right: '20px', border: '1px solid black', borderRadius: '50%', "&:hover": 'back' }} className='right_icon' onClick={() => handleClick('forward')} />
-                    <NewTestSeriesCard size={size} />
-                    <NewTestSeriesCard size={size} />
-                    <NewTestSeriesCard size={size} />
-                    <NewTestSeriesCard size={size} />
-                    <NewTestSeriesCard size={size} />
 
-                    <KeyboardArrowLeftIcon fontSize="large" sx={{ position: 'absolute', left: '20px', border: '1px solid black', borderRadius: '50%' }} className='left_icon' onClick={() => handleClick('backward')} />
+                    {test_series.map((item, index) => <NewTestSeriesCard key={index} size={size} />)}
+
+
                 </div>
 
 

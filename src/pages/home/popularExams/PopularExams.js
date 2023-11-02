@@ -59,7 +59,7 @@ const PopularExams = ({ title }) => {
   return (
     <>
       <div className="popular_exams_wrapper">
-        <h1>Popular Exams</h1>
+        <h1>Popular {title ? title : 'Exams'}</h1>
         <div className="popular_exam_box">
           {popular_exams.map((item, index) => (
             <div className="exam_box" key={index}>
@@ -80,8 +80,8 @@ const PopularExams = ({ title }) => {
             </div>
           ))}
         </div>
-        <button className="explore_exam">Explore {title}</button>
-      </div>
+        {title !== 'Test Series' && < button className="explore_exam">Explore {title}</button>}
+      </div >
     </>
   );
 };

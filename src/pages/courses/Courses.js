@@ -25,7 +25,7 @@ const Courses = () => {
   return (
     <>
       <Navbar />
-      <div className="courses">
+      <div className="courses" style={{ marginTop: '30px' }}>
         <Wrapper>
           <div className="courses_wrapper">
             <div className="courses_left_side">
