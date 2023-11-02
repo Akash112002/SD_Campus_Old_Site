@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import "./TestSeriesCategory.css"
 import { Stack, Typography } from '@mui/material'
 import "../../home/popularExams/PopularExam.css";
@@ -6,7 +6,11 @@ import exams from "../../../assets/exams.png";
 
 
 
-const TestSeriesCategory = () => {
+
+
+const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
+
+    const [category, setCategory] = useState('All Exams')
 
     const popular_exams = [
         {
@@ -104,8 +108,12 @@ const TestSeriesCategory = () => {
         },
     ];
 
+    useEffect(() => {
+        getAllTestSeries(category)
+    }, [category])
 
 
+    console.log(testSeries)
     return (
         <div className='testseries_category_parent'>
 
@@ -116,20 +124,60 @@ const TestSeriesCategory = () => {
                     <div className='sidebar_testseries_category'>
                         <ul>
                             <li style={{
-                                background: 'rgba(150, 3, 242, 0.75)',
-                                boxShadow: '0px 12px 24px 0px rgba(4, 31, 113, 0.20)',
-                                color: 'white'
-                            }}>  All Exams   </li>
-                            <li>  SSC Exams   </li>
-                            <li>  Banking Exams   </li>
-                            <li>  Civil Services Exams   </li>
-                            <li>  Railway Exams   </li>
-                            <li>  Defence Exams   </li>
-                            <li>  State Govt Exams   </li>
-                            <li>  Police Exams   </li>
-                            <li>  Insurance Exams   </li>
-                            <li>  Nursing Exams   </li>
-                            <li>  Other Govt. Exams   </li>
+                                background: category == 'All Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'All Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'All Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('All Exams')}>  All Exams   </li>
+                            <li style={{
+                                background: category == 'SSC Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'SSC Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'SSC Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('SSC Exams')}>  SSC Exams   </li>
+                            <li style={{
+                                background: category == 'Banking Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Banking Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Banking Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Banking Exams')}>  Banking Exams   </li>
+                            <li style={{
+                                background: category == 'Civil Services Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Civil Services Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Civil Services Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Civil Services Exams')}>  Civil Services Exams   </li>
+                            <li style={{
+                                background: category == 'Railway Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Railway Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Railway Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Railway Exams')}>  Railway Exams   </li>
+                            <li style={{
+                                background: category == 'Defence Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Defence Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Defence Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Defence Exams')}>  Defence Exams   </li>
+                            <li style={{
+                                background: category == 'State Govt Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'State Govt Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'State Govt Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('State Govt Exams')}>  State Govt Exams   </li>
+                            <li style={{
+                                background: category == 'Police Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Police Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Police Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Police Exams')}>  Police Exams   </li>
+                            <li style={{
+                                background: category == 'Insurance Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Insurance Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Insurance Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Insurance Exams')}>  Insurance Exams   </li>
+                            <li style={{
+                                background: category == 'Nursing Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Nursing Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Nursing Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Nursing Exams')}>  Nursing Exams   </li>
+                            <li style={{
+                                background: category == 'Othe Govt Exams' ? 'rgba(150, 3, 242, 0.75)' : '',
+                                boxShadow: category == 'Othe Govt Exams' ? '0px 12px 24px 0px rgba(4, 31, 113, 0.20)' : '',
+                                color: category == 'Othe Govt Exams' ? 'white' : ''
+                            }} onClick={() => setCategory('Other Govt. Exams')}>  Other Govt. Exams   </li>
 
 
 
@@ -138,24 +186,25 @@ const TestSeriesCategory = () => {
 
                     </div>
                     <div className='testseries_category_card_container'>
-                        {popular_exams.map((item, index) => (
-                            <div className="exam_box" id='exam_box' key={index}>
-                                <img src={item.img} alt="" style={{ marginTop: '10px' }} />
-                                <h1>{item.exam_name}</h1>
+                        {testSeries?.data?.length > 0 ? testSeries?.data?.map((item, index) => (
+                            <div className="exam_box" id='exam_box' key={index} style={{ height: testSeries?.data?.length > 3 ? '100%' : '270px' }}>
+                                <img src={exams} alt="" style={{ marginTop: '10px' }} />
+                                <h1>{item.name}</h1>
                                 <div className="test_count">
-                                    <span style={{ fontWeight: "500" }}>{item.tests}</span> |{" "}
+                                    <span style={{ fontWeight: "500" }}>216 Total Tests
+                                    </span> |{" "}
                                     <span className="primary_color">1 Free Tests</span>
                                 </div>
                                 {/* <span className="border"></span> */}
                                 <div className="tests">
-                                    <p>{item.chapter_test}</p>
-                                    <p>{item.sectional_test}</p>
-                                    <p>{item.full_test}</p>
-                                    <p className="more_test">{item.more_test}</p>
+                                    <p>45 Chapter Test</p>
+                                    <p>45 Sectional Test</p>
+                                    <p>45 Full Test</p>
+                                    <p className="more_test">45 More Test</p>
                                 </div>
-                                <p className="language">{item.language}</p>
+                                <p className="language">{item.language == 'en' ? 'English' : item?.language == 'hi' ? 'Hindi' : 'English & Hindi'}</p>
                             </div>
-                        ))}
+                        )) : <p style={{ width: '100%' }}>No Result</p>}
                     </div>
 
 

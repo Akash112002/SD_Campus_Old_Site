@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./CourseDetails.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import FreeLive from "../courses/free_live_classes/FreeLive";
@@ -14,8 +14,18 @@ import SimilarCourses from "./similar_courses/SimilarCourses";
 import India_TopEducators from "./india_top_educators/India_TopEducators";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import { CoursesData } from "../../context/courses/Courses";
+import { useParams } from "react-router-dom";
 
 const CourseDetails = () => {
+
+
+  const { getBatchDetailsById, course } = useContext(CoursesData);
+  const { Id } = useParams()
+  useEffect(() => {
+    getBatchDetailsById(Id)
+  }, [])
+
   return (
     <>
       <Navbar />

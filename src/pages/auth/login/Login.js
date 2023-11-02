@@ -15,6 +15,7 @@ import TextField from '@mui/material/TextField';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import GoogleIcon from '@mui/icons-material/Google';
+import { Link } from 'react-router-dom';
 const Login = () => {
 
     const [showPassword, setShowPassword] = React.useState(false);
@@ -78,7 +79,7 @@ const Login = () => {
                     </FormControl>
                 </div>
                 <p className='login_forgetPassword'>
-                    Forget Password
+                    {/* <Link to  Forget Password */}
                 </p>
                 <div className='login_right_button_cont'>
                     <Button className='login_right_button'>Login</Button>

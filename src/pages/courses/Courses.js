@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Courses.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import courseBanner from "../../assets/coursebanner.png";
@@ -20,8 +20,19 @@ import Faq from "./asked_Ques/Faq";
 import ExamPrepration from "./start_exam_prepration/ExamPrepration";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import { CoursesData } from "../../context/courses/Courses";
 
 const Courses = () => {
+
+
+  const { getCourses, courses } = useContext(CoursesData)
+
+
+  useEffect(() => {
+    getCourses()
+  }, [])
+
+
   return (
     <>
       <Navbar />
@@ -81,7 +92,7 @@ const Courses = () => {
 
       <div className="top_courses">
         <Wrapper>
-          <TopCourses />
+          <TopCourses courses={courses} />
         </Wrapper>
       </div>
 

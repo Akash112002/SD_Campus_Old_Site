@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import Navbar from "./components/Navbar/Navbar";
 import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import Footer from "./components/Footer/Footer";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
+
 import Login from "./pages/auth/login/Login";
 import { ClosedCaptionDisabledOutlined } from "@mui/icons-material";
 import OTP from "./pages/auth/otp/OTP";
@@ -12,8 +13,10 @@ import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
 import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
+import { User } from "./context/courses/Courses";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
-
+// import { CoursesContext } from './context/courses/Courses'
+// const CoursesContext = React.createContext()
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
@@ -33,7 +36,7 @@ const App = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
           <Route path="/courses" element={<Courses />} />
-          <Route path="/courses_details" element={<CourseDetails />} />
+          <Route path="/courses_details/:Id" element={<CourseDetails />} />
         </Routes>
       </div>
     </>

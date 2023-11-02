@@ -73,6 +73,19 @@
     overflow: scroll;
 }
 
+.testseries_category_card_container::-webkit-scrollbar {
+    width: 0.1rem;
+}
+
+.testseries_category_card_container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.testseries_category_card_container::-webkit-scrollbar-thumb {
+    background: transparent;
+}
+
+
 .exam_box_testSeries {
     box-sizing: border-box;
     border: 2px solid #eee;

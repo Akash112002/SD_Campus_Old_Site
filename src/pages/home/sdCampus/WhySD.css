@@ -82,7 +82,27 @@
   height: 100% !important;
 }
 
+@media (max-width: 1120px) {
+  .frame_cont {
+    width: 500px !important;
+  }
+
+  #frame {
+    width: 500px !important;
+  }
+}
+
 @media (max-width: 990px) {
+  .frame_cont {
+    width: 450px !important;
+    height: 300px !important;
+  }
+
+  #frame {
+    width: 450px !important;
+    height: 300px !important;
+  }
+
   .sd_detail>p {
     font-size: 15px;
   }
@@ -104,9 +124,31 @@
 }
 
 @media (max-width: 768px) {
+  .frame_cont {
+    margin-top: 50px;
+    width: 100% !important;
+    /* height: 100% !important; */
+  }
+
+  #frame {
+    width: 100% !important;
+    /* height: 100% !important; */
+  }
+
+  .float_device {
+    /* display: none; */
+    height: 300px !important;
+  }
+
+  .phone {
+    height: 200px !important;
+    /* display: none; */
+  }
+
   .why_sd_wrapper {
     display: flex;
     flex-direction: column-reverse;
+    margin-bottom: 40px;
   }
 
   .left_side>img {

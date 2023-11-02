@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./HomePage.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Explore from "./explore/Explore";
@@ -13,8 +13,11 @@ import Refer from "./refer/Refer";
 import LearningJunction from "./learningJunction/LearningJunction";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
+// import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
+
+
   return (
     <>
       <Navbar />

@@ -1,13 +1,23 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Testimonial.css";
 import StarOutlinedIcon from "@mui/icons-material/StarOutlined";
 import upperquote from "../../../assets/upperquote.png";
 import lowerquote from "../../../assets/lowerquote.png";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const Testimonial = () => {
 
 
   const a = [1, 2, 3, 4, 5, 6, 7, 8]
+
+
+  const { getAllTestimonal, testimonial } = useContext(CoursesData)
+
+
+  useEffect(() => {
+    getAllTestimonal()
+  }, [])
+
   return (
     <>
       <div className="testimonial_wrapper">
@@ -19,16 +29,13 @@ const Testimonial = () => {
           What They <span className="primary_color">Say?</span>
         </h1>
         <div className="testimmonial_card_conatiner">
-          {a.map(() => <div className="testimonial_box_wrapper">
+          {testimonial?.data?.map((item, index) => <div key={index} className="testimonial_box_wrapper">
             <div className="testimonial_box">
               <p className="testimonial_description">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Scelerisque duis ultrices sollicitudin.Lorem ipsum dolor sit amet,
-                consectetur adipiscing elit. Scelerisque duis ultrices
-                sollicitudin .
+                {item?.message}
               </p>
-              <p className="student_name">Student Name</p>
-              <p className="bio">Bio</p>
+              <p className="student_name">{item?.studentName}</p>
+              <p className="bio">{item?.rank}-{item?.exam}</p>
               <div className="stars">
                 <StarOutlinedIcon style={{ color: "#FCA120 " }} />
                 <StarOutlinedIcon style={{ color: "#FCA120 " }} />

@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext, useEffect } from 'react'
 import './TestSeries.css'
 import '../home/HomePage.css'
 import Banner from '../home/banner/Banner'
@@ -23,10 +23,19 @@ import {
 import { FiTrendingUp } from "react-icons/fi";
 import Navbar from '../../components/Navbar/Navbar'
 import Footer from '../../components/Footer/Footer'
+import { CoursesData } from '../../context/courses/Courses'
 
 
 const TestSeries = () => {
 
+    const { getAllTestSeries, testSeries } = useContext(CoursesData)
+
+
+    useEffect(() => {
+        getAllTestSeries()
+    }, [])
+
+    console.log(testSeries)
     return (
         <>
             <Navbar />
@@ -91,7 +100,7 @@ const TestSeries = () => {
                 </section>
                 <section className="test_series_category">
                     <Wrapper>
-                        <TestSeriesCategory />
+                        <TestSeriesCategory testSeries={testSeries} getAllTestSeries={getAllTestSeries} />
                     </Wrapper>
                 </section>
                 <section className="popular_exams">
