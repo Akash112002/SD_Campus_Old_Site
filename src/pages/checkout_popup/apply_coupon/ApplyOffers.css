@@ -1,0 +1,63 @@
+.applyoffer_wrapper {
+  width: 100%;
+  display: flex;
+  margin-top: 1.5rem;
+  justify-content: space-between;
+}
+
+/* .applyoffer_left_side {
+  width: 50%;
+}
+
+.applyoffer_right_side {
+  width: 50%;
+} */
+
+.applyoffer_left_side,
+.applyoffer_right_side {
+  border: 2px solid #eee;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  padding: 8px;
+}
+
+.coupon_code {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 5px 0px;
+}
+
+.coupon_code > h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.coupon_code > P {
+  font-size: 14px;
+  color: #e3bdfc;
+  font-weight: bold;
+}
+
+.applyoffer_left_side > h3 {
+  margin-top: 0.8rem;
+}
+
+.coupons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.coupon_card {
+  box-shadow: 2px 2px 6px 1px rgba(0, 0, 0, 0.1);
+}
+
+.coupon_upper,
+.coupon_lower {
+  display: flex;
+  justify-content: space-between;
+}
