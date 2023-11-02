@@ -34,6 +34,13 @@
 
 @media (max-width: 768px) {
   .india_top_educators {
-    justify-content: center;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    overflow-x: scroll;
+    flex-wrap: nowrap;
+    white-space: nowrap;
   }
 }
