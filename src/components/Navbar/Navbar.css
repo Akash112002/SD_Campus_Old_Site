@@ -1,9 +1,9 @@
 nav {
   display: flex;
   width: 100%;
-  height: 10.5vh;
+  height: 12vh;
   align-items: center;
-  justify-content: space-between;
+  justify-content: space-around;
   background: #fff;
   position: fixed;
   top: 0;
@@ -61,14 +61,14 @@ nav ul li a:not(.active):hover {
 
 .right_section {
   display: flex;
-  gap: 1.2rem;
+  gap: 0.9rem;
   align-items: center;
 }
 .nav_store {
   display: flex;
   align-items: center;
-  gap: 0.3rem;
-  color: var(--primaryColor);
+  gap: 0.2rem;
+  color: var(--secondaryColor);
   font-weight: 600;
   cursor: pointer;
 }
@@ -92,11 +92,12 @@ nav ul li a:not(.active):hover {
 }
 
 .gift {
+  display: none;
   width: 50px;
   height: 50px;
   border: 1px solid #d5d5d5;
   border-radius: 50%;
-  display: flex;
+  /* display: flex; */
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -120,12 +121,13 @@ nav ul li a:not(.active):hover {
   -o-border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
-  color: var(--primaryColor);
+  color: var(--secondaryColor);
   margin: auto;
 }
 
 .login_signup > p {
   font-size: 15px;
+  color: var(--secondaryColor);
 }
 
 .hamburger {
@@ -139,7 +141,7 @@ nav ul li a:not(.active):hover {
 }
 
 .hamburger > img {
-  width: 2rem;
+  width: 2.2rem;
   margin-top: 5px;
 }
 .login_link {
@@ -148,20 +150,23 @@ nav ul li a:not(.active):hover {
 
 /* ------------- styling for responsivness-------------  */
 
-@media (max-width: 1225px) {
+@media (max-width: 1230px) {
   nav .title {
     font-size: 0.8rem;
   }
+  nav {
+    height: 13vh;
+  }
 
   .login_signup {
-    height: 5.2vh;
-    padding: 18px 10px;
+    height: 8vh;
+    padding: 0px 12px;
   }
 }
 
-@media (max-width: 995px) {
+@media (max-width: 885px) {
   nav .title {
-    font-size: 0.6rem;
+    font-size: 0.7rem;
   }
 
   .login_signup > p {
@@ -169,27 +174,8 @@ nav ul li a:not(.active):hover {
   }
 
   .login_signup {
-    height: 4.5vh;
-    padding: 10px 5px;
-  }
-
-  .logo img {
-    width: 3.2rem;
-  }
-}
-
-@media (max-width: 885px) {
-  nav .title {
-    font-size: 0.8rem;
-  }
-
-  .login_signup > p {
-    font-size: 12px;
-  }
-
-  .login_signup {
-    height: 5vh;
-    padding: 10px 10px;
+    height: 4vh;
+    padding: 0px 10px;
   }
 
   nav {
@@ -203,17 +189,53 @@ nav ul li a:not(.active):hover {
   .gift {
     display: none;
   }
+
+  .logo > img {
+    width: 3rem;
+  }
+
+  .search {
+    width: 40px;
+    height: 40px;
+  }
+
+  .login_signup {
+    height: 7vh;
+    padding: 0px 12px;
+  }
+
+  .login_signup > a > p {
+    font-size: 13px;
+  }
+  /* 
+  .gift {
+    display: none;
+    width: 50px;
+    height: 50px;
+    border: 1px solid #d5d5d5;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .gift > img {
+    width: 2rem;
+  } */
 }
 
-@media (max-width: 768px) {
+@media (max-width: 800px) {
   nav ul {
     display: none;
     flex-direction: column;
     background-color: #333;
     position: absolute;
     top: 4rem;
+    left: -1px;
     width: 100%;
-    height: 30vh;
+    height: 50vh;
     background: #fff;
   }
 
@@ -233,17 +255,18 @@ nav ul li a:not(.active):hover {
 
   .logo img {
     width: 3rem;
+    margin-left: 2.4rem;
+  }
+
+  .gift {
+    display: flex;
+    height: 40px;
+    width: 40px;
   }
 
   nav {
-    justify-content: space-around;
-    height: 8vh;
+    justify-content: space-between;
     padding: 0 3rem;
-  }
-
-  .login_signup {
-    height: 5vh;
-    padding: 10px 10px;
   }
 
   .hamburger {
@@ -255,26 +278,46 @@ nav ul li a:not(.active):hover {
   }
 
   .hamburger {
-    top: 1.5rem;
+    top: 1.2rem;
     left: 2rem;
   }
 }
 
 @media (max-width: 550px) {
+  nav {
+    height: 10vh;
+  }
   .gift,
   .search {
     display: none;
   }
 
   .logo > img {
-    width: 2.5rem;
+    width: 2.3rem;
   }
 
   .hamburger {
-    top: 1.2rem;
+    top: 0.8rem;
     left: 1.3rem;
   }
 
+  .hamburger > img {
+    width: 1.8rem;
+  }
+  nav ul {
+    top: 4rem;
+    left: -1px;
+    width: 100%;
+  }
+
+  .logo > img {
+    margin-left: 1rem;
+  }
+
+  .login_signup {
+    height: 6.5vh;
+    padding: 10px 10px;
+  }
   .right_section > .login_signup {
     margin-left: 3rem;
   }

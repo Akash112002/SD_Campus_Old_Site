@@ -98,10 +98,3 @@ const CheckoutPopup = () => {
 
 export default CheckoutPopup;
 
-// gift -> store
-// explore scrollable
-// top courses keys left align
-// top course heading black and bold
-// india top educator slide
-// why sd campus attach video in it with yellow and purple dot
-// popular exams color and box alignment fix

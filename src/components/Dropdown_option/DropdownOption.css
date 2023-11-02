@@ -54,3 +54,10 @@
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
+@media (max-width: 1230px) {
+  .dropdown-button {
+    height: 8vh;
+    padding: 0px 12px;
+  }
+}
