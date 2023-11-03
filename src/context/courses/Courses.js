@@ -1,20 +1,5 @@
 import { Category } from '@mui/icons-material';
 import axios from 'axios';
-// import React, { useState } from 'react';
-
-// export const CoursesContext = React.createContext();
-
-// const CoursesProvider = ({ children }) => {
-
-
-
-
-//     return (
-//         <CoursesContext.Provider value={contextData}>
-//             {children}
-//         </CoursesContext.Provider>
-//     );
-// };
 
 
 import { createContext, useState } from "react";
