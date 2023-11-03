@@ -67,6 +67,7 @@
   gap: 0.8rem;
   margin-top: 1rem;
   margin-bottom: 2.2rem;
+  /* overflow: scroll; */
 }
 
 .coupon_card {
@@ -208,4 +209,24 @@
 
 .apply_coupon_btn {
   cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .applyoffer_wrapper {
+    flex-direction: column;
+  }
+
+  .applyoffer_left_side {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .applyoffer_wrapper {
+    flex-direction: column;
+  }
+
+  .applyoffer_left_side {
+    width: 100%;
+  }
 }

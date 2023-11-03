@@ -41,6 +41,20 @@ const ApplyCoupon = () => {
                   10-12-2023
                 </p>
               </span>
+            </div>
+            <div className="coupon_card">
+              <span className="coupon_upper">
+                <p className="coupon_code">XYZU</p>
+                <p className="apply_coupon_btn">Apply</p>
+              </span>
+              <p style={{ border: "1px dashed #999999" }}></p>
+              <span className="coupon_lower">
+                <p className="coupon_discount">Flat ₹50 OFF</p>
+                <p className="coupon_expiry">
+                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
+                  10-12-2023
+                </p>
+              </span>
             </div> */}
             <div className="coupon_card">
               <span className="coupon_upper">
@@ -59,7 +73,7 @@ const ApplyCoupon = () => {
           </div>
         </div>
         <div className="applyoffer_right_side">
-          <h3>Oder Details</h3>
+          <h3>Order Details</h3>
 
           <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
           <div className="order_detail">
@@ -79,7 +93,7 @@ const ApplyCoupon = () => {
                 </p>
               </span>
             </div>
-            <p style={{ border: "1px solid #eeee" }}></p>
+            <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
             <div className="payable_amount">
               <h3>Payable Amount</h3>
               <div className="subtotal">

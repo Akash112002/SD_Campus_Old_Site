@@ -11,7 +11,8 @@
 }
 
 .continue_button,
-.next_button {
+.next_button,
+.backtooffers {
   border: none;
   outline: none;
   margin-left: 1.5rem;
@@ -25,4 +26,64 @@
   -ms-border-radius: 50px;
   -o-border-radius: 50px;
   cursor: pointer;
+}
+
+.steps_label {
+  font-weight: bold;
+}
+
+.css-1u4zpwo-MuiSvgIcon-root-MuiStepIcon-root.Mui-active,
+.css-1u4zpwo-MuiSvgIcon-root-MuiStepIcon-root.Mui-completed {
+  color: var(--secondaryColor) !important;
+}
+
+.css-1u4zpwo-MuiSvgIcon-root-MuiStepIcon-root {
+  height: 1.5rem !important;
+}
+
+.step_completed {
+  color: "red " !important;
+}
+
+/* .MuiStepper-root{
+  position: fixed;
+  top:0;
+  left: 0;
+} */
+
+@media (max-width: 768px) {
+  .continue_button,
+  .next_button {
+    margin-left: 1.2rem;
+    padding: 0.5rem 2.5rem;
+  }
+}
+
+@media (max-width: 620px) {
+  .continue_button,
+  .next_button {
+    padding: 0.5rem 2rem;
+  }
+
+  .stepper {
+    padding: 8px 12px;
+  }
+
+  .steps {
+    font-size: 11px !important;
+  }
+
+  .steps_label {
+    font-weight: 600;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .continue_button,
+  .next_button {
+    margin-left: 1rem;
+    padding: 0.3rem 1.7rem;
+    font-size: 12px;
+  }
 }

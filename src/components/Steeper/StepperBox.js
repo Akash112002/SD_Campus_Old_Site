@@ -7,9 +7,9 @@ import StepButton from "@mui/material/StepButton";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import ApplyCoupon from "../../pages/checkout_popup/apply_coupon/ApplyOffers";
-import FillDetails from "../../pages/checkout_popup/fill_details/FillDetails";
+import Payment from "../../pages/checkout_popup/payments/Payment";
 
-const steps = ["Apply Offers", "Fill Details", "Payments"];
+const steps = ["Apply Offers", "Payments"];
 
 const StepperBox = () => {
   const [activeStep, setActiveStep] = React.useState(0);
@@ -66,8 +66,12 @@ const StepperBox = () => {
         <Stepper nonLinear activeStep={activeStep} className="stepper">
           {steps.map((label, index) => (
             <Step key={label} completed={completed[index]} className="steps">
-              <StepButton color="inherit" onClick={handleStep(index)}>
-                <span style={{ fontWeight: "700" }}>{label}</span>
+              <StepButton
+                color="inherit"
+                onClick={handleStep(index)}
+                className="steps"
+              >
+                <span className="steps_label">{label}</span>
               </StepButton>
             </Step>
           ))}
@@ -80,39 +84,37 @@ const StepperBox = () => {
               </Typography>
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
                 <Box sx={{ flex: "1 1 auto" }} />
-                <Button onClick={handleReset}>Reset</Button>
+                <button onClick={handleReset} className="backtooffers">
+                  Back To Offers
+                </button>
               </Box>
             </React.Fragment>
           ) : (
             <React.Fragment>
               {activeStep === 0 && <ApplyCoupon />}
-              {activeStep === 1 && <FillDetails />}
+              {activeStep === 1 && <Payment />}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-                <Button
-                  color="inherit"
-                  disabled={activeStep === 0}
-                  onClick={handleBack}
-                  sx={{ mr: 1 }}
-                >
-                  Back
-                </Button>
                 <Box sx={{ flex: "1 1 auto" }} />
-                <button
+                {/* <button
                   onClick={handleNext}
                   sx={{ mr: 1 }}
                   className="next_button"
                 >
                   Next
-                </button>
+                </button> */}
                 {activeStep !== steps.length &&
                   (completed[activeStep] ? (
-                    <Typography
-                      variant="caption"
-                      sx={{ display: "inline-block" }}
+                    <p
+                      sx={{
+                        display: "flex",
+                        justifyContent: "flex-start",
+                        color: "red",
+                      }}
+                      className="step_completed"
                     >
                       Step {activeStep + 1} already completed
-                    </Typography>
+                    </p>
                   ) : (
                     <button
                       onClick={handleComplete}
@@ -120,7 +122,7 @@ const StepperBox = () => {
                     >
                       {completedSteps() === totalSteps() - 1
                         ? "Finish"
-                        : "Continue"}
+                        : "Make Payment"}
                     </button>
                   ))}
               </Box>
