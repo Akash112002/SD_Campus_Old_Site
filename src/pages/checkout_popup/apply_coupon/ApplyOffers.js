@@ -9,7 +9,7 @@ const ApplyCoupon = () => {
         <div className="applyoffer_left_side">
           <div className="coupon_code">
             <input type="text" placeholder="Enter Coupon Code" />
-            <p>APPLY</p>
+            <p style={{ cursor: "pointer" }}>APPLY</p>
           </div>
           <p style={{ border: "1px solid #eeee" }}></p>
           <h3>Available Offers</h3>
@@ -60,12 +60,13 @@ const ApplyCoupon = () => {
         </div>
         <div className="applyoffer_right_side">
           <h3>Oder Details</h3>
-          <p style={{ border: "1px solid #eeee" }}></p>
+
+          <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
           <div className="order_detail">
             <div className="course_details_info">
               <img src={poster} alt="poster" />
               <span className="order_description">
-                <p>Delhi Police Constable Recruitment 2023</p>
+                <p>SSC Foundation Mastery 2023</p>
                 <p className="validity">(Validity 12 Months)</p>
                 <p className="payable_price">
                   ₹2450 only{" "}

@@ -10,5 +10,19 @@
   margin-top: -0.8rem;
 }
 
-.steps {
+.continue_button,
+.next_button {
+  border: none;
+  outline: none;
+  margin-left: 1.5rem;
+  background: var(--secondaryColor);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.6rem 3rem;
+  border-radius: 50px;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+  cursor: pointer;
 }

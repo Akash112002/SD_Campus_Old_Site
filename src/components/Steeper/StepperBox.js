@@ -98,9 +98,13 @@ const StepperBox = () => {
                   Back
                 </Button>
                 <Box sx={{ flex: "1 1 auto" }} />
-                <Button onClick={handleNext} sx={{ mr: 1 }}>
+                <button
+                  onClick={handleNext}
+                  sx={{ mr: 1 }}
+                  className="next_button"
+                >
                   Next
-                </Button>
+                </button>
                 {activeStep !== steps.length &&
                   (completed[activeStep] ? (
                     <Typography
@@ -110,11 +114,14 @@ const StepperBox = () => {
                       Step {activeStep + 1} already completed
                     </Typography>
                   ) : (
-                    <Button onClick={handleComplete}>
+                    <button
+                      onClick={handleComplete}
+                      className="continue_button"
+                    >
                       {completedSteps() === totalSteps() - 1
                         ? "Finish"
                         : "Continue"}
-                    </Button>
+                    </button>
                   ))}
               </Box>
             </React.Fragment>
