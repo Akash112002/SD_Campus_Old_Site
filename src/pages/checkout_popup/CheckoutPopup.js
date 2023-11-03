@@ -21,17 +21,7 @@ function SimpleDialog(props) {
   return (
     <Dialog onClose={handleClose} open={open} className="checkout_wrapper">
       <div className="dialogbox_header">
-        {" "}
-        <h2
-          style={{
-            textAlign: "center",
-            fontWeight: "700",
-            fontSize: "20px",
-            padding: "15px",
-          }}
-        >
-          Checkout
-        </h2>
+        <h2 className="checkout_title">Checkout</h2>
         <CloseIcon onClick={onClickClose} className="close_btn" />
       </div>
 
