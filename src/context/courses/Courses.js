@@ -25,6 +25,8 @@ export const CoursesDataContext = ({ children }) => {
     const [test, setAllTest] = useState();
     const [category, setAllCategory] = useState();
     const [subCategory, setAllSubCategory] = useState();
+    const [freeTestSeries, setFreeTestSeries] = useState();
+    const [latestTestSeries, setLatestTestSeries] = useState();
 
     const getCourses = async () => {
         const token = localStorage.getItem("token");
@@ -114,7 +116,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllQuiz`,
                 config
             )
             .then((res) => {
@@ -133,7 +135,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTest`,
                 config
             )
             .then((res) => {
@@ -152,7 +154,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllCategory`,
                 config
             )
             .then((res) => {
@@ -171,11 +173,68 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllSubCategory`,
                 config
             )
             .then((res) => {
                 setAllSubCategory(res?.data);
+            })
+            .catch((e) => console.log(e));
+    }
+    const getFreeTestSeries = async (stream) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getFreeTestSeries`,
+                config
+            )
+            .then((res) => {
+                setFreeTestSeries(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getAllFreeTest = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllFreeTest`,
+                config
+            )
+            .then((res) => {
+                setLatestTestSeries(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getLatestTestSeries = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLatestTestSeries`,
+                config
+            )
+            .then((res) => {
+                setLatestTestSeries(res?.data);
             })
             .catch((e) => console.log(e));
     };
@@ -188,6 +247,9 @@ export const CoursesDataContext = ({ children }) => {
         getAllTest: getAllTest,
         getAllSubCategory: getAllSubCategory,
         getAllCategory: getAllCategory,
+        getFreeTestSeries: getFreeTestSeries,
+        getLatestTestSeries: getLatestTestSeries,
+        getAllFreeTest: getAllFreeTest,
         testSeries: testSeries,
         courses: courses,
         course: course,
@@ -196,6 +258,8 @@ export const CoursesDataContext = ({ children }) => {
         quiz: quiz,
         category: category,
         subCategory: subCategory,
+        freeTestSeries: freeTestSeries,
+        latestTestSeries: latestTestSeries,
     };
 
     // const msg = 'hello'
