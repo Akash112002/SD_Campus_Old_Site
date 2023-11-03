@@ -122,3 +122,44 @@
     font-size: 0.8rem;
   }
 }
+
+@media (max-width: 450px) {
+  .discount_left > h1 {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  .discount_left > h2 {
+    gap: 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  .old_price {
+    font-size: 0.8rem !important;
+  }
+
+  .saved_amount {
+    font-size: 0.7rem !important;
+  }
+
+  .discount_left > h2 {
+    gap: 0.5rem;
+  }
+
+  .discount_right > button {
+    padding: 0.5rem 1.2rem;
+    font-size: 8px !important;
+  }
+
+  .discount_right {
+    width: 25%;
+  }
+
+  .old_price {
+    font-size: 0.8rem;
+  }
+
+  .saved_amount {
+    font-size: 0.8rem;
+  }
+}
