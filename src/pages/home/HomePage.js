@@ -13,11 +13,17 @@ import Refer from "./refer/Refer";
 import LearningJunction from "./learningJunction/LearningJunction";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
+import { CoursesData } from "../../context/courses/Courses";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
 
+  const { getCourses, courses } = useContext(CoursesData)
 
+
+  useEffect(() => {
+    getCourses()
+  }, [])
   return (
     <>
       <Navbar />
@@ -33,7 +39,7 @@ const HomePage = () => {
 
       <section className="top_courses">
         <Wrapper>
-          <TopCourses />
+          <TopCourses courses={courses} />
         </Wrapper>
       </section>
       <section className="top_educators">
