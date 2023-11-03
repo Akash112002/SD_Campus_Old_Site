@@ -21,6 +21,8 @@ const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
 
+  console.log(process.env);
+
   return (
     <>
       <div style={{ width: "100%" }}>
@@ -31,7 +33,11 @@ const App = () => {
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
-          <Route exact path="/testseries_details" element={<TestSeriesDetails />} />
+          <Route
+            exact
+            path="/testseries_details"
+            element={<TestSeriesDetails />}
+          />
           <Route exact path="/courses" element={<Courses />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />

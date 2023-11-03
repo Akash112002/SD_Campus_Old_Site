@@ -19,6 +19,15 @@
   width: 100%;
 }
 
+.popup_wrapper {
+  padding: 20px;
+  height: 29rem;
+  width: 37rem;
+  overflow-x: hidden;
+}
+.checkout_wrapper {
+}
+
 @media (max-width: 768px) {
   .checkout_wrapper > button {
     padding: 0.6rem 5rem;

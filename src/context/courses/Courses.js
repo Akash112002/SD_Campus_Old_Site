@@ -1,12 +1,22 @@
-import { Category } from '@mui/icons-material';
-import axios from 'axios';
+import { Category } from "@mui/icons-material";
+import axios from "axios";
+// import React, { useState } from 'react';
 
+// export const CoursesContext = React.createContext();
+
+// const CoursesProvider = ({ children }) => {
+
+//     return (
+//         <CoursesContext.Provider value={contextData}>
+//             {children}
+//         </CoursesContext.Provider>
+//     );
+// };
 
 import { createContext, useState } from "react";
 
-export const CoursesData = createContext()
+export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
-
     const [courses, setCourses] = useState();
     const [course, setCourse] = useState();
     const [testSeries, setTestSeries] = useState();
@@ -15,7 +25,6 @@ export const CoursesDataContext = ({ children }) => {
     const [test, setAllTest] = useState();
     const [category, setAllCategory] = useState();
     const [subCategory, setAllSubCategory] = useState();
-
 
     const getCourses = async () => {
         const token = localStorage.getItem("token");
@@ -26,15 +35,17 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllBatchesDetails`, config
-        ).then(res => {
-            setCourses(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllBatchesDetails`,
+                config
+            )
+            .then((res) => {
+                setCourses(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getBatchDetailsById = async (Id) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -44,15 +55,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBatchDetailsById/${Id}`, config
-        ).then(res => {
-            setCourse(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBatchDetailsById/${Id}`,
+                config
+            )
+            .then((res) => {
+                setCourse(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllTestSeries = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -62,15 +74,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestSeries?stream=${stream}`, config
-        ).then(res => {
-            setTestSeries(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestSeries?stream=${stream}`,
+                config
+            )
+            .then((res) => {
+                setTestSeries(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllTestimonal = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -80,15 +93,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`, config
-        ).then(res => {
-            setTestimonial(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                config
+            )
+            .then((res) => {
+                setTestimonial(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllQuiz = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -98,15 +112,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`, config
-        ).then(res => {
-            setAllQuiz(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                config
+            )
+            .then((res) => {
+                setAllQuiz(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllTest = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -116,15 +131,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`, config
-        ).then(res => {
-            setAllTest(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                config
+            )
+            .then((res) => {
+                setAllTest(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllCategory = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -134,15 +150,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`, config
-        ).then(res => {
-            setAllCategory(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                config
+            )
+            .then((res) => {
+                setAllCategory(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getAllSubCategory = async (stream) => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -152,15 +169,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios.get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`, config
-        ).then(res => {
-            setAllSubCategory(res?.data)
-        }).catch((e) => console.log(e))
-
-
-
-    }
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllTestimonal`,
+                config
+            )
+            .then((res) => {
+                setAllSubCategory(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     let contextData = {
         getCourses: getCourses,
         getBatchDetailsById: getBatchDetailsById,
@@ -182,8 +200,6 @@ export const CoursesDataContext = ({ children }) => {
 
     // const msg = 'hello'
     return (
-        <CoursesData.Provider value={contextData}>
-            {children}
-        </CoursesData.Provider>
-    )
-}
+        <CoursesData.Provider value={contextData}>{children}</CoursesData.Provider>
+    );
+};

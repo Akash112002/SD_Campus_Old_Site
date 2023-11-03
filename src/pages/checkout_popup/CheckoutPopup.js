@@ -1,17 +1,9 @@
 import React from "react";
 import "./CheckoutPopup.css";
 import PropTypes from "prop-types";
-import Button from "@mui/material/Button";
-import Avatar from "@mui/material/Avatar";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemAvatar from "@mui/material/ListItemAvatar";
-import ListItemButton from "@mui/material/ListItemButton";
-import ListItemText from "@mui/material/ListItemText";
 import DialogTitle from "@mui/material/DialogTitle";
 import Dialog from "@mui/material/Dialog";
-import PersonIcon from "@mui/icons-material/Person";
-import { blue } from "@mui/material/colors";
+import StepperBox from "../../components/Steeper/StepperBox";
 
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
@@ -27,30 +19,22 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open}>
-      <DialogTitle style={{ textAlign: "center" }}>Checkout</DialogTitle>
-      <List sx={{ pt: 0 }}>
-        {emails.map((email) => (
-          <ListItem disableGutters key={email}>
-            <ListItemButton onClick={() => handleListItemClick(email)}>
-              <ListItemAvatar>
-                <Avatar sx={{ bgcolor: blue[100], color: blue[600] }}>
-                  <PersonIcon />
-                </Avatar>
-              </ListItemAvatar>
-              <ListItemText primary={email} />
-            </ListItemButton>
-          </ListItem>
-        ))}
-        <ListItem disableGutters>
-          <ListItemButton
-            autoFocus
-            onClick={() => handleListItemClick("addAccount")}
-          >
-            <ListItemText primary="Add account" />
-          </ListItemButton>
-        </ListItem>
-      </List>
+    <Dialog onClose={handleClose} open={open} className="checkout_wrapper">
+      <h2
+        style={{
+          textAlign: "center",
+          fontWeight: "700",
+
+          fontSize: "18px",
+          borderBottom: "2px solid  #eee",
+          padding: "15px",
+        }}
+      >
+        Checkout
+      </h2>
+      <div className="popup_wrapper">
+        <StepperBox />
+      </div>
     </Dialog>
   );
 }
