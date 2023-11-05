@@ -1,0 +1,10 @@
+.not_found_parent {
+    width: 800px;
+    height: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* background: red; */
+    font-size: 40px;
+    font-weight: 900;
+}

@@ -26,6 +26,8 @@ const CourseDetails = () => {
     getBatchDetailsById(Id)
   }, [])
 
+  // console.log(course)
+
   return (
     <>
       <Navbar />
@@ -39,18 +41,18 @@ const CourseDetails = () => {
                 </span>
                 <span className="detail_lang">English | Hindi</span>
               </p>
-              <h1>SSC Foundation Mastery - Live Course</h1>
+              <h1>{course?.data?.batchName}</h1>
               <p className="course_details_header_para">
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type and scrambled it to make a type specimen book{" "}
+
+
+                {course?.data?.description?.slice(0, 300)}{" "}
+                {course?.data?.description?.length > 30 ? "..." : ""}
                 <span style={{ color: "red", fontWeight: "600" }}>
                   See more
                 </span>
               </p>
               <p className="teacher_name">
-                By: XYZ <span className="primary_color">+ 3 more teachers</span>
+                By: {course?.data?.teachers[0]?.name} <span className="primary_color">+ 3 more teachers</span>
               </p>
               <div className="download_course_btn">
                 <p>Having any doubts about this course?</p>
@@ -61,7 +63,7 @@ const CourseDetails = () => {
               </div>
             </div>
             <div className="course_details_rightside">
-              <img src={coursedetailbanner} alt="detailbanner" />
+              <img src={course?.data?.banner} alt="detailbanner" style={{ objectFit: 'cover', width: '100%' }} />
             </div>
           </div>
         </Wrapper>
@@ -69,7 +71,7 @@ const CourseDetails = () => {
 
       <div className="discount_banner">
         <Wrapper>
-          <DiscountBanner />
+          <DiscountBanner course={course?.data} />
         </Wrapper>
       </div>
 
@@ -80,7 +82,7 @@ const CourseDetails = () => {
       </div>
       <div className="course_description">
         <Wrapper>
-          <CoursesDescription />
+          <CoursesDescription course={course?.data} />
         </Wrapper>
       </div>
       <div className="book_counselling">

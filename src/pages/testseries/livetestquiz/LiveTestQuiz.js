@@ -1,9 +1,20 @@
-import React from 'react';
+import React, { useContext, useEffect } from 'react';
 import "./LiveTestQuiz.css"
 import { Stack, Typography } from '@mui/material';
 import { LiveTestQuizCard } from '../components/LiveTestQuizCard';
+import { CoursesData } from '../../../context/courses/Courses';
 
 const LiveTestQuiz = () => {
+
+
+    const { getAllQuiz, quiz } = useContext(CoursesData)
+
+
+
+    useEffect(() => {
+        getAllQuiz()
+    }, [])
+    // console.log(quiz)
     return (
         <div className='live_testseries_parent'>
             <Stack direction='column' mt={5} >
@@ -17,12 +28,13 @@ const LiveTestQuiz = () => {
                     </div>
                 </div>
                 <div className='live_testseries_card_container'>
-                    <LiveTestQuizCard />
-                    <LiveTestQuizCard />
-                    <LiveTestQuizCard />
-                    <LiveTestQuizCard />
-                    <LiveTestQuizCard />
-                    <LiveTestQuizCard />
+
+                    {quiz?.data?.map((item, index) => {
+                        return <LiveTestQuizCard key={index} quiz={item} />
+                    })}
+
+
+
                 </div>
 
 

@@ -14,9 +14,9 @@ const Navbar = () => {
   const menuOptions = [
     { title: "Courses", path: "/courses" },
     { title: "Test Series", path: "/testseries" },
-    { title: "Prev. Papers", path: "/papers" },
-    { title: "Currrent Affair", path: "/currentAffair" },
-    { title: "More", path: "/menu", icon: ArrowDropDownIcon },
+    { title: "Prev. Papers", path: "/pyq" },
+    { title: "Currrent Affair", path: "/current_affair" },
+    { title: "More", path: "/more", icon: ArrowDropDownIcon },
   ];
   // useEffect(() => {
   //   if (window.location.pathname !== '/login') setFromLogin(false)

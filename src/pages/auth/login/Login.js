@@ -2,20 +2,19 @@ import React from 'react'
 import login_bg from '../../../assets/login/login_bg.png';
 import './Login.css'
 import { Button, Typography } from '@mui/material';
-import Box from '@mui/material/Box';
+
 import IconButton from '@mui/material/IconButton';
-import Input from '@mui/material/Input';
-import FilledInput from '@mui/material/FilledInput';
+// import Input from '@mui/material/Input';
+// import FilledInput from '@mui/material/FilledInput';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import InputLabel from '@mui/material/InputLabel';
 import InputAdornment from '@mui/material/InputAdornment';
-import FormHelperText from '@mui/material/FormHelperText';
+// import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from '@mui/material/FormControl';
-import TextField from '@mui/material/TextField';
+// import TextField from '@mui/material/TextField';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
-import GoogleIcon from '@mui/icons-material/Google';
-import { Link } from 'react-router-dom';
+import googleIcon from '../../../assets/googleIcon.png'
 const Login = () => {
 
     const [showPassword, setShowPassword] = React.useState(false);
@@ -93,8 +92,8 @@ const Login = () => {
 
                 </div>
                 <div className='login_right_google'>
-                    <GoogleIcon />
 
+                    <img src={googleIcon} alt='google' />
                 </div>
             </div>
         </div>

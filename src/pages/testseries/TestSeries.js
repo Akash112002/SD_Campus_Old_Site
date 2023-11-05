@@ -35,7 +35,7 @@ const TestSeries = () => {
         getAllTestSeries()
     }, [])
 
-    console.log(testSeries)
+    // console.log(testSeries)
     return (
         <>
             <Navbar />

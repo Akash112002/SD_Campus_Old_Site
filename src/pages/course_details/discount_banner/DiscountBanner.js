@@ -2,12 +2,12 @@ import React from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
-const DiscountBanner = () => {
+const DiscountBanner = ({ course }) => {
   return (
     <>
       <div className="discount_wrapper">
         <div className="discount_left">
-          <h1>SSC Foundation Mastery - Live Course</h1>
+          <h1>{course?.batchName}</h1>
           <h2>
             ₹1,499
             <span className="old_price">

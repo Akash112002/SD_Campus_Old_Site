@@ -1,9 +1,10 @@
-import React, { useState } from 'react'
+import React, { useContext, useEffect, useState } from 'react'
 import './NewTestSeries.css'
 import { Stack, Typography } from '@mui/material'
 import NewTestSeriesCard from '../components/NewTestSeriesCard'
 import KeyboardArrowRightIcon from '@mui/icons-material/KeyboardArrowRight';
 import KeyboardArrowLeftIcon from '@mui/icons-material/KeyboardArrowLeft';
+import { CoursesData } from '../../../context/courses/Courses';
 
 const NewTestSeries = () => {
     const [size, setSize] = useState(0)
@@ -12,7 +13,7 @@ const NewTestSeries = () => {
     // let count = 3
     const handleClick = (to) => {
 
-        if (to == 'forward' && count <= test_series?.length) {
+        if (to == 'forward' && count <= latestTestSeries?.data?.length) {
             setSize(size - 350);
             setCount(count + 1)
         }
@@ -22,7 +23,14 @@ const NewTestSeries = () => {
         }
 
     }
-    console.log(count)
+
+
+    const { getLatestTestSeries, latestTestSeries } = useContext(CoursesData)
+
+    useEffect(() => {
+        getLatestTestSeries()
+    }, [])
+    // console.log(latestTestSeries)
     return (
         <div className='new_testseries_parent'>
             <Stack direction='column' mt={5} >
@@ -37,7 +45,7 @@ const NewTestSeries = () => {
                 </div>
                 <div className='new_testseries_card_container' style={{ display: 'flex', alignItems: 'center' }}>
 
-                    {test_series.map((item, index) => <NewTestSeriesCard key={index} size={size} />)}
+                    {latestTestSeries?.data?.map((item, index) => <NewTestSeriesCard key={index} size={size} item={item} />)}
 
 
                 </div>

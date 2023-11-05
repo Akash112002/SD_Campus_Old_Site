@@ -14,6 +14,9 @@ import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
 import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 import { User } from "./context/courses/Courses";
+import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
+import More from "./pages/more/More";
+import CurrentAffair from "./pages/currentaffair/CurrentAffair";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -21,7 +24,7 @@ const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
 
-  console.log(process.env);
+  // console.log(process.env);
 
   return (
     <>
@@ -33,16 +36,16 @@ const App = () => {
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
-          <Route
-            exact
-            path="/testseries_details"
-            element={<TestSeriesDetails />}
-          />
+          <Route exact path="/testseries_details" element={<TestSeriesDetails />} />
           <Route exact path="/courses" element={<Courses />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses_details/:Id" element={<CourseDetails />} />
+          <Route path="/pyq" element={<PreviousYearPapers />} />
+          <Route path="/current_affair" element={<CurrentAffair />} />
+          <Route path="/more" element={<More />} />
+
         </Routes>
       </div>
     </>

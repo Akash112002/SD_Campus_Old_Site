@@ -3,7 +3,7 @@ import "./LiveTestQuizCard.css"
 import { Button, Typography } from '@mui/material'
 
 
-export const LiveTestQuizCard = () => {
+export const LiveTestQuizCard = ({ quiz }) => {
     return (
         <div className='live_test_quiz_card_container'>
 
@@ -15,12 +15,12 @@ export const LiveTestQuizCard = () => {
                         <span className='live_test_quiz_card_left_top_number'>+16 More</span>
                     </div>
                     <div className='live_test_quiz_card_left_middle'>
-                        <Typography sx={{ fontSize: '14px' }}>Geography for All PSC Exams (Memory Capsule) - Mini Live Test</Typography>
+                        <Typography sx={{ fontSize: '14px' }}>{quiz?.name}</Typography>
                     </div>
                     <div className='live_test_quiz_card_left_bottom'>
-                        <span className='live_test_quiz_card_left_question'>30 Question</span>
+                        <span className='live_test_quiz_card_left_question'>{quiz?.noOfQuestions} Question</span>
                         <span className='live_test_quiz_card_left_marks'>60 Marks</span>
-                        <span className='live_test_quiz_card_left_time'>35 Mins</span>
+                        <span className='live_test_quiz_card_left_time'>{quiz?.duration} Mins</span>
                     </div>
 
 

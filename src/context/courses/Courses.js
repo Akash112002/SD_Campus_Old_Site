@@ -14,6 +14,7 @@ import axios from "axios";
 // };
 
 import { createContext, useState } from "react";
+import { GET_COURSES } from "../apis/APIS";
 
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -34,17 +35,18 @@ export const CoursesDataContext = ({ children }) => {
         const config = {
             headers: {
                 "content-type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                // Authorization: `Bearer ${authToken}`,
             },
         };
-        console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+        // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllBatchesDetails`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}`,
                 config
             )
             .then((res) => {
                 setCourses(res?.data);
+                // console.log('line48', res?.data)
             })
             .catch((e) => console.log(e));
     };
@@ -73,7 +75,7 @@ export const CoursesDataContext = ({ children }) => {
         const config = {
             headers: {
                 "content-type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                // Authorization: `Bearer ${authToken}`,
             },
         };
         axios

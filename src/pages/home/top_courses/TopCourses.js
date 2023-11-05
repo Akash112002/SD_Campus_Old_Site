@@ -5,8 +5,8 @@ import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 
-const TopCourses = ({ courses }) => {
-  console.log(courses)
+const TopCourses = ({ courses, category }) => {
+  // console.log(courses)
   const top_courses_names = [
     {
       title: "SSC Super Pack",
@@ -108,8 +108,8 @@ const TopCourses = ({ courses }) => {
         </h1>
 
         <div className="courses_names">
-          {top_courses_names.map((item, index) => (
-            <p key={index}>{item.title}</p>
+          {category?.map((item, index) => (
+            <p key={index}>{item.name}</p>
           ))}
         </div>
         {/* <NavLink to="/courses_details"> */}

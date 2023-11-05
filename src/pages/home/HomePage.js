@@ -18,12 +18,15 @@ import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
 
-  const { getCourses, courses } = useContext(CoursesData)
+  const { getCourses, courses, getAllCategory, category } = useContext(CoursesData)
 
 
   useEffect(() => {
     getCourses()
+    getAllCategory()
   }, [])
+
+  // console.log(category)
   return (
     <>
       <Navbar />
@@ -33,13 +36,13 @@ const HomePage = () => {
 
       <section className="explore_learning">
         <Wrapper>
-          <Explore />
+          <Explore category={category?.data} />
         </Wrapper>
       </section>
 
       <section className="top_courses">
         <Wrapper>
-          <TopCourses courses={courses} />
+          <TopCourses courses={courses} category={category?.data} />
         </Wrapper>
       </section>
       <section className="top_educators">

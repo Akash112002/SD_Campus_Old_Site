@@ -1,9 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, Suspense } from 'react'
 import "./TestSeriesCategory.css"
-import { Stack, Typography } from '@mui/material'
+import { Stack, Typography, Skeleton } from '@mui/material'
 import "../../home/popularExams/PopularExam.css";
 import exams from "../../../assets/exams.png";
+import NotFound from '../../../components/NotFound/NotFound';
+import { Button } from "@mui/material";
 
+const TestSeriesCategoryCard = React.lazy(() => {
+    return new Promise(resolve => {
+        setTimeout(() => resolve(import("./TestSeriesCategoryCard")), 1000);
+    })
+});
 
 
 
@@ -108,12 +115,15 @@ const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
         },
     ];
 
+
+
+
     useEffect(() => {
         getAllTestSeries(category)
     }, [category])
 
 
-    console.log(testSeries)
+    // console.log(testSeries)
     return (
         <div className='testseries_category_parent'>
 
@@ -187,24 +197,19 @@ const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
                     </div>
                     <div className='testseries_category_card_container'>
                         {testSeries?.data?.length > 0 ? testSeries?.data?.map((item, index) => (
-                            <div className="exam_box" id='exam_box' key={index} style={{ height: testSeries?.data?.length > 3 ? '100%' : '270px' }}>
-                                <img src={exams} alt="" style={{ marginTop: '10px' }} />
-                                <h1>{item.name}</h1>
-                                <div className="test_count">
-                                    <span style={{ fontWeight: "500" }}>216 Total Tests
-                                    </span> |{" "}
-                                    <span className="primary_color">1 Free Tests</span>
-                                </div>
-                                {/* <span className="border"></span> */}
-                                <div className="tests">
-                                    <p>45 Chapter Test</p>
-                                    <p>45 Sectional Test</p>
-                                    <p>45 Full Test</p>
-                                    <p className="more_test">45 More Test</p>
-                                </div>
-                                <p className="language">{item.language == 'en' ? 'English' : item?.language == 'hi' ? 'Hindi' : 'English & Hindi'}</p>
-                            </div>
-                        )) : <p style={{ width: '100%' }}>No Result</p>}
+
+                            <Suspense fallback={<Stack spacing={1} >
+                                <Skeleton variant="rounded" width={270} height={170} />
+                                <Skeleton variant="text" width={50} sx={{ fontSize: '1rem' }} />
+                                <Skeleton variant="text" width={250} sx={{ fontSize: '1rem' }} />
+                                <Skeleton variant="text" width={50} sx={{ fontSize: '1rem' }} />
+                                <Skeleton variant="text" width={30} sx={{ fontSize: '1rem', marginTop: '20px' }} />
+                                <Skeleton variant="rounded" width={270} height={60} />
+                            </Stack>}>
+                                <TestSeriesCategoryCard item={item} testSeries={testSeries} key={index} />
+                            </Suspense>
+
+                        )) : <NotFound />}
                     </div>
 
 
