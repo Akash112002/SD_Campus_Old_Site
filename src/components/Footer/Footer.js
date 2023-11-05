@@ -14,7 +14,7 @@ import appstore from "../../assets/appstore.png";
 const Footer = () => {
   return (
     <>
-      <footer >
+      <footer>
         <Wrapper>
           <div className="footer_down">
             <div className="descrip">
@@ -117,7 +117,7 @@ const Footer = () => {
             <div className="upper_right">
               <p>INSTANT SUPPORT</p>
               <FaWhatsappSquare className="whatsapp" />
-              <p>Whatsapp</p>
+              <p style={{ cursor: "pointer" }}>Whatsapp</p>
             </div>
           </div>
         </Wrapper>

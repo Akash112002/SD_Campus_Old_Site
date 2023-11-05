@@ -27,7 +27,9 @@ const Navbar = () => {
       <nav>
         <div className="left_section">
           <div className="logo">
-            <NavLink className="title" to='/' >    <img src={logo} alt="logo"></img></NavLink>
+            <NavLink className="title" to="/">
+              <img src={logo} alt="logo"></img>
+            </NavLink>
           </div>
           <div className="explore_exam_btn">
             <DropdownOption />
