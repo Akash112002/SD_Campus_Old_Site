@@ -20,13 +20,14 @@ import { useParams } from "react-router-dom";
 const CourseDetails = () => {
 
 
-  const { getBatchDetailsById, course } = useContext(CoursesData);
+  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } = useContext(CoursesData);
   const { Id } = useParams()
   useEffect(() => {
     getBatchDetailsById(Id)
+    getLecturesByBatchId(Id)
   }, [])
 
-  // console.log(course)
+  // console.log(lectures)
 
   return (
     <>

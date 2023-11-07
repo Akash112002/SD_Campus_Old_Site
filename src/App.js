@@ -17,6 +17,7 @@ import { User } from "./context/courses/Courses";
 import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
 import More from "./pages/more/More";
 import CurrentAffair from "./pages/currentaffair/CurrentAffair";
+import Signup from "./pages/auth/signup/Signup";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -31,6 +32,7 @@ const App = () => {
       <div style={{ width: "100%" }}>
         <Routes>
           <Route exact path="/login" element={<Login />} />
+          <Route exact path="/signup" element={<Signup />} />
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />

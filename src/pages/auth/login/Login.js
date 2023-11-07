@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useContext, useState } from 'react'
 import login_bg from '../../../assets/login/login_bg.png';
 import './Login.css'
 import { Button, Typography } from '@mui/material';
@@ -15,14 +15,42 @@ import FormControl from '@mui/material/FormControl';
 import Visibility from '@mui/icons-material/Visibility';
 import VisibilityOff from '@mui/icons-material/VisibilityOff';
 import googleIcon from '../../../assets/googleIcon.png'
+import { CoursesData } from '../../../context/courses/Courses';
+import { useNavigate } from 'react-router-dom';
 const Login = () => {
 
-    const [showPassword, setShowPassword] = React.useState(false);
+
+    const navigate = useNavigate()
+    const { login } = useContext(CoursesData)
+    const [showPassword, setShowPassword] = useState(false);
 
     const handleClickShowPassword = () => setShowPassword((show) => !show);
     const handleMouseDownPassword = (event) => {
         event.preventDefault();
     };
+
+
+    const [userDetails, setUserDetails] = useState({
+
+        email: '', password: '', deviceName: 'POCO',
+        deviceConfig: 'ABC123'
+
+    });
+
+
+
+
+
+    const handleChange = (e) => {
+        const { name, value } = e.target;
+        setUserDetails(prev => ({ ...prev, [name]: value }))
+    }
+
+
+    const handleSubmit = () => {
+        login(userDetails)
+    }
+    // console.log(userDetails)
 
     return (
         <div className='login_container'>
@@ -39,6 +67,8 @@ const Login = () => {
                             // id="outlined-adornment-password"
                             // type={showPassword ? 'text' : 'password'}
                             type='email'
+                            name='email'
+                            onChange={(e) => handleChange(e)}
                             endAdornment={
                                 <InputAdornment position="end">
                                     {/* <IconButton
@@ -61,6 +91,8 @@ const Login = () => {
                             className='input_email'
                             id="outlined-adornment-password"
                             type={showPassword ? 'text' : 'password'}
+                            name='password'
+                            onChange={(e) => handleChange(e)}
                             endAdornment={
                                 <InputAdornment position="end">
                                     <IconButton
@@ -81,10 +113,10 @@ const Login = () => {
                     {/* <Link to  Forget Password */}
                 </p>
                 <div className='login_right_button_cont'>
-                    <Button className='login_right_button'>Login</Button>
+                    <Button className='login_right_button' onClick={handleSubmit}>Login</Button>
                 </div>
                 <div className='login_right_register'>
-                    <p>Create an account? <span>Register</span></p>
+                    <p>Create an account? <span onClick={() => navigate('/signup')} style={{ cursor: 'pointer' }}>Register</span></p>
 
                 </div>
                 <div className='login_right_sign_in_with'>

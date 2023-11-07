@@ -28,6 +28,13 @@ export const CoursesDataContext = ({ children }) => {
     const [subCategory, setAllSubCategory] = useState();
     const [freeTestSeries, setFreeTestSeries] = useState();
     const [latestTestSeries, setLatestTestSeries] = useState();
+    const [staff, setStaff] = useState();
+    const [youtube, setYoutube] = useState();
+    const [coupon, setCoupon] = useState();
+    const [lectures, setLectures] = useState();
+    const [banner, setBanner] = useState();
+
+
 
     const getCourses = async () => {
         const token = localStorage.getItem("token");
@@ -221,6 +228,25 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
+    const getAllStaff = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllStaff`,
+                config
+            )
+            .then((res) => {
+                setStaff(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
     const getLatestTestSeries = async () => {
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -240,6 +266,129 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
+    const getallYoutube = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getallYoutube`,
+                config
+            )
+            .then((res) => {
+                setYoutube(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getCoupons = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getCoupons`,
+                config
+            )
+            .then((res) => {
+                setCoupon(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getLecturesByBatchId = async (batchId) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesByBatchId/${batchId}`,
+                config
+            )
+            .then((res) => {
+                setLectures(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getBanner = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
+                config
+            )
+            .then((res) => {
+                setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+
+
+
+
+    //Auth
+    const register = (details) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { ...details }
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/userRegistration`,
+                data, config
+            )
+            .then((res) => {
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    }
+    const login = (details) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { ...details }
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/authentication/login`,
+                data, config
+            )
+            .then((res) => {
+                console.log(res)
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    }
+
     let contextData = {
         getCourses: getCourses,
         getBatchDetailsById: getBatchDetailsById,
@@ -252,6 +401,12 @@ export const CoursesDataContext = ({ children }) => {
         getFreeTestSeries: getFreeTestSeries,
         getLatestTestSeries: getLatestTestSeries,
         getAllFreeTest: getAllFreeTest,
+        getAllStaff: getAllStaff,
+        getallYoutube: getallYoutube,
+        getCoupons: getCoupons,
+        getLecturesByBatchId: getLecturesByBatchId,
+        getBanner: getBanner,
+        register: register,
         testSeries: testSeries,
         courses: courses,
         course: course,
@@ -262,6 +417,12 @@ export const CoursesDataContext = ({ children }) => {
         subCategory: subCategory,
         freeTestSeries: freeTestSeries,
         latestTestSeries: latestTestSeries,
+        staff: staff,
+        youtube: youtube,
+        coupon: coupon,
+        lectures: lectures,
+        banner: banner,
+        login: login
     };
 
     // const msg = 'hello'

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import aruna_mam from "../../../assets/profilepic/aruna_mam.png";
@@ -7,6 +7,7 @@ import niharika_mam from "../../../assets/profilepic/niharika_mam.png";
 import mohit_sir from "../../../assets/profilepic/mohit_sir.png";
 import ruchi_mam from "../../../assets/profilepic/ruchi_mam.png";
 import sanjay_sir from "../../../assets/profilepic/sanjay_sir.png";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const TopEducators = () => {
   const educators = [
@@ -47,6 +48,11 @@ const TopEducators = () => {
       subject: "Subject Name",
     },
   ];
+  const { staff, getAllStaff } = useContext(CoursesData)
+  useEffect(() => {
+    getAllStaff();
+  }, [])
+  console.log('line55', staff)
   return (
     <>
       <div className="top_educators_wrapper">
@@ -69,13 +75,17 @@ const TopEducators = () => {
           </p>
         </div>
         <div className="educators">
-          {educators.map((item, index) => (
+          {/* {educators.map((item, index) => ( */}
+          {staff?.data?.map((item, index) => (
             <div className="educator_profile" key={index}>
-              <img src={item.profile} alt="profile" />
+              <img src={item.profilePhoto} alt="profile" />
               <div className="details">
-                <p className="name">{item.educator_name}</p>
-                <p className="std_count">{item.students_count}</p>
-                <p className="sub">{item.subject}</p>
+                <p className="name">{item.FullName}</p>
+                <p className="std_count">10</p>
+                <p className="sub">
+                  {item.subject.toString().slice(0, 29)}{" "}
+                  {item.subject.toString()?.length > 30 ? "..." : ""}
+                </p>
               </div>
             </div>
           ))}

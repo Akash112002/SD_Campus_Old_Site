@@ -18,20 +18,21 @@ import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
 
-  const { getCourses, courses, getAllCategory, category } = useContext(CoursesData)
+  const { getCourses, courses, getAllCategory, category, getBanner, banner } = useContext(CoursesData)
 
 
   useEffect(() => {
     getCourses()
     getAllCategory()
+    getBanner()
   }, [])
 
-  // console.log(category)
+  console.log(banner)
   return (
     <>
       <Navbar />
       <section className="hero_section">
-        <Banner />
+        <Banner banner={banner?.data} />
       </section>
 
       <section className="explore_learning">
