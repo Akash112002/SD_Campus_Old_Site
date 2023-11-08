@@ -33,7 +33,7 @@ const Login = () => {
     const [userDetails, setUserDetails] = useState({
 
         email: '', password: '', deviceName: 'POCO',
-        deviceConfig: 'ABC123'
+        deviceConfig: 'ABC123', fcmtoken: ''
 
     });
 

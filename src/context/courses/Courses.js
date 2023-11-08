@@ -36,7 +36,8 @@ export const CoursesDataContext = ({ children }) => {
 
 
 
-    const getCourses = async () => {
+    const getCourses = async (stream) => {
+        if (!stream) stream = ''
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -48,12 +49,12 @@ export const CoursesDataContext = ({ children }) => {
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}`,
                 config
             )
             .then((res) => {
                 setCourses(res?.data);
-                // console.log('line48', res?.data)
+                console.log('line48', res?.data)
             })
             .catch((e) => console.log(e));
     };
@@ -253,7 +254,7 @@ export const CoursesDataContext = ({ children }) => {
         const config = {
             headers: {
                 "content-type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                // Authorization: `Bearer ${authToken}`,
             },
         };
         axios

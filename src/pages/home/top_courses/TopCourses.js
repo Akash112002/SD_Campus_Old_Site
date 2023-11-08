@@ -1,10 +1,10 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./TopCourses.css";
 import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
-
+import NotFound from "../../../components/NotFound/NotFound"
 const TopCourses = ({ courses, category }) => {
   // console.log(courses)
   const top_courses_names = [
@@ -96,9 +96,13 @@ const TopCourses = ({ courses, category }) => {
 
 
   const navigate = useNavigate()
+  const { getCourses } = useContext(CoursesData)
+  const handleCategoryChange = (stream) => {
+    getCourses(stream)
 
+  }
 
-
+  const [clicked, setClicked] = useState()
   return (
     <>
       <div className="top_courses_wrapper">
@@ -109,12 +113,15 @@ const TopCourses = ({ courses, category }) => {
 
         <div className="courses_names">
           {category?.map((item, index) => (
-            <p key={index}>{item.name}</p>
+            <p key={index} style={{ background: clicked == item?.id ? '#9603f2' : 'white', color: clicked == item?.id ? 'white' : 'black' }} onClick={() => {
+              handleCategoryChange(item?.name);;
+              setClicked(item?.id)
+            }}>{item.name}</p>
           ))}
         </div>
         {/* <NavLink to="/courses_details"> */}
         <div className="courses_and_materials">
-          {courses?.data?.map((item, index) => (
+          {courses?.data?.length > 0 ? courses?.data?.map((item, index) => (
             <div className="card" key={index} onClick={() => navigate(`/courses_details/${item?.id}`)}>
               < span >
                 <LuRadio /> LIVE CLASS
@@ -128,7 +135,7 @@ const TopCourses = ({ courses, category }) => {
                 <p>{item.language == 'enhi' ? 'English & Hindi' : item?.language == 'en' ? 'English' : "Hindi"}</p>
               </div>
             </div>
-          ))}
+          )) : <NotFound />}
         </div >
         {/* </NavLink > */}
         {/* <button className="explore_course_btn">Explore Courses</button> */}

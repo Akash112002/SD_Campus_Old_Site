@@ -29,6 +29,7 @@ const CourseDetails = () => {
 
   // console.log(lectures)
 
+  const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
     <>
       <Navbar />
@@ -46,8 +47,8 @@ const CourseDetails = () => {
               <p className="course_details_header_para">
 
 
-                {course?.data?.description?.slice(0, 300)}{" "}
-                {course?.data?.description?.length > 30 ? "..." : ""}
+                {strippedString?.slice(0, 300)}{" "}
+                {strippedString?.length > 30 ? "..." : ""}
                 <span style={{ color: "red", fontWeight: "600" }}>
                   See more
                 </span>
@@ -94,7 +95,7 @@ const CourseDetails = () => {
 
       <div className="similar_courses">
         <Wrapper>
-          <SimilarCourses />
+          <SimilarCourses course={course?.data} />
         </Wrapper>
       </div>
 

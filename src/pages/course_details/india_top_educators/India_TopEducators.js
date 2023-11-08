@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./India_TopEducators.css";
 import poster from "../../../assets/exams.png";
 import playicon from "../../../assets/playicon.png";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const top_educators_courses = [
   {
@@ -27,6 +28,11 @@ const top_educators_courses = [
 ];
 
 const India_TopEducators = () => {
+  const { getallYoutube, youtube } = useContext(CoursesData)
+
+
+  useEffect(() => { getallYoutube() }, [])
+  console.log(youtube)
   return (
     <>
       <div className="india_topeducators_wrapper">
@@ -35,10 +41,13 @@ const India_TopEducators = () => {
           from
         </h1>
         <div className="india_top_educators">
-          {top_educators_courses.map((item, index) => (
-            <div className="india_top_educators_img" key={index}>
-              <img src={item.poster} alt="poster" />
-              <img src={item.playBtn} alt="playbutton" className="play_btn" />
+          {/* {top_educators_courses.map((item, index) => ( */}
+          {youtube?.data?.map((item, index) => (
+            <div className="india_top_educators_img" key={index} style={{ borderRadius: '10px', overflow: 'hidden' }}>
+              {/* <img src={item.poster} alt="poster" /> */}
+              <iframe id="frame" src={item?.video_url} title={item?.title} frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+
+              {/* <img src={item.playBtn} alt="playbutton" className="play_btn" /> */}
             </div>
           ))}
         </div>

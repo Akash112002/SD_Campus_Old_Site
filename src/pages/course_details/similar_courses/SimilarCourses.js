@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./SimilarCourses.css";
 import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
+import { CoursesData } from "../../../context/courses/Courses";
+import NotFound from "../../../components/NotFound/NotFound";
 
-const SimilarCourses = () => {
+const SimilarCourses = ({ course }) => {
   const top_courses = [
     {
       course_name: "SSC Foundation Mastery",
@@ -27,7 +29,16 @@ const SimilarCourses = () => {
       alt: "poster",
     },
   ];
+  const { getCourses, courses } = useContext(CoursesData)
 
+  const handleCategoryChange = () => {
+    getCourses(course?.stream)
+
+  }
+
+  useEffect(() => {
+    handleCategoryChange()
+  }, [])
   return (
     <>
       <div className="similar_courses_wrapper">
@@ -35,21 +46,21 @@ const SimilarCourses = () => {
           Similar <span className="primary_color">Courses</span>
         </h1>
         <div className="courses_and_materials">
-          {top_courses.map((item, index) => (
+          {courses?.data?.length > 0 ? courses?.data?.map((item, index) => (
             <div className="card" key={index}>
               <span>
                 <LuRadio /> LIVE CLASS
               </span>
               <div className="poster">
-                <img src={item.img} alt="poster" />
+                <img src={item.banner} alt="poster" style={{ objectFit: 'cover', width: '200px', height: '120px', borderRadius: '8px' }} />
               </div>
               <div className="description">
-                <h1>{item.course_name}</h1>
-                <p>{item.counts}</p>
-                <p>{item.language}</p>
+                <h1>{item.batchName}</h1>
+                <p>12</p>
+                <p>{item.language == 'enhi' ? 'English & Hindi' : item?.language == 'en' ? 'English' : "Hindi"}</p>
               </div>
             </div>
-          ))}
+          )) : <NotFound />}
         </div>
         <button className="explore_courses">Explore Courses</button>
       </div>

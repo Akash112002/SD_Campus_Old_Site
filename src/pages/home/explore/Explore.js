@@ -66,7 +66,7 @@ const Explore = ({ category }) => {
 
   // console.log(count)
   const handleClick = (to) => {
-    if (to == 'forward' && count <= explore_courses?.length) {
+    if (to == 'forward' && count <= category?.length) {
       setSize(size - 200);
       setCount(count + 1)
     }

@@ -5,11 +5,11 @@
   gap: 2rem;
 }
 
-.top_courses_wrapper > a {
+.top_courses_wrapper>a {
   text-decoration: none;
 }
 
-.top_courses_wrapper > h1 {
+.top_courses_wrapper>h1 {
   font-size: 1.8rem;
   font-weight: 600;
 }
@@ -36,7 +36,7 @@
   background: transparent;
 }
 
-.courses_names > p {
+.courses_names>p {
   border: 1px solid var(--textGray);
   border-radius: 4rem;
   padding: 8px 20px;
@@ -60,9 +60,10 @@
   align-items: center;
 }
 
-.poster > img {
+.poster>img {
   margin-top: 1rem;
 }
+
 .card {
   display: flex;
   align-items: center;
@@ -80,7 +81,7 @@
   position: relative;
 }
 
-.card > span {
+.card>span {
   background: #f04354;
   display: flex;
   align-items: center;
@@ -104,7 +105,7 @@
   gap: 1.2rem;
 }
 
-.description > h1 {
+.description>h1 {
   font-size: 16px;
   font-weight: 700;
   white-space: wrap;
@@ -168,7 +169,7 @@
     margin-top: 0.8rem;
   }
 
-  .poster > img {
+  .poster>img {
     margin-top: 0;
   }
 
@@ -180,22 +181,23 @@
     justify-content: flex-start;
   }
 
-  .description > h1 {
+  .description>h1 {
     font-size: 1.1rem;
   }
-  .description > p {
+
+  .description>p {
     font-size: 0.9rem;
   }
 
-  .top_courses_wrapper > p {
+  .top_courses_wrapper>p {
     text-align: center;
   }
 
-  .top_courses_wrapper > h1 {
+  .top_courses_wrapper>h1 {
     font-size: 1.5rem;
   }
 
-  .courses_names > p {
+  .courses_names>p {
     border: 1px solid var(--textGray);
     border-radius: 4rem;
     padding: 8px 17px;
