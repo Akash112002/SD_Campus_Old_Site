@@ -140,6 +140,12 @@
 
 }
 
+.live_test_quiz_card_right_button:hover {
+    background-color: white;
+    color: var(--Primary--Color, rgba(150, 3, 242, 0.75));
+    border: 1px solid var(--Primary--Color, rgba(150, 3, 242, 0.75));
+}
+
 .live_test_quiz_card_left_top {
     display: flex;
     flex-direction: row;

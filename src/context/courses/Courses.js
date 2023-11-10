@@ -15,6 +15,7 @@ import axios from "axios";
 
 import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
+import { useNavigate } from "react-router-dom";
 
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -33,7 +34,7 @@ export const CoursesDataContext = ({ children }) => {
     const [coupon, setCoupon] = useState();
     const [lectures, setLectures] = useState();
     const [banner, setBanner] = useState();
-
+    const navigate = useNavigate();
 
 
     const getCourses = async (stream) => {
@@ -54,7 +55,7 @@ export const CoursesDataContext = ({ children }) => {
             )
             .then((res) => {
                 setCourses(res?.data);
-                console.log('line48', res?.data)
+                // console.log('line48', res?.data)
             })
             .catch((e) => console.log(e));
     };
@@ -78,6 +79,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     };
     const getAllTestSeries = async (stream) => {
+        stream = stream ? stream : ''
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -385,6 +387,14 @@ export const CoursesDataContext = ({ children }) => {
             )
             .then((res) => {
                 console.log(res)
+                if (res?.data?.msg == 'Welcome Back !') {
+                    console.log('Camee')
+                    localStorage.setItem('isLoggedIn', true)
+                    localStorage.setItem('token', res?.data?.data.accessToken)
+                    localStorage.setItem('userDetails', JSON.stringify(res?.data?.data))
+
+                    navigate('/');
+                }
                 // setBanner(res?.data);
             })
             .catch((e) => console.log(e));

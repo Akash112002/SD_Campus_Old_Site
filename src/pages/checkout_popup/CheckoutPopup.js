@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./CheckoutPopup.css";
 import PropTypes from "prop-types";
 import Dialog from "@mui/material/Dialog";
 import StepperBox from "../../components/Steeper/StepperBox";
 import CloseIcon from "@mui/icons-material/Close";
+import { CoursesData } from "../../context/courses/Courses";
 
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
@@ -26,7 +27,7 @@ function SimpleDialog(props) {
       </div>
 
       <div className="popup_wrapper">
-        <StepperBox />
+        <StepperBox coupon={props?.coupon} course={props?.course} />
       </div>
     </Dialog>
   );
@@ -38,10 +39,10 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-const CheckoutPopup = () => {
+const CheckoutPopup = ({ course }) => {
   const [open, setOpen] = React.useState(false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
-
+  // console.log('line45', course)
   const handleClickOpen = () => {
     setOpen(true);
   };
@@ -50,6 +51,15 @@ const CheckoutPopup = () => {
     setOpen(false);
     setSelectedValue(value);
   };
+
+
+  const { getCoupons, coupon } = useContext(CoursesData)
+
+  useEffect(() => {
+    getCoupons()
+
+  }, [])
+  // console.log(coupon)
 
   return (
     <>
@@ -65,6 +75,8 @@ const CheckoutPopup = () => {
           selectedValue={selectedValue}
           open={open}
           onClose={handleClose}
+          course={course}
+          coupon={coupon}
         />
       </div>
     </>

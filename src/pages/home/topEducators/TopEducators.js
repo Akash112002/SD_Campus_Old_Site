@@ -52,7 +52,7 @@ const TopEducators = () => {
   useEffect(() => {
     getAllStaff();
   }, [])
-  console.log('line55', staff)
+  // console.log('line55', staff)
   return (
     <>
       <div className="top_educators_wrapper">

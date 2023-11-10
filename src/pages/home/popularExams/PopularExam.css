@@ -6,7 +6,7 @@
   gap: 2.5rem;
 }
 
-.popular_exams_wrapper > h1 {
+.popular_exams_wrapper>h1 {
   font-size: 1.8rem;
   font-weight: 600;
 }
@@ -24,7 +24,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   height: 290px;
   width: 240px;
   gap: 0.5rem;
@@ -36,14 +36,15 @@
   cursor: pointer;
 }
 
-.exam_box > img {
+.exam_box>img {
   margin-top: 1rem;
   background: var(--primaryColor);
   border-radius: 5px;
   width: 85%;
+  height: 40%;
 }
 
-.exam_box > h1 {
+.exam_box>h1 {
   font-size: 15px;
   font-weight: 600;
   text-align: left;
@@ -68,7 +69,7 @@
   padding: 0px 20px;
 }
 
-.tests > p {
+.tests>p {
   font-size: 12px;
 }
 
@@ -122,11 +123,11 @@
     white-space: nowrap;
   }
 
-  .exam_box > h1 {
+  .exam_box>h1 {
     width: 100%;
   }
 
-  .exam_box > h1 {
+  .exam_box>h1 {
     font-size: 12px;
     font-weight: 700;
     text-align: center;
@@ -135,7 +136,7 @@
     height: 100%;
   }
 
-  .popular_exams_wrapper > h1 {
+  .popular_exams_wrapper>h1 {
     margin-top: 8rem;
   }
 
@@ -149,7 +150,7 @@
     height: 60vh;
   }
 
-  .popular_exams_wrapper > h1 {
+  .popular_exams_wrapper>h1 {
     font-size: 20px;
     margin-bottom: 0 !important;
     margin-top: 4rem;
@@ -159,7 +160,7 @@
     padding: 10px;
   }
 
-  .exam_box > img {
+  .exam_box>img {
     width: 90%;
   }
 }

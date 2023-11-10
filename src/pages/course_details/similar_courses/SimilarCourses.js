@@ -4,6 +4,7 @@ import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
+import { useNavigate } from "react-router-dom";
 
 const SimilarCourses = ({ course }) => {
   const top_courses = [
@@ -30,15 +31,16 @@ const SimilarCourses = ({ course }) => {
     },
   ];
   const { getCourses, courses } = useContext(CoursesData)
-
+  const navigate = useNavigate()
   const handleCategoryChange = () => {
-    getCourses(course?.stream)
+    getCourses(course)
 
   }
+  // console.log('line38', course)
 
   useEffect(() => {
     handleCategoryChange()
-  }, [])
+  }, [course])
   return (
     <>
       <div className="similar_courses_wrapper">
@@ -62,7 +64,7 @@ const SimilarCourses = ({ course }) => {
             </div>
           )) : <NotFound />}
         </div>
-        <button className="explore_courses">Explore Courses</button>
+        <button className="explore_courses" onClick={() => navigate('/courses')}>Explore Courses</button>
       </div>
     </>
   );

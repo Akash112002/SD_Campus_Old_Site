@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./PopularExam.css";
 import exams from "../../../assets/exams.png";
+import { CoursesData } from "../../../context/courses/Courses";
+import NotFound from "../../../components/NotFound/NotFound";
 
 const PopularExams = ({ title }) => {
   const popular_exams = [
@@ -56,29 +58,35 @@ const PopularExams = ({ title }) => {
       language: "Hindi / English",
     },
   ];
+
+
+  const { getAllTestSeries, testSeries } = useContext(CoursesData);
+  useEffect(() => { getAllTestSeries() }, [])
+  // console.log('line64', testSeries)
   return (
     <>
       <div className="popular_exams_wrapper">
         <h1>Popular {title ? title : 'Exams'}</h1>
         <div className="popular_exam_box">
-          {popular_exams.map((item, index) => (
+          {/* {popular_exams.map((item, index) => ( */}
+          {testSeries?.data.length > 0 ? testSeries?.data?.map((item, index) => (
             <div className="exam_box" key={index}>
-              <img src={item.img} alt="poster" />
-              <h1>{item.exam_name}</h1>
+              <img src={item.banner} alt="poster" />
+              <h1>{item.name}</h1>
               <div className="test_count">
-                <span style={{ fontWeight: "500" }}>{item.tests}</span> |{" "}
+                <span style={{ fontWeight: "500" }}>{item.noOfTest}</span> |{" "}
                 <span className="primary_color">1 Free Tests</span>
               </div>
 
               <div className="tests">
-                <p>{item.chapter_test}</p>
-                <p>{item.sectional_test}</p>
-                <p>{item.full_test}</p>
-                <p className="more_test">{item.more_test}</p>
+                <p>40 Chapter Test</p>
+                <p>40 Sectional Test</p>
+                <p>45 Full Test</p>
+                <p className="more_test">+24 more tests</p>
               </div>
-              <p className="language">{item.language}</p>
+              <p className="language">{item.language == 'enhi' ? 'English & Hindi' : item?.language == 'en' ? 'English' : "Hindi"}</p>
             </div>
-          ))}
+          )) : <NotFound />}
         </div>
         {title !== 'Test Series' && < button className="explore_exam">Explore {title}</button>}
       </div >

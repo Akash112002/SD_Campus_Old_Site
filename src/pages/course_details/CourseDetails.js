@@ -79,7 +79,7 @@ const CourseDetails = () => {
 
       <div className="free_live_classess">
         <Wrapper>
-          <FreeLive />
+          <FreeLive Id={Id} />
         </Wrapper>
       </div>
       <div className="course_description">
@@ -95,7 +95,7 @@ const CourseDetails = () => {
 
       <div className="similar_courses">
         <Wrapper>
-          <SimilarCourses course={course?.data} />
+          <SimilarCourses course={course?.data?.stream} />
         </Wrapper>
       </div>
 

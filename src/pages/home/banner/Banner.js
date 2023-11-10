@@ -15,7 +15,7 @@ const Banner = ({ banner }) => {
   };
 
 
-  console.log('banner', banner)
+  // console.log('banner', banner)
   return (
     <>
       <div>

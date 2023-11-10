@@ -9,7 +9,7 @@ import teaching from "../../../assets/teaching.png";
 import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
-const Explore = ({ category }) => {
+const Explore = ({ category, setSelectedCategory, setClicked }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
 
@@ -91,7 +91,10 @@ const Explore = ({ category }) => {
             <div className="explore_courses_container">
               {category?.map((item, index) => (
                 <>
-                  <div className="explore_box" key={index} style={{ translate: `${size}px 0px`, transition: 'all 1s' }}>
+                  <div className="explore_box" key={index} onClick={() => {
+                    setSelectedCategory(item?.name)
+                    setClicked('')
+                  }} style={{ translate: `${size}px 0px`, transition: 'all 1s' }}>
                     <img src={item.banner} alt="common" />
                     <p>{item.name}</p>
                   </div>

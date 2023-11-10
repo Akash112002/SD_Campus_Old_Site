@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import "./CoursesDescription.css";
 
 const CoursesDescription = ({ course }) => {
 
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
+
   return (
     <>
       <div className="courses_description_wrapper">
@@ -11,6 +12,7 @@ const CoursesDescription = ({ course }) => {
         <p className="course_description">
           {strippedString}
         </p>
+
       </div>
     </>
   );

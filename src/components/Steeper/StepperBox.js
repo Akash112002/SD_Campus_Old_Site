@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./StepperBox.css";
 import Box from "@mui/material/Box";
 import Stepper from "@mui/material/Stepper";
@@ -11,7 +11,7 @@ import Payment from "../../pages/checkout_popup/payments/Payment";
 
 const steps = ["Apply Offers", "Payments"];
 
-const StepperBox = () => {
+const StepperBox = ({ coupon, course }) => {
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed, setCompleted] = React.useState({});
 
@@ -35,8 +35,8 @@ const StepperBox = () => {
     const newActiveStep =
       isLastStep() && !allStepsCompleted()
         ? // It's the last step, but not all steps have been completed,
-          // find the first step that has been completed
-          steps.findIndex((step, i) => !(i in completed))
+        // find the first step that has been completed
+        steps.findIndex((step, i) => !(i in completed))
         : activeStep + 1;
     setActiveStep(newActiveStep);
   };
@@ -60,6 +60,11 @@ const StepperBox = () => {
     setActiveStep(0);
     setCompleted({});
   };
+  const [selectedCoupon, setSelectedCoupon] = useState({
+    name: '',
+    value: '', type: ''
+
+  })
   return (
     <>
       <Box sx={{ width: "100%" }}>
@@ -91,8 +96,8 @@ const StepperBox = () => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon />}
-              {activeStep === 1 && <Payment />}
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} />}
+              {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
                 <Box sx={{ flex: "1 1 auto" }} />

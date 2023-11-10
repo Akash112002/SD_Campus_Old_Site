@@ -32,7 +32,7 @@ export const LiveTestQuizCard = ({ quiz }) => {
                         bordeRadius: '4px',
                         background: 'var(--Primary--Color, rgba(150, 3, 242, 0.75))',
                         color: 'white',
-                        fontSize: '10px'
+                        fontSize: '10px',
                     }}>Start Now</Button>
                 </div>
             </div>

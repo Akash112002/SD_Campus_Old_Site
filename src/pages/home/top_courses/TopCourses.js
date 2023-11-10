@@ -1,11 +1,11 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./TopCourses.css";
 import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound"
-const TopCourses = ({ courses, category }) => {
+const TopCourses = ({ courses, category, selectedCategory, setSelectedCategory, setClicked, clicked }) => {
   // console.log(courses)
   const top_courses_names = [
     {
@@ -101,8 +101,11 @@ const TopCourses = ({ courses, category }) => {
     getCourses(stream)
 
   }
+  useEffect(() => {
+    getCourses(selectedCategory)
+  }, [selectedCategory])
 
-  const [clicked, setClicked] = useState()
+
   return (
     <>
       <div className="top_courses_wrapper">
@@ -112,12 +115,21 @@ const TopCourses = ({ courses, category }) => {
         </h1>
 
         <div className="courses_names">
-          {category?.map((item, index) => (
-            <p key={index} style={{ background: clicked == item?.id ? '#9603f2' : 'white', color: clicked == item?.id ? 'white' : 'black' }} onClick={() => {
-              handleCategoryChange(item?.name);;
+          {category?.map((item, index) => {
+
+            // console.log(item?.name == selectedCategory)
+            let check = false;
+            let checkForSamePage = false
+            // checkForSamePage = selectedCategory == '' ? '' : setClicked('')
+
+            check = item?.name == selectedCategory
+
+            return <p key={index} style={{ background: clicked == item?.id ? '#9603f2' : check ? '#9603f2' : 'white', color: clicked == item?.id ? 'white' : check ? 'white' : 'black' }} onClick={() => {
+              handleCategoryChange(item?.name);
               setClicked(item?.id)
+              setSelectedCategory('')
             }}>{item.name}</p>
-          ))}
+          })}
         </div>
         {/* <NavLink to="/courses_details"> */}
         <div className="courses_and_materials">

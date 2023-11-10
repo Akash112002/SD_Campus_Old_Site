@@ -3,11 +3,12 @@ import "./Navbar.css";
 import logo from "../../assets/logo.png";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import gift from "../../assets/gift.png";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
+import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -22,6 +23,18 @@ const Navbar = () => {
   //   if (window.location.pathname !== '/login') setFromLogin(false)
 
   // }, [fromLogin])
+  const navigate = useNavigate()
+  let isLoggedIn = localStorage.getItem('isLoggedIn')
+  const userDetails = isLoggedIn ? JSON.parse(localStorage.getItem('userDetails')) : ''
+  // const userDetails = ''
+  const handleLogout = () => {
+    localStorage.removeItem("userDetails");
+    localStorage.removeItem("isLoggedIn")
+    localStorage.removeItem("token")
+    window.location.reload()
+
+  }
+  // console.log(isLoggedIn)
   return (
     <>
       <nav>
@@ -62,12 +75,19 @@ const Navbar = () => {
           <div className="gift">
             <img src={gift} alt="" />
           </div>
-          <div className="login_signup">
+          {!isLoggedIn ? <div className="login_signup">
             <NavLink className="login_link" to="/login">
               <p>Login / Signup</p>
             </NavLink>
-          </div>
+          </div> : userDetails ? <><AccountCircleIcon sx={{ fontSize: 20 }} /> {userDetails?.FullName?.split(" ")[0]}</> : null}
+
+          {isLoggedIn !== null && <div className="login_signup" onClick={() => handleLogout()}>
+
+            <p>Logout</p>
+
+          </div>}
         </div>
+
       </nav>
     </>
   );

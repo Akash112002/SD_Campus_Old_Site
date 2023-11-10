@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./HomePage.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Explore from "./explore/Explore";
@@ -14,9 +14,14 @@ import LearningJunction from "./learningJunction/LearningJunction";
 import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
 import { CoursesData } from "../../context/courses/Courses";
+import India_TopEducators from "../course_details/india_top_educators/India_TopEducators";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
+
+  const [selectedCategory, setSelectedCategory] = useState('');
+  const [clicked, setClicked] = useState()
+  // console.log('line22', selectedCategory)
 
   const { getCourses, courses, getAllCategory, category, getBanner, banner } = useContext(CoursesData)
 
@@ -37,13 +42,13 @@ const HomePage = () => {
 
       <section className="explore_learning">
         <Wrapper>
-          <Explore category={category?.data} />
+          <Explore category={category?.data} setSelectedCategory={setSelectedCategory} setClicked={setClicked} />
         </Wrapper>
       </section>
 
       <section className="top_courses">
         <Wrapper>
-          <TopCourses courses={courses} category={category?.data} />
+          <TopCourses courses={courses} category={category?.data} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} clicked={clicked} setClicked={setClicked} />
         </Wrapper>
       </section>
       <section className="top_educators">
@@ -81,6 +86,11 @@ const HomePage = () => {
           <LearningJunction />
         </Wrapper>
       </section>
+      <div className="india_top_educator_courses">
+        <Wrapper>
+          <India_TopEducators />
+        </Wrapper>
+      </div>
       <Footer />
     </>
   );

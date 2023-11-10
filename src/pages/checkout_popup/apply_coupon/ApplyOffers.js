@@ -2,7 +2,9 @@ import React from "react";
 import "./ApplyOffers.css";
 import poster from "../../../assets/poster1.png";
 
-const ApplyCoupon = () => {
+const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
+  // console.log('line6', coupon?.data)
+  let amount = 3000;
   return (
     <>
       <div className="applyoffer_wrapper">
@@ -14,20 +16,25 @@ const ApplyCoupon = () => {
           <p style={{ border: "1px solid #eeee" }}></p>
           <h3>Available Offers</h3>
           <div className="coupons">
-            <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div>
+            {coupon?.data?.map((item, index) => {
+
+              let newdate = item?.expirationDate.split('T')[0]
+
+              return < div className="coupon_card" key={index}>
+                <span className="coupon_upper">
+                  <p className="coupon_code">{item.couponCode}</p>
+                  <p className="apply_coupon_btn" onClick={() => setSelectedCoupon({ name: item.couponCode, value: item.couponValue, type: item.couponType })}>Apply</p>
+                </span>
+                <p style={{ border: "1px dashed #999999" }}></p>
+                <span className="coupon_lower">
+                  <p className="coupon_discount">Flat {item?.couponValue} {item?.couponType == 'percentage' ? '%' : 'Rs'} OFF</p>
+                  <p className="coupon_expiry">
+                    <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
+                    {newdate}
+                  </p>
+                </span>
+              </div>
+            })}
             {/* <div className="coupon_card">
               <span className="coupon_upper">
                 <p className="coupon_code">XYZU</p>
@@ -56,20 +63,7 @@ const ApplyCoupon = () => {
                 </p>
               </span>
             </div> */}
-            <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div>
+
           </div>
         </div>
         <div className="applyoffer_right_side">
@@ -78,17 +72,17 @@ const ApplyCoupon = () => {
           <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
           <div className="order_detail">
             <div className="course_details_info">
-              <img src={poster} alt="poster" />
+              <img src={course?.banner} alt="poster" />
               <span className="order_description">
-                <p>SSC Foundation Mastery 2023</p>
-                <p className="validity">(Validity 12 Months)</p>
+                <p>{course?.batchName}</p>
+                <p className="validity">(Validity {course?.validity} Months)</p>
                 <p className="payable_price">
-                  ₹2450 only{" "}
+                  ₹ {course?.amount} only{" "}
                   <span style={{ color: "#D9D9D9", fontSize: "11px" }}>
-                    ₹5990
+                    ₹  {course?.amount * (1 - course?.discount / 100)}
                   </span>{" "}
                   <span style={{ color: "#4CAF50", fontSize: "11px" }}>
-                    55% OFF
+                    {course?.discount}% OFF
                   </span>
                 </p>
               </span>
@@ -100,27 +94,27 @@ const ApplyCoupon = () => {
                 <span className="subtotal_upper">
                   <div className="subtotal_left">
                     <p>Subtotal </p>
-                    <p className="discount_cuopan_name">
-                      Discount(Coupon WIN55)
-                    </p>
+                    {selectedCoupon?.name && <p className="discount_cuopan_name">
+                      Discount(Coupon {selectedCoupon?.name})
+                    </p>}
                   </div>
 
                   <div className="subtotal_right">
-                    <p> &nbsp;₹ 5990</p>
-                    <p>-₹ 3540</p>
+                    <p> &nbsp;₹  {course?.amount} </p>
+                    {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
                 <p style={{ border: "1px solid #eeee" }}></p>
                 <span className="subtotal_lower">
                   <p>To Pay</p>
-                  <p>₹ 2450</p>
+                  <p>₹ {course?.amount - selectedCoupon?.value}</p>
                 </span>
               </div>
             </div>
             {/* <button className="">Continue</button> */}
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };
