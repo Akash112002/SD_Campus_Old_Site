@@ -49,7 +49,6 @@ const PopularExams = ({ title }) => {
     {
       exam_name: "Delhi Police Constable2023 Mock Test",
       tests: "216 Total Tests",
-
       chapter_test: "107 Chapter Test",
       sectional_test: "40 Sectional Test",
       full_test: "45 Full Test",

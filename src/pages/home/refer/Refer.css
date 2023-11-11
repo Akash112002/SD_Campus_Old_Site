@@ -113,7 +113,7 @@
 
 @media (max-width: 612px) {
   .refer_wrapper {
-    height: 50vh;
+    height: 47vh;
   }
 
   .refer_left_side {
@@ -140,7 +140,7 @@
     flex-direction: column-reverse;
     align-items: flex-start;
     padding: 30px;
-    height: 60vh;
+    height: 50vh;
   }
 
   .refer_left_side {
@@ -173,7 +173,7 @@
 
 @media (max-width: 400px) {
   .refer_wrapper {
-    height: 70vh;
+    height: 52vh;
   }
 
   .refer_left_side {
@@ -209,7 +209,7 @@
     display: flex;
     flex-direction: column-reverse;
     align-items: flex-start;
-    height: 40vh;
+    height: 45vh;
   }
 
   .refer_left_side {

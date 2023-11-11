@@ -6,49 +6,45 @@ import lowerquote from "../../../assets/lowerquote.png";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const Testimonial = () => {
+  const a = [1, 2, 3, 4, 5, 6, 7, 8];
 
-
-  const a = [1, 2, 3, 4, 5, 6, 7, 8]
-
-
-  const { getAllTestimonal, testimonial } = useContext(CoursesData)
-
+  const { getAllTestimonal, testimonial } = useContext(CoursesData);
 
   useEffect(() => {
-    getAllTestimonal()
-  }, [])
+    getAllTestimonal();
+  }, []);
 
   return (
     <>
       <div className="testimonial_wrapper">
         <p className="primary_color testi">
-          <span style={{ marginRight: "20px" }}>━━━ </span>
+          <span style={{ marginRight: "10px" }}>━━━ </span>
           TESTIMONIAL
         </p>
         <h1>
           What They <span className="primary_color">Say?</span>
         </h1>
         <div className="testimmonial_card_conatiner">
-          {testimonial?.data?.map((item, index) => <div key={index} className="testimonial_box_wrapper">
-            <div className="testimonial_box">
-              <p className="testimonial_description">
-                {item?.message}
-              </p>
-              <p className="student_name">{item?.studentName}</p>
-              <p className="bio">{item?.rank}-{item?.exam}</p>
-              <div className="stars">
-                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+          {testimonial?.data?.map((item, index) => (
+            <div key={index} className="testimonial_box_wrapper">
+              <div className="testimonial_box">
+                <p className="testimonial_description">{item?.message}</p>
+                <p className="student_name">{item?.studentName}</p>
+                <p className="bio">
+                  {item?.rank}-{item?.exam}
+                </p>
+                <div className="stars">
+                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                </div>
+                <img src={upperquote} alt="quote" className="upper_quote" />
+                <img src={lowerquote} alt="quote" className="lower_quote" />
               </div>
-              <img src={upperquote} alt="quote" className="upper_quote" />
-              <img src={lowerquote} alt="quote" className="lower_quote" />
             </div>
-
-
-          </div>)}
+          ))}
         </div>
       </div>
     </>

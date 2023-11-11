@@ -54,7 +54,7 @@
   background-image: linear-gradient(
     to bottom,
     rgba(150, 3, 242, 0.86),
-    rgba(255, 255, 255, 1)
+    rgba(229, 188, 255, 0.5993)
   );
 }
 
@@ -122,12 +122,14 @@
 @media (max-width: 550px) {
   .top_educators_wrapper > h1 {
     text-align: center;
-    font-size: 1.8rem;
+    font-size: 1.3rem;
   }
 
   .keys {
     flex-wrap: wrap;
     gap: 1rem;
+    justify-content: flex-start;
+    align-items: flex-start;
   }
 
   .educator_profile {

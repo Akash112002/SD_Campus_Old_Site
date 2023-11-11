@@ -2,9 +2,8 @@ import React from "react";
 import Accordion from "@mui/material/Accordion";
 import AccordionSummary from "@mui/material/AccordionSummary";
 import AccordionDetails from "@mui/material/AccordionDetails";
-import Typography from "@mui/material/Typography";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
-import './Accordian.css'
+import "./Accordian.css";
 
 const Accordian = () => {
   const ques_and_ans = [
@@ -40,10 +39,14 @@ const Accordian = () => {
             id="panel1a-header"
             style={{ height: "60px" }}
           >
-            <h3 style={{ fontWeight: "600" }} className="accordian_ques">{items.question}</h3>
+            <h3 style={{ fontWeight: "600" }} className="accordian_ques">
+              {items.question}
+            </h3>
           </AccordionSummary>
           <AccordionDetails>
-            <p style={{ fontWeight: "500" }} className="accordian_ans">{items.answer}</p>
+            <p style={{ fontWeight: "500" }} className="accordian_ans">
+              {items.answer}
+            </p>
           </AccordionDetails>
         </Accordion>
       ))}

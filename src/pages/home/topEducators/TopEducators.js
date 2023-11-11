@@ -10,48 +10,10 @@ import sanjay_sir from "../../../assets/profilepic/sanjay_sir.png";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const TopEducators = () => {
-  const educators = [
-    {
-      educator_name: "Aruna Mam",
-      profile: aruna_mam,
-      students_count: "50000+ Students Taught",
-      subject: "Subject Name",
-    },
-    {
-      educator_name: "Agar Sir",
-      profile: agar_sir,
-      students_count: "20000+ Students Taught",
-      subject: "Subject Name",
-    },
-    {
-      educator_name: "Niharika Mam",
-      profile: niharika_mam,
-      students_count: "35000+ Students Taught",
-      subject: "Subject Name",
-    },
-    {
-      educator_name: "Mohit Sir",
-      profile: mohit_sir,
-      students_count: "40000+ Students Taught",
-      subject: "Subject Name",
-    },
-    {
-      educator_name: "Ruchi Mam",
-      profile: ruchi_mam,
-      students_count: "30000+ Students Taught",
-      subject: "Subject Name",
-    },
-    {
-      educator_name: "Sanjay Sir",
-      profile: sanjay_sir,
-      students_count: "20000+ Students Taught",
-      subject: "Subject Name",
-    },
-  ];
-  const { staff, getAllStaff } = useContext(CoursesData)
+  const { staff, getAllStaff } = useContext(CoursesData);
   useEffect(() => {
     getAllStaff();
-  }, [])
+  }, []);
   // console.log('line55', staff)
   return (
     <>
@@ -75,7 +37,6 @@ const TopEducators = () => {
           </p>
         </div>
         <div className="educators">
-          {/* {educators.map((item, index) => ( */}
           {staff?.data?.map((item, index) => (
             <div className="educator_profile" key={index}>
               <img src={item.profilePhoto} alt="profile" />

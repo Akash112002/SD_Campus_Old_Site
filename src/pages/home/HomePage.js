@@ -18,19 +18,18 @@ import India_TopEducators from "../course_details/india_top_educators/India_TopE
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
-
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [clicked, setClicked] = useState()
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [clicked, setClicked] = useState();
   // console.log('line22', selectedCategory)
 
-  const { getCourses, courses, getAllCategory, category, getBanner, banner } = useContext(CoursesData)
-
+  const { getCourses, courses, getAllCategory, category, getBanner, banner } =
+    useContext(CoursesData);
 
   useEffect(() => {
-    getCourses()
-    getAllCategory()
-    getBanner()
-  }, [])
+    getCourses();
+    getAllCategory();
+    getBanner();
+  }, []);
 
   // console.log(banner)
   return (
@@ -42,13 +41,24 @@ const HomePage = () => {
 
       <section className="explore_learning">
         <Wrapper>
-          <Explore category={category?.data} setSelectedCategory={setSelectedCategory} setClicked={setClicked} />
+          <Explore
+            category={category?.data}
+            setSelectedCategory={setSelectedCategory}
+            setClicked={setClicked}
+          />
         </Wrapper>
       </section>
 
       <section className="top_courses">
         <Wrapper>
-          <TopCourses courses={courses} category={category?.data} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} clicked={clicked} setClicked={setClicked} />
+          <TopCourses
+            courses={courses}
+            category={category?.data}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+            clicked={clicked}
+            setClicked={setClicked}
+          />
         </Wrapper>
       </section>
       <section className="top_educators">

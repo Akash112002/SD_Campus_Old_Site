@@ -98,8 +98,12 @@
 }
 
 @media (max-width: 550px) {
-  .heading {
+  .heading > h1 {
     width: 100%;
+    font-size: 1.4rem;
+    font-weight: 600 !important;
+  }
+  .heading > p {
     font-size: 1.1rem;
   }
 }

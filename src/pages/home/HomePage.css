@@ -10,7 +10,7 @@
 .top_courses {
   width: 100%;
   height: 100%;
-  margin-top: 5rem;
+  margin-top: 4rem;
 }
 .top_educators {
   background: #f4e6fe;
@@ -20,13 +20,13 @@
 }
 
 .why_sd_section {
-  margin-top: 5rem;
+  margin-top: 4rem;
   width: 100%;
   height: 100%;
 }
 
 .popular_exams {
-  margin-top: 5rem;
+  margin-top: 4rem;
   width: 100%;
   height: 100%;
 }
@@ -37,19 +37,25 @@
 }
 
 .testimonials_section {
-  margin-top: 5rem;
+  margin-top: 4rem;
   width: 100%;
   height: 100%;
 }
 
 .refer_section {
-  margin-top: 5rem;
+  margin-top: 4rem;
   width: 100%;
   height: 100%;
 }
 
 .learning_junction_section {
-  margin-top: 5rem;
+  margin-top: 4rem;
   width: 100%;
   height: 100%;
+}
+
+@media (max-width: 550px) {
+  .top_courses {
+    margin-top: 3rem;
+  }
 }
