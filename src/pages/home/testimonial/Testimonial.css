@@ -44,6 +44,7 @@
   flex-direction: column;
   justify-content: center;
   position: relative;
+  margin-bottom: 1rem;
 }
 
 .testimonial_box > img {
@@ -125,9 +126,5 @@
 @media (max-width: 550px) {
   .testimonial_wrapper > h1 {
     font-size: 1.3rem;
-  }
-
-  .testimonial_box {
-    margin-bottom: 2rem;
   }
 }

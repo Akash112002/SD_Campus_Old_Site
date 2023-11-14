@@ -8,7 +8,7 @@ import gift from "../../assets/gift.png";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
@@ -23,17 +23,18 @@ const Navbar = () => {
   //   if (window.location.pathname !== '/login') setFromLogin(false)
 
   // }, [fromLogin])
-  const navigate = useNavigate()
-  let isLoggedIn = localStorage.getItem('isLoggedIn')
-  const userDetails = isLoggedIn ? JSON.parse(localStorage.getItem('userDetails')) : ''
+  const navigate = useNavigate();
+  let isLoggedIn = localStorage.getItem("isLoggedIn");
+  const userDetails = isLoggedIn
+    ? JSON.parse(localStorage.getItem("userDetails"))
+    : "";
   // const userDetails = ''
   const handleLogout = () => {
     localStorage.removeItem("userDetails");
-    localStorage.removeItem("isLoggedIn")
-    localStorage.removeItem("token")
-    window.location.reload()
-
-  }
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("token");
+    window.location.reload();
+  };
   // console.log(isLoggedIn)
   return (
     <>
@@ -72,22 +73,26 @@ const Navbar = () => {
             <MdOutlineShoppingCartCheckout className="store_icon" />
             Store
           </div>
-          <div className="gift">
-            <img src={gift} alt="" />
-          </div>
-          {!isLoggedIn ? <div className="login_signup">
-            <NavLink className="login_link" to="/login">
-              <p>Login / Signup</p>
-            </NavLink>
-          </div> : userDetails ? <><AccountCircleIcon sx={{ fontSize: 20 }} /> {userDetails?.FullName?.split(" ")[0]}</> : null}
 
-          {isLoggedIn !== null && <div className="login_signup" onClick={() => handleLogout()}>
+          {!isLoggedIn ? (
+            <div className="login_signup">
+              <NavLink className="login_link" to="/login">
+                <p>Login / Signup</p>
+              </NavLink>
+            </div>
+          ) : userDetails ? (
+            <>
+              <AccountCircleIcon sx={{ fontSize: 20 }} />{" "}
+              {userDetails?.FullName?.split(" ")[0]}
+            </>
+          ) : null}
 
-            <p>Logout</p>
-
-          </div>}
+          {isLoggedIn !== null && (
+            <div className="login_signup" onClick={() => handleLogout()}>
+              <p>Logout</p>
+            </div>
+          )}
         </div>
-
       </nav>
     </>
   );

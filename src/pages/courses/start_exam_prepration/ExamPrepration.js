@@ -1,13 +1,19 @@
 import React from "react";
 import "./ExamPrepration.css";
+import preprationImg from "../../../assets/prepration.png";
 
 const ExamPrepration = () => {
   return (
     <>
       <div className="prepration_wrapper">
-        <h1>Start Your Exam Preparation Now!</h1>
-        <p>Practice, Analyze and Improve.</p>
-        <button>Get Started for Free</button>
+        <div className="prepration_img">
+          <img src={preprationImg} alt="" />
+        </div>
+        <div className="prepration_details">
+          <h1>Start Your Exam Preparation Now!</h1>
+          <p>Practice, Analyze and Improve.</p>
+          <button>Get Started for Free</button>
+        </div>
       </div>
     </>
   );

@@ -23,20 +23,16 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 
 const Courses = () => {
-
-
-  const { getCourses, courses } = useContext(CoursesData)
-
+  const { getCourses, courses } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses()
-  }, [])
-
+    getCourses();
+  }, []);
 
   return (
     <>
       <Navbar />
-      <div className="courses" style={{ marginTop: '30px' }}>
+      <div className="courses">
         <Wrapper>
           <div className="courses_wrapper">
             <div className="courses_left_side">
@@ -90,7 +86,7 @@ const Courses = () => {
         </Wrapper>
       </div>
 
-      <div className="top_courses">
+      <div className="top_courses ">
         <Wrapper>
           <TopCourses courses={courses} />
         </Wrapper>
@@ -113,11 +109,11 @@ const Courses = () => {
           <Refer />
         </Wrapper>
       </div>
- <div className="testimonials_section">
+      <div className="testimonials_section">
         <Wrapper>
           <Testimonial />
         </Wrapper>
-      </div> 
+      </div>
 
       <div className="FAQ_Section">
         <Wrapper>
@@ -126,9 +122,7 @@ const Courses = () => {
       </div>
 
       <div className="exam_prepration">
-        <Wrapper>
-          <ExamPrepration />
-        </Wrapper>
+        <ExamPrepration />
       </div>
       <Footer />
     </>
