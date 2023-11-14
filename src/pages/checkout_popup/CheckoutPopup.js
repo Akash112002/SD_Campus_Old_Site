@@ -52,23 +52,17 @@ const CheckoutPopup = ({ course }) => {
     setSelectedValue(value);
   };
 
-
-  const { getCoupons, coupon } = useContext(CoursesData)
+  const { getCoupons, coupon } = useContext(CoursesData);
 
   useEffect(() => {
-    getCoupons()
-
-  }, [])
+    getCoupons();
+  }, []);
   // console.log(coupon)
 
   return (
     <>
       <div className="checkout_wrapper">
-        <button
-          variant="outlined"
-          onClick={handleClickOpen}
-          className="buy_now"
-        >
+        <button onClick={handleClickOpen} className="buy_now">
           Buy Now
         </button>
         <SimpleDialog

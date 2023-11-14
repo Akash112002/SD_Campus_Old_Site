@@ -17,7 +17,6 @@ const DiscountBanner = ({ course }) => {
           </h2>
         </div>
         <div className="discount_right">
-          {/* <button className="buy_now">Buy Now</button> */}
           <CheckoutPopup course={course} />
         </div>
       </div>

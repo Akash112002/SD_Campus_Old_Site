@@ -6,7 +6,6 @@ import Faq from "../courses/asked_Ques/Faq";
 import Testimonial from "../home/testimonial/Testimonial";
 import { LuRadio } from "react-icons/lu";
 import { AiOutlineDownload } from "react-icons/ai";
-import coursedetailbanner from "../../assets/coursedetails.png";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
 import BookCounselling from "./book_counselling/BookCounselling";
@@ -18,14 +17,13 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 
 const CourseDetails = () => {
-
-
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } = useContext(CoursesData);
-  const { Id } = useParams()
+  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
+    useContext(CoursesData);
+  const { Id } = useParams();
   useEffect(() => {
-    getBatchDetailsById(Id)
-    getLecturesByBatchId(Id)
-  }, [])
+    getBatchDetailsById(Id);
+    getLecturesByBatchId(Id);
+  }, []);
 
   // console.log(lectures)
 
@@ -45,8 +43,6 @@ const CourseDetails = () => {
               </p>
               <h1>{course?.data?.batchName}</h1>
               <p className="course_details_header_para">
-
-
                 {strippedString?.slice(0, 300)}{" "}
                 {strippedString?.length > 30 ? "..." : ""}
                 <span style={{ color: "red", fontWeight: "600" }}>
@@ -54,7 +50,8 @@ const CourseDetails = () => {
                 </span>
               </p>
               <p className="teacher_name">
-                By: {course?.data?.teachers[0]?.name} <span className="primary_color">+ 3 more teachers</span>
+                By: {course?.data?.teachers[0]?.name}{" "}
+                <span className="primary_color">+ 3 more teachers</span>
               </p>
               <div className="download_course_btn">
                 <p>Having any doubts about this course?</p>
@@ -65,7 +62,11 @@ const CourseDetails = () => {
               </div>
             </div>
             <div className="course_details_rightside">
-              <img src={course?.data?.banner} alt="detailbanner" style={{ objectFit: 'cover', width: '100%' }} />
+              <img
+                src={course?.data?.banner}
+                alt="detailbanner"
+                style={{ objectFit: "cover", width: "100%" }}
+              />
             </div>
           </div>
         </Wrapper>

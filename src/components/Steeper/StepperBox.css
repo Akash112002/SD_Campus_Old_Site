@@ -78,12 +78,3 @@
     font-size: 11px;
   }
 }
-
-@media (max-width: 480px) {
-  .continue_button,
-  .next_button {
-    margin-left: 1rem;
-    padding: 0.3rem 1.7rem;
-    font-size: 12px;
-  }
-}

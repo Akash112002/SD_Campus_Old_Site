@@ -14,15 +14,15 @@
   cursor: pointer;
 }
 
-.buy_now {
+/* .buy_now {
   display: flex;
   width: 100%;
-}
+} */
 
 .popup_wrapper {
   padding: 20px;
   height: 29rem;
-  width: 37rem;
+  width: 37.5rem;
   overflow-x: hidden;
 }
 
@@ -57,12 +57,12 @@
 
 @media (max-width: 600px) {
   .checkout_wrapper > button {
-    padding: 0.5rem 3.5rem;
+    padding: 0.5rem 3rem;
     font-size: 11px;
   }
 
   .popup_wrapper {
-    width: 25rem;
+    width: 26rem;
   }
 
   .checkout_title {
@@ -72,12 +72,12 @@
 
 @media (max-width: 480px) {
   .checkout_wrapper > button {
-    padding: 0.5rem 3.5rem;
-    font-size: 11px;
+    padding: 0.5rem 2rem;
+    font-size: 12px;
   }
 
   .popup_wrapper {
-    width: 19rem;
+    width: 21rem;
   }
 
   .checkout_title {

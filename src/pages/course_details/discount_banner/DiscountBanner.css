@@ -7,10 +7,10 @@
     rgba(255, 184, 0, 1),
     rgba(255, 227, 179, 0.5)
   );
-  width: 80%;
+  width: 75%;
   margin: 0 auto;
   margin-top: -2.5rem;
-  padding: 1rem 2rem;
+  padding: 1rem 1.5rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -111,7 +111,7 @@
   }
 
   .discount_right {
-    width: 25%;
+    width: 50%;
   }
 
   .old_price {
@@ -152,7 +152,7 @@
   }
 
   .discount_right {
-    width: 25%;
+    width: 35%;
   }
 
   .old_price {

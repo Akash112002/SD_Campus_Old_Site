@@ -25,6 +25,7 @@
   font-size: 2.2rem;
   color: #fff;
   font-weight: 600;
+  width: 70%;
 }
 
 .counselling_leftside > p {
@@ -159,9 +160,13 @@
     flex-direction: column;
   }
 
-  .book_counselling_wrapper {
+  /* .book_counselling_wrapper {
     padding: 1rem 2rem;
     height: 45vh;
+  } */
+
+  .call_input_box > input {
+    font-size: 0.8rem;
   }
 }
 
@@ -179,6 +184,7 @@
   }
   .counselling_rightside > img {
     width: 15rem;
+    margin-top: 3rem;
   }
 
   .counselling_leftside {
@@ -191,6 +197,7 @@
     padding: 10px 15px;
     font-size: 12px;
   }
+
   .book_call {
     align-items: center;
   }
@@ -207,7 +214,10 @@
 
   .book_counselling_wrapper {
     padding: 1rem 2rem;
-    height: 90vh;
     flex-direction: column;
+  }
+
+  .counselling_leftside > h1 {
+    width: 100%;
   }
 }
