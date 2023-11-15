@@ -107,3 +107,11 @@
     font-size: 1.1rem;
   }
 }
+
+@media (max-width: 400px) {
+  .heading > p {
+    width: 70%;
+    margin: 0 auto;
+    font-size: 0.9rem;
+  }
+}

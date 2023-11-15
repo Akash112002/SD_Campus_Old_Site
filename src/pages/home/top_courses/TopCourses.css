@@ -148,6 +148,18 @@
     overflow-x: auto;
     white-space: nowrap;
   }
+
+  .courses_names::-webkit-scrollbar {
+    width: 0.1rem;
+  }
+
+  .courses_names::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .courses_names::-webkit-scrollbar-thumb {
+    background: transparent;
+  }
 }
 
 @media (max-width: 550px) {
@@ -217,5 +229,11 @@
 
   .courses_names {
     gap: 0.6rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .courses_and_materials {
+    height: 48vh;
   }
 }
