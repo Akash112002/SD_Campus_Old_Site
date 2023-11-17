@@ -262,7 +262,7 @@ nav ul li a:not(.active):hover {
     width: 2rem;
   }
 
-  .hamburger {
+  /* .hamburger {
     top: 1.2rem;
     left: 1.3rem;
   }
@@ -270,10 +270,10 @@ nav ul li a:not(.active):hover {
   .login_signup {
     height: 5.5vh;
     padding: 12px 10px;
-  }
+  } */
 
-  /* .hamburger {
-    top: 2rem;
+  .hamburger {
+    top: 1.6rem;
   }
 
   nav {
@@ -283,7 +283,7 @@ nav ul li a:not(.active):hover {
   .login_signup {
     height: 5vh;
     padding: 12px 10px;
-  } */
+  }
 
   .hamburger > img {
     width: 1.8rem;

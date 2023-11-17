@@ -165,6 +165,7 @@
 @media (max-width: 550px) {
   .courses_and_materials {
     padding: 0px 10px;
+    /* height: 50vh; */
   }
 
   .card {
@@ -234,6 +235,6 @@
 
 @media (max-width: 350px) {
   .courses_and_materials {
-    height: 48vh;
+    height: 35vh;
   }
 }

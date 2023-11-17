@@ -83,6 +83,11 @@
   .explore_right_icon {
     display: none !important;
   }
+
+  .explore_courses_container > .explore_box {
+    height: 145px;
+    width: 145px;
+  }
 }
 
 @media (max-width: 550px) {
