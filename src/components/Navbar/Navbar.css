@@ -79,8 +79,8 @@ nav ul li a:not(.active):hover {
 }
 
 .search {
-  width: 50px;
-  height: 50px;
+  width: 46px;
+  height: 46px;
   border: 1px solid #d5d5d5;
   border-radius: 50%;
   -webkit-border-radius: 50%;
@@ -93,27 +93,10 @@ nav ul li a:not(.active):hover {
   cursor: pointer;
 }
 
-.gift {
-  display: none;
-  width: 50px;
-  height: 50px;
-  border: 1px solid #d5d5d5;
-  border-radius: 50%;
-  /* display: flex; */
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-.gift > img {
-  width: 2rem;
-}
-
 .login_signup {
   display: flex;
   align-items: center;
-  height: 7vh;
+  height: 6.5vh;
   border: 1px solid var(--secondaryColor);
   padding: 10px 15px;
   border-radius: 4px;
@@ -123,11 +106,10 @@ nav ul li a:not(.active):hover {
   -o-border-radius: 4px;
   font-weight: 600;
   cursor: pointer;
-  color: var(--secondaryColor);
   margin: auto;
 }
 
-.login_signup > p {
+.login_signup > a > p {
   font-size: 15px;
   color: var(--secondaryColor);
 }
@@ -156,10 +138,6 @@ nav ul li a:not(.active):hover {
 @media (max-width: 1230px) {
   nav .title {
     font-size: 0.8rem;
-  }
-
-  nav {
-    height: 10.5vh;
   }
 
   .login_signup {
@@ -211,24 +189,6 @@ nav ul li a:not(.active):hover {
   .login_signup > a > p {
     font-size: 13px;
   }
-
-  /* 
-  .gift {
-    display: none;
-    width: 50px;
-    height: 50px;
-    border: 1px solid #d5d5d5;
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
-  .gift > img {
-    width: 2rem;
-  } */
 }
 
 @media (max-width: 820px) {
@@ -242,7 +202,6 @@ nav ul li a:not(.active):hover {
     width: 100%;
     height: 50vh;
     background: #fff;
-    /* margin-top: -5px; */
   }
 
   .nav_store {
@@ -273,7 +232,6 @@ nav ul li a:not(.active):hover {
   nav {
     justify-content: space-between;
     padding: 0 3rem;
-    height: 7vh;
   }
 
   .hamburger {
@@ -285,45 +243,23 @@ nav ul li a:not(.active):hover {
   }
 
   .hamburger {
-    top: 1.5rem;
+    top: 1rem;
     left: 2rem;
   }
 
   .login_signup {
-    height: 4vh;
-    padding: 0px 12px;
-  }
-}
-
-@media (max-width: 768px) {
-  .hamburger {
-    top: 1.2rem;
-    left: 2rem;
-  }
-
-  nav {
-    height: 7vh;
-  }
-
-  .login_signup {
-    height: 5vh;
+    height: 6vh;
     padding: 0px 12px;
   }
 }
 
 @media (max-width: 550px) {
-  nav {
-    height: 8vh;
-    /* margin-bottom: 2rem; */
-  }
-
-  .gift,
   .search {
     display: none;
   }
 
   .logo > img {
-    width: 2.1rem;
+    width: 2rem;
   }
 
   .hamburger {
@@ -331,23 +267,30 @@ nav ul li a:not(.active):hover {
     left: 1.3rem;
   }
 
+  .login_signup {
+    height: 5.5vh;
+    padding: 12px 10px;
+  }
+
+  /* .hamburger {
+    top: 2rem;
+  }
+
+  nav {
+    height: 9vh;
+  }
+
+  .login_signup {
+    height: 5vh;
+    padding: 12px 10px;
+  } */
+
   .hamburger > img {
     width: 1.8rem;
   }
 
-  nav ul {
-    top: 4rem;
-    left: -1px;
-    width: 100%;
-  }
-
   .logo > img {
     margin-left: 1rem;
-  }
-
-  .login_signup {
-    height: 4.7vh;
-    padding: 12px 10px;
   }
 
   .right_section > .login_signup {
@@ -355,6 +298,6 @@ nav ul li a:not(.active):hover {
   }
 
   nav ul {
-    margin-top: -5px;
+    /* margin-top: 2rem; */
   }
 }

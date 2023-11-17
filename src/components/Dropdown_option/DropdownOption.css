@@ -1,10 +1,10 @@
 .dropdown-button {
   display: flex;
   align-items: center;
-  height: 7vh;
+  height: 6vh;
   background: transparent;
   border: 1px solid var(--secondaryColor);
-  padding: 10px 15px;
+  padding: 10px 13px;
   border-radius: 4px;
   -webkit-border-radius: 4px;
   -moz-border-radius: 4px;

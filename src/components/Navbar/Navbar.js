@@ -4,7 +4,6 @@ import logo from "../../assets/logo.png";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
-import gift from "../../assets/gift.png";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
@@ -77,7 +76,7 @@ const Navbar = () => {
           {!isLoggedIn ? (
             <div className="login_signup">
               <NavLink className="login_link" to="/login">
-                <p>Login / Signup</p>
+                <p>Login | Signup</p>
               </NavLink>
             </div>
           ) : userDetails ? (
