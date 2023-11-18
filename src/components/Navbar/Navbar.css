@@ -278,3 +278,6 @@ nav ul li a:not(.active):hover {
     /* margin-top: 2rem; */
   }
 }
+
+@media (max-width: 350px) {
+}
