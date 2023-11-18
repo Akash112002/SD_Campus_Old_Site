@@ -70,7 +70,6 @@
 @media (max-width: 768px) {
   .discount_wrapper {
     width: 100%;
-    margin-top: -4rem;
   }
   .discount_left {
     width: 60%;

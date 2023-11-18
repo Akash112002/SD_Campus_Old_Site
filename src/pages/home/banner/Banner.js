@@ -2,7 +2,6 @@ import React from "react";
 import "./Banner.css";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
-import banner from "../../../assets/banner.png";
 
 const Banner = ({ banner }) => {
   const settings = {

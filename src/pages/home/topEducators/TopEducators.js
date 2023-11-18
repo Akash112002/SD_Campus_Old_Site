@@ -1,12 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
-import aruna_mam from "../../../assets/profilepic/aruna_mam.png";
-import agar_sir from "../../../assets/profilepic/agar_sir.png";
-import niharika_mam from "../../../assets/profilepic/niharika_mam.png";
-import mohit_sir from "../../../assets/profilepic/mohit_sir.png";
-import ruchi_mam from "../../../assets/profilepic/ruchi_mam.png";
-import sanjay_sir from "../../../assets/profilepic/sanjay_sir.png";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const TopEducators = () => {

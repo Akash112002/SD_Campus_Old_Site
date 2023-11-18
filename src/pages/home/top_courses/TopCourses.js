@@ -4,8 +4,15 @@ import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
-import NotFound from "../../../components/NotFound/NotFound"
-const TopCourses = ({ courses, category, selectedCategory, setSelectedCategory, setClicked, clicked }) => {
+import NotFound from "../../../components/NotFound/NotFound";
+const TopCourses = ({
+  courses,
+  category,
+  selectedCategory,
+  setSelectedCategory,
+  setClicked,
+  clicked,
+}) => {
   // console.log(courses)
   const top_courses_names = [
     {
@@ -93,18 +100,14 @@ const TopCourses = ({ courses, category, selectedCategory, setSelectedCategory, 
     },
   ];
 
-
-
-  const navigate = useNavigate()
-  const { getCourses } = useContext(CoursesData)
+  const navigate = useNavigate();
+  const { getCourses } = useContext(CoursesData);
   const handleCategoryChange = (stream) => {
-    getCourses(stream)
-
-  }
+    getCourses(stream);
+  };
   useEffect(() => {
-    getCourses(selectedCategory)
-  }, [selectedCategory])
-
+    getCourses(selectedCategory);
+  }, [selectedCategory]);
 
   return (
     <>
@@ -116,42 +119,81 @@ const TopCourses = ({ courses, category, selectedCategory, setSelectedCategory, 
 
         <div className="courses_names">
           {category?.map((item, index) => {
-
             // console.log(item?.name == selectedCategory)
             let check = false;
-            let checkForSamePage = false
+            let checkForSamePage = false;
             // checkForSamePage = selectedCategory == '' ? '' : setClicked('')
 
-            check = item?.name == selectedCategory
+            check = item?.name == selectedCategory;
 
-            return <p key={index} style={{ background: clicked == item?.id ? '#9603f2' : check ? '#9603f2' : 'white', color: clicked == item?.id ? 'white' : check ? 'white' : 'black' }} onClick={() => {
-              handleCategoryChange(item?.name);
-              setClicked(item?.id)
-              setSelectedCategory('')
-            }}>{item.name}</p>
+            return (
+              <p
+                key={index}
+                style={{
+                  background:
+                    clicked == item?.id
+                      ? "#9603f2"
+                      : check
+                      ? "#9603f2"
+                      : "white",
+                  color:
+                    clicked == item?.id ? "white" : check ? "white" : "black",
+                }}
+                onClick={() => {
+                  handleCategoryChange(item?.name);
+                  setClicked(item?.id);
+                  setSelectedCategory("");
+                }}
+              >
+                {item.name}
+              </p>
+            );
           })}
         </div>
         {/* <NavLink to="/courses_details"> */}
         <div className="courses_and_materials">
-          {courses?.data?.length > 0 ? courses?.data?.map((item, index) => (
-            <div className="card" key={index} onClick={() => navigate(`/courses_details/${item?.id}`)}>
-              < span >
-                <LuRadio /> LIVE CLASS
-              </span>
-              <div className="poster">
-                <img src={item.banner} alt="poster" style={{ objectFit: 'cover', width: '200px', height: '120px', borderRadius: '8px' }} />
+          {courses?.data?.length > 0 ? (
+            courses?.data?.map((item, index) => (
+              <div
+                className="card"
+                key={index}
+                onClick={() => navigate(`/courses_details/${item?.id}`)}
+              >
+                <span>
+                  <LuRadio /> LIVE CLASS
+                </span>
+                <div className="poster">
+                  <img
+                    src={item.banner}
+                    alt="poster"
+                    style={{
+                      objectFit: "cover",
+                      width: "200px",
+                      height: "120px",
+                      borderRadius: "8px",
+                    }}
+                  />
+                </div>
+                <div className="description">
+                  <h1>{item.batchName}</h1>
+                  <p>{item.studentCount}</p>
+                  <p>
+                    {item.language == "enhi"
+                      ? "English & Hindi"
+                      : item?.language == "en"
+                      ? "English"
+                      : "Hindi"}
+                  </p>
+                </div>
               </div>
-              <div className="description">
-                <h1>{item.batchName}</h1>
-                <p>{item.studentCount}</p>
-                <p>{item.language == 'enhi' ? 'English & Hindi' : item?.language == 'en' ? 'English' : "Hindi"}</p>
-              </div>
-            </div>
-          )) : <NotFound />}
-        </div >
+            ))
+          ) : (
+            <NotFound />
+          )}
+        </div>
         {/* </NavLink > */}
         {/* <button className="explore_course_btn">Explore Courses</button> */}
-      </div >
+      </div>
     </>
   );
 };
