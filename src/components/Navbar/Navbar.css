@@ -258,4 +258,20 @@ nav ul li a:not(.active):hover {
   .search {
     display: none;
   }
+  .hamburger {
+    top: 1.6rem;
+    left: 2rem;
+  }
+
+  nav {
+    height: 9vh;
+  }
+
+  .login_signup {
+    height: 5vh;
+    padding: 0px 12px;
+  }
+  .hamburger > img {
+    width: 1.9rem;
+  }
 }
