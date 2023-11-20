@@ -1,5 +1,4 @@
 import React, { useContext, useEffect, useState } from "react";
-import Navbar from "./components/Navbar/Navbar";
 import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import Footer from "./components/Footer/Footer";
@@ -18,9 +17,18 @@ import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
 import More from "./pages/more/More";
 import CurrentAffair from "./pages/currentaffair/CurrentAffair";
 import Signup from "./pages/auth/signup/Signup";
+import About from "./pages/about/About";
+import ContactUs from "./pages/contact_us/ContactUs";
+import Blog from "./pages/blog/Blog";
+import CarrierWith_Us from "./pages/carrier_with_us/CarrierWith_Us";
+import Our_Initiative from "./pages/our_initiative/Our_Initiative";
+import ExamInfo from "./pages/exam_info/ExamInfo";
+import Bestselling_Courses from "./pages/bestselling_courses/Bestselling_Courses";
+import JustLaunched from "./pages/just_launched/JustLaunched";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
+
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
@@ -38,7 +46,11 @@ const App = () => {
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route exact path="/" element={<HomePage />} />
           <Route exact path="/testseries" element={<TestSeries />} />
-          <Route exact path="/testseries_details" element={<TestSeriesDetails />} />
+          <Route
+            exact
+            path="/testseries_details"
+            element={<TestSeriesDetails />}
+          />
           <Route exact path="/courses" element={<Courses />} />
           <Route path="/" element={<HomePage />} />
           <Route path="/testseries" element={<TestSeries />} />
@@ -47,7 +59,17 @@ const App = () => {
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/more" element={<More />} />
-
+          <Route path="/about" element={<About />} />
+          <Route path="/contact_us" element={<ContactUs />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
+          <Route path="/our_initiative" element={<Our_Initiative />} />
+          <Route path="/exam_info" element={<ExamInfo />} />
+          <Route
+            path="/bestselling_courses"
+            element={<Bestselling_Courses />}
+          />
+          <Route path="/just_launched" element={<JustLaunched />} />
         </Routes>
       </div>
     </>

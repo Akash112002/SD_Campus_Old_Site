@@ -11,6 +11,12 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleSearchClick = () => {
+    setIsExpanded(!isExpanded);
+  };
+
   const menuOptions = [
     { title: "Courses", path: "/courses" },
     { title: "Test Series", path: "/testseries" },
@@ -53,6 +59,7 @@ const Navbar = () => {
           </div>
         </div>
 
+        {/* 
         <ul className={menuOpen ? "open" : ""}>
           {menuOptions.map((item, index, icon) => (
             <li key={index}>
@@ -61,12 +68,29 @@ const Navbar = () => {
               </NavLink>
             </li>
           ))}
-        </ul>
+        </ul> */}
 
         <div className="right_section">
-          <div className="search">
-            <SearchIcon />
+          <div className="search_container">
+            <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+              <input type="text" placeholder="Search..." />
+            </div>
+            <div className="search-icon" onClick={handleSearchClick}>
+              <SearchIcon />
+            </div>
           </div>
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index, icon) => (
+                <li key={index}>
+                  <NavLink className="title" to={item.path} icon={icon}>
+                    {item.title}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="nav_store">
             <MdOutlineShoppingCartCheckout className="store_icon" />
             Store

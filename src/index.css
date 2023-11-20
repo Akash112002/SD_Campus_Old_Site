@@ -19,3 +19,7 @@
 .primary_color {
   color: var(--primaryColor);
 }
+
+a {
+  text-decoration: none;
+}

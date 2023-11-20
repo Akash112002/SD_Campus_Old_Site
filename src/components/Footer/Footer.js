@@ -2,14 +2,15 @@ import React from "react";
 import "./Footer.css";
 import Wrapper from "../Wrapper/Wrapper";
 import { FaXTwitter } from "react-icons/fa6";
-import { CgMail } from "react-icons/cg";
 import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
-import { BiLogoTelegram } from "react-icons/bi";
-import logo from "../../assets/logo.png";
+import { FaFacebookF } from "react-icons/fa";
+
+import logo from "../../assets/logo2.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
+import { NavLink } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -18,11 +19,12 @@ const Footer = () => {
         <Wrapper>
           <div className="footer_down">
             <div className="descrip">
-              <img src={logo} alt="" />
+              <img src={logo} alt="logo" />
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit ut
-                aliquam, purus sit amet luctus venenatis, lectus magna fringilla
-                urna, porttitor Lorem ipsum dolor sit amet.
+                SD Campus is an interactive online interface, helping students
+                in achieving their dreams and goals for a brighter future. We
+                are building skills in school students and providing right
+                guidance.
               </p>
             </div>
             <div className="call_us">
@@ -35,18 +37,37 @@ const Footer = () => {
 
             <div className="company">
               <h3>COMPANY</h3>
-              <p>Home</p>
-              <p>About Us</p>
-              <p>Contact Us</p>
-              <p>Blog</p>
-              <p>Carrer with Us</p>
-              <p>Our Initiative</p>
-              <p>Exam Info</p>
+              <NavLink to="/">
+                <p>Home</p>
+              </NavLink>
+              <NavLink to="/about">
+                <p>About Us</p>
+              </NavLink>
+              <NavLink to="/contact_us">
+                <p>Contact Us</p>
+              </NavLink>
+              <NavLink to="/blog">
+                <p>Blog</p>
+              </NavLink>
+              <NavLink to="/carrier_with_us">
+                <p>Carrer with Us</p>
+              </NavLink>
+              <NavLink to="/our_initiative">
+                <p>Our Initiative</p>
+              </NavLink>
+              <NavLink to="/exam_info">
+                <p>Exam Info</p>
+              </NavLink>
             </div>
             <div className="courses">
               <h3>COURSES</h3>
-              <p>Bestselling Courses</p>
-              <p>Just Launched</p>
+              <NavLink to="/bestselling_courses">
+                <p>Bestselling Courses</p>
+              </NavLink>
+              <NavLink to="/just_launched">
+                <p>Just Launched</p>
+              </NavLink>
+
               <p>SSC & Bank Exams</p>
             </div>
 
@@ -61,9 +82,19 @@ const Footer = () => {
               <p>Terms & Conditions</p>
               <p>Return & Refund Policy</p>
               <p>Privacy Policy</p>
-              <img src={playstore} alt="" width="100px" />
+              <img
+                src={playstore}
+                alt="playstore"
+                width="100px"
+                style={{ cursor: "pointer" }}
+              />
 
-              <img src={appstore} alt="" width="100px" />
+              <img
+                src={appstore}
+                alt="appstore"
+                width="100px"
+                style={{ cursor: "pointer" }}
+              />
             </div>
           </div>
           <div className="upper_part">
@@ -71,46 +102,46 @@ const Footer = () => {
               <p>FOLLOW US</p>
               <div className="socials">
                 <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
+                  href="https://www.linkedin.com/company/sd-campus/"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <FaLinkedin className="linkedin" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
+                  href="https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <FaXTwitter className="twitter" />
                 </a>
-                <a
+                {/* <a
                   href="https://www.linkedin.com/in/devakashpandey/"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <CgMail className="mail" />
-                </a>
+                </a> */}
                 <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
+                  href="https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <BsInstagram className="instagram" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
+                  href="https://www.youtube.com/@teachingexamssdcampus"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <BsYoutube className="youtube" />
                 </a>
                 <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
+                  href="https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  <BiLogoTelegram className="telegram" />
+                  <FaFacebookF className="facebook" />
                 </a>
               </div>
             </div>
