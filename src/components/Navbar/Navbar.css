@@ -160,11 +160,18 @@ input[type="text"] {
   nav .title {
     font-size: 0.8rem;
   }
+
+  .search-icon {
+    right: 35rem;
+  }
 }
 
 @media (max-width: 1080px) {
   nav .title {
     font-size: 0.9rem;
+  }
+  .search-icon {
+    right: 32rem;
   }
 }
 
@@ -192,6 +199,9 @@ input[type="text"] {
 
   .login_signup > a > p {
     font-size: 13px;
+  }
+  .search-icon {
+    display: none;
   }
 }
 

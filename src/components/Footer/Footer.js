@@ -67,21 +67,36 @@ const Footer = () => {
               <NavLink to="/just_launched">
                 <p>Just Launched</p>
               </NavLink>
-
-              <p>SSC & Bank Exams</p>
+              <NavLink to="/ssc_bank_exams">
+                <p>SSC & Bank Exams</p>
+              </NavLink>
             </div>
 
             <div className="other_courses">
               <h3>OTHER COURSES</h3>
-              <p>UPSC Prelims Courses</p>
-              <p>Judiciary Exams</p>
-              <p>State PSC Courses</p>
+              <NavLink to="/UPSE_perlims_exams">
+                <p>UPSC Prelims Courses</p>
+              </NavLink>
+              <NavLink to="/judiciary_exam">
+                <p>Judiciary Exams</p>
+              </NavLink>
+              <NavLink to="/state_PSC_courses">
+                <p>State PSC Courses</p>
+              </NavLink>
             </div>
             <div className="policies">
               <h3>POLICIES</h3>
-              <p>Terms & Conditions</p>
-              <p>Return & Refund Policy</p>
-              <p>Privacy Policy</p>
+              <NavLink to="/terms_&_conditions">
+                <p>Terms & Conditions</p>
+              </NavLink>
+              <NavLink to="/return_refund_policy">
+                <p>Return & Refund Policy</p>
+              </NavLink>
+
+              <NavLink to="/privacy_policy">
+                <p>Privacy Policy</p>
+              </NavLink>
+
               <img
                 src={playstore}
                 alt="playstore"

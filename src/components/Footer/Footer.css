@@ -97,9 +97,9 @@ footer {
 
 .call_us > p,
 .company > a > p,
-.courses > p,
-.other_courses > p,
-.policies > p {
+.courses > a > p,
+.other_courses > a > p,
+.policies > a > p {
   color: var(--dimBlack);
   font-size: 15px;
   font-weight: 500;
@@ -168,9 +168,9 @@ footer {
 
   .call_us > p,
   .company > a > p,
-  .courses > p,
-  .other_courses > p,
-  .policies > p {
+  .courses > a > p,
+  .other_courses > a > p,
+  .policies > a > p {
     font-size: 14px;
   }
 

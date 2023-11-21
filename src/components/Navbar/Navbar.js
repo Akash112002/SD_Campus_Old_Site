@@ -20,6 +20,7 @@ const Navbar = () => {
   const menuOptions = [
     { title: "Courses", path: "/courses" },
     { title: "Test Series", path: "/testseries" },
+    // { title: "Store", path: "/" },
     // { title: "Prev. Papers", path: "/pyq" },
     // { title: "Currrent Affair", path: "/current_affair" },
     // { title: "More", path: "/more", icon: ArrowDropDownIcon },
@@ -82,11 +83,13 @@ const Navbar = () => {
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index, icon) => (
-                <li key={index}>
-                  <NavLink className="title" to={item.path} icon={icon}>
-                    {item.title}
-                  </NavLink>
-                </li>
+                <>
+                  <li key={index}>
+                    <NavLink className="title" to={item.path} icon={icon}>
+                      {item.title}
+                    </NavLink>
+                  </li>
+                </>
               ))}
             </ul>
           </div>

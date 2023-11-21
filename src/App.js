@@ -25,6 +25,13 @@ import Our_Initiative from "./pages/our_initiative/Our_Initiative";
 import ExamInfo from "./pages/exam_info/ExamInfo";
 import Bestselling_Courses from "./pages/bestselling_courses/Bestselling_Courses";
 import JustLaunched from "./pages/just_launched/JustLaunched";
+import Ssc_Bank_Exams from "./pages/ssc_bank_exams/Ssc_Bank_Exams";
+import UPSE_Perlims_Courses from "./pages/other_courses/UPSE_prelims_courses/UPSE_Perlims_Courses";
+import Judiciary_Exams from "./pages/other_courses/Judiciary_courses/Judiciary_Exams";
+import State_PSC_Courses from "./pages/other_courses/State_PSC_Courses/State_PSC_Courses";
+import Terms_Conditions from "./pages/policies/T&C/Terms_Conditions";
+import Privacy_Policy from "./pages/policies/privacy_policy/Privacy_Policy";
+import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -70,6 +77,16 @@ const App = () => {
             element={<Bestselling_Courses />}
           />
           <Route path="/just_launched" element={<JustLaunched />} />
+          <Route path="/ssc_bank_exams" element={<Ssc_Bank_Exams />} />
+          <Route
+            path="/UPSE_perlims_exams"
+            element={<UPSE_Perlims_Courses />}
+          />
+          <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
+          <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
+          <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
+          <Route path="/privacy_policy" element={<Privacy_Policy />} />
+          <Route path="/return_refund_policy" element={<R_R_Policy />} />
         </Routes>
       </div>
     </>
