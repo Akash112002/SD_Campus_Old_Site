@@ -13,7 +13,7 @@ const Terms_Conditions = () => {
           <div className="terms_condition_wrapper">
             <div className="t_c_header">
               <h1>TERMS & CONDITIONS</h1>
-              <p>
+              <p style={{ marginTop: "1rem" }}>
                 This privacy policy applies to all Users who access the Platform
                 and are therefore required to read and understand the Policy
                 before submitting any Personal Information (defined

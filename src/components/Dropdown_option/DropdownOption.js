@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import { NavLink } from "react-router-dom";
 
 const DropdownOption = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +17,7 @@ const DropdownOption = () => {
         </button>
         {isOpen && (
           <div className="dropdown-content">
-            <a href="/">Railway</a>
+            <NavLink to="/railway"> Railway</NavLink>
             <a href="/">SSC </a>
             <a href="/">Civil Exams</a>
             <a href="/">Banking</a>

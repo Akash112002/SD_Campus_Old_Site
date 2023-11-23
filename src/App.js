@@ -32,6 +32,7 @@ import State_PSC_Courses from "./pages/other_courses/State_PSC_Courses/State_PSC
 import Terms_Conditions from "./pages/policies/T&C/Terms_Conditions";
 import Privacy_Policy from "./pages/policies/privacy_policy/Privacy_Policy";
 import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
+import Railway from "./pages/dropdown_explore_pages/Railway/Railway";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -87,6 +88,7 @@ const App = () => {
           <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
           <Route path="/privacy_policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
+          <Route path="/railway" element={<Railway />} />
         </Routes>
       </div>
     </>

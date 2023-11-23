@@ -5,6 +5,7 @@ import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
+
 const TopCourses = ({
   courses,
   category,
@@ -14,43 +15,10 @@ const TopCourses = ({
   clicked,
 }) => {
   // console.log(courses)
+
   const top_courses_names = [
     {
       title: "SSC Super Pack",
-    },
-    {
-      title: "Railway",
-    },
-    {
-      title: "UPSC CSE",
-    },
-    {
-      title: "BPSE",
-    },
-    {
-      title: "AE & JE - Civil",
-    },
-    {
-      title: "SSC CGL",
-    },
-    {
-      title: "SSC MTS",
-    },
-
-    {
-      title: "SSC GD",
-    },
-    {
-      title: "AE & JE - Civil",
-    },
-    {
-      title: "SSC CGL",
-    },
-    {
-      title: "AE & JE - Civil",
-    },
-    {
-      title: "SSC CGL",
     },
   ];
 
@@ -62,41 +30,6 @@ const TopCourses = ({
       img: poster,
       alt: "poster",
       path: "/courses_details",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
     },
   ];
 
