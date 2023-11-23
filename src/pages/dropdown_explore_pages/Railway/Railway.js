@@ -9,9 +9,14 @@ import Testimonial from "../../home/testimonial/Testimonial";
 import PopularExams from "../../home/popularExams/PopularExams";
 import Faq from "../../courses/asked_Ques/Faq";
 import ExamPrepration from "../../courses/start_exam_prepration/ExamPrepration";
+import { NavLink, useNavigate } from "react-router-dom";
+import { LuRadio } from "react-icons/lu";
 
 const Railway = ({ courses, title }) => {
   const { getAllTestSeries, testSeries } = useContext(CoursesData);
+
+  const navigate = useNavigate();
+
   return (
     <>
       <Navbar />
