@@ -1,4 +1,5 @@
 import React from "react";
+import "./Privacy_Policy.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import Wrapper from "../../../components/Wrapper/Wrapper";

@@ -1,0 +1,14 @@
+.terms_condition_wrapper {
+  margin-top: 2rem;
+}
+
+.terms_condition_wrapper > div {
+  margin-top: 2rem;
+}
+
+.terms_condition_wrapper > div > h2 {
+  margin-bottom: 1rem;
+}
+
+.terms_condition_wrapper > div > p {
+}
