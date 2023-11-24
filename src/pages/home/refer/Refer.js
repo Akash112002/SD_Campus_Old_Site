@@ -9,8 +9,9 @@ const Refer = () => {
         <div className="refer_left_side">
           <h1>Refer friends to win SD Campus vouchers and Plus Subscription</h1>
           <p>
-            For every successful referral win up to ₹2,500. Also, get 1 month
-            plus subscription once
+            Share app to your friends to learn and crack the exam For every
+            successful referral win up to <b>21 INR</b> & your friend will get{" "}
+            <b>51 INR</b>.
           </p>
           <button className="refer_btn"> Refer A Friend</button>
         </div>

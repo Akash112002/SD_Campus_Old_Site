@@ -4,7 +4,7 @@ import "./Love.css";
 const Love = () => {
   const counts = [
     {
-      numbers: "1M+",
+      numbers: "100K+",
       sourse: "Happy Students",
     },
     {
@@ -12,12 +12,12 @@ const Love = () => {
       sourse: "Video Lectures",
     },
     {
-      numbers: "2500+",
-      sourse: "Mock Test",
+      numbers: "3000+",
+      sourse: "Free Test",
     },
     {
-      numbers: "8L+",
-      sourse: "Questions",
+      numbers: "3000+",
+      sourse: "Hour Weekly Content on YT",
     },
   ];
   return (

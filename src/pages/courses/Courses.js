@@ -37,8 +37,8 @@ const Courses = () => {
           <div className="courses_wrapper">
             <div className="courses_left_side">
               <h1>
-                One <span className="primary_color">Destination</span> for
-                Complete Exam <span className="primary_color">Preparation</span>
+                One StopSolution for{" "}
+                <span className="primary_color">All Exams</span>
               </h1>
               <div className="key_points">
                 <p>

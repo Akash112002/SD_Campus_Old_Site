@@ -17,13 +17,14 @@
   gap: 1.8rem;
   align-items: center;
   justify-content: center;
-  padding: 0px 20px;
+  padding: 0px 3rem;
   flex-wrap: wrap;
 }
 
 .counts_box {
-  height: 120px;
-  width: 280px;
+  /* height: 120px;
+  width: 280px; */
+  /* width: 100%; */
   background: var(--secondaryColor);
   display: flex;
   flex-direction: column;
@@ -36,6 +37,7 @@
   -ms-border-radius: 12px;
   -o-border-radius: 12px;
   color: #fff;
+  padding: 1rem 4rem;
 }
 
 .counts_box > h1 {
@@ -49,8 +51,8 @@
 
 @media (max-width: 1200px) {
   .counts_box {
-    height: 100px;
-    width: 250px;
+    /* height: 100px;
+    width: 250px; */
   }
 
   .love_wrapper {
@@ -73,8 +75,8 @@
 
 @media (max-width: 768px) {
   .counts_box {
-    height: 80px;
-    width: 200px;
+    /* height: 80px;
+    width: 200px; */
   }
 
   .counts_box > h1 {
@@ -93,8 +95,9 @@
 
 @media (max-width: 580px) {
   .counts_container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    /* display: grid;
+    grid-template-columns: repeat(2, 1fr); */
+    flex-wrap: wrap;
   }
 
   .love_wrapper > h1 {
@@ -107,8 +110,8 @@
     font-size: 1.4rem;
   }
   .counts_box {
-    height: 70px;
-    width: 160px;
+    /* height: 70px;
+    width: 160px; */
   }
 
   .counts_box > h1 {
@@ -130,8 +133,8 @@
     font-size: 1.3rem;
   }
   .counts_box {
-    height: 60px;
-    width: 130px;
+    /* height: 60px;
+    width: 130px; */
     gap: 0.3rem;
   }
 

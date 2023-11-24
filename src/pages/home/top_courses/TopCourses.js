@@ -46,8 +46,8 @@ const TopCourses = ({
     <>
       <div className="top_courses_wrapper">
         <h1>
-          Top <span className="primary_color">Courses</span> and Complete{" "}
-          <span className="primary_color">Study Material</span> Included
+          Quality <span className="primary_color">Course</span> and{" "}
+          <span className="primary_color">Complete Study Material</span>
         </h1>
 
         <div className="courses_names">

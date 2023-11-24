@@ -13,21 +13,21 @@ const TopEducators = () => {
     <>
       <div className="top_educators_wrapper">
         <h1>
-          India's top <span className="primary_color">educators</span> to learn
-          from
+          Learn with India’s Best{" "}
+          <span className="primary_color">Educator</span>
         </h1>
         <div className="keys">
           <p>
             <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Proven history of delivering results
+            Result Driven Faculties
           </p>
           <p>
             <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Mentored past rankers
+            Vast Experience of Teaching
           </p>
           <p>
             <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Unique style of teaching
+            Magical Style of Teaching
           </p>
         </div>
         <div className="educators">

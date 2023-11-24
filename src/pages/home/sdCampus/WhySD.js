@@ -31,35 +31,33 @@ const WhySD = () => {
               Why <span className="primary_color">SD Campus?</span>
             </h1>
             <p>
-              With 1.8+ Crore Students and One of the best Selection rate in
-              India amongst online learning platforms, you can surely rely on us
-              to excel.
+              With our Expert Faculties & high quality content strategy make
+              students crack any exam. You can surely Rely on us to excel.
             </p>
             <div className="points">
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                The best online preparation and learning environment.
+                India’s Loved Faculties
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                The Most Affordable and Reliable Online Learning Platform.
+                Selection approached content
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Study material (NCERT solutions, popular book solutions, solved
-                questions, etc.)
+                Subject wise & exam wise Free Test
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Best in class preparation model.Live doubt solution
+                Best in class doubt solution
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Crack your goal with India’s top faculty.
+                All Competitive exam Study Material
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Subject wise and exam wise free mock tests.
+                Exam Oriented Test Series
               </p>
             </div>
           </div>

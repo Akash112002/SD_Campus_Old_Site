@@ -21,18 +21,19 @@ const Footer = () => {
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
-                SD Campus is an interactive online interface, helping students
-                in achieving their dreams and goals for a brighter future. We
-                are building skills in school students and providing right
-                guidance.
+                Welcome to Student Dream Campus, the place where unshakeable
+                dedication and academic achievement collide! Founded with the
+                goal of revolutionising the educational experience, we are proud
+                of our outstanding faculty and innovative approach to content
+                that equips students to succeed in any exam.
               </p>
             </div>
             <div className="call_us">
               <h3>Call us for</h3>
-              <p>Counseling: +91 xxxxxxxxxx</p>
-              <p>Support: +91 xxxxxxxxxx</p>
+              <p>Counseling: +91 7428394519</p>
+              <p>Support: +91 7428394519</p>
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
-              <p>Email: support@xyz.com</p>
+              <p>Email: contact@sdempire.co.in</p>
             </div>
 
             <div className="company">

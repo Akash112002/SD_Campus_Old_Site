@@ -22,7 +22,7 @@ const Testimonial = () => {
           TESTIMONIAL
         </p>
         <h1>
-          What They <span className="primary_color">Say?</span>
+          What Our Students <span>Say?</span>
         </h1>
         <div className="testimmonial_card_conatiner">
           {testimonial?.data?.map((item, index) => (
