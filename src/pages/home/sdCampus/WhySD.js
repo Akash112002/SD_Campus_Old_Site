@@ -8,7 +8,7 @@ import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOu
 const WhySD = () => {
   return (
     <>
-      <div className="why_sd_wrapper">
+      <div className="why_sd_wrapper" data-aos="fade-right">
         <div className="left_side">
           <div className="frame_cont">
             <iframe

@@ -22,7 +22,7 @@ const Love = () => {
   ];
   return (
     <>
-      <div className="love_wrapper">
+      <div className="love_wrapper" data-aos="fade-right">
         <h1>
           Our <span className="primary_color">Students</span> And{" "}
           <span className="primary_color">Parents</span> Love Us

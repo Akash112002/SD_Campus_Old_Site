@@ -35,7 +35,7 @@ const LearningJunction = () => {
   ];
   return (
     <>
-      <div className="junction_wrapper">
+      <div className="junction_wrapper" data-aos="fade-right">
         <div className="heading">
           <h1>
             The Learning <span className="primary_color">Junction</span>

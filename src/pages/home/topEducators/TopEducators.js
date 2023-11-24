@@ -11,7 +11,7 @@ const TopEducators = () => {
   // console.log('line55', staff)
   return (
     <>
-      <div className="top_educators_wrapper">
+      <div className="top_educators_wrapper" data-aos="fade-right">
         <h1>
           Learn with India’s Best{" "}
           <span className="primary_color">Educator</span>

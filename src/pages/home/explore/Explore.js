@@ -29,7 +29,11 @@ const Explore = ({ category, setSelectedCategory, setClicked }) => {
   };
   return (
     <>
-      <div className="explore_wrapper" style={{ position: "relative" }}>
+      <div
+        className="explore_wrapper"
+        style={{ position: "relative" }}
+        data-aos="fade-right"
+      >
         <p>
           Explore <span className="primary_color">Learning</span>
         </p>

@@ -44,7 +44,7 @@ const TopCourses = ({
 
   return (
     <>
-      <div className="top_courses_wrapper">
+      <div className="top_courses_wrapper" data-aos="fade-right">
         <h1>
           Quality <span className="primary_color">Course</span> and{" "}
           <span className="primary_color">Complete Study Material</span>

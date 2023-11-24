@@ -33,6 +33,8 @@ import Terms_Conditions from "./pages/policies/T&C/Terms_Conditions";
 import Privacy_Policy from "./pages/policies/privacy_policy/Privacy_Policy";
 import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
 import Railway from "./pages/dropdown_explore_pages/Railway/Railway";
+import Aos from "aos";
+import "aos/dist/aos.css";
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -40,6 +42,10 @@ import Railway from "./pages/dropdown_explore_pages/Railway/Railway";
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
+
+  useEffect(() => {
+    Aos.init({ duration: 1000 });
+  }, []);
 
   // console.log(process.env);
 

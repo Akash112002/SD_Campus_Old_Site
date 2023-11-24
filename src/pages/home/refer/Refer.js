@@ -5,7 +5,7 @@ import giftimg from "../../../assets/giftcard.png";
 const Refer = () => {
   return (
     <>
-      <div className="refer_wrapper">
+      <div className="refer_wrapper" data-aos="fade-right">
         <div className="refer_left_side">
           <h1>Refer friends to win SD Campus vouchers and Plus Subscription</h1>
           <p>

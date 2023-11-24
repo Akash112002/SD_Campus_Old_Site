@@ -116,11 +116,11 @@ const Railway = ({ courses, title }) => {
             <div>
               <Faq />
             </div>
-            <div>
-              <ExamPrepration />
-            </div>
           </div>
         </Wrapper>
+        <div style={{ marginTop: "2rem" }}>
+          <ExamPrepration />
+        </div>
       </div>
       <Footer />
     </>

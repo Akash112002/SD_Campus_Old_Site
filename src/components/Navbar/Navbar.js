@@ -96,7 +96,7 @@ const Navbar = () => {
 
           <div className="nav_store">
             <MdOutlineShoppingCartCheckout className="store_icon" />
-            Store
+            <span> Store</span>
           </div>
 
           {!isLoggedIn ? (
