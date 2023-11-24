@@ -1,12 +1,17 @@
-import React from 'react'
-import './NotFound.css'
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
-
+import React from "react";
+import "./NotFound.css";
+import notfoundimg from "../../assets/notfound.png";
 
 const NotFound = () => {
-    return (
-        <div className='not_found_parent' style={{ width: '100%' }} >Not Found  <ErrorOutlineIcon fontSize='large' sx={{ marginLeft: '20px' }} /></div>
-    )
-}
+  return (
+    <>
+      <div className="not_found_wrapper">
+        <img src={notfoundimg} alt="notfound"></img>
+        <p className="notfound_text">Ohoo, No any Live Test found!</p>
+        <button className="notfound_explore">Explore Now</button>
+      </div>
+    </>
+  );
+};
 
-export default NotFound
+export default NotFound;
