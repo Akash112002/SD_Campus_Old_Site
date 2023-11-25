@@ -181,6 +181,10 @@ input[type="text"] {
   }
 }
 
+.mobile_li {
+  display: none;
+}
+
 /* ------------- styling for responsivness-------------   */
 
 @media (max-width: 1230px) {
@@ -274,7 +278,8 @@ input[type="text"] {
     padding: 0.7rem 1.5rem;
   }
 
-  .hamburger {
+  .hamburger,
+  .mobile_li {
     display: flex;
   }
 

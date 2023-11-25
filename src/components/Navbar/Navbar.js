@@ -15,11 +15,8 @@ const Navbar = () => {
     useContext(CoursesData);
 
   useEffect(() => {
-
     getAllCategory();
-
   }, []);
-
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -29,8 +26,13 @@ const Navbar = () => {
   };
 
   const menuOptions = [
-    { title: "Courses", path: "/courses" },
-    { title: "Test Series", path: "/testseries" },
+    { title: "Courses", path: "/courses", icon: null },
+    { title: "Test Series", path: "/testseries", icon: null },
+    {
+      title: "Store",
+      path: "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
+      icon: <SearchIcon />,
+    },
     // { title: "Store", path: "/" },
     // { title: "Prev. Papers", path: "/pyq" },
     // { title: "Currrent Affair", path: "/current_affair" },
@@ -67,7 +69,11 @@ const Navbar = () => {
             </NavLink>
           </div>
           <div className="explore_exam_btn">
-            <DropdownOption selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} category={category} />
+            <DropdownOption
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              category={category}
+            />
           </div>
         </div>
 
@@ -93,17 +99,42 @@ const Navbar = () => {
           </div>
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
-              {menuOptions.map((item, index, icon) => (
+              {menuOptions.map((item, index) => (
+                <>
+                  {item.title == "Store" ? (
+                    <li key={index} className="mobile_li">
+                      <div>{item?.icon ? item.icon : null}</div>
+                      <NavLink className="title" to={item.path}>
+                        {item.title}
+                      </NavLink>
+                    </li>
+                  ) : (
+                    <li key={index}>
+                      <div>{item?.icon ? item.icon : null}</div>
+                      <NavLink className="title" to={item.path}>
+                        {item.title}
+                      </NavLink>
+                    </li>
+                  )}
+                </>
+              ))}
+            </ul>
+          </div>
+          {/* 
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
                 <>
                   <li key={index}>
-                    <NavLink className="title" to={item.path} icon={icon}>
+                    <div>{item?.icon ? item.icon : null}</div>
+                    <NavLink className="title" to={item.path}>
                       {item.title}
                     </NavLink>
                   </li>
                 </>
               ))}
             </ul>
-          </div>
+          </div> */}
 
           <div className="nav_store">
             <MdOutlineShoppingCartCheckout className="store_icon" />

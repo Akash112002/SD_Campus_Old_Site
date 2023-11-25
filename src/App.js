@@ -58,16 +58,12 @@ const App = () => {
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
-          <Route exact path="/" element={<HomePage />} />
-          <Route exact path="/testseries" element={<TestSeries />} />
           <Route
             exact
             path="/testseries_details"
             element={<TestSeriesDetails />}
-          />
-          <Route exact path="/courses" element={<Courses />} />
-          <Route path="/" element={<HomePage />} />
-          <Route path="/testseries" element={<TestSeries />} />
+          />      
+          <Route path="/" element={<HomePage />} />     
           <Route path="/courses" element={<Courses />} />
           <Route path="/courses_details/:Id" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />

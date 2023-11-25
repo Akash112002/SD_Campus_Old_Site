@@ -108,7 +108,10 @@ const TopCourses = ({
                   />
                 </div>
                 <div className="description">
-                  <h1>{item.batchName}</h1>
+                  <h1>
+                    {item.batchName?.slice(0, 20)}{" "}
+                    {item.batchName?.length > 20 ? "..." : ""}
+                  </h1>
                   <p>{item.studentCount} Live Classes </p>
                   <p>
                     {item.language == "enhi"

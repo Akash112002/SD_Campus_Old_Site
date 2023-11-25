@@ -13,6 +13,7 @@
   cursor: pointer;
   color: var(--primaryColor);
   margin: auto;
+  width: 8rem;
 }
 
 .dropdown-content {
@@ -53,4 +54,3 @@
 .dropdown:hover .dropdown-content {
   display: block;
 }
-
