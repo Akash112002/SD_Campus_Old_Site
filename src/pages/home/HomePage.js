@@ -18,11 +18,11 @@ import India_TopEducators from "../course_details/india_top_educators/India_TopE
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
-  const [selectedCategory, setSelectedCategory] = useState("");
+
   const [clicked, setClicked] = useState();
   // console.log('line22', selectedCategory)
 
-  const { getCourses, courses, getAllCategory, category, getBanner, banner } =
+  const { getCourses, courses, getAllCategory, category, getBanner, banner, selectedCategory, setSelectedCategory } =
     useContext(CoursesData);
 
   useEffect(() => {
@@ -31,7 +31,7 @@ const HomePage = () => {
     getBanner();
   }, []);
 
-  // console.log(banner)
+  // console.log(selectedCategory)
   return (
     <>
       <Navbar />

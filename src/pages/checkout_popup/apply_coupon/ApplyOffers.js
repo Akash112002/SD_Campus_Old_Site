@@ -4,7 +4,7 @@ import poster from "../../../assets/poster1.png";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
   // console.log('line6', coupon?.data)
-  let amount = 3000;
+
   return (
     <>
       <div className="applyoffer_wrapper">

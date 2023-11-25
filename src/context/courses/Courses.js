@@ -34,6 +34,12 @@ export const CoursesDataContext = ({ children }) => {
     const [coupon, setCoupon] = useState();
     const [lectures, setLectures] = useState();
     const [banner, setBanner] = useState();
+
+    //selected Category
+    const [selectedCategory, setSelectedCategory] = useState("");
+
+
+
     const navigate = useNavigate();
 
 
@@ -433,7 +439,10 @@ export const CoursesDataContext = ({ children }) => {
         coupon: coupon,
         lectures: lectures,
         banner: banner,
-        login: login
+        login: login,
+        setSelectedCategory: setSelectedCategory,
+        selectedCategory: selectedCategory
+
     };
 
     // const msg = 'hello'
