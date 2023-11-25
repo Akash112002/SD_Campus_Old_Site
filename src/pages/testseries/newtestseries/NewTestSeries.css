@@ -26,6 +26,11 @@
   /* 112% */
 }
 
+.left_icon,
+.right_icon {
+  color: var(--textGray) !important;
+}
+
 .newtest_title_arrow {
   display: flex;
   align-items: center;

@@ -124,7 +124,7 @@ const TopCourses = ({
               </div>
             ))
           ) : (
-            <NotFound />
+            <NotFound title={"Courses"}/>
           )}
         </div>
         {/* </NavLink > */}

@@ -8,24 +8,33 @@ import "./Accordian.css";
 const Accordian = () => {
   const ques_and_ans = [
     {
-      question: "What is the best way to get started with coding?",
-      answer: `Start by learning the basics of programming. There are many resources available online such as Codecademy`,
+      question: "What courses do you offer?",
+      answer: `We offer courses across competitive exams like teaching, entrance, defence, and others`,
     },
     {
-      question: "What is the best way to get started with coding?",
-      answer: `Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor`,
+      question: "How do I enroll in a course?",
+      answer: `Enrolling in a course is simple. Visit the course page, click the "Enroll Now" button, and follow the instructions to complete the enrollment process.
+      `,
     },
     {
-      question: "What is the best way to get started with coding?",
-      answer: `Start by learning the basics of programming. There are many resources available online such as Codecademy`,
+      question: "Are the courses self-paced or instructor-led?",
+      answer: `Our courses cater to different learning preferences. While some are self-paced, allowing you to learn quickly, others are instructor-led with scheduled classes. Check the course details for specific information.
+      `,
     },
     {
-      question: "What is the best way to get started with coding?",
-      answer: `Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor. Lorem ipsum dolor sit amet, consectetur adipiscing elit ut aliquam, purus sit amet luctus venenatis, lectus magna fringilla urna, porttitor Lorem ipsum dolor sit amet`,
+      question: "Can I access the course materials after the course ends?",
+      answer: `You will have continued access to the course materials after the course concludes. This ensures you can review the content and refer to it whenever needed.
+      `,
     },
     {
-      question: "What is the best way to get started with coding?",
-      answer: `Start by learning the basics of programming. There are many resources available online such as Codecademy`,
+      question: "What is the duration of each course?",
+      answer: `The duration varies for each course. You can find specific information about the duration, including the number of weeks or months, on the course page.
+      `,
+    },
+    {
+      question: "Is technical support available during the course?",
+      answer: `Yes, we provide technical support to address any issues you encounter during the course. Reach out to our support team through the designated channels for prompt assistance.
+      `,
     },
   ];
 

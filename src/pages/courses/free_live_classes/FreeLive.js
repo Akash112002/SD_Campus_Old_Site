@@ -15,42 +15,6 @@ const FreeLive = ({ Id }) => {
       button_2: "View Series",
       teacher_name: "XYZ Sir",
     },
-    {
-      class_name: "SSC CGL English Quiz",
-      class_title: "SSC CGL English Quiz",
-      date: "18th Sep",
-      time: "8:30 PM",
-      button_1: "Remind Me",
-      button_2: "View Series",
-      teacher_name: "XYZ Sir",
-    },
-    {
-      class_name: "SSC CGL English Quiz",
-      class_title: "SSC CGL English Quiz",
-      date: "18th Sep",
-      time: "8:30 PM",
-      button_1: "Remind Me",
-      button_2: "View Series",
-      teacher_name: "XYZ Sir",
-    },
-    {
-      class_name: "SSC CGL English Quiz",
-      class_title: "SSC CGL English Quiz",
-      date: "18th Sep",
-      time: "8:30 PM",
-      button_1: "Remind Me",
-      button_2: "View Series",
-      teacher_name: "XYZ Sir",
-    },
-    {
-      class_name: "SSC CGL English Quiz",
-      class_title: "SSC CGL English Quiz",
-      date: "18th Sep",
-      time: "8:30 PM",
-      button_1: "Remind Me",
-      button_2: "View Series",
-      teacher_name: "XYZ Sir",
-    },
   ];
 
   const { getLecturesByBatchId, lectures } = useContext(CoursesData);
@@ -132,7 +96,7 @@ const FreeLive = ({ Id }) => {
               </div>
             ))
           ) : (
-            <NotFound />
+            <NotFound title={"Free live Classes"} />
           )}
         </div>
       </div>

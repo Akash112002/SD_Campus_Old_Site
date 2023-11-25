@@ -2,17 +2,13 @@ import React, { useState } from "react";
 import "./CoursesDescription.css";
 
 const CoursesDescription = ({ course }) => {
-
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
 
   return (
     <>
-      <div className="courses_description_wrapper">
+      <div className="courses_description_wrapper" data-aos="fade-right">
         <h1>Courses Description</h1>
-        <p className="course_description">
-          {strippedString}
-        </p>
-
+        <p className="course_description">{strippedString}</p>
       </div>
     </>
   );

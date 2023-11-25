@@ -33,6 +33,11 @@ const Navbar = () => {
       path: "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
       icon: <MdOutlineShoppingCartCheckout />,
     },
+    // {
+    //   title: "Search",
+    //   path: "",
+    //   icon: <SearchIcon />,
+    // },
   ];
 
   // useEffect(() => {
@@ -88,7 +93,7 @@ const Navbar = () => {
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
                 <>
-                  {item.title == "Store" ? (
+                  {item.title == "Store" && "Search" ? (
                     <li key={index} className="mobile_li">
                       <div>{item?.icon ? item.icon : null}</div>
                       <NavLink className="title" to={item.path}>
@@ -123,10 +128,15 @@ const Navbar = () => {
             </ul>
           </div> */}
 
-          <div className="nav_store">
-            <MdOutlineShoppingCartCheckout className="store_icon" />
-            <span> Store</span>
-          </div>
+          <NavLink
+            to="http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"
+            target="_blank"
+          >
+            <div className="nav_store">
+              <MdOutlineShoppingCartCheckout className="store_icon" />
+              <span> Store</span>
+            </div>
+          </NavLink>
 
           {!isLoggedIn ? (
             <div className="login_signup">

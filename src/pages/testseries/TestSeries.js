@@ -85,7 +85,7 @@ const TestSeries = () => {
                 </div>
               </div>
             </div>
-            <div className="course_right_side">
+            <div className="course_right_side" data-aos="fade-left">
               <img
                 src={courseBanner}
                 alt="banner"

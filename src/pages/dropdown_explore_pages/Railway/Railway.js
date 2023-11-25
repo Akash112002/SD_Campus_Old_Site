@@ -61,7 +61,7 @@ const Railway = ({ title }) => {
                         {item.batchName?.slice(0, 20)}
                         {item.batchName?.length > 20 ? "..." : ""}
                       </h1>
-                      <p>{item.studentCount}</p>
+                      <p>{item.studentCount} Live Classes</p>
                       <p>
                         {item.language == "enhi"
                           ? "English & Hindi"
@@ -73,7 +73,7 @@ const Railway = ({ title }) => {
                   </div>
                 ))
               ) : (
-                <NotFound />
+                <NotFound title={"New Courses"} />
               )}
             </div>
             <div className="best_mock_test">
@@ -111,8 +111,12 @@ const Railway = ({ title }) => {
                       </div>
                     ))
                   ) : (
-                    <Stack direction="row" justifyContent="center" sx={{}}>
-                      <NotFound />
+                    <Stack
+                      direction="row"
+                      justifyContent="center"
+                      sx={{ width: "100%" }}
+                    >
+                      <NotFound title={"Mock Test"} />
                     </Stack>
                   )}
                 </div>

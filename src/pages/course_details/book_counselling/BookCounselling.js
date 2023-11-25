@@ -6,7 +6,7 @@ import { FiPhoneCall } from "react-icons/fi";
 const BookCounselling = () => {
   return (
     <>
-      <div className="book_counselling_wrapper">
+      <div className="book_counselling_wrapper" data-aos="fade-right">
         <div className="counselling_leftside">
           <h1>Book Free Counselling Session with Experts</h1>
           <p>Enter your mobile number and recieve a call from our expert</p>

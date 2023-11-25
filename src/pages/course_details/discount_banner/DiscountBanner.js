@@ -5,7 +5,7 @@ import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 const DiscountBanner = ({ course }) => {
   return (
     <>
-      <div className="discount_wrapper">
+      <div className="discount_wrapper" data-aos="fade-right">
         <div className="discount_left">
           <h1>{course?.batchName}</h1>
           <h2>

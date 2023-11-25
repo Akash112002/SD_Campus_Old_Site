@@ -4,7 +4,8 @@ import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
 import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
-import { Stack } from "@mui/material";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 
 const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   const [size, setSize] = useState(0);
@@ -40,13 +41,13 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
             Explore <span className="primary_color">Learning</span>
           </p>
           <div>
-            <ArrowCircleLeftIcon
+            <KeyboardArrowLeftIcon
               fontSize="large"
               onClick={() => handleClick("backward")}
               className="explore_left_icon"
             />
 
-            <ArrowCircleRightIcon
+            <KeyboardArrowRightIcon
               fontSize="large"
               className="explore_right_icon"
               onClick={() => handleClick("forward")}

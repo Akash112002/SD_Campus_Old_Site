@@ -86,14 +86,15 @@ nav ul li a:not(.active):hover {
 }
 
 .search-box.expanded {
-  width: 200px; /* Adjust the expanded width as needed */
+  width: 250px; /* Adjust the expanded width as needed */
 }
 
 input[type="text"] {
   width: 100%;
   box-sizing: border-box;
   padding: 8px;
-  border: none;
+  border: 1px solid var(--secondaryColor);
+  border-radius: 50px;
   outline: none;
   transition: width 0.3s ease;
   -webkit-transition: width 0.3s ease;
@@ -102,6 +103,10 @@ input[type="text"] {
   -o-transition: width 0.3s ease;
   font-weight: 500;
   font-size: 1rem;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
 }
 
 .search-icon {
@@ -278,9 +283,13 @@ input[type="text"] {
     padding: 0.7rem 1.5rem;
   }
 
-  .hamburger,
+  .hamburger {
+    display: flex;
+  }
+
   .mobile_li {
     display: flex;
+    align-items: center;
   }
 
   nav ul.open {

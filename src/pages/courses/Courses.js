@@ -38,7 +38,7 @@ const Courses = () => {
           <div className="courses_wrapper">
             <div className="courses_left_side">
               <h1>
-                One StopSolution for{" "}
+                One Stop Solution for{" "}
                 <span className="primary_color">All Exams</span>
               </h1>
               <div className="key_points">
@@ -80,7 +80,7 @@ const Courses = () => {
                 </div>
               </div>
             </div>
-            <div className="course_right_side">
+            <div className="course_right_side" data-aos="fade-left">
               <img src={courseBanner} alt="banner" />
             </div>
           </div>
