@@ -5,7 +5,7 @@ import common from "../../../assets/common.png";
 import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
-const Explore = ({ category, setSelectedCategory, setClicked }) => {
+const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
 
@@ -35,7 +35,7 @@ const Explore = ({ category, setSelectedCategory, setClicked }) => {
         data-aos="fade-right"
       >
         <p>
-          Explore <span className="primary_color">Learning</span>
+          Explore <span className="primary_color">{title}</span>
         </p>
         <div>
           <ArrowCircleLeftIcon

@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect } from "react";
 import "./Railway.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Wrapper from "../../../components/Wrapper/Wrapper";
@@ -11,9 +11,18 @@ import Faq from "../../courses/asked_Ques/Faq";
 import ExamPrepration from "../../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useNavigate } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
+import Explore from "../../home/explore/Explore";
+import TopCourses from "../../home/top_courses/TopCourses";
+import TopEducators from "../../home/topEducators/TopEducators";
 
-const Railway = ({ courses, title }) => {
-  const { getAllTestSeries, testSeries } = useContext(CoursesData);
+const Railway = ({ title }) => {
+  const { getAllTestSeries, testSeries, getCourses, courses } =
+    useContext(CoursesData);
+
+  useEffect(() => {
+    getCourses();
+    getAllTestSeries();
+  }, []);
 
   const navigate = useNavigate();
 
@@ -74,7 +83,7 @@ const Railway = ({ courses, title }) => {
                   Best Mock Test <span className="primary_color">For You</span>
                 </h1>
                 <div className="popular_exam_box">
-                  {testSeries?.data.length > 0 ? (
+                  {!testSeries?.data.length > 0 ? (
                     testSeries?.data?.map((item, index) => (
                       <div className="exam_box" key={index}>
                         <img src={item.banner} alt="poster" />
@@ -110,6 +119,7 @@ const Railway = ({ courses, title }) => {
                 )}
               </div>
             </div>
+
             <div>
               <Testimonial />
             </div>

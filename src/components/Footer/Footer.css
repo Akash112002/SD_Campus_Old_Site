@@ -68,12 +68,12 @@ footer {
 .footer_down .descrip {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  /* align-items: center; */
   gap: 1rem;
 }
 
 .descrip > img {
-  width: 15rem;
+  width: 10rem;
 }
 
 .call_us,
@@ -155,7 +155,7 @@ footer {
   }
 
   .descrip > img {
-    width: 12rem;
+    width: 10rem;
   }
 
   .call_us > h3,

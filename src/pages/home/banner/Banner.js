@@ -2,6 +2,8 @@ import React from "react";
 import "./Banner.css";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
+import { FaAngleRight } from "react-icons/fa6";
+import { FaAngleLeft } from "react-icons/fa6";
 
 const Banner = ({ banner }) => {
   const settings = {
@@ -10,24 +12,48 @@ const Banner = ({ banner }) => {
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
-    arrows: false,
+    // arrows: true,
+    prevArrow: <CustomPrevArrow />,
+    nextArrow: <CustomNextArrow />,
   };
-
 
   // console.log('banner', banner)
   return (
     <>
       <div>
         <Slider {...settings}>
-
           {banner?.map((item, index) => {
-            return <div className="banner" key={index}>
-              <img src={item?.url} alt={item?.title} />
-            </div>
+            return (
+              <div className="banner" key={index}>
+                <img src={item?.url} alt={item?.title} />
+              </div>
+            );
           })}
         </Slider>
       </div>
     </>
+  );
+};
+
+const CustomPrevArrow = (props) => {
+  return (
+    <div className="custom-prev-arrow" onClick={props.onClick}>
+      {/* Your custom left arrow icon or content */}
+      <span className="left_arrow">
+        <FaAngleLeft />
+      </span>
+    </div>
+  );
+};
+
+const CustomNextArrow = (props) => {
+  return (
+    <div className="custom-next-arrow" onClick={props.onClick}>
+      {/* Your custom right arrow icon or content */}
+      <span className="right_arrow">
+        <FaAngleRight />
+      </span>
+    </div>
   );
 };
 

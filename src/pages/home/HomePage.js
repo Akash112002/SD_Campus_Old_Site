@@ -45,6 +45,7 @@ const HomePage = () => {
             category={category?.data}
             setSelectedCategory={setSelectedCategory}
             setClicked={setClicked}
+            title="Learning"
           />
         </Wrapper>
       </section>
@@ -96,11 +97,11 @@ const HomePage = () => {
           <LearningJunction />
         </Wrapper>
       </section>
-      <div className="india_top_educator_courses">
+      {/* <div className="india_top_educator_courses">
         <Wrapper>
           <India_TopEducators />
         </Wrapper>
-      </div>
+      </div> */}
       <Footer />
     </>
   );

@@ -1,10 +1,10 @@
 .love_wrapper {
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3rem;
+  padding: 5rem 0rem;
 }
 
 .love_wrapper > h1 {
@@ -14,10 +14,10 @@
 
 .counts_container {
   display: flex;
-  gap: 1.8rem;
+  gap: 0.5rem;
   align-items: center;
   justify-content: center;
-  padding: 0px 3rem;
+  /* padding: 0px 0.5rem; */
   flex-wrap: wrap;
 }
 
@@ -30,22 +30,21 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
   border-radius: 12px;
   -webkit-border-radius: 12px;
   -moz-border-radius: 12px;
   -ms-border-radius: 12px;
   -o-border-radius: 12px;
   color: #fff;
-  padding: 1rem 4rem;
+  padding: 0.8rem 2rem;
 }
 
 .counts_box > h1 {
-  font-size: 2.5rem;
+  font-size: 1.8rem;
 }
 
 .counts_box > p {
-  font-size: 1.5rem;
+  font-size: 1.1rem;
   font-weight: 600;
 }
 
@@ -60,11 +59,11 @@
   }
 
   .counts_box > h1 {
-    font-size: 2rem;
+    font-size: 1.6rem;
   }
 
   .counts_box > p {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
     font-weight: 600;
   }
 
@@ -77,19 +76,19 @@
   .counts_box {
     /* height: 80px;
     width: 200px; */
+    padding: 0.6rem 2rem;
   }
 
   .counts_box > h1 {
-    font-size: 1.5rem;
+    font-size: 1.2rem;
   }
 
   .counts_box > p {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     font-weight: 600;
   }
 
   .counts_container {
-    gap: 1rem;
   }
 }
 
@@ -115,11 +114,11 @@
   }
 
   .counts_box > h1 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
   }
 
   .counts_box > p {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
     font-weight: 600;
   }
 

@@ -36,6 +36,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 1rem;
+  /* margin-top: 10rem; */
 }
 
 .educator_profile {
@@ -54,8 +55,9 @@
   background-image: linear-gradient(
     to bottom,
     rgba(150, 3, 242, 0.86),
-    rgba(229, 188, 255, 0.5993)
+    rgba(255, 255, 255, 0)
   );
+  /* margin-top: 10rem; */
 }
 
 .details {
@@ -63,7 +65,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 0.8rem;
+  gap: 0.5rem;
 }
 
 .details .name {

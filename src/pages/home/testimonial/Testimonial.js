@@ -29,16 +29,21 @@ const Testimonial = () => {
             <div key={index} className="testimonial_box_wrapper">
               <div className="testimonial_box">
                 <p className="testimonial_description">{item?.message}</p>
-                <p className="student_name">{item?.studentName}</p>
-                <p className="bio">
-                  {item?.rank}-{item?.exam}
-                </p>
-                <div className="stars">
-                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                  <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                <div className="testi_desctip">
+                  <img src={item?.photo} alt="img" width="150px" />
+                  <div className="testimonial_lower_descrip">
+                    <p className="student_name">{item?.studentName}</p>
+                    <p className="bio">
+                      {item?.rank}-{item?.exam}
+                    </p>
+                    <div className="stars">
+                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                    </div>
+                  </div>
                 </div>
                 <img src={upperquote} alt="quote" className="upper_quote" />
                 <img src={lowerquote} alt="quote" className="lower_quote" />

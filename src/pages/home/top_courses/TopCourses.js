@@ -109,7 +109,7 @@ const TopCourses = ({
                 </div>
                 <div className="description">
                   <h1>{item.batchName}</h1>
-                  <p>{item.studentCount} Live </p>
+                  <p>{item.studentCount} Live Classes </p>
                   <p>
                     {item.language == "enhi"
                       ? "English & Hindi"

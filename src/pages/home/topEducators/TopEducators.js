@@ -36,7 +36,7 @@ const TopEducators = () => {
               <img src={item.profilePhoto} alt="profile" />
               <div className="details">
                 <p className="name">{item.FullName}</p>
-                <p className="std_count">10</p>
+                <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
