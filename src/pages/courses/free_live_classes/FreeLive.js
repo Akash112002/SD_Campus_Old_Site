@@ -53,20 +53,16 @@ const FreeLive = ({ Id }) => {
     },
   ];
 
-
-  const { getLecturesByBatchId, lectures } = useContext(CoursesData)
-
-
+  const { getLecturesByBatchId, lectures } = useContext(CoursesData);
 
   useEffect(() => {
-    getLecturesByBatchId(Id)
-  }, [])
-
+    getLecturesByBatchId(Id);
+  }, []);
 
   // console.log('line65', lectures)
   return (
     <>
-      <div className="free_live_wrapper">
+      <div className="free_live_wrapper" data-aos="fade-right">
         <h1>
           <span className="free">FREE</span> &nbsp; Live Classes for Govt. Exams
           Preparation
@@ -94,41 +90,50 @@ const FreeLive = ({ Id }) => {
           </div> */}
 
           {/* {free_live_classes.map((item, index) => ( */}
-          {lectures?.data?.length > 0 ? lectures?.data?.map((item, index) => (
-            <div className="free_live_class_box">
-              <span className="free2">FREE</span>&nbsp;
-              <span className="free_live_name">
-                {item?.name?.slice(0, 30)}{" "}
-                {item?.name?.length > 30 ? "..." : ""}
+          {lectures?.data?.length > 0 ? (
+            lectures?.data?.map((item, index) => (
+              <div className="free_live_class_box">
+                <span className="free2">FREE</span>&nbsp;
+                <span className="free_live_name">
+                  {item?.name?.slice(0, 30)}{" "}
+                  {item?.name?.length > 30 ? "..." : ""}
+                </span>
+                <div className="name_details">
+                  <div
+                    className="live_class_left_side"
+                    style={{ overflow: "hidden" }}
+                  >
+                    <h1>
+                      {item?.name?.slice(0, 50)}{" "}
+                      {item?.name?.length > 30 ? "..." : ""}
+                    </h1>
 
-              </span>
-              <div className="name_details">
-                <div className="live_class_left_side" style={{ overflow: 'hidden' }}>
-                  <h1>{item?.name?.slice(0, 50)}{" "}
-                    {item?.name?.length > 30 ? "..." : ""}</h1>
-
-                  <p>
-                    Start On: &nbsp;<span className="live_date">18th Sep</span>
-                    <span className="live_time">8.30 AM</span>
-                  </p>
+                    <p>
+                      Start On: &nbsp;
+                      <span className="live_date">18th Sep</span>
+                      <span className="live_time">8.30 AM</span>
+                    </p>
+                  </div>
+                  <div className="live_class_right_side">
+                    <img src={freeliveimg} alt="freeliveicon" />
+                  </div>
                 </div>
-                <div className="live_class_right_side">
-                  <img src={freeliveimg} alt="freeliveicon" />
+                <div className="live_class_buttons">
+                  <button
+                    style={{
+                      color: "var(--primaryColor)",
+                      border: "1px solid var(--primaryColor)",
+                    }}
+                  >
+                    Remind Me
+                  </button>
+                  <button>View Series</button>
                 </div>
               </div>
-              <div className="live_class_buttons">
-                <button
-                  style={{
-                    color: "var(--primaryColor)",
-                    border: "1px solid var(--primaryColor)",
-                  }}
-                >
-                  Remind Me
-                </button>
-                <button>View Series</button>
-              </div>
-            </div>
-          )) : <NotFound />}
+            ))
+          ) : (
+            <NotFound />
+          )}
         </div>
       </div>
     </>

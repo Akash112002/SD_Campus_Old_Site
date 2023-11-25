@@ -57,7 +57,10 @@ const Railway = ({ title }) => {
                       />
                     </div>
                     <div className="description">
-                      <h1>{item.batchName}</h1>
+                      <h1>
+                        {item.batchName?.slice(0, 20)}
+                        {item.batchName?.length > 20 ? "..." : ""}
+                      </h1>
                       <p>{item.studentCount}</p>
                       <p>
                         {item.language == "enhi"
@@ -80,7 +83,7 @@ const Railway = ({ title }) => {
                   Best Mock Test <span className="primary_color">For You</span>
                 </h1>
                 <div className="popular_exam_box">
-                  {!testSeries?.data.length > 0 ? (
+                  {testSeries?.data.length > 0 ? (
                     testSeries?.data?.map((item, index) => (
                       <div className="exam_box" key={index}>
                         <img src={item.banner} alt="poster" />

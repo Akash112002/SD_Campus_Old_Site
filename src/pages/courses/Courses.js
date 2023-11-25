@@ -23,10 +23,11 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 
 const Courses = () => {
-  const { getCourses, courses } = useContext(CoursesData);
+  const { getCourses, courses, setSelectedCategory } = useContext(CoursesData);
 
   useEffect(() => {
     getCourses();
+    setSelectedCategory("");
   }, []);
 
   return (

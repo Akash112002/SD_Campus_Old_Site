@@ -5,7 +5,7 @@ import preprationImg from "../../../assets/prepration.png";
 const ExamPrepration = () => {
   return (
     <>
-      <div className="prepration_wrapper">
+      <div className="prepration_wrapper" data-aos="fade-right">
         <div className="prepration_img">
           <img src={preprationImg} alt="" />
         </div>

@@ -34,11 +34,12 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
         className="explore_wrapper"
         style={{ position: "relative" }}
         data-aos="fade-right"
-      ><div className="explore_heading_arrow_box">
+      >
+        <div className="explore_heading_arrow_box">
           <p className="explore_heading">
             Explore <span className="primary_color">Learning</span>
           </p>
-          <div >
+          <div>
             <ArrowCircleLeftIcon
               fontSize="large"
               onClick={() => handleClick("backward")}
@@ -54,7 +55,6 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
         </div>
 
         <div>
-
           <div className="explore_courses_wrapper">
             <div className="explore_courses_container">
               {category?.map((item, index) => (
@@ -75,7 +75,6 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
               ))}
             </div>
           </div>
-
         </div>
       </div>
     </>

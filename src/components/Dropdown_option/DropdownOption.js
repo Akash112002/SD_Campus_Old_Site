@@ -18,40 +18,61 @@ const DropdownOption = ({
     <>
       <div className="dropdown">
         <button onClick={toggleDropdown} className="dropdown-button">
-          {selectedCategory != "" ? selectedCategory : "Explore Category"}{" "}
+          {selectedCategory != "" ? selectedCategory : "Explore Exams"}{" "}
           <ArrowDropDownIcon />
         </button>
         {isOpen && (
           <div className="dropdown-content">
             {/* <NavLink to="/railway">Railway </NavLink> */}
             {/* {category?.data?.map((item, index) => { */}
+            <NavLink
+              to="/railway"
+              onClick={() => setSelectedCategory("Railway")}
+            >
+              {"Railway"}{" "}
+            </NavLink>
             <NavLink to="/railway" onClick={() => setSelectedCategory("SSC")}>
               {"SSC"}{" "}
             </NavLink>
-            {/* <NavLink
+            <NavLink
               to="/railway"
-              onClick={() => setSelectedCategory(item?.name)}
+              onClick={() => setSelectedCategory("Civil Exams")}
             >
-              {item?.name}{" "}
+              {"Civil Exams"}{" "}
             </NavLink>
             <NavLink
               to="/railway"
-              onClick={() => setSelectedCategory(item?.name)}
+              onClick={() => setSelectedCategory("Banking")}
             >
-              {item?.name}{" "}
+              {"Banking"}{" "}
             </NavLink>
             <NavLink
               to="/railway"
-              onClick={() => setSelectedCategory(item?.name)}
+              onClick={() => setSelectedCategory("Defence")}
             >
-              {item?.name}{" "}
+              {"Defence"}{" "}
             </NavLink>
+
             <NavLink
               to="/railway"
-              onClick={() => setSelectedCategory(item?.name)}
+              onClick={() => setSelectedCategory("Teaching Exam")}
             >
-              {item?.name}{" "}
-            </NavLink> */}
+              {"Teaching Exam"}{" "}
+            </NavLink>
+
+            <NavLink
+              to="/railway"
+              onClick={() => setSelectedCategory("Police")}
+            >
+              {"Police"}{" "}
+            </NavLink>
+
+            <NavLink
+              to="/railway"
+              onClick={() => setSelectedCategory("Govt Job Exams")}
+            >
+              {"Govt Job Exams"}{" "}
+            </NavLink>
 
             {/* })} */}
           </div>

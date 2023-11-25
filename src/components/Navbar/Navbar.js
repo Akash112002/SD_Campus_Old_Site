@@ -31,17 +31,15 @@ const Navbar = () => {
     {
       title: "Store",
       path: "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
-      icon: <SearchIcon />,
+      icon: <MdOutlineShoppingCartCheckout />,
     },
-    // { title: "Store", path: "/" },
-    // { title: "Prev. Papers", path: "/pyq" },
-    // { title: "Currrent Affair", path: "/current_affair" },
-    // { title: "More", path: "/more", icon: ArrowDropDownIcon },
   ];
+
   // useEffect(() => {
   //   if (window.location.pathname !== '/login') setFromLogin(false)
 
   // }, [fromLogin])
+
   const navigate = useNavigate();
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
@@ -76,17 +74,6 @@ const Navbar = () => {
             />
           </div>
         </div>
-
-        {/* 
-        <ul className={menuOpen ? "open" : ""}>
-          {menuOptions.map((item, index, icon) => (
-            <li key={index}>
-              <NavLink className="title" to={item.path} icon={icon}>
-                {item.title}
-              </NavLink>
-            </li>
-          ))}
-        </ul> */}
 
         <div className="right_section">
           <div className="search_container">

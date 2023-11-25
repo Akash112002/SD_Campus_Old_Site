@@ -26,10 +26,12 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 
 const TestSeries = () => {
-  const { getAllTestSeries, testSeries } = useContext(CoursesData);
+  const { getAllTestSeries, testSeries, setSelectedCategory } =
+    useContext(CoursesData);
 
   useEffect(() => {
     getAllTestSeries();
+    setSelectedCategory("");
   }, []);
 
   // console.log(testSeries)

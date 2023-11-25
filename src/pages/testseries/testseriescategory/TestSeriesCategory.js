@@ -317,7 +317,10 @@ const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
               </li>
             </ul>
           </div>
-          <div className="testseries_category_card_container">
+          <div
+            className="testseries_category_card_container"
+            data-aos="fade-right"
+          >
             {testSeries?.data?.length > 0 ? (
               testSeries?.data?.map((item, index) => (
                 <Suspense

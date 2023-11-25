@@ -28,7 +28,7 @@ const NewTestSeries = () => {
   }, []);
   // console.log(latestTestSeries)
   return (
-    <div className="new_testseries_parent">
+    <div className="new_testseries_parent" data-aos="fade-right">
       <Stack direction="column" mt={5}>
         <div className="newtest_title_arrow">
           <p

@@ -12,7 +12,7 @@ const LiveTestQuiz = () => {
   }, []);
   // console.log(quiz)
   return (
-    <div className="live_testseries_parent">
+    <div className="live_testseries_parent" data-aos="fade-right">
       <Stack direction="column" mt={5}>
         <div className="chip_title_container">
           <p
