@@ -170,9 +170,11 @@ input[type="text"] {
   }
   25% {
     opacity: 1;
+    color: var(--secondaryColor);
   }
   75% {
     opacity: 1;
+    color: var(--secondaryColor);
   }
   100% {
     opacity: 0;

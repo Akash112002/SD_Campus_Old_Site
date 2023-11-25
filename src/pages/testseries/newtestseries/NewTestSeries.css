@@ -1,65 +1,52 @@
 .new_testseries_card_container {
-    display: flex;
-    flex-direction: row;
-    gap: 40px;
-    overflow-x: scroll;
-    margin-top: 40px;
+  display: flex;
+  flex-direction: row;
+  gap: 40px;
+  overflow-x: scroll;
+  margin-top: 40px;
 }
 
-
 .new_testseries_card_container::-webkit-scrollbar {
-    width: 0.1rem;
+  width: 0.1rem;
 }
 
 .new_testseries_card_container::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 
 .new_testseries_card_container::-webkit-scrollbar-thumb {
-    background: transparent;
+  background: transparent;
 }
 
 .new_testseries_title {
-    color: #000;
-
-    font-family: Quicksand;
-    font-size: 30px;
-    font-style: normal;
-    font-weight: 600;
-    line-height: 33.6px;
-    /* 112% */
+  color: #000;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 33.6px;
+  /* 112% */
 }
 
 .newtest_title_arrow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
-
-
 @media (max-width: 400px) {
+  .new_testseries_parent {
+    margin-top: -70px;
+  }
 
-    .new_testseries_parent {
-        margin-top: -70px;
-    }
+  .new_testseries_card_container {
+    margin-top: 0px;
+  }
 
-    .new_testseries_card_container {
-        margin-top: 0px;
-    }
+  .new_testseries_title {
+    font-size: 20px !important;
+    /* 112% */
+  }
 
-
-
-    .new_testseries_title {
-        font-size: 20px !important;
-        /* 112% */
-    }
-
-
-
-    .testseries_category_card_container {
-
-        flex: 1;
-
-    }
+  .testseries_category_card_container {
+    flex: 1;
+  }
 }

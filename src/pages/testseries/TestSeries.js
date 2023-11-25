@@ -139,9 +139,7 @@ const TestSeries = () => {
         </div>
       </div>
       <div className="exam_prepration">
-        <Wrapper>
-          <ExamPrepration />
-        </Wrapper>
+        <ExamPrepration />
       </div>
       <Footer />
     </>
