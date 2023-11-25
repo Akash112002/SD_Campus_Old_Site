@@ -17,18 +17,11 @@ const Railway = ({ title }) => {
   const { getAllTestSeries, testSeries, getCourses, courses } =
     useContext(CoursesData);
 
+  const navigate = useNavigate();
   useEffect(() => {
     getCourses();
     getAllTestSeries();
   }, []);
-const Railway = ({ title }) => {
-  const { getAllTestSeries, testSeries, getCourses, courses } = useContext(CoursesData);
-
-  const navigate = useNavigate();
-  useEffect(() => {
-    getCourses()
-    getAllTestSeries()
-  }, [])
 
   return (
     <>
@@ -70,8 +63,8 @@ const Railway = ({ title }) => {
                         {item.language == "enhi"
                           ? "English & Hindi"
                           : item?.language == "en"
-                            ? "English"
-                            : "Hindi"}
+                          ? "English"
+                          : "Hindi"}
                       </p>
                     </div>
                   </div>
@@ -109,16 +102,15 @@ const Railway = ({ title }) => {
                           {item.language == "enhi"
                             ? "English & Hindi"
                             : item?.language == "en"
-                              ? "English"
-                              : "Hindi"}
+                            ? "English"
+                            : "Hindi"}
                         </p>
                       </div>
                     ))
-                  ) : (<Stack direction='row' justifyContent='center' sx={{
-
-                  }}>
-                    <NotFound />
-                  </Stack>
+                  ) : (
+                    <Stack direction="row" justifyContent="center" sx={{}}>
+                      <NotFound />
+                    </Stack>
                   )}
                 </div>
                 {title !== "Test Series" && (
@@ -134,11 +126,11 @@ const Railway = ({ title }) => {
               <Faq />
             </div>
           </div>
-        </Wrapper >
+        </Wrapper>
         <div style={{ marginTop: "2rem" }}>
           <ExamPrepration />
         </div>
-      </div >
+      </div>
       <Footer />
     </>
   );
