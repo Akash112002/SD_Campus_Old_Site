@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
 import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
+import { Stack } from "@mui/material";
 
 const Explore = ({ category, setSelectedCategory, setClicked }) => {
   const [size, setSize] = useState(0);
@@ -33,16 +34,27 @@ const Explore = ({ category, setSelectedCategory, setClicked }) => {
         className="explore_wrapper"
         style={{ position: "relative" }}
         data-aos="fade-right"
-      >
-        <p>
-          Explore <span className="primary_color">Learning</span>
-        </p>
+      ><div className="explore_heading_arrow_box">
+          <p className="explore_heading">
+            Explore <span className="primary_color">Learning</span>
+          </p>
+          <div >
+            <ArrowCircleLeftIcon
+              fontSize="large"
+              onClick={() => handleClick("backward")}
+              className="explore_left_icon"
+            />
+
+            <ArrowCircleRightIcon
+              fontSize="large"
+              className="explore_right_icon"
+              onClick={() => handleClick("forward")}
+            />
+          </div>
+        </div>
+
         <div>
-          <ArrowCircleLeftIcon
-            fontSize="large"
-            onClick={() => handleClick("backward")}
-            className="explore_left_icon"
-          />
+
           <div className="explore_courses_wrapper">
             <div className="explore_courses_container">
               {category?.map((item, index) => (
@@ -63,11 +75,7 @@ const Explore = ({ category, setSelectedCategory, setClicked }) => {
               ))}
             </div>
           </div>
-          <ArrowCircleRightIcon
-            fontSize="large"
-            className="explore_right_icon"
-            onClick={() => handleClick("forward")}
-          />
+
         </div>
       </div>
     </>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Navbar.css";
 import logo from "../../assets/logo.png";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
@@ -8,8 +8,19 @@ import DropdownOption from "../Dropdown_option/DropdownOption";
 import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { CoursesData } from "../../context/courses/Courses";
 
 const Navbar = () => {
+  const { getAllCategory, category, selectedCategory, setSelectedCategory } =
+    useContext(CoursesData);
+
+  useEffect(() => {
+
+    getAllCategory();
+
+  }, []);
+
+
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
@@ -56,7 +67,7 @@ const Navbar = () => {
             </NavLink>
           </div>
           <div className="explore_exam_btn">
-            <DropdownOption />
+            <DropdownOption selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} category={category} />
           </div>
         </div>
 

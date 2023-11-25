@@ -1,9 +1,15 @@
 .explore_wrapper {
   width: 100%;
 }
-.explore_wrapper > p {
+
+.explore_heading {
   font-size: 1.8rem;
   font-weight: 600;
+}
+
+.explore_heading_arrow_box {
+  display: flex;
+  justify-content: space-between;
 }
 
 .explore_courses_wrapper {
@@ -30,33 +36,36 @@
 }
 
 .explore_left_icon {
-  position: absolute;
-  top: 9rem;
-  left: -40px;
+  /* position: absolute; */
+  /* top: 9rem; */
+  /* left: -40px; */
   border: 1px solid var(--dimBlack);
   border-radius: 50%;
   cursor: pointer;
-  -webkit-border-radius: ;
+
+  margin-right: 20px;
+  /* -webkit-border-radius: ;
   -moz-border-radius: ;
   -ms-border-radius: ;
-  -o-border-radius: ;
-  color: var(--textGray) !important;
-}
-.explore_right_icon {
-  position: absolute;
-  top: 9rem;
-  right: -3rem;
-  border: 1px solid var(--dimBlack);
-  border-radius: 50%;
-  cursor: pointer;
-  -webkit-border-radius: ;
-  -moz-border-radius: ;
-  -ms-border-radius: ;
-  -o-border-radius: ;
+  -o-border-radius: ; */
   color: var(--textGray) !important;
 }
 
-.explore_courses_container > .explore_box {
+.explore_right_icon {
+  position: absolute;
+  /* top: 9rem; */
+  /* right: -3rem; */
+  border: 1px solid var(--dimBlack);
+  border-radius: 50%;
+  cursor: pointer;
+  /* -webkit-border-radius: ;
+  -moz-border-radius: ;
+  -ms-border-radius: ;
+  -o-border-radius: ; */
+  color: var(--textGray) !important;
+}
+
+.explore_courses_container>.explore_box {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -75,34 +84,38 @@
   cursor: pointer;
 }
 
-.explore_box > img {
+.explore_box>img {
   width: 5rem;
 }
+
 @media (max-width: 768px) {
+
   .explore_left_icon,
   .explore_right_icon {
     display: none !important;
   }
 
-  .explore_courses_container > .explore_box {
+  .explore_courses_container>.explore_box {
     height: 145px;
     width: 145px;
   }
 }
 
 @media (max-width: 550px) {
-  .explore_courses_container > .explore_box {
+  .explore_courses_container>.explore_box {
     height: 130px;
     width: 130px;
   }
-  .explore_box > img {
+
+  .explore_box>img {
     width: 3.2rem;
   }
 
-  .explore_box > p {
+  .explore_box>p {
     font-size: 0.8rem;
   }
-  .explore_wrapper > p {
+
+  .explore_wrapper>p {
     font-size: 1.4rem;
   }
 
