@@ -109,8 +109,8 @@ const TopCourses = ({
                 </div>
                 <div className="description">
                   <h1>
-                    {item.batchName?.slice(0, 20)}{" "}
-                    {item.batchName?.length > 20 ? "..." : ""}
+                    {item.batchName?.slice(0, 18)}
+                    {item.batchName?.length > 18 ? "..." : ""}
                   </h1>
                   <p>{item.studentCount} Live Classes </p>
                   <p>
@@ -124,7 +124,7 @@ const TopCourses = ({
               </div>
             ))
           ) : (
-            <NotFound title={"Courses"}/>
+            <NotFound title={"Courses"} />
           )}
         </div>
         {/* </NavLink > */}

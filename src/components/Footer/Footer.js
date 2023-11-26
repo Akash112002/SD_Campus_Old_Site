@@ -102,7 +102,7 @@ const Footer = () => {
                 src={playstore}
                 alt="playstore"
                 width="100px"
-                style={{ cursor: "pointer" }}
+                style={{ cursor: "pointer", marginTop: "1.5rem" }}
               />
 
               <img

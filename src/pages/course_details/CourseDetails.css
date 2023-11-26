@@ -71,6 +71,7 @@
 .course_details_leftside > h1 {
   font-size: 1.8rem;
   font-weight: 600;
+  margin-top: 0.8rem;
 }
 
 .course_details_header_para {
@@ -78,6 +79,7 @@
   font-weight: 400;
   color: #333333;
   width: 90%;
+  margin-top: 0.8rem;
 }
 
 .teacher_name {

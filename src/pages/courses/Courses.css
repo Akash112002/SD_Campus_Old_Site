@@ -152,7 +152,7 @@
 
 @media (max-width: 768px) {
   .courses {
-    margin-bottom: 6rem;
+    margin-bottom: 5rem;
   }
   .course_right_side {
     display: flex;
@@ -164,7 +164,10 @@
   .course_right_side > img {
     position: absolute;
     width: 60%;
-    margin-top: 1.5rem;
+  }
+
+  .course_right_side {
+    margin-top: -3rem;
   }
 
   .courses_left_side {
@@ -201,8 +204,7 @@
   }
 
   .course_right_side > img {
-    position: absolute;
-    width: 50%;
+    width: 40%;
     margin-top: 20px;
     top: 80px;
     margin-bottom: 2rem;
@@ -256,5 +258,27 @@
   .exam_prepration {
     /* height: 550px; */
     /* height: auto; */
+  }
+}
+
+@media (max-width: 440px) {
+  .key_points {
+    display: flex;
+    gap: 0.7rem;
+  }
+
+  .key_points > p {
+    font-size: 0.7rem;
+  }
+
+  .key_points_icon {
+    font-size: 1rem;
+  }
+
+  .course_right_side {
+    margin-top: -5rem;
+  }
+  .courses {
+    margin-bottom: 0rem;
   }
 }

@@ -17,4 +17,8 @@
   .FAQ_wrapper > h1 {
     font-size: 22px;
   }
+
+  .FAQ_wrapper > h1 {
+    font-size: 1.2rem;
+  }
 }

@@ -13,7 +13,7 @@
   font-weight: 600;
 }
 
-.not_found_wrapper > button {
+.not_found_wrapper > a > button {
   outline: none;
   border: 1px solid var(--secondaryColor);
   padding: 0.6rem 1.5rem;
@@ -27,4 +27,20 @@
   background: #fff;
   font-size: 1rem;
   cursor: pointer;
+}
+
+@media (max-width: 500px) {
+  .not_found_wrapper > img {
+    width: 8.5rem;
+  }
+
+  .not_found_wrapper > p {
+    font-size: 0.9rem;
+  }
+
+  .not_found_wrapper > a > button {
+    padding: 0.6rem 1.3rem;
+
+    font-size: 0.9rem;
+  }
 }

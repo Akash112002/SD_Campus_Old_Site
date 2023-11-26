@@ -29,4 +29,8 @@
   .courses_description_wrapper > .course_description {
     font-size: 0.9rem;
   }
+
+  .courses_description_wrapper {
+    margin-top: -1px;
+  }
 }

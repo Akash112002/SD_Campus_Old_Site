@@ -221,3 +221,28 @@
     width: 100%;
   }
 }
+
+@media (max-width: 400px) {
+  .counselling_leftside > h1 {
+    font-size: 1rem;
+  }
+  .counselling_leftside > p {
+    font-size: 0.8rem;
+  }
+  .counselling_rightside > img {
+    width: 14srem;
+    margin-top: 1.5rem;
+  }
+
+  .counselling_leftside {
+    gap: 1rem;
+  }
+
+  .book_call {
+    align-items: center;
+  }
+
+  .phone_number {
+    font-size: 11px;
+  }
+}

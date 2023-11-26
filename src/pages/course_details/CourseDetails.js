@@ -112,11 +112,11 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      <div className="india_top_educator_courses">
+      {/* <div className="india_top_educator_courses">
         <Wrapper>
           <India_TopEducators />
         </Wrapper>
-      </div>
+      </div> */}
       <Footer />
     </>
   );

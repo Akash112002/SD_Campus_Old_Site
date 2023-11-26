@@ -106,11 +106,11 @@
   }
 
   .discount_right > button {
-    padding: 0.6rem 1.3rem;
+    padding: 1rem 1.3rem;
   }
 
   .discount_right {
-    width: 50%;
+    width: 35%;
   }
 
   .old_price {
@@ -146,12 +146,12 @@
   }
 
   .discount_right > button {
-    padding: 0.5rem 1.2rem;
-    font-size: 8px !important;
+    padding: 0.6rem 1.2rem;
+    font-size: 6px !important;
   }
 
   .discount_right {
-    width: 35%;
+    width: 30%;
   }
 
   .old_price {
