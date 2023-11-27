@@ -90,7 +90,7 @@ nav ul li a:not(.active):hover {
 }
 
 input[type="text"] {
-  width: 13.4rem;
+  width: 13.6rem;
   box-sizing: border-box;
   padding: 10.5px;
   border: 1px solid var(--secondaryColor);
@@ -208,6 +208,12 @@ input[type="text"] {
   }
   .search-icon {
     right: 32rem;
+  }
+}
+
+@media (max-width: 810px) {
+  .search-icon {
+    display: none;
   }
 }
 
