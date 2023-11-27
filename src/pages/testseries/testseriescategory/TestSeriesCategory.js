@@ -359,7 +359,7 @@ const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
                 </Suspense>
               ))
             ) : (
-              <NotFound />
+              <NotFound title="Test Series" />
             )}
           </div>
         </Stack>

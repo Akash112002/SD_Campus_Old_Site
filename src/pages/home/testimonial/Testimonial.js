@@ -37,11 +37,21 @@ const Testimonial = () => {
                       {item?.rank}-{item?.exam}
                     </p>
                     <div className="stars">
-                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
-                      <StarOutlinedIcon style={{ color: "#FCA120 " }} />
+                      <StarOutlinedIcon
+                        style={{ color: "#FCA120 ", fontSize: "22px" }}
+                      />
+                      <StarOutlinedIcon
+                        style={{ color: "#FCA120 ", fontSize: "22px" }}
+                      />
+                      <StarOutlinedIcon
+                        style={{ color: "#FCA120 ", fontSize: "22px" }}
+                      />
+                      <StarOutlinedIcon
+                        style={{ color: "#FCA120 ", fontSize: "22px" }}
+                      />
+                      <StarOutlinedIcon
+                        style={{ color: "#FCA120 ", fontSize: "22px" }}
+                      />
                     </div>
                   </div>
                 </div>

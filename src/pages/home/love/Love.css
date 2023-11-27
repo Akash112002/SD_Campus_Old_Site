@@ -93,6 +93,10 @@
 }
 
 @media (max-width: 580px) {
+  .love_wrapper {
+    margin-top: -3rem;
+  }
+  
   .counts_container {
     /* display: grid;
     grid-template-columns: repeat(2, 1fr); */

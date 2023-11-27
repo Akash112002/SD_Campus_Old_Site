@@ -281,4 +281,8 @@
   .courses {
     margin-bottom: 0rem;
   }
+
+  .top_courses {
+    margin-top: 7rem;
+  }
 }

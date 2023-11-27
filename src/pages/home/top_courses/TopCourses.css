@@ -166,9 +166,15 @@
   }
 }
 
-@media (max-width: 550px) {
+@media (max-width: 500px) {
+  .top_courses_wrapper {
+    margin-top: -3.5rem;
+  }
+
   .courses_and_materials {
     padding: 0px 10px;
+    margin-top: -1rem;
+    /* height: 50vh; */
   }
 
   .card {
@@ -234,8 +240,13 @@
   }
 }
 
-@media (max-width: 350px) {
-  .courses_and_materials {
-    /* height: 70vh; */
+/* @media (max-width: 400px) {
+  .top_courses_wrapper {
+    margin-top: -2rem;
   }
-}
+
+  .courses_and_materials {
+    margin-top: -1rem;
+    height: 50vh;
+  }
+} */

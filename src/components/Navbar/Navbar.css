@@ -76,7 +76,7 @@ nav ul li a:not(.active):hover {
 }
 
 .search-container {
-  position: relative;
+  /* position: relative; */
 }
 
 .search-box {
@@ -90,9 +90,9 @@ nav ul li a:not(.active):hover {
 }
 
 input[type="text"] {
-  width: 100%;
+  width: 13.4rem;
   box-sizing: border-box;
-  padding: 10px;
+  padding: 10.5px;
   border: 1px solid var(--secondaryColor);
   border-radius: 50px;
   outline: none;
@@ -116,7 +116,7 @@ input[type="text"] {
   cursor: pointer;
   width: 42px;
   height: 42px;
-  border: 1px solid #d5d5d5;
+  border: 1px solid var(--secondaryColor);
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;

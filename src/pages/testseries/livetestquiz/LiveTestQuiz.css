@@ -16,7 +16,7 @@
 
 .live_test_chips {
   display: flex;
-  gap: 20px;
+  gap: 10px;
 }
 
 .live_test_chips_alltest {
@@ -28,7 +28,7 @@
   align-items: center;
   flex-shrink: 0;
   /* color: white; */
-  color: black;
+  color: var(--textGray);
   font-size: 12px;
   font-weight: 600;
   border-radius: 60px;
@@ -36,11 +36,12 @@
   /* color: #FFF; */
   text-align: center;
   font-size: 14px;
-  font-weight: 400;
+  font-weight: 500;
   line-height: 22.4px;
   text-transform: capitalize;
   margin-top: 20px;
-  border: 0.5px solid black;
+  border: 2px solid #eaebec;
+  cursor: pointer;
 }
 
 .chip_title_container {
@@ -56,6 +57,8 @@
     flex-direction: column;
     justify-content: flex-start;
   }
+
+  
 
   .live_testseries_card_container {
     grid-template-columns: auto;

@@ -121,3 +121,13 @@
     gap: 0;
   }
 }
+
+@media (max-width: 400px) {
+  .explore_heading {
+    font-size: 1.4rem;
+  }
+
+  .explore_wrapper {
+    margin-top: -1rem;
+  }
+}

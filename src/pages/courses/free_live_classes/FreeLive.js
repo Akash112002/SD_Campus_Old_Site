@@ -28,8 +28,8 @@ const FreeLive = ({ Id }) => {
     <>
       <div className="free_live_wrapper" data-aos="fade-right">
         <h1>
-          <span className="free">FREE</span> &nbsp; Live Classes for Govt. Exams
-          Preparation
+          <span className="free">FREE</span>Free Live Classes for Competitive
+          Exams Preparation
         </h1>
         <div className="free_live">
           {/* <div className="free_live_class_box">

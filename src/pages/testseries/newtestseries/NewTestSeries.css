@@ -23,18 +23,25 @@
   font-size: 30px;
   font-weight: 600;
   line-height: 33.6px;
-  /* 112% */
 }
 
 .left_icon,
 .right_icon {
   color: var(--textGray) !important;
+  cursor: pointer;
 }
 
 .newtest_title_arrow {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+@media (max-width: 600px) {
+  .left_icon,
+  .right_icon {
+    display: none !important;
+  }
 }
 
 @media (max-width: 400px) {
@@ -48,7 +55,6 @@
 
   .new_testseries_title {
     font-size: 20px !important;
-    /* 112% */
   }
 
   .testseries_category_card_container {
