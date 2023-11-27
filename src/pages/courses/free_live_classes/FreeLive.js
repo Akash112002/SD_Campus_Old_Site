@@ -3,7 +3,11 @@ import "./FreeLive.css";
 import freeliveimg from "../../../assets/freelive.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
+import { FaLock } from "react-icons/fa";
+import { FaUnlockKeyhole } from "react-icons/fa6";
 
+import { IoNotifications } from "react-icons/io5";
+import { FaCirclePlay } from "react-icons/fa6";
 const FreeLive = ({ Id }) => {
   const free_live_classes = [
     {
@@ -57,10 +61,9 @@ const FreeLive = ({ Id }) => {
           {lectures?.data?.length > 0 ? (
             lectures?.data?.map((item, index) => (
               <div className="free_live_class_box">
-                <span className="free2">FREE</span>&nbsp;
+                <span className="free2">{index === 0 ? 'FREE' : 'PAID'}</span>&nbsp;
                 <span className="free_live_name">
-                  {item?.name?.slice(0, 30)}{" "}
-                  {item?.name?.length > 30 ? "..." : ""}
+                  {item?.subjects}
                 </span>
                 <div className="name_details">
                   <div
@@ -68,14 +71,14 @@ const FreeLive = ({ Id }) => {
                     style={{ overflow: "hidden" }}
                   >
                     <h1>
-                      {item?.name?.slice(0, 50)}{" "}
-                      {item?.name?.length > 30 ? "..." : ""}
+                      {item?.name?.slice(0, 100)}{" "}
+                      {/* {item?.name?.length > 90 ? "..." : ""} */}
                     </h1>
 
                     <p>
                       Start On: &nbsp;
-                      <span className="live_date">18th Sep</span>
-                      <span className="live_time">8.30 AM</span>
+                      <span className="live_date">{item?.startingDate?.date}</span>
+                      <span className="live_time">{item?.startingDate?.time}</span>
                     </p>
                   </div>
                   <div className="live_class_right_side">
@@ -83,15 +86,32 @@ const FreeLive = ({ Id }) => {
                   </div>
                 </div>
                 <div className="live_class_buttons">
-                  <button
+                  {index === 0 ? (<button
                     style={{
                       color: "var(--primaryColor)",
                       border: "1px solid var(--primaryColor)",
                     }}
                   >
-                    Remind Me
-                  </button>
-                  <button>View Series</button>
+                    <FaUnlockKeyhole /> Lecture {index}
+                  </button>) : (<button
+                    style={{
+                      color: "var(--primaryColor)",
+                      border: "1px solid var(--primaryColor)",
+                    }}
+                  >
+                    <FaLock />   Lecture {index}
+
+                  </button>)}
+
+                  {index === 0 ? <button style={{
+                    color: "var(--primaryColor)",
+                    border: "1px solid var(--primaryColor)",
+                  }} onClick={() => window.open(`${item?.link}`, '_blank')}>
+                    <FaCirclePlay /> Watch Demo
+                  </button> : <button>
+                    <IoNotifications /> Remind me
+                  </button>}
+
                 </div>
               </div>
             ))

@@ -2,12 +2,12 @@
   margin-top: 5rem;
 }
 
-.courses_description_wrapper > h1 {
+.courses_description_wrapper>h1 {
   font-weight: 600;
   font-size: 1.6rem;
 }
 
-.courses_description_wrapper > .course_description {
+.courses_description_wrapper>.course_description {
   margin-top: 2rem;
   font-size: 1.1rem;
   box-shadow: 0px 0px 3px 1px rgba(0, 0, 0, 0.1);
@@ -22,11 +22,11 @@
 }
 
 @media (max-width: 768px) {
-  .courses_description_wrapper > h1 {
+  .courses_description_wrapper>h1 {
     font-size: 1.3rem;
   }
 
-  .courses_description_wrapper > .course_description {
+  .courses_description_wrapper>.course_description {
     font-size: 0.9rem;
   }
 

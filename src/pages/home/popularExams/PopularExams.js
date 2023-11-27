@@ -71,26 +71,25 @@ const PopularExams = ({ title }) => {
           {/* {popular_exams.map((item, index) => ( */}
           {testSeries?.data.length > 0 ? (
             testSeries?.data?.map((item, index) => (
-              <div className="exam_box" key={index}>
+              <div className="exam_box" key={index} onClick={() => window.open(`${item.link}`, '_blank')}>
                 <img src={item.banner} alt="poster" />
                 <h1>{item.name}</h1>
                 <div className="test_count">
-                  <span style={{ fontWeight: "500" }}>{item.noOfTest}</span> |{" "}
-                  <span className="primary_color">1 Free Tests</span>
+                  <span style={{ fontWeight: "500" }}></span>
+                  <span className="primary_color">{item?.noOfTest} Tests | {item.stream ?? ""}</span>
                 </div>
-
                 <div className="tests">
-                  <p>40 Chapter Test</p>
-                  <p>40 Sectional Test</p>
-                  <p>45 Full Test</p>
-                  <p className="more_test">+24 more tests</p>
-                </div>
-                <p className="language">
-                  {item.language == "enhi"
+                  <p>  {item.language == "enhi"
                     ? "English & Hindi"
                     : item?.language == "en"
-                    ? "English"
-                    : "Hindi"}
+                      ? "English"
+                      : "Hindi"}</p>
+                  {/* <p>40 Sectional Test</p>
+                  <p>45 Full Test</p> */}
+                  {/* <p className="more_test"></p> */}
+                </div>
+                <p className="language" onClick={() => window.open(`${item.link}`, '_blank')}>
+                  Know more
                 </p>
               </div>
             ))
@@ -99,7 +98,7 @@ const PopularExams = ({ title }) => {
           )}
         </div>
         {title !== "Test Series" && (
-          <button className="explore_exam">Explore {title}</button>
+          <button className="explore_exam" onClick={() => window.open('https://exams.sdcampus.com/', '_blank')} >Explore {title}</button>
         )}
       </div>
     </>

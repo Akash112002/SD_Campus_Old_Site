@@ -6,6 +6,7 @@ import Faq from "../courses/asked_Ques/Faq";
 import Testimonial from "../home/testimonial/Testimonial";
 import { LuRadio } from "react-icons/lu";
 import { AiOutlineDownload } from "react-icons/ai";
+import { AiOutlineWhatsApp } from "react-icons/ai";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
 import BookCounselling from "./book_counselling/BookCounselling";
@@ -51,13 +52,14 @@ const CourseDetails = () => {
               </p>
               <p className="teacher_name">
                 By: {course?.data?.teachers[0]?.name}{" "}
-                <span className="primary_color">+ 3 more teachers</span>
+                {course?.data?.teachers.length > 0 ? <span className="primary_color">& {course?.data?.teachers.length - 1}  more teachers</span> : ''}
+
               </p>
               <div className="download_course_btn">
                 <p>Having any doubts about this course?</p>
-                <button>
-                  <AiOutlineDownload style={{ fontSize: "18px" }} />
-                  Download Course Curriculum
+                <button onClick={() => window.open(`https://wa.me/7428394519`, '_blank')}>
+                  <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
+                  Contact to Support
                 </button>
               </div>
             </div>

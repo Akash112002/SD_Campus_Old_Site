@@ -50,7 +50,7 @@ const SimilarCourses = ({ course }) => {
         <div className="courses_and_materials">
           {courses?.data?.length > 0 ? (
             courses?.data?.map((item, index) => (
-              <div className="card" key={index}>
+              <div className="card" key={index} onClick={() => window.open(`${item?.id}`, '_blank')}>
                 <span>
                   <LuRadio /> LIVE CLASS
                 </span>
@@ -76,8 +76,8 @@ const SimilarCourses = ({ course }) => {
                     {item.language == "enhi"
                       ? "English & Hindi"
                       : item?.language == "en"
-                      ? "English"
-                      : "Hindi"}
+                        ? "English"
+                        : "Hindi"}
                   </p>
                 </div>
               </div>

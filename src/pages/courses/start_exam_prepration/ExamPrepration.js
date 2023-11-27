@@ -12,7 +12,7 @@ const ExamPrepration = () => {
         <div className="prepration_details">
           <h1>Start Your Exam Preparation Now!</h1>
           <p>Practice, Analyze and Improve.</p>
-          <button>Get Started for Free</button>
+          <button onClick={() => window.open(`https://exams.sdcampus.com/`, '_blank')}>Get Started for Free</button>
         </div>
       </div>
     </>
