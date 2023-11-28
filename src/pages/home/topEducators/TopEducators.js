@@ -1,14 +1,31 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import { CoursesData } from "../../../context/courses/Courses";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 
 const TopEducators = () => {
   const { staff, getAllStaff } = useContext(CoursesData);
+
+  const [size, setSize] = useState(0);
+  const [count, setCount] = useState(7);
+
+  const handleClick = (to) => {
+    if (to == "forward" && count <= staff?.length) {
+      setSize(size - 150);
+      setCount(count + 1);
+    } else if (to == "backward" && count > 7) {
+      setSize(size + 150);
+      setCount(count - 1);
+    }
+  };
+
   useEffect(() => {
     getAllStaff();
   }, []);
   // console.log('line55', staff)
+
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
@@ -30,6 +47,23 @@ const TopEducators = () => {
             Magical Style of Teaching
           </p>
         </div>
+
+        <div className="explore_heading_arrow_box">
+          <div>
+            <KeyboardArrowLeftIcon
+              fontSize="large"
+              onClick={() => handleClick("backward")}
+              className="explore_left_icon"
+            />
+
+            <KeyboardArrowRightIcon
+              fontSize="large"
+              className="explore_right_icon"
+              onClick={() => handleClick("forward")}
+            />
+          </div>
+        </div>
+        {/* <div className="educators_container"> */}
         <div className="educators">
           {staff?.data?.map((item, index) => (
             <div className="educator_profile" key={index}>
@@ -45,6 +79,7 @@ const TopEducators = () => {
             </div>
           ))}
         </div>
+        {/* </div> */}
       </div>
     </>
   );

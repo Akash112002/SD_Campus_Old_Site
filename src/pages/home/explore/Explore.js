@@ -2,8 +2,6 @@ import React, { useState } from "react";
 import "./Explore.css";
 import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
-import ArrowCircleLeftIcon from "@mui/icons-material/ArrowCircleLeft";
-import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 

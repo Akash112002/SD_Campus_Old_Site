@@ -34,7 +34,7 @@ const Navbar = () => {
     {
       title: "Store",
       path: token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com?token=${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
-      icon: <MdOutlineShoppingCartCheckout />,
+      icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
     //   title: "Search",
@@ -97,12 +97,21 @@ const Navbar = () => {
               {menuOptions.map((item, index) => (
                 <>
                   {item.title == "Store" && "Search" ? (
-                    <li key={index} className="mobile_li">
-                      <div>{item?.icon ? item.icon : null}</div>
-                      <NavLink className="title" to={item.path}>
-                        {item.title}
-                      </NavLink>
-                    </li>
+                    <>
+                      <li key={index} className="mobile_li">
+                        <div className="store_icon">
+                          {item?.icon ? item.icon : null}
+                        </div>
+                        <NavLink className="title" to={item.path}>
+                          {item.title}
+                        </NavLink>
+                      </li>
+                      {/* <li>
+                        <div className="mobile_search">
+                          <input type="text" placeholder="Search here..." />
+                        </div>
+                      </li> */}
+                    </>
                   ) : (
                     <li key={index}>
                       <div>{item?.icon ? item.icon : null}</div>
