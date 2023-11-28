@@ -89,7 +89,7 @@ nav ul li a:not(.active):hover {
   width: 250px; /* Adjust the expanded width as needed */
 }
 
-input[type="text"] {
+.search-box > input {
   width: 13.6rem;
   box-sizing: border-box;
   padding: 10.5px;
@@ -257,7 +257,7 @@ input[type="text"] {
     top: 4rem;
     left: -1px;
     width: 100%;
-    height: 50vh;
+    height: 40vh;
     background: #fff;
   }
 
@@ -269,7 +269,8 @@ input[type="text"] {
     width: 100%;
     padding: 5px 30px;
     margin-top: 1rem;
-    border-bottom: 2px solid #dadada;
+    border-top: 1px solid #dadada;
+    /* border-bottom: 2px solid #dadada; */
     display: flex;
     align-items: center;
   }

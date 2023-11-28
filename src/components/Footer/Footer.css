@@ -31,6 +31,12 @@ footer {
   font-size: 15px;
 }
 
+.upper_right > a > p {
+  font-weight: 600;
+  color: var(--primaryColor);
+  font-size: 15px;
+}
+
 .upper_right .whatsapp {
   font-size: 25px !important;
   color: #55d66f;

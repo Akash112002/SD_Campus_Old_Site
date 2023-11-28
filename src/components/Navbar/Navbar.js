@@ -103,11 +103,11 @@ const Navbar = () => {
                           {item.title}
                         </NavLink>
                       </li>
-                      <li>
+                      {/* <li>
                         <div className="mobile_search">
                           <input type="text" placeholder="Search here..." />
                         </div>
-                      </li>
+                      </li> */}
                     </>
                   ) : (
                     <li key={index}>

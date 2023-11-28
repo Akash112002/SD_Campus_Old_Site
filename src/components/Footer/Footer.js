@@ -164,7 +164,9 @@ const Footer = () => {
             <div className="upper_right">
               <p>INSTANT SUPPORT</p>
               <FaWhatsappSquare className="whatsapp" />
-              <p style={{ cursor: "pointer" }}>Whatsapp</p>
+              <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
+                <p style={{ cursor: "pointer" }}>Whatsapp</p>
+              </NavLink>
             </div>
           </div>
         </Wrapper>
