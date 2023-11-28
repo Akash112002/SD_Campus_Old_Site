@@ -18,7 +18,7 @@ const Banner = ({ banner }) => {
     nextArrow: <CustomNextArrow />,
   };
 
-  // console.log('banner', banner)
+  console.log('banner', banner)
   return (
     <>
       <div>

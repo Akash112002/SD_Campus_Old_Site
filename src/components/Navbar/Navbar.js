@@ -33,7 +33,7 @@ const Navbar = () => {
     { title: "Test Series", path: "/testseries", icon: null },
     {
       title: "Store",
-      path: token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com?token=${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
+      path: token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -141,7 +141,8 @@ const Navbar = () => {
           </div> */}
 
           <NavLink
-            to="http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"
+            // to={token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"}
+            to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
           >
             <div className="nav_store">
