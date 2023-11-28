@@ -12,10 +12,10 @@ const TopEducators = () => {
   const [count, setCount] = useState(7);
 
   const handleClick = (to) => {
-    if (to == "forward" && count <= staff?.length) {
+    if (to == "forward") {
       setSize(size - 150);
       setCount(count + 1);
-    } else if (to == "backward" && count > 7) {
+    } else if (to == "backward") {
       setSize(size + 150);
       setCount(count - 1);
     }
@@ -24,7 +24,7 @@ const TopEducators = () => {
   useEffect(() => {
     getAllStaff();
   }, []);
-  // console.log('line55', staff)
+  console.log('line55', size)
 
   return (
     <>
@@ -66,7 +66,7 @@ const TopEducators = () => {
         {/* <div className="educators_container"> */}
         <div className="educators">
           {staff?.data?.map((item, index) => (
-            <div className="educator_profile" key={index}>
+            <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
               <img src={item.profilePhoto} alt="profile" />
               <div className="details">
                 <p className="name">{item.FullName}</p>
