@@ -85,9 +85,9 @@ const Navbar = () => {
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
               <input type="text" placeholder="Search..." />
             </div>
-            <div className="search-icon" onClick={handleSearchClick}>
+            {/* <div className="search-icon" onClick={handleSearchClick}>
               <SearchIcon />
-            </div>
+            </div> */}
           </div>
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>

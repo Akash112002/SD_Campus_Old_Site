@@ -23,7 +23,7 @@ const BookCounselling = () => {
                 className="phone_number"
               >
                 <FiPhoneCall style={{ fontSize: "15px" }} />
-                1800 203 0577
+                +91 7428394519
               </span>
             </p>
           </div>

@@ -13,7 +13,7 @@ const DropdownOption = ({
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
-  console.log("categoryList", category);
+  // console.log("categoryList", category);
   return (
     <>
       <div className="dropdown">

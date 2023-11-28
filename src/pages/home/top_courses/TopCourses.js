@@ -67,8 +67,8 @@ const TopCourses = ({
                     clicked == item?.id
                       ? "#9603f2"
                       : check
-                      ? "#9603f2"
-                      : "white",
+                        ? "#9603f2"
+                        : "white",
                   color:
                     clicked == item?.id ? "white" : check ? "white" : "black",
                 }}
@@ -112,13 +112,13 @@ const TopCourses = ({
                     {item.batchName?.slice(0, 18)}
                     {item.batchName?.length > 18 ? "..." : ""}
                   </h1>
-                  <p>{item.studentCount} Live Classes </p>
+                  <p> Live Classes </p>
                   <p>
                     {item.language == "enhi"
                       ? "English & Hindi"
                       : item?.language == "en"
-                      ? "English"
-                      : "Hindi"}
+                        ? "English"
+                        : "Hindi"}
                   </p>
                 </div>
               </div>

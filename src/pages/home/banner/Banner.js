@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
+import { Link } from "react-router-dom";
 
 const Banner = ({ banner }) => {
   const settings = {
@@ -25,7 +26,9 @@ const Banner = ({ banner }) => {
           {banner?.map((item, index) => {
             return (
               <div className="banner" key={index}>
-                <img src={item?.url} alt={item?.title} />
+                {item.link === 'batch' ? <a href={'courses_details/' + item.linkWith}> <img src={item?.url} alt={item?.title} /></a> : <a href="#"> <img src={item?.url} alt={item?.title} /></a>}
+
+
               </div>
             );
           })}
