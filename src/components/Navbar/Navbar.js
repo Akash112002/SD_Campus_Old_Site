@@ -25,12 +25,15 @@ const Navbar = () => {
     setIsExpanded(!isExpanded);
   };
 
+  const token = localStorage.getItem('token')
+  console.log('token', token)
+
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
     { title: "Test Series", path: "/testseries", icon: null },
     {
       title: "Store",
-      path: "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
+      path: token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com?token=${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
       icon: <MdOutlineShoppingCartCheckout />,
     },
     // {
