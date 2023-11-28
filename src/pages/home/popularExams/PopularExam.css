@@ -131,19 +131,13 @@
 
 @media (max-width: 768px) {
   .popular_exam_box {
-    /* width: 100%;
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: flex-start;
     gap: 1rem;
     overflow-x: scroll;
-    white-space: nowrap; */
-
-    /* display: flex;
-    overflow-x: auto;
     white-space: nowrap;
-    width: 100%;
-    flex-wrap: nowrap; */
   }
 
   .popular_exam_box::-webkit-scrollbar {

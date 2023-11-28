@@ -32,8 +32,8 @@ const FreeLive = ({ Id }) => {
     <>
       <div className="free_live_wrapper" data-aos="fade-right">
         <h1>
-          <span className="free">FREE</span>Free Live Classes for Competitive
-          Exams Preparation
+          <span className="free">FREE</span> &nbsp; Free Live Classes for
+          Competitive Exams Preparation
         </h1>
         <div className="free_live">
           {/* <div className="free_live_class_box">
@@ -61,10 +61,9 @@ const FreeLive = ({ Id }) => {
           {lectures?.data?.length > 0 ? (
             lectures?.data?.map((item, index) => (
               <div className="free_live_class_box">
-                <span className="free2">{index === 0 ? 'FREE' : 'PAID'}</span>&nbsp;
-                <span className="free_live_name">
-                  {item?.subjects}
-                </span>
+                <span className="free2">{index === 0 ? "FREE" : "PAID"}</span>
+                &nbsp;
+                <span className="free_live_name">{item?.subjects}</span>
                 <div className="name_details">
                   <div
                     className="live_class_left_side"
@@ -75,10 +74,14 @@ const FreeLive = ({ Id }) => {
                       {/* {item?.name?.length > 90 ? "..." : ""} */}
                     </h1>
 
-                    <p>
+                    <p style={{ width: "100%" }}>
                       Start On: &nbsp;
-                      <span className="live_date">{item?.startingDate?.date}</span>
-                      <span className="live_time">{item?.startingDate?.time}</span>
+                      <span className="live_date">
+                        {item?.startingDate?.date}
+                      </span>
+                      <span className="live_time">
+                        {item?.startingDate?.time}
+                      </span>
                     </p>
                   </div>
                   <div className="live_class_right_side">
@@ -86,32 +89,47 @@ const FreeLive = ({ Id }) => {
                   </div>
                 </div>
                 <div className="live_class_buttons">
-                  {index === 0 ? (<button
-                    style={{
-                      color: "var(--primaryColor)",
-                      border: "1px solid var(--primaryColor)",
-                    }}
-                  >
-                    <FaUnlockKeyhole /> Lecture {index}
-                  </button>) : (<button
-                    style={{
-                      color: "var(--primaryColor)",
-                      border: "1px solid var(--primaryColor)",
-                    }}
-                  >
-                    <FaLock />   Lecture {index}
+                  {index === 0 ? (
+                    <button
+                      style={{
+                        color: "var(--primaryColor)",
+                        border: "1px solid var(--primaryColor)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
+                      <FaUnlockKeyhole /> Lecture {index}
+                    </button>
+                  ) : (
+                    <button
+                      style={{
+                        color: "var(--primaryColor)",
+                        border: "1px solid var(--primaryColor)",
+                      }}
+                    >
+                      <FaLock /> Lecture {index}
+                    </button>
+                  )}
 
-                  </button>)}
-
-                  {index === 0 ? <button style={{
-                    color: "var(--primaryColor)",
-                    border: "1px solid var(--primaryColor)",
-                  }} onClick={() => window.open(`${item?.link}`, '_blank')}>
-                    <FaCirclePlay /> Watch Demo
-                  </button> : <button>
-                    <IoNotifications /> Remind me
-                  </button>}
-
+                  {index === 0 ? (
+                    <button
+                      style={{
+                        color: "var(--primaryColor)",
+                        border: "1px solid var(--primaryColor)",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                      onClick={() => window.open(`${item?.link}`, "_blank")}
+                    >
+                      <FaCirclePlay /> Watch Demo
+                    </button>
+                  ) : (
+                    <button>
+                      <IoNotifications /> Remind me
+                    </button>
+                  )}
                 </div>
               </div>
             ))

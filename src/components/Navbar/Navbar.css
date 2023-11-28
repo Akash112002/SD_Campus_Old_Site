@@ -162,7 +162,7 @@ input[type="text"] {
   -webkit-animation: animateWord 2s ease-in-out infinite;
 }
 
-.nav_store > .store_icon {
+.store_icon {
   display: inline-block;
   opacity: 0;
   animation: animateWord 1s ease-in-out infinite;
@@ -186,7 +186,8 @@ input[type="text"] {
   }
 }
 
-.mobile_li {
+.mobile_li,
+.mobile_search {
   display: none;
 }
 
@@ -266,8 +267,15 @@ input[type="text"] {
 
   ul li {
     width: 100%;
-    padding: 0px 30px;
+    padding: 5px 30px;
     margin-top: 1rem;
+    border-bottom: 2px solid #dadada;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile_li > div {
+    margin-left: 1rem;
   }
 
   ul li a {
@@ -293,9 +301,14 @@ input[type="text"] {
     display: flex;
   }
 
-  .mobile_li {
+  .mobile_li,
+  .mobile_search {
     display: flex;
     align-items: center;
+  }
+
+  .mobile_search > input {
+    padding: 8px 20px !important;
   }
 
   nav ul.open {
