@@ -23,7 +23,11 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 
 const Courses = () => {
-  const { getCourses, courses, setSelectedCategory } = useContext(CoursesData);
+  const { getCourses, courses, setSelectedCategory, getAllCategory,
+    category,
+    getBanner,
+    banner,
+    selectedCategory, } = useContext(CoursesData);
 
   useEffect(() => {
     getCourses();
@@ -89,7 +93,7 @@ const Courses = () => {
 
       <div className="top_courses ">
         <Wrapper>
-          <TopCourses courses={courses} />
+          <TopCourses courses={courses} from='courses' />
         </Wrapper>
       </div>
 

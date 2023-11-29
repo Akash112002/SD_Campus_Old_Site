@@ -9,6 +9,10 @@ import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
+import Popover from '@mui/material/Popover';
+import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
+
 
 const Navbar = () => {
   const { getAllCategory, category, selectedCategory, setSelectedCategory } =
@@ -26,7 +30,23 @@ const Navbar = () => {
   };
 
   const token = localStorage.getItem('token')
-  console.log('token', token)
+  // console.log('token', token)
+
+
+
+  //Popover
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? 'simple-popover' : undefined;
 
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
@@ -141,8 +161,8 @@ const Navbar = () => {
           </div> */}
 
           <NavLink
-            // to={token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"}
-            to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
+            to={token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"}
+            // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
           >
             <div className="nav_store">
@@ -151,24 +171,42 @@ const Navbar = () => {
             </div>
           </NavLink>
 
-          {!isLoggedIn ? (
+          {!isLoggedIn && (
             <div className="login_signup">
               <NavLink className="login_link" to="/login">
                 <p>Login | Signup</p>
               </NavLink>
             </div>
-          ) : userDetails ? (
-            <>
-              <AccountCircleIcon sx={{ fontSize: 20 }} />{" "}
-              {userDetails?.FullName?.split(" ")[0]}
-            </>
-          ) : null}
-
-          {isLoggedIn !== null && (
-            <div className="login_signup" onClick={() => handleLogout()}>
-              <p>Logout</p>
-            </div>
           )}
+
+          {userDetails && (
+            <>
+              <AccountCircleIcon aria-describedby={id} variant="contained" onClick={handleClick} sx={{ fontSize: 30, cursor: 'pointer' }} />{" "}
+
+            </>
+          )}
+          <div>
+
+            <Popover
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              onClose={handleClose}
+              anchorOrigin={{
+                vertical: 'bottom',
+                horizontal: 'left',
+              }}
+            >
+              <Typography sx={{ p: 2 }}> {userDetails?.FullName?.split(" ")[0]}</Typography>
+              {isLoggedIn !== null && (
+                <div className="login_signup" onClick={() => handleLogout()}>
+                  <p>Logout</p>
+                </div>
+              )}
+            </Popover>
+          </div>
+
+
         </div>
       </nav>
     </>

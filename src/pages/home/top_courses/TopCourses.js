@@ -13,6 +13,7 @@ const TopCourses = ({
   setSelectedCategory,
   setClicked,
   clicked,
+  from
 }) => {
   // console.log(courses)
 
@@ -51,6 +52,26 @@ const TopCourses = ({
         </h1>
 
         <div className="courses_names">
+          {from !== 'courses' && <p
+            // key={index}
+            style={{
+              background:
+                clicked == 'All'
+                  ? "#9603f2"
+                  : selectedCategory == "All"
+                    ? "#9603f2"
+                    : "white",
+              color:
+                clicked == 'All' ? "white" : selectedCategory == "All" ? "white" : "black",
+            }}
+            onClick={() => {
+              handleCategoryChange('');
+              setClicked('All');
+              setSelectedCategory("");
+            }}
+          >
+            All
+          </p>}
           {category?.map((item, index) => {
             // console.log(item?.name == selectedCategory)
             let check = false;
@@ -129,7 +150,7 @@ const TopCourses = ({
         </div>
         {/* </NavLink > */}
         {/* <button className="explore_course_btn">Explore Courses</button> */}
-      </div>
+      </div >
     </>
   );
 };

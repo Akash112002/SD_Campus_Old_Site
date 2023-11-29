@@ -1,10 +1,11 @@
-import React, { useEffect, useState, Suspense } from "react";
+import React, { useEffect, useState, Suspense, useContext } from "react";
 import "./TestSeriesCategory.css";
 import { Stack, Typography, Skeleton } from "@mui/material";
 import "../../home/popularExams/PopularExam.css";
 import exams from "../../../assets/exams.png";
 import NotFound from "../../../components/NotFound/NotFound";
 import { Button } from "@mui/material";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const TestSeriesCategoryCard = React.lazy(() => {
   return new Promise((resolve) => {
@@ -13,6 +14,9 @@ const TestSeriesCategoryCard = React.lazy(() => {
 });
 
 const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
+  // const { getAllCategory, category, } = useContext(CoursesData)
+
+
   const [category, setCategory] = useState("All Exams");
 
   const popular_exams = [

@@ -106,7 +106,7 @@ const Login = () => {
             />
           </FormControl>
         </div>
-        <p className="login_forgetPassword">Forgot Password?</p>
+        {/* <p className="login_forgetPassword">Forgot Password?</p> */}
         <div className="login_right_button_cont">
           <Button className="login_right_button" onClick={handleSubmit}>
             Login
@@ -123,12 +123,12 @@ const Login = () => {
             </span>
           </p>
         </div>
-        <div className="login_right_sign_in_with">
+        {/* <div className="login_right_sign_in_with">
           <p>───── or sign in with ─────</p>
         </div>
         <div className="login_right_google">
           <img src={googleIcon} alt="google" />
-        </div>
+        </div> */}
       </div>
     </div>
   );

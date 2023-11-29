@@ -12,10 +12,10 @@ const TopEducators = () => {
   const [count, setCount] = useState(7);
 
   const handleClick = (to) => {
-    if (to == "forward") {
+    if (to == "forward" && count <= staff?.data?.length) {
       setSize(size - 150);
       setCount(count + 1);
-    } else if (to == "backward") {
+    } else if (to == "backward" && count > 7) {
       setSize(size + 150);
       setCount(count - 1);
     }
@@ -24,7 +24,7 @@ const TopEducators = () => {
   useEffect(() => {
     getAllStaff();
   }, []);
-  console.log('line55', size)
+  console.log('line55', staff)
 
   return (
     <>

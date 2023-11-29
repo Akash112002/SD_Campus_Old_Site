@@ -165,12 +165,12 @@ const Signup = () => {
           </Button>
         </div>
 
-        <div className="login_right_sign_in_with">
+        {/* <div className="login_right_sign_in_with">
           <p>───── Or Register with ─────</p>
         </div>
         <div className="login_right_google">
           <img src={googleIcon} alt="google" />
-        </div>
+        </div> */}
         <div className="login_right_register">
           <p>
             I have an account.&nbsp;

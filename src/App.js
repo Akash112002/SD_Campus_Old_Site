@@ -92,7 +92,7 @@ const App = () => {
           <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
           <Route path="/privacy_policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
-          <Route path="/railway" element={<Railway />} />
+          <Route path="/category/:name" element={<Railway />} />
         </Routes>
       </div>
     </>
