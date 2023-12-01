@@ -5,39 +5,31 @@ import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
 import { FaLock } from "react-icons/fa";
 import { FaUnlockKeyhole } from "react-icons/fa6";
-
 import { IoNotifications } from "react-icons/io5";
 import { FaCirclePlay } from "react-icons/fa6";
-
-
-// import * as React from 'react';
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
-import ReactPlayer from 'react-player';
-import screenfull from 'screenfull';
-import Container from '@mui/material/Container';
+import Box from "@mui/material/Box";
+import Modal from "@mui/material/Modal";
+import ReactPlayer from "react-player";
+import screenfull from "screenfull";
+import Container from "@mui/material/Container";
 
 const style = {
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
   width: 600,
   height: 400,
-  bgcolor: 'background.paper',
+  bgcolor: "background.paper",
   // border: '2px solid #000',
-  borderRadius: '10px',
+  borderRadius: "10px",
   boxShadow: 24,
   p: 4,
 };
 
-
 const FreeLive = ({ Id }) => {
-
   const [open, setOpen] = React.useState(false);
-  const [demoLink, setDemoLink] = React.useState('');
+  const [demoLink, setDemoLink] = React.useState("");
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -71,8 +63,14 @@ const FreeLive = ({ Id }) => {
       >
         <Box sx={style}>
           <Container maxWidth="md">
-            <div className='playerDiv'>
-              <ReactPlayer width={'100%'} height={300} url={demoLink} playing={false} muted={true} />
+            <div className="playerDiv">
+              <ReactPlayer
+                width={"100%"}
+                height={300}
+                url={demoLink}
+                playing={false}
+                muted={true}
+              />
             </div>
           </Container>
         </Box>
@@ -169,14 +167,20 @@ const FreeLive = ({ Id }) => {
                         gap: "5px",
                       }}
                       onClick={() => {
-                        handleOpen()
-                        setDemoLink(item?.link)
+                        handleOpen();
+                        setDemoLink(item?.link);
                       }}
                     >
                       <FaCirclePlay /> Watch Demo
                     </button>
                   ) : (
-                    <button>
+                    <button
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
                       <IoNotifications /> Remind me
                     </button>
                   )}

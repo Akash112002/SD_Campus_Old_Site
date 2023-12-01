@@ -61,10 +61,10 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
                   <div
                     className="explore_box"
                     key={index}
-                    onClick={() => {
-                      setSelectedCategory(item?.name);
-                      setClicked("");
-                    }}
+                    // onClick={() => {
+                    //   setSelectedCategory(item?.name);
+                    //   setClicked("");
+                    // }}
                     style={{ translate: `${size}px 0px`, transition: "all 1s" }}
                   >
                     <img src={item.banner} alt="common" />

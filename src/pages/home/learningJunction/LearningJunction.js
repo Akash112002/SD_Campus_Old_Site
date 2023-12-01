@@ -1,6 +1,7 @@
 import React from "react";
 import "./LearningJunction.css";
 import poster1 from "../../../assets/poster1.png";
+import { NavLink } from "react-router-dom";
 
 const LearningJunction = () => {
   const junction_details = [
@@ -55,7 +56,9 @@ const LearningJunction = () => {
             </div>
           ))}
         </div>
-        <button className="explore_more_btn">Explore More</button>
+        <NavLink to="https://exams.sdcampus.com/" target="_blank">
+          <button className="explore_more_btn">Explore More</button>
+        </NavLink>
       </div>
     </>
   );

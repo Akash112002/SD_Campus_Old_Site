@@ -25,16 +25,16 @@ const DropdownOption = ({
           <div className="dropdown-content">
             {/* <NavLink to="/railway">Railway </NavLink> */}
             {category?.data?.map((item, index) => {
-              return <NavLink key={index}
-                to={`/category/${item?.name}`}
-                onClick={() => setSelectedCategory(item?.name)}
-              >
-                {item?.name}
-              </NavLink>
+              return (
+                <NavLink
+                  key={index}
+                  to={`/category/${item?.name}`}
+                  onClick={() => setSelectedCategory(item?.name)}
+                >
+                  {item?.name}
+                </NavLink>
+              );
             })}
-
-
-
           </div>
         )}
       </div>

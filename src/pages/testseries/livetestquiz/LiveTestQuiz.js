@@ -3,6 +3,7 @@ import "./LiveTestQuiz.css";
 import { Stack, Typography } from "@mui/material";
 import { LiveTestQuizCard } from "../components/LiveTestQuizCard";
 import { CoursesData } from "../../../context/courses/Courses";
+import NotFound from "../../../components/NotFound/NotFound";
 
 const LiveTestQuiz = () => {
   const { getAllQuiz, quiz } = useContext(CoursesData);
@@ -31,9 +32,13 @@ const LiveTestQuiz = () => {
           </div>
         </div>
         <div className="live_testseries_card_container">
-          {quiz?.data?.map((item, index) => {
-            return <LiveTestQuizCard key={index} quiz={item} />;
-          })}
+          {quiz?.data?.length > 0 ? (
+            quiz?.data?.map((item, index) => {
+              return <LiveTestQuizCard key={index} quiz={item} />;
+            })
+          ) : (
+            <NotFound title="Live Test & Quizzes" />
+          )}
         </div>
       </Stack>
     </div>
