@@ -4,6 +4,7 @@ import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import { NavLink } from "react-router-dom";
 
 const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   const [size, setSize] = useState(0);
@@ -58,18 +59,23 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
             <div className="explore_courses_container">
               {category?.map((item, index) => (
                 <>
-                  <div
-                    className="explore_box"
-                    key={index}
-                    // onClick={() => {
-                    //   setSelectedCategory(item?.name);
-                    //   setClicked("");
-                    // }}
-                    style={{ translate: `${size}px 0px`, transition: "all 1s" }}
-                  >
-                    <img src={item.banner} alt="common" />
-                    <p>{item.name}</p>
-                  </div>
+                  <NavLink to={`/category/${item?.name}`}>
+                    <div
+                      className="explore_box"
+                      key={index}
+                      // onClick={() => {
+                      //   setSelectedCategory(item?.name);
+                      //   setClicked("");
+                      // }}
+                      style={{
+                        translate: `${size}px 0px`,
+                        transition: "all 1s",
+                      }}
+                    >
+                      <img src={item?.banner} alt="common" />
+                      <p>{item?.name}</p>
+                    </div>
+                  </NavLink>
                 </>
               ))}
             </div>

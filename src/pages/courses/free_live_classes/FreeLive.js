@@ -10,8 +10,8 @@ import { FaCirclePlay } from "react-icons/fa6";
 import Box from "@mui/material/Box";
 import Modal from "@mui/material/Modal";
 import ReactPlayer from "react-player";
-import screenfull from "screenfull";
 import Container from "@mui/material/Container";
+import CloseIcon from "@mui/icons-material/Close";
 
 const style = {
   position: "absolute",
@@ -63,18 +63,20 @@ const FreeLive = ({ Id }) => {
       >
         <Box sx={style}>
           <Container maxWidth="md">
+            <div className="video_player_header">
+              <p>You Are Watching </p>
+              <span onClick={handleClose}>
+                <CloseIcon />
+              </span>
+            </div>
+
             <div className="playerDiv">
-              <ReactPlayer
-                width={"100%"}
-                height={300}
-                url={demoLink}
-                playing={false}
-                muted={true}
-              />
+              <ReactPlayer width={"100%"} height={300} url={demoLink} />
             </div>
           </Container>
         </Box>
       </Modal>
+
       <div className="free_live_wrapper" data-aos="fade-right">
         <h1>
           <span className="free">FREE</span> &nbsp; Free Live Classes for
