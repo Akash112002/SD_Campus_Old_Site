@@ -18,13 +18,12 @@ const style = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 600,
+  width: 550,
   height: 400,
-  bgcolor: "background.paper",
-  // border: '2px solid #000',
+  backgroundColor: "#fff",
   borderRadius: "10px",
   boxShadow: 24,
-  p: 4,
+  p: 3,
 };
 
 const FreeLive = ({ Id }) => {
@@ -61,7 +60,7 @@ const FreeLive = ({ Id }) => {
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
-        <Box sx={style}>
+        <div style={style} className="video_player_box">
           <Container maxWidth="md">
             <div className="video_player_header">
               <p>You Are Watching </p>
@@ -74,7 +73,7 @@ const FreeLive = ({ Id }) => {
               <ReactPlayer width={"100%"} height={300} url={demoLink} />
             </div>
           </Container>
-        </Box>
+        </div>
       </Modal>
 
       <div className="free_live_wrapper" data-aos="fade-right">
@@ -117,10 +116,10 @@ const FreeLive = ({ Id }) => {
                     style={{ overflow: "hidden" }}
                   >
                     <h1>
-                      {item?.name?.slice(0, 100)}{" "}
-                      
-                      {/* {item.name?.slice(0, 25)}
-                      {item.name?.length > 25 ? "..." : ""} */}
+                      {/* {item?.name?.slice(0, 100)}{" "} */}
+
+                      {item.name?.slice(0, 80)}
+                      {item.name?.length > 80 ? "..." : ""}
                     </h1>
 
                     <p style={{ width: "100%" }}>
