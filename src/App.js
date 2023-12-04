@@ -12,7 +12,7 @@ import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
 import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
-import { User } from "./context/courses/Courses";
+import { CoursesData, User } from "./context/courses/Courses";
 import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
 import More from "./pages/more/More";
 import CurrentAffair from "./pages/currentaffair/CurrentAffair";
@@ -35,6 +35,14 @@ import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
 import Railway from "./pages/dropdown_explore_pages/Railway/Railway";
 import Aos from "aos";
 import "aos/dist/aos.css";
+import Box from '@mui/material/Box';
+import SpeedDial from '@mui/material/SpeedDial';
+import SpeedDialIcon from '@mui/material/SpeedDialIcon';
+import SpeedDialAction from '@mui/material/SpeedDialAction';
+import CallIcon from '@mui/icons-material/Call';
+import { Button } from "@mui/material";
+
+
 // import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
 // import { CoursesContext } from './context/courses/Courses'
 // const CoursesContext = React.createContext()
@@ -42,6 +50,25 @@ import "aos/dist/aos.css";
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
+  const [phoneNumber, setPhoneNumber] = useState('')
+  const { postCTA } = useContext(CoursesData)
+  const handleChange = (e) => {
+    setPhoneNumber(e.target.value)
+  }
+  const handleCTA = (e) => {
+    postCTA(phoneNumber)
+  }
+  const actions = [
+    {
+      icon: <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}><input name="phoneNumber" type="number" placeholder="Enter Number" style={{ paddingLeft: '10px', height: '30px', border: 'none', outline: 'none', borderRadius: '5px', border: '1px solid lightgray' }} onChange={(e) => handleChange(e)} />
+
+        <Button variant="outlined" sx={{ width: '50px', height: '20px' }} onClick={handleCTA}>Submit</Button>
+      </div>, name: 'Copy'
+    },
+    // { icon: <SaveIcon />, name: 'Save' },
+    // { icon: <PrintIcon />, name: 'Print' },
+    // { icon: <ShareIcon />, name: 'Share' },
+  ];
 
   useEffect(() => {
     Aos.init({ duration: 1000 });
@@ -51,7 +78,24 @@ const App = () => {
 
   return (
     <>
+      {/* <Box sx={{ height: '90vh', flexGrow: 1 }}> */}
+
+      {/* </Box> */}
       <div style={{ width: "100%" }}>
+        <SpeedDial
+          ariaLabel="SpeedDial basic example"
+          sx={{ position: 'absolute', bottom: 16, right: 56 }}
+          icon={<CallIcon />}
+        >
+          {actions.map((action) => (
+            <SpeedDialAction
+              sx={{ width: '200px', borderRadius: '10px', height: '80px', color: 'transparent', borderRadius: '0px' }}
+              key={action.name}
+              icon={action.icon}
+            // tooltipTitle={action.name}
+            />
+          ))}
+        </SpeedDial>
         <Routes>
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/signup" element={<Signup />} />
