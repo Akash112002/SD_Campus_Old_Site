@@ -118,7 +118,9 @@ const FreeLive = ({ Id }) => {
                   >
                     <h1>
                       {item?.name?.slice(0, 100)}{" "}
-                      {/* {item?.name?.length > 90 ? "..." : ""} */}
+                      
+                      {/* {item.name?.slice(0, 25)}
+                      {item.name?.length > 25 ? "..." : ""} */}
                     </h1>
 
                     <p style={{ width: "100%" }}>
