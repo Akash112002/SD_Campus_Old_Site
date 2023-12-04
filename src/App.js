@@ -10,6 +10,7 @@ import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
 import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
+import { CoursesData, User } from "./context/courses/Courses";
 import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
 import CurrentAffair from "./pages/currentaffair/CurrentAffair";
 import Signup from "./pages/auth/signup/Signup";
@@ -31,9 +32,9 @@ import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
 import CategoryPage from "./pages/category_page/CategoryPage";
 import Aos from "aos";
 import "aos/dist/aos.css";
-// import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
-// import { CoursesContext } from './context/courses/Courses'
-// const CoursesContext = React.createContext()
+
+
+
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -47,7 +48,11 @@ const App = () => {
 
   return (
     <>
+      {/* <Box sx={{ height: '90vh', flexGrow: 1 }}> */}
+
+      {/* </Box> */}
       <div style={{ width: "100%" }}>
+
         <Routes>
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/signup" element={<Signup />} />

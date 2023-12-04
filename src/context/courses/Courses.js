@@ -406,6 +406,33 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     }
 
+
+
+    //CTA
+    const postCTA = (details) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { phoneNumber: details }
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/createCTA`,
+                data, config
+            )
+            .then((res) => {
+                // toast.success(res?.data?.msg)
+                // setBanner(res?.data);
+                alert(res?.data?.msg)
+            })
+            .catch((e) => console.log(e));
+    }
+
+
     let contextData = {
         getCourses: getCourses,
         getBatchDetailsById: getBatchDetailsById,
@@ -424,6 +451,7 @@ export const CoursesDataContext = ({ children }) => {
         getLecturesByBatchId: getLecturesByBatchId,
         getBanner: getBanner,
         register: register,
+        postCTA: postCTA,
         testSeries: testSeries,
         courses: courses,
         course: course,
