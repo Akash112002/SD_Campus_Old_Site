@@ -1,9 +1,15 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import "./BookCounselling.css";
 import counselling from "../../../assets/counselling.png";
 import { FiPhoneCall } from "react-icons/fi";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const BookCounselling = () => {
+  const [ctaNumber, setCtaNumber] = useState()
+  const { postCTA } = useContext(CoursesData);
+  const handleCTA = () => {
+    postCTA(ctaNumber)
+  }
   return (
     <>
       <div className="book_counselling_wrapper" data-aos="fade-right">
@@ -12,10 +18,10 @@ const BookCounselling = () => {
           <p>Enter your mobile number and recieve a call from our expert</p>
           <div className="book_call">
             <div className="call_input_box">
-              +91 <input type="number" placeholder="Mobile No." />
+              +91 <input type="number" placeholder="Mobile No." onChange={(e) => setCtaNumber(e.target.value)} />
             </div>
 
-            <button>Book a Free Call</button>
+            <button onClick={handleCTA}>Book a Free Call</button>
             <p className="contact_call">
               <span className="or_contact">Or Contact</span>
               <span

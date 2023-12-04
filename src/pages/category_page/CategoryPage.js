@@ -1,19 +1,18 @@
 import React, { useContext, useEffect } from "react";
-import "./Railway.css";
-import Navbar from "../../../components/Navbar/Navbar";
-import Wrapper from "../../../components/Wrapper/Wrapper";
-import Footer from "../../../components/Footer/Footer";
-import NotFound from "../../../components/NotFound/NotFound";
-import { CoursesData } from "../../../context/courses/Courses";
-import Testimonial from "../../home/testimonial/Testimonial";
-import PopularExams from "../../home/popularExams/PopularExams";
-import Faq from "../../courses/asked_Ques/Faq";
-import ExamPrepration from "../../courses/start_exam_prepration/ExamPrepration";
+import "./CategoryPage.css";
+import Navbar from "../../components/Navbar/Navbar";
+import Wrapper from "../../components/Wrapper/Wrapper";
+import Footer from "../../components/Footer/Footer";
+import NotFound from "../../components/NotFound/NotFound";
+import { CoursesData } from "../../context/courses/Courses";
+import Testimonial from "../home/testimonial/Testimonial";
+import Faq from "../courses/asked_Ques/Faq";
+import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useNavigate } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
 import { Stack } from "@mui/material";
 
-const Railway = ({ title }) => {
+const CategoryPage = ({ title }) => {
   const { getAllTestSeries, testSeries, getCourses, courses } =
     useContext(CoursesData);
 
@@ -143,4 +142,4 @@ const Railway = ({ title }) => {
   );
 };
 
-export default Railway;
+export default CategoryPage;
