@@ -21,8 +21,8 @@ const WhySD = () => {
             ></iframe>
           </div>
           <div>
-            <img src={tab} alt="" className="float_device tablet" />
-            <img src={phone} alt="" className="float_device phone" />
+            {/* <img src={tab} alt="" className="float_device tablet" />
+            <img src={phone} alt="" className="float_device phone" /> */}
           </div>
         </div>
         <div className="right_side">

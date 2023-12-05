@@ -67,7 +67,7 @@ const TopEducators = () => {
         <div className="educators">
           {staff?.data?.map((item, index) => (
             <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
-              <img src={item.profilePhoto} alt="profile" />
+              <img src={item.profilePhoto} alt="profile" style={{ height: '10rem' }} />
               <div className="details">
                 <p className="name">{item.FullName}</p>
                 {/* <p className="std_count">10 Selections</p>
