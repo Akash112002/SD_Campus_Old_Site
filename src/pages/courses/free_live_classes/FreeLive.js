@@ -104,8 +104,8 @@ const FreeLive = ({ Id }) => {
           </div> */}
 
           {/* {free_live_classes.map((item, index) => ( */}
-          {lectures?.data?.length > 0 ? (
-            lectures?.data?.map((item, index) => (
+          {lectures?.data?.batchLectures?.length > 0 ? (
+            lectures?.data?.batchLectures?.map((item, index) => (
               <div className="free_live_class_box">
                 <span className="free2">{index === 0 ? "FREE" : "PAID"}</span>
                 &nbsp;
@@ -133,7 +133,7 @@ const FreeLive = ({ Id }) => {
                     </p>
                   </div>
                   <div className="live_class_right_side">
-                    <img src={freeliveimg} alt="freeliveicon" />
+                    <img src={item?.teachers[0]?.profilePhoto ? item?.teachers[0]?.profilePhoto : freeliveimg} alt="freeliveicon" />
                   </div>
                 </div>
                 <div className="live_class_buttons">
