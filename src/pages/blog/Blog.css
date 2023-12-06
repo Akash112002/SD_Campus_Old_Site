@@ -1,0 +1,18 @@
+.blog_wrapper {
+    display: flex;
+    flex-direction: row;
+    overflow: scroll;
+}
+
+
+.blog_wrapper::-webkit-scrollbar {
+    width: 0.1rem;
+}
+
+.blog_wrapper::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.blog_wrapper::-webkit-scrollbar-thumb {
+    background: transparent;
+}

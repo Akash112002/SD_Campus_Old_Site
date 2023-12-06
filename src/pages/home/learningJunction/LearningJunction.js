@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./LearningJunction.css";
 import poster1 from "../../../assets/poster1.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const LearningJunction = () => {
   const junction_details = [
@@ -34,6 +35,12 @@ const LearningJunction = () => {
       button: "Read More ➜",
     },
   ];
+
+  const { getBlog, blog } = useContext(CoursesData);
+  const navigate = useNavigate()
+  useEffect(() => {
+    getBlog()
+  }, [])
   return (
     <>
       <div className="junction_wrapper" data-aos="fade-right">
@@ -47,16 +54,16 @@ const LearningJunction = () => {
           </p>
         </div>
         <div className="learning_junction_container">
-          {junction_details.map((item, index) => (
+          {blog?.data?.map((item, index) => (
             <div className="junction_box" key={index}>
-              <img src={poster1} alt="" />
-              <h1>{item.title}</h1>
-              <p>{item.description}</p>
-              <button className="read_more_btn">{item.button}</button>
+              <img src={junction_details[0]?.img} alt="" />
+              <h1>{item.title?.rendered}</h1>
+              {/* <p>{item.description}</p> */}
+              <button className="read_more_btn" onClick={() => { navigate(`/blog/${item?.id}`) }}>Read More ➜</button>
             </div>
           ))}
         </div>
-        <NavLink to="https://exams.sdcampus.com/" target="_blank">
+        <NavLink to="/blog" target="_blank">
           <button className="explore_more_btn">Explore More</button>
         </NavLink>
       </div>

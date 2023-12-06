@@ -72,7 +72,7 @@ const HomePage = () => {
       </section>
       <section className="top_educators">
         <Wrapper>
-          <TopEducators />
+          <TopEducators from='Home Page' />
         </Wrapper>
       </section>
       <section className="why_sd_section">

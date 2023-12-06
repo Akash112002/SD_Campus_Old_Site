@@ -32,6 +32,7 @@ import R_R_Policy from "./pages/policies/R&R_policy/R_R_Policy";
 import CategoryPage from "./pages/category_page/CategoryPage";
 import Aos from "aos";
 import "aos/dist/aos.css";
+import Blogdata from "./pages/blog/Blogdata";
 
 
 
@@ -73,7 +74,7 @@ const App = () => {
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact_us" element={<ContactUs />} />
-          <Route path="/blog" element={<Blog />} />
+          {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
           <Route path="/exam_info" element={<ExamInfo />} />
@@ -93,6 +94,8 @@ const App = () => {
           <Route path="/privacy_policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
           <Route path="/category/:name" element={<CategoryPage />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:id" element={<Blogdata />} />
         </Routes>
       </div>
     </>
