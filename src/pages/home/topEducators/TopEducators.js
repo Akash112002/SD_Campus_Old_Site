@@ -5,7 +5,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 
-const TopEducators = () => {
+const TopEducators = ({ from, list }) => {
   const { staff, getAllStaff } = useContext(CoursesData);
 
   const [size, setSize] = useState(0);
@@ -24,29 +24,33 @@ const TopEducators = () => {
   useEffect(() => {
     getAllStaff();
   }, []);
-  console.log('line55', staff)
-
+  // console.log('line55', staff)
+  console.log('list', list)
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
-        <h1>
+        {from == 'Course Details' && <h1>
+          Learn with India’s Best{" "}
+          <span className="primary_color">Educator</span>
+        </h1>}
+        {from !== 'Course Details' && (<> <h1>
           Learn with India’s Best{" "}
           <span className="primary_color">Educator</span>
         </h1>
-        <div className="keys">
-          <p>
-            <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Result Driven Faculties
-          </p>
-          <p>
-            <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Vast Experience of Teaching
-          </p>
-          <p>
-            <TaskAltIcon style={{ color: "  #9603f2" }} />
-            Magical Style of Teaching
-          </p>
-        </div>
+          <div className="keys">
+            <p>
+              <TaskAltIcon style={{ color: "  #9603f2" }} />
+              Result Driven Faculties
+            </p>
+            <p>
+              <TaskAltIcon style={{ color: "  #9603f2" }} />
+              Vast Experience of Teaching
+            </p>
+            <p>
+              <TaskAltIcon style={{ color: "  #9603f2" }} />
+              Magical Style of Teaching
+            </p>
+          </div></>)}
 
         <div className="explore_heading_arrow_box">
           <div>
@@ -65,11 +69,23 @@ const TopEducators = () => {
         </div>
         {/* <div className="educators_container"> */}
         <div className="educators">
-          {staff?.data?.map((item, index) => (
+          {from !== 'Course Details' ? staff?.data?.map((item, index) => (
             <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
               <img src={item.profilePhoto} alt="profile" style={{ height: '10rem' }} />
               <div className="details">
                 <p className="name">{item.FullName}</p>
+                {/* <p className="std_count">10 Selections</p>
+                <p className="sub">
+                  {item.subject.toString().slice(0, 29)}{" "}
+                  {item.subject.toString()?.length > 30 ? "..." : ""}
+                </p> */}
+              </div>
+            </div>
+          )) : list?.map((item, index) => (
+            <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
+              <img src={item.profilePhoto} alt="profile" style={{ height: '10rem' }} />
+              <div className="details">
+                <p className="name">{item.name}</p>
                 {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}

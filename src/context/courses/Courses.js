@@ -34,6 +34,8 @@ export const CoursesDataContext = ({ children }) => {
     const [coupon, setCoupon] = useState();
     const [lectures, setLectures] = useState();
     const [banner, setBanner] = useState();
+    const [blog, setBlog] = useState();
+    const [blogData, setBlogData] = useState();
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -433,6 +435,51 @@ export const CoursesDataContext = ({ children }) => {
     }
 
 
+
+    //get desc
+    const getBlog = async () => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
+                `https://www.sdcampus.com/wp-json/wp/v2/posts`,
+                config
+            )
+            .then((res) => {
+                setBlog(res);
+            })
+            .catch((e) => console.log(e));
+    };
+    const getBlogData = async (id) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
+                `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}`,
+                config
+            )
+            .then((res) => {
+                setBlogData(res);
+            })
+            .catch((e) => console.log(e));
+    };
+
+
+
     let contextData = {
         getCourses: getCourses,
         getBatchDetailsById: getBatchDetailsById,
@@ -452,6 +499,10 @@ export const CoursesDataContext = ({ children }) => {
         getBanner: getBanner,
         register: register,
         postCTA: postCTA,
+        getBlog: getBlog,
+        login: login,
+        setSelectedCategory: setSelectedCategory,
+        getBlogData: getBlogData,
         testSeries: testSeries,
         courses: courses,
         course: course,
@@ -467,8 +518,9 @@ export const CoursesDataContext = ({ children }) => {
         coupon: coupon,
         lectures: lectures,
         banner: banner,
-        login: login,
-        setSelectedCategory: setSelectedCategory,
+        blog: blog,
+        blogData: blogData,
+
         selectedCategory: selectedCategory
 
     };

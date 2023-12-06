@@ -16,6 +16,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useParams } from "react-router-dom";
+import TopEducators from "../home/topEducators/TopEducators";
 
 const CourseDetails = () => {
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
@@ -73,13 +74,17 @@ const CourseDetails = () => {
           </div>
         </Wrapper>
       </div>
-
       <div className="discount_banner">
         <Wrapper>
           <DiscountBanner course={course?.data} />
         </Wrapper>
       </div>
 
+      <div className="free_live_classess">
+        <Wrapper>
+          <TopEducators from='Course Details' list={course?.data?.teachers} />
+        </Wrapper>
+      </div>
       <div className="free_live_classess">
         <Wrapper>
           <FreeLive Id={Id} />
