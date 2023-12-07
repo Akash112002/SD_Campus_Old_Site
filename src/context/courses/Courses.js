@@ -370,7 +370,7 @@ export const CoursesDataContext = ({ children }) => {
         const data = { ...details }
         axios
             .post(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/userRegistration`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/register`,
                 data, config
             )
             .then((res) => {
@@ -390,7 +390,7 @@ export const CoursesDataContext = ({ children }) => {
         const data = { ...details }
         axios
             .post(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/authentication/login`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/login`,
                 data, config
             )
             .then((res) => {

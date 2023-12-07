@@ -28,11 +28,11 @@ const Login = () => {
   };
 
   const [userDetails, setUserDetails] = useState({
-    email_phoneNumber: "",
+    email: "",
     password: "",
-    deviceName: "POCO",
-    deviceConfig: "ABC123",
-    fcmtoken: "",
+    // deviceName: "POCO",
+    // deviceConfig: "ABC123",
+    // fcmtoken: "",
   });
 
   const handleChange = (e) => {
@@ -63,7 +63,7 @@ const Login = () => {
               // id="outlined-adornment-password"
               // type={showPassword ? 'text' : 'password'}
               type="email"
-              name="email_phoneNumber"
+              name="email"
               onChange={(e) => handleChange(e)}
               endAdornment={
                 <InputAdornment position="end">

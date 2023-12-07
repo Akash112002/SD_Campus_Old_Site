@@ -26,8 +26,8 @@ const Signup = () => {
     email: "",
     password: "",
     mobileNumber: "",
-    deviceName: "POCO",
-    deviceConfig: "ABC123",
+    // deviceName: "POCO",
+    // deviceConfig: "ABC123",
   });
 
   const [showPassword, setShowPassword] = React.useState(false);
