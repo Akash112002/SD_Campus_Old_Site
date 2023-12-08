@@ -9,10 +9,9 @@ import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
-import Popover from '@mui/material/Popover';
-import Typography from '@mui/material/Typography';
-import Button from '@mui/material/Button';
-
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
 
 const Navbar = () => {
   const { getAllCategory, category, selectedCategory, setSelectedCategory } =
@@ -29,10 +28,8 @@ const Navbar = () => {
     setIsExpanded(!isExpanded);
   };
 
-  const token = localStorage.getItem('token')
+  const token = localStorage.getItem("token");
   // console.log('token', token)
-
-
 
   //Popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -46,14 +43,16 @@ const Navbar = () => {
   };
 
   const open = Boolean(anchorEl);
-  const id = open ? 'simple-popover' : undefined;
+  const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
     { title: "Test Series", path: "/testseries", icon: null },
     {
       title: "Store",
-      path: token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
+      path: token
+        ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}`
+        : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -106,7 +105,7 @@ const Navbar = () => {
         <div className="right_section">
           <div className="search_container">
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
-              <input type="text" placeholder="Search..." />
+              {/* <input type="text" placeholder="Search..." /> */}
             </div>
             {/* <div className="search-icon" onClick={handleSearchClick}>
               <SearchIcon />
@@ -161,7 +160,11 @@ const Navbar = () => {
           </div> */}
 
           <NavLink
-            to={token ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}` : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"}
+            to={
+              token
+                ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}`
+                : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"
+            }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
           >
@@ -181,23 +184,29 @@ const Navbar = () => {
 
           {userDetails && (
             <>
-              <AccountCircleIcon aria-describedby={id} variant="contained" onClick={handleClick} sx={{ fontSize: 30, cursor: 'pointer' }} />{" "}
-
+              <AccountCircleIcon
+                aria-describedby={id}
+                variant="contained"
+                onClick={handleClick}
+                sx={{ fontSize: 30, cursor: "pointer" }}
+              />{" "}
             </>
           )}
           <div>
-
             <Popover
               id={id}
               open={open}
               anchorEl={anchorEl}
               onClose={handleClose}
               anchorOrigin={{
-                vertical: 'bottom',
-                horizontal: 'left',
+                vertical: "bottom",
+                horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2 }}> {userDetails?.FullName?.split(" ")[0]}</Typography>
+              <Typography sx={{ p: 2 }}>
+                {" "}
+                {userDetails?.FullName?.split(" ")[0]}
+              </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>
                   <p>Logout</p>
@@ -205,8 +214,6 @@ const Navbar = () => {
               )}
             </Popover>
           </div>
-
-
         </div>
       </nav>
     </>

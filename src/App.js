@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import { Routes, Route } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
-import Footer from "./components/Footer/Footer";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
 import Login from "./pages/auth/login/Login";
@@ -10,7 +9,6 @@ import Referral from "./pages/auth/referral/Referral";
 import ResetPassword from "./pages/auth/resetpasword/ResetPassword";
 import CourseDetails from "./pages/course_details/CourseDetails";
 import TestSeriesDetails from "./pages/testseries/testseriesdetails/TestSeriesDetails";
-import { CoursesData, User } from "./context/courses/Courses";
 import PreviousYearPapers from "./pages/previousYearPapers/PreviousYearPapers";
 import CurrentAffair from "./pages/currentaffair/CurrentAffair";
 import Signup from "./pages/auth/signup/Signup";
@@ -19,7 +17,6 @@ import ContactUs from "./pages/contact_us/ContactUs";
 import Blog from "./pages/blog/Blog";
 import CarrierWith_Us from "./pages/carrier_with_us/CarrierWith_Us";
 import Our_Initiative from "./pages/our_initiative/Our_Initiative";
-import ExamInfo from "./pages/exam_info/ExamInfo";
 import Bestselling_Courses from "./pages/bestselling_courses/Bestselling_Courses";
 import JustLaunched from "./pages/just_launched/JustLaunched";
 import Ssc_Bank_Exams from "./pages/ssc_bank_exams/Ssc_Bank_Exams";
@@ -33,9 +30,7 @@ import CategoryPage from "./pages/category_page/CategoryPage";
 import Aos from "aos";
 import "aos/dist/aos.css";
 import Blogdata from "./pages/blog/Blogdata";
-
-
-
+import Exams from "./pages/exams/Exams";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -53,7 +48,6 @@ const App = () => {
 
       {/* </Box> */}
       <div style={{ width: "100%" }}>
-
         <Routes>
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/signup" element={<Signup />} />
@@ -77,7 +71,7 @@ const App = () => {
           {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
-          <Route path="/exam_info" element={<ExamInfo />} />
+
           <Route
             path="/bestselling_courses"
             element={<Bestselling_Courses />}
@@ -96,6 +90,7 @@ const App = () => {
           <Route path="/category/:name" element={<CategoryPage />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<Blogdata />} />
+          <Route path="/exams" element={<Exams />} />
         </Routes>
       </div>
     </>

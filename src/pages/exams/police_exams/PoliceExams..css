@@ -1,0 +1,25 @@
+.police_exam_wrapper {
+  margin-top: 2rem;
+}
+
+.police_exam_title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--dimBlack);
+}
+
+.police_exam_box {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.right_police_exam_box {
+  width: 20%;
+}
+
+@media (max-width: 800px) {
+  .right_police_exam_box {
+    display: none;
+  }
+}

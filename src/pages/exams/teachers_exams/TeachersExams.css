@@ -1,0 +1,25 @@
+.teachers_exam_wrapper {
+  margin-top: 2rem;
+}
+
+.teachers_exam_title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--dimBlack);
+}
+
+.teacher_exam_box {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.right_teacher_exam_box {
+  width: 20%;
+}
+
+@media (max-width: 800px) {
+  .right_teacher_exam_box {
+    display: none;
+  }
+}

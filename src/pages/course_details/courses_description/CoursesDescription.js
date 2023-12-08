@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import "./CoursesDescription.css";
 
 const CoursesDescription = ({ course }) => {
@@ -8,7 +8,10 @@ const CoursesDescription = ({ course }) => {
     <>
       <div className="courses_description_wrapper" data-aos="fade-right">
         <h1>Courses Description</h1>
-        <div className="course_description" dangerouslySetInnerHTML={{ __html: course?.description }} />
+        <div
+          className="course_description"
+          dangerouslySetInnerHTML={{ __html: course?.description }}
+        />
         {/* <p className="course_description">{strippedString}</p> */}
       </div>
     </>
