@@ -13,3 +13,9 @@
   justify-content: center;
   cursor: pointer;
 }
+
+@media (max-width: 500px) {
+  .exams_search {
+    display: none;
+  }
+}

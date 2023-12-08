@@ -76,6 +76,29 @@
 @media (max-width: 868px) {
   .community_container {
     flex-direction: column;
+    justify-content: center;
+    align-items: center;
     gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .community_container {
+    width: 100%;
+  }
+}
+
+
+
+@media (max-width: 550px) {
+  .community_box {
+    width: 22rem;
+  }
+
+  .community_right > h3 {
+    font-size: 0.9rem;
+  }
+
+  .community_right > img {
+    width: 8rem;
   }
 }

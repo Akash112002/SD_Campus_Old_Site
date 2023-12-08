@@ -21,6 +21,16 @@ const ExamsBox = () => {
       title:
         "General English Practice Sets Exam Warrior Series (English Medium)",
     },
+    {
+      img: examboximg1,
+      title:
+        "General English Practice Sets Exam Warrior Series (English Medium)",
+    },
+    {
+      img: examboximg1,
+      title:
+        "General English Practice Sets Exam Warrior Series (English Medium)",
+    },
   ];
   return (
     <>

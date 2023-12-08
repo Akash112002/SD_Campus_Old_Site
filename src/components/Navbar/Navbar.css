@@ -1,4 +1,4 @@
-nav {
+.navbar {
   display: flex;
   width: 100%;
   padding: 0.7rem;
@@ -16,22 +16,22 @@ nav {
   cursor: pointer;
 }
 
-nav .title {
+.navbar .title {
   font-size: 1rem;
   text-decoration: none;
   font-weight: 600;
   color: #000;
 }
 
-nav ul {
+.navbar ul {
   display: flex;
 }
 
-nav ul li {
+.navbar ul li {
   list-style: none;
 }
 
-nav ul li a {
+.navbar ul li a {
   display: block;
   padding: 0.5rem;
   margin: 0 0.4rem;
@@ -43,7 +43,7 @@ nav ul li a {
   -o-border-radius: 3px;
 }
 
-nav ul li a:not(.active):hover {
+.navbar ul li a:not(.active):hover {
   background: #f9efff;
 }
 
@@ -194,7 +194,7 @@ nav ul li a:not(.active):hover {
 /* ------------- styling for responsivness-------------   */
 
 @media (max-width: 1230px) {
-  nav .title {
+  .navbar .title {
     font-size: 0.8rem;
   }
 
@@ -204,7 +204,7 @@ nav ul li a:not(.active):hover {
 }
 
 @media (max-width: 1080px) {
-  nav .title {
+  .navbar .title {
     font-size: 0.9rem;
   }
   .search-icon {
@@ -249,7 +249,7 @@ nav ul li a:not(.active):hover {
 }
 
 @media (max-width: 600px) {
-  nav ul {
+  .navbar ul {
     display: none;
     flex-direction: column;
     background-color: #333;
@@ -265,7 +265,7 @@ nav ul li a:not(.active):hover {
     display: none;
   }
 
-  ul li {
+  .navbar ul li {
     width: 100%;
     padding: 5px 30px;
     margin-top: 1rem;
@@ -279,7 +279,7 @@ nav ul li a:not(.active):hover {
     margin-left: 1rem;
   }
 
-  ul li a {
+  .navbar ul li a {
     font-size: 1rem !important;
   }
 
@@ -293,7 +293,7 @@ nav ul li a:not(.active):hover {
     width: 40px;
   }
 
-  nav {
+  .navbar {
     justify-content: space-between;
     padding: 0.7rem 1.5rem;
   }
@@ -312,7 +312,7 @@ nav ul li a:not(.active):hover {
     padding: 8px 20px !important;
   }
 
-  nav ul.open {
+  .navbar ul.open {
     display: flex;
   }
 

@@ -82,7 +82,7 @@ const Navbar = () => {
   // console.log(isLoggedIn)
   return (
     <>
-      <nav>
+      <nav className="navbar">
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             {/* <HiMenu style={{ fontSize: "35px" }} /> */}
