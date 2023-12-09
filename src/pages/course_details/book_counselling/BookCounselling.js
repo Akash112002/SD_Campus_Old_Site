@@ -5,20 +5,25 @@ import { FiPhoneCall } from "react-icons/fi";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const BookCounselling = () => {
-  const [ctaNumber, setCtaNumber] = useState()
+  const [ctaNumber, setCtaNumber] = useState();
   const { postCTA } = useContext(CoursesData);
   const handleCTA = () => {
-    postCTA(ctaNumber)
-  }
+    postCTA(ctaNumber);
+  };
   return (
     <>
-      <div className="book_counselling_wrapper" data-aos="fade-right">
+      <div className="book_counselling_wrapper" data-aos="fade-left">
         <div className="counselling_leftside">
           <h1>Book Free Counselling Session with Experts</h1>
           <p>Enter your mobile number and recieve a call from our expert</p>
           <div className="book_call">
             <div className="call_input_box">
-              +91 <input type="number" placeholder="Mobile No." onChange={(e) => setCtaNumber(e.target.value)} />
+              +91{" "}
+              <input
+                type="number"
+                placeholder="Mobile No."
+                onChange={(e) => setCtaNumber(e.target.value)}
+              />
             </div>
 
             <button onClick={handleCTA}>Book a Free Call</button>

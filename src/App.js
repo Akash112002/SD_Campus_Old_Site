@@ -31,6 +31,7 @@ import Aos from "aos";
 import "aos/dist/aos.css";
 import Blogdata from "./pages/blog/Blogdata";
 import Exams from "./pages/exams/Exams";
+import ExamsDetails from "./pages/exams_details/ExamsDetails";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -91,6 +92,7 @@ const App = () => {
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/exams" element={<Exams />} />
+          <Route path="/exam_details" element={<ExamsDetails />} />
         </Routes>
       </div>
     </>

@@ -1,0 +1,54 @@
+.book_counselling_wrapper {
+  padding: 1rem 2rem;
+  flex-direction: column;
+  margin-top: -1rem;
+  height: 70vh;
+}
+
+.counselling_leftside > h1 {
+  font-size: 1.1rem;
+}
+.counselling_leftside > p {
+  font-size: 0.9rem;
+}
+
+.call_input_box {
+  width: 100%;
+  padding: 6px 12px;
+}
+.counselling_rightside > img {
+  width: 15rem;
+  margin-top: 1rem;
+}
+
+.counselling_leftside {
+  width: 100%;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.book_call > button {
+  padding: 10px 15px;
+  font-size: 12px;
+}
+
+.contact_call {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+
+.counselling_leftside {
+  gap: 1rem;
+}
+
+.book_call {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.phone_number {
+  font-size: 11px;
+}

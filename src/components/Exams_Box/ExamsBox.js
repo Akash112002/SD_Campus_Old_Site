@@ -38,7 +38,11 @@ const ExamsBox = () => {
         <Wrapper>
           <div className="exams_box_container">
             {examBoxData.map((item, index) => (
-              <div className="exams_box_item">
+              <div
+                className="exams_box_item"
+                key={index}
+                onClick={() => (window.location.href = "/exam_details")}
+              >
                 <img src={item.img} alt="bookimg" />
                 <h2>{item.title}</h2>
                 <button className="exam_box_btn">Read More</button>

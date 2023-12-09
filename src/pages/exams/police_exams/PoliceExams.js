@@ -2,6 +2,7 @@ import React from "react";
 import "./PoliceExams..css";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import ExamsBox from "../../../components/Exams_Box/ExamsBox";
+import BookCounselling from "../../../components/Book_Counseling/BookCounseling";
 
 const PoliceExams = () => {
   return (
@@ -15,7 +16,9 @@ const PoliceExams = () => {
                 <ExamsBox />
               </div>
 
-              <div className="right_police_exam_box">NEW POSTER LINKS</div>
+              <div className="right_police_exam_box">
+                <BookCounselling />
+              </div>
             </div>
           </div>
         </Wrapper>

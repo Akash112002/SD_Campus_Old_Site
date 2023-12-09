@@ -4,14 +4,14 @@
 
 .exams_box_container {
   width: 90%;
-  /* display: grid;
+  display: grid;
   grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
   gap: 25px;
   justify-content: flex-start;
-  align-items: center; */
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  /* display: inline-flex;
+  flex-wrap: wrap; */
+  gap: 2rem 3rem;
   margin-top: 2rem;
   margin-bottom: 2rem;
 }
@@ -34,11 +34,11 @@
 }
 
 .exams_box_item:hover {
-  transform: scale(1.05);
-  -webkit-transform: scale(1.05);
-  -moz-transform: scale(1.05);
-  -ms-transform: scale(1.05);
-  -o-transform: scale(1.05);
+  transform: scale(1.03);
+  -webkit-transform: scale(1.03);
+  -moz-transform: scale(1.03);
+  -ms-transform: scale(1.03);
+  -o-transform: scale(1.03);
 }
 
 .exams_box_item > img {
@@ -67,7 +67,5 @@
   -o-border-radius: 5px;
 }
 
-
-@media (max-width:770px) {
-  
+@media (max-width: 770px) {
 }

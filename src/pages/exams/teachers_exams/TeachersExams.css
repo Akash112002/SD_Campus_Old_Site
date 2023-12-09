@@ -1,5 +1,5 @@
 .teachers_exam_wrapper {
-  margin-top: 10rem;
+  margin-top: 3rem;
 }
 
 .teachers_exam_title {
@@ -15,7 +15,7 @@
 }
 
 .right_teacher_exam_box {
-  width: 20%;
+  width: 40%;
 }
 
 @media (max-width: 800px) {
