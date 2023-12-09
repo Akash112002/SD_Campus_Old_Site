@@ -19,6 +19,19 @@ const NavBar = () => {
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const handleExamClick = () => {
+    setMenuOpen(!isMenuOpen);
+  };
+
+  const handleHover = () => {
+    setMenuOpen(true);
+  };
+
+  const handleLeave = () => {
+    setMenuOpen(false);
+  };
 
   const handleSearchClick = () => {
     setIsExpanded(!isExpanded);
@@ -44,12 +57,10 @@ const NavBar = () => {
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
     { title: "Test Series", path: "/testseries", icon: null },
-    {
-      title: "Exams",
-      hasDropdown: true,
-
-      //       icon: <MdOutlineArrowDropDown />,
-    },
+    // {
+    //   title: "Exams",
+    //   hasDropdown: true,
+    // },
   ];
 
   let isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -82,41 +93,81 @@ const NavBar = () => {
           <ul className={menuOpen ? "open" : ""}>
             {menuOptions.map((item, index) => (
               <>
-                <>
-                  <li
-                    key={index}
-                    style={{ display: "flex", alignItems: "center" }}
-                  >
-                    <NavLink className="title" to={item.path}>
-                      {item.title}
-                    </NavLink>
+                <li
+                  key={index}
+                  style={{ display: "flex", alignItems: "center" }}
+                >
+                  <NavLink className="title" to={item.path}>
+                    {item.title}
+                  </NavLink>
 
-                    {item.hasDropdown && (
-                      <div
-                        style={{
-                          marginLeft: "-12px",
-                          color: "var(--secondaryColor)",
-                          marginTop: "5px",
-                          cursor: "pointer",
-                        }}
-                      >
-                        {" "}
-                        <MdOutlineArrowDropDown />
-                      </div>
-                    )}
-
-                    {/* <div
+                  {/* {item.hasDropdown && (
+                    <div
                       style={{
-                        cursor: "pointer",
+                        marginLeft: "-12px",
                         color: "var(--secondaryColor)",
+                        marginTop: "5px",
+                        cursor: "pointer",
                       }}
                     >
-                      {item?.icon ? item.icon : null}
-                    </div> */}
-                  </li>
-                </>
+                      {" "}
+                      <MdOutlineArrowDropDown />
+                    </div>
+                  )} */}
+                </li>
               </>
             ))}
+
+            <li
+              style={{
+                display: "flex",
+                alignItems: "center",
+                marginLeft: "10px",
+                cursor: "pointer",
+                color: "var(--secondaryColor)",
+                fontWeight: "600",
+              }}
+              className="hover_menu"
+              onClick={handleExamClick}
+              onMouseEnter={handleHover}
+        
+            >
+              Exams <MdOutlineArrowDropDown />
+            </li>
+
+            {isMenuOpen && (
+              <div className="dropdown_menus" onMouseLeave={handleLeave}>
+                <div className="menu-items">
+                  <p>Govt. Exams</p>
+                  <div>Option 1</div>
+                  <div>Option 2</div>
+                  <div>Option 3</div>
+                  <div>Option 4</div>
+                  <div>Option 5</div>
+                  <div>Option 6</div>
+                </div>
+                <div className="menu-items">
+                  <p>Entrance Exam</p>
+                  <div>Option 7</div>
+                  <div>Option 8</div>
+                </div>
+                <div className="menu-items">
+                  <p>School</p>
+                  <div>Option 9</div>
+                  <div>Option 10</div>
+                  <div>Option 11</div>
+                  <div>Option 12</div>
+                </div>
+                <div className="menu-items">
+                  <p>Other Exam</p>
+                  <div>Option 13</div>
+                  <div>Option 14</div>
+                  <div>Option 15</div>
+                  <div>Option 16</div>
+                  <div>Option 17</div>
+                </div>
+              </div>
+            )}
           </ul>
         </div>
 
