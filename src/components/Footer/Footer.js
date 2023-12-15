@@ -59,6 +59,9 @@ const Footer = () => {
               <NavLink to="/exam_info">
                 <p>Exam Info</p>
               </NavLink>
+              <NavLink to="/exams">
+                <p>Exams</p>
+              </NavLink>
             </div>
             <div className="courses">
               <h3>COURSES</h3>

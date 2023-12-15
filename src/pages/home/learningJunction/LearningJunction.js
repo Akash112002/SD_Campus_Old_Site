@@ -13,34 +13,13 @@ const LearningJunction = () => {
         "Lorem Ipsum is simply dummy  text of the printing and types etting industry.",
       button: "Read More ➜",
     },
-    {
-      title: "Railway",
-      img: poster1,
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and types etting industry.",
-      button: "Read More ➜",
-    },
-    {
-      title: "Up Police",
-      img: poster1,
-      description:
-        "Lorem Ipsum is simply dummy  text of the printing and types etting industry.",
-      button: "Read More ➜",
-    },
-    {
-      title: "Railway",
-      img: poster1,
-      description:
-        "Lorem Ipsum is simply dummy text of the printing and types etting industry.",
-      button: "Read More ➜",
-    },
   ];
 
   const { getBlog, blog } = useContext(CoursesData);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   useEffect(() => {
-    getBlog()
-  }, [])
+    getBlog();
+  }, []);
   return (
     <>
       <div className="junction_wrapper" data-aos="fade-right">
@@ -57,9 +36,20 @@ const LearningJunction = () => {
           {blog?.data?.map((item, index) => (
             <div className="junction_box" key={index}>
               <img src={junction_details[0]?.img} alt="" />
-              <h1>{item.title?.rendered}</h1>
+              <h1>
+                {item.title?.rendered?.slice(0, 55)}
+                {item.title?.rendered?.length > 55 ? "..." : ""}
+                {/* {item.title?.rendered} */}
+              </h1>
               {/* <p>{item.description}</p> */}
-              <button className="read_more_btn" onClick={() => { navigate(`/blog/${item?.id}`) }}>Read More ➜</button>
+              <button
+                className="read_more_btn"
+                onClick={() => {
+                  navigate(`/blog/${item?.id}`);
+                }}
+              >
+                Read More ➜
+              </button>
             </div>
           ))}
         </div>

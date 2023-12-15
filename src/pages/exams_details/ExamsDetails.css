@@ -1,6 +1,7 @@
 .exam_details_wrapper,
 .exam_details_container {
   margin-top: 2rem;
+  margin-bottom: 2rem;
 }
 
 .exam_details_header {
