@@ -4,13 +4,13 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { Card, Stack, Typography } from "@mui/material";
 import { CoursesData } from "../../context/courses/Courses";
-import './Blog.css'
+import "./Blog.css";
 
 const Blog = () => {
   const { getBlog, blog } = useContext(CoursesData);
   useEffect(() => {
-    getBlog()
-  }, [])
+    getBlog();
+  }, []);
   // console.log(blog?.data)
   return (
     <>
@@ -18,18 +18,37 @@ const Blog = () => {
       <div className="blog">
         <Wrapper>
           {" "}
-          <h2 style={{ marginLeft: '20px ' }}>Blogs</h2>
+          <h2 style={{ marginLeft: "20px " }}>Blogs</h2>
           <div className="blog_wrapper">
-            {blog?.data?.map((item, index) => <Card key='index' sx={{ height: '200px', minWidth: '300px', margin: '20px', padding: '10px', cursor: 'pointer' }}>
-              <Stack direction='column' sx={{ height: '100%', width: '100%' }}>
-                <img src="" alt="Featured Image" style={{ height: '70%' }} />
-                <Typography sx={{ fontSize: '15px', textAlign: 'center' }}>{item?.title?.rendered}</Typography>
-
-              </Stack>
-            </Card>)}
+            {blog?.data?.map((item, index) => (
+              <Card
+                key="index"
+                sx={{
+                  height: "200px",
+                  minWidth: "300px",
+                  margin: "20px",
+                  padding: "10px",
+                  cursor: "pointer",
+                }}
+              >
+                <Stack
+                  direction="column"
+                  sx={{ height: "100%", width: "100%" }}
+                >
+                  <img
+                    src={item?.img}
+                    alt="Featured Image"
+                    style={{ height: "70%" }}
+                  />
+                  <Typography sx={{ fontSize: "15px", textAlign: "center" }}>
+                    {item?.title?.rendered}
+                  </Typography>
+                </Stack>
+              </Card>
+            ))}
           </div>
-        </Wrapper >
-      </div >
+        </Wrapper>
+      </div>
       <Footer />
     </>
   );

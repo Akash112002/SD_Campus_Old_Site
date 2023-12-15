@@ -1,17 +1,15 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./CourseDetails.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import FreeLive from "../courses/free_live_classes/FreeLive";
 import Faq from "../courses/asked_Ques/Faq";
 import Testimonial from "../home/testimonial/Testimonial";
 import { LuRadio } from "react-icons/lu";
-import { AiOutlineDownload } from "react-icons/ai";
 import { AiOutlineWhatsApp } from "react-icons/ai";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
 import BookCounselling from "./book_counselling/BookCounselling";
 import SimilarCourses from "./similar_courses/SimilarCourses";
-import India_TopEducators from "./india_top_educators/India_TopEducators";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
@@ -19,6 +17,12 @@ import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 
 const CourseDetails = () => {
+  const [fullContentVisible, setFullContentVisible] = useState(false);
+
+  const toggleContentVisibility = () => {
+    setFullContentVisible(!fullContentVisible);
+  };
+
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
   const { Id } = useParams();
@@ -46,20 +50,34 @@ const CourseDetails = () => {
               </p>
               <h1>{course?.data?.batchName}</h1>
               <p className="course_details_header_para">
-                {strippedString?.slice(0, 300)}{" "}
-                {strippedString?.length > 30 ? "..." : ""}
-                <span style={{ color: "red", fontWeight: "600" }}>
-                  See more
+                {fullContentVisible
+                  ? `${strippedString?.slice(0, 800)}`
+                  : `${strippedString?.slice(0, 300)}...`}
+               {" "}
+                <span
+                  onClick={toggleContentVisibility}
+                  style={{ color: "red", fontWeight: "600", cursor: "pointer" }}
+                >
+                  {fullContentVisible ? "See Less" : "See More"}
                 </span>
               </p>
               <p className="teacher_name">
                 By: {course?.data?.teachers[0]?.name}{" "}
-                {course?.data?.teachers.length > 0 ? <span className="primary_color">& {course?.data?.teachers.length - 1}  more teachers</span> : ''}
-
+                {course?.data?.teachers.length > 0 ? (
+                  <span className="primary_color">
+                    & {course?.data?.teachers.length - 1} more teachers
+                  </span>
+                ) : (
+                  ""
+                )}
               </p>
               <div className="download_course_btn">
                 <p>Having any doubts about this course?</p>
-                <button onClick={() => window.open(`https://wa.me/7428394519`, '_blank')}>
+                <button
+                  onClick={() =>
+                    window.open(`https://wa.me/7428394519`, "_blank")
+                  }
+                >
                   <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
                   Contact to Support
                 </button>
@@ -83,7 +101,7 @@ const CourseDetails = () => {
 
       <div className="free_live_classess">
         <Wrapper>
-          <TopEducators from='Course Details' list={course?.data?.teachers} />
+          <TopEducators from="Course Details" list={course?.data?.teachers} />
         </Wrapper>
       </div>
       <div className="free_live_classess">

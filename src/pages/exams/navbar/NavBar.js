@@ -79,7 +79,7 @@ const NavBar = () => {
     <>
       <nav className="navbar">
         <div className="left_section">
-          <div className="hamburger">
+          <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             <img src={hamburgerMenu} alt="hamburgermenu" />
           </div>
           <div className="logo">
@@ -127,10 +127,9 @@ const NavBar = () => {
                 color: "var(--secondaryColor)",
                 fontWeight: "600",
               }}
-              className="hover_menu"
+              className="hover_menu li_exams"
               onClick={handleExamClick}
               onMouseEnter={handleHover}
-        
             >
               Exams <MdOutlineArrowDropDown />
             </li>

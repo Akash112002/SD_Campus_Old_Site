@@ -12,12 +12,12 @@ const BookCounseling = () => {
   };
   return (
     <>
-      <div className="book_counselling_wrapper" data-aos="fade-right">
-        <div className="counselling_leftside">
+      <div className="book_counselling_wrapper counseling-wrapper" data-aos="fade-right">
+        <div className="counselling_leftside counseling-left">
           <h1>Book Free Counselling Session with Experts</h1>
           <p>Enter your mobile number and recieve a call from our expert</p>
-          <div className="book_call">
-            <div className="call_input_box">
+          <div className="book_call counseling-call">
+            <div className="call_input_box counseling-input-box">
               +91{" "}
               <input
                 type="number"
@@ -31,7 +31,7 @@ const BookCounseling = () => {
               <span className="or_contact">Or Contact</span>
               <span
                 style={{ display: "flex", gap: "7px", alignItems: "center" }}
-                className="phone_number"
+                className="phone_number counseling-phone"
               >
                 <FiPhoneCall style={{ fontSize: "15px" }} />
                 +91 7428394519
@@ -39,7 +39,7 @@ const BookCounseling = () => {
             </p>
           </div>
         </div>
-        <div className="counselling_rightside">
+        <div className="counselling_rightside counseling-right">
           <img src={counselling} alt="counselling" />
         </div>
       </div>
