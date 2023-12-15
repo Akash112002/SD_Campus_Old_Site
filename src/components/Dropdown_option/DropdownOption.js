@@ -19,7 +19,7 @@ const DropdownOption = ({
     <>
       <div className="dropdown">
         <button onClick={toggleDropdown} className="dropdown-button">
-          {selectedCategory != "" ? selectedCategory : "Explore Exams"}{" "}
+          {selectedCategory != "" ? selectedCategory : "Explore Courses"}{" "}
           <ArrowDropDownIcon />
         </button>
         {isOpen && (

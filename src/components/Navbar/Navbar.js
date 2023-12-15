@@ -48,6 +48,9 @@ const Navbar = () => {
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
     { title: "Test Series", path: "/testseries", icon: null },
+    { title: "Offline Courses", path: "/offline-courses", icon: null },
+    { title: "Offline Batches", path: "/offline-batches", icon: null },
+    { title: "Jobs", path: "/jobs", icon: null },
     {
       title: "Store",
       path: token
