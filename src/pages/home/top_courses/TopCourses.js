@@ -107,11 +107,16 @@ const TopCourses = ({
         {/* <NavLink to="/courses_details"> */}
         <div className="courses_and_materials">
           {courses?.data?.length > 0 ? (
-            courses?.data?.map((item, index) => (
-              <div
+            courses?.data?.map((item, index) => {
+              console.log(item)
+              return <div
                 className="card"
                 key={index}
-                onClick={() => navigate(`/courses_details/${item?.id}`)}
+                onClick={() => navigate(`/${item?.category?.slug !== '' ? item?.category?.slug : 'category'}/${item?.batchSlug !== '' ? item?.batchSlug : 'batch-name'}`, {
+                  state: {
+                    id: item?.id
+                  }
+                })}
               >
                 <span>
                   <LuRadio /> LIVE CLASS
@@ -143,7 +148,7 @@ const TopCourses = ({
                   </p>
                 </div>
               </div>
-            ))
+            })
           ) : (
             <NotFound title={"Courses"} />
           )}

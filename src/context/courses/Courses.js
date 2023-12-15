@@ -34,8 +34,12 @@ export const CoursesDataContext = ({ children }) => {
     const [coupon, setCoupon] = useState();
     const [lectures, setLectures] = useState();
     const [banner, setBanner] = useState();
+    const [loading, setLoading] = useState(false)
+    // const [blog, setBlog] = useState();
+    // const [blogData, setBlogData] = useState();
     const [blog, setBlog] = useState();
-    const [blogData, setBlogData] = useState();
+    const [blogById, setBlogById] = useState();
+    const [blogFeaturedMedia, setBlogFeaturedMedia] = useState();
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -87,6 +91,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     };
     const getAllTestSeries = async (stream) => {
+        setLoading(true)
         stream = stream ? stream : ''
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -103,6 +108,7 @@ export const CoursesDataContext = ({ children }) => {
             )
             .then((res) => {
                 setTestSeries(res?.data);
+                setLoading(false)
             })
             .catch((e) => console.log(e));
     };
@@ -437,7 +443,55 @@ export const CoursesDataContext = ({ children }) => {
 
 
     //get desc
-    const getBlog = async () => {
+    // const getBlog = async () => {
+    //     const token = localStorage.getItem("token");
+    //     const authToken = token;
+    //     const config = {
+    //         headers: {
+    //             "content-type": "application/json",
+    //             Authorization: `Bearer ${authToken}`,
+    //         },
+    //     };
+    //     axios
+    //         .get(
+    //             // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
+    //             `https://www.sdcampus.com/wp-json/wp/v2/posts`,
+    //             config
+    //         )
+    //         .then((res) => {
+    //             setBlog(res);
+    //         })
+    //         .catch((e) => console.log(e));
+    // };
+    // const getBlogData = async (id) => {
+    //     const token = localStorage.getItem("token");
+    //     const authToken = token;
+    //     const config = {
+    //         headers: {
+    //             "content-type": "application/json",
+    //             Authorization: `Bearer ${authToken}`,
+    //         },
+    //     };
+    //     axios
+    //         .get(
+    //             // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
+    //             `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}`,
+    //             config
+    //         )
+    //         .then((res) => {
+    //             setBlogData(res);
+    //         })
+    //         .catch((e) => console.log(e));
+    // };
+
+
+
+
+    //Sd Store Blogs
+
+
+    const getBlogs = async () => {
+        setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -448,16 +502,17 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
-                `https://www.sdcampus.com/wp-json/wp/v2/posts`,
+                ` https://www.sdcampus.com/wp-json/wp/v2/posts?per_page=10`,
                 config
             )
             .then((res) => {
-                setBlog(res);
+                setBlog(res?.data);
+                setLoading(false)
             })
             .catch((e) => console.log(e));
     };
-    const getBlogData = async (id) => {
+    const getBlogById = async (id) => {
+        setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -468,15 +523,35 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
-                `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}`,
+                `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}/?per_page=10`,
                 config
             )
             .then((res) => {
-                setBlogData(res);
+                setBlogById(res?.data);
+                setLoading(false)
             })
             .catch((e) => console.log(e));
     };
+    const getBlogFeaturedMedia = async (id) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `https://www.sdcampus.com/wp-json/wp/v2/media?post=${id}`,
+                config
+            )
+            .then((res) => {
+                setBlogFeaturedMedia(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+
 
 
 
@@ -499,10 +574,13 @@ export const CoursesDataContext = ({ children }) => {
         getBanner: getBanner,
         register: register,
         postCTA: postCTA,
-        getBlog: getBlog,
+        // getBlog: getBlog,
+        getBlogById: getBlogById,
+        getBlogs: getBlogs,
+        getBlogFeaturedMedia: getBlogFeaturedMedia,
         login: login,
         setSelectedCategory: setSelectedCategory,
-        getBlogData: getBlogData,
+        // getBlogData: getBlogData,
         testSeries: testSeries,
         courses: courses,
         course: course,
@@ -518,10 +596,14 @@ export const CoursesDataContext = ({ children }) => {
         coupon: coupon,
         lectures: lectures,
         banner: banner,
+        // blog: blog,
+        // blogData: blogData,
         blog: blog,
-        blogData: blogData,
-
+        blogById: blogById,
+        blogFeaturedMedia: blogFeaturedMedia,
+        loading: loading,
         selectedCategory: selectedCategory
+
 
     };
 

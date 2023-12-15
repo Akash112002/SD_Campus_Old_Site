@@ -15,16 +15,17 @@ import India_TopEducators from "./india_top_educators/India_TopEducators";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 
 const CourseDetails = () => {
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
   const { Id } = useParams();
+  const location = useLocation()
   useEffect(() => {
-    getBatchDetailsById(Id);
-    getLecturesByBatchId(Id);
+    getBatchDetailsById(location?.state?.id);
+    getLecturesByBatchId(location?.state?.id);
   }, []);
 
   // console.log(lectures)
@@ -87,7 +88,7 @@ const CourseDetails = () => {
       </div>
       <div className="free_live_classess">
         <Wrapper>
-          <FreeLive Id={Id} />
+          <FreeLive Id={location?.state?.id} />
         </Wrapper>
       </div>
       <div className="course_description">

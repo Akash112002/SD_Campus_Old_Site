@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./ExamsDetails.css";
 import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
@@ -9,42 +9,75 @@ import BookCounseling from "../../components/Book_Counseling/BookCounseling";
 import { TfiMenuAlt } from "react-icons/tfi";
 import featureImg from "../../assets/exmas/featureimg.png";
 import PopularExams from "../home/popularExams/PopularExams";
+import { useLocation, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
+import { CircularProgress } from "@mui/material";
 
 const ExamsDetails = () => {
+
+  const location = useLocation();
+
+  const { getBlogById, blogById, getBlogFeaturedMedia, blogFeaturedMedia, loading } =
+    useContext(CoursesData);
+  // console.log(location)
+  useEffect(() => {
+    getBlogById(location?.state?.id);
+    getBlogFeaturedMedia(location?.state?.id);
+  }, []);
+  const navigate = useNavigate();
+
   return (
     <>
       <NavBar />
 
-      <div className="exam_details_wrapper">
+      {loading ? <div style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}> <CircularProgress /></div> : <div className="exam_details_wrapper">
         <Wrapper>
-          <p style={{ fontWeight: "500" }}>
+          <p style={{ fontWeight: "500", cursor: "pointer" }}
+            onClick={() => {
+              navigate("/");
+            }}>
             Home {">"}{" "}
-            <span className="primary_color">
-              General English Practice Sets Exam Warrior Series (English Medium)
+            <span className="primary_color" style={{ cursor: "pointer" }}
+              onClick={() => {
+                navigate("/exams");
+              }}>
+              Exams{">"}{" "}
+            </span>
+            <span className="primary_color" style={{ cursor: "pointer" }}
+            >
+              {blogById?.title?.rendered}
+              {/* General English Practice Sets Exam Warrior Series (English Medium) */}
             </span>
           </p>
           <div className="exam_details_container">
             <div className="exam_details_header">
               <div className="exam_details_left">
                 <h1>
-                  General English Practice Sets Exam Warrior Series (English
-                  Medium)
+
+                  {/* General English Practice Sets Exam Warrior Series (English
+                  Medium) */}
+                  {blogById?.title?.rendered}
                 </h1>
                 <img src={examDetailImg} alt="examdetailimg" />
-                <p>
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: blogById?.content?.rendered,
+                  }}
+                ></div>
+                {/* <p>
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry. Lorem Ipsum has been the industry's
                   standard dummy text ever since the 1500s, when an unknown
                   printer took a galley of type and scrambled it to make a type
                   specimen book.
-                </p>
+                </p> */}
               </div>
-              <div className="exam_details_right">
+              {/* <div className="exam_details_right">
                 <LatestArticles />
-              </div>
+              </div> */}
             </div>
 
-            <div className="table_content">
+            {/* <div className="table_content">
               <div className="table_content_left">
                 <div className="table_content_box">
                   <div className="table_content_upper">
@@ -62,9 +95,9 @@ const ExamsDetails = () => {
               <div className="table_content_right">
                 <BookCounseling />
               </div>
-            </div>
+            </div> */}
 
-            <div className="book_lower_details">
+            {/* <div className="book_lower_details">
               <div className="book_structure">
                 <h2>Book Structure:</h2>
                 <p>
@@ -189,9 +222,9 @@ const ExamsDetails = () => {
                   the release of Letraset sheets containing.
                 </p>
               </div>
-            </div>
+            </div> */}
 
-            <div className="leave_a_comment">
+            {/* <div className="leave_a_comment">
               <div className="comment_box">
                 <h2>Leave a Comment</h2>
                 <p style={{ border: "1px solid gray" }}></p>
@@ -215,10 +248,10 @@ const ExamsDetails = () => {
                   <button className="leave_comment_btn">Post Comment</button>
                 </div>
               </div>
-            </div>
+            </div> */}
           </div>
         </Wrapper>
-      </div>
+      </div>}
 
       <Footer />
     </>

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const DropdownOption = ({
   selectedCategory,
@@ -13,7 +13,8 @@ const DropdownOption = ({
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
-  console.log("categoryList", category);
+  // console.log("categoryList", category);
+  const navigate = useNavigate()
   return (
     <>
       <div className="dropdown">
@@ -26,13 +27,18 @@ const DropdownOption = ({
             {/* <NavLink to="/railway">Railway </NavLink> */}
             {category?.data?.map((item, index) => {
               return (
-                <NavLink
+                <div
                   key={index}
-                  to={`/category/${item?.name}`}
-                  onClick={() => setSelectedCategory(item?.name)}
+                  // to={`/category/${item?.name}`}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => {
+                    setSelectedCategory(item?.name)
+                    navigate(`/${item?.slug}`, { state: { id: item?.id, name: item?.name } })
+
+                  }}
                 >
                   {item?.name}
-                </NavLink>
+                </div>
               );
             })}
           </div>

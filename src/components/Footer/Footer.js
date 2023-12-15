@@ -47,7 +47,7 @@ const Footer = () => {
               <NavLink to="/contact_us">
                 <p>Contact Us</p>
               </NavLink>
-              <NavLink to="/blog">
+              <NavLink to="/exams">
                 <p>Blog</p>
               </NavLink>
               <NavLink to="/carrier_with_us">

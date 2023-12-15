@@ -6,8 +6,10 @@ import Wrapper from "../../../components/Wrapper/Wrapper";
 import { MdOutlineDateRange } from "react-icons/md";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
+import { useNavigate } from "react-router-dom";
 
-const Latest_Articles = () => {
+const Latest_Articles = ({ blog }) => {
+  const navigate = useNavigate()
   const latest_articles = [
     {
       title:
@@ -73,13 +75,14 @@ const Latest_Articles = () => {
         <Wrapper>
           <h1 className="article_title">Latest Articles</h1>
           <div className="article_container">
-            {latest_articles.map((item, index) => (
+            {/* {latest_articles.map((item, index) => ( */}
+            {blog?.map((item, index) => (
               <div className="article_box" data-aos="fade-right">
-                <img src={item.img} alt="article_img" />
-                <h2>{item.title}</h2>
+                <img src={latest_articles[0].img} alt="article_img" />
+                <h2>{item.title?.rendered}</h2>
                 <div className="article_lower">
                   <div className="box_lower_left">
-                    <div className="box_left_upper">{item.catergory}</div>
+                    {/* <div className="box_left_upper">{item.catergory}</div> */}
                     <div className="box_left_lower">
                       <MdOutlineDateRange
                         size={18}
@@ -89,7 +92,13 @@ const Latest_Articles = () => {
                     </div>
                   </div>
 
-                  <button className="article_readmore_btn">Read More</button>
+                  <button className="article_readmore_btn" onClick={() => {
+                    navigate(`/exams/${item?.slug}`, {
+                      state: {
+                        id: item?.id
+                      }
+                    })
+                  }}>Read More</button>
                 </div>
               </div>
             ))}

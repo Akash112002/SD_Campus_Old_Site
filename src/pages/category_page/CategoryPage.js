@@ -8,24 +8,26 @@ import { CoursesData } from "../../context/courses/Courses";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "../courses/asked_Ques/Faq";
 import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
-import { Stack } from "@mui/material";
+import { CircularProgress, Stack } from "@mui/material";
 
 const CategoryPage = ({ title }) => {
-  const { getAllTestSeries, testSeries, getCourses, courses } =
+  const { getAllTestSeries, testSeries, getCourses, courses, loading } =
     useContext(CoursesData);
-
+  const location = useLocation()
+  console.log(location)
   const navigate = useNavigate();
   useEffect(() => {
-    getCourses();
-    getAllTestSeries();
-  }, []);
+    // console.log('hir')
+    getCourses(location?.state?.name);
+    getAllTestSeries(location?.state?.name);
+  }, [location?.state?.name]);
 
   return (
     <>
       <Navbar />
-      <div className="railway_wrapper">
+      {loading ? <div style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}> <CircularProgress /></div> : <div className="railway_wrapper">
         <Wrapper>
           <p></p>
           <div className="new_courses_for_you">
@@ -38,7 +40,11 @@ const CategoryPage = ({ title }) => {
                   <div
                     className="card"
                     key={index}
-                    onClick={() => navigate(`/courses_details/${item?.id}`)}
+                    onClick={() => navigate(`/${item?.category?.slug !== '' ? item?.category?.slug : 'category'}/${item?.batchSlug !== '' ? item?.batchSlug : 'batch-name'}`, {
+                      state: {
+                        id: item?.id
+                      }
+                    })}
                   >
                     <span>
                       <LuRadio /> LIVE CLASS
@@ -65,8 +71,8 @@ const CategoryPage = ({ title }) => {
                         {item.language == "enhi"
                           ? "English & Hindi"
                           : item?.language == "en"
-                          ? "English"
-                          : "Hindi"}
+                            ? "English"
+                            : "Hindi"}
                       </p>
                     </div>
                   </div>
@@ -104,8 +110,8 @@ const CategoryPage = ({ title }) => {
                           {item.language == "enhi"
                             ? "English & Hindi"
                             : item?.language == "en"
-                            ? "English"
-                            : "Hindi"}
+                              ? "English"
+                              : "Hindi"}
                         </p>
                       </div>
                     ))
@@ -136,7 +142,7 @@ const CategoryPage = ({ title }) => {
         <div style={{ marginTop: "2rem" }}>
           <ExamPrepration />
         </div>
-      </div>
+      </div>}
       <Footer />
     </>
   );
