@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Exams.css";
 import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
@@ -12,19 +12,27 @@ import SSC_Exams from "./ssc_exams/SSC_Exams";
 import Entrance_Exam from "./entrance_exams/Entrance_Exam";
 import Neet_Exams from "./UGC_neet_exams/Neet_Exams";
 import Community from "./community/Community";
+import { CoursesData } from "../../context/courses/Courses";
+import { CircularProgress } from "@mui/material";
 
 const Exams = () => {
+
+  const { getBlogs, blog, loading } = useContext(CoursesData);
+  useEffect(() => {
+    getBlogs()
+
+  }, [])
   return (
     <>
       <NavBar />
 
-      <div>
+      {loading ? <div style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}> <CircularProgress /></div> : <div>
         <div>
-          <Header />
+          {/* <Header /> */}
         </div>
 
         <div>
-          <Latest_Articles />
+          <Latest_Articles blog={blog} />
         </div>
 
         <div>
@@ -56,7 +64,7 @@ const Exams = () => {
         <div>
           <Community />
         </div>
-      </div>
+      </div>}
 
       <Footer />
     </>

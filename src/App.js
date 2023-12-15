@@ -57,6 +57,7 @@ const App = () => {
           <Route exact path="/resetPassword" element={<ResetPassword />} />
 
           <Route path="/" element={<HomePage />} />
+          <Route path="/:slug" element={<CategoryPage />} />
           <Route path="/courses" element={<Courses />} />
           <Route exact path="/testseries" element={<TestSeries />} />
           <Route
@@ -64,7 +65,7 @@ const App = () => {
             path="/testseries_details"
             element={<TestSeriesDetails />}
           />
-          <Route path="/courses_details/:Id" element={<CourseDetails />} />
+          <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about" element={<About />} />
@@ -88,11 +89,11 @@ const App = () => {
           <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
           <Route path="/privacy_policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
-          <Route path="/category/:name" element={<CategoryPage />} />
-          <Route path="/blog" element={<Blog />} />
+          {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
+          <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/exams" element={<Exams />} />
-          <Route path="/exam_details" element={<ExamsDetails />} />
+          <Route path="/exams/:slug" element={<ExamsDetails />} />
         </Routes>
       </div>
     </>

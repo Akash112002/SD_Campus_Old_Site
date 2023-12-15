@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./ExamsDetails.css";
 import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
@@ -9,43 +9,75 @@ import BookCounseling from "../../components/Book_Counseling/BookCounseling";
 import { TfiMenuAlt } from "react-icons/tfi";
 import featureImg from "../../assets/exmas/featureimg.png";
 import PopularExams from "../home/popularExams/PopularExams";
-import { Link, Element } from "react-scroll";
+import { useLocation, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
+import { CircularProgress } from "@mui/material";
 
 const ExamsDetails = () => {
+
+  const location = useLocation();
+
+  const { getBlogById, blogById, getBlogFeaturedMedia, blogFeaturedMedia, loading } =
+    useContext(CoursesData);
+  // console.log(location)
+  useEffect(() => {
+    getBlogById(location?.state?.id);
+    getBlogFeaturedMedia(location?.state?.id);
+  }, []);
+  const navigate = useNavigate();
+
   return (
     <>
       <NavBar />
 
-      <div className="exam_details_wrapper">
+      {loading ? <div style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}> <CircularProgress /></div> : <div className="exam_details_wrapper">
         <Wrapper>
-          <p style={{ fontWeight: "500" }}>
+          <p style={{ fontWeight: "500", cursor: "pointer" }}
+            onClick={() => {
+              navigate("/");
+            }}>
             Home {">"}{" "}
-            <span className="primary_color">
-              General English Practice Sets Exam Warrior Series (English Medium)
+            <span className="primary_color" style={{ cursor: "pointer" }}
+              onClick={() => {
+                navigate("/exams");
+              }}>
+              Exams{">"}{" "}
+            </span>
+            <span className="primary_color" style={{ cursor: "pointer" }}
+            >
+              {blogById?.title?.rendered}
+              {/* General English Practice Sets Exam Warrior Series (English Medium) */}
             </span>
           </p>
           <div className="exam_details_container">
             <div className="exam_details_header">
               <div className="exam_details_left">
                 <h1>
-                  General English Practice Sets Exam Warrior Series (English
-                  Medium)
+
+                  {/* General English Practice Sets Exam Warrior Series (English
+                  Medium) */}
+                  {blogById?.title?.rendered}
                 </h1>
                 <img src={examDetailImg} alt="examdetailimg" />
-                <p>
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: blogById?.content?.rendered,
+                  }}
+                ></div>
+                {/* <p>
                   Lorem Ipsum is simply dummy text of the printing and
                   typesetting industry. Lorem Ipsum has been the industry's
                   standard dummy text ever since the 1500s, when an unknown
                   printer took a galley of type and scrambled it to make a type
                   specimen book.
-                </p>
+                </p> */}
               </div>
-              <div className="exam_details_right">
+              {/* <div className="exam_details_right">
                 <LatestArticles />
-              </div>
+              </div> */}
             </div>
 
-            <div className="table_content">
+            {/* <div className="table_content">
               <div className="table_content_left">
                 <div className="table_content_box">
                   <div className="table_content_upper">
@@ -75,42 +107,39 @@ const ExamsDetails = () => {
               <div className="table_content_right">
                 <BookCounseling />
               </div>
-            </div>
+            </div> */}
 
-            <div className="book_lower_details">
-              <Element name="section1">
-                <div className="book_structure">
-                  <h2>Book Structure:</h2>
-                  <p>
-                    1. Well Researched Topics: Each topic is meticulously
-                    researched and presented to ensure a thorough understanding.{" "}
-                  </p>
-                  <p>
-                    2. Previous Years' Solved Papers: Gain valuable insights
-                    into the exam format and question-solving strategies with
-                    our wide collection of solved papers from prior years. Learn
-                    from the past to excel in the future.
-                  </p>{" "}
-                  <p>
-                    3. Topic-Specific Practice Sets: Improve your abilities and
-                    monitor your progress with our carefully crafted
-                    topic-specific practice sets. Identify your areas of
-                    weakness and build your confidence with each set.
-                  </p>{" "}
-                  <p>
-                    4. Strategies for Exam Success: Approach the exam with
-                    assurance and priceless strategies offered by our
-                    knowledgeable authors. Learn effective techniques to tackle
-                    the exam with confidence.
-                  </p>
-                  <p>
-                    5.Get ready for the real exam with our practice tests that
-                    precisely replicate the format of the General English test.
-                    Practice in exam-like situations to improve your
-                    preparation.
-                  </p>
-                </div>
-              </Element>
+            {/* <div className="book_lower_details">
+              <div className="book_structure">
+                <h2>Book Structure:</h2>
+                <p>
+                  1. Well Researched Topics: Each topic is meticulously
+                  researched and presented to ensure a thorough understanding.{" "}
+                </p>
+                <p>
+                  2. Previous Years' Solved Papers: Gain valuable insights into
+                  the exam format and question-solving strategies with our wide
+                  collection of solved papers from prior years. Learn from the
+                  past to excel in the future.
+                </p>{" "}
+                <p>
+                  3. Topic-Specific Practice Sets: Improve your abilities and
+                  monitor your progress with our carefully crafted
+                  topic-specific practice sets. Identify your areas of weakness
+                  and build your confidence with each set.
+                </p>{" "}
+                <p>
+                  4. Strategies for Exam Success: Approach the exam with
+                  assurance and priceless strategies offered by our
+                  knowledgeable authors. Learn effective techniques to tackle
+                  the exam with confidence.
+                </p>
+                <p>
+                  5.Get ready for the real exam with our practice tests that
+                  precisely replicate the format of the General English test.
+                  Practice in exam-like situations to improve your preparation.
+                </p>
+              </div>
 
               <Element name="section2">
                 <div className="book_features">
@@ -197,22 +226,20 @@ const ExamsDetails = () => {
                 </div>
               </Element>
 
-              <Element name="section4">
-                <div className="conclusion">
-                  <h2>Conclusion</h2>
-                  <p>
-                    Lorem Ipsum is simply dummy text of the printing and
-                    typesetting industry. Lorem Ipsum has been the industry's
-                    standard dummy text ever since the 1500s, when an unknown
-                    printer took a galley of type and scrambled it to make a
-                    type specimen book. It has survived not only five centuries,
-                    but also the leap into electronic typesetting, remaining
-                    essentially unchanged. It was popularised in the 1960s with
-                    the release of Letraset sheets containing.
-                  </p>
-                </div>
-              </Element>
-            </div>
+              <div className="conclusion">
+                <h2>Conclusion</h2>
+                <p>
+                  Lorem Ipsum is simply dummy text of the printing and
+                  typesetting industry. Lorem Ipsum has been the industry's
+                  standard dummy text ever since the 1500s, when an unknown
+                  printer took a galley of type and scrambled it to make a type
+                  specimen book. It has survived not only five centuries, but
+                  also the leap into electronic typesetting, remaining
+                  essentially unchanged. It was popularised in the 1960s with
+                  the release of Letraset sheets containing.
+                </p>
+              </div>
+            </div> */}
 
             {/* <div className="leave_a_comment">
               <div className="comment_box">
@@ -241,7 +268,7 @@ const ExamsDetails = () => {
             </div> */}
           </div>
         </Wrapper>
-      </div>
+      </div>}
 
       <Footer />
     </>
