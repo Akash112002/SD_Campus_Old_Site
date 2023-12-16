@@ -196,6 +196,26 @@
   cursor: pointer;
 }
 
+.exam-details-content h2 {
+  font-size: 2rem;
+  margin-top: 1rem;
+}
+
+.exam-details-content p {
+  margin-top: 0.7rem;
+  margin-bottom: 0.7rem;
+  font-weight: 500;
+}
+
+.exam-details-content table {
+  margin-bottom: 1rem;
+}
+
+.exam-details-content ul {
+  margin-bottom: 1rem;
+  margin-left: 2rem;
+}
+
 @media (max-width: 800px) {
   .exam_details_right,
   .table_content_right {
