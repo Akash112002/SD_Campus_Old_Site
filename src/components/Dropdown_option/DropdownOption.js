@@ -33,7 +33,7 @@ const DropdownOption = ({
                   style={{ cursor: 'pointer' }}
                   onClick={() => {
                     setSelectedCategory(item?.name)
-                    navigate(`/${item?.slug}`, { state: { id: item?.id, name: item?.name } })
+                    navigate(`/${item?.slug !== "" ? item?.slug : 'category'}`, { state: { id: item?.id, name: item?.name } })
 
                   }}
                 >
@@ -43,7 +43,7 @@ const DropdownOption = ({
             })}
           </div>
         )}
-      </div>
+      </div >
     </>
   );
 };
