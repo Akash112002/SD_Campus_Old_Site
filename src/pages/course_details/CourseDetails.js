@@ -32,7 +32,7 @@ const CourseDetails = () => {
     getLecturesByBatchId(location?.state?.id);
   }, []);
 
-  // console.log(lectures)
+  // console.log(course)
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
@@ -53,7 +53,7 @@ const CourseDetails = () => {
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
                   : `${strippedString?.slice(0, 300)}...`}
-               {" "}
+                {" "}
                 <span
                   onClick={toggleContentVisibility}
                   style={{ color: "red", fontWeight: "600", cursor: "pointer" }}

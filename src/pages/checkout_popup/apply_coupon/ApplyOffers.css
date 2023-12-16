@@ -7,8 +7,9 @@
 }
 
 .applyoffer_left_side {
-  width: 50%;
+  width: 0%;
 }
+
 /* 
 .applyoffer_right_side {
   width: 50%;
@@ -25,6 +26,10 @@
   padding: 8px;
 }
 
+.applyoffer_right_side {
+  width: 100%;
+}
+
 .coupon_code {
   display: flex;
   align-items: center;
@@ -33,30 +38,30 @@
   justify-content: space-between;
 }
 
-.coupon_code > h3 {
+.coupon_code>h3 {
   font-size: 14px;
   font-weight: 700;
 }
 
-.coupon_code > input {
+.coupon_code>input {
   border: none;
   outline: none;
   font-weight: 600;
 }
 
-.coupon_code > P {
+.coupon_code>P {
   font-size: 14px;
   color: #e3bdfc;
   font-weight: bold;
 }
 
-.applyoffer_left_side > h3 {
+.applyoffer_left_side>h3 {
   margin-top: 0.8rem;
   font-size: 17px;
   font-weight: 700;
 }
 
-.applyoffer_right_side > h3 {
+.applyoffer_right_side>h3 {
   font-size: 17px;
   font-weight: 700;
 }
@@ -86,7 +91,7 @@
   padding: 10px 10px;
 }
 
-.coupon_upper > .coupon_code,
+.coupon_upper>.coupon_code,
 .apply_coupon_btn {
   font-size: 11px;
   background: #faf2fe;
@@ -108,7 +113,7 @@
   padding: 4px 10px;
 }
 
-.coupon_lower > .coupon_discount {
+.coupon_lower>.coupon_discount {
   font-size: 11px;
   color: var(--secondaryColor);
   font-weight: 600;
@@ -126,7 +131,7 @@
   /* margin-top: 0.8rem; */
 }
 
-.course_details_info > img {
+.course_details_info>img {
   width: 8rem;
 }
 
@@ -137,7 +142,7 @@
   margin-bottom: 0.5rem;
 }
 
-.order_description > p {
+.order_description>p {
   font-size: 11px;
   font-weight: 600;
 }
@@ -150,7 +155,7 @@
   margin-top: 0.8rem;
 }
 
-.payable_amount > h3 {
+.payable_amount>h3 {
   font-weight: 600;
   font-size: 17px;
 }
@@ -201,13 +206,43 @@
   padding: 5px 6px;
 }
 
-.order_description > .payable_price {
+.order_description>.payable_price {
   font-weight: 600;
   color: #000;
   font-size: 14px;
 }
 
 .apply_coupon_btn {
+  cursor: pointer;
+}
+
+.coupon_applied {
+  width: 100%;
+  background-color: #f3f4f6;
+  height: 45px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px;
+}
+
+.coupon_input {
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #909090;
+  outline: none;
+  /* text-align: center; */
+}
+
+.coupon_input_select_button {
+  font-size: 14px;
+  color: #b042f5;
   cursor: pointer;
 }
 

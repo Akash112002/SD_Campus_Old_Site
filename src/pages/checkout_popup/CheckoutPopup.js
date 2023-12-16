@@ -27,7 +27,7 @@ function SimpleDialog(props) {
       </div>
 
       <div className="popup_wrapper">
-        <StepperBox coupon={props?.coupon} course={props?.course} />
+        <StepperBox coupon={props?.coupon} course={props?.course} makePayment={props?.makePayment} />
       </div>
     </Dialog>
   );
@@ -52,13 +52,33 @@ const CheckoutPopup = ({ course }) => {
     setSelectedValue(value);
   };
 
-  const { getCoupons, coupon } = useContext(CoursesData);
+  const { getCoupons, coupon, initiatePayment } = useContext(CoursesData);
 
   useEffect(() => {
     getCoupons();
   }, []);
   // console.log(coupon)
+  const makePayment = () => {
+    let amount = 100
 
+    const dataForGenerate = {
+      products: ['6517bf8396ca3c9d6cbc7236'],
+      totalAmount: amount.toFixed(2),
+      // totalAmount: 1.1,
+      // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
+      couponId: null,
+      // couponId: "657697aab5400554eec28060",
+      // addressId: addressId?.id,
+      addressId: null,
+    };
+
+
+    // if (addressId !== "") {
+    initiatePayment(dataForGenerate);
+    // } else {
+    // toast.error("Select Address");
+    // }
+  }
   return (
     <>
       <div className="checkout_wrapper">
@@ -66,6 +86,7 @@ const CheckoutPopup = ({ course }) => {
           Buy Now
         </button>
         <SimpleDialog
+          makePayment={makePayment}
           selectedValue={selectedValue}
           open={open}
           onClose={handleClose}

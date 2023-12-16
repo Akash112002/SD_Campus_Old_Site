@@ -16,6 +16,7 @@ import axios from "axios";
 import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
 import { useNavigate } from "react-router-dom";
+import toast, { Toaster } from "react-hot-toast";
 
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -43,6 +44,10 @@ export const CoursesDataContext = ({ children }) => {
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
+
+    //payment
+    const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
+    const [verifyCouponResponse, setVerifyCouponResponse] = useState();
 
 
 
@@ -554,6 +559,75 @@ export const CoursesDataContext = ({ children }) => {
 
 
 
+    //Payment Gateway
+    const initiatePayment = async (details) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/x-www-form-urlencoded",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = details;
+
+        axios
+            .post(`http://localhost:3003/api/v1/payment/initiate_payment`,
+                data,
+                config
+            )
+            .then((res) => {
+
+                setInitiatePaymnetDetails(res?.data);
+                // setVerifyCouponResponse('')
+                window.location.href = res?.data?.data?.paymentUrl;
+
+            })
+            .catch((e) => console.log(e));
+    };
+
+    //verufy coupon
+    const verifyCoupon = (details) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { ...details };
+        //console.log(data)
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/verifyCoupon`,
+                data,
+                config
+            )
+            .then((res) => {
+                // getAllStoreAddress()
+                // console.log(res)
+                setVerifyCouponResponse(res?.data);
+                if (
+                    res?.data?.msg == "Coupon Code Not Found Or Expired" ||
+                    res?.data?.msg == "Invalid Coupon Code"
+                ) {
+                    toast.error(res?.data?.msg);
+                } else {
+                    toast.success("Coupon Applied");
+                }
+                // if (res?.data?.msg !== 'wishlist fetched' && res?.data?.msg !== 'jwt malformed') { toast.success(res?.data?.msg) }
+                // if (details && res?.data?.msg == 'jwt malformed') {
+                //   toast.error('Please Login')
+                //   navigate('/login')
+                // }
+
+                // setWishlist(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+
+
 
     let contextData = {
         getCourses: getCourses,
@@ -580,8 +654,11 @@ export const CoursesDataContext = ({ children }) => {
         getBlogFeaturedMedia: getBlogFeaturedMedia,
         login: login,
         setSelectedCategory: setSelectedCategory,
+        initiatePayment: initiatePayment,
+        verifyCoupon: verifyCoupon,
         // getBlogData: getBlogData,
         testSeries: testSeries,
+        verifyCouponResponse: verifyCouponResponse,
         courses: courses,
         course: course,
         testimonial: testimonial,

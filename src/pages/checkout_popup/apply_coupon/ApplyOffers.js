@@ -1,22 +1,62 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import "./ApplyOffers.css";
 import poster from "../../../assets/poster1.png";
+import { CoursesData } from "../../../context/courses/Courses";
+import LocalOfferIcon from "@mui/icons-material/LocalOffer";
+import toast, { Toaster } from "react-hot-toast";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
-  // console.log('line6', coupon?.data)
+  // console.log('line6', course)
+  const {
+    // addToCart,
+    // cart,
+    // deleteProductFromCarts,
+    verifyCouponResponse,
+    // getCoupons,
+    // coupon,
+    // generateOrderId,
+    // initiatePayment,
+    verifyCoupon,
+    // setPrice,
+    // course?.amount,
+  } = useContext(CoursesData);
 
+  const handleVerifyCouponCode = () => {
+    let helper = [];
+    // const products = cart?.data?.map((item) => {
+    //   return helper.push(item?.id);
+    // });
+    // console.log('line231', helper)
+
+    const data = {
+      couponCode: couponCode,
+      // link: item?.link,
+      linkWith: helper,
+      link: "product",
+    };
+    if (couponCode !== "") {
+      verifyCoupon(data);
+    } else {
+      toast.error('Enter Valid Coupon')
+    }
+  };
+  const [couponCode, setCouponCode] = useState("");
+  const handleCouponInput = (e) => {
+    setCouponCode(e.target.value);
+  };
   return (
     <>
+      <Toaster />
       <div className="applyoffer_wrapper">
-        <div className="applyoffer_left_side">
-          <div className="coupon_code">
-            <input type="text" placeholder="Enter Coupon Code" />
-            <p style={{ cursor: "pointer" }}>APPLY</p>
-          </div>
-          <p style={{ border: "1px solid #eeee" }}></p>
-          <h3>Available Offers</h3>
-          <div className="coupons">
-            {coupon?.data?.map((item, index) => {
+        {/* <div className="applyoffer_left_side"> */}
+        {/* <div className="coupon_code"> */}
+        {/* <input type="text" placeholder="Enter Coupon Code" /> */}
+        {/* <p style={{ cursor: "pointer" }}>APPLY</p> */}
+        {/* </div> */}
+        {/* <p style={{ border: "1px solid #eeee" }}></p> */}
+        {/* <h3>Available Offers</h3> */}
+        {/* <div className="coupons"> */}
+        {/* {coupon?.data?.map((item, index) => {
 
               let newdate = item?.expirationDate.split('T')[0]
 
@@ -34,8 +74,8 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                   </p>
                 </span>
               </div>
-            })}
-            {/* <div className="coupon_card">
+            })} */}
+        {/* <div className="coupon_card">
               <span className="coupon_upper">
                 <p className="coupon_code">XYZU</p>
                 <p className="apply_coupon_btn">Apply</p>
@@ -64,8 +104,8 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
               </span>
             </div> */}
 
-          </div>
-        </div>
+        {/* </div> */}
+        {/* </div> */}
         <div className="applyoffer_right_side">
           <h3>Order Details</h3>
 
@@ -104,6 +144,37 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
+                <p style={{ border: "1px solid #eeee" }}></p>
+                {/* <span className="subtotal_lower"> */}
+                <div className="coupon_applied">
+                  <LocalOfferIcon
+                    fontSize="small"
+                    sx={{ color: "#b042f5" }}
+                  />
+                  <input
+                    type="text"
+                    className="coupon_input"
+                    placeholder="Have Coupon Code?"
+                    onChange={handleCouponInput}
+                  />
+                  <span
+                    className="coupon_input_select_button"
+                    onClick={() => handleVerifyCouponCode()}
+                  >
+                    Apply
+                  </span>
+                </div>
+                {verifyCouponResponse?.status && (
+                  <div className="price_lower">
+                    <p>EXTRA {verifyCouponResponse?.data?.couponType == "percentage" ? `${verifyCouponResponse?.data?.couponValue}%` : `₹${verifyCouponResponse?.data?.couponValue}`} OFF APPLIED</p>
+                    <p style={{ color: "green " }}>
+                      -   ₹ {verifyCouponResponse?.data?.couponType == "percentage"
+                        ? ((course?.amount * verifyCouponResponse?.data?.couponValue) / 100)
+                        : verifyCouponResponse?.data?.couponValue}
+                    </p>
+                  </div>
+                )}
+                {/* </span> */}
                 <p style={{ border: "1px solid #eeee" }}></p>
                 <span className="subtotal_lower">
                   <p>To Pay</p>
