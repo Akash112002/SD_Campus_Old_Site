@@ -7,6 +7,7 @@ import examDetailImg from "../../assets/exmas/article1.png";
 import { useLocation, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
+import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 
 const ExamsDetails = () => {
   const location = useLocation();
@@ -89,42 +90,42 @@ const ExamsDetails = () => {
                   specimen book.
                 </p> */}
                 </div>
-                {/* <div className="exam_details_right">
-                <LatestArticles />
-              </div> */}
+                <div className="exam_details_right">
+                  <LatestArticles />
+                </div>
               </div>
 
               {/* <div className="table_content">
-              <div className="table_content_left">
-                <div className="table_content_box">
-                  <div className="table_content_upper">
-                    <p>Table Of Content</p>
-                    <TfiMenuAlt size={20} />
-                  </div>
-                  <div className="table_content_lower">
-                    <Link to="section1" smooth={true} duration={500}>
-                      {" "}
-                      <p style={{ cursor: "pointer" }}>1 - Book Structure:</p>
-                    </Link>
+                <div className="table_content_left">
+                  <div className="table_content_box">
+                    <div className="table_content_upper">
+                      <p>Table Of Content</p>
+                      <TfiMenuAlt size={20} />
+                    </div>
+                    <div className="table_content_lower">
+                      <Link to="section1" smooth={true} duration={500}>
+                        {" "}
+                        <p style={{ cursor: "pointer" }}>1 - Book Structure:</p>
+                      </Link>
 
-                    <Link to="section2" smooth={true} duration={500}>
-                      <p style={{ cursor: "pointer" }}>2 - Book Features:</p>
-                    </Link>
-                    <Link to="section3" smooth={true} duration={500}>
-                      <p style={{ cursor: "pointer" }}>3 - Why This Book:</p>
-                    </Link>
+                      <Link to="section2" smooth={true} duration={500}>
+                        <p style={{ cursor: "pointer" }}>2 - Book Features:</p>
+                      </Link>
+                      <Link to="section3" smooth={true} duration={500}>
+                        <p style={{ cursor: "pointer" }}>3 - Why This Book:</p>
+                      </Link>
 
-                    <Link to="section4" smooth={true} duration={500}>
-                      {" "}
-                      <p style={{ cursor: "pointer" }}>4 - Conclusion</p>
-                    </Link>
+                      <Link to="section4" smooth={true} duration={500}>
+                        {" "}
+                        <p style={{ cursor: "pointer" }}>4 - Conclusion</p>
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div className="table_content_right">
-                <BookCounseling />
-              </div>
-            </div> */}
+                <div className="table_content_right">
+                  <BookCounseling />
+                </div>
+              </div> */}
 
               {/* <div className="book_lower_details">
               <div className="book_structure">
