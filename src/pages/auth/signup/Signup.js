@@ -45,6 +45,9 @@ const Signup = () => {
   const handleSubmit = () => {
     register(userDetails);
   };
+
+
+
   // console.log(userDetails)
   return (
     <div className="login_container">
