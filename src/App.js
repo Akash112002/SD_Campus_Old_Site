@@ -95,7 +95,7 @@ const App = () => {
           <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/jobs" element={<Exams />} />
-          <Route path="/exams/:slug" element={<ExamsDetails />} />
+          <Route path="/jobs/:slug" element={<ExamsDetails />} />
 
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />

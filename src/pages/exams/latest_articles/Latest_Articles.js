@@ -93,7 +93,7 @@ const Latest_Articles = ({ blog }) => {
                   </div>
 
                   <button className="article_readmore_btn" onClick={() => {
-                    navigate(`/exams/${item?.slug}`, {
+                    navigate(`/jobs/${item?.slug}`, {
                       state: {
                         id: item?.id
                       }
