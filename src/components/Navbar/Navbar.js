@@ -53,7 +53,7 @@ const Navbar = () => {
     {
       title: "Store",
       path: token
-        ? `https://store.sdcampus.com/?${token}`
+        ? `https://store.sdcampus.com/?token=${token}`
         : `https://store.sdcampus.com/`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
@@ -164,7 +164,7 @@ const Navbar = () => {
           <NavLink
             to={
               token
-                ? `https://store.sdcampus.com/?${token}`
+                ? `https://store.sdcampus.com/?token=${token}`
                 : `https://store.sdcampus.com/`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
