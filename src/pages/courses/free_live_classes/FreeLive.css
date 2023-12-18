@@ -94,7 +94,7 @@
 .live_class_left_side {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
   width: 100%;
 }
 
@@ -203,6 +203,10 @@
   -o-border-radius: 10px;
   -webkit-border-radius: 10px;
 } */
+
+.live_class_right_side > img {
+  width: 4rem;
+}
 
 @media (max-width: 768px) {
   .free_live_wrapper > h1 {

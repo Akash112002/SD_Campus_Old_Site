@@ -11,7 +11,6 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import Button from "@mui/material/Button";
 
 const Navbar = () => {
   const { getAllCategory, category, selectedCategory, setSelectedCategory } =
@@ -47,10 +46,10 @@ const Navbar = () => {
 
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "/testseries", icon: null },
+    { title: "Test Series", path: "https://exams.sdcampus.com", icon: null },
     // { title: "Offline Courses", path: "/offline-courses", icon: null },
     // { title: "Offline Batches", path: "/offline-batches", icon: null },
-    { title: "Jobs", path: "/exams", icon: null },
+    { title: "Jobs", path: "/jobs", icon: null },
     {
       title: "Store",
       path: token

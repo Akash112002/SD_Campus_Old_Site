@@ -94,7 +94,7 @@ const App = () => {
           {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
           <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
-          <Route path="/exams" element={<Exams />} />
+          <Route path="/jobs" element={<Exams />} />
           <Route path="/exams/:slug" element={<ExamsDetails />} />
 
           <Route path="/orderSuccess" element={<OrderSuccess />} />

@@ -131,7 +131,7 @@ const NavBar = () => {
               onClick={handleExamClick}
               onMouseEnter={handleHover}
             >
-              Exams <MdOutlineArrowDropDown />
+              Jobs <MdOutlineArrowDropDown />
             </li>
 
             {isMenuOpen && (
