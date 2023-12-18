@@ -46,15 +46,15 @@ const Navbar = () => {
 
   const menuOptions = [
     { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "https://exams.sdcampus.com", icon: null },
+    { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
     // { title: "Offline Courses", path: "/offline-courses", icon: null },
     // { title: "Offline Batches", path: "/offline-batches", icon: null },
     // { title: "Jobs", path: "/jobs", icon: null },
     {
       title: "Store",
       path: token
-        ? `https://store.sdcampus.com/?token=${token}`
-        : `https://store.sdcampus.com/`,
+        ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -164,8 +164,8 @@ const Navbar = () => {
           <NavLink
             to={
               token
-                ? `https://store.sdcampus.com/?token=${token}`
-                : `https://store.sdcampus.com/`
+                ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
