@@ -9,6 +9,7 @@ import Typography from "@mui/material/Typography";
 import SearchIcon from "@mui/icons-material/Search";
 import { CoursesData } from "../../../context/courses/Courses";
 import { MdOutlineArrowDropDown } from "react-icons/md";
+import Dropdown_Job_Menu from "../../../components/Dropdown_Job_Menu/Dropdown_Job_Menu";
 
 const NavBar = () => {
   const { getAllCategory } = useContext(CoursesData);
@@ -131,7 +132,11 @@ const NavBar = () => {
               onClick={handleExamClick}
               onMouseEnter={handleHover}
             >
-              Exams <MdOutlineArrowDropDown />
+              Jobs <MdOutlineArrowDropDown />
+            </li>
+
+            <li className="nested_menu">
+              <Dropdown_Job_Menu />
             </li>
 
             {isMenuOpen && (
@@ -171,9 +176,9 @@ const NavBar = () => {
         </div>
 
         <div className="right_section">
-          <div className="exams_search">
+          {/* <div className="exams_search">
             <SearchIcon />
-          </div>
+          </div> */}
 
           {!isLoggedIn && (
             <div className="login_signup">

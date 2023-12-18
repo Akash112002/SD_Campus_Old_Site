@@ -55,11 +55,18 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 800px) {
+.nested_menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
   .dropdown_menus {
     left: 10%;
     height: 25rem;
     width: 40rem;
+  }
+  .li_exams {
+    display: none !important;
   }
 }
 
@@ -70,6 +77,12 @@
 
   .li_exams {
     margin-top: 15px;
+    margin-bottom: 1rem;
     /* margin-left: 15px !important; */
+  }
+
+  .menu_section > ul {
+    height: 90vh;
+    overflow: scroll;
   }
 }
