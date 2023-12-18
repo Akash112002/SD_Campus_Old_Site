@@ -25,7 +25,7 @@ const TopEducators = ({ from, list }) => {
     getAllStaff();
   }, []);
   // console.log('line55', staff)
-  console.log('list', list)
+  //console.log('list', list)
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
