@@ -17,7 +17,8 @@ import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-
+import { createBrowserHistory } from "history";
+const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
     const [courses, setCourses] = useState();
@@ -369,7 +370,7 @@ export const CoursesDataContext = ({ children }) => {
 
 
     //Auth
-    const register = (details) => {
+    const register = (details, from) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -386,10 +387,27 @@ export const CoursesDataContext = ({ children }) => {
             )
             .then((res) => {
                 // setBanner(res?.data);
+                if (!res?.data?.status) {
+                    toast.error(res?.data?.msg);
+                }
+
+                if (res?.data?.status) {
+                    if (res?.data?.msg == "This Email Already Exists.") {
+                        toast.error(res?.data?.msg);
+                    }
+                    if (res?.data?.msg == "This Phone Number Already Exists.") {
+                        toast.error(res?.data?.msg);
+                    } else {
+                        navigate('/')
+                        toast.success(
+                            res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
+                        );
+                    }
+                }
             })
             .catch((e) => console.log(e));
     }
-    const login = (details) => {
+    const login = (details, from) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -405,14 +423,39 @@ export const CoursesDataContext = ({ children }) => {
                 data, config
             )
             .then((res) => {
-                console.log(res)
-                if (res?.data?.msg == 'Welcome Back !') {
-                    console.log('Camee')
-                    localStorage.setItem('isLoggedIn', true)
-                    localStorage.setItem('token', res?.data?.data.accessToken)
-                    localStorage.setItem('userDetails', JSON.stringify(res?.data?.data))
+                if (!res?.data?.status) {
+                    toast.error(res?.data?.msg);
+                }
+                if (res?.data?.status) {
+                    if (res?.data?.msg !== "jwt malformed") {
+                        if (res?.data?.msg !== "You are not our user") {
+                            if (res?.data?.msg == "Welcome Back !") {
+                                toast.success(res?.data?.msg);
 
-                    navigate('/');
+                                localStorage.setItem("isLoggedIn", true);
+                                localStorage.setItem("token", res?.data?.data.accessToken);
+                                localStorage.setItem(
+                                    "userDetails",
+                                    JSON.stringify(res?.data?.data)
+                                );
+                                // navigate('/');
+                                if (from !== 'register') { history.go(-1); }
+                                else {
+                                    navigate('/')
+                                }
+                            } else {
+                                if (res?.data?.msg == "google_signin") {
+                                    toast.error(res?.data?.msg);
+                                } else {
+                                    toast.success(res?.data?.msg);
+                                }
+                            }
+                        } else if (res?.data?.msg == "You are not our user") {
+                            toast.error("Invalid Id Or Password");
+                        }
+                    } else {
+                        toast.success(res?.data?.msg);
+                    }
                 }
                 // setBanner(res?.data);
             })
@@ -572,14 +615,14 @@ export const CoursesDataContext = ({ children }) => {
         const data = details;
 
         axios
-            .post(`http://localhost:3003/api/v1/payment/initiate_payment`,
+            .post(`${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
                 data,
                 config
             )
             .then((res) => {
 
                 setInitiatePaymnetDetails(res?.data);
-                // setVerifyCouponResponse('')
+                setVerifyCouponResponse('')
                 window.location.href = res?.data?.data?.paymentUrl;
 
             })

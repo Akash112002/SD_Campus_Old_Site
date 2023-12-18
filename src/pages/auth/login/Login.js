@@ -16,12 +16,13 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
-
+  const location = useLocation();
   const handleClickShowPassword = () => setShowPassword((show) => !show);
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
@@ -41,7 +42,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    login(userDetails);
+    login(userDetails, location?.state?.from)
   };
   // console.log(userDetails)
 
@@ -53,6 +54,7 @@ const Login = () => {
           style={{ objectFit: "cover", height: "100%", width: "100%" }}
         />
       </div>
+      <Toaster />
       <div className="login_right">
         <Typography className="login_right_title">Welcome Back!</Typography>
         <div className="login_right_input_container">
@@ -116,7 +118,7 @@ const Login = () => {
           <p>
             Create an account?{" "}
             <span
-              onClick={() => navigate("/signup")}
+              onClick={() => navigate("/signup", { state: { from: 'login' } })} c
               style={{ cursor: "pointer" }}
             >
               Register

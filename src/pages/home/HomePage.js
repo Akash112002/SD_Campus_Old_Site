@@ -15,6 +15,7 @@ import Footer from "../../components/Footer/Footer";
 import Navbar from "../../components/Navbar/Navbar";
 import { CoursesData } from "../../context/courses/Courses";
 import India_TopEducators from "../course_details/india_top_educators/India_TopEducators";
+import { Toaster } from "react-hot-toast";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
@@ -43,6 +44,7 @@ const HomePage = () => {
   return (
     <>
       <Navbar />
+      <Toaster />
       <section className="hero_section">
         <Banner banner={banner?.data} />
       </section>
