@@ -68,7 +68,7 @@ export const CoursesDataContext = ({ children }) => {
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=20`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=9`,
                 config
             )
             .then((res) => {

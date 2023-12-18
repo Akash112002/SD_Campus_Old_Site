@@ -60,10 +60,10 @@ const Signup = () => {
       </div>
       <Toaster />
       <div className="login_right">
-        <Typography className="login_right_title">Welcome Signup</Typography>
+        <Typography className="login_right_title">Create an Account</Typography>
         <div className="login_right_input_container">
           <FormControl variant="outlined">
-            <InputLabel>Full Name</InputLabel>
+            <InputLabel>Name</InputLabel>
             <OutlinedInput
               className="input_email"
               // id="outlined-adornment-password"
@@ -112,14 +112,14 @@ const Signup = () => {
           </FormControl>
           <FormControl variant="outlined">
             <InputLabel htmlFor="outlined-adornment-password">
-              Mobile Number
+              Phone
             </InputLabel>
             <OutlinedInput
               className="input_email"
               id="outlined-adornment-password"
               name="mobileNumber"
               onChange={(e) => handleChange(e)}
-              type="number"
+              type="text"
               endAdornment={
                 <InputAdornment position="end">
                   <IconButton

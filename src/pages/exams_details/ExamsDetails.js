@@ -56,7 +56,7 @@ const ExamsDetails = () => {
                 className="primary_color"
                 style={{ cursor: "pointer" }}
                 onClick={() => {
-                  navigate("/exams");
+                  navigate("/jobs");
                 }}
               >
                 Exams{">"}{" "}

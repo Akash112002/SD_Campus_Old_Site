@@ -49,12 +49,12 @@ const Navbar = () => {
     { title: "Test Series", path: "https://exams.sdcampus.com", icon: null },
     // { title: "Offline Courses", path: "/offline-courses", icon: null },
     // { title: "Offline Batches", path: "/offline-batches", icon: null },
-    { title: "Jobs", path: "/jobs", icon: null },
+    // { title: "Jobs", path: "/jobs", icon: null },
     {
       title: "Store",
       path: token
-        ? `${process.env.STORE_APP_LIVE}/${token}`
-        : `${process.env.STORE_APP_LIVE}/`,
+        ? `https://store.sdcampus.com/?${token}`
+        : `https://store.sdcampus.com/`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -164,8 +164,8 @@ const Navbar = () => {
           <NavLink
             to={
               token
-                ? `${process.env.STORE_APP_LIVE}/${token}`
-                : `${process.env.STORE_APP_LIVE}/`
+                ? `https://store.sdcampus.com/?${token}`
+                : `https://store.sdcampus.com/`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
