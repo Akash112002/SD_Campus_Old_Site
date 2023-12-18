@@ -54,8 +54,8 @@ const Navbar = () => {
     {
       title: "Store",
       path: token
-        ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}`
-        : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/",
+        ? `${process.env.STORE_APP_LIVE}/${token}`
+        : `${process.env.STORE_APP_LIVE}/`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -165,8 +165,8 @@ const Navbar = () => {
           <NavLink
             to={
               token
-                ? `http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/${token}`
-                : "http://store.sdcampus.com.s3-website.ap-south-1.amazonaws.com/"
+                ? `${process.env.STORE_APP_LIVE}/${token}`
+                : `${process.env.STORE_APP_LIVE}/`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
