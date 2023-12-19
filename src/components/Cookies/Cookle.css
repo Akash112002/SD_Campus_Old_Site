@@ -7,11 +7,15 @@
   opacity: 0.9;
 }
 
+.cookie_btn {
+  display: flex;
+  gap: 1rem;
+}
+
 .cookie_container {
   display: flex;
   color: white;
   padding: 15px;
-  align-items: center;
   gap: 1rem;
   justify-content: center;
   align-items: center;
@@ -19,7 +23,7 @@
   font-size: 15px;
 }
 
-.cookie_container > button {
+.cookie_container > .cookie_btn > button {
   outline: none;
   border: none;
   background: white;
@@ -37,5 +41,12 @@
 @media (max-width: 550px) {
   .cookie_icon {
     display: none;
+  }
+  .cookie_container {
+    flex-direction: column;
+  }
+  .cookie_container > .cookie_btn > button {
+    padding: 7px 20px;
+    font-size: 0.7rem;
   }
 }
