@@ -1,6 +1,10 @@
 .cookie_wrapper {
   background: var(--secondaryColor);
   margin-top: 2rem;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  opacity: 0.9;
 }
 
 .cookie_container {
@@ -28,4 +32,10 @@
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
   cursor: pointer;
+}
+
+@media (max-width: 550px) {
+  .cookie_icon {
+    display: none;
+  }
 }
