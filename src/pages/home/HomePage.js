@@ -16,6 +16,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import { CoursesData } from "../../context/courses/Courses";
 import India_TopEducators from "../course_details/india_top_educators/India_TopEducators";
 import { Toaster } from "react-hot-toast";
+import Cookie from "../../components/Cookies/Cookie";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
@@ -74,7 +75,7 @@ const HomePage = () => {
       </section>
       <section className="top_educators">
         <Wrapper>
-          <TopEducators from='Home Page' />
+          <TopEducators from="Home Page" />
         </Wrapper>
       </section>
       <section className="why_sd_section">
@@ -107,6 +108,8 @@ const HomePage = () => {
           <LearningJunction />
         </Wrapper>
       </section>
+
+      <Cookie />
       <Footer />
     </>
   );
