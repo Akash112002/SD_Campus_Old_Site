@@ -1,6 +1,6 @@
 {
   "name": "sdcampus-website",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -12,7 +12,9 @@
     "@testing-library/user-event": "^13.5.0",
     "aos": "^2.3.4",
     "axios": "^1.6.0",
+    "history": "^5.3.0",
     "react": "^18.2.0",
+    "react-cache-buster": "^0.1.8",
     "react-dom": "^18.2.0",
     "react-hot-toast": "^2.4.1",
     "react-icons": "^4.12.0",
@@ -29,7 +31,10 @@
   },
   "scripts": {
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "prod": "npm run generate-meta-tag && npx env-cmd -f .env react-scripts start",
+    "dev": "npm run generate-meta-tag && npx env-cmd -f .env.development react-scripts start",
+    "build": "react-scripts generate-meta-tag && react-scripts build",
+    "generate-meta-tag": "node ./node_modules/react-cache-buster/dist/generate-meta-tag.js",
     "deploy": "aws s3 sync build/ s3://sdcampus.com",
     "deploy-prod": "npm run build && npm run deploy",
     "test": "react-scripts test",

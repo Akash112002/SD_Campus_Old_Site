@@ -16,7 +16,7 @@ const CategoryPage = ({ title }) => {
   const { getAllTestSeries, testSeries, getCourses, courses, loading } =
     useContext(CoursesData);
   const location = useLocation()
-  console.log(location)
+  //console.log(location)
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')

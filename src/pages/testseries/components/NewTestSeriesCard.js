@@ -6,7 +6,7 @@ import { Typography } from '@mui/material'
 
 const NewTestSeriesCard = ({ key, size, item }) => {
 
-    console.log(key, size, item)
+    //console.log(key, size, item)
     return (
         <div className='new_testseries_card_parent' style={{ translate: `${size}px 0px`, transition: 'all 1s' }} onClick={() => window.open(`${item?.link}`, '_blank')}>
 

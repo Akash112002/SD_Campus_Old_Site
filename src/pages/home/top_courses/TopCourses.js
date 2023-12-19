@@ -108,7 +108,7 @@ const TopCourses = ({
         <div className="courses_and_materials">
           {courses?.data?.length > 0 ? (
             courses?.data?.map((item, index) => {
-              console.log(item)
+              // console.log(item)
               return <div
                 className="card"
                 key={index}

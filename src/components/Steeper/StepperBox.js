@@ -68,20 +68,28 @@ const StepperBox = ({ coupon, course }) => {
 
   })
 
-  const { initiatePayment } = useContext(CoursesData)
+  const {
+
+    verifyCouponResponse,
+    initiatePayment
+  } = useContext(CoursesData);
+
+
+  // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
     let amount = parseInt(course?.amount)
     // console.log(course?.amount)
     // const helper =
     const dataForGenerate = {
-      products: [{ productId: course?.id, quantity: 1 }],
+      // products: [{ productId: course?.id, quantity: 1 }],
+      batchId: course?.id,
       totalAmount: amount?.toFixed(2),
       // totalAmount: 1.1,
-      // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
-      couponId: null,
+      couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
+      // couponId: null,
       // couponId: "657697aab5400554eec28060",
       // addressId: addressId?.id,
-      addressId: "6569cc46fff983c866c97b25",
+      // addressId: "6569cc46fff983c866c97b25",
     };
 
 

@@ -16,11 +16,12 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { Toaster } from "react-hot-toast";
 const Signup = () => {
   const navigate = useNavigate();
   const { register } = useContext(CoursesData);
-
+  const location = useLocation()
   const [userDetails, setUserDetails] = useState({
     FullName: "",
     email: "",
@@ -43,7 +44,7 @@ const Signup = () => {
   };
 
   const handleSubmit = () => {
-    register(userDetails);
+    register(userDetails, location?.state?.from);
   };
 
 
@@ -57,11 +58,12 @@ const Signup = () => {
           style={{ objectFit: "cover", height: "100%", width: "100%" }}
         />
       </div>
+      <Toaster />
       <div className="login_right">
-        <Typography className="login_right_title">Welcome Signup</Typography>
+        <Typography className="login_right_title">Create an Account</Typography>
         <div className="login_right_input_container">
           <FormControl variant="outlined">
-            <InputLabel>Full Name</InputLabel>
+            <InputLabel>Name</InputLabel>
             <OutlinedInput
               className="input_email"
               // id="outlined-adornment-password"
@@ -110,14 +112,14 @@ const Signup = () => {
           </FormControl>
           <FormControl variant="outlined">
             <InputLabel htmlFor="outlined-adornment-password">
-              Mobile Number
+              Phone
             </InputLabel>
             <OutlinedInput
               className="input_email"
               id="outlined-adornment-password"
               name="mobileNumber"
               onChange={(e) => handleChange(e)}
-              type="number"
+              type="text"
               endAdornment={
                 <InputAdornment position="end">
                   <IconButton
@@ -178,7 +180,11 @@ const Signup = () => {
           <p>
             I have an account.&nbsp;
             <span
-              onClick={() => navigate("/login")}
+              onClick={() => navigate("/login", {
+                state: {
+                  from: 'register'
+                }
+              })}
               style={{ cursor: "pointer" }}
             >
               Login{" "}
