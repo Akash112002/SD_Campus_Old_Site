@@ -1,23 +1,10 @@
 import React, { useContext, useEffect } from "react";
 import "./PopularExam.css";
-import exams from "../../../assets/exams.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
+import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const PopularExams = ({ title }) => {
-  const popular_exams = [
-    {
-      exam_name: "Delhi Police Constable2023 Mock Test",
-      tests: "216 Total Tests",
-      chapter_test: "107 Chapter Test",
-      sectional_test: "40 Sectional Test",
-      full_test: "45 Full Test",
-      more_test: "+24 more tests",
-      img: exams,
-      language: "Hindi / English",
-    },
-  ];
-
   const { getAllTestSeries, testSeries } = useContext(CoursesData);
   useEffect(() => {
     getAllTestSeries();
@@ -26,9 +13,12 @@ const PopularExams = ({ title }) => {
   return (
     <>
       <div className="popular_exams_wrapper" data-aos="fade-right">
-        <h1>Popular {title ? title : "Exams"}</h1>
-        <div className="popular_exam_box">
-          {/* {popular_exams.map((item, index) => ( */}
+        <div className="popular_upper_part">
+          <h1>Popular {title ? title : "Exams"}</h1>
+          <p>View All</p>
+        </div>
+
+        {/* <div className="popular_exam_box">
           {testSeries?.data.length > 0 ? (
             testSeries?.data?.map((item, index) => (
               <div
@@ -53,9 +43,6 @@ const PopularExams = ({ title }) => {
                       ? "English"
                       : "Hindi"}
                   </p>
-                  {/* <p>40 Sectional Test</p>
-                  <p>45 Full Test</p> */}
-                  {/* <p className="more_test"></p> */}
                 </div>
                 <p
                   className="language"
@@ -68,7 +55,11 @@ const PopularExams = ({ title }) => {
           ) : (
             <NotFound />
           )}
-        </div>
+        </div> */}
+
+        {/* New exams design  */}
+        <Course_Exam_Box />
+
         {title !== "Test Series" && (
           <button
             className="explore_exam"

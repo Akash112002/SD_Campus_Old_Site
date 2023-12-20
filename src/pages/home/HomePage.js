@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./HomePage.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import Explore from "./explore/Explore";
+import Explore from "./discover/Discover";
 import TopCourses from "./top_courses/TopCourses";
 import Banner from "./banner/Banner";
 import TopEducators from "./topEducators/TopEducators";
