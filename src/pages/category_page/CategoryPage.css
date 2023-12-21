@@ -38,7 +38,7 @@
   margin-bottom: 1rem;
 }
 
-.category_upper > p {
+.category_upper > a > p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;
@@ -47,6 +47,10 @@
 .new_courses_container {
   margin-top: 1rem;
   margin-bottom: 1rem;
+}
+
+.new_courses_for_you {
+  margin-top: 3rem;
 }
 
 .mock_test_box_container {
@@ -67,7 +71,7 @@
   align-items: center;
 }
 
-.top_educators_yt_upper > p {
+.top_educators_yt_upper > a > p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;

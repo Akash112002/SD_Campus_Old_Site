@@ -98,7 +98,9 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                <p>View All</p>
+                <NavLink to="./view-all">
+                  <p>View All</p>
+                </NavLink>
               </div>
 
               {/* <div className="courses_and_materials">
@@ -173,7 +175,9 @@ const CategoryPage = ({ title }) => {
                     Best Mock Test{" "}
                     <span className="primary_color">For You</span>
                   </h2>
-                  <p>View All</p>
+                  <NavLink to="./view-all">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
@@ -239,7 +243,9 @@ const CategoryPage = ({ title }) => {
                     India's top <span className="primary_color">educators</span>{" "}
                     to learn from
                   </h1>
-                  <p>View All</p>
+                  <NavLink to="./view-all">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
 
                 <div className="top_educators_yt_container">

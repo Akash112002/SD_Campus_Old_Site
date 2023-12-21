@@ -34,13 +34,14 @@ import Exams from "./pages/exams/Exams";
 import ExamsDetails from "./pages/exams_details/ExamsDetails";
 import OrderFailed from "./pages/payment/OrderFailed";
 import OrderSuccess from "./pages/payment/OrderSuccess";
+import ViewAll from "./pages/view_all/ViewAll";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
 
   useEffect(() => {
-    Aos.init({ duration: 1000 });
+    Aos.init({ duration: 1000, once: true });
   }, []);
 
   // console.log(process.env);
@@ -99,6 +100,7 @@ const App = () => {
 
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
+          <Route path="/:slug/view-all" element={<ViewAll />} />
         </Routes>
       </div>
     </>
