@@ -95,7 +95,7 @@ const TopCourses = ({
         </div>
         {/* <NavLink to="/courses_details"> */}
 
-        <div className="courses_and_materials">
+        {/* <div className="courses_and_materials">
           {courses?.data?.length > 0 ? (
             courses?.data?.map((item, index) => {
               // console.log(item)
@@ -155,7 +155,7 @@ const TopCourses = ({
           ) : (
             <NotFound title={"Courses"} />
           )}
-        </div>
+        </div> */}
 
         {/* New card design  */}
 
