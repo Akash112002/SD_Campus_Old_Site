@@ -120,6 +120,23 @@
   cursor: pointer;
 }
 
+.popular_upper_part {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.popular_upper_part > p {
+  color: var(--secondaryColor);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.popular_upper_part > h1 {
+  font-weight: 600;
+  font-size: 1.7rem;
+}
+
 @media (max-width: 820px) {
   .popular_exam_box {
     overflow-x: auto;

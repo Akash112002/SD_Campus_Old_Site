@@ -1,13 +1,12 @@
 import React from "react";
+import "./NestedDropdown.css";
 import ListSubheader from "@mui/material/ListSubheader";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
-import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import Collapse from "@mui/material/Collapse";
 import ExpandLess from "@mui/icons-material/ExpandLess";
 import ExpandMore from "@mui/icons-material/ExpandMore";
-import StarBorder from "@mui/icons-material/StarBorder";
 import { MdOutlineArrowDropDown } from "react-icons/md";
 
 const Dropdown_Job_Menu = () => {
@@ -66,7 +65,11 @@ const Dropdown_Job_Menu = () => {
           }
         >
           <Collapse in={openJobs} timeout="auto" unmountOnExit>
-            <ListItemButton onClick={handleClick}>
+            <ListItemButton
+              onClick={handleClick}
+              style={{ width: "1000%" }}
+              className="list-item-button"
+            >
               <ListItemText primary="Govt. Exams" />
               {open ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
@@ -86,7 +89,7 @@ const Dropdown_Job_Menu = () => {
                 </ListItemButton>
               </List>
             </Collapse>
-            <ListItemButton onClick={handleClick1}>
+            <ListItemButton onClick={handleClick1} className="list-item-button">
               <ListItemText primary="Entrance Exams" />
               {open1 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
@@ -103,7 +106,7 @@ const Dropdown_Job_Menu = () => {
                 </ListItemButton>
               </List>
             </Collapse>
-            <ListItemButton onClick={handleClick2}>
+            <ListItemButton onClick={handleClick2} className="list-item-button">
               <ListItemText primary="School" />
               {open2 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>
@@ -117,7 +120,7 @@ const Dropdown_Job_Menu = () => {
                 </ListItemButton>
               </List>
             </Collapse>
-            <ListItemButton onClick={handleClick3}>
+            <ListItemButton onClick={handleClick3} className="list-item-button">
               <ListItemText primary="Other Exams" />
               {open3 ? <ExpandLess /> : <ExpandMore />}
             </ListItemButton>

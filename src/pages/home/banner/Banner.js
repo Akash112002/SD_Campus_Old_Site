@@ -26,9 +26,17 @@ const Banner = ({ banner }) => {
           {banner?.map((item, index) => {
             return (
               <div className="banner" key={index}>
-                {item.link === 'batch' ? <a href={'courses_details/' + item.linkWith}> <img src={item?.url} alt={item?.title} /></a> : <a href="#"> <img src={item?.url} alt={item?.title} /></a>}
-
-
+                {item.link === "batch" ? (
+                  <a href={"courses_details/" + item.linkWith}>
+                    {" "}
+                    <img src={item?.url} alt={item?.title} />
+                  </a>
+                ) : (
+                  <a href="#">
+                    {" "}
+                    <img src={item?.url} alt={item?.title} />
+                  </a>
+                )}
               </div>
             );
           })}

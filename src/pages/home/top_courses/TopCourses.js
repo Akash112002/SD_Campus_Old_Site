@@ -1,10 +1,10 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./TopCourses.css";
-import poster from "../../../assets/poster1.png";
 import { LuRadio } from "react-icons/lu";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
+import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const TopCourses = ({
   courses,
@@ -13,26 +13,9 @@ const TopCourses = ({
   setSelectedCategory,
   setClicked,
   clicked,
-  from
+  from,
 }) => {
   // console.log(courses)
-
-  const top_courses_names = [
-    {
-      title: "SSC Super Pack",
-    },
-  ];
-
-  const top_courses = [
-    {
-      course_name: "SSC Foundation Mastery",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-      path: "/courses_details",
-    },
-  ];
 
   const navigate = useNavigate();
   const { getCourses } = useContext(CoursesData);
@@ -52,26 +35,32 @@ const TopCourses = ({
         </h1>
 
         <div className="courses_names">
-          {from !== 'courses' && <p
-            // key={index}
-            style={{
-              background:
-                clicked == 'All'
-                  ? "#9603f2"
-                  : selectedCategory == "All"
+          {from !== "courses" && (
+            <p
+              // key={index}
+              style={{
+                background:
+                  clicked == "All"
+                    ? "#9603f2"
+                    : selectedCategory == "All"
                     ? "#9603f2"
                     : "white",
-              color:
-                clicked == 'All' ? "white" : selectedCategory == "All" ? "white" : "black",
-            }}
-            onClick={() => {
-              handleCategoryChange('');
-              setClicked('All');
-              setSelectedCategory("");
-            }}
-          >
-            All
-          </p>}
+                color:
+                  clicked == "All"
+                    ? "white"
+                    : selectedCategory == "All"
+                    ? "white"
+                    : "black",
+              }}
+              onClick={() => {
+                handleCategoryChange("");
+                setClicked("All");
+                setSelectedCategory("");
+              }}
+            >
+              All
+            </p>
+          )}
           {category?.map((item, index) => {
             // console.log(item?.name == selectedCategory)
             let check = false;
@@ -88,8 +77,8 @@ const TopCourses = ({
                     clicked == item?.id
                       ? "#9603f2"
                       : check
-                        ? "#9603f2"
-                        : "white",
+                      ? "#9603f2"
+                      : "white",
                   color:
                     clicked == item?.id ? "white" : check ? "white" : "black",
                 }}
@@ -105,57 +94,80 @@ const TopCourses = ({
           })}
         </div>
         {/* <NavLink to="/courses_details"> */}
+
         <div className="courses_and_materials">
           {courses?.data?.length > 0 ? (
             courses?.data?.map((item, index) => {
               // console.log(item)
-              return <div
-                className="card"
-                key={index}
-                onClick={() => navigate(`/${item?.category?.slug !== '' ? item?.category?.slug : 'category'}/${item?.batchSlug !== '' ? item?.batchSlug : 'batch-name'}`, {
-                  state: {
-                    id: item?.id
+              return (
+                <div
+                  className="card"
+                  key={index}
+                  onClick={() =>
+                    navigate(
+                      `/${
+                        item?.category?.slug !== ""
+                          ? item?.category?.slug
+                          : "category"
+                      }/${
+                        item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
+                      }`,
+                      {
+                        state: {
+                          id: item?.id,
+                        },
+                      }
+                    )
                   }
-                })}
-              >
-                <span>
-                  <LuRadio /> LIVE CLASS
-                </span>
-                <div className="poster">
-                  <img
-                    src={item.banner}
-                    alt="poster"
-                    style={{
-                      objectFit: "cover",
-                      width: "200px",
-                      height: "120px",
-                      borderRadius: "8px",
-                    }}
-                  />
-                </div>
-                <div className="description">
-                  <h1>
-                    {item.batchName?.slice(0, 18)}
-                    {item.batchName?.length > 18 ? "..." : ""}
-                  </h1>
-                  <p> Live Classes </p>
-                  <p>
-                    {item.language == "enhi"
-                      ? "English & Hindi"
-                      : item?.language == "en"
+                >
+                  <span>
+                    <LuRadio /> LIVE CLASS
+                  </span>
+                  <div className="poster">
+                    <img
+                      src={item.banner}
+                      alt="poster"
+                      style={{
+                        objectFit: "cover",
+                        width: "200px",
+                        height: "120px",
+                        borderRadius: "8px",
+                      }}
+                    />
+                  </div>
+                  <div className="description">
+                    <h1>
+                      {item.batchName?.slice(0, 18)}
+                      {item.batchName?.length > 18 ? "..." : ""}
+                    </h1>
+                    <p> Live Classes </p>
+                    <p>
+                      {item.language == "enhi"
+                        ? "English & Hindi"
+                        : item?.language == "en"
                         ? "English"
                         : "Hindi"}
-                  </p>
+                    </p>
+                  </div>
                 </div>
-              </div>
+              );
             })
           ) : (
             <NotFound title={"Courses"} />
           )}
         </div>
-        {/* </NavLink > */}
-        {/* <button className="explore_course_btn">Explore Courses</button> */}
-      </div >
+
+        {/* New card design  */}
+
+        <Course_Exam_Box />
+
+        <button
+          className="explore_exam"
+          onClick={() => window.open("/", "_blank")}
+        >
+          Explore More
+        </button>
+      </div>
     </>
   );
 };

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import "./Explore.css";
+import "./Discover.css";
 import "slick-carousel/slick/slick.css";
 import common from "../../../assets/common.png";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
@@ -9,14 +9,6 @@ import { NavLink, useNavigate } from "react-router-dom";
 const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
-
-  const explore_courses = [
-    {
-      title: "SSC",
-      img: common,
-      alt: "SSC",
-    },
-  ];
 
   // console.log(count)
   const handleClick = (to) => {
@@ -39,7 +31,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
       >
         <div className="explore_heading_arrow_box">
           <p className="explore_heading">
-            Explore <span className="primary_color">Learning</span>
+            Discover <span className="primary_color">Learning</span>
           </p>
           <div>
             <KeyboardArrowLeftIcon
@@ -61,13 +53,18 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
             <div className="explore_courses_container">
               {category?.map((item, index) => (
                 <>
-                  <div onClick={() => {
-                    navigate(`/${item?.slug !== '' ? item?.slug : 'category'}`, {
-                      state: {
-                        name: item?.name
-                      }
-                    })
-                  }}>
+                  <div
+                    onClick={() => {
+                      navigate(
+                        `/${item?.slug !== "" ? item?.slug : "category"}`,
+                        {
+                          state: {
+                            name: item?.name,
+                          },
+                        }
+                      );
+                    }}
+                  >
                     <div
                       className="explore_box"
                       key={index}
