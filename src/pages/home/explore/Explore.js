@@ -29,6 +29,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
     }
   };
   const navigate = useNavigate()
+
   return (
     <>
       <div

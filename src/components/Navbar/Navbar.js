@@ -54,6 +54,7 @@ const Navbar = () => {
       title: "Store",
       path: token
         ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
         : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
@@ -165,6 +166,7 @@ const Navbar = () => {
             to={
               token
                 ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
                 : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
@@ -217,7 +219,7 @@ const Navbar = () => {
             </Popover>
           </div>
         </div>
-      </nav>
+      </nav >
     </>
   );
 };
