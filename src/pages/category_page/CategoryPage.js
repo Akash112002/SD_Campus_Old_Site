@@ -55,6 +55,7 @@ const CategoryPage = ({ title }) => {
     getAllTestSeries(location?.state?.name);
   }, [location?.state?.name]);
 
+  console.log(courses)
   return (
     <>
       <Navbar />
@@ -80,7 +81,7 @@ const CategoryPage = ({ title }) => {
           <Wrapper>
             <div className="category_upper_part">
               <p>
-                Home {">"} <span className="primary_color">Teaching Exam</span>
+                Home {">"} <span className="primary_color">{location?.state?.name}</span>
               </p>
 
               <div className="search_sort">
@@ -165,7 +166,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box />
+                <Course_Exam_Box courses={courses} />
               </div>
 
               <div className="mock_test_cointainer" data-aos="fade-right">
@@ -181,7 +182,7 @@ const CategoryPage = ({ title }) => {
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
-                  <Course_Exam_Box />
+                  <Course_Exam_Box courses={testSeries} />
                 </div>
               </div>
 

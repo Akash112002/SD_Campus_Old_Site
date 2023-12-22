@@ -5,7 +5,7 @@ import poster2 from "../../assets/courses/poster2.png";
 import { IoCalendarOutline } from "react-icons/io5";
 import { IoMdStarOutline } from "react-icons/io";
 
-const Course_Exam_Box = () => {
+const Course_Exam_Box = ({ courses }) => {
   const quality_courses = [
     {
       img: poster1,
@@ -53,11 +53,12 @@ const Course_Exam_Box = () => {
   return (
     <>
       <div className="quality_courses">
-        {quality_courses.map((item, index) => (
+        {/* {quality_courses.map((item, index) => ( */}
+        {courses?.data?.map((item, index) => (
           <div className="quality_course_box" key={index}>
-            <img src={item.img} alt="posterImg" />
+            <img src={item.banner} alt="posterImg" />
             <div className="course_box_description">
-              <h1>{item.title}</h1>
+              <h1>{item?.batchName ? item?.batchName : item?.name}</h1>
               <p>
                 <span
                   style={{
@@ -71,11 +72,11 @@ const Course_Exam_Box = () => {
                   <span>
                     Start on{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      {item.start_date}
+                      {item?.startingDate}
                     </span>{" "}
                     | End on{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      {item.end_date}
+                      {item?.endingDate}
                     </span>
                   </span>
                 </span>{" "}
@@ -89,12 +90,19 @@ const Course_Exam_Box = () => {
               </p>
               <p className="price_discount">
                 <p className="course_price">
-                  ₹ {item.sell_price}{" "}
+                  ₹ 1200
+                  {/* {item.sell_price}{" "} */}
                   <span>
-                    <del>{item.real_price}</del>
+                    <del>  ₹ 1000
+
+                      {/* {item.real_price} */}
+                    </del>
                   </span>
                 </p>
-                <p className="course_discount">({item.discount})</p>
+                <p className="course_discount">
+                  {/* ({item.discount}) */}
+                  ₹ 200
+                </p>
               </p>
             </div>
             <div className="courses_btns">
