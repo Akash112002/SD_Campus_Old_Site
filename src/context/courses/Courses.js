@@ -289,7 +289,13 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const getallYoutube = async () => {
+    const getallYoutube = async (categoryId) => {
+        let category = null
+        if (categoryId) {
+            category = categoryId
+        }
+        else { category = '' }
+        console.log("LINE292", categoryId)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -300,11 +306,17 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getallYoutube`,
-                config
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getallYoutube?category=${category}`,
+                config, {
+
+            }
             )
             .then((res) => {
-                setYoutube(res?.data);
+                if (res?.data?.data?.length == 0 && categoryId) { getallYoutube() }
+                else {
+                    setYoutube(res?.data);
+
+                }
             })
             .catch((e) => console.log(e));
     };
@@ -346,7 +358,13 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const getBanner = async () => {
+    const getBanner = async (categoryId) => {
+        let category = null
+        if (categoryId) {
+            category = categoryId
+        } else {
+            category = ''
+        }
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -357,11 +375,16 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
-                config
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner?category=${category}`,
+
+                config, {
+
+            }
             )
             .then((res) => {
-                setBanner(res?.data);
+                if (res?.data?.data?.length == 0 && categoryId) { getBanner() }
+                else { setBanner(res?.data) }
+
             })
             .catch((e) => console.log(e));
     };

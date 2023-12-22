@@ -1,13 +1,39 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Cookle.css";
 import Wrapper from "../Wrapper/Wrapper";
 import { MdOutlineCookie } from "react-icons/md";
-
+import Cookies from "js-cookie";
 
 const Cookie = () => {
+  const [isCookieSet, setCookie] = useState(Cookies.get("cookieConsent"));
+  const [cookiePermission, setCookiePermission] = useState(Cookies.get("permission"));
+
+  const [show, setShow] = useState(false);
+
+  const handleAcceptCookies = () => {
+    Cookies.set("cookieConsent", true);
+    Cookies.set('permission', true)
+    setCookie(true);
+    setCookiePermission(true)
+    setShow(true);
+  };
+
+  // Function to handle rejecting cookies
+  const handleRejectCookies = () => {
+    Cookies.remove("cookieConsent");
+    Cookies.set('permission', true)
+    setCookiePermission(true)
+    setCookie(false);
+    setShow(true);
+  };
   return (
     <>
-      <div className="cookie_wrapper">
+      <div
+        className="cookie_wrapper"
+        style={{
+          display: cookiePermission ? "none" : '',
+        }}
+      >
         <Wrapper>
           <div className="cookie_container">
             <MdOutlineCookie size={20} className="cookie_icon" />
@@ -17,8 +43,8 @@ const Cookie = () => {
             </p>
 
             <div className="cookie_btn">
-              <button>Accept</button>
-              <button>Reject</button>
+              <button onClick={handleAcceptCookies}>Accept</button>
+              <button onClick={handleRejectCookies}>Reject</button>
             </div>
           </div>
         </Wrapper>{" "}

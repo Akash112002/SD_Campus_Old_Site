@@ -9,9 +9,13 @@ import { CircularProgress, Stack } from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
+import { useLocation, useNavigate } from "react-router-dom";
 
 const ViewAll = () => {
   const { loading } = useContext(CoursesData);
+  const location = useLocation()
+  const navigate = useNavigate()
+  // console.log(location)
   return (
     <>
       <Navbar />
@@ -37,8 +41,12 @@ const ViewAll = () => {
           <Wrapper>
             <div className="category_upper_part">
               <p>
-                Home {">"} Teaching Exam {" >"}{" "}
-                <span className="primary_color">New Courses for You</span>
+                <span  >Home  </span>{">"}<span style={{ cursor: 'pointer' }} onClick={() => navigate(`/${location?.state?.slug}`, {
+                  state: {
+                    name: location?.state?.name
+                  }
+                })}>{location?.state?.name}</span> {" >"}{" "}
+                <span className="primary_color" >New {location?.state?.from == 'test' ? "Test Series" : 'Courses'}  for You</span>
               </p>
 
               <div className="search_sort">
@@ -54,16 +62,16 @@ const ViewAll = () => {
               <div className="category_upper">
                 {" "}
                 <h2>
-                  New Courses <span className="primary_color">For You</span>
+                  New {location?.state?.from == 'test' ? "Test Series" : 'Courses'}  <span className="primary_color">For You</span>
                 </h2>
                 <p>View All</p>
               </div>
 
               <div className="new_courses_container">
-                <Course_Exam_Box />
-                <Course_Exam_Box />
-                <Course_Exam_Box />
-                <Course_Exam_Box />
+                <Course_Exam_Box courses={location?.state?.data} slug={location?.state?.slug} />
+                {/* <Course_Exam_Box /> */}
+                {/* <Course_Exam_Box /> */}
+                {/* <Course_Exam_Box /> */}
               </div>
 
               <div>

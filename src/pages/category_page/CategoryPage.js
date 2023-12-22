@@ -8,13 +8,42 @@ import { CoursesData } from "../../context/courses/Courses";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "../courses/asked_Ques/Faq";
 import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
-import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
 import { CircularProgress, Stack } from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
+import "../home/banner/Banner.css";
+import "slick-carousel/slick/slick.css";
+import Slider from "react-slick";
+import { FaAngleRight } from "react-icons/fa6";
+import { FaAngleLeft } from "react-icons/fa6";
+import { Link } from "react-router-dom";
+
+
+const CustomPrevArrow = (props) => {
+  return (
+    <div className="custom-prev-arrow" onClick={props.onClick}>
+      {/* Your custom left arrow icon or content */}
+      <span className="left_arrow">
+        <FaAngleLeft />
+      </span>
+    </div>
+  );
+};
+
+const CustomNextArrow = (props) => {
+  return (
+    <div className="custom-next-arrow" onClick={props.onClick}>
+      {/* Your custom right arrow icon or content */}
+      <span className="right_arrow">
+        <FaAngleRight />
+      </span>
+    </div>
+  );
+};
 
 const CategoryPage = ({ title }) => {
   const top_educators_videos = [
@@ -44,18 +73,33 @@ const CategoryPage = ({ title }) => {
     },
   ];
 
-  const { getAllTestSeries, testSeries, getCourses, courses, loading } =
+  const { getAllTestSeries, testSeries, getCourses, courses, loading, getBanner, getallYoutube, banner, youtube } =
     useContext(CoursesData);
   const location = useLocation();
-  //console.log(location)
+  // console.log(location)
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')
     getCourses(location?.state?.name);
     getAllTestSeries(location?.state?.name);
+    getBanner(location?.state?.id)
+    getallYoutube(location?.state?.id)
   }, [location?.state?.name]);
 
-  console.log(courses)
+  const { slug } = useParams()
+  // console.log(courses)
+
+  const settings = {
+    infinite: true,
+    autoplay: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    // arrows: true,
+    prevArrow: <CustomPrevArrow />,
+    nextArrow: <CustomNextArrow />,
+  };
+
   return (
     <>
       <Navbar />
@@ -75,13 +119,35 @@ const CategoryPage = ({ title }) => {
         <div className="railway_wrapper">
           <div className="category_banner">
             {" "}
-            <img src={poster1} alt="banner" />
+            {/* <img src={poster1} alt="banner" /> */}
+
+            <div>
+              <Slider {...settings}>
+                {banner?.data?.map((item, index) => {
+                  return (
+                    <div className="banner" key={index}>
+                      {item.link === "batch" ? (
+                        <a href={"courses_details/" + item.linkWith}>
+                          {" "}
+                          <img src={item?.url} alt={item?.title} />
+                        </a>
+                      ) : (
+                        <a href="#">
+                          {" "}
+                          <img src={item?.url} alt={item?.title} />
+                        </a>
+                      )}
+                    </div>
+                  );
+                })}
+              </Slider>
+            </div>
           </div>
 
           <Wrapper>
             <div className="category_upper_part">
               <p>
-                Home {">"} <span className="primary_color">{location?.state?.name}</span>
+                <span sx={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"} <span className="primary_color" >{location?.state?.name}</span>
               </p>
 
               <div className="search_sort">
@@ -99,9 +165,16 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                <NavLink to="./view-all">
+                <div to="./view-all" onClick={() => {
+                  navigate('./view-all', {
+                    state: {
+                      data: courses, slug: slug
+                      , name: location?.state?.name, from: 'course'
+                    }
+                  })
+                }}>
                   <p>View All</p>
-                </NavLink>
+                </div>
               </div>
 
               {/* <div className="courses_and_materials">
@@ -166,7 +239,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={courses} />
+                <Course_Exam_Box courses={courses} slug={slug} />
               </div>
 
               <div className="mock_test_cointainer" data-aos="fade-right">
@@ -176,13 +249,21 @@ const CategoryPage = ({ title }) => {
                     Best Mock Test{" "}
                     <span className="primary_color">For You</span>
                   </h2>
-                  <NavLink to="./view-all">
+                  <div onClick={() => {
+                    navigate('./view-all', {
+                      state: {
+                        data: testSeries, slug: slug
+                        , name: location?.state?.name,
+                        from: 'test'
+                      }
+                    })
+                  }}>
                     <p>View All</p>
-                  </NavLink>
+                  </div>
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
-                  <Course_Exam_Box courses={testSeries} />
+                  <Course_Exam_Box courses={testSeries} slug={slug} />
                 </div>
               </div>
 
@@ -250,11 +331,21 @@ const CategoryPage = ({ title }) => {
                 </div>
 
                 <div className="top_educators_yt_container">
-                  {top_educators_videos.map((item, index) => (
+                  {youtube?.data?.map((item, index) => (
                     <div className="yt_box" key={index}>
-                      <img src={item.img} alt="ytPoster" />
+                      {/* <img src={item.img} alt="ytPoster" /> */}
+                      <div className="frame_cont">
+                        <video
+                          id="frame"
+                          src={item?.video_url}
+                          title="YouTube video player"
+                          frameborder="0"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                          allowfullscreen
+                        ></video>
+                      </div>
                       <div className="yt_description">
-                        <h1>{item.title}</h1>
+                        <h1>{item?.title}</h1>
                         <p>
                           By:{" "}
                           <span className="primary_color">{item.owner}</span>

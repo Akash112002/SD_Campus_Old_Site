@@ -4,8 +4,10 @@ import poster1 from "../../assets/courses/poster1.png";
 import poster2 from "../../assets/courses/poster2.png";
 import { IoCalendarOutline } from "react-icons/io5";
 import { IoMdStarOutline } from "react-icons/io";
+import NotFound from "../NotFound/NotFound";
+import { useNavigate } from "react-router-dom";
 
-const Course_Exam_Box = ({ courses }) => {
+const Course_Exam_Box = ({ courses, slug }) => {
   const quality_courses = [
     {
       img: poster1,
@@ -50,13 +52,15 @@ const Course_Exam_Box = ({ courses }) => {
     },
   ];
 
+  const navigate = useNavigate()
+  // console.log(slug)
   return (
     <>
       <div className="quality_courses">
         {/* {quality_courses.map((item, index) => ( */}
-        {courses?.data?.map((item, index) => (
+        {courses?.data?.length !== 0 ? courses?.data?.slice(0, 4)?.map((item, index) => (
           <div className="quality_course_box" key={index}>
-            <img src={item.banner} alt="posterImg" />
+            <img src={item.banner} alt="posterImg" height={180} width={400} />
             <div className="course_box_description">
               <h1>{item?.batchName ? item?.batchName : item?.name}</h1>
               <p>
@@ -90,27 +94,46 @@ const Course_Exam_Box = ({ courses }) => {
               </p>
               <p className="price_discount">
                 <p className="course_price">
-                  ₹ 1200
-                  {/* {item.sell_price}{" "} */}
-                  <span>
-                    <del>  ₹ 1000
 
-                      {/* {item.real_price} */}
+                  ₹  {item.salePrice}{" "}
+                  <span>
+                    <del>
+                      {/* ₹ 1000 */}
+
+                      ₹    {item.realPrice}
                     </del>
                   </span>
                 </p>
                 <p className="course_discount">
                   {/* ({item.discount}) */}
-                  ₹ 200
+                  ₹{(item?.realPrice - (item?.realPrice * item?.salePrice / 100))}
                 </p>
               </p>
             </div>
             <div className="courses_btns">
-              <button className="explore_now">Explore Now</button>
+              <button className="explore_now"
+                onClick={() =>
+                  navigate(
+                    `/${item?.category?.slug !== ""
+                      ? item?.category?.slug
+                      : "category"
+                    }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
+                    }`,
+                    {
+                      state: {
+                        id: item?.id,
+                      },
+                    }
+                  )
+                }
+              // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
+              >Explore Now</button>
               <button className="buy_now">Buy Now</button>
             </div>
           </div>
-        ))}
+        )) : (
+          <NotFound title={"New Courses"} />
+        )}
       </div>
     </>
   );

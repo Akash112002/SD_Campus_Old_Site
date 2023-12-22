@@ -60,6 +60,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
                         {
                           state: {
                             name: item?.name,
+                            id: item?.id
                           },
                         }
                       );

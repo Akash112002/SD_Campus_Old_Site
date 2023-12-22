@@ -32,7 +32,7 @@ const CourseDetails = () => {
     getLecturesByBatchId(location?.state?.id);
   }, []);
 
-  // console.log(course)
+  console.log(location)
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
