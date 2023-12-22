@@ -3,49 +3,68 @@ import "./Contact.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import Wrapper from "../../components/Wrapper/Wrapper";
+import poster1 from "../../assets/contactPoster.png";
+import map from "../../assets/map.png";
+import BookCounselling from "../course_details/book_counselling/BookCounselling";
+import Faq from "../courses/asked_Ques/Faq";
+import icon1 from "../../assets/icon1.png";
+import icon2 from "../../assets/icon2.png";
 
 const ContactUs = () => {
   return (
     <>
       <Navbar />
-      <div className="contant_us">
+      <div className="contact_us">
+        <img src={poster1} alt="contactBanner" className="contactBanner" />
         <Wrapper>
-          {" "}
           <div className="contact_us_wrapper">
-            <div className="contact_us_header">
-              <h1>CONTACT US</h1>
-              <p>
-                This is the official page of SD Campus, where you can share all
-                your queries, feedback, complaints, or any concern you may have
-                about our centers, courses, and programs.
-              </p>
+            <img src={map} alt="map" />
 
-              <p>
-                SD Campus, India's leading student-oriented Edtech organization,
-                is here to help all the students to solve their grievances.the
-                place where unshakeable dedication and academic achievement
-                collide! Founded with the goal of revolutionising the
-                educational experience, we are proud of our outstanding faculty
-                and innovative approach to content that equips students to
-                succeed in any exam. We're here to help you. We aim to solve all
-                the queries within 7 days. You can call on Physics Wallah's
-                official Contact No.
-                <b>+91 7428394519</b>, 24 x 7. If the phone is busy, we're
-                resolving someone else's queries. We request you to contact us
-                again after 15 minutes so that we can address your query or
-                concern you may have regarding lectures or course material. You
-                may notify us in the "contact us" section only. Your suggestions
-                will help us improve and give you and all the children a bright
-                future.
-              </p>
-              <p>
-                In Case of any grievance, don't hesitate to get in touch with us
-                on Physics Wallah's official contact number <b>7428394519</b>.
-                Or you can write to us at <b>contact@sdempire.co.in</b> .
-              </p>
+            <div className="contact_detail">
+              <div className="contact_detail_left">
+                <div className="contact_detail_title">
+                  <div className="detail_logo">
+                    {" "}
+                    <img src={icon1} alt="detailLogo" />
+                  </div>
+
+                  <p>Mail & Website</p>
+                </div>
+                <div className="left_contact_detail">
+                  <p>
+                    <span className="primary_color">Email:-</span>Email:-
+                    contact@sdempire.co.in
+                  </p>
+                  <p>
+                    <span className="primary_color">Phone No:-</span> 7428394519
+                  </p>
+                  <p>
+                    <span className="primary_color">Website:-</span>{" "}
+                    www.sdcampus.com
+                  </p>
+                </div>
+              </div>
+              <div className="contact_detail_right">
+                <div className="contact_detail_title">
+                  <div className="location_logo">
+                    <img src={icon2} alt="detailLogo" />
+                  </div>
+
+                  <p>Address</p>
+                </div>
+                <p>
+                  640/A, Kamla Quarter Near Santosh Hospital,Bhatiya Mod, Grand
+                  Trunk Rd, Ghaziabad, Uttar Pradesh 201001
+                </p>
+              </div>
+            </div>
+            <div>
+              <BookCounselling />
             </div>
 
-            <span style={{ border: "2px solid grey", width: "100%" }}></span>
+            <div className="contact_faq">
+              <Faq />
+            </div>
           </div>
         </Wrapper>
       </div>

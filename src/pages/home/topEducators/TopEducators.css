@@ -9,7 +9,7 @@
   position: relative; */
 }
 
-.top_educators_wrapper>h1 {
+.top_educators_wrapper > h1 {
   margin-top: 3rem;
   font-size: 1.8rem;
   font-weight: 600;
@@ -23,7 +23,7 @@
   gap: 4rem;
 }
 
-.keys>p {
+.keys > p {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -62,9 +62,8 @@
   background: transparent;
 }
 
-.educators>.educator_profile {
+.educators > .educator_profile {
   height: 280px;
-  width: 240px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -75,9 +74,11 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  background-image: linear-gradient(to bottom,
-      rgba(150, 3, 242, 0.86),
-      rgba(255, 255, 255, 0));
+  background-image: linear-gradient(
+    to bottom,
+    rgba(150, 3, 242, 0.86),
+    rgba(255, 255, 255, 0)
+  );
 }
 
 .details {
@@ -110,7 +111,7 @@
     gap: 3rem;
   }
 
-  .keys>p {
+  .keys > p {
     font-size: 14px;
   }
 }
@@ -120,13 +121,13 @@
     gap: 2rem;
   }
 
-  .keys>p {
+  .keys > p {
     font-size: 12px;
   }
 }
 
 @media (max-width: 550px) {
-  .top_educators_wrapper>h1 {
+  .top_educators_wrapper > h1 {
     text-align: center;
     font-size: 1.3rem;
   }
@@ -138,13 +139,7 @@
     align-items: flex-start;
   }
 
-  .educator_profile {
-    height: 230px;
-    width: 200px;
-    padding: 12px 30px;
-  }
-
-  .educator_profile>img {
+  .educator_profile > img {
     width: 5.5rem;
   }
 
