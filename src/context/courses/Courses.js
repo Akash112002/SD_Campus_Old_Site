@@ -474,6 +474,8 @@ export const CoursesDataContext = ({ children }) => {
                                 }
                             }
                         } else if (res?.data?.msg == "You are not our user") {
+                            console.log('comin')
+
                             toast.error("Invalid Id Or Password");
                         }
                     } else {
@@ -482,7 +484,7 @@ export const CoursesDataContext = ({ children }) => {
                 }
                 // setBanner(res?.data);
             })
-            .catch((e) => console.log(e));
+            .catch((e) => toast.error('Not a user'));
     }
 
 
@@ -646,7 +648,7 @@ export const CoursesDataContext = ({ children }) => {
 
                 setInitiatePaymnetDetails(res?.data);
                 setVerifyCouponResponse('')
-                window.location.href = res?.data?.data?.paymentUrl;
+                // window.location.href = res?.data?.data?.paymentUrl;
 
             })
             .catch((e) => console.log(e));

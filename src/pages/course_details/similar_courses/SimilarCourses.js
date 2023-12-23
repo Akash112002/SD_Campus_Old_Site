@@ -5,6 +5,7 @@ import { LuRadio } from "react-icons/lu";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
+import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const SimilarCourses = ({ course }) => {
   const top_courses = [
@@ -47,8 +48,9 @@ const SimilarCourses = ({ course }) => {
         <h1>
           Similar <span className="primary_color">Courses</span>
         </h1>
-        <div className="courses_and_materials">
-          {courses?.data?.length > 0 ? (
+        <div className="courses_and_materials_top">
+          <Course_Exam_Box courses={courses} />
+          {/* {courses?.data?.length > 0 ? (
             courses?.data?.map((item, index) => (
               <div className="card" key={index} onClick={() => window.open(`${item?.id}`, '_blank')}>
                 <span>
@@ -84,7 +86,7 @@ const SimilarCourses = ({ course }) => {
             ))
           ) : (
             <NotFound />
-          )}
+          )} */}
         </div>
         <button
           className="explore_courses"

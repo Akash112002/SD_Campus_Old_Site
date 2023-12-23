@@ -6,7 +6,13 @@
   flex-direction: column;
   gap: 2.8rem;
 }
-.similar_courses_wrapper > h1 {
+
+.courses_and_materials_top {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.similar_courses_wrapper>h1 {
   font-size: 1.8rem;
   font-weight: 600;
 }
@@ -30,7 +36,7 @@
 }
 
 @media (max-width: 768px) {
-  .similar_courses_wrapper > h1 {
+  .similar_courses_wrapper>h1 {
     font-size: 1.4rem;
   }
 }

@@ -7,7 +7,7 @@ import { IoMdStarOutline } from "react-icons/io";
 import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 
-const Course_Exam_Box = ({ courses, slug }) => {
+const Course_Exam_Box = ({ courses, slug, from, filter }) => {
   const quality_courses = [
     {
       img: poster1,
@@ -78,10 +78,10 @@ const Course_Exam_Box = ({ courses, slug }) => {
                     <span style={{ fontWeight: "600", color: "#000" }}>
                       {item?.startingDate}
                     </span>{" "}
-                    | End on{" "}
-                    <span style={{ fontWeight: "600", color: "#000" }}>
+                    {from !== 'test' && "| End on"}
+                    {from !== 'test' && <span style={{ fontWeight: "600", color: "#000" }}>
                       {item?.endingDate}
-                    </span>
+                    </span>}
                   </span>
                 </span>{" "}
               </p>
@@ -106,13 +106,40 @@ const Course_Exam_Box = ({ courses, slug }) => {
                 </p>
                 <p className="course_discount">
                   {/* ({item.discount}) */}
-                  ₹{(item?.realPrice - (item?.realPrice * item?.salePrice / 100))}
+                  {/* ₹ */}
+
+                  {item?.realPrice > item?.salePrice ? (((item?.realPrice - item?.salePrice) / item?.realPrice) * 100) ? parseInt((((item?.realPrice - item?.salePrice) / item?.realPrice) * 100)) : 0 : 0} %
+
+                  {/* {(item?.realPrice - (item?.realPrice * item?.salePrice / 100))} */}
                 </p>
               </p>
             </div>
             <div className="courses_btns">
               <button className="explore_now"
-                onClick={() =>
+                onClick={() => {
+                  if (from !== 'test') {
+                    navigate(
+                      `/${item?.category?.slug !== ""
+                        ? item?.category?.slug
+                        : "category"
+                      }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
+                      }`,
+                      {
+                        state: {
+                          id: item?.id,
+                        },
+                      }
+                    )
+                  }
+                }
+                  // if(from=='test'){
+
+                  // }
+                }
+              // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
+              >Explore Now</button>
+              <button className="buy_now" onClick={() => {
+                if (from !== 'test') {
                   navigate(
                     `/${item?.category?.slug !== ""
                       ? item?.category?.slug
@@ -122,19 +149,22 @@ const Course_Exam_Box = ({ courses, slug }) => {
                     {
                       state: {
                         id: item?.id,
+                        payModal: true
                       },
                     }
                   )
                 }
-              // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
-              >Explore Now</button>
-              <button className="buy_now">Buy Now</button>
+              }
+                // if(from=='test'){
+
+                // }
+              }>Buy Now</button>
             </div>
           </div>
         )) : (
           <NotFound title={"New Courses"} />
         )}
-      </div>
+      </div >
     </>
   );
 };

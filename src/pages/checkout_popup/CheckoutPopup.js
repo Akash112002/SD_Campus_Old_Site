@@ -39,8 +39,8 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-const CheckoutPopup = ({ course }) => {
-  const [open, setOpen] = React.useState(false);
+const CheckoutPopup = ({ course, payModal }) => {
+  const [open, setOpen] = React.useState(payModal ? payModal : false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
   // console.log('line45', course)
   const handleClickOpen = () => {

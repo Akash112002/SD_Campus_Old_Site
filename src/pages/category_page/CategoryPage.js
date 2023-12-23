@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./CategoryPage.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Wrapper from "../../components/Wrapper/Wrapper";
@@ -100,6 +100,8 @@ const CategoryPage = ({ title }) => {
     nextArrow: <CustomNextArrow />,
   };
 
+
+  const [filter, setFilter] = useState('all')
   return (
     <>
       <Navbar />
@@ -150,13 +152,13 @@ const CategoryPage = ({ title }) => {
                 <span sx={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"} <span className="primary_color" >{location?.state?.name}</span>
               </p>
 
-              <div className="search_sort">
+              {/* <div className="search_sort">
                 <select id="sort">
-                  <option value="">All</option>
-                  <option value="freecourses">Free Courses</option>
-                  <option value="paidcourses">Paid Courses</option>
+                  <option value="" onClick={() => setFilter('all')}>All</option>
+                  <option value="freecourses" onClick={() => setFilter('free')}>Free Courses</option>
+                  <option value="paidcourses" onClick={() => setFilter('paid')}>Paid Courses</option>
                 </select>
-              </div>
+              </div> */}
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
@@ -239,7 +241,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={courses} slug={slug} />
+                <Course_Exam_Box courses={courses} slug={slug} from='course' />
               </div>
 
               <div className="mock_test_cointainer" data-aos="fade-right">
@@ -263,7 +265,7 @@ const CategoryPage = ({ title }) => {
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
-                  <Course_Exam_Box courses={testSeries} slug={slug} />
+                  <Course_Exam_Box courses={testSeries} slug={slug} from='test' filter={filter} />
                 </div>
               </div>
 
@@ -334,28 +336,30 @@ const CategoryPage = ({ title }) => {
                   {youtube?.data?.map((item, index) => (
                     <div className="yt_box" key={index}>
                       {/* <img src={item.img} alt="ytPoster" /> */}
-                      <div className="frame_cont">
-                        <video
+                      <div className="frame_cont_category_page">
+                        <iframe
                           id="frame"
-                          src={item?.video_url}
+                          // src={item?.video_url}
+                          src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
+
                           title="YouTube video player"
                           frameborder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowfullscreen
-                        ></video>
+                        ></iframe>
                       </div>
                       <div className="yt_description">
                         <h1>{item?.title}</h1>
                         <p>
                           By:{" "}
-                          <span className="primary_color">{item.owner}</span>
+                          <span className="primary_color">{item.owner ? item?.owner : 'Owner'}</span>
                         </p>
                       </div>
-                      <img
+                      {/* <img
                         src={playbtn}
                         alt="playbtn"
                         className="yt_play_btn"
-                      />
+                      /> */}
                     </div>
                   ))}
                 </div>
@@ -368,11 +372,11 @@ const CategoryPage = ({ title }) => {
                 <Faq />
               </div>
             </div>
-          </Wrapper>
+          </Wrapper >
           <div style={{ marginTop: "2rem" }}>
             <ExamPrepration />
           </div>
-        </div>
+        </div >
       )}
       <Footer />
     </>

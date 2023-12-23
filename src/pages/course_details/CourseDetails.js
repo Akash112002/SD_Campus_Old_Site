@@ -32,7 +32,7 @@ const CourseDetails = () => {
     getLecturesByBatchId(location?.state?.id);
   }, []);
 
-  console.log(location)
+  // console.log(location)
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
@@ -95,7 +95,7 @@ const CourseDetails = () => {
       </div>
       <div className="discount_banner">
         <Wrapper>
-          <DiscountBanner course={course?.data} />
+          <DiscountBanner course={course?.data} payModal={location?.state?.payModal} />
         </Wrapper>
       </div>
 
@@ -114,11 +114,11 @@ const CourseDetails = () => {
           <CoursesDescription course={course?.data} />
         </Wrapper>
       </div>
-      <div className="book_counselling">
+      {/* <div className="book_counselling">
         <Wrapper>
           <BookCounselling />
         </Wrapper>
-      </div>
+      </div> */}
 
       <div className="similar_courses">
         <Wrapper>

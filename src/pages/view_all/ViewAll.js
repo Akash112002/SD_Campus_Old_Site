@@ -59,13 +59,13 @@ const ViewAll = () => {
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
-              <div className="category_upper">
+              {/* <div className="category_upper">
                 {" "}
                 <h2>
                   New {location?.state?.from == 'test' ? "Test Series" : 'Courses'}  <span className="primary_color">For You</span>
                 </h2>
                 <p>View All</p>
-              </div>
+              </div> */}
 
               <div className="new_courses_container">
                 <Course_Exam_Box courses={location?.state?.data} slug={location?.state?.slug} />

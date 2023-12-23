@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
-const DiscountBanner = ({ course }) => {
+const DiscountBanner = ({ course, payModal }) => {
   const [isFixed, setIsFixed] = useState(false);
 
   useEffect(() => {
@@ -39,7 +39,7 @@ const DiscountBanner = ({ course }) => {
           </h2>
         </div>
         <div className="discount_right">
-          <CheckoutPopup course={course} />
+          <CheckoutPopup course={course} payModal={payModal} />
         </div>
       </div>
     </>
