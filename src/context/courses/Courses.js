@@ -648,7 +648,7 @@ export const CoursesDataContext = ({ children }) => {
 
                 setInitiatePaymnetDetails(res?.data);
                 setVerifyCouponResponse('')
-                // window.location.href = res?.data?.data?.paymentUrl;
+                window.location.href = res?.data?.data?.paymentUrl;
 
             })
             .catch((e) => console.log(e));
