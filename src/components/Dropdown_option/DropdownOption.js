@@ -14,13 +14,13 @@ const DropdownOption = ({
     setIsOpen(!isOpen);
   };
   // console.log("categoryList", category);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <>
       <div className="dropdown">
         <button onClick={toggleDropdown} className="dropdown-button">
           {selectedCategory != "" ? selectedCategory : "Explore Courses"}{" "}
-          <ArrowDropDownIcon />
+          <ArrowDropDownIcon className="arrow_down" />
         </button>
         {isOpen && (
           <div className="dropdown-content">
@@ -30,11 +30,13 @@ const DropdownOption = ({
                 <div
                   key={index}
                   // to={`/category/${item?.name}`}
-                  style={{ cursor: 'pointer' }}
+                  style={{ cursor: "pointer" }}
                   onClick={() => {
-                    setSelectedCategory(item?.name)
-                    navigate(`/${item?.slug !== "" ? item?.slug : 'category'}`, { state: { id: item?.id, name: item?.name } })
-
+                    setSelectedCategory(item?.name);
+                    navigate(
+                      `/${item?.slug !== "" ? item?.slug : "category"}`,
+                      { state: { id: item?.id, name: item?.name } }
+                    );
                   }}
                 >
                   {item?.name}
@@ -43,7 +45,7 @@ const DropdownOption = ({
             })}
           </div>
         )}
-      </div >
+      </div>
     </>
   );
 };

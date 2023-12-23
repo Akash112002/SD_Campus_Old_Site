@@ -105,9 +105,9 @@
 }
 
 @media (max-width: 550px) {
-  .explore_courses_container > a > .explore_box {
-    height: 130px;
-    width: 130px;
+  .explore_courses_container > div > .explore_box {
+    height: 140px;
+    width: 140px;
   }
 
   .explore_box > img {

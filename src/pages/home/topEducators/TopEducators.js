@@ -9,13 +9,14 @@ const TopEducators = ({ from, list }) => {
   const { staff, getAllStaff } = useContext(CoursesData);
 
   const [size, setSize] = useState(0);
-  const [count, setCount] = useState(7);
+  const [count, setCount] = useState(6);
 
+  console.log(staff)
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
       setSize(size - 150);
       setCount(count + 1);
-    } else if (to == "backward" && count > 7) {
+    } else if (to == "backward" && count > 6) {
       setSize(size + 150);
       setCount(count - 1);
     }
@@ -29,28 +30,35 @@ const TopEducators = ({ from, list }) => {
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
-        {from == 'Course Details' && <h1>
-          Learn with India’s Best{" "}
-          <span className="primary_color">Educator</span>
-        </h1>}
-        {from !== 'Course Details' && (<> <h1>
-          Learn with India’s Best{" "}
-          <span className="primary_color">Educator</span>
-        </h1>
-          <div className="keys">
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              Result Driven Faculties
-            </p>
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              Vast Experience of Teaching
-            </p>
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              Magical Style of Teaching
-            </p>
-          </div></>)}
+        {from == "Course Details" && (
+          <h1>
+            Learn with India’s Best{" "}
+            <span className="primary_color">Educator</span>
+          </h1>
+        )}
+        {from !== "Course Details" && (
+          <>
+            {" "}
+            <h1>
+              Learn with India’s Best{" "}
+              <span className="primary_color">Educator</span>
+            </h1>
+            <div className="keys">
+              <p>
+                <TaskAltIcon style={{ color: "  #9603f2" }} />
+                Result Driven Faculties
+              </p>
+              <p>
+                <TaskAltIcon style={{ color: "  #9603f2" }} />
+                Vast Experience of Teaching
+              </p>
+              <p>
+                <TaskAltIcon style={{ color: "  #9603f2" }} />
+                Magical Style of Teaching
+              </p>
+            </div>
+          </>
+        )}
 
         <div className="explore_heading_arrow_box">
           <div>
@@ -69,31 +77,55 @@ const TopEducators = ({ from, list }) => {
         </div>
         {/* <div className="educators_container"> */}
         <div className="educators">
-          {from !== 'Course Details' ? staff?.data?.map((item, index) => (
-            <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
-              <img src={item.profilePhoto} alt="profile" style={{ height: '10rem' }} />
-              <div className="details">
-                <p className="name">{item.FullName}</p>
-                {/* <p className="std_count">10 Selections</p>
+          {from !== "Course Details"
+            ? staff?.data?.map((item, index) => (
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 1s",
+                }}
+              >
+                <img
+                  src={item.profilePhoto}
+                  alt="profile"
+                  style={{ height: "10rem" }}
+                />
+                <div className="details">
+                  <p className="name">{item.FullName}</p>
+                  {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+                </div>
               </div>
-            </div>
-          )) : list?.map((item, index) => (
-            <div className="educator_profile" key={index} style={{ translate: `${size}px 0px`, transition: "all 1s" }}>
-              <img src={item.profilePhoto} alt="profile" style={{ height: '10rem' }} />
-              <div className="details">
-                <p className="name">{item.name}</p>
-                {/* <p className="std_count">10 Selections</p>
+            ))
+            : list?.map((item, index) => (
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 1s",
+                }}
+              >
+                <img
+                  src={item.profilePhoto}
+                  alt="profile"
+                  style={{ height: "10rem" }}
+                />
+                <div className="details">
+                  <p className="name">{item.name}</p>
+                  {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
         {/* </div> */}
       </div>

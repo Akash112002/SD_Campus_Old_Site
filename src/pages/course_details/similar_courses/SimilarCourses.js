@@ -8,29 +8,6 @@ import { useNavigate } from "react-router-dom";
 import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const SimilarCourses = ({ course }) => {
-  const top_courses = [
-    {
-      course_name: "SSC Foundation Mastery",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-    {
-      course_name: "SSC Super Pack",
-      counts: "150 Live classes",
-      language: "Hinglish",
-      img: poster,
-      alt: "poster",
-    },
-  ];
   const { getCourses, courses } = useContext(CoursesData);
   const navigate = useNavigate();
   const handleCategoryChange = () => {
@@ -88,6 +65,7 @@ const SimilarCourses = ({ course }) => {
             <NotFound />
           )} */}
         </div>
+
         <button
           className="explore_courses"
           onClick={() => navigate("/courses")}

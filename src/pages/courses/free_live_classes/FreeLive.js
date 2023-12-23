@@ -47,7 +47,7 @@ const FreeLive = ({ Id }) => {
   const { getLecturesByBatchId, lectures } = useContext(CoursesData);
 
   useEffect(() => {
-    getLecturesByBatchId(Id);
+    // getLecturesByBatchId(Id);
   }, []);
 
   // console.log('line65', lectures)
