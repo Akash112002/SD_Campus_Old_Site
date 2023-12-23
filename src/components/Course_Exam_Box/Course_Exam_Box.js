@@ -58,9 +58,9 @@ const Course_Exam_Box = ({ courses, slug }) => {
     <>
       <div className="quality_courses">
         {/* {quality_courses.map((item, index) => ( */}
-        {courses?.data?.length !== 0 ? courses?.data?.slice(0, 4)?.map((item, index) => (
+        {courses?.data?.length !== 0 ? courses?.data?.slice(0, 12)?.map((item, index) => (
           <div className="quality_course_box" key={index}>
-            <img src={item.banner} alt="posterImg" height={180} width={400} />
+            <img src={item.banner} alt="posterImg" height={150} width={400} />
             <div className="course_box_description">
               <h1>{item?.batchName ? item?.batchName : item?.name}</h1>
               <p>
@@ -93,20 +93,34 @@ const Course_Exam_Box = ({ courses, slug }) => {
                 </span>
               </p>
               <p className="price_discount">
-                <p className="course_price">
+                {item?.salePrice == "0" ? (
+                  <p className="course_price">
 
-                  ₹  {item.salePrice}{" "}
-                  <span>
-                    <del>
-                      {/* ₹ 1000 */}
+                    Free
+                  </p>
+                )
+                  :
+                  <p className="course_price">
 
-                      ₹    {item.realPrice}
-                    </del>
-                  </span>
-                </p>
+                    ₹{item.salePrice}{" "}
+                    <span>
+                      <del>
+                        ₹{item.realPrice}
+                      </del>
+                    </span>
+                  </p>
+                }
+
                 <p className="course_discount">
-                  {/* ({item.discount}) */}
-                  ₹{(item?.realPrice - (item?.realPrice * item?.salePrice / 100))}
+                  {(
+                    ((item?.realPrice - item?.salePrice) /
+                      item?.realPrice) > 0 ? ((
+                        ((item?.realPrice - item?.salePrice) /
+                          item?.realPrice) *
+                        100
+                      ).toFixed(0)) + "% OFF" : "100% OFF"
+                  )}
+
                 </p>
               </p>
             </div>

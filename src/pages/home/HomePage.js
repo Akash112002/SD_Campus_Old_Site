@@ -83,11 +83,11 @@ const HomePage = () => {
           <WhySD />
         </Wrapper>
       </section>
-      <section className="popular_exams">
+      {/* <section className="popular_exams">
         <Wrapper>
           <PopularExams title="Exams" />
         </Wrapper>
-      </section>
+      </section> */}
       <section className="our_students_parents_love">
         <Wrapper>
           <Love />
@@ -103,11 +103,11 @@ const HomePage = () => {
           <Refer />
         </Wrapper>
       </section>
-      <section className="learning_junction_section">
+      {/* <section className="learning_junction_section">
         <Wrapper>
           <LearningJunction />
         </Wrapper>
-      </section>
+      </section> */}
 
       <Cookie />
       <Footer />

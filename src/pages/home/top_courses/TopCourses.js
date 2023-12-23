@@ -161,12 +161,12 @@ const TopCourses = ({
 
         <Course_Exam_Box courses={courses} />
 
-        <button
+        {/* <button
           className="explore_exam"
           onClick={() => window.open("/", "_blank")}
         >
           Explore More
-        </button>
+        </button> */}
       </div>
     </>
   );

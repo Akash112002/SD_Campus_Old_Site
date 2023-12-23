@@ -55,7 +55,7 @@ export const CoursesDataContext = ({ children }) => {
     const navigate = useNavigate();
 
 
-    const getCourses = async (stream) => {
+    const getCourses = async (stream, limit) => {
         if (!stream) stream = ''
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -68,7 +68,7 @@ export const CoursesDataContext = ({ children }) => {
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=9`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=12`,
                 config
             )
             .then((res) => {

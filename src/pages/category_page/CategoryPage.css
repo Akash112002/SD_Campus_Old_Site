@@ -133,9 +133,8 @@
 }
 
 .frame_cont {
-
-  width: 270px;
-  height: 250px;
+  width: 530px;
+  height: 340px;
   border-radius: 30px;
   overflow: hidden;
 }
