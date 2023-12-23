@@ -11,7 +11,7 @@ const TopEducators = ({ from, list }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
 
-  console.log(staff)
+  // console.log(staff)
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
       setSize(size - 150);

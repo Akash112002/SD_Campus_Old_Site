@@ -5,6 +5,7 @@ import Dialog from "@mui/material/Dialog";
 import StepperBox from "../../components/Steeper/StepperBox";
 import CloseIcon from "@mui/icons-material/Close";
 import { CoursesData } from "../../context/courses/Courses";
+import { useNavigate } from "react-router";
 
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
@@ -43,8 +44,10 @@ const CheckoutPopup = ({ course, payModal }) => {
   const [open, setOpen] = React.useState(payModal ? payModal : false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
   // console.log('line45', course)
+  const navigate = useNavigate()
   const handleClickOpen = () => {
-    setOpen(true);
+    if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
+    else (navigate('/login'))
   };
 
   const handleClose = (value) => {

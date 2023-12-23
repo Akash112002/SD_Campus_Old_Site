@@ -83,6 +83,7 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                 <button className="explore_now"
                   onClick={() => {
                     if (from !== 'test') {
+
                       navigate(
                         `/${item?.category?.slug !== ""
                           ? item?.category?.slug
@@ -97,27 +98,32 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                       )
                     }
                   }
-                    // if(from=='test'){
-
-                    // }
                   }
+                // if(from=='test'){
+
+                // }
+
                 // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
                 >Explore Now</button>
                 <button className="buy_now" onClick={() => {
                   if (from !== 'test') {
-                    navigate(
-                      `/${item?.category?.slug !== ""
-                        ? item?.category?.slug
-                        : "category"
-                      }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
-                      }`,
-                      {
-                        state: {
-                          id: item?.id,
-                          payModal: true
-                        },
-                      }
-                    )
+                    if (localStorage.getItem('isLoggedIn')) {
+                      navigate(
+                        `/${item?.category?.slug !== ""
+                          ? item?.category?.slug
+                          : "category"
+                        }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
+                        }`,
+                        {
+                          state: {
+                            id: item?.id,
+                            payModal: true
+                          },
+                        }
+                      )
+                    } else {
+                      navigate('/login')
+                    }
                   }
                 }
 

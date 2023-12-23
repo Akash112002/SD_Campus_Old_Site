@@ -648,7 +648,7 @@ export const CoursesDataContext = ({ children }) => {
 
                 setInitiatePaymnetDetails(res?.data);
                 setVerifyCouponResponse('')
-                // window.location.href = res?.data?.data?.paymentUrl;
+                window.location.href = res?.data?.data?.paymentUrl;
 
             })
             .catch((e) => console.log(e));
@@ -724,6 +724,7 @@ export const CoursesDataContext = ({ children }) => {
         setSelectedCategory: setSelectedCategory,
         initiatePayment: initiatePayment,
         verifyCoupon: verifyCoupon,
+        setVerifyCouponResponse: setVerifyCouponResponse,
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,

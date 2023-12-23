@@ -1,12 +1,15 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./ApplyOffers.css";
 import poster from "../../../assets/poster1.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
+import { padding } from "@mui/system";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
   // console.log('line6', course)
+
+  const [couponReset, setCouponReset] = useState(true);
   const {
     // addToCart,
     // cart,
@@ -19,7 +22,12 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
     verifyCoupon,
     // setPrice,
     // course?.amount,
+    setVerifyCouponResponse
   } = useContext(CoursesData);
+  useEffect(() => {
+    setCouponReset(false);
+    setVerifyCouponResponse('')
+  }, [])
 
   const handleVerifyCouponCode = () => {
     let helper = [];
@@ -27,7 +35,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
     //   return helper.push(item?.id);
     // });
     // console.log('line231', helper)
-
+    setCouponReset(true);
     const data = {
       couponCode: couponCode,
       // link: item?.link,
@@ -36,8 +44,9 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
     };
     if (couponCode !== "") {
       verifyCoupon(data);
+
     } else {
-      toast.error('Enter Valid Coupon')
+      toast.error("Enter Valid Coupon");
     }
   };
   const [couponCode, setCouponCode] = useState("");
@@ -164,12 +173,21 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                     Apply
                   </span>
                 </div>
-                {verifyCouponResponse?.status && (
-                  <div className="price_lower">
-                    <p>EXTRA {verifyCouponResponse?.data?.couponType == "percentage" ? `${verifyCouponResponse?.data?.couponValue}%` : `₹${verifyCouponResponse?.data?.couponValue}`} OFF APPLIED</p>
+                {verifyCouponResponse?.status && couponReset && (
+                  <div className="price_lower" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', marginBottom: '5px', fontSize: '12px', paddingLeft: '5px', paddingRight: '5px' }}>
+                    <p>
+                      EXTRA{" "}
+                      {verifyCouponResponse?.data?.couponType == "percentage"
+                        ? `${verifyCouponResponse?.data?.couponValue}%`
+                        : `₹${verifyCouponResponse?.data?.couponValue}`}{" "}
+                      OFF APPLIED
+                    </p>
                     <p style={{ color: "green " }}>
-                      -   ₹ {verifyCouponResponse?.data?.couponType == "percentage"
-                        ? ((course?.amount * verifyCouponResponse?.data?.couponValue) / 100)
+                      - ₹{" "}
+                      {verifyCouponResponse?.data?.couponType == "percentage"
+                        ? (course?.amount *
+                          verifyCouponResponse?.data?.couponValue) /
+                        100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
@@ -178,7 +196,27 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                 <p style={{ border: "1px solid #eeee" }}></p>
                 <span className="subtotal_lower">
                   <p>To Pay</p>
-                  <p>₹ {course?.amount - selectedCoupon?.value}</p>
+                  <p>₹   {(verifyCouponResponse?.status
+                    ? verifyCouponResponse?.data?.couponType == "percentage"
+                      ? (
+                        course?.amount -
+                        (course?.amount *
+                          verifyCouponResponse?.data?.couponValue) /
+                        100
+                      ).toFixed(2)
+                      : course?.amount - verifyCouponResponse?.data?.couponValue
+                    : course?.amount) < 0
+                    ? 0
+                    : verifyCouponResponse?.status
+                      ? verifyCouponResponse?.data?.couponType == "percentage"
+                        ? (
+                          course?.amount -
+                          (course?.amount *
+                            verifyCouponResponse?.data?.couponValue) /
+                          100
+                        ).toFixed(2)
+                        : course?.amount - verifyCouponResponse?.data?.couponValue
+                      : course?.amount}</p>
                 </span>
               </div>
             </div>
