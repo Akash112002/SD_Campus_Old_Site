@@ -104,6 +104,10 @@
   margin-top: 5rem;
 }
 
+.FAQ_Section {
+  margin-bottom: 2rem;
+}
+
 @media (max-width: 1024px) {
   .courses_wrapper {
     flex-direction: column;

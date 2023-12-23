@@ -227,10 +227,6 @@
     padding: 0.7rem 4rem;
   }
 
-  .explore_exam_btn {
-    display: none;
-  }
-
   .logo > a > img {
     width: 3rem;
   }
@@ -332,5 +328,13 @@
   }
   .login_signup > p {
     font-size: 9px;
+  }
+
+  .hamburger > img {
+    width: 1.6rem !important;
+  }
+
+  .logo img {
+    width: 2.6rem !important;
   }
 }

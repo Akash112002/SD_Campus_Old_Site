@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import "./Discover.css";
 import "slick-carousel/slick/slick.css";
-import common from "../../../assets/common.png";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import { NavLink, useNavigate } from "react-router-dom";

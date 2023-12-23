@@ -22,7 +22,6 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 
-
 const CustomPrevArrow = (props) => {
   return (
     <div className="custom-prev-arrow" onClick={props.onClick}>
@@ -73,8 +72,17 @@ const CategoryPage = ({ title }) => {
     },
   ];
 
-  const { getAllTestSeries, testSeries, getCourses, courses, loading, getBanner, getallYoutube, banner, youtube } =
-    useContext(CoursesData);
+  const {
+    getAllTestSeries,
+    testSeries,
+    getCourses,
+    courses,
+    loading,
+    getBanner,
+    getallYoutube,
+    banner,
+    youtube,
+  } = useContext(CoursesData);
   const location = useLocation();
   // console.log(location)
   const navigate = useNavigate();
@@ -82,11 +90,11 @@ const CategoryPage = ({ title }) => {
     // console.log('hir')
     getCourses(location?.state?.name);
     getAllTestSeries(location?.state?.name);
-    getBanner(location?.state?.id)
-    getallYoutube(location?.state?.id)
+    getBanner(location?.state?.id);
+    getallYoutube(location?.state?.id);
   }, [location?.state?.name]);
 
-  const { slug } = useParams()
+  const { slug } = useParams();
   // console.log(courses)
 
   const settings = {
@@ -120,7 +128,6 @@ const CategoryPage = ({ title }) => {
           <div className="category_banner">
             {" "}
             {/* <img src={poster1} alt="banner" /> */}
-
             <div>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
@@ -147,7 +154,11 @@ const CategoryPage = ({ title }) => {
           <Wrapper>
             <div className="category_upper_part">
               <p>
-                <span sx={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"} <span className="primary_color" >{location?.state?.name}</span>
+                <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
+                  Home
+                </span>{" "}
+                {">"}{" "}
+                <span className="primary_color">{location?.state?.name}</span>
               </p>
 
               <div className="search_sort">
@@ -165,14 +176,19 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                <div to="./view-all" onClick={() => {
-                  navigate('./view-all', {
-                    state: {
-                      data: courses, slug: slug
-                      , name: location?.state?.name, from: 'course'
-                    }
-                  })
-                }}>
+                <div
+                  to="./view-all"
+                  onClick={() => {
+                    navigate("./view-all", {
+                      state: {
+                        data: courses,
+                        slug: slug,
+                        name: location?.state?.name,
+                        from: "course",
+                      },
+                    });
+                  }}
+                >
                   <p>View All</p>
                 </div>
               </div>
@@ -249,15 +265,18 @@ const CategoryPage = ({ title }) => {
                     Best Mock Test{" "}
                     <span className="primary_color">For You</span>
                   </h2>
-                  <div onClick={() => {
-                    navigate('./view-all', {
-                      state: {
-                        data: testSeries, slug: slug
-                        , name: location?.state?.name,
-                        from: 'test'
-                      }
-                    })
-                  }}>
+                  <div
+                    onClick={() => {
+                      navigate("./view-all", {
+                        state: {
+                          data: testSeries,
+                          slug: slug,
+                          name: location?.state?.name,
+                          from: "test",
+                        },
+                      });
+                    }}
+                  >
                     <p>View All</p>
                   </div>
                 </div>
@@ -364,14 +383,11 @@ const CategoryPage = ({ title }) => {
               <div>
                 <Testimonial />
               </div>
-              <div>
+              <div style={{ marginBottom: "2rem" }}>
                 <Faq />
               </div>
             </div>
           </Wrapper>
-          <div style={{ marginTop: "2rem" }}>
-            <ExamPrepration />
-          </div>
         </div>
       )}
       <Footer />

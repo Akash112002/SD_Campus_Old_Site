@@ -26,13 +26,13 @@ const CourseDetails = () => {
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
   const { Id } = useParams();
-  const location = useLocation()
+  const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(location?.state?.id);
     getLecturesByBatchId(location?.state?.id);
   }, []);
 
-  console.log(location)
+  console.log(location);
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
@@ -42,18 +42,11 @@ const CourseDetails = () => {
         <Wrapper>
           <div className="course_details_header">
             <div className="course_details_leftside">
-              <p className="live_icon">
-                <span className="live_class_icon">
-                  <LuRadio /> LIVE CLASS
-                </span>
-                <span className="detail_lang">English | Hindi</span>
-              </p>
               <h1>{course?.data?.batchName}</h1>
               <p className="course_details_header_para">
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
-                  : `${strippedString?.slice(0, 300)}...`}
-                {" "}
+                  : `${strippedString?.slice(0, 300)}...`}{" "}
                 <span
                   onClick={toggleContentVisibility}
                   style={{ color: "red", fontWeight: "600", cursor: "pointer" }}
@@ -61,18 +54,9 @@ const CourseDetails = () => {
                   {fullContentVisible ? "See Less" : "See More"}
                 </span>
               </p>
-              <p className="teacher_name">
-                By: {course?.data?.teachers[0]?.name}{" "}
-                {course?.data?.teachers.length > 0 ? (
-                  <span className="primary_color">
-                    & {course?.data?.teachers.length - 1} more teachers
-                  </span>
-                ) : (
-                  ""
-                )}
-              </p>
+
               <div className="download_course_btn">
-                <p>Having any doubts about this course?</p>
+                <p>Course Curriculum & Syllabus</p>
                 <button
                   onClick={() =>
                     window.open(`https://wa.me/7428394519`, "_blank")

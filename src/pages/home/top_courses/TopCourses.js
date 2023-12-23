@@ -18,7 +18,7 @@ const TopCourses = ({
   // console.log(courses)
 
   const navigate = useNavigate();
-  const { getCourses, } = useContext(CoursesData);
+  const { getCourses } = useContext(CoursesData);
   const handleCategoryChange = (stream) => {
     getCourses(stream);
   };
@@ -43,14 +43,14 @@ const TopCourses = ({
                   clicked == "All"
                     ? "#9603f2"
                     : selectedCategory == "All"
-                      ? "#9603f2"
-                      : "white",
+                    ? "#9603f2"
+                    : "white",
                 color:
                   clicked == "All"
                     ? "white"
                     : selectedCategory == "All"
-                      ? "white"
-                      : "black",
+                    ? "white"
+                    : "black",
               }}
               onClick={() => {
                 handleCategoryChange("");
@@ -77,8 +77,8 @@ const TopCourses = ({
                     clicked == item?.id
                       ? "#9603f2"
                       : check
-                        ? "#9603f2"
-                        : "white",
+                      ? "#9603f2"
+                      : "white",
                   color:
                     clicked == item?.id ? "white" : check ? "white" : "black",
                 }}

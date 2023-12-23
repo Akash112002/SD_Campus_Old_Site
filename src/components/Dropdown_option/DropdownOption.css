@@ -54,3 +54,25 @@
 .dropdown:hover .dropdown-content {
   display: block;
 }
+
+@media (max-width: 700px) {
+  .dropdown-button {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
+
+  .arrow_down {
+    font-size: 1.2rem !important;
+  }
+}
+
+@media (max-width: 420px) {
+  .dropdown-button {
+    font-size: 0.6rem;
+    width: 7.1rem;
+  }
+
+  .arrow_down {
+    font-size: 1.1rem !important;
+  }
+}
