@@ -58,9 +58,9 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                     <p className="course_price">Free</p>
                   ) : (
                     <p className="course_price">
-                      ₹{item.salePrice}{" "}
+                      ₹{item.salePrice == 0 ? 'FREE' : item?.realPrice}{" "}
                       <span>
-                        <del>₹{item.realPrice}</del>
+                        <del>₹{item.realPrice == 0 ? '' : item?.realPrice}</del>
                       </span>
                     </p>
                   )}
