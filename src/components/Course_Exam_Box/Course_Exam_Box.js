@@ -6,15 +6,13 @@ import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 
 const Course_Exam_Box = ({ courses, slug, from, filter }) => {
-
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   // console.log(slug)
   return (
     <>
       <div className="quality_courses">
         {/* {quality_courses.map((item, index) => ( */}
-        {courses?.data?.length !== 0 ?
+        {courses?.data?.length !== 0 ? (
           courses?.data?.slice(0, 12)?.map((item, index) => (
             <div className="quality_course_box" key={index}>
               <img src={item.banner} alt="posterImg" height={150} width={400} />
@@ -39,13 +37,15 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                       <span style={{ fontWeight: "600", color: "#000" }}>
                         {item?.startingDate}
                       </span>{" "}
-                      {from !== 'test' && "| End on"}
-                      {from !== 'test' && <span style={{ fontWeight: "600", color: "#000" }}>
-                        {item?.endingDate}
-                      </span>}
+                      {from !== "test" && " | End on "}
+                      {from !== "test" && (
+                        <span style={{ fontWeight: "600", color: "#000" }}>
+                          {item?.endingDate}
+                        </span>
+                      )}
                     </span>
-                  </span > {" "}
-                </p >
+                  </span>{" "}
+                </p>
 
                 <p className="course_duration">
                   <IoMdStarOutline /> COURSE DURATION :
@@ -68,72 +68,83 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                   <p className="course_discount">
                     {(item?.realPrice - item?.salePrice) / item?.realPrice > 0
                       ? (
-                        ((item?.realPrice - item?.salePrice) /
-                          item?.realPrice) *
-                        100
-                      ).toFixed(0) + "% OFF"
-                      : "100% OFF"}
+                          ((item?.realPrice - item?.salePrice) /
+                            item?.realPrice) *
+                          100
+                        ).toFixed(0) + "% OFF"
+                      : ""}
                   </p>
                 </p>
-
-              </div >
-
+              </div>
 
               <div className="courses_btns">
-                <button className="explore_now"
+                <button
+                  className="explore_now"
                   onClick={() => {
-                    if (from !== 'test') {
-
+                    if (from !== "test") {
                       navigate(
-                        `/${item?.category?.slug !== ""
-                          ? item?.category?.slug
-                          : "category"
-                        }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
+                        `/${
+                          item?.category?.slug !== ""
+                            ? item?.category?.slug
+                            : "category"
+                        }/${
+                          item?.batchSlug !== ""
+                            ? item?.batchSlug
+                            : "batch-name"
                         }`,
                         {
                           state: {
                             id: item?.id,
                           },
                         }
-                      )
+                      );
                     }
-                  }
-                  }
-                // if(from=='test'){
+                  }}
+                  // if(from=='test'){
 
-                // }
+                  // }
 
-                // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
-                >Explore Now</button>
-                <button className="buy_now" onClick={() => {
-                  if (from !== 'test') {
-                    if (localStorage.getItem('isLoggedIn')) {
-                      navigate(
-                        `/${item?.category?.slug !== ""
-                          ? item?.category?.slug
-                          : "category"
-                        }/${item?.batchSlug !== "" ? item?.batchSlug : "batch-name"
-                        }`,
-                        {
-                          state: {
-                            id: item?.id,
-                            payModal: true
-                          },
-                        }
-                      )
-                    } else {
-                      navigate('/login')
+                  // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
+                >
+                  Explore Now
+                </button>
+                <button
+                  className="buy_now"
+                  onClick={() => {
+                    if (from !== "test") {
+                      if (localStorage.getItem("isLoggedIn")) {
+                        navigate(
+                          `/${
+                            item?.category?.slug !== ""
+                              ? item?.category?.slug
+                              : "category"
+                          }/${
+                            item?.batchSlug !== ""
+                              ? item?.batchSlug
+                              : "batch-name"
+                          }`,
+                          {
+                            state: {
+                              id: item?.id,
+                              payModal: true,
+                            },
+                          }
+                        );
+                      } else {
+                        navigate("/login");
+                      }
                     }
-                  }
-                }
-
-                }>Buy Now</button>
+                  }}
+                >
+                  Buy Now
+                </button>
               </div>
-            </div >
-          )) : (
-            <NotFound title={"New Courses"} />
-          )}
-      </div >
+            </div>
+          ))
+        ) : (
+          <NotFound title={"New Courses"} />
+        )}
+      </div>
     </>
   );
 };

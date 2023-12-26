@@ -5,34 +5,12 @@ import playicon from "../../../assets/playicon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
 
-const top_educators_courses = [
-  {
-    poster: poster,
-    playBtn: playicon,
-  },
-  {
-    poster: poster,
-    playBtn: playicon,
-  },
-  {
-    poster: poster,
-    playBtn: playicon,
-  },
-  {
-    poster: poster,
-    playBtn: playicon,
-  },
-  {
-    poster: poster,
-    playBtn: playicon,
-  },
-];
-
 const India_TopEducators = () => {
-  const { getallYoutube, youtube } = useContext(CoursesData)
+  const { getallYoutube, youtube } = useContext(CoursesData);
 
-
-  useEffect(() => { getallYoutube() }, [])
+  useEffect(() => {
+    getallYoutube();
+  }, []);
 
   return (
     <>
@@ -43,14 +21,29 @@ const India_TopEducators = () => {
         </h1>
         <div className="india_top_educators">
           {/* {top_educators_courses.map((item, index) => ( */}
-          {youtube?.data?.length > 0 ? youtube?.data?.map((item, index) => (
-            <div className="india_top_educators_img" key={index} style={{ borderRadius: '10px', overflow: 'hidden' }}>
-              {/* <img src={item.poster} alt="poster" /> */}
-              <iframe id="frame" src={item?.video_url} title={item?.title} frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          {youtube?.data?.length > 0 ? (
+            youtube?.data?.map((item, index) => (
+              <div
+                className="india_top_educators_img"
+                key={index}
+                style={{ borderRadius: "10px", overflow: "hidden" }}
+              >
+                {/* <img src={item.poster} alt="poster" /> */}
+                <iframe
+                  id="frame"
+                  src={item?.video_url}
+                  title={item?.title}
+                  frameborder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowfullscreen
+                ></iframe>
 
-              {/* <img src={item.playBtn} alt="playbutton" className="play_btn" /> */}
-            </div>
-          )) : <NotFound />}
+                {/* <img src={item.playBtn} alt="playbutton" className="play_btn" /> */}
+              </div>
+            ))
+          ) : (
+            <NotFound />
+          )}
         </div>
       </div>
     </>

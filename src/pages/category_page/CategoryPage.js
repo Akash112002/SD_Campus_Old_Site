@@ -109,8 +109,7 @@ const CategoryPage = ({ title }) => {
     nextArrow: <CustomNextArrow />,
   };
 
-
-  const [filter, setFilter] = useState('all')
+  const [filter, setFilter] = useState("all");
   return (
     <>
       <Navbar />
@@ -258,7 +257,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={courses} slug={slug} from='course' />
+                <Course_Exam_Box courses={courses} slug={slug} from="course" />
               </div>
 
               <div className="mock_test_cointainer" data-aos="fade-right">
@@ -285,7 +284,13 @@ const CategoryPage = ({ title }) => {
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
-                  <Course_Exam_Box courses={testSeries} slug={slug} from='test' filter={filter} />
+                  <Course_Exam_Box
+                    courses={testSeries}
+                    slug={slug}
+                    from="test"
+                    filter={filter}
+                    title="Mock Test"
+                  />
                 </div>
               </div>
 
@@ -365,7 +370,6 @@ const CategoryPage = ({ title }) => {
                           id="frame"
                           // src={item?.video_url}
                           src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
-
                           title="YouTube video player"
                           frameborder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -373,11 +377,17 @@ const CategoryPage = ({ title }) => {
                         ></iframe>
                       </div>
                       <div className="yt_description">
-                        <h1>{item?.title}</h1>
-                        {/* <p>
+                        <h1>
+                          {item.title?.slice(0, 55)}
+                          {item.title?.length > 55 ? "..." : ""}
+                        </h1>
+
+                        <p>
                           By:{" "}
-                          <span className="primary_color">{item.owner ? item?.owner : 'Owner'}</span>
-                        </p> */}
+                          <span className="primary_color">
+                            {item.owner ? item?.owner : "Owner"}
+                          </span>
+                        </p>
                       </div>
                       {/* <img
                         src={playbtn}
@@ -389,7 +399,7 @@ const CategoryPage = ({ title }) => {
                 </div>
               </div>
 
-              <div className="book_counselling">
+              <div className="book_counselling_category">
                 <Wrapper>
                   <BookCounselling />
                 </Wrapper>
