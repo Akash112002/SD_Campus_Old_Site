@@ -17,10 +17,10 @@ const Testimonial = () => {
   return (
     <>
       <div className="testimonial_wrapper" data-aos="fade-right">
-        <p className="primary_color testi">
+        {/* <p className="primary_color testi">
           <span style={{ marginRight: "10px" }}>━━━ </span>
           TESTIMONIAL
-        </p>
+        </p> */}
         <h1>
           What Our Students <span>Say?</span>
         </h1>
