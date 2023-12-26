@@ -717,7 +717,7 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                if (!res?.data?.status) {
+                if (!res?.data.status) {
                     toast.error(res?.data?.msg);
                 }
 
