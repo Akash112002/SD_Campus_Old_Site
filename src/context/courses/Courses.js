@@ -835,6 +835,87 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
+    //User Language
+    const updateUserlanguage = (language) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { otp: language };
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    // localStorage.setItem('isLoggedIn', true)
+                    // localStorage.removeItem('isOtpAccess')
+                    // navigate('/')
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const updateUserStream = (stream) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { stream: stream };
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    // localStorage.setItem('isLoggedIn', true)
+                    // localStorage.removeItem('isOtpAccess')
+                    // navigate('/')
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
 
 
     let contextData = {
@@ -868,6 +949,8 @@ export const CoursesDataContext = ({ children }) => {
         signup: signup,
         verifyOtp: verifyOtp,
         resendOtp: resendOtp,
+        updateUserStream: updateUserStream,
+        updateUserlanguage: updateUserlanguage,
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,
