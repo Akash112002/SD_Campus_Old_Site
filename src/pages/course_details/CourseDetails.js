@@ -83,6 +83,12 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
+      <div className="course_description">
+        <Wrapper>
+          <CoursesDescription course={course?.data} />
+        </Wrapper>
+      </div>
+
       <div className="free_live_classess">
         <Wrapper>
           <TopEducators from="Course Details" list={course?.data?.teachers} />
@@ -93,11 +99,7 @@ const CourseDetails = () => {
           <FreeLive Id={location?.state?.id} />
         </Wrapper>
       </div>
-      <div className="course_description">
-        <Wrapper>
-          <CoursesDescription course={course?.data} />
-        </Wrapper>
-      </div>
+
       {/* <div className="book_counselling">
         <Wrapper>
           <BookCounselling />

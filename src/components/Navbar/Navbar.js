@@ -45,7 +45,7 @@ const Navbar = () => {
   const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
-    { title: "Courses", path: "/courses", icon: null },
+    // { title: "Courses", path: "/courses", icon: null },
     { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
     // { title: "Offline Courses", path: "/offline-courses", icon: null },
     // { title: "Offline Batches", path: "/offline-batches", icon: null },
@@ -181,7 +181,7 @@ const Navbar = () => {
           {!isLoggedIn && (
             <div className="login_signup">
               <NavLink className="login_link" to="/login">
-                <p>Login | Signup</p>
+                <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
           )}

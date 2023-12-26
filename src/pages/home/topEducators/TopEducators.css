@@ -4,6 +4,7 @@
   gap: 3rem;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .top_educators_wrapper > h1 {
@@ -50,8 +51,9 @@
   background: transparent;
 }
 
-.educators > .educator_profile {
-  height: 280px;
+.educator_profile {
+  height: 260px;
+  width: 300px !important;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -67,6 +69,10 @@
     rgba(150, 3, 242, 0.86),
     rgba(255, 255, 255, 0)
   );
+}
+
+.educator_profile > img {
+  height: 10rem;
 }
 
 .details {
@@ -135,9 +141,9 @@
     align-items: flex-start;
   }
 
-  .educator_profile > img {
+  /* .educator_profile > img {
     width: 8rem;
-  }
+  } */
 
   .details {
     margin-top: 1rem;

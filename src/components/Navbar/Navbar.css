@@ -63,6 +63,12 @@
   align-items: center;
 }
 
+@media (max-width: 600px) {
+  .right_section {
+    display: contents;
+  }
+}
+
 .nav_store {
   display: flex;
   align-items: center;
@@ -131,7 +137,7 @@
 .login_signup {
   display: flex;
   align-items: center;
-  border: 1px solid var(--secondaryColor);
+  background: var(--secondaryColor);
   padding: 12px 15px;
   border-radius: 4px;
   -webkit-border-radius: 4px;
@@ -143,9 +149,9 @@
   margin: auto;
 }
 
-.login_signup > a > p {
+.login_signup>a>p {
   font-size: 15px;
-  color: var(--secondaryColor);
+  color: #fff;
 }
 
 .hamburger {
@@ -155,7 +161,7 @@
   cursor: pointer;
 }
 
-.nav_store > span {
+.nav_store>span {
   display: inline-block;
   opacity: 0;
   animation: animateWord 2s ease-in-out infinite;
@@ -173,14 +179,17 @@
   0% {
     opacity: 0;
   }
+
   25% {
     opacity: 1;
     color: var(--secondaryColor);
   }
+
   75% {
     opacity: 1;
     color: var(--secondaryColor);
   }
+
   100% {
     opacity: 0;
   }
@@ -207,6 +216,7 @@
   .navbar .title {
     font-size: 0.9rem;
   }
+
   .search-icon {
     right: 32rem;
   }
@@ -219,7 +229,7 @@
 }
 
 @media (max-width: 768px) {
-  .login_signup > p {
+  .login_signup>p {
     font-size: 11px;
   }
 
@@ -227,7 +237,7 @@
     padding: 0.7rem 4rem;
   }
 
-  .logo > a > img {
+  .logo>a>img {
     width: 3rem;
   }
 
@@ -236,9 +246,10 @@
     height: 40px;
   }
 
-  .login_signup > a > p {
+  .login_signup>a>p {
     font-size: 13px;
   }
+
   .search-icon {
     display: none;
   }
@@ -254,6 +265,7 @@
     left: -1px;
     width: 100%;
     background: #fff;
+    height: 13rem !important;
   }
 
   .nav_store {
@@ -270,7 +282,7 @@
     align-items: center;
   }
 
-  .mobile_li > div {
+  .mobile_li>div {
     margin-left: 1rem;
   }
 
@@ -290,7 +302,7 @@
 
   .navbar {
     justify-content: space-between;
-    padding: 0.7rem 1.5rem;
+    /* padding: 0.7rem 1.5rem; */
   }
 
   .hamburger {
@@ -303,7 +315,7 @@
     align-items: center;
   }
 
-  .mobile_search > input {
+  .mobile_search>input {
     padding: 8px 20px !important;
   }
 
@@ -311,7 +323,7 @@
     display: flex;
   }
 
-  .hamburger > img {
+  .hamburger>img {
     width: 1.8rem;
   }
 }
@@ -326,11 +338,12 @@
   .login_signup {
     padding: 12px 8px;
   }
-  .login_signup > p {
+
+  .login_signup>p {
     font-size: 9px;
   }
 
-  .hamburger > img {
+  .hamburger>img {
     width: 1.6rem !important;
   }
 

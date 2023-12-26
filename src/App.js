@@ -35,6 +35,7 @@ import ExamsDetails from "./pages/exams_details/ExamsDetails";
 import OrderFailed from "./pages/payment/OrderFailed";
 import OrderSuccess from "./pages/payment/OrderSuccess";
 import ViewAll from "./pages/view_all/ViewAll";
+import Stream from "./pages/auth/stream/Stream";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -101,6 +102,7 @@ const App = () => {
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
+          <Route path="/stream" element={<Stream />} />
         </Routes>
       </div>
     </>

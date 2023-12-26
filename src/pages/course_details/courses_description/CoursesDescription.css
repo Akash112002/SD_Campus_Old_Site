@@ -21,6 +21,19 @@
   font-weight: 500;
 }
 
+.course_description > h1 {
+  font-size: 1.6rem;
+}
+
+.course_description > p {
+  margin-bottom: 1rem;
+}
+
+.course_description > ol {
+  margin-left: 2rem;
+  margin-bottom: 2rem;
+}
+
 @media (max-width: 768px) {
   .courses_description_wrapper > h1 {
     font-size: 1.3rem;
@@ -32,5 +45,9 @@
 
   .courses_description_wrapper {
     margin-top: -1px;
+  }
+
+  .course_description > h1 {
+    font-size: 1.3rem;
   }
 }

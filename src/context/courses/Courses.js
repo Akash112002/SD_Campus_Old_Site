@@ -529,7 +529,7 @@ export const CoursesDataContext = ({ children }) => {
     //     axios
     //         .get(
     //             // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
-    //             `https://www.sdcampus.com/wp-json/wp/v2/posts`,
+    //             `https://sdblog.trando.in/wp-json/wp/v2/posts`,
     //             config
     //         )
     //         .then((res) => {
@@ -549,7 +549,7 @@ export const CoursesDataContext = ({ children }) => {
     //     axios
     //         .get(
     //             // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner`,
-    //             `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}`,
+    //             `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}`,
     //             config
     //         )
     //         .then((res) => {
@@ -576,7 +576,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                ` https://www.sdcampus.com/wp-json/wp/v2/posts?per_page=10`,
+                ` https://sdblog.trando.in/wp-json/wp/v2/posts?per_page=10`,
                 config
             )
             .then((res) => {
@@ -597,7 +597,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `https://www.sdcampus.com/wp-json/wp/v2/posts/${id}/?per_page=10`,
+                `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
                 config
             )
             .then((res) => {
@@ -617,7 +617,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `https://www.sdcampus.com/wp-json/wp/v2/media?post=${id}`,
+                `https://sdblog.trando.in/wp-json/wp/v2/media?post=${id}`,
                 config
             )
             .then((res) => {

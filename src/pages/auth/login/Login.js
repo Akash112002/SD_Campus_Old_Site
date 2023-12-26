@@ -1,8 +1,8 @@
 import React, { useContext, useState } from "react";
-import login_bg from "../../../assets/login/login_bg.png";
+import login_bg from "../../../assets/login/login_pic.png";
+import logo from "../../../assets/login/logo.png";
 import "./Login.css";
 import { Button, Typography } from "@mui/material";
-
 import IconButton from "@mui/material/IconButton";
 // import Input from '@mui/material/Input';
 // import FilledInput from '@mui/material/FilledInput';
@@ -18,6 +18,7 @@ import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+
 const Login = () => {
   const navigate = useNavigate();
   const { login } = useContext(CoursesData);
@@ -42,7 +43,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    login(userDetails, location?.state?.from)
+    login(userDetails, location?.state?.from);
   };
   // console.log(userDetails)
 
@@ -56,10 +57,29 @@ const Login = () => {
       </div>
       <Toaster />
       <div className="login_right">
-        <Typography className="login_right_title">Welcome Back!</Typography>
+        <img src={logo} alt="logo" />
+        <Typography className="login_right_title">
+          <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome To</span>{" "}
+          <br />
+          <span>Sd Campus</span>
+        </Typography>
         <div className="login_right_input_container">
+          <p>Please enter your mobile number to Login </p>
           <FormControl variant="outlined">
-            <InputLabel>Email</InputLabel>
+            <InputLabel style={{ width: "20rem" }}>Enter Mobile No.</InputLabel>
+            <OutlinedInput
+              className="input_email"
+              // id="outlined-adornment-password"
+              // type={showPassword ? 'text' : 'password'}
+              type="number"
+              name="phone_number"
+              onChange={(e) => handleChange(e)}
+              label="number"
+            />
+          </FormControl>
+
+          {/* <FormControl variant="outlined">
+            <InputLabel style={{ width: "20rem" }}>Enter Email</InputLabel>
             <OutlinedInput
               className="input_email"
               // id="outlined-adornment-password"
@@ -67,22 +87,11 @@ const Login = () => {
               type="email"
               name="email_phoneNumber"
               onChange={(e) => handleChange(e)}
-              endAdornment={
-                <InputAdornment position="end">
-                  {/* <IconButton
-                                    // aria-label="toggle password visibility"
-                                    // onClick={handleClickShowPassword}
-                                    // onMouseDown={handleMouseDownPassword}
-                                    // edge="end"
-                                    >
-                                        {showPassword ? <VisibilityOff /> : <Visibility />}
-                                    </IconButton> */}
-                </InputAdornment>
-              }
               label="Email"
             />
-          </FormControl>
-          <FormControl variant="outlined">
+          </FormControl> */}
+
+          {/* <FormControl variant="outlined">
             <InputLabel htmlFor="outlined-adornment-password">
               Password
             </InputLabel>
@@ -106,25 +115,15 @@ const Login = () => {
               }
               label="Password"
             />
-          </FormControl>
+          </FormControl> */}
         </div>
         {/* <p className="login_forgetPassword">Forgot Password?</p> */}
         <div className="login_right_button_cont">
           <Button className="login_right_button" onClick={handleSubmit}>
-            Login
+            Send OTP
           </Button>
         </div>
-        <div className="login_right_register">
-          <p>
-            Create an account?{" "}
-            <span
-              onClick={() => navigate("/signup", { state: { from: 'login' } })} c
-              style={{ cursor: "pointer" }}
-            >
-              Register
-            </span>
-          </p>
-        </div>
+
         {/* <div className="login_right_sign_in_with">
           <p>───── or sign in with ─────</p>
         </div>
