@@ -63,6 +63,16 @@ const OTP = () => {
             placeholder=""
             style={{ border: "none", outline: "none" }}
           />
+          <OutlinedInput
+            className="otp_input"
+            placeholder=""
+            style={{ border: "none", outline: "none" }}
+          />
+          <OutlinedInput
+            className="otp_input"
+            placeholder=""
+            style={{ border: "none", outline: "none" }}
+          />
         </div>
 
         <div className="otp_right_button_cont">
