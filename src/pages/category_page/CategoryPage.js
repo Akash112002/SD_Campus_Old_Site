@@ -21,6 +21,7 @@ import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
+import BookCounselling from "../course_details/book_counselling/BookCounselling";
 
 const CustomPrevArrow = (props) => {
   return (
@@ -340,6 +341,10 @@ const CategoryPage = ({ title }) => {
                 </div>
               </div> */}
 
+              <div>
+                <Testimonial />
+              </div>
+
               <div className="top_educators_yt" data-aos="fade-right">
                 <div className="top_educators_yt_upper">
                   <h1>
@@ -369,10 +374,10 @@ const CategoryPage = ({ title }) => {
                       </div>
                       <div className="yt_description">
                         <h1>{item?.title}</h1>
-                        <p>
+                        {/* <p>
                           By:{" "}
                           <span className="primary_color">{item.owner ? item?.owner : 'Owner'}</span>
-                        </p>
+                        </p> */}
                       </div>
                       {/* <img
                         src={playbtn}
@@ -384,10 +389,13 @@ const CategoryPage = ({ title }) => {
                 </div>
               </div>
 
-              <div>
-                <Testimonial />
+              <div className="book_counselling">
+                <Wrapper>
+                  <BookCounselling />
+                </Wrapper>
               </div>
-              <div style={{ marginBottom: "2rem" }}>
+
+              <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
                 <Faq />
               </div>
             </div>
