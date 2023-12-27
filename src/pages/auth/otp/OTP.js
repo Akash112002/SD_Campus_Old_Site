@@ -6,6 +6,10 @@ import { Button, Typography } from "@mui/material";
 import OutlinedInput from "@mui/material/OutlinedInput";
 
 const OTP = () => {
+
+
+
+  
   return (
     <div className="otp_container">
       <div className="otp_left">

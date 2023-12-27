@@ -66,7 +66,7 @@ const Login = () => {
         <div className="login_right_input_container">
           <p>Please enter your mobile number to Login </p>
           <FormControl variant="outlined">
-            <InputLabel style={{ width: "20rem" }}>Enter Mobile No.</InputLabel>
+            <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
             <OutlinedInput
               className="input_email"
               // id="outlined-adornment-password"
