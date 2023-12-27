@@ -817,7 +817,13 @@ export const CoursesDataContext = ({ children }) => {
                     localStorage.setItem('token', res?.data?.data?.token)
                     localStorage.setItem('isLoggedIn', true)
                     localStorage.removeItem('isOtpAccess')
-                    navigate('/')
+                    if (res?.data?.data?.isNew) {
+                        navigate('/stream')
+                    }
+                    else {
+
+                        navigate('/')
+                    }
                 }
                 if (!res?.data?.status) {
                     // console.log('coming')
