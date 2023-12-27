@@ -30,7 +30,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
       >
         <div className="explore_heading_arrow_box">
           <p className="explore_heading">
-            Discover <span className="primary_color">Learning</span>
+            Explore <span className="primary_color">Exams</span>
           </p>
           <div>
             <KeyboardArrowLeftIcon

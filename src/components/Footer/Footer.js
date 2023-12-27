@@ -21,11 +21,7 @@ const Footer = () => {
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
-                Welcome to Student Dream Campus, the place where unshakeable
-                dedication and academic achievement collide! Founded with the
-                goal of revolutionising the educational experience, we are proud
-                of our outstanding faculty and innovative approach to content
-                that equips students to succeed in any exam.
+                SD Campus is Student’s First Choice Learning Platform in India.  Our expert educators bring a wealth of knowledge, ensuring personalized attention and comprehensive exam preparation for different competitive examination including TET(Teaching Eligibility Test), Defence, Police Exams, Sainik School, JNV School etc.
               </p>
             </div>
             <div className="call_us">
@@ -37,7 +33,7 @@ const Footer = () => {
             </div>
 
             <div className="company">
-              <h3>COMPANY</h3>
+              <h3>Company</h3>
               <NavLink to="/">
                 <p>Home</p>
               </NavLink>
@@ -47,8 +43,8 @@ const Footer = () => {
               <NavLink to="/contact_us">
                 <p>Contact Us</p>
               </NavLink>
-              <NavLink to="/exams">
-                <p>Blog</p>
+              <NavLink to="/jobs">
+                <p>Exams</p>
               </NavLink>
               <NavLink to="/carrier_with_us">
                 <p>Carrer with Us</p>
@@ -57,43 +53,51 @@ const Footer = () => {
                 <p>Our Initiative</p>
               </NavLink>
               <NavLink to="/exam_info">
-                <p>Exam Info</p>
+                <p>Online Support</p>
               </NavLink>
             </div>
             <div className="courses">
-              <h3>COURSES</h3>
+              <h3>Products</h3>
               <NavLink to="/bestselling_courses">
-                <p>Bestselling Courses</p>
+                <p>Live Classes</p>
               </NavLink>
               <NavLink to="/just_launched">
-                <p>Just Launched</p>
+                <p>Mock Tests</p>
               </NavLink>
               <NavLink to="/ssc_bank_exams">
-                <p>SSC & Bank Exams</p>
+                <p>Stationery Items</p>
+              </NavLink>
+              <NavLink to="/">
+                <p>Study Material</p>
               </NavLink>
             </div>
 
             <div className="other_courses">
-              <h3>OTHER COURSES</h3>
+              <h3>Latest Online Coaching</h3>
               <NavLink to="/UPSE_perlims_exams">
-                <p>UPSC Prelims Courses</p>
+                <p>Teaching Online Coaching</p>
               </NavLink>
               <NavLink to="/judiciary_exam">
-                <p>Judiciary Exams</p>
+                <p>Defence Online Coaching</p>
               </NavLink>
               <NavLink to="/state_PSC_courses">
-                <p>State PSC Courses</p>
+                <p>Police Exam Coaching</p>
+              </NavLink>
+              <NavLink to="">
+                <p>NVS Online Coaching</p>
               </NavLink>
             </div>
             <div className="policies">
-              <h3>POLICIES</h3>
+              <h3>Policies</h3>
               <NavLink to="/terms_&_conditions">
                 <p>Terms & Conditions</p>
               </NavLink>
               <NavLink to="/return_refund_policy">
-                <p>Return & Refund Policy</p>
+                <p>Return Policy</p>
               </NavLink>
-
+              <NavLink to="">
+                <p> Refund Policy </p>
+              </NavLink>
               <NavLink to="/privacy_policy">
                 <p>Privacy Policy</p>
               </NavLink>
