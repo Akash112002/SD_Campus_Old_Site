@@ -98,19 +98,24 @@ const Footer = () => {
                 <p>Privacy Policy</p>
               </NavLink>
 
-              <img
-                src={playstore}
-                alt="playstore"
-                width="100px"
-                style={{ cursor: "pointer", marginTop: "1.5rem" }}
-              />
+              <NavLink
+                to="https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share"
+                target="_blank"
+              >
+                <img
+                  src={playstore}
+                  alt="playstore"
+                  width="100px"
+                  style={{ cursor: "pointer" }}
+                />
+              </NavLink>
 
-              <img
+              {/* <img
                 src={appstore}
                 alt="appstore"
                 width="100px"
                 style={{ cursor: "pointer" }}
-              />
+              /> */}
             </div>
           </div>
           <div className="upper_part">

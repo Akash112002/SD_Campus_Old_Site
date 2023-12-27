@@ -125,7 +125,7 @@ const Navbar = () => {
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
-                        <NavLink className="title" to={item.path}>
+                        <NavLink className="title" to={item.path} target="_blank">
                           {item.title}
                         </NavLink>
                       </li>
@@ -138,7 +138,7 @@ const Navbar = () => {
                   ) : (
                     <li key={index}>
                       <div>{item?.icon ? item.icon : null}</div>
-                      <NavLink className="title" to={item.path}>
+                      <NavLink className="title" to={item.path} target="_blank">
                         {item.title}
                       </NavLink>
                     </li>

@@ -851,9 +851,9 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        const data = { otp: language };
+        const data = { language: language };
         axios
-            .post(
+            .put(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
                 data,
                 config
@@ -893,7 +893,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         const data = { stream: stream };
         axios
-            .post(
+            .put(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
                 data,
                 config
