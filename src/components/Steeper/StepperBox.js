@@ -77,7 +77,7 @@ const StepperBox = ({ coupon, course }) => {
 
   // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
-    let amount = parseInt(course?.amount)
+    let amount = parseInt(course?.discount)
     // console.log(course?.amount)
     // const helper =
     const dataForGenerate = {

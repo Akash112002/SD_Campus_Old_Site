@@ -53,9 +53,9 @@ const Navbar = () => {
     {
       title: "Store",
       path: token
-        ? `https://www.store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
         // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        : `https://www.store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
+        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -77,6 +77,7 @@ const Navbar = () => {
     : "";
   // const userDetails = ''
   const handleLogout = () => {
+    localStorage.clear()
     localStorage.removeItem("userDetails");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
@@ -124,7 +125,7 @@ const Navbar = () => {
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
-                        <NavLink className="title" to={item.path}>
+                        <NavLink className="title" to={item.path} target="_blank">
                           {item.title}
                         </NavLink>
                       </li>
@@ -137,7 +138,7 @@ const Navbar = () => {
                   ) : (
                     <li key={index}>
                       <div>{item?.icon ? item.icon : null}</div>
-                      <NavLink className="title" to={item.path}>
+                      <NavLink className="title" to={item.path} target="_blank">
                         {item.title}
                       </NavLink>
                     </li>
@@ -165,9 +166,9 @@ const Navbar = () => {
           <NavLink
             to={
               token
-                ? `https://www.store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
                 // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : `https://www.store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
@@ -180,11 +181,19 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to="/login">
+              <NavLink className="login_link" to="/signup">
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
           )}
+          {isLoggedIn !== null && (
+            <div className="login_signup" onClick={() => handleLogout()}>
+              <NavLink className="login_link" >
+                <p className="reg_btn">Logout</p>
+              </NavLink>
+            </div>
+          )}
+
 
           {userDetails && (
             <>

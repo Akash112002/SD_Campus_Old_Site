@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { padding } from "@mui/system";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
-  // console.log('line6', course)
+  console.log('line6', course)
 
   const [couponReset, setCouponReset] = useState(true);
   const {
@@ -126,12 +126,17 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                 <p>{course?.batchName}</p>
                 <p className="validity">(Validity {course?.validity} Months)</p>
                 <p className="payable_price">
-                  ₹ {course?.amount} only{" "}
+                  ₹ {course?.discount} only{" "}
                   <span style={{ color: "#D9D9D9", fontSize: "11px" }}>
-                    ₹  {course?.amount * (1 - course?.discount / 100)}
+                    {/* ₹  {course?.amount * (1 - course?.discount / 100)} */}
+                    <del>₹  {course?.amount}</del>
                   </span>{" "}
                   <span style={{ color: "#4CAF50", fontSize: "11px" }}>
-                    {course?.discount}% OFF
+                    {(
+                      ((course?.amount - course?.discount) /
+                        course?.amount) *
+                      100
+                    ).toFixed(0)}% OFF
                   </span>
                 </p>
               </span>
@@ -149,7 +154,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                   </div>
 
                   <div className="subtotal_right">
-                    <p> &nbsp;₹  {course?.amount} </p>
+                    <p> &nbsp;₹  {course?.discount} </p>
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
@@ -185,7 +190,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                     <p style={{ color: "green " }}>
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
-                        ? (course?.amount *
+                        ? (course?.discount *
                           verifyCouponResponse?.data?.couponValue) /
                         100
                         : verifyCouponResponse?.data?.couponValue}
@@ -199,24 +204,24 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                   <p>₹   {(verifyCouponResponse?.status
                     ? verifyCouponResponse?.data?.couponType == "percentage"
                       ? (
-                        course?.amount -
-                        (course?.amount *
+                        course?.discount -
+                        (course?.discount *
                           verifyCouponResponse?.data?.couponValue) /
                         100
                       ).toFixed(2)
-                      : course?.amount - verifyCouponResponse?.data?.couponValue
-                    : course?.amount) < 0
+                      : course?.discount - verifyCouponResponse?.data?.couponValue
+                    : course?.discount) < 0
                     ? 0
                     : verifyCouponResponse?.status
                       ? verifyCouponResponse?.data?.couponType == "percentage"
                         ? (
-                          course?.amount -
-                          (course?.amount *
+                          course?.discount -
+                          (course?.discount *
                             verifyCouponResponse?.data?.couponValue) /
                           100
                         ).toFixed(2)
-                        : course?.amount - verifyCouponResponse?.data?.couponValue
-                      : course?.amount}</p>
+                        : course?.discount - verifyCouponResponse?.data?.couponValue
+                      : course?.discount}</p>
                 </span>
               </div>
             </div>

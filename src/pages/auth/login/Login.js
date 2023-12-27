@@ -21,7 +21,7 @@ import { Toaster } from "react-hot-toast";
 
 const Login = () => {
   const navigate = useNavigate();
-  const { login } = useContext(CoursesData);
+  const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
   const handleClickShowPassword = () => setShowPassword((show) => !show);
@@ -30,8 +30,9 @@ const Login = () => {
   };
 
   const [userDetails, setUserDetails] = useState({
-    email_phoneNumber: "",
-    password: "",
+    // email_phoneNumber: "",
+    // password: "",
+    user_phone: ""
     // deviceName: "POCO",
     // deviceConfig: "ABC123",
     // fcmtoken: "",
@@ -43,7 +44,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    login(userDetails, location?.state?.from);
+    signup(userDetails, location?.state?.from);
   };
   // console.log(userDetails)
 
@@ -59,9 +60,9 @@ const Login = () => {
       <div className="login_right">
         <img src={logo} alt="logo" />
         <Typography className="login_right_title">
-          <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome To</span>{" "}
+          <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
           <br />
-          <span>Sd Campus</span>
+          <span>SD Campus</span>
         </Typography>
         <div className="login_right_input_container">
           <p>Please enter your mobile number to Login </p>
@@ -69,53 +70,12 @@ const Login = () => {
             <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
             <OutlinedInput
               className="input_email"
-              // id="outlined-adornment-password"
-              // type={showPassword ? 'text' : 'password'}
-              type="number"
-              name="phone_number"
+              type="text"
+              name="user_phone"
               onChange={(e) => handleChange(e)}
               label="number"
             />
           </FormControl>
-
-          {/* <FormControl variant="outlined">
-            <InputLabel style={{ width: "20rem" }}>Enter Email</InputLabel>
-            <OutlinedInput
-              className="input_email"
-              // id="outlined-adornment-password"
-              // type={showPassword ? 'text' : 'password'}
-              type="email"
-              name="email_phoneNumber"
-              onChange={(e) => handleChange(e)}
-              label="Email"
-            />
-          </FormControl> */}
-
-          {/* <FormControl variant="outlined">
-            <InputLabel htmlFor="outlined-adornment-password">
-              Password
-            </InputLabel>
-            <OutlinedInput
-              className="input_email"
-              id="outlined-adornment-password"
-              type={showPassword ? "text" : "password"}
-              name="password"
-              onChange={(e) => handleChange(e)}
-              endAdornment={
-                <InputAdornment position="end">
-                  <IconButton
-                    aria-label="toggle password visibility"
-                    onClick={handleClickShowPassword}
-                    onMouseDown={handleMouseDownPassword}
-                    edge="end"
-                  >
-                    {showPassword ? <VisibilityOff /> : <Visibility />}
-                  </IconButton>
-                </InputAdornment>
-              }
-              label="Password"
-            />
-          </FormControl> */}
         </div>
         {/* <p className="login_forgetPassword">Forgot Password?</p> */}
         <div className="login_right_button_cont">

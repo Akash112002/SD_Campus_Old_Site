@@ -27,11 +27,16 @@
 
 .otp_input {
   border-radius: 14px;
-  border: 2px solid #a1a1a1;
+  border: 2px solid #A1A1A1;
   width: 50px;
   height: 50px;
   flex-shrink: 0;
   margin-bottom: 10px;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  text-align: center;
+  /* background-color: red; */
 }
 
 .otp_right_input_container {
@@ -111,7 +116,7 @@
     justify-content: center;
   }
 
-  .otp_right_img > img {
+  .otp_right_img>img {
     height: 80% !important;
     width: 80% !important;
   }

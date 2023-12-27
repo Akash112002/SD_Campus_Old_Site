@@ -18,6 +18,7 @@ import { GET_COURSES } from "../apis/APIS";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
+import Cookies from "js-cookie";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -696,6 +697,232 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
+    const signup = (details, from) => {
+        const utm_campaign = Cookies.get('utm_campaign');
+        const utm_medium = Cookies.get('utm_medium');
+        const utm_source = Cookies.get('utm_source');
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { ...details, utm_campaign: utm_campaign, utm_medium: utm_medium, utm_source: utm_source };
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (!res?.data.status) {
+                    toast.error(res?.data?.msg);
+                }
+
+                if (res?.data?.status) {
+                    if (res?.data?.msg == "This Email Already Exists.") {
+                        toast.error(res?.data?.msg);
+                    }
+                    if (res?.data?.msg == "This Phone Number Already Exists.") {
+                        toast.error(res?.data?.msg);
+                    } else {
+                        localStorage.setItem('token', res?.data?.data)
+                        toast.success(
+                            res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
+                        );
+                        // toast.success('OTP Sent')
+                        // localStorage.setItem('isOtpAccess', true)
+                        setTimeout(() => {
+                            navigate('/otp', {
+                                state: {
+                                    otp: res?.data?.msg,
+                                    phone: details?.user_phone,
+                                    from: 'signup'
+                                }
+                            })
+
+                        }, 2000)
+
+                        // navigate('/')
+
+                    }
+                }
+            })
+            .catch((e) => console.log(e));
+    };
+
+
+    const resendOtp = (phone) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = {
+            user_phone: phone
+        }
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/resendOtp`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    // localStorage.setItem('isLoggedIn', true)
+                    // navigate('/')
+                }
+                if (!res?.data?.status) {
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    //verify OTP
+    const verifyOtp = (otp) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { otp: otp };
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/verifyOtp`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    localStorage.setItem('token', res?.data?.data?.token)
+                    localStorage.setItem('isLoggedIn', true)
+                    localStorage.removeItem('isOtpAccess')
+                    if (res?.data?.data?.isNew) {
+                        navigate('/stream')
+                    }
+                    else {
+
+                        navigate('/')
+                    }
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    //User Language
+    const updateUserlanguage = (language) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { language: language };
+        axios
+            .put(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    // localStorage.setItem('isLoggedIn', true)
+                    // localStorage.removeItem('isOtpAccess')
+                    // navigate('/')
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const updateUserStream = (stream) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { stream: stream };
+        axios
+            .put(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
+                data,
+                config
+            )
+            .then((res) => {
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    // localStorage.setItem('isLoggedIn', true)
+                    // localStorage.removeItem('isOtpAccess')
+                    // navigate('/')
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+
 
     let contextData = {
         getCourses: getCourses,
@@ -725,6 +952,11 @@ export const CoursesDataContext = ({ children }) => {
         initiatePayment: initiatePayment,
         verifyCoupon: verifyCoupon,
         setVerifyCouponResponse: setVerifyCouponResponse,
+        signup: signup,
+        verifyOtp: verifyOtp,
+        resendOtp: resendOtp,
+        updateUserStream: updateUserStream,
+        updateUserlanguage: updateUserlanguage,
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,
