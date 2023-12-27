@@ -77,6 +77,7 @@ const Navbar = () => {
     : "";
   // const userDetails = ''
   const handleLogout = () => {
+    localStorage.clear()
     localStorage.removeItem("userDetails");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
@@ -180,11 +181,19 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to="/login">
+              <NavLink className="login_link" to="/signup">
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
           )}
+          {isLoggedIn !== null && (
+            <div className="login_signup" onClick={() => handleLogout()}>
+              <NavLink className="login_link" >
+                <p className="reg_btn">Logout</p>
+              </NavLink>
+            </div>
+          )}
+
 
           {userDetails && (
             <>

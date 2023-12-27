@@ -1,8 +1,8 @@
 import React, { useContext, useState } from "react";
-import login_bg from "../../../assets/login/login_bg.png";
+import login_bg from "../../../assets/login/login_pic.png";
 import "./Signup.css";
 import { Button, Typography } from "@mui/material";
-
+import logo from "../../../assets/login/logo.png";
 import IconButton from "@mui/material/IconButton";
 // import Input from '@mui/material/Input';
 // import FilledInput from '@mui/material/FilledInput';
@@ -127,8 +127,14 @@ const Signup = () => {
           />
         </div>
         <div className="login_right">
-          <Typography className="login_right_title">Welcome Signup</Typography>
+          <img src={logo} alt="logo" />
+          <Typography className="login_right_title">
+            <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
+            <br />
+            <span>SD Campus</span>
+          </Typography>
           <div className="login_right_input_container">
+
             {/* <FormControl variant="outlined">
               <InputLabel>Name</InputLabel>
               <OutlinedInput
