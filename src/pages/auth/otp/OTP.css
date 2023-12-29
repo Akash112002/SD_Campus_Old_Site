@@ -1,0 +1,156 @@
+.otp_container {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.otp_left {
+  flex: 1.5;
+  height: 99vh;
+}
+
+.otp_right {
+  flex: 2;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.otp_right_title {
+  color: #333;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: normal;
+  margin-bottom: 10px;
+}
+
+.otp_input {
+  border-radius: 14px;
+  border: 2px solid #A1A1A1;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  /* display: flex;
+  align-items: center;
+  justify-content: center; */
+  text-align: center;
+  /* background-color: red; */
+}
+
+.otp_right_input_container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.otp_forgetPassword {
+  margin-top: 20px;
+  color: var(--secondaryColor);
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.otp_right_button {
+  margin-top: 20px !important;
+  color: #fff !important;
+  width: 400px !important;
+  height: 50px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50px !important;
+  background: var(--Primary--Color, rgba(150, 3, 242, 0.75)) !important;
+  text-transform: capitalize !important;
+  font-size: 1.2rem !important;
+}
+
+.otp_right_sign_in_with {
+  margin-top: 20px;
+  color: #a7a7a7;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: normal;
+}
+
+.otp_right_google {
+  margin-top: 20px;
+  border-radius: 34.084px;
+  background: #fff;
+  box-shadow: 0px 0px 4px 1px rgba(0, 0, 0, 0.25);
+}
+
+.otp_right_register {
+  margin-top: 1rem;
+  color: #807e7e;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  margin-bottom: 2rem;
+}
+
+.otp_right_register span {
+  color: var(--Primary--Color, rgba(150, 3, 242, 0.75));
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+@media (max-width: 500px) {
+  .otp_left {
+    display: none;
+  }
+
+  .otp_right {
+    align-items: center;
+    justify-content: center;
+    height: 99vh;
+  }
+
+  .otp_right_img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .otp_right_img>img {
+    height: 80% !important;
+    width: 80% !important;
+  }
+
+  .otp_right_input_container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .otp_input {
+    width: 10% !important;
+    height: 40px !important;
+  }
+
+  .otp_forgetPassword {
+    font-size: 14px;
+  }
+
+  .otp_right_sign_in_with {
+    font-size: 14px;
+  }
+
+  .otp_right_register {
+    font-size: 14px;
+  }
+
+  .otp_right_register span {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .otp_right_button {
+    width: 300px !important;
+  }
+}

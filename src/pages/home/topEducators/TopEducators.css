@@ -1,0 +1,164 @@
+.top_educators_wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.top_educators_wrapper > h1 {
+  margin-top: 3rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4rem;
+}
+
+.keys > p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.educators {
+  display: flex;
+  gap: 1rem;
+  overflow-x: scroll;
+  white-space: nowrap;
+  width: 100%;
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+}
+
+.educators::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.educators::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.educators:-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.educator_profile {
+  height: 260px;
+  width: 300px !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 30px;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(150, 3, 242, 0.86),
+    rgba(255, 255, 255, 0)
+  );
+}
+
+.educator_profile > img {
+  height: 10rem;
+}
+
+.details {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.details .name {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.details .std_count {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--textGray);
+}
+
+.details .sub {
+  font-size: 12px;
+  color: #4788f4;
+  font-weight: 600;
+}
+
+@media (max-width: 888px) {
+  .keys {
+    gap: 3rem;
+  }
+
+  .keys > p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .keys {
+    gap: 2rem;
+  }
+
+  .keys > p {
+    font-size: 12px;
+  }
+
+  .educators {
+    margin-top: -3rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .top_educators_wrapper > h1 {
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .educators > .educator_profile {
+    height: 220px;
+  }
+
+  .keys {
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  /* .educator_profile > img {
+    width: 8rem;
+  } */
+
+  .details {
+    margin-top: 1rem;
+    gap: 0.6rem;
+  }
+
+  .details .name {
+    font-size: 15px;
+  }
+
+  .details .std_count {
+    font-size: 13px;
+  }
+
+  .details .sub {
+    font-size: 12px;
+  }
+}

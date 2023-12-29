@@ -1,0 +1,138 @@
+.explore_wrapper {
+  width: 100%;
+}
+
+.explore_heading {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.explore_heading_arrow_box {
+  display: flex;
+  justify-content: space-between;
+}
+
+.explore_courses_wrapper {
+  overflow-x: auto;
+}
+
+.explore_courses_container {
+  margin-top: 2rem;
+  display: inline-flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.explore_courses_wrapper::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.explore_courses_wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.explore_courses_wrapper::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.explore_left_icon {
+  position: absolute;
+  /* top: 9rem; */
+  right: 4rem;
+  border: 1px solid var(--dimBlack);
+  border-radius: 50%;
+  cursor: pointer;
+  margin-right: 20px;
+  /* -webkit-border-radius: ;
+  -moz-border-radius: ;
+  -ms-border-radius: ;
+  -o-border-radius: ; */
+  color: var(--textGray) !important;
+}
+
+.explore_right_icon {
+  position: absolute;
+  /* top: 9rem; */
+  right: 2rem;
+  border: 1px solid var(--dimBlack);
+  border-radius: 50%;
+  cursor: pointer;
+  /* -webkit-border-radius: ;
+  -moz-border-radius: ;
+  -ms-border-radius: ;
+  -o-border-radius: ; */
+  color: var(--textGray) !important;
+}
+
+.explore_courses_container > div > .explore_box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-weight: 600;
+  border: 2px solid #eee;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  height: 180px;
+  width: 200px;
+  margin: 5px;
+  cursor: pointer;
+}
+
+.explore_box > img {
+  width: 5.5rem;
+}
+
+.explore_box > p {
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .explore_left_icon,
+  .explore_right_icon {
+    display: none !important;
+  }
+
+  .explore_courses_container > a > .explore_box {
+    height: 145px;
+    width: 145px;
+  }
+}
+
+@media (max-width: 550px) {
+  .explore_courses_container > div > .explore_box {
+    height: 140px;
+    width: 140px;
+  }
+
+  .explore_box > img {
+    width: 3.2rem;
+  }
+
+  .explore_box > p {
+    font-size: 0.8rem;
+  }
+
+  .explore_wrapper > p {
+    font-size: 1.4rem;
+  }
+
+  .explore_courses_container {
+    gap: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .explore_heading {
+    font-size: 1.4rem;
+  }
+
+  .explore_wrapper {
+    margin-top: -1rem;
+  }
+}

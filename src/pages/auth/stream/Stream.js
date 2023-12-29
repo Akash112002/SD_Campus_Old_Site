@@ -1,0 +1,96 @@
+import React, { useContext, useState } from "react";
+import "./Stream.css";
+import police from "../../../assets/login/police.png";
+import civil from "../../../assets/login/civil.png";
+import entrance from "../../../assets/login/entrance.png";
+import railway from "../../../assets/login/railway.png";
+import ssc from "../../../assets/login/ssc.png";
+import teacher from "../../../assets/login/teacher.png";
+import Wrapper from "../../../components/Wrapper/Wrapper";
+import { CoursesData } from "../../../context/courses/Courses";
+
+const Stream = () => {
+  const stream = [
+    {
+      title: "Police Exam",
+      img: police,
+    },
+    {
+      title: "SSC Exam",
+      img: ssc,
+    },
+    {
+      title: "Teacher Exam",
+      img: teacher,
+    },
+    {
+      title: "Entrance Exam",
+      img: entrance,
+    },
+    {
+      title: "Civil Exam",
+      img: civil,
+    },
+    {
+      title: "Railway Exam",
+      img: railway,
+    },
+  ];
+  const { updateUserStream, updateUserlanguage } = useContext(CoursesData)
+  const [language, setLanguage] = useState('')
+  const [streamList, setStreamList] = useState([])
+  const handleStreammList = (data) => {
+    if (streamList?.includes(data?.title)) {
+      let newArr = streamList?.filter((item) => item !== data?.title)
+      setStreamList(newArr)
+    }
+    else {
+      setStreamList((prev) => ([...prev, data?.title]))
+    }
+  }
+
+
+  const handleSave = () => {
+    updateUserStream(streamList)
+    updateUserlanguage(language)
+  }
+  // console.log('STREAM', streamList)
+  return (
+    <>
+      <div className="stream_wrapper">
+        <div className="lang_wrapper">
+          <h2>Choose your medium</h2>
+          <div className="lang_container">
+            <div className="english" onClick={() => setLanguage('en')}>
+              <p className="lang">A</p>
+              <p>English</p>
+            </div>
+            <div className="hindi" onClick={() => setLanguage('hi')}>
+              <p className="lang">अ</p>
+              <p>Hindi</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="select_stream">
+          <h2>Select your stream</h2>
+          <div className="stream_container">
+            {stream?.map((item, index) => (
+              <div className="stream_box" key={index} onClick={() => {
+                handleStreammList(item)
+              }}>
+                <img src={item.img} alt="" />
+                <p>{item.title}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="stream_btn">
+          <button onClick={() => handleSave()}>Save & Continue</button>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Stream;

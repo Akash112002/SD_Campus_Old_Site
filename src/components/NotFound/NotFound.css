@@ -1,0 +1,46 @@
+.not_found_wrapper {
+  height: 50vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.not_found_wrapper > p {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.not_found_wrapper > a > button {
+  outline: none;
+  border: 1px solid var(--secondaryColor);
+  padding: 0.6rem 1.5rem;
+  color: var(--secondaryColor);
+  font-weight: 600;
+  border-radius: 50px;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+  background: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+@media (max-width: 500px) {
+  .not_found_wrapper > img {
+    width: 8.5rem;
+  }
+
+  .not_found_wrapper > p {
+    font-size: 0.9rem;
+  }
+
+  .not_found_wrapper > a > button {
+    padding: 0.6rem 1.3rem;
+
+    font-size: 0.9rem;
+  }
+}
