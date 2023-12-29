@@ -1,0 +1,236 @@
+import React, { useContext, useEffect, useState } from "react";
+import "./Navbar.css";
+import logo from "../../assets/logo.png";
+import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
+import SearchIcon from "@mui/icons-material/Search";
+import { NavLink, useNavigate } from "react-router-dom";
+import DropdownOption from "../Dropdown_option/DropdownOption";
+import hamburgerMenu from "../../assets/hamburger.png";
+import { MdOutlineShoppingCartCheckout } from "react-icons/md";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { CoursesData } from "../../context/courses/Courses";
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
+
+const Navbar = () => {
+  const { getAllCategory, category, selectedCategory, setSelectedCategory } =
+    useContext(CoursesData);
+
+  useEffect(() => {
+    getAllCategory();
+  }, []);
+
+  const [menuOpen, setOpenMenu] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const handleSearchClick = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  const token = localStorage.getItem("token");
+  // console.log('token', token)
+
+  //Popover
+  const [anchorEl, setAnchorEl] = React.useState(null);
+
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
+  const menuOptions = [
+    // { title: "Courses", path: "/courses", icon: null },
+    { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
+    // { title: "Offline Courses", path: "/offline-courses", icon: null },
+    // { title: "Offline Batches", path: "/offline-batches", icon: null },
+    // { title: "Jobs", path: "/jobs", icon: null },
+    {
+      title: "Store",
+      path: token
+        ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
+      icon: <MdOutlineShoppingCartCheckout size={18} />,
+    },
+    // {
+    //   title: "Search",
+    //   path: "",
+    //   icon: <SearchIcon />,
+    // },
+  ];
+
+  // useEffect(() => {
+  //   if (window.location.pathname !== '/login') setFromLogin(false)
+
+  // }, [fromLogin])
+
+  const navigate = useNavigate();
+  let isLoggedIn = localStorage.getItem("isLoggedIn");
+  const userDetails = isLoggedIn
+    ? JSON.parse(localStorage.getItem("userDetails"))
+    : "";
+  // const userDetails = ''
+  const handleLogout = () => {
+    localStorage.clear()
+    localStorage.removeItem("userDetails");
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("token");
+    window.location.reload();
+  };
+  // console.log(isLoggedIn)
+  return (
+    <>
+      <nav className="navbar">
+        <div className="left_section">
+          <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+            <img src={hamburgerMenu} alt="hamburgermenu" />
+          </div>
+          <div className="logo">
+            <NavLink className="title" to="/">
+              <img src={logo} alt="logo"></img>
+            </NavLink>
+          </div>
+          <div className="explore_exam_btn">
+            <DropdownOption
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              category={category}
+            />
+          </div>
+        </div>
+
+        <div className="right_section">
+          <div className="search_container">
+            <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+              {/* <input type="text" placeholder="Search..." /> */}
+            </div>
+            {/* <div className="search-icon" onClick={handleSearchClick}>
+              <SearchIcon />
+            </div> */}
+          </div>
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
+                <>
+                  {item.title == "Store" && "Search" ? (
+                    <>
+                      <li key={index} className="mobile_li">
+                        <div className="store_icon">
+                          {item?.icon ? item.icon : null}
+                        </div>
+                        <NavLink className="title" to={item.path} target="_blank">
+                          {item.title}
+                        </NavLink>
+                      </li>
+                      {/* <li>
+                        <div className="mobile_search">
+                          <input type="text" placeholder="Search here..." />
+                        </div>
+                      </li> */}
+                    </>
+                  ) : (
+                    <li key={index}>
+                      <div>{item?.icon ? item.icon : null}</div>
+                      <NavLink className="title" to={item.path} target="_blank">
+                        {item.title}
+                      </NavLink>
+                    </li>
+                  )}
+                </>
+              ))}
+            </ul>
+          </div>
+          {/* 
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
+                <>
+                  <li key={index}>
+                    <div>{item?.icon ? item.icon : null}</div>
+                    <NavLink className="title" to={item.path}>
+                      {item.title}
+                    </NavLink>
+                  </li>
+                </>
+              ))}
+            </ul>
+          </div> */}
+
+          <NavLink
+            to={
+              token
+                ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+            }
+            // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
+            target="_blank"
+          >
+            <div className="nav_store">
+              <MdOutlineShoppingCartCheckout className="store_icon" />
+              <span> Store</span>
+            </div>
+          </NavLink>
+
+          {!isLoggedIn && (
+            <div className="login_signup">
+              <NavLink className="login_link" to="/signup">
+                <p className="reg_btn">Login/SignUp</p>
+              </NavLink>
+            </div>
+          )}
+          {isLoggedIn !== null && (
+            <div className="login_signup" onClick={() => handleLogout()}>
+              <NavLink className="login_link" >
+                <p className="reg_btn">Logout</p>
+              </NavLink>
+            </div>
+          )}
+
+
+          {userDetails && (
+            <>
+              <AccountCircleIcon
+                aria-describedby={id}
+                variant="contained"
+                onClick={handleClick}
+                sx={{ fontSize: 30, cursor: "pointer" }}
+              />{" "}
+            </>
+          )}
+          <div>
+            <Popover
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              onClose={handleClose}
+              anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "left",
+              }}
+            >
+              <Typography sx={{ p: 2 }}>
+                {" "}
+                {userDetails?.FullName?.split(" ")[0]}
+              </Typography>
+              {isLoggedIn !== null && (
+                <div className="login_signup" onClick={() => handleLogout()}>
+                  <p>Logout</p>
+                </div>
+              )}
+            </Popover>
+          </div>
+        </div>
+      </nav >
+    </>
+  );
+};
+
+export default Navbar;

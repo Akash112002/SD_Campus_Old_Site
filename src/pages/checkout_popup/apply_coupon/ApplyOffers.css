@@ -1,0 +1,267 @@
+.applyoffer_wrapper {
+  width: 100%;
+  display: flex;
+  margin-top: 0.7rem;
+  justify-content: space-between;
+  gap: 0.3rem;
+}
+
+.applyoffer_left_side {
+  width: 0%;
+}
+
+/* 
+.applyoffer_right_side {
+  width: 50%;
+} */
+
+.applyoffer_left_side,
+.applyoffer_right_side {
+  border: 2px solid #d9d9d9;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  padding: 8px;
+}
+
+.applyoffer_right_side {
+  width: 100%;
+}
+
+.coupon_code {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 5px 5px;
+  justify-content: space-between;
+}
+
+.coupon_code>h3 {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.coupon_code>input {
+  border: none;
+  outline: none;
+  font-weight: 600;
+}
+
+.coupon_code>P {
+  font-size: 14px;
+  color: #e3bdfc;
+  font-weight: bold;
+}
+
+.applyoffer_left_side>h3 {
+  margin-top: 0.8rem;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.applyoffer_right_side>h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.coupons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-top: 1rem;
+  margin-bottom: 2.2rem;
+  /* overflow: scroll; */
+}
+
+.coupon_card {
+  box-shadow: 2px 2px 6px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 15px;
+  -webkit-border-radius: 15px;
+  -moz-border-radius: 15px;
+  -ms-border-radius: 15px;
+  -o-border-radius: 15px;
+}
+
+.coupon_upper,
+.coupon_lower {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 10px;
+}
+
+.coupon_upper>.coupon_code,
+.apply_coupon_btn {
+  font-size: 11px;
+  background: #faf2fe;
+  border: 1px dashed var(--primaryColor);
+  color: var(--secondaryColor);
+  padding: 2px 8px;
+  border-radius: 50px;
+  font-weight: 600;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+}
+
+.apply_coupon_btn {
+  background: var(--secondaryColor);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 10px;
+}
+
+.coupon_lower>.coupon_discount {
+  font-size: 11px;
+  color: var(--secondaryColor);
+  font-weight: 600;
+}
+
+.coupon_expiry {
+  font-size: 10px;
+  color: var(--textGray);
+}
+
+.course_details_info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* margin-top: 0.8rem; */
+}
+
+.course_details_info>img {
+  width: 8rem;
+}
+
+.order_description {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 0.5rem;
+}
+
+.order_description>p {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.validity {
+  color: var(--secondaryColor);
+}
+
+.payable_amount {
+  margin-top: 0.8rem;
+}
+
+.payable_amount>h3 {
+  font-weight: 600;
+  font-size: 17px;
+}
+
+.subtotal {
+  box-shadow: 2px 2px 6px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  margin-top: 0.7rem;
+  padding: 8px 8px;
+  gap: 5px;
+}
+
+.subtotal_upper {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px;
+  margin-bottom: 0.5rem;
+}
+
+.discount_cuopan_name {
+  color: #60b863;
+}
+
+.subtotal_left {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.subtotal_right {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: flex-start;
+}
+
+.subtotal_lower {
+  display: flex;
+  font-size: 12px;
+  font-weight: 600;
+  justify-content: space-between;
+  padding: 5px 6px;
+}
+
+.order_description>.payable_price {
+  font-weight: 600;
+  color: #000;
+  font-size: 14px;
+}
+
+.apply_coupon_btn {
+  cursor: pointer;
+}
+
+.coupon_applied {
+  width: 100%;
+  background-color: #f3f4f6;
+  height: 45px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  padding: 5px;
+}
+
+.coupon_input {
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  background: transparent;
+  color: #909090;
+  outline: none;
+  /* text-align: center; */
+}
+
+.coupon_input_select_button {
+  font-size: 14px;
+  color: #b042f5;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .applyoffer_wrapper {
+    flex-direction: column;
+  }
+
+  .applyoffer_left_side {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .applyoffer_wrapper {
+    flex-direction: column;
+  }
+
+  .applyoffer_left_side {
+    width: 100%;
+  }
+}

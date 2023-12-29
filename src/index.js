@@ -1,17 +1,27 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
-
-const root = ReactDOM.createRoot(document.getElementById('root'));
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+import { HashRouter, BrowserRouter } from "react-router-dom";
+import { Login } from "@mui/icons-material";
+import { CoursesDataContext } from "./context/courses/Courses";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
+import CacheBuster from 'react-cache-buster';
+import packageInfo from '../package.json';
+const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
-    <App />
+    <BrowserRouter>
+      <CoursesDataContext>
+        <ScrollToTop />
+        <CacheBuster
+          currentVersion={packageInfo.version}
+          isEnabled={true} //If false, the library is disabled.
+          isVerboseMode={true} //If true, the library writes verbose logs to console.
+          metaFileDirectory={'.'} //If public assets are hosted somewhere other than root on your server.
+        ><App />
+        </CacheBuster>
+      </CoursesDataContext>
+    </BrowserRouter>
   </React.StrictMode>
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();

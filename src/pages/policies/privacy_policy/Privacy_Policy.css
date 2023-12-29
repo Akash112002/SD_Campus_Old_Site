@@ -1,0 +1,21 @@
+.privacy_policy {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.privacy_policy_header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.privacy_policy_collection,
+.use_of_personal_info,
+.sharing_of_personal_info,
+.information_saftey,
+.choice_otp_out {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}

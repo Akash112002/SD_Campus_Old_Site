@@ -1,0 +1,182 @@
+import React, { useContext, useState } from "react";
+import "./StepperBox.css";
+import Box from "@mui/material/Box";
+import Stepper from "@mui/material/Stepper";
+import Step from "@mui/material/Step";
+import StepButton from "@mui/material/StepButton";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import ApplyCoupon from "../../pages/checkout_popup/apply_coupon/ApplyOffers";
+import Payment from "../../pages/checkout_popup/payments/Payment";
+import { CoursesData } from "../../context/courses/Courses";
+
+const steps = ["Apply Offers", "Payments"];
+
+const StepperBox = ({ coupon, course }) => {
+  const [activeStep, setActiveStep] = React.useState(0);
+  const [completed, setCompleted] = React.useState({});
+
+  const totalSteps = () => {
+    return steps.length;
+  };
+
+  const completedSteps = () => {
+    return Object.keys(completed).length;
+  };
+
+  const isLastStep = () => {
+    return activeStep === totalSteps() - 1;
+  };
+
+  const allStepsCompleted = () => {
+    return completedSteps() === totalSteps();
+  };
+
+  const handleNext = () => {
+    const newActiveStep =
+      isLastStep() && !allStepsCompleted()
+        ? // It's the last step, but not all steps have been completed,
+        // find the first step that has been completed
+        steps.findIndex((step, i) => !(i in completed))
+        : activeStep + 1;
+    setActiveStep(newActiveStep);
+  };
+
+  const handleBack = () => {
+    setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  };
+
+  const handleStep = (step) => () => {
+    setActiveStep(step);
+  };
+
+  const handleComplete = () => {
+
+    const newCompleted = completed;
+    newCompleted[activeStep] = true;
+    setCompleted(newCompleted);
+    handleNext();
+  };
+
+  const handleReset = () => {
+    setActiveStep(0);
+    setCompleted({});
+  };
+  const [selectedCoupon, setSelectedCoupon] = useState({
+    name: '',
+    value: '', type: ''
+
+  })
+
+  const {
+
+    verifyCouponResponse,
+    initiatePayment
+  } = useContext(CoursesData);
+
+
+  // const { initiatePayment } = useContext(CoursesData)
+  const makePayment = () => {
+    let amount = parseInt(course?.discount)
+    // console.log(course?.amount)
+    // const helper =
+    const dataForGenerate = {
+      // products: [{ productId: course?.id, quantity: 1 }],
+      batchId: course?.id,
+      totalAmount: amount?.toFixed(2),
+      // totalAmount: 1.1,
+      couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
+      // couponId: null,
+      // couponId: "657697aab5400554eec28060",
+      // addressId: addressId?.id,
+      // addressId: "6569cc46fff983c866c97b25",
+    };
+
+
+    // if (addressId !== "") {
+    initiatePayment(dataForGenerate);
+    // } else {
+    // toast.error("Select Address");
+    // }
+  }
+  return (
+    <>
+      <Box sx={{ width: "100%" }}>
+        {/* <Stepper nonLinear activeStep={activeStep} className="stepper">
+          {steps.map((label, index) => (
+            <Step key={label} completed={completed[index]} className="steps">
+              <StepButton
+                color="inherit"
+                onClick={handleStep(index)}
+                className="steps"
+              >
+                <span className="steps_label">{label}</span>
+              </StepButton>
+            </Step>
+          ))}
+        </Stepper> */}
+        <div>
+          {allStepsCompleted() ? (
+            <React.Fragment>
+              <Typography sx={{ mt: 2, mb: 1 }}>
+                All steps completed - you&apos;re finished
+              </Typography>
+              <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
+                <Box sx={{ flex: "1 1 auto" }} />
+                <button onClick={handleReset} className="backtooffers">
+                  Back To Offers
+                </button>
+              </Box>
+            </React.Fragment>
+          ) : (
+            <React.Fragment>
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} />}
+              {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
+
+              <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
+                <Box sx={{ flex: "1 1 auto" }} />
+                {/* <button
+                  onClick={handleNext}
+                  sx={{ mr: 1 }}
+                  className="next_button"
+                >
+                  Next
+                </button> */}
+                {activeStep !== steps.length &&
+                  (completed[activeStep] ? (
+                    <p
+                      sx={{
+                        display: "flex",
+                        justifyContent: "flex-start",
+                        color: "red",
+                      }}
+                      className="step_completed"
+                    >
+                      Step {activeStep + 1} already completed
+                    </p>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        makePayment()
+                        handleComplete()
+
+                      }}
+                      className="continue_button"
+                    >
+                      {/* {completedSteps() === totalSteps() - 1
+                        ? "Finish"
+                        : "Make Payment"} */}
+                      Make Payment
+                    </button>
+                  ))}
+                {/* <button onClick={() => makePayment()}> Pay</button> */}
+              </Box>
+            </React.Fragment>
+          )}
+        </div>
+      </Box>
+    </>
+  );
+};
+
+export default StepperBox;
