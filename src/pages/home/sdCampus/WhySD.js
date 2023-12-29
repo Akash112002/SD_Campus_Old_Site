@@ -31,7 +31,10 @@ const WhySD = () => {
               Why <span className="primary_color">SD Campus?</span>
             </h1>
             <p>
-              SD Campus is India’s premier learning platform for students in classes 6 to 12. We provide affordable access to education with a commitment to excellence. At SD Campus, we take pride in being more than just an EdTech company.
+              SD Campus is India’s premier learning platform for students in
+              classes 6 to 12. We provide affordable access to education with a
+              commitment to excellence. At SD Campus, we take pride in being
+              more than just an EdTech company.
               <br></br>
               <strong>We Provide</strong>
             </p>

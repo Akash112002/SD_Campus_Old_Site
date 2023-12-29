@@ -1,39 +1,17 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
-import { CoursesData } from "../../../context/courses/Courses";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import Educators from "../../../components/Educators/Educators";
+import Wrapper from "../../../components/Wrapper/Wrapper";
 
 const TopEducators = ({ from, list }) => {
-  const { staff, getAllStaff } = useContext(CoursesData);
-
-  const [size, setSize] = useState(0);
-  const [count, setCount] = useState(6);
-
-  // console.log(staff)
-  const handleClick = (to) => {
-    if (to == "forward" && count <= staff?.data?.length) {
-      setSize(size - 150);
-      setCount(count + 1);
-    } else if (to == "backward" && count > 6) {
-      setSize(size + 150);
-      setCount(count - 1);
-    }
-  };
-
-  useEffect(() => {
-    getAllStaff();
-  }, []);
-  // console.log('line55', staff)
-  //console.log('list', list)
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
         {from == "Course Details" && (
           <h1>
             Learn with India’s Best{" "}
-            <span className="primary_color">Educator</span>
+            <span className="primary_color">Educators</span>
           </h1>
         )}
         {from !== "Course Details" && (
@@ -60,69 +38,12 @@ const TopEducators = ({ from, list }) => {
           </>
         )}
 
-        <div className="explore_heading_arrow_box">
-          <div>
-            <KeyboardArrowLeftIcon
-              fontSize="large"
-              onClick={() => handleClick("backward")}
-              className="explore_left_icon"
-            />
+        <div style={{ marginTop: "-2rem" }}>
+          <Wrapper>
+            <Educators />
+          </Wrapper>
+        </div>
 
-            <KeyboardArrowRightIcon
-              fontSize="large"
-              className="explore_right_icon"
-              onClick={() => handleClick("forward")}
-            />
-          </div>
-        </div>
-        {/* <div className="educators_container"> */}
-        <div className="educators">
-          {from !== "Course Details"
-            ? staff?.data?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <img src={item.profilePhoto} alt="profile" />
-                  <div className="details">
-                    <p className="name">{item.FullName}</p>
-                    {/* <p className="std_count">10 Selections</p>
-                <p className="sub">
-                  {item.subject.toString().slice(0, 29)}{" "}
-                  {item.subject.toString()?.length > 30 ? "..." : ""}
-                </p> */}
-                  </div>
-                </div>
-              ))
-            : list?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <img
-                    src={item.profilePhoto}
-                    alt="profile"
-                    style={{ height: "10rem" }}
-                  />
-                  <div className="details">
-                    <p className="name">{item.name}</p>
-                    {/* <p className="std_count">10 Selections</p>
-                <p className="sub">
-                  {item.subject.toString().slice(0, 29)}{" "}
-                  {item.subject.toString()?.length > 30 ? "..." : ""}
-                </p> */}
-                  </div>
-                </div>
-              ))}
-        </div>
         {/* </div> */}
       </div>
     </>

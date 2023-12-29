@@ -181,7 +181,7 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to="/signup">
+              <NavLink className="login_link" to="/login">
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
