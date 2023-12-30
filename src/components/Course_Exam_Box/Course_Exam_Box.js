@@ -2,6 +2,7 @@ import React from "react";
 import "./Course_Exam_Box.css";
 import { IoCalendarOutline } from "react-icons/io5";
 import { IoMdStarOutline } from "react-icons/io";
+import { IoIosClock } from "react-icons/io";
 import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 
@@ -48,17 +49,17 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                 </p>
 
                 <p className="course_duration">
-                  <IoMdStarOutline /> COURSE DURATION :
+                  <IoIosClock /> Duration :
                   <span style={{ fontWeight: "600", color: "#000" }}>
-                    {item.duration}
+                    {item.duration} Days
                   </span>
                 </p>
                 <p className="price_discount">
-                  {item?.salePrice == "0" ? (
+                  {item?.realPrice == "0" ? (
                     <p className="course_price">Free</p>
                   ) : (
                     <p className="course_price">
-                      ₹{item.salePrice == 0 ? 'FREE' : item?.realPrice}{" "}
+                      ₹{item.realPrice == 0 ? 'FREE' : item?.salePrice}{" "}
                       <span>
                         <del>₹{item.realPrice == 0 ? '' : item?.realPrice}</del>
                       </span>
@@ -68,10 +69,10 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                   <p className="course_discount">
                     {(item?.realPrice - item?.salePrice) / item?.realPrice > 0
                       ? (
-                          ((item?.realPrice - item?.salePrice) /
-                            item?.realPrice) *
-                          100
-                        ).toFixed(0) + "% OFF"
+                        ((item?.realPrice - item?.salePrice) /
+                          item?.realPrice) *
+                        100
+                      ).toFixed(0) + "% OFF"
                       : ""}
                   </p>
                 </p>
@@ -83,14 +84,12 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                   onClick={() => {
                     if (from !== "test") {
                       navigate(
-                        `/${
-                          item?.category?.slug !== ""
-                            ? item?.category?.slug
-                            : "category"
-                        }/${
-                          item?.batchSlug !== ""
-                            ? item?.batchSlug
-                            : "batch-name"
+                        `/${item?.category?.slug !== ""
+                          ? item?.category?.slug
+                          : "category"
+                        }/${item?.batchSlug !== ""
+                          ? item?.batchSlug
+                          : "batch-name"
                         }`,
                         {
                           state: {
@@ -100,41 +99,44 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                       );
                     }
                   }}
-                  // if(from=='test'){
+                // if(from=='test'){
 
-                  // }
+                // }
 
-                  // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
+                // onClick={() => navigate(`/${slug}/${item?.batchSlug}`)}
                 >
                   Explore Now
                 </button>
                 <button
                   className="buy_now"
                   onClick={() => {
-                    if (from !== "test") {
-                      if (localStorage.getItem("isLoggedIn")) {
-                        navigate(
-                          `/${
-                            item?.category?.slug !== ""
-                              ? item?.category?.slug
-                              : "category"
-                          }/${
-                            item?.batchSlug !== ""
-                              ? item?.batchSlug
-                              : "batch-name"
-                          }`,
-                          {
-                            state: {
-                              id: item?.id,
-                              payModal: true,
-                            },
-                          }
-                        );
-                      } else {
-                        navigate("/login");
-                      }
-                    }
+                    window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
                   }}
+                // onClick={() => {
+                //   if (from !== "test") {
+                //     if (localStorage.getItem("isLoggedIn")) {
+                //       navigate(
+                //         `/${
+                //           item?.category?.slug !== ""
+                //             ? item?.category?.slug
+                //             : "category"
+                //         }/${
+                //           item?.batchSlug !== ""
+                //             ? item?.batchSlug
+                //             : "batch-name"
+                //         }`,
+                //         {
+                //           state: {
+                //             id: item?.id,
+                //             payModal: true,
+                //           },
+                //         }
+                //       );
+                //     } else {
+                //       navigate("/login");
+                //     }
+                //   }
+                // }}
                 >
                   Buy Now
                 </button>
