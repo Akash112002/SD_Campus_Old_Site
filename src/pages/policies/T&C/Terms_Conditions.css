@@ -19,16 +19,22 @@
 
 .terms_condition_wrapper > div > p {
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .terms_condition_wrapper p {
   margin-top: 1rem;
   font-weight: 500;
   font-size: 1rem;
+  line-height: 1.5rem;
 }
 
 .terms_condition_wrapper ul {
   margin-left: 2rem;
   margin-top: 1rem;
+}
+
+.terms_condition_wrapper ul li {
+  margin: 10px;
+  font-weight: 500;
 }
