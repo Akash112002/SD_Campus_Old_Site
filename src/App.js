@@ -39,6 +39,7 @@ import Stream from "./pages/auth/stream/Stream";
 import MyCourses from "./pages/after_login/my_courses/MyCourses";
 import CourseInfo from "./pages/after_login/course_info/CourseInfo";
 import SubjectDetails from "./pages/after_login/course_info/subjects/subject_detail/SubjectDetails";
+import LiveLecture from "./pages/after_login/course_info/subjects/live_lectures/LiveLecture";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -109,6 +110,7 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/course-detail-page" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
+          <Route path="/live-lecture" element={<LiveLecture />} />
         </Routes>
       </div>
     </>

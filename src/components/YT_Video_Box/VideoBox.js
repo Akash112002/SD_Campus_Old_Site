@@ -4,7 +4,7 @@ import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
 import { NavLink } from "react-router-dom";
 
-const VideoBox = ({ yt_title }) => {
+const VideoBox = ({ yt_title, view }) => {
   const top_educators_videos = [
     {
       img: ytposter,
@@ -37,7 +37,7 @@ const VideoBox = ({ yt_title }) => {
         <div className="top_educators_yt_upper">
           <h1>{yt_title}</h1>
           <NavLink to="./view-all">
-            <p>View All</p>
+            <p>{view}</p>
           </NavLink>
         </div>
 

@@ -131,7 +131,7 @@ const MyCourses = () => {
           </div>
 
           <div className="youtube_free_courses">
-            <VideoBox yt_title="Free Learning" />
+            <VideoBox yt_title="Free Learning" view="View All" />
           </div>
         </Wrapper>
       </div>

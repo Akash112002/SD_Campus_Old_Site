@@ -13,12 +13,15 @@ const Info = () => {
         <div className="info_container">
           <div className="info_upper">
             <h2>Course Description</h2>
-            <button
-              style={{ display: "flex", alignItems: "center", gap: "5px" }}
-            >
-              <MdOutlineFileDownload size={18} />
-              <span className="hide_btn_text">Download Course</span> Curriculam
-            </button>
+            <div className="laptop_btn">
+              {" "}
+              <button
+                style={{ display: "flex", alignItems: "center", gap: "5px" }}
+              >
+                <MdOutlineFileDownload size={18} />
+                Download Course Curriculam
+              </button>
+            </div>
           </div>
 
           <p
@@ -78,7 +81,14 @@ const Info = () => {
                   will be provided
                 </li>
               </ol>
-              and
+              <div className="phone_btn">
+                <button
+                  style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                >
+                  <MdOutlineFileDownload size={18} />
+                  Download Course Curriculam
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -89,7 +99,7 @@ const Info = () => {
         </div>
 
         <div>
-          <VideoBox yt_title="Free Learning" />
+          <VideoBox yt_title="Free Learning" view="View All"/>
         </div>
       </div>
     </>

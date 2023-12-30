@@ -40,7 +40,9 @@ const TopEducators = ({ from, list }) => {
 
         <div style={{ marginTop: "-2rem" }}>
           <Wrapper>
-            <Educators />
+            <div style={{ width: "100%", overflow: "hidden" }}>
+              <Educators />
+            </div>
           </Wrapper>
         </div>
 

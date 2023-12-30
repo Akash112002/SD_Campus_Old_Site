@@ -14,7 +14,7 @@
   width: 100%;
   justify-content: space-between;
 }
-.info_upper > button {
+.laptop_btn > button {
   background: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -58,11 +58,11 @@ ol > li {
   font-weight: 600;
 }
 
-@media (max-width: 550px) {
-  button > .hide_btn_text {
-    display: none;
-  }
+.phone_btn {
+  display: none;
+}
 
+@media (max-width: 550px) {
   .info_upper > h2 {
     font-size: 1.3rem;
   }
@@ -77,6 +77,25 @@ ol > li {
   ol > li {
     font-size: 0.9rem;
   }
+
+  .phone_btn {
+    display: flex;
+  }
+
+  .phone_btn > button {
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--secondaryColor);
+    border: 1px solid var(--secondaryColor);
+    padding: 10px 15px;
+    margin-top: 1rem;
+    margin-left: 3rem;
+  }
+
+  .laptop_btn {
+    display: none;
+  }
 }
 
 @media (max-width: 400px) {
@@ -86,5 +105,16 @@ ol > li {
 
   .info_upper > button {
     padding: 8px;
+  }
+
+  .phone_btn > button {
+    background: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    color: var(--secondaryColor);
+    border: 1px solid var(--secondaryColor);
+    padding: 10px;
+    margin-top: 1rem;
+    margin-left: 2rem;
   }
 }
