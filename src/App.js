@@ -94,8 +94,8 @@ const App = () => {
           />
           <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
           <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
-          <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
-          <Route path="/privacy_policy" element={<Privacy_Policy />} />
+          <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
+          <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
           {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
           <Route path="/blog" element={<Exams />} />
