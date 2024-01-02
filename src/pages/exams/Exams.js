@@ -4,7 +4,6 @@ import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
 import Latest_Articles from "./latest_articles/Latest_Articles";
 import Footer from "../../components/Footer/Footer";
-import PoliceExams from "./police_exams/PoliceExams";
 import TopCourses from "../home/top_courses/TopCourses";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../context/courses/Courses";

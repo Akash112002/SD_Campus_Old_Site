@@ -3,8 +3,30 @@ import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import Educators from "../../../components/Educators/Educators";
 import Wrapper from "../../../components/Wrapper/Wrapper";
+import { CoursesData } from "../../../context/courses/Courses";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 
 const TopEducators = ({ from, list }) => {
+  const { staff, getAllStaff } = useContext(CoursesData);
+
+  const [size, setSize] = useState(0);
+  const [count, setCount] = useState(6);
+
+  // console.log(staff)
+  const handleClick = (to) => {
+    if (to == "forward" && count <= staff?.data?.length) {
+      setSize(size - 150);
+      setCount(count + 1);
+    } else if (to == "backward" && count > 6) {
+      setSize(size + 150);
+      setCount(count - 1);
+    }
+  };
+
+  useEffect(() => {
+    getAllStaff();
+  }, []);
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
@@ -38,15 +60,70 @@ const TopEducators = ({ from, list }) => {
           </>
         )}
 
-        <div style={{ marginTop: "-2rem" }}>
-          <Wrapper>
-            <div style={{ width: "100%", overflow: "hidden" }}>
-              <Educators />
-            </div>
-          </Wrapper>
-        </div>
 
-        {/* </div> */}
+        <div className="explore_heading_arrow_box">
+          <div>
+            <KeyboardArrowLeftIcon
+              fontSize="large"
+              onClick={() => handleClick("backward")}
+              className="explore_left_icon"
+            />
+
+            <KeyboardArrowRightIcon
+              fontSize="large"
+              className="explore_right_icon"
+              onClick={() => handleClick("forward")}
+            />
+          </div>
+        </div>
+        {/* <div className="educators_container"> */}
+        <div className="educators">
+          {from !== "Course Details"
+            ? staff?.data?.map((item, index) => (
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 1s",
+                  }}
+                >
+                  <img src={item.profilePhoto} alt="profile" />
+                  <div className="details">
+                    <p className="name">{item.FullName}</p>
+                    {/* <p className="std_count">10 Selections</p>
+                <p className="sub">
+                  {item.subject.toString().slice(0, 29)}{" "}
+                  {item.subject.toString()?.length > 30 ? "..." : ""}
+                </p> */}
+                  </div>
+                </div>
+              ))
+            : list?.map((item, index) => (
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 1s",
+                  }}
+                >
+                  <img
+                    src={item.profilePhoto}
+                    alt="profile"
+                    style={{ height: "10rem" }}
+                  />
+                  <div className="details">
+                    <p className="name">{item.name}</p>
+                    {/* <p className="std_count">10 Selections</p>
+                <p className="sub">
+                  {item.subject.toString().slice(0, 29)}{" "}
+                  {item.subject.toString()?.length > 30 ? "..." : ""}
+                </p> */}
+                  </div>
+                </div>
+              ))}
+        </div>
       </div>
     </>
   );
