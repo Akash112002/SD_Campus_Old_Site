@@ -17,11 +17,13 @@ import { CircularProgress } from "@mui/material";
 
 const Exams = () => {
 
-  const { getBlogs, blog, loading } = useContext(CoursesData);
+  const { getBlogs, blog, loading, getLatestBlogs , latestBlogs , setSelectedCategory , selectedCategory } = useContext(CoursesData);
   useEffect(() => {
     getBlogs()
+    getLatestBlogs()
 
   }, [])
+  // n -
   return (
     <>
       <NavBar />
@@ -32,15 +34,15 @@ const Exams = () => {
         </div>
 
         <div>
-          <Latest_Articles blog={blog} />
+          <Latest_Articles blog={latestBlogs} />
+        </div>
+       
+        <div>
+          <TeachersExams blog={blog}  selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory} />
         </div>
 
         <div>
-          <TeachersExams />
-        </div>
-
-        <div>
-          <PoliceExams />
+          <PoliceExams  blog={blog} selectedCategory={selectedCategory} setSelectedCategory={setSelectedCategory}/>
         </div>
 
         <div>
@@ -49,7 +51,7 @@ const Exams = () => {
           </Wrapper>
         </div>
 
-        <div>
+        {/* <div>
           <SSC_Exams />
         </div>
 
@@ -63,7 +65,7 @@ const Exams = () => {
 
         <div>
           <Community />
-        </div>
+        </div> */}
       </div>}
 
       <Footer />
