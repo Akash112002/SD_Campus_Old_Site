@@ -120,6 +120,9 @@
   .article_box {
     width: 30rem;
   }
+  .article_title {
+    font-size: 1.3rem;
+  }
 }
 
 @media (max-width: 500px) {
@@ -129,5 +132,11 @@
 
   .pagination > div > nav > ul > li {
     font-size: 0.5rem !important;
+  }
+}
+
+@media (max-width: 350px) {
+  .article_box {
+    width: 20rem;
   }
 }

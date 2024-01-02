@@ -1,0 +1,43 @@
+.exam_title {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--dimBlack);
+}
+
+.teachers_exam,
+.police_exams {
+  display: flex;
+}
+
+.police_exams {
+  margin-bottom: 4rem;
+}
+
+.exams_top_courses {
+  margin-top: 2rem;
+}
+
+.exam_box_div,
+.police_exam_div {
+  width: 100%;
+}
+
+.right_teacher_exam_box,
+.right_police_exam_box {
+  width: 40%;
+}
+
+.exams_top_courses {
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 800px) {
+  .right_police_exam_box,
+  .right_teacher_exam_box {
+    display: none;
+  }
+
+  .exam_title {
+    font-size: 1.3rem;
+  }
+}
