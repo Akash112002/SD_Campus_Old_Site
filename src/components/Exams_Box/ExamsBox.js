@@ -4,9 +4,12 @@ import Wrapper from "../Wrapper/Wrapper";
 import examboximg1 from "../../assets/exmas/article1.png";
 import examboximg2 from "../../assets/exmas/article2.png";
 import { CoursesData } from "../../context/courses/Courses";
+import { useNavigate } from "react-router-dom";
 
-const ExamsBox = ({ blog, title }) => {
+const ExamsBox = ({ blog, title , category }) => {
   // console.log(blogCategory);
+  const navigate = useNavigate();
+  
 
   return (
     <>
@@ -14,11 +17,15 @@ const ExamsBox = ({ blog, title }) => {
         <Wrapper>
           <h1 className="exam_title">{title}</h1>
           <div className="exams_box_container">
-            {blog?.blogs?.map((item, index) => (
+            {blog?.map((item, index) => (
               <div
                 className="exams_box_item"
                 key={index}
-                onClick={() => (window.location.href = "/exam_details")}
+                onClick={() => navigate(`/jobs/${item?.slug}`, {
+                  state: {
+                    id: item?.id
+                  }
+                })}
               >
                 <img src={item?.featuredImage} alt="bookimg" />
                 <h2>{item.title}</h2>

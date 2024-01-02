@@ -40,6 +40,7 @@ export const CoursesDataContext = ({ children }) => {
     const [loading, setLoading] = useState(false)
     // const [blog, setBlog] = useState();
     // const [blogData, setBlogData] = useState();
+    const[categoryBlogs , setCategoryBlogs] = useState([]);
     const [blog, setBlog] = useState();
     const[blogCategory , setBlogCategory] = useState();
     const [blogById, setBlogById] = useState();
@@ -570,6 +571,7 @@ export const CoursesDataContext = ({ children }) => {
     const getBlogs = async (stream) => {
         let category = "";
         if(stream) category = stream;
+        console.log("res Catgeory"+ category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -579,38 +581,71 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        // axios
+        let allCategory = await axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllCategory`,
+                config
+            )
+            // console.log("res all "+allCategory.data?.data);
+
+
+
+            let data = await Promise.all(
+                allCategory.data?.data?.map( async(item, index) => {
+                            // console.log(item?.id);
+                            const newDataForItem =await axios
+                                .get(
+                                    `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${item.id}`,
+                                    config
+                                );
+                            // console.log(newDataForItem);
+                            if(newDataForItem?.data?.data?.blogs.length > 0){ 
+                            return {
+                              index,
+                              title : item?.name ,
+                              data: newDataForItem?.data?.data?.blogs,
+                            };
+                        }
+                            
+                          })
+            )
+            // console.log(data);
+            data = data.filter((element) => element !== undefined)
+
+            
+
+            setCategoryBlogs(data);
+       
+        // if( category) {
+        //     await axios
         //     .get(
-        //         ` https://sdblog.trando.in/wp-json/wp/v2/posts?per_page=10`,
+        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${category}`,
         //         config
         //     )
         //     .then((res) => {
-        //         setBlog(res?.data);
+        //         setBlog(res?.data?.data);
+                
         //         setLoading(false)
+        //         console.log("api response withCateory" ,res?.data?.data);
+        //         // console.log(res);
+        //         return res?.data?.data;
         //     })
         //     .catch((e) => console.log(e));
-        if( category) {
-            axios
-            .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${category}`,
-                config
-            )
-            .then((res) => {
-                setBlog(res?.data?.data);
-                setLoading(false)
-            })
-            .catch((e) => console.log(e));
-        }
-        axios
-            .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
-                config
-            )
-            .then((res) => {
-                setBlog(res?.data?.data);
-                setLoading(false)
-            })
-            .catch((e) => console.log(e));
+        // }else{
+        //     await axios
+        //     .get(
+        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlog(res?.data?.data);
+        //         setLoading(false);
+        //         console.log("api response" ,res);
+        //         return res?.data?.data;
+        //     })
+        //     .catch((e) => console.log(e));
+        // }
+        
     };
 
     
@@ -1054,6 +1089,7 @@ export const CoursesDataContext = ({ children }) => {
         banner: banner,
         // blog: blog,
         // blogData: blogData,
+        categoryBlogs: categoryBlogs,
         latestBlogs: latestBlogs,
         blog: blog,
         blogCategory: blogCategory , 
