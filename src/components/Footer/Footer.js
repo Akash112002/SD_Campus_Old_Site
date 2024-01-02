@@ -75,30 +75,30 @@ const Footer = () => {
             <div className="other_courses">
               <h3>Latest Online Coaching</h3>
               <NavLink to="/UPSE_perlims_exams">
-                <p>Teaching Online Coaching</p>
+                <p>Teaching Online</p>
               </NavLink>
               <NavLink to="/judiciary_exam">
-                <p>Defence Online Coaching</p>
+                <p>Defence Online</p>
               </NavLink>
               <NavLink to="/state_PSC_courses">
-                <p>Police Exam Coaching</p>
+                <p>Police Exam</p>
               </NavLink>
               <NavLink to="">
-                <p>NVS Online Coaching</p>
+                <p>NVS Online</p>
               </NavLink>
             </div>
             <div className="policies">
               <h3>Policies</h3>
-              <NavLink to="/terms_&_conditions">
+              <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
               </NavLink>
-              <NavLink to="/return_refund_policy">
+              {/* <NavLink to="/return_refund_policy">
                 <p>Return Policy</p>
               </NavLink>
               <NavLink to="">
                 <p> Refund Policy </p>
-              </NavLink>
-              <NavLink to="/privacy_policy">
+              </NavLink> */}
+              <NavLink to="/privacy-policy">
                 <p>Privacy Policy</p>
               </NavLink>
 
