@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect , useState } from "react";
 import "./Exams.css";
 import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
@@ -6,6 +6,7 @@ import Latest_Articles from "./latest_articles/Latest_Articles";
 import Footer from "../../components/Footer/Footer";
 import PoliceExams from "./police_exams/PoliceExams";
 import TopCourses from "../home/top_courses/TopCourses";
+import Community from "./community/Community";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
@@ -20,16 +21,24 @@ const Exams = () => {
     loading,
     getLatestBlogs,
     latestBlogs,
-    setSelectedCategory,
-    selectedCategory,
+    category,
+    categoryBlogs,
+    getAllCategory,
     courses,
   } = useContext(CoursesData);
-
+  // const item = [1,2,3,4,5];
+  const [items , setItems] = useState([]);
+//  console.log(category);
   useEffect(() => {
-    getBlogs();
     getLatestBlogs();
-  }, []);
+    getAllCategory();
+    getBlogs();
+    // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
+  }, []); 
+  
   // n -
+  // console.log(categoryBlogs);
+  
   return (
     <>
       <NavBar />
@@ -53,16 +62,42 @@ const Exams = () => {
           <div>
             <Latest_Articles blog={latestBlogs} />
           </div>
+          {
+            categoryBlogs.map((item , index) => {
+              return (
 
-          <Wrapper>
+                <Wrapper>
+                  <div className="police_exams">
+                    <div className="police_exam_div">
+                    <ExamsBox
+                       key={index}
+                       title={item.title}
+                        blog={item.data}
+                     />
+                    </div>
+                    { index == 0 &&  <div className="right_teacher_exam_box">
+                                      <LatestArticles />
+                                     </div>
+                    }
+                    { index == 1 && <div className="right_police_exam_box">
+                                       <BookCounselling />
+                                    </div>
+                    }
+                  </div>
+                </Wrapper>
+              )
+            })
+          }
+
+          {/* <Wrapper>
             <div className="teachers_exam">
               <div className="exam_box_div">
                 {" "}
                 <ExamsBox
                   title="Teachers Exams"
                   blog={blog}
-                  selectedCategory={selectedCategory}
-                  setSelectedCategory={setSelectedCategory}
+                  category={"6561b5684bdbed480d6a53ce"}
+                  
                 />
               </div>
 
@@ -70,16 +105,16 @@ const Exams = () => {
                 <LatestArticles />
               </div>
             </div>
-          </Wrapper>
+          </Wrapper> */}
 
-          <Wrapper>
+          {/* <Wrapper>
             <div className="police_exams">
               <div className="police_exam_div">
                 <ExamsBox
                   title="Police Exams"
                   blog={blog}
-                  selectedCategory={selectedCategory}
-                  setSelectedCategory={setSelectedCategory}
+                  category={"6561b5684bdbed480d6a53ce"}
+                  // setSelectedCategory={setSelectedCategory}
                 />
               </div>
 
@@ -87,12 +122,15 @@ const Exams = () => {
                 <BookCounselling />
               </div>
             </div>
-          </Wrapper>
+          </Wrapper> */}
 
           <div className="exams_top_courses">
             <Wrapper>
               <TopCourses courses={courses} />
             </Wrapper>
+          </div>
+          <div>
+            <Community />
           </div>
         </div>
       )}

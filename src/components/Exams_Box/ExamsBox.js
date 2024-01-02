@@ -5,8 +5,9 @@ import examboximg1 from "../../assets/exmas/article1.png";
 import examboximg2 from "../../assets/exmas/article2.png";
 import { CoursesData } from "../../context/courses/Courses";
 
-const ExamsBox = ({ blog, title }) => {
+const ExamsBox = ({ blog, title , category }) => {
   // console.log(blogCategory);
+  
 
   return (
     <>
@@ -14,7 +15,7 @@ const ExamsBox = ({ blog, title }) => {
         <Wrapper>
           <h1 className="exam_title">{title}</h1>
           <div className="exams_box_container">
-            {blog?.blogs?.map((item, index) => (
+            {blog?.map((item, index) => (
               <div
                 className="exams_box_item"
                 key={index}
