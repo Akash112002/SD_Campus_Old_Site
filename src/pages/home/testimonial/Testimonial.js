@@ -30,11 +30,12 @@ const Testimonial = () => {
               <div className="testimonial_box">
                 <p className="testimonial_description">{item?.message}</p>
                 <div className="testi_desctip">
-                  <img src={item?.photo} alt="img" width="150px" />
+                  <img src={item?.photo} alt="img" />
                   <div className="testimonial_lower_descrip">
                     <p className="student_name">{item?.studentName}</p>
                     <p className="bio">
-                      {item?.rank}-{item?.exam}
+                      {/* {item?.rank}- */}
+                      {item?.exam}
                     </p>
                     <div className="stars">
                       <StarOutlinedIcon

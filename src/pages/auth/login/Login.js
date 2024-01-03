@@ -32,7 +32,7 @@ const Login = () => {
   const [userDetails, setUserDetails] = useState({
     // email_phoneNumber: "",
     // password: "",
-    user_phone: ""
+    user_phone: "",
     // deviceName: "POCO",
     // deviceConfig: "ABC123",
     // fcmtoken: "",
@@ -66,11 +66,11 @@ const Login = () => {
         </Typography>
         <div className="login_right_input_container">
           <p>Please enter your mobile number to Login </p>
-          <FormControl variant="outlined">
+          <FormControl variant="outlined" className="email_input_conatiner">
             <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
             <OutlinedInput
               className="input_email"
-              type="text"
+              type="number"
               name="user_phone"
               onChange={(e) => handleChange(e)}
               label="number"

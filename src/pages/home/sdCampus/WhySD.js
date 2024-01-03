@@ -31,33 +31,45 @@ const WhySD = () => {
               Why <span className="primary_color">SD Campus?</span>
             </h1>
             <p>
-              With our Expert Faculties & high quality content strategy make
-              students crack any exam. You can surely Rely on us to excel.
+              SD Campus is India’s premier learning platform for students in
+              classes 6 to 12. We provide affordable access to education with a
+              commitment to excellence. At SD Campus, we take pride in being
+              more than just an EdTech company.
+              <br></br>
+              <strong>We Provide</strong>
             </p>
             <div className="points">
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                India’s Loved Faculties
+                Live & Scheduled Lectures
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Selection approached content
+                Live One to One Doubt Solving Sessions
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Subject wise & exam wise Free Test
+                Daily Practice Papers
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Best in class doubt solution
+                Expert Faculty Team
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                All Competitive exam Study Material
+                Subject Wise Mock Test
               </p>
               <p>
                 <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Exam Oriented Test Series
+                Complete Structured Study Material
+              </p>
+              <p>
+                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
+                Individual Progress Tracking
+              </p>
+              <p>
+                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
+                Comprehensive Syllabus Coverage & Practice
               </p>
             </div>
           </div>

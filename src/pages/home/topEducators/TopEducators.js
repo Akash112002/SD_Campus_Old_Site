@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
+import Educators from "../../../components/Educators/Educators";
+import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
@@ -25,15 +27,13 @@ const TopEducators = ({ from, list }) => {
   useEffect(() => {
     getAllStaff();
   }, []);
-  // console.log('line55', staff)
-  //console.log('list', list)
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
         {from == "Course Details" && (
           <h1>
             Learn with India’s Best{" "}
-            <span className="primary_color">Educator</span>
+            <span className="primary_color">Educators</span>
           </h1>
         )}
         {from !== "Course Details" && (
@@ -59,6 +59,7 @@ const TopEducators = ({ from, list }) => {
             </div>
           </>
         )}
+
 
         <div className="explore_heading_arrow_box">
           <div>
@@ -123,7 +124,6 @@ const TopEducators = ({ from, list }) => {
                 </div>
               ))}
         </div>
-        {/* </div> */}
       </div>
     </>
   );

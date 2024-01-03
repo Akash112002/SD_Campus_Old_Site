@@ -1,0 +1,15 @@
+.descrip_mid {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.left_descrip,
+.right_descrip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--textGray);
+}

@@ -36,6 +36,10 @@ import OrderFailed from "./pages/payment/OrderFailed";
 import OrderSuccess from "./pages/payment/OrderSuccess";
 import ViewAll from "./pages/view_all/ViewAll";
 import Stream from "./pages/auth/stream/Stream";
+import MyCourses from "./pages/after_login/my_courses/MyCourses";
+import CourseInfo from "./pages/after_login/course_info/CourseInfo";
+import SubjectDetails from "./pages/after_login/course_info/subjects/subject_detail/SubjectDetails";
+import LiveLecture from "./pages/after_login/course_info/subjects/live_lectures/LiveLecture";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -90,8 +94,8 @@ const App = () => {
           />
           <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
           <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
-          <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
-          <Route path="/privacy_policy" element={<Privacy_Policy />} />
+          <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
+          <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
           {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
           <Route path="/blog" element={<Exams />} />
@@ -103,6 +107,10 @@ const App = () => {
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
           <Route path="/stream" element={<Stream />} />
+          <Route path="/my-courses" element={<MyCourses />} />
+          <Route path="/course-detail-page" element={<CourseInfo />} />
+          <Route path="/subject-details" element={<SubjectDetails />} />
+          <Route path="/live-lecture" element={<LiveLecture />} />
         </Routes>
       </div>
     </>

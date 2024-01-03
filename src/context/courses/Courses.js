@@ -40,12 +40,16 @@ export const CoursesDataContext = ({ children }) => {
     const [loading, setLoading] = useState(false)
     // const [blog, setBlog] = useState();
     // const [blogData, setBlogData] = useState();
+    const[categoryBlogs , setCategoryBlogs] = useState([]);
     const [blog, setBlog] = useState();
+    const[blogCategory , setBlogCategory] = useState();
     const [blogById, setBlogById] = useState();
     const [blogFeaturedMedia, setBlogFeaturedMedia] = useState();
+    const[latestBlogs , setLatestBlogs] = useState();
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
+   
 
     //payment
     const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -564,7 +568,10 @@ export const CoursesDataContext = ({ children }) => {
     //Sd Store Blogs
 
 
-    const getBlogs = async () => {
+    const getBlogs = async (stream) => {
+        let category = "";
+        if(stream) category = stream;
+        console.log("res Catgeory"+ category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -574,17 +581,76 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        axios
+        let allCategory = await axios
             .get(
-                ` https://sdblog.trando.in/wp-json/wp/v2/posts?per_page=10`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllCategory`,
                 config
             )
-            .then((res) => {
-                setBlog(res?.data);
-                setLoading(false)
-            })
-            .catch((e) => console.log(e));
+            // console.log("res all "+allCategory.data?.data);
+
+
+
+            let data = await Promise.all(
+                allCategory.data?.data?.map( async(item, index) => {
+                            // console.log(item?.id);
+                            const newDataForItem =await axios
+                                .get(
+                                    `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${item.id}`,
+                                    config
+                                );
+                            // console.log(newDataForItem);
+                            if(newDataForItem?.data?.data?.blogs.length > 0){ 
+                            return {
+                              index,
+                              title : item?.name ,
+                              data: newDataForItem?.data?.data?.blogs,
+                            };
+                        }
+                            
+                          })
+            )
+            // console.log(data);
+            data = data.filter((element) => element !== undefined)
+
+            
+
+            setCategoryBlogs(data);
+       
+        // if( category) {
+        //     await axios
+        //     .get(
+        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${category}`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlog(res?.data?.data);
+                
+        //         setLoading(false)
+        //         console.log("api response withCateory" ,res?.data?.data);
+        //         // console.log(res);
+        //         return res?.data?.data;
+        //     })
+        //     .catch((e) => console.log(e));
+        // }else{
+        //     await axios
+        //     .get(
+        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlog(res?.data?.data);
+        //         setLoading(false);
+        //         console.log("api response" ,res);
+        //         return res?.data?.data;
+        //     })
+        //     .catch((e) => console.log(e));
+        // }
+        
     };
+
+    
+    
+
     const getBlogById = async (id) => {
         setLoading(true)
         const token = localStorage.getItem("token");
@@ -595,13 +661,23 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
+        // axios
+        //     .get(
+        //         `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlogById(res?.data);
+        //         setLoading(false)
+        //     })
+        //     .catch((e) => console.log(e));
         axios
             .get(
-                `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlog?id=${id}`,
                 config
             )
             .then((res) => {
-                setBlogById(res?.data);
+                setBlogById(res?.data?.data);
                 setLoading(false)
             })
             .catch((e) => console.log(e));
@@ -624,6 +700,41 @@ export const CoursesDataContext = ({ children }) => {
                 setBlogFeaturedMedia(res?.data);
             })
             .catch((e) => console.log(e));
+    };
+    const getLatestBlogs = async () => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        // axios
+        //     .get(
+        //         ` https://sdblog.trando.in/wp-json/wp/v2/posts?per_page=10`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlog(res?.data);
+        //         setLoading(false)
+        //     })
+        //     .catch((e) => console.log(e));
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setLatestBlogs(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
     };
 
 
@@ -851,9 +962,9 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        const data = { otp: language };
+        const data = { language: language };
         axios
-            .post(
+            .put(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
                 data,
                 config
@@ -893,7 +1004,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         const data = { stream: stream };
         axios
-            .post(
+            .put(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
                 data,
                 config
@@ -946,6 +1057,8 @@ export const CoursesDataContext = ({ children }) => {
         // getBlog: getBlog,
         getBlogById: getBlogById,
         getBlogs: getBlogs,
+       
+        getLatestBlogs: getLatestBlogs,
         getBlogFeaturedMedia: getBlogFeaturedMedia,
         login: login,
         setSelectedCategory: setSelectedCategory,
@@ -976,7 +1089,10 @@ export const CoursesDataContext = ({ children }) => {
         banner: banner,
         // blog: blog,
         // blogData: blogData,
+        categoryBlogs: categoryBlogs,
+        latestBlogs: latestBlogs,
         blog: blog,
+        blogCategory: blogCategory , 
         blogById: blogById,
         blogFeaturedMedia: blogFeaturedMedia,
         loading: loading,

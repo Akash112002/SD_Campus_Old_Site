@@ -25,6 +25,7 @@ const ExamsDetails = () => {
     getBlogFeaturedMedia(location?.state?.id);
   }, []);
   const navigate = useNavigate();
+  // console.log(blogById);
 
   return (
     <>
@@ -62,7 +63,7 @@ const ExamsDetails = () => {
                 Exams{">"}{" "}
               </span>
               <span className="primary_color" style={{ cursor: "pointer" }}>
-                {blogById?.title?.rendered}
+                {blogById?.title}
                 {/* General English Practice Sets Exam Warrior Series (English Medium) */}
               </span>
             </p>
@@ -72,13 +73,13 @@ const ExamsDetails = () => {
                   <h1>
                     {/* General English Practice Sets Exam Warrior Series (English
                   Medium) */}
-                    {blogById?.title?.rendered}
+                    {blogById?.title}
                   </h1>
-                  <img src={examDetailImg} alt="examdetailimg" />
+                  <img src={blogById?.featuredImage} alt="examdetailimg" />
                   <div className="exam-details-content">
                     <div
                       dangerouslySetInnerHTML={{
-                        __html: blogById?.content?.rendered,
+                        __html: blogById?.desc,
                       }}
                     ></div>
                   </div>

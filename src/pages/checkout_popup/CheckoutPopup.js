@@ -85,7 +85,12 @@ const CheckoutPopup = ({ course, payModal }) => {
   return (
     <>
       <div className="checkout_wrapper">
-        <button onClick={handleClickOpen} className="buy_now">
+        {/* <button onClick={handleClickOpen} className="buy_now">
+          Buy Now
+        </button> */}
+        <button onClick={() => {
+          window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+        }} className="buy_now">
           Buy Now
         </button>
         <SimpleDialog

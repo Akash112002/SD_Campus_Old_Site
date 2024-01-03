@@ -13,6 +13,7 @@
   padding: 10px 1rem;
   background: #f5e6fe;
   color: var(--secondaryColor);
+  margin-top: 2rem;
 }
 
 .article_compo_upper > h3 {

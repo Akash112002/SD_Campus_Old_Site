@@ -1,70 +1,138 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect , useState } from "react";
 import "./Exams.css";
 import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
 import Latest_Articles from "./latest_articles/Latest_Articles";
-import TeachersExams from "./teachers_exams/TeachersExams";
 import Footer from "../../components/Footer/Footer";
-import PoliceExams from "./police_exams/PoliceExams";
 import TopCourses from "../home/top_courses/TopCourses";
-import Wrapper from "../../components/Wrapper/Wrapper";
-import SSC_Exams from "./ssc_exams/SSC_Exams";
-import Entrance_Exam from "./entrance_exams/Entrance_Exam";
-import Neet_Exams from "./UGC_neet_exams/Neet_Exams";
 import Community from "./community/Community";
+import Wrapper from "../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
+import ExamsBox from "../../components/Exams_Box/ExamsBox";
+import LatestArticles from "../../components/Latest_Articles/LatestArticles";
+import BookCounselling from "../../components/Book_Counseling/BookCounseling";
 
 const Exams = () => {
-
-  const { getBlogs, blog, loading } = useContext(CoursesData);
+  const {
+    getBlogs,
+    blog,
+    loading,
+    getLatestBlogs,
+    latestBlogs,
+    category,
+    categoryBlogs,
+    getAllCategory,
+    courses,
+  } = useContext(CoursesData);
+  // const item = [1,2,3,4,5];
+  const [items , setItems] = useState([]);
+//  console.log(category);
   useEffect(() => {
-    getBlogs()
-
-  }, [])
+    getLatestBlogs();
+    getAllCategory();
+    getBlogs();
+    // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
+  }, []); 
+  
+  // n -
+  // console.log(categoryBlogs);
+  
   return (
     <>
       <NavBar />
 
-      {loading ? <div style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}> <CircularProgress /></div> : <div>
-        <div>
-          {/* <Header /> */}
+      {loading ? (
+        <div
+          style={{
+            minHeight: "90vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {" "}
+          <CircularProgress />
         </div>
+      ) : (
+        <div>
+          <div>{/* <Header /> */}</div>
 
-        <div>
-          <Latest_Articles blog={blog} />
-        </div>
+          <div>
+            <Latest_Articles blog={latestBlogs} />
+          </div>
+          {
+            categoryBlogs.map((item , index) => {
+              return (
 
-        <div>
-          <TeachersExams />
-        </div>
+                <Wrapper>
+                  <div className="police_exams">
+                    <div className="police_exam_div">
+                    <ExamsBox
+                       key={index}
+                       title={item.title}
+                        blog={item.data}
+                     />
+                    </div>
+                    { index == 0 &&  <div className="right_teacher_exam_box">
+                                      <LatestArticles />
+                                     </div>
+                    }
+                    { index == 1 && <div className="right_police_exam_box">
+                                       <BookCounselling />
+                                    </div>
+                    }
+                  </div>
+                </Wrapper>
+              )
+            })
+          }
 
-        <div>
-          <PoliceExams />
-        </div>
+          {/* <Wrapper>
+            <div className="teachers_exam">
+              <div className="exam_box_div">
+                {" "}
+                <ExamsBox
+                  title="Teachers Exams"
+                  blog={blog}
+                  category={"6561b5684bdbed480d6a53ce"}
+                  
+                />
+              </div>
 
-        <div>
-          <Wrapper>
-            <TopCourses />
-          </Wrapper>
-        </div>
+              <div className="right_teacher_exam_box">
+                <LatestArticles />
+              </div>
+            </div>
+          </Wrapper> */}
 
-        <div>
-          <SSC_Exams />
-        </div>
+          {/* <Wrapper>
+            <div className="police_exams">
+              <div className="police_exam_div">
+                <ExamsBox
+                  title="Police Exams"
+                  blog={blog}
+                  category={"6561b5684bdbed480d6a53ce"}
+                  // setSelectedCategory={setSelectedCategory}
+                />
+              </div>
 
-        <div>
-          <Entrance_Exam />
-        </div>
+              <div className="right_police_exam_box">
+                <BookCounselling />
+              </div>
+            </div>
+          </Wrapper> */}
 
-        <div>
-          <Neet_Exams />
+          <div className="exams_top_courses">
+            <Wrapper>
+              <TopCourses courses={courses} />
+            </Wrapper>
+          </div>
+          <div>
+            <Community />
+          </div>
         </div>
-
-        <div>
-          <Community />
-        </div>
-      </div>}
+      )}
 
       <Footer />
     </>

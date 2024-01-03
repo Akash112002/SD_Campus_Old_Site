@@ -9,7 +9,8 @@ import BookCounselling from "../course_details/book_counselling/BookCounselling"
 import Faq from "../courses/asked_Ques/Faq";
 import icon1 from "../../assets/icon1.png";
 import icon2 from "../../assets/icon2.png";
-
+import MyMapComponent from "./Map";
+import MapContainer from "./Map";
 const ContactUs = () => {
   return (
     <>
@@ -25,6 +26,7 @@ const ContactUs = () => {
                 <div className="contact_detail_title">
                   <div className="detail_logo">
                     {" "}
+                    {/* <MapContainer /> */}
                     <img src={icon1} alt="detailLogo" />
                   </div>
 
@@ -32,15 +34,15 @@ const ContactUs = () => {
                 </div>
                 <div className="left_contact_detail">
                   <p>
-                    <span className="primary_color">Email:-</span>Email:-
-                    contact@sdempire.co.in
+                    <span className="primary_color">Email: </span>
+                    <a href="mailto:contact@sdempire.co.in">contact@sdempire.co.in</a>
                   </p>
                   <p>
-                    <span className="primary_color">Phone No:-</span> 7428394519
+                    <span className="primary_color">Phone No: </span> <a href="tel: 7428394519"> 7428394519</a>
                   </p>
                   <p>
-                    <span className="primary_color">Website:-</span>{" "}
-                    www.sdcampus.com
+                    <span className="primary_color">Website: </span>
+                    <a href="https://www.sdcampus.com">www.sdcampus.com</a>
                   </p>
                 </div>
               </div>

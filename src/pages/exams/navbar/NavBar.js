@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import "./NavBar.css";
 import hamburgerMenu from "../../../assets/hamburger.png";
 import logo from "../../../assets/logo.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
@@ -12,10 +12,11 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import Dropdown_Job_Menu from "../../../components/Dropdown_Job_Menu/Dropdown_Job_Menu";
 
 const NavBar = () => {
-  const { getAllCategory } = useContext(CoursesData);
+  const { getAllCategory , getBlogs , categoryBlogs} = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
+    getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -75,6 +76,7 @@ const NavBar = () => {
     localStorage.removeItem("token");
     window.location.reload();
   };
+  const navigate = useNavigate();
 
   return (
     <>
@@ -141,7 +143,27 @@ const NavBar = () => {
 
             {isMenuOpen && (
               <div className="dropdown_menus" onMouseLeave={handleLeave}>
-                <div className="menu-items">
+                {
+                  categoryBlogs?.map((item , index) =>{
+                    return (
+                      <div className="menu-items">
+                         <p>{item.title}</p>
+                         { item.data.map((item2 , index2) =>{
+                          return (
+                            <div key={index2}
+                            onClick={() => navigate(`/jobs/${item2?.slug}`, {
+                              state: {
+                                id: item2?.id
+                              }
+                            })}>{item2.title}</div>
+                         )
+                         })}
+                          
+                       </div>
+                    )
+                  })
+                }
+                {/* <div className="menu-items">
                   <p>Govt. Exams</p>
                   <div>Option 1</div>
                   <div>Option 2</div>
@@ -169,7 +191,7 @@ const NavBar = () => {
                   <div>Option 15</div>
                   <div>Option 16</div>
                   <div>Option 17</div>
-                </div>
+                </div> */}
               </div>
             )}
           </ul>
