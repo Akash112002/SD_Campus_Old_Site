@@ -13,7 +13,7 @@ const Privacy_Policy = () => {
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
               <h1>Privacy Policy</h1>
-              <p>Last updated: December 30, 2023</p>
+              <p>Last updated: January 02, 2023</p>
               <p>
                 This Privacy Policy describes Our policies and procedures on the
                 collection, use and disclosure of Your information when You use
@@ -102,16 +102,23 @@ const Privacy_Policy = () => {
                 <h3>Types of Data Collected</h3>
                 <h4> Personal Data</h4>
                 <p>
-                  While using Our Service, We may ask You to provide Us with
-                  certain personally identifiable information that can be used
-                  to contact or identify You. Personally identifiable
-                  information may include, but is not limited to:
+                  We collect certain information about You to help us serve You better. The information collected by Us is of the following nature:
                 </p>
-                <p>Email address</p>
-                <p>First name and last name</p>
-                <p>Phone number</p>
-                <p>Address, State, Province, ZIP/Postal code, City</p>
-                <p>Usage Data </p>
+                <p>
+                  <ul>
+                    <li>Name</li>
+                    <li>Telephone Number</li>
+                    <li>Email Address</li>
+                    <li>Service Address</li>
+                    <li>Other information about the service address which You give Us</li>
+                    <li>Information about your device</li>
+                    <li>Network information</li>
+                    <li>User uploaded photo</li>
+                    <li>Demographic information such as postcode, preferences and interests</li>
+                    <li>Any other personal information which you give us in connection while booking a service or is relevant to customer surveys and/or offers.</li>
+                  </ul>
+                </p>
+
                 <h4>Usage Data</h4>
                 <p>
                   Usage Data is collected automatically when using the Service.
@@ -446,12 +453,12 @@ const Privacy_Policy = () => {
                   If you have any questions about this Privacy Policy, You can
                   contact us:
                 </p>
-                <p>By email: contact@sdempire.co.in</p>
+                <p>By email: <a href="mailto:contact@sdempire.co.in">contact@sdempire.co.in</a></p>
                 <p>
                   By visiting this page on our website:
-                  https://www.sdcampus.com/
+                  <a href="https://www.sdcampus.com/"> https://www.sdcampus.com/</a>
                 </p>
-                <p>By phone number: +91 7428394519</p>
+                <p>By phone number: <a href="tel:+917428394519">+917428394519</a></p>
               </div>
             </div>
           </div>

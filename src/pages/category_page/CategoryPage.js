@@ -94,7 +94,7 @@ const CategoryPage = ({ title }) => {
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [location?.state?.name]);
-
+  console.log("YT", youtube)
   const { slug } = useParams();
   // console.log(courses)
 
@@ -368,8 +368,8 @@ const CategoryPage = ({ title }) => {
                       <div className="frame_cont_category_page">
                         <iframe
                           id="frame"
-                          // src={item?.video_url}
-                          src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
+                          src={item?.video_url}
+                          // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
                           title="YouTube video player"
                           frameborder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
