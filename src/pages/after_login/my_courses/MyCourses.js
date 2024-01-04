@@ -9,14 +9,17 @@ import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box
 import { CoursesData } from "../../../context/courses/Courses";
 import VideoBox from "../../../components/YT_Video_Box/VideoBox";
 import poster1 from "../../../assets/category/poster1.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const MyCourses = () => {
-  const { getCourses, courses } = useContext(CoursesData);
+  const { getCourses, courses, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
 
   useEffect(() => {
     getCourses();
+    getMyCourses()
+    getRecommendedCourses()
   }, []);
+  // console.log(myCourses)
 
   const my_courses = [
     {
@@ -69,6 +72,8 @@ const MyCourses = () => {
     },
   ];
 
+  const navigate = useNavigate()
+
   return (
     <>
       <Navbar />
@@ -81,12 +86,12 @@ const MyCourses = () => {
           <div className="mycourses">
             <h1>My Courses</h1>
             <div className="mycourse_container">
-              {my_courses.map((item, index) => (
+              {myCourses.map((item, index) => (
                 <div className="mycourses_box">
-                  <img src={item.img} alt="cover" />
+                  <img src={item?.banner} alt="cover" />
 
                   <div className="mycourse_description">
-                    <h2>{item.title}</h2>
+                    <h2>{item?.batchName}</h2>
                     <p>
                       <span
                         style={{
@@ -101,19 +106,23 @@ const MyCourses = () => {
                         <span>
                           Start on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item.startDate}
+                            {item?.startingDate}
                           </span>{" "}
                           | End on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item.endDate}
+                            {item?.endingDate}
                           </span>
                         </span>
                       </span>{" "}
                     </p>
                   </div>
-                  <NavLink to="/course-detail-page">
+                  <div onClick={() => navigate('/course-detail-page', {
+                    state: {
+                      id: item?.batchId
+                    }
+                  })}>
                     <button>Let's Study</button>
-                  </NavLink>
+                  </div>
                 </div>
               ))}
             </div>
@@ -127,7 +136,7 @@ const MyCourses = () => {
               </div>
             </div>
 
-            <Course_Exam_Box courses={courses} />
+            <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
           </div>
 
           <div className="youtube_free_courses">

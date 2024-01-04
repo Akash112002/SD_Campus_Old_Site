@@ -6,7 +6,9 @@ import VideoBox from "../../../../components/YT_Video_Box/VideoBox";
 import Educators from "../../../../components/Educators/Educators";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 
-const Info = () => {
+
+const Info = ({ data }) => {
+
   return (
     <>
       <div className="info_wrapper">
@@ -17,9 +19,11 @@ const Info = () => {
               {" "}
               <button
                 style={{ display: "flex", alignItems: "center", gap: "5px" }}
+
               >
                 <MdOutlineFileDownload size={18} />
-                Download Course Curriculam
+                <a href={data?.planner?.fileLoc} download="My_File.pdf">  Download Course Curriculam </a>
+
               </button>
             </div>
           </div>
@@ -33,13 +37,18 @@ const Info = () => {
           ></p>
 
           <div className="info_lower">
-            <img src={infoPoster} alt="poster" />
+            <img src={data?.banner} alt="poster" />
 
             <div className="info_description">
-              <p>Start Date : 27 Nov 2023</p>
-              <p> Duration : 3 Months </p>
+              <p>Start Date : {data?.startingDate}</p>
+              <p> Duration : {data?.duration} </p>
               <p>Batch Details:</p>
-              <ol>
+
+              <div
+                className="course_description"
+                dangerouslySetInnerHTML={{ __html: data?.description }}
+              />
+              {/* <ol>
                 <li>
                   The Batch is Completely based on the syllabus of Chandigarh
                   JBT PRT 2023.
@@ -80,7 +89,7 @@ const Info = () => {
                   test will held in the SD Campus App Daily Practice Problem
                   will be provided
                 </li>
-              </ol>
+              </ol> */}
               <div className="phone_btn">
                 <button
                   style={{ display: "flex", alignItems: "center", gap: "5px" }}
@@ -99,7 +108,7 @@ const Info = () => {
         </div>
 
         <div>
-          <VideoBox yt_title="Free Learning" view="View All"/>
+          <VideoBox yt_title="Free Learning" view="View All" />
         </div>
       </div>
     </>

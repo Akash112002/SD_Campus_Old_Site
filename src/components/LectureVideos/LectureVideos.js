@@ -6,7 +6,7 @@ import { NavLink } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
 
-const LectureVideos = () => {
+const LectureVideos = ({ lecturesOfBatch }) => {
   const lecture_videos = [
     {
       img: ytposter,
@@ -46,13 +46,13 @@ const LectureVideos = () => {
     <>
       <div className="top_educators_yt" data-aos="fade-right">
         <div className="top_educators_yt_container">
-          {lecture_videos.map((item, index) => (
+          {lecturesOfBatch?.map((item, index) => (
             <NavLink to="/live-lecture">
               <div className="yt_box" key={index}>
                 <img src={ytposter} alt="ytPoster" />
 
                 <div className="yt_description">
-                  <h1 style={{ color: "#000" }}>{item.title}</h1>
+                  <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
 
                   <div className="descrip_mid">
                     <div className="left_descrip">
@@ -60,16 +60,16 @@ const LectureVideos = () => {
                       <span>
                         {" "}
                         Start on{" "}
-                        <span style={{ color: "#000" }}>{item.startDate}</span>
+                        <span style={{ color: "#000" }}>{item.starting_date}</span>
                       </span>
                     </div>
                     <div className="right_descrip">
-                      <GoClock /> {item.duration}
+                      <GoClock /> {item.duration} 45
                     </div>
                   </div>
 
                   <p>
-                    By: <span className="primary_color">{item.owner}</span>
+                    By: <span className="primary_color">{item.owner}XYZ</span>
                   </p>
                 </div>
                 <img src={playbtn} alt="playbtn" className="yt_play_btn" />
