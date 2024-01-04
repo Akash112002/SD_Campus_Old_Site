@@ -8,6 +8,7 @@ import Box from "@mui/material/Box";
 import Info from "../course_info/info/Info";
 import Subjects from "../course_info/subjects/Subjects";
 import Quizzes from "../course_info/quizzes/Quizzes";
+import Announcements from "../course_info/announcements/Announcements";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -64,11 +65,10 @@ export default function MultipleTabs() {
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              <Tab label="Subjects" {...a11yProps(1)} />
+              <Tab label="Lectures" {...a11yProps(1)} />
               <Tab label="Quizzes" {...a11yProps(2)} />
-              <Tab label="Notes" {...a11yProps(3)} />
-              <Tab label="DPP" {...a11yProps(4)} />
-              <Tab label="Announcements" {...a11yProps(5)} />
+
+              <Tab label="Announcements" {...a11yProps(3)} />
             </Tabs>
           </Box>
         </Box>
@@ -84,14 +84,9 @@ export default function MultipleTabs() {
         <CustomTabPanel value={value} index={2}>
           <Quizzes />
         </CustomTabPanel>
+
         <CustomTabPanel value={value} index={3}>
-          NOTES
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={4}>
-          DPP
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={5}>
-          ANNOUNCMENTS
+          <Announcements />
         </CustomTabPanel>
       </div>
     </>

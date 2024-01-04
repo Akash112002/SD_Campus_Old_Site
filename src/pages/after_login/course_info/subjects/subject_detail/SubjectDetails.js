@@ -3,8 +3,8 @@ import "./SubjectDetails.css";
 import Navbar from "../../../../../components/Navbar/Navbar";
 import Footer from "../../../../../components/Footer/Footer";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
-import VideoBox from "../../../../../components/YT_Video_Box/VideoBox";
-import LectureVideos from "../../../../../components/LectureVideos/LectureVideos";
+
+import SubjectTabs from "./subject_tabs/SubjectTabs";
 
 const SubjectDetails = () => {
   return (
@@ -18,24 +18,11 @@ const SubjectDetails = () => {
           </p>
 
           <div className="sub_detail_container">
-            <div className="sub_detail_upper">
+            <div className="tab_header">
               <h1>Mathematics</h1>
-              <div className="search_sort">
-                <select id="sort">
-                  <option value="">Select</option>
-                  <option value="lecturevideos">Lecture Videos</option>
-                  <option value="liveclasses">Live Classes</option>
-                </select>
+              <div className="multiple_tab_container">
+                <SubjectTabs />
               </div>
-            </div>
-
-            <div className="lower_videos">
-              <LectureVideos />
-              <LectureVideos />
-              <LectureVideos />
-              <LectureVideos />
-              <LectureVideos />
-              <LectureVideos />
             </div>
           </div>
         </Wrapper>
