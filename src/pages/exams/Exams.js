@@ -1,4 +1,4 @@
-import React, { useContext, useEffect , useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Exams.css";
 import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
@@ -24,20 +24,22 @@ const Exams = () => {
     categoryBlogs,
     getAllCategory,
     courses,
+    getAllBlogs, allBlogs
   } = useContext(CoursesData);
   // const item = [1,2,3,4,5];
-  const [items , setItems] = useState([]);
-//  console.log(category);
+  const [items, setItems] = useState([]);
+  //  console.log(category);
   useEffect(() => {
     getLatestBlogs();
-    getAllCategory();
+    // getAllCategory();
     getBlogs();
+    // getAllBlogs()
     // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
-  }, []); 
-  
+  }, []);
+
   // n -
   // console.log(categoryBlogs);
-  
+
   return (
     <>
       <NavBar />
@@ -62,25 +64,25 @@ const Exams = () => {
             <Latest_Articles blog={latestBlogs} />
           </div>
           {
-            categoryBlogs.map((item , index) => {
+            categoryBlogs?.map((item, index) => {
               return (
 
                 <Wrapper>
                   <div className="police_exams">
                     <div className="police_exam_div">
-                    <ExamsBox
-                       key={index}
-                       title={item.title}
+                      <ExamsBox
+                        key={index}
+                        title={item.title}
                         blog={item.data}
-                     />
+                      />
                     </div>
-                    { index == 0 &&  <div className="right_teacher_exam_box">
-                                      <LatestArticles />
-                                     </div>
+                    {index == 0 && <div className="right_teacher_exam_box">
+                      <LatestArticles />
+                    </div>
                     }
-                    { index == 1 && <div className="right_police_exam_box">
-                                       <BookCounselling />
-                                    </div>
+                    {index == 1 && <div className="right_police_exam_box">
+                      <BookCounselling />
+                    </div>
                     }
                   </div>
                 </Wrapper>

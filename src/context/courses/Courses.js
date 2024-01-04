@@ -19,6 +19,7 @@ import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
 import Cookies from "js-cookie";
+import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -40,16 +41,17 @@ export const CoursesDataContext = ({ children }) => {
     const [loading, setLoading] = useState(false)
     // const [blog, setBlog] = useState();
     // const [blogData, setBlogData] = useState();
-    const[categoryBlogs , setCategoryBlogs] = useState([]);
+    const [categoryBlogs, setCategoryBlogs] = useState([]);
     const [blog, setBlog] = useState();
-    const[blogCategory , setBlogCategory] = useState();
+    const [blogCategory, setBlogCategory] = useState();
     const [blogById, setBlogById] = useState();
     const [blogFeaturedMedia, setBlogFeaturedMedia] = useState();
-    const[latestBlogs , setLatestBlogs] = useState();
+    const [latestBlogs, setLatestBlogs] = useState();
+    const [allBlogs, setAllBlogs] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
-   
+
 
     //payment
     const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -570,8 +572,8 @@ export const CoursesDataContext = ({ children }) => {
 
     const getBlogs = async (stream) => {
         let category = "";
-        if(stream) category = stream;
-        console.log("res Catgeory"+ category);
+        if (stream) category = stream;
+        console.log("res Catgeory" + category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -586,36 +588,37 @@ export const CoursesDataContext = ({ children }) => {
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllCategory`,
                 config
             )
-            // console.log("res all "+allCategory.data?.data);
+        // const response = allCategory?.data?.data
+        // console.log(response);
 
 
 
-            let data = await Promise.all(
-                allCategory.data?.data?.map( async(item, index) => {
-                            // console.log(item?.id);
-                            const newDataForItem =await axios
-                                .get(
-                                    `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${item.id}`,
-                                    config
-                                );
-                            // console.log(newDataForItem);
-                            if(newDataForItem?.data?.data?.blogs.length > 0){ 
-                            return {
-                              index,
-                              title : item?.name ,
-                              data: newDataForItem?.data?.data?.blogs,
-                            };
-                        }
-                            
-                          })
-            )
-            // console.log(data);
-            data = data.filter((element) => element !== undefined)
+        let data = await Promise.all(
+            allCategory.data?.data?.map(async (item, index) => {
+                // console.log(item?.id);
+                const newDataForItem = await axios
+                    .get(
+                        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${item.id}`,
+                        config
+                    );
+                // console.log(newDataForItem);
+                if (newDataForItem?.data?.data?.blogs.length > 0) {
+                    return {
+                        index,
+                        title: item?.name,
+                        data: newDataForItem?.data?.data?.blogs,
+                    };
+                }
 
-            
+            })
+        )
+        console.log(data);
+        data = data.filter((element) => element !== undefined)
 
-            setCategoryBlogs(data);
-       
+
+
+        setCategoryBlogs(data);
+
         // if( category) {
         //     await axios
         //     .get(
@@ -624,7 +627,7 @@ export const CoursesDataContext = ({ children }) => {
         //     )
         //     .then((res) => {
         //         setBlog(res?.data?.data);
-                
+
         //         setLoading(false)
         //         console.log("api response withCateory" ,res?.data?.data);
         //         // console.log(res);
@@ -645,12 +648,43 @@ export const CoursesDataContext = ({ children }) => {
         //     })
         //     .catch((e) => console.log(e));
         // }
-        
+
     };
 
-    
-    
 
+
+
+    const getAllBlogs = async (id) => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        // axios
+        //     .get(
+        //         `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
+        //         config
+        //     )
+        //     .then((res) => {
+        //         setBlogById(res?.data);
+        //         setLoading(false)
+        //     })
+        //     .catch((e) => console.log(e));
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
+                config
+            )
+            .then((res) => {
+                setAllBlogs(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+    };
     const getBlogById = async (id) => {
         setLoading(true)
         const token = localStorage.getItem("token");
@@ -673,7 +707,7 @@ export const CoursesDataContext = ({ children }) => {
         //     .catch((e) => console.log(e));
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlog?id=${id}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlog?slug=${id}`,
                 config
             )
             .then((res) => {
@@ -1057,7 +1091,7 @@ export const CoursesDataContext = ({ children }) => {
         // getBlog: getBlog,
         getBlogById: getBlogById,
         getBlogs: getBlogs,
-       
+
         getLatestBlogs: getLatestBlogs,
         getBlogFeaturedMedia: getBlogFeaturedMedia,
         login: login,
@@ -1070,6 +1104,7 @@ export const CoursesDataContext = ({ children }) => {
         resendOtp: resendOtp,
         updateUserStream: updateUserStream,
         updateUserlanguage: updateUserlanguage,
+        getAllBlogs: getAllBlogs,
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,
@@ -1092,11 +1127,12 @@ export const CoursesDataContext = ({ children }) => {
         categoryBlogs: categoryBlogs,
         latestBlogs: latestBlogs,
         blog: blog,
-        blogCategory: blogCategory , 
+        blogCategory: blogCategory,
         blogById: blogById,
         blogFeaturedMedia: blogFeaturedMedia,
         loading: loading,
         selectedCategory: selectedCategory
+        , allBlogs: allBlogs
 
 
     };
