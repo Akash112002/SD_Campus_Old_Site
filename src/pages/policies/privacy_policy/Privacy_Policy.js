@@ -13,7 +13,7 @@ const Privacy_Policy = () => {
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
               <h1>Privacy Policy</h1>
-              <p>Last updated: January 02, 2023</p>
+              <p>Last updated: January 04, 2023</p>
               <p>
                 This Privacy Policy describes Our policies and procedures on the
                 collection, use and disclosure of Your information when You use
@@ -426,6 +426,11 @@ const Privacy_Policy = () => {
                   content, privacy policies or practices of any third party
                   sites or services.
                 </p>
+              </div>
+              <div className="dnd">
+                <h2>DND (Do Not Disturb) / NDNC (National Do Not Call)</h2>
+                <p>
+                  By using the Website and/or registering yourself at sdcampus.com you authorize us to contact you via email or phone call or sms and offer you our services, imparting product knowledge, offer promotional offers running on website & offers offered by the associated third parties, for which reasons, personally identifiable information may be collected. And irrespective of the fact if you have also registered yourself under DND or DNC or NCPR service, you still authorize us to give you a call from sdcampus.com for the above mentioned purposes till 365 days of your registration with us.</p>
               </div>
               <div className="changes">
                 <h2>Changes to this Privacy Policy</h2>

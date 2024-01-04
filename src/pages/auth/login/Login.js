@@ -83,6 +83,7 @@ const Login = () => {
             Send OTP
           </Button>
         </div>
+        <p style={{ paddingTop: '10px', margin: "0px 10px 0px 10px" }}>By signing up, you agree to our <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/privacy-policy">Privacy Policy</a> and <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/terms-and-conditions">Terms of Service</a></p>
 
         {/* <div className="login_right_sign_in_with">
           <p>───── or sign in with ─────</p>

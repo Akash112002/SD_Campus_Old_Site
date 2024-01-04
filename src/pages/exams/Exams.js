@@ -130,9 +130,9 @@ const Exams = () => {
               <TopCourses courses={courses} />
             </Wrapper>
           </div>
-          <div>
+          {/* <div>
             <Community />
-          </div>
+          </div> */}
         </div>
       )}
 
