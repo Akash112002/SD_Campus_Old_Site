@@ -4,7 +4,7 @@ import "./Quizzes.css";
 const Quizzes = () => {
   return (
     <>
-      <div>QUIZES</div>
+      <div>Coming soon .......</div>
     </>
   );
 };

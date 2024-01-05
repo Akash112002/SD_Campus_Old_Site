@@ -8,94 +8,19 @@ import { CoursesData } from "../../../../../../context/courses/Courses";
 const Notes = ({ subjectData }) => {
   const { notesOfBatch, getNotes } = useContext(CoursesData)
   useEffect(() => {
-    getNotes(subjectData?.batchId, subjectData?.subjectId)
+    getNotes(subjectData?.batchSlug, subjectData?.subjectId)
   }, [])
-  const notes = [
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-    {
-      heading: "Lecture 1",
-      title: "Notes Name",
-      icon: pdfIcon,
-      downloadIcon: downloadIcon,
-      size: "2.5 MB",
-    },
-  ];
+  
+  const handleDownload = (url) => {
+    const fileUrl = url;
+    const link = document.createElement('a');
+    link.href = fileUrl;
+    link.download = 'downloaded-file';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
 
   // console.log(notesOfBatch)
 
@@ -114,12 +39,17 @@ const Notes = ({ subjectData }) => {
                       <img src={pdfIcon} alt="icon" />
                       <div>
                         <p className="pdf_title">{resItem.resource_title}</p>
-                        <p className="pdf_size">{resItem.size}</p>
+                        <p className="pdf_size">{resItem?.file.fileSize}</p>
                       </div>
                     </div>
                     <div className="pdf_right">
                       {/* <img src={resItem.downloadIcon} alt="icon" /> */}
                       <img src={downloadIcon} alt="icon" />
+                       
+                       {/* <button>
+                        <downloadIcon />
+                        <a href={resItem?.file?.fileLoc} download="My_File.pdf"> </a>
+                       </button> */}
                     </div>
                   </div>
                 })}

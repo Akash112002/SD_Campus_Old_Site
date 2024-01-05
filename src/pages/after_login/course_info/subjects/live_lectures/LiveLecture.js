@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState , useContext, useEffect } from "react";
 import "./LiveLecture.css";
 import { MdForum } from "react-icons/md";
 import { FaAngleDown } from "react-icons/fa6";
@@ -14,8 +14,20 @@ import downloadpdf from "../../../../../assets/live/downloadpdf.png";
 import LectureVideos from "../../../../../components/LectureVideos/LectureVideos";
 import avatarimg from "../../../../../assets/live/avatar.png";
 import ReactPlayer from "react-player";
+import { useParams } from "react-router-dom";
+import CryptoJS from 'crypto-js';
+import { CoursesData } from "../../../../../context/courses/Courses";
 
 const LiveLecture = () => {
+  const {batchSlug , hashId} = useParams();
+  let secretKey = "SDCAMPUS";
+  const bytes = CryptoJS.AES.decrypt(CryptoJS.enc.Base64.parse(hashId).toString(CryptoJS.enc.Utf8), secretKey);;
+  const Id = bytes.toString(CryptoJS.enc.Utf8);
+   console.log(hashId , batchSlug);
+  const { lectureDetails , getLectureById} = useContext(CoursesData);
+  useEffect(() => {
+    getLectureById(Id , batchSlug);
+  }, []);
   const [isChatVisible, setChatVisible] = useState(false);
 
   const handleToggleChat = () => {
@@ -34,22 +46,57 @@ const LiveLecture = () => {
                   {/* <img src={liveImg} alt="Live Img" /> */}
                   <div style={{ borderRadius: "20px" }}>
                     {" "}
-                    <ReactPlayer
-                      url="your-video-file.mp4"
-                      width="98%"
-                      height="100%"
-                      controls
-                      className="custom-player"
-                    />
+                    {/* app or yt --> two condition -----> Live Or Recorded  
+                        if lIve then chat open  and if app then hlsplayer , youtube then youtube player 
+                        take care of if student will not go on youtb */}
+                    { (lectureDetails?.lectureType !== 'APP' && lectureDetails.LiveOrRecorded == "Live") && 
+                    // <ReactPlayer
+                    //   url={ lectureDetails?.link}
+                    //   width="98%"
+                    //   height="100%"
+                    //   controls
+                    //   className="custom-player"
+                    // /> 
+                    <iframe src={lectureDetails?.link}></iframe>
+                    }
+                    { (lectureDetails?.lectureType !== 'APP' && lectureDetails.LiveOrRecorded == "Recorded") && 
+                  //   <ReactPlayer
+                  //   url={ lectureDetails?.link}
+                  //   width="98%"
+                  //   height="100%"
+                  //   controls
+                  //   className="custom-player"
+                  // />
+                  <iframe src={lectureDetails?.link}></iframe>
+                  }
+                  { (lectureDetails?.lectureType === 'APP' && lectureDetails.LiveOrRecorded == "Live") && 
+                    // <ReactPlayer
+                    //   url={ lectureDetails?.link}
+                    //   width="98%"
+                    //   height="100%"
+                    //   controls
+                    //   className="custom-player"
+                    // /> 
+                  <iframe src={lectureDetails?.link}></iframe>}
+                    { (lectureDetails?.lectureType === 'APP' && lectureDetails.LiveOrRecorded == "Recorded") && 
+                  //   <ReactPlayer
+                  //   url={ lectureDetails?.link}
+                  //   width="98%"
+                  //   height="100%"
+                  //   controls
+                  //   className="custom-player"
+                  // /> 
+                  <iframe src={lectureDetails?.link}></iframe>
+                  }
+                  
                   </div>
                   <h1>
-                    UP Police Radio Operator 2023 | UPP RO Target बैच |
-                    Geography Industry & Transportation Practice Set
+                    {lectureDetails?.lectureTitle}
                   </h1>
                   <p>
                     By:{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      Shekhar Sir
+                      {lectureDetails?.teacher?.name}
                     </span>
                   </p>
                 </div>
@@ -57,18 +104,18 @@ const LiveLecture = () => {
                 <div className="live_dpp">
                   <p className="live_dpp_title">DPP Shared with you</p>
                   <p style={{ border: "1px solid #e7e7e7" }}></p>
-                  <div className="live_dpp_pdf">
-                    <div className="dpp_notes_download">
+                  { (lectureDetails?.material?.fileLoc ||  lectureDetails?.dpp?.fileLoc) && <div className="live_dpp_pdf">
+                    { lectureDetails?.material?.fileName && <div className="dpp_notes_download">
                       <img src={pdficon} alt="pdficon" />
-                      NCRT Lecture Notes
+                      {lectureDetails?.material?.fileName}
                       <img src={downloadpdf} alt="downloadpdf" />
-                    </div>
-                    <div className="dpp_notes_download">
+                    </div>}
+                    { lectureDetails?.dpp?.fileName && <div className="dpp_notes_download">
                       <img src={pdficon} alt="pdficon" />
-                      NCRT Lecture Notes
+                      {lectureDetails?.dpp?.fileName}
                       <img src={downloadpdf} alt="downloadpdf" />
-                    </div>
-                  </div>
+                    </div>}
+                  </div> }
                 </div>
               </div>
               <div className="live_right">

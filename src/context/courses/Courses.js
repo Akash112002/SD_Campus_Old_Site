@@ -54,6 +54,9 @@ export const CoursesDataContext = ({ children }) => {
     const [subjectOfBatch, setSubjectOfBatch] = useState([]);
     const [lecturesOfBatch, setLecturesOfBatch] = useState([]);
     const [notesOfBatch, setNotesOfBatch] = useState([]);
+    const [dppsOfBatch, setDppsOfBatch] = useState([]);
+    const [announcements, setAnnouncements] = useState([]);
+    const [lectureDetails, setLectureDetails] = useState({});
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -1129,7 +1132,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getMyCoursesByBatchId = async (id) => {
+    const getMyCoursesByBatchId = async (slug) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -1142,7 +1145,7 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCoursesByBatchId/${id}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCoursesByBatch/${slug}`,
                 config
             )
             .then((res) => {
@@ -1155,7 +1158,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getSubjectOfBatch = async (id) => {
+    const getSubjectOfBatch = async (slug) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -1168,7 +1171,7 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSubjectOfBatch/?batchId=${id}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSubjectOfBatch?batchSlug=${slug}`,
                 config
             )
             .then((res) => {
@@ -1181,7 +1184,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getNotes = async (batchId, subjectId) => {
+    const getNotes = async (batchSlug, subjectId) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -1194,7 +1197,7 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getNotes?batchId=${batchId}&subjectId=${subjectId}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getNotes?batchSlug=${batchSlug}&subjectId=${subjectId}`,
                 config
             )
             .then((res) => {
@@ -1207,7 +1210,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getLecturesOfSubject = async (batchId, subjectId) => {
+    const getDPPs = async (batchSlug, subjectId) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -1220,7 +1223,33 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchId=${batchId}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getDPPs?batchSlug=${batchSlug}&subjectId=${subjectId}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setDppsOfBatch(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
+    const getLecturesOfSubject = async (batchSlug, subjectId) => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchSlug=${batchSlug}`,
                 config
             )
             .then((res) => {
@@ -1233,7 +1262,58 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
+    const getAnnouncements = async (batchSlug) => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
 
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsByBatch/${batchSlug}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setAnnouncements(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
+    const getLectureById = async (id , slug) => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecture?id=${id}&batchSlug=${slug}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setLectureDetails(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
 
 
 
@@ -1280,6 +1360,13 @@ export const CoursesDataContext = ({ children }) => {
         getSubjectOfBatch: getSubjectOfBatch,
         getLecturesOfSubject: getLecturesOfSubject,
         getNotes: getNotes,
+        getDPPs : getDPPs,
+        getLectureById : getLectureById,
+        lectureDetails:lectureDetails,
+        getAnnouncements : getAnnouncements,
+        dppsOfBatch: dppsOfBatch,
+        announcements : announcements,
+        
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,

@@ -74,13 +74,13 @@ export default function SubjectTabs({ subjectData }) {
 
       <div>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <LectureVideos subjectData={subjectData} />
+          <LectureVideos subjectData={subjectData}  />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Notes subjectData={subjectData} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
-          <DPP />
+          <DPP subjectData={subjectData}/>
         </CustomTabPanel>
       </div>
     </>

@@ -6,10 +6,10 @@ import hindi from "../../../../assets/subjects/hindi.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-const Subjects = ({ batchId, data }) => {
+const Subjects = ({ batchId,batchSlug, data }) => {
   const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
   useEffect(() => {
-    getSubjectOfBatch(batchId)
+    getSubjectOfBatch(batchSlug)
   }, [])
   const subjects = [
     {
@@ -87,7 +87,9 @@ const Subjects = ({ batchId, data }) => {
             <div to="/subject-details" onClick={() => {
               navigate('/subject-details', {
                 state: {
-                  batchId: batchId, subjectId: item?.id,
+                  batchId: batchId,
+                  batchSlug : batchSlug,
+                   subjectId: item?.id,
                   batchName: data?.batchName,
                   subjectName: item?.title
                 }

@@ -1,94 +1,30 @@
-import React from "react";
+import React , {useContext , useEffect} from "react";
 import "./Announcements.css";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
-
-const Announcements = () => {
-  const announcements = [
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-    {
-      title: "Hindi Shahiyat GKT SIR",
-      content:
-        "Lorem Ipsum is simply dummy text of the printing and typesetting industry.",
-      date: "09 December 2023",
-    },
-  ];
-  return (
+import { CoursesData } from "../../../../context/courses/Courses";
+const Announcements = ({batchSlug , data}) => {
+  const { announcements , getAnnouncements } = useContext(CoursesData)
+  useEffect(() => {
+    getAnnouncements(batchSlug)
+  }, [])
+  
+  
+    return (
     <>
       <div className="announce_wrapper">
         <Wrapper>
           <div className="announce_container">
-            {announcements.map((item, index) => (
+            {announcements?.map((item, index) => (
               <div className="announce_box" key={index}>
                 <div className="announce_descrip">
                   <h2>{item.title}</h2>
-                  <p>{item.content}</p>
+                  {/* <p>{item.content}</p> */}
+                  <div
+                // className="course_description"
+                dangerouslySetInnerHTML={{ __html: item?.description }}
+              />
                 </div>
-                <p>{item.date}</p>
+                <p>{item.createdAt}</p>
               </div>
             ))}
           </div>

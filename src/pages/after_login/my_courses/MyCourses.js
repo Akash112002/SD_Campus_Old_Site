@@ -86,7 +86,7 @@ const MyCourses = () => {
           <div className="mycourses">
             <h1>My Courses</h1>
             <div className="mycourse_container">
-              {myCourses.map((item, index) => (
+              {myCourses?.map((item, index) => (
                 <div className="mycourses_box">
                   <img src={item?.banner} alt="cover" />
 
@@ -118,7 +118,8 @@ const MyCourses = () => {
                   </div>
                   <div onClick={() => navigate('/course-detail-page', {
                     state: {
-                      id: item?.batchId
+                      id: item?.batchId,
+                      slug : item?.slug
                     }
                   })}>
                     <button>Let's Study</button>

@@ -110,7 +110,7 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/course-detail-page" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
-          <Route path="/live-lecture" element={<LiveLecture />} />
+          <Route path="/live-lecture/:batchSlug/:hashId" element={<LiveLecture />} />
         </Routes>
       </div>
     </>

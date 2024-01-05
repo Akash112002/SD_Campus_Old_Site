@@ -12,7 +12,8 @@ const CourseInfo = () => {
   // console.log("LOCATION", location)
   const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData)
   useEffect(() => {
-    getMyCoursesByBatchId(location?.state?.id)
+    // getMyCoursesByBatchId(location?.state?.id)
+    getMyCoursesByBatchId(location?.state?.slug)
   }, [])
   // console.log(myCourseByBatchId)
   return (
@@ -23,15 +24,15 @@ const CourseInfo = () => {
           <p style={{ fontWeight: "500" }}>
             Home {">"} My Courses {">"}{" "}
             <span className="primary_color">
-              {myCourseByBatchId[0]?.batchName}
+              {myCourseByBatchId?.batchName}
               {/* SSC Foundation Mastery Live Course */}
             </span>
           </p>
 
           <div className="tab_header">
-            <h1> {myCourseByBatchId[0]?.batchName}</h1>
+            <h1> {myCourseByBatchId?.batchName}</h1>
             <div className="multiple_tab_container">
-              <MultipleTabs data={myCourseByBatchId[0]} />
+              <MultipleTabs data={myCourseByBatchId} />
             </div>
           </div>
         </div>
