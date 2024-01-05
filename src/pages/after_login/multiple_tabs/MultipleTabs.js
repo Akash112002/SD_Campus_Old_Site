@@ -66,7 +66,7 @@ export default function MultipleTabs() {
             >
               <Tab label="Info" {...a11yProps(0)} />
               <Tab label="Lectures" {...a11yProps(1)} />
-              <Tab label="Quizzes" {...a11yProps(2)} />
+              <Tab label="Test Series" {...a11yProps(2)} />
 
               <Tab label="Announcements" {...a11yProps(3)} />
             </Tabs>

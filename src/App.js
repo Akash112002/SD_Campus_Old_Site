@@ -40,6 +40,10 @@ import MyCourses from "./pages/after_login/my_courses/MyCourses";
 import CourseInfo from "./pages/after_login/course_info/CourseInfo";
 import SubjectDetails from "./pages/after_login/course_info/subjects/subject_detail/SubjectDetails";
 import LiveLecture from "./pages/after_login/course_info/subjects/live_lectures/LiveLecture";
+import QuizDescription from "./pages/after_login/course_info/quizzes/quiz_description/QuizDescription";
+import Quizzes from "./pages/after_login/course_info/quizzes/Quizzes";
+import QuizPage from "./pages/after_login/course_info/quizzes/quiz_page/QuizPage";
+import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after_submit/AfterSubmit";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -102,7 +106,6 @@ const App = () => {
           <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/jobs" element={<Exams />} />
           <Route path="/jobs/:slug" element={<ExamsDetails />} />
-
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
@@ -111,6 +114,9 @@ const App = () => {
           <Route path="/course-detail-page" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
           <Route path="/live-lecture" element={<LiveLecture />} />
+          <Route path="/quiz-description" element={<QuizDescription />} />
+          <Route path="/quiz-page" element={<QuizPage />} />
+          <Route path="/after-submit" element={<AfterSubmit />} />
         </Routes>
       </div>
     </>

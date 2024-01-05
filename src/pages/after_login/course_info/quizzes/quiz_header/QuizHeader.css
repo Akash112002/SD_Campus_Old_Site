@@ -1,0 +1,16 @@
+.quiz_header {
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+}
+
+.quiz_header > .contentWrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arrow_icon {
+  font-size: 25px;
+  cursor: pointer;
+  color: #000;
+}
