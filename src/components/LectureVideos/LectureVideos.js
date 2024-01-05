@@ -5,54 +5,29 @@ import playbtn from "../../assets/YT/playbtn.png";
 import { NavLink } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
+import CryptoJS from 'crypto-js';
 
-const LectureVideos = () => {
-  const lecture_videos = [
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-      startDate: "20 Sep 2023",
-      duration: "01:30:15",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-      startDate: "20 Sep 2023",
-      duration: "01:30:15",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-      startDate: "20 Sep 2023",
-      duration: "01:30:15",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-      startDate: "20 Sep 2023",
-      duration: "01:30:15",
-    },
-  ];
+const LectureVideos = ({ lecturesOfBatch , batchSlug }) => {
+  
 
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
         <div className="top_educators_yt_container">
-          {lecture_videos.map((item, index) => (
-            <NavLink to="/live-lecture">
+          {lecturesOfBatch?.map((item, index) => {
+            //  const hash = SHA256(String(item.id));
+            let secretKey = "SDCAMPUS"
+             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+            //  only alphanumeric key 
+             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+           return (
+           
+            <NavLink to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
               <div className="yt_box" key={index}>
                 <img src={ytposter} alt="ytPoster" />
 
                 <div className="yt_description">
-                  <h1 style={{ color: "#000" }}>{item.title}</h1>
+                  <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
 
                   <div className="descrip_mid">
                     <div className="left_descrip">
@@ -60,22 +35,22 @@ const LectureVideos = () => {
                       <span>
                         {" "}
                         Start on{" "}
-                        <span style={{ color: "#000" }}>{item.startDate}</span>
+                        <span style={{ color: "#000" }}>{item.starting_date}</span>
                       </span>
                     </div>
                     <div className="right_descrip">
-                      <GoClock /> {item.duration}
+                      <GoClock /> {item?.duration} min
                     </div>
                   </div>
 
                   <p>
-                    By: <span className="primary_color">{item.owner}</span>
+                    By: <span className="primary_color">{item?.teacher?.name ?? ""}</span>
                   </p>
                 </div>
                 <img src={playbtn} alt="playbtn" className="yt_play_btn" />
               </div>
             </NavLink>
-          ))}
+          )} )}
         </div>
       </div>
     </>

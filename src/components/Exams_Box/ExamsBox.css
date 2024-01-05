@@ -1,5 +1,6 @@
 .exams_box_wrapper {
   margin-top: 2rem;
+
 }
 
 .exams_box_container {
@@ -18,6 +19,10 @@
   padding: 1.2rem 0.9rem;
   border-radius: 10px;
   width: 17rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
@@ -30,6 +35,8 @@
   -o-transition: transform 0.2s ease-in-out;
 }
 
+.exam_box_img {}
+
 .exams_box_item:hover {
   transform: scale(1.03);
   -webkit-transform: scale(1.03);
@@ -38,11 +45,12 @@
   -o-transform: scale(1.03);
 }
 
-.exams_box_item > img {
+.exams_box_item>img {
   width: 100%;
+  height: 50%;
 }
 
-.exams_box_item > h2 {
+.exams_box_item>h2 {
   font-size: 1rem;
   font-weight: 600;
   margin-top: 1rem;

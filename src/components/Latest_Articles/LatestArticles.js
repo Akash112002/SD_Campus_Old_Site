@@ -38,12 +38,13 @@ const LatestArticles = () => {
   //   },
   // ];
 
-  const {  getLatestBlogs , latestBlogs} = useContext(CoursesData);
+  const { getLatestBlogs, latestBlogs } = useContext(CoursesData);
   // console.log(latestBlogs?.blogs);
   // useEffect(() => {
   //   getLatestBlogs();
   // } , [])
 
+  console.log(latestBlogs)
   return (
     <>
       <div className="article_compo" data-aos="fade-left">
@@ -57,12 +58,12 @@ const LatestArticles = () => {
             {latestBlogs?.blogs?.map((item, index) => (
               <>
                 <div className="article_down_box" onClick={() => navigate(`/jobs/${item?.slug}`, {
-                      state: {
-                        id: item?.id
-                      }
-                    })}>
+                  state: {
+                    id: item?.id
+                  }
+                })}>
                   <p>{item.title}</p>
-                  <FaAngleRight style={{ cursor: "pointer" }}  />
+                  <FaAngleRight style={{ cursor: "pointer" }} />
                 </div>
                 <p
                   style={{

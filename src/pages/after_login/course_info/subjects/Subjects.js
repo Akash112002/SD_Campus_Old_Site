@@ -1,11 +1,16 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Subjects.css";
 import maths from "../../../../assets/subjects/math.png";
 import science from "../../../../assets/subjects/science.png";
 import hindi from "../../../../assets/subjects/hindi.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../../../context/courses/Courses";
 
-const Subjects = () => {
+const Subjects = ({ batchId,batchSlug, data }) => {
+  const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
+  useEffect(() => {
+    getSubjectOfBatch(batchSlug)
+  }, [])
   const subjects = [
     {
       img: maths,
@@ -63,7 +68,8 @@ const Subjects = () => {
       chapters: "16 Chapters",
     },
   ];
-
+  // console.log(subjectOfBatch)
+  const navigate = useNavigate()
   return (
     <>
       <div className="subject_wrapper">
@@ -77,16 +83,26 @@ const Subjects = () => {
         ></p>
 
         <div className="subject_container">
-          {subjects.map((item, index) => (
-            <NavLink to="/subject-details">
+          {subjectOfBatch?.map((item, index) => (
+            <div to="/subject-details" onClick={() => {
+              navigate('/subject-details', {
+                state: {
+                  batchId: batchId,
+                  batchSlug : batchSlug,
+                   subjectId: item?.id,
+                  batchName: data?.batchName,
+                  subjectName: item?.title
+                }
+              })
+            }}>
               <div className="subject_box" key={index}>
-                <img src={item.img} alt="" />
+                <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />
                 <div className="sub_descrip">
                   <p className="sub_name">{item.title}</p>
                   <p className="chapters">{item.chapters}</p>
                 </div>
               </div>
-            </NavLink>
+            </div>
           ))}
         </div>
       </div>

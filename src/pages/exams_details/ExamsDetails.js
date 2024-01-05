@@ -4,7 +4,7 @@ import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import examDetailImg from "../../assets/exmas/article1.png";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
@@ -20,10 +20,11 @@ const ExamsDetails = () => {
     loading,
   } = useContext(CoursesData);
   // console.log(location)
+  const { slug } = useParams()
   useEffect(() => {
-    getBlogById(location?.state?.id);
+    getBlogById(slug);
     getBlogFeaturedMedia(location?.state?.id);
-  }, []);
+  }, [slug]);
   const navigate = useNavigate();
   // console.log(blogById);
 
@@ -48,11 +49,13 @@ const ExamsDetails = () => {
           <Wrapper>
             <p
               style={{ fontWeight: "500", cursor: "pointer" }}
-              onClick={() => {
-                navigate("/");
-              }}
+
             >
-              Home {">"}{" "}
+              <span onClick={() => {
+                navigate("/");
+              }}>
+                Home {">"}{" "}
+              </span>
               <span
                 className="primary_color"
                 style={{ cursor: "pointer" }}
@@ -77,6 +80,9 @@ const ExamsDetails = () => {
                   </h1>
                   <img src={blogById?.featuredImage} alt="examdetailimg" />
                   <div className="exam-details-content">
+                    <div
+                      style={{ color: 'gray' }}
+                    > {blogById?.excerptTitle}</div>
                     <div
                       dangerouslySetInnerHTML={{
                         __html: blogById?.desc,

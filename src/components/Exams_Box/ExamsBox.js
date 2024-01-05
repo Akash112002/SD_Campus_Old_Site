@@ -6,10 +6,10 @@ import examboximg2 from "../../assets/exmas/article2.png";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 
-const ExamsBox = ({ blog, title , category }) => {
+const ExamsBox = ({ blog, title, category }) => {
   // console.log(blogCategory);
   const navigate = useNavigate();
-  
+
 
   return (
     <>
@@ -27,7 +27,7 @@ const ExamsBox = ({ blog, title , category }) => {
                   }
                 })}
               >
-                <img src={item?.featuredImage} alt="bookimg" />
+                <img src={item?.featuredImage} alt="bookimg" className="exam_box_img" />
                 <h2>{item.title}</h2>
                 <button className="exam_box_btn">Read More</button>
               </div>

@@ -12,7 +12,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import Dropdown_Job_Menu from "../../../components/Dropdown_Job_Menu/Dropdown_Job_Menu";
 
 const NavBar = () => {
-  const { getAllCategory , getBlogs , categoryBlogs} = useContext(CoursesData);
+  const { getAllCategory, getBlogs, categoryBlogs } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
@@ -57,8 +57,8 @@ const NavBar = () => {
   const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
-    { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "/testseries", icon: null },
+    // { title: "Courses", path: "/courses", icon: null },
+    { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
     // {
     //   title: "Exams",
     //   hasDropdown: true,
@@ -144,22 +144,22 @@ const NavBar = () => {
             {isMenuOpen && (
               <div className="dropdown_menus" onMouseLeave={handleLeave}>
                 {
-                  categoryBlogs?.map((item , index) =>{
+                  categoryBlogs?.map((item, index) => {
                     return (
                       <div className="menu-items">
-                         <p>{item.title}</p>
-                         { item.data.map((item2 , index2) =>{
+                        <p>{item.title}</p>
+                        {item.data.map((item2, index2) => {
                           return (
                             <div key={index2}
-                            onClick={() => navigate(`/jobs/${item2?.slug}`, {
-                              state: {
-                                id: item2?.id
-                              }
-                            })}>{item2.title}</div>
-                         )
-                         })}
-                          
-                       </div>
+                              onClick={() => navigate(`/jobs/${item2?.slug}`, {
+                                state: {
+                                  id: item2?.id
+                                }
+                              })}>{item2.title}</div>
+                          )
+                        })}
+
+                      </div>
                     )
                   })
                 }
