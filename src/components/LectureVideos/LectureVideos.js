@@ -7,8 +7,8 @@ import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
 
-const LectureVideos = ({ lecturesOfBatch , batchSlug }) => {
-  
+const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
+
 
   return (
     <>
@@ -17,40 +17,41 @@ const LectureVideos = ({ lecturesOfBatch , batchSlug }) => {
           {lecturesOfBatch?.map((item, index) => {
             //  const hash = SHA256(String(item.id));
             let secretKey = "SDCAMPUS"
-             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+            let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
             //  only alphanumeric key 
-             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-           return (
-           
-            <NavLink to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
-              <div className="yt_box" key={index}>
-                <img src={ytposter} alt="ytPoster" />
+            const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+            return (
 
-                <div className="yt_description">
-                  <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
+              <NavLink to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
+                <div className="yt_box" key={index}>
+                  <img src={ytposter} alt="ytPoster" />
 
-                  <div className="descrip_mid">
-                    <div className="left_descrip">
-                      <IoCalendarOutline />{" "}
-                      <span>
-                        {" "}
-                        Start on{" "}
-                        <span style={{ color: "#000" }}>{item.starting_date}</span>
-                      </span>
+                  <div className="yt_description">
+                    <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
+
+                    <div className="descrip_mid">
+                      <div className="left_descrip">
+                        <IoCalendarOutline />{" "}
+                        <span>
+                          {" "}
+                          Start on{" "}
+                          <span style={{ color: "#000" }}>{item.starting_date}</span>
+                        </span>
+                      </div>
+                      <div className="right_descrip">
+                        <GoClock /> {item?.duration} min
+                      </div>
                     </div>
-                    <div className="right_descrip">
-                      <GoClock /> {item?.duration} min
-                    </div>
+
+                    <p>
+                      By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
+                    </p>
                   </div>
-
-                  <p>
-                    By: <span className="primary_color">{item?.teacher?.name ?? ""}</span>
-                  </p>
+                  <img src={playbtn} alt="playbtn" className="yt_play_btn" />
                 </div>
-                <img src={playbtn} alt="playbtn" className="yt_play_btn" />
-              </div>
-            </NavLink>
-          )} )}
+              </NavLink>
+            )
+          })}
         </div>
       </div>
     </>

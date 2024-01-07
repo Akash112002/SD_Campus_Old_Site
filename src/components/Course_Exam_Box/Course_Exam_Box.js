@@ -109,34 +109,32 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                 </button>
                 <button
                   className="buy_now"
+                  // onClick={() => {
+                  //   window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                  // }}
                   onClick={() => {
-                    window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                    if (from !== "test") {
+                      if (localStorage.getItem("isLoggedIn")) {
+                        navigate(
+                          `/${item?.category?.slug !== ""
+                            ? item?.category?.slug
+                            : "category"
+                          }/${item?.batchSlug !== ""
+                            ? item?.batchSlug
+                            : "batch-name"
+                          }`,
+                          {
+                            state: {
+                              id: item?.id,
+                              payModal: true,
+                            },
+                          }
+                        );
+                      } else {
+                        navigate("/login");
+                      }
+                    }
                   }}
-                // onClick={() => {
-                //   if (from !== "test") {
-                //     if (localStorage.getItem("isLoggedIn")) {
-                //       navigate(
-                //         `/${
-                //           item?.category?.slug !== ""
-                //             ? item?.category?.slug
-                //             : "category"
-                //         }/${
-                //           item?.batchSlug !== ""
-                //             ? item?.batchSlug
-                //             : "batch-name"
-                //         }`,
-                //         {
-                //           state: {
-                //             id: item?.id,
-                //             payModal: true,
-                //           },
-                //         }
-                //       );
-                //     } else {
-                //       navigate("/login");
-                //     }
-                //   }
-                // }}
                 >
                   Buy Now
                 </button>
@@ -245,34 +243,32 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                 </button>
                 <button
                   className="buy_now"
+                  // onClick={() => {
+                  //   window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                  // }}
                   onClick={() => {
-                    window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                    if (from !== "test") {
+                      if (localStorage.getItem("isLoggedIn")) {
+                        navigate(
+                          `/${item?.category?.slug !== ""
+                            ? item?.category?.slug
+                            : "category"
+                          }/${item?.batchSlug !== ""
+                            ? item?.batchSlug
+                            : "batch-name"
+                          }`,
+                          {
+                            state: {
+                              id: item?.id,
+                              payModal: true,
+                            },
+                          }
+                        );
+                      } else {
+                        navigate("/login");
+                      }
+                    }
                   }}
-                // onClick={() => {
-                //   if (from !== "test") {
-                //     if (localStorage.getItem("isLoggedIn")) {
-                //       navigate(
-                //         `/${
-                //           item?.category?.slug !== ""
-                //             ? item?.category?.slug
-                //             : "category"
-                //         }/${
-                //           item?.batchSlug !== ""
-                //             ? item?.batchSlug
-                //             : "batch-name"
-                //         }`,
-                //         {
-                //           state: {
-                //             id: item?.id,
-                //             payModal: true,
-                //           },
-                //         }
-                //       );
-                //     } else {
-                //       navigate("/login");
-                //     }
-                //   }
-                // }}
                 >
                   Buy Now
                 </button>

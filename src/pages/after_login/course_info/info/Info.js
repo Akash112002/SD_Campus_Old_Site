@@ -104,7 +104,7 @@ const Info = ({ data }) => {
 
         <div className="know_your_teachers">
           <h2>Know Your Teachers</h2>
-          <Educators />{" "}
+          <Educators list={data?.teacher} from='Course Details' />{" "}
         </div>
 
         <div>

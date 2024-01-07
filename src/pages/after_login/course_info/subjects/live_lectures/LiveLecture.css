@@ -18,17 +18,23 @@
   width: 70%;
 }
 
-.left_upper > img {
-  width: 98%;
+.left_upper {
+  display: flex;
+  flex-direction: column;
 }
 
-.left_upper > p {
+.left_upper>img {
+  width: 98%;
+
+}
+
+.left_upper>p {
   font-weight: 500;
   color: var(--textGray);
   margin-top: 1rem;
 }
 
-.left_upper > h1 {
+.left_upper>h1 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 10px;
@@ -138,7 +144,7 @@
   -o-border-radius: 50px;
 }
 
-.chat_input_box > input {
+.chat_input_box>input {
   width: 90%;
   height: 100%;
   padding: 8px;
@@ -164,6 +170,30 @@
   height: 100%;
 }
 
+.ytp-title-text {
+  display: none !important;
+}
+
+.ytp-title-link {
+  font-size: 0px !important;
+}
+
+.video_tag {
+  width: fit-content;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(255, 0, 0, 0.4);
+  position: absolute;
+  top: 4%;
+  left: 2%;
+}
+
 @media (max-width: 768px) {
   .livelecture_upper {
     flex-direction: column;
@@ -180,7 +210,7 @@
     flex-direction: column;
   }
 
-  .left_upper > h1 {
+  .left_upper>h1 {
     font-size: 1.2rem;
   }
 }

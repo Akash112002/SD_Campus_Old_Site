@@ -1,10 +1,17 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./VideoBox.css";
 import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
 import { NavLink } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
+import ReactPlayer from "react-player";
 
 const VideoBox = ({ yt_title, view }) => {
+  const { getallYoutube, youtube } = useContext(CoursesData)
+  useEffect(() => {
+    getallYoutube()
+  }, [])
+
   const top_educators_videos = [
     {
       img: ytposter,
@@ -42,11 +49,20 @@ const VideoBox = ({ yt_title, view }) => {
         </div>
 
         <div className="top_educators_yt_container">
-          {top_educators_videos.map((item, index) => (
+          {youtube?.data?.map((item, index) => (
             <div className="yt_box" key={index}>
-              <img src={ytposter} alt="ytPoster" />
-              {/* <div className="frame_cont_category_page">
-                <iframe
+              {/* <img src={ytposter} alt="ytPoster" /> */}
+              <div className="frame_cont_category_page">
+                <ReactPlayer
+                  // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
+                  url={item?.video_url}
+                  light={true}
+                  playing
+                  width='100%'
+                  height='200px'
+                  playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
+                />
+                {/* <iframe
                   id="frame"
                   // src={item?.video_url}
                   src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
@@ -54,16 +70,16 @@ const VideoBox = ({ yt_title, view }) => {
                   frameborder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen
-                ></iframe>
-              </div> */}
+                ></iframe> */}
+              </div>
               <div className="yt_description">
                 <h1>{item.title}</h1>
 
-                <p>
+                {/* <p>
                   By: <span className="primary_color">{item.owner}</span>
-                </p>
+                </p> */}
               </div>
-              <img src={playbtn} alt="playbtn" className="yt_play_btn" />
+
             </div>
           ))}
         </div>

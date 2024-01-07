@@ -966,6 +966,9 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
+                // var previousPageURL = document.referrer;
+
+
                 if (res?.data?.status) {
                     toast.success(res?.data?.msg)
                     localStorage.setItem('token', res?.data?.data?.token)
@@ -976,8 +979,9 @@ export const CoursesDataContext = ({ children }) => {
                     }
                     else {
 
-                        navigate('/')
+                        navigate('/my-courses')
                     }
+
                 }
                 if (!res?.data?.status) {
                     // console.log('coming')
@@ -1288,7 +1292,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getLectureById = async (id , slug) => {
+    const getLectureById = async (id, slug) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -1360,13 +1364,13 @@ export const CoursesDataContext = ({ children }) => {
         getSubjectOfBatch: getSubjectOfBatch,
         getLecturesOfSubject: getLecturesOfSubject,
         getNotes: getNotes,
-        getDPPs : getDPPs,
-        getLectureById : getLectureById,
-        lectureDetails:lectureDetails,
-        getAnnouncements : getAnnouncements,
+        getDPPs: getDPPs,
+        getLectureById: getLectureById,
+        lectureDetails: lectureDetails,
+        getAnnouncements: getAnnouncements,
         dppsOfBatch: dppsOfBatch,
-        announcements : announcements,
-        
+        announcements: announcements,
+
         // getBlogData: getBlogData,
         testSeries: testSeries,
         verifyCouponResponse: verifyCouponResponse,

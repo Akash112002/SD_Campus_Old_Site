@@ -10,7 +10,7 @@ const Notes = ({ subjectData }) => {
   useEffect(() => {
     getNotes(subjectData?.batchSlug, subjectData?.subjectId)
   }, [])
-  
+
   const handleDownload = (url) => {
     const fileUrl = url;
     const link = document.createElement('a');
@@ -44,9 +44,9 @@ const Notes = ({ subjectData }) => {
                     </div>
                     <div className="pdf_right">
                       {/* <img src={resItem.downloadIcon} alt="icon" /> */}
-                      <img src={downloadIcon} alt="icon" />
-                       
-                       {/* <button>
+                      <img src={downloadIcon} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
+
+                      {/* <button>
                         <downloadIcon />
                         <a href={resItem?.file?.fileLoc} download="My_File.pdf"> </a>
                        </button> */}

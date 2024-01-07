@@ -81,7 +81,7 @@ const MyCourses = () => {
         <img src={poster1} alt="poster1" />
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1.5rem" }}>
-            Home {">"} <span className="primary_color">My Courses</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
           </p>
           <div className="mycourses">
             <h1>My Courses</h1>
@@ -116,10 +116,10 @@ const MyCourses = () => {
                       </span>{" "}
                     </p>
                   </div>
-                  <div onClick={() => navigate('/course-detail-page', {
+                  <div onClick={() => navigate(`/my-courses/${item?.slug}`, {
                     state: {
                       id: item?.batchId,
-                      slug : item?.slug
+                      slug: item?.slug
                     }
                   })}>
                     <button>Let's Study</button>

@@ -1,5 +1,6 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import login_bg from '../../../assets/login/otp_bg.png';
+// import login_bg from '../../../assets/login/otp_bg.png';
+import login_bg from '../../../assets/login/login_pic.png';
 import otp_img from '../../../assets/login/otp_img.png';
 import './OTP.css'
 import { Button, Typography } from '@mui/material';

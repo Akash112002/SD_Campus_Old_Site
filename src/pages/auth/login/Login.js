@@ -20,6 +20,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 const Login = () => {
+
   const navigate = useNavigate();
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);

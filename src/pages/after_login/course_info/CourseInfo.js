@@ -4,25 +4,29 @@ import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import MultipleTabs from "../multiple_tabs/MultipleTabs";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const CourseInfo = () => {
   const location = useLocation()
   // console.log("LOCATION", location)
   const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData)
+  const { slug } = useParams()
   useEffect(() => {
     // getMyCoursesByBatchId(location?.state?.id)
-    getMyCoursesByBatchId(location?.state?.slug)
+    getMyCoursesByBatchId(slug)
   }, [])
-  // console.log(myCourseByBatchId)
+
+
+  const navigate = useNavigate()
   return (
     <>
       <Navbar />
       <Wrapper>
         <div className="courseinfo_wrapper">
           <p style={{ fontWeight: "500" }}>
-            Home {">"} My Courses {">"}{" "}
+
+            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>   {">"} My    <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>Home</span>   {">"}{" "}
             <span className="primary_color">
               {myCourseByBatchId?.batchName}
               {/* SSC Foundation Mastery Live Course */}
