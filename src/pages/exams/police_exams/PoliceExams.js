@@ -21,9 +21,7 @@ const PoliceExams = ({ blog , selectedCategory , setSelectedCategory }) => {
                 <ExamsBox blog={blog} />
               </div>
 
-              <div className="right_police_exam_box">
-                <BookCounselling />
-              </div>
+             
             </div>
           </div>
         </Wrapper>

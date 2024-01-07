@@ -38,6 +38,9 @@ const LiveLecture = () => {
   };
 
 
+  const details = JSON.parse(localStorage.getItem('details'))
+  const name = details?.name
+
 
   const [msg, setMsg] = useState('')
   const [messagelist, setMessageList] = useState([])
@@ -48,26 +51,26 @@ const LiveLecture = () => {
 
 
   const joinRoom = () => {
-    const roomId = "IDD"
+    const roomId = batchSlug
 
     socket.emit("create", roomId);
-    console.log('idr')
+    // console.log('idr')
 
   }
   useEffect(() => {
     joinRoom()
-    console.log('Hello')
+    // console.log('Hello')s
   }, [])
   const [newMessageScroll, setNewMessageScroll] = useState(0)
   const [count, setCount] = useState(0)
 
   const sendMessage = async (msgg) => {
-    console.log('MESSAGE', msgg)
+    // console.log('MESSAGE', msgg)
     setCount(count + 1)
-    const roomId = 'IDD'
+    const roomId = batchSlug
     // console.log('line26', msgg) 
 
-    await socket.emit('send-message', msgg, 'Rohan', roomId, 'ICON')
+    await socket.emit('send-message', msgg, name, roomId, 'ICON')
     setMsg('')
     if (count >= 7) setNewMessageScroll(50);
   }
@@ -82,7 +85,7 @@ const LiveLecture = () => {
       arrivalMessage(message, name, userIconUrl)
       setNameOfUser(name)
       setIconIfUser(userIconUrl)
-      console.log(message)
+      // console.log(message)
     });
   }, [])
 
@@ -92,7 +95,7 @@ const LiveLecture = () => {
 
   }
 
-  console.log(messagelist)
+  // console.log(messagelist)
 
 
   // const [showTag, setShowTag] = useState(false)
@@ -112,7 +115,7 @@ const LiveLecture = () => {
                     {/* app or yt --> two condition -----> Live Or Recorded  
                         if lIve then chat open  and if app then hlsplayer , youtube then youtube player 
                         take care of if student will not go on youtb */}
-                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails.LiveOrRecorded == "Live") &&
+                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
                       <div>
                         <span className="video_tag">Live</span>
                         <ReactPlayer
@@ -126,7 +129,7 @@ const LiveLecture = () => {
 
                       </div>
                     }
-                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails.LiveOrRecorded == "Recorded") &&
+                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
                       <div style={{ position: 'relative' }}
                       // onMouseEnter={() => {
                       //   setShowTag(true)
@@ -151,7 +154,7 @@ const LiveLecture = () => {
 
                       </div>
                     }
-                    {(lectureDetails?.lectureType === 'APP' && lectureDetails.LiveOrRecorded == "Live") &&
+                    {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
                       <div>
                         <span className="video_tag">Live</span>
                         <ReactPlayer
@@ -164,7 +167,7 @@ const LiveLecture = () => {
 
                       </div>
                     }
-                    {(lectureDetails?.lectureType === 'APP' && lectureDetails.LiveOrRecorded == "Recorded") &&
+                    {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
                       <div>
                         <span className="video_tag">Recorded</span>
                         <ReactPlayer
@@ -208,7 +211,7 @@ const LiveLecture = () => {
                 </div>
               </div>
               <div className="live_right">
-                {lectureDetails.LiveOrRecorded !== 'Live' && <div className="live_comment" onClick={handleToggleChat}>
+                {lectureDetails?.LiveOrRecorded !== 'Live' && <div className="live_comment" onClick={handleToggleChat}>
                   <div
                     style={{
                       display: "flex",
@@ -225,7 +228,7 @@ const LiveLecture = () => {
 
                 {/* live chat box  */}
 
-                {isChatVisible && lectureDetails.LiveOrRecorded !== 'Live' && (
+                {isChatVisible && lectureDetails?.LiveOrRecorded !== 'Live' && (
                   < div className="chat-box">
                     <div className="inner_chat">
                       {/* <Stack direction="column" spacing={3}>
@@ -361,7 +364,7 @@ const LiveLecture = () => {
                         {messagelist?.map((item) => {
                           // console.log(item)
                           // console.log
-                          return <Stack direction='row' alignItems="center" mb={2} sx={{ width: '100%', color: 'green' }
+                          return <Stack direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
                           }>
 
                             <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;

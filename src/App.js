@@ -44,7 +44,7 @@ import QuizDescription from "./pages/after_login/course_info/quizzes/quiz_descri
 import Quizzes from "./pages/after_login/course_info/quizzes/Quizzes";
 import QuizPage from "./pages/after_login/course_info/quizzes/quiz_page/QuizPage";
 import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after_submit/AfterSubmit";
-
+import JobPage from "./pages/exams/job_particular_page/JobPage";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -123,6 +123,8 @@ const App = () => {
             path="/live-lecture/:batchSlug/:hashId"
             element={<LiveLecture />}
           />
+
+          <Route path="/job-page" element={<JobPage />} />
         </Routes>
       </div>
     </>

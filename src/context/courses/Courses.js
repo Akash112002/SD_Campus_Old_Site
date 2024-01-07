@@ -972,6 +972,7 @@ export const CoursesDataContext = ({ children }) => {
                 if (res?.data?.status) {
                     toast.success(res?.data?.msg)
                     localStorage.setItem('token', res?.data?.data?.token)
+                    localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     localStorage.setItem('isLoggedIn', true)
                     localStorage.removeItem('isOtpAccess')
                     if (res?.data?.data?.isNew) {
