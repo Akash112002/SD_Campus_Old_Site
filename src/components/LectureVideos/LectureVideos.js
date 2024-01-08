@@ -22,7 +22,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
+              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
                 <div className="yt_box" key={index}>
                   <img src={ytposter} alt="ytPoster" />
 

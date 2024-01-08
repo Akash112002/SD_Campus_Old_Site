@@ -66,20 +66,23 @@ const LiveLecture = () => {
 
   const sendMessage = async (msgg) => {
     // console.log('MESSAGE', msgg)
-    setCount(count + 1)
-    const roomId = batchSlug
-    // console.log('line26', msgg) 
-
-    await socket.emit('send-message', msgg, name, roomId, 'ICON')
-    setMsg('')
-    if (count >= 7) setNewMessageScroll(50);
+    if (msg !== '') {
+      setCount(count + 1)
+      const roomId = batchSlug
+      // console.log('line26', msgg) 
+      // console.log('Sending msg to backend', msgg)
+      await socket.emit('send-message', msgg, name, roomId, 'ICON')
+      setMsg('')
+      if (count >= 7) setNewMessageScroll(50);
+    }
   }
 
   const arrivalMessage = (message, name, userIconUrl) => {
+    // console.log('COMING', message, name)
     setMessageList((prev) => [...prev, { message: message, name: name, icon: userIconUrl }])
   }
 
-  useEffect(() => {
+  const recieveMessage = () => {
     socket.on("receive-message", (message, name, userIconUrl) => {
       // console.log('line32', message)
       arrivalMessage(message, name, userIconUrl)
@@ -87,6 +90,10 @@ const LiveLecture = () => {
       setIconIfUser(userIconUrl)
       // console.log(message)
     });
+  }
+  useEffect(() => {
+    recieveMessage()
+
   }, [])
 
   const handleChange = (e) => {
@@ -95,10 +102,10 @@ const LiveLecture = () => {
 
   }
 
-  // console.log(messagelist)
+  // console.log("Message", messagelist)
 
 
-  // const [showTag, setShowTag] = useState(false)
+
   return (
     <>
       <Navbar />
@@ -361,10 +368,10 @@ const LiveLecture = () => {
                         </div>
                       </Stack> */}
                       <div style={{ overflowY: 'scroll', padding: '20px', height: '60vh', display: 'flex', flexDirection: 'column' }}>
-                        {messagelist?.map((item) => {
+                        {messagelist?.map((item, index) => {
                           // console.log(item)
                           // console.log
-                          return <Stack direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
+                          return <Stack key={index} direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
                           }>
 
                             <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;
@@ -385,9 +392,15 @@ const LiveLecture = () => {
                       <div className="inner_chat_lower">
                         <Avatar alt="Remy Sharp" src={avatarimg} />
                         <div className="chat_input_box">
-                          <input type="text" placeholder="Comment" onChange={(e) => {
+                          <input type="text" placeholder="Comment" value={msg} onChange={(e) => {
                             handleChange(e)
-                          }} />
+                          }}
+                            onKeyDown={(e) => {
+                              if (e.key === 'Enter') {
+                                sendMessage(msg)
+                              }
+                            }}
+                          />
                           <LuSendHorizonal className="send_icon" onClick={() => sendMessage(msg)} />
                         </div>
                       </div>
