@@ -21,7 +21,7 @@ const ExamsBox = ({ blog, title, category }) => {
               <div
                 className="exams_box_item"
                 key={index}
-                onClick={() => navigate(`/jobs/${item?.slug}`, {
+                onClick={() => navigate(`/jobs/${item?.category?.slug}/${item?.slug}`, {
                   state: {
                     id: item?.id
                   }

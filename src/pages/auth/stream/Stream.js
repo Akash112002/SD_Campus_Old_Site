@@ -41,12 +41,13 @@ const Stream = () => {
   const [language, setLanguage] = useState("");
   const [streamList, setStreamList] = useState([]);
   const handleStreammList = (data) => {
-    if (streamList?.includes(data?.title)) {
-      let newArr = streamList?.filter((item) => item !== data?.title);
-      setStreamList(newArr);
-    } else {
-      setStreamList((prev) => [...prev, data?.title]);
-    }
+    setStreamList(data?.title);
+    // if (streamList?.includes(data?.title)) {
+    //   let newArr = streamList?.filter((item) => item !== data?.title);
+    //   setStreamList(newArr);
+    // } else {
+    //   setStreamList(data?.title);
+    // }
   };
 
   const handleSave = () => {
@@ -60,11 +61,11 @@ const Stream = () => {
         <div className="lang_wrapper">
           <h2>Choose your medium</h2>
           <div className="lang_container">
-            <div className="english" onClick={() => setLanguage("en")}>
+            <div className="english" style={{ border: language == 'en' ? '2px solid black' : '' }} onClick={() => setLanguage("en")}>
               <p className="lang">A</p>
               <p>English</p>
             </div>
-            <div className="hindi" onClick={() => setLanguage("hi")}>
+            <div className="hindi" style={{ border: language == 'hi' ? '2px solid black' : '' }} onClick={() => setLanguage("hi")}>
               <p className="lang">अ</p>
               <p>Hindi</p>
             </div>
@@ -78,6 +79,7 @@ const Stream = () => {
               <div
                 className="stream_box"
                 key={index}
+                style={{ border: item?.title == streamList ? '2px solid black' : '' }}
                 onClick={() => {
                   handleStreammList(item);
                 }}

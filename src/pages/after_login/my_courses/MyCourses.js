@@ -13,11 +13,17 @@ import { NavLink, useNavigate } from "react-router-dom";
 
 const MyCourses = () => {
   const { getCourses, courses, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
+  const isLoggedIn = localStorage.getItem('isLoggedIn')
 
   useEffect(() => {
-    getCourses();
-    getMyCourses()
-    getRecommendedCourses()
+    if (isLoggedIn) {
+      getCourses();
+      getMyCourses()
+      getRecommendedCourses()
+    }
+    else {
+      navigate('/404')
+    }
   }, []);
   // console.log(myCourses)
 

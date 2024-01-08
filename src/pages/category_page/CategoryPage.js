@@ -89,12 +89,13 @@ const CategoryPage = ({ title }) => {
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')
-    getCourses(location?.state?.name);
+    // getCourses(location?.state?.name);
+    getCourses(slug);
     getAllTestSeries(location?.state?.name);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [location?.state?.name]);
-  console.log("YT", youtube)
+  // console.log("YT", youtube)
   const { slug } = useParams();
   // console.log(courses)
 

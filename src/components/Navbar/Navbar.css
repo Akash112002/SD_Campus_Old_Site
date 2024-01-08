@@ -147,7 +147,10 @@
   font-weight: 600;
   cursor: pointer;
   margin: auto;
+  transition: all 0.3s;
 }
+
+
 
 .login_signup>a>p {
   font-size: 15px;

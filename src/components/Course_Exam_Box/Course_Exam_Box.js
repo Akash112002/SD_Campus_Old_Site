@@ -13,7 +13,7 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
     <>
       <div className="quality_courses">
         {/* {quality_courses.map((item, index) => ( */}
-        {from !== 'myCourses' && (courses?.data?.length !== 0 ? (
+        {from !== 'myCourses' ? (courses?.data?.length !== 0 ? (
           courses?.data?.slice(0, 12)?.map((item, index) => (
             <div className="quality_course_box" key={index}>
               <img src={item.banner} alt="posterImg" height={150} width={400} />
@@ -143,8 +143,8 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
           ))
         ) : (
           <NotFound title={"New Courses"} />
-        ))}
-        {from == 'myCourses' && courses?.length !== 0 ? (
+        )) : ''}
+        {from == 'myCourses' ? courses?.length !== 0 ? (
           courses?.slice(0, 12)?.map((item, index) => (
             <div className="quality_course_box" key={index}>
               <img src={item.banner} alt="posterImg" height={150} width={400} />
@@ -277,7 +277,7 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
           ))
         ) : (
           <NotFound title={"New Courses"} />
-        )}
+        ) : ""}
       </div>
     </>
   );

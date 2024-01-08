@@ -29,6 +29,8 @@ const Navbar = () => {
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
+  const details = JSON.parse(localStorage.getItem('details'))
+  const name = details?.name
 
   //Popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -187,11 +189,20 @@ const Navbar = () => {
             </div>
           )}
           {isLoggedIn !== null && (
-            <div className="login_signup" onClick={() => handleLogout()}>
-              <NavLink className="login_link" >
-                <p className="reg_btn">Logout</p>
-              </NavLink>
-            </div>
+            <>
+              <AccountCircleIcon
+                aria-describedby={id}
+                variant="contained"
+                onClick={handleClick}
+                sx={{ fontSize: 30, cursor: "pointer" }}
+              />{" "}
+
+              {/* <div className="login_signup" onClick={() => handleLogout()}>
+                <NavLink className="login_link" >
+                  <p className="reg_btn">Logout</p>
+                </NavLink>
+              </div> */}
+            </>
           )}
 
 
@@ -218,7 +229,7 @@ const Navbar = () => {
             >
               <Typography sx={{ p: 2 }}>
                 {" "}
-                {userDetails?.FullName?.split(" ")[0]}
+                {name?.split(" ")[0]}
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>

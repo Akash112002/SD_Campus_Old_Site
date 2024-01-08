@@ -77,7 +77,7 @@ const Exams = () => {
                       />
                     </div>
                     {index == 0 && <div className="right_teacher_exam_box">
-                      <LatestArticles />
+                      <LatestArticles blog={latestBlogs} />
                     </div>
                     }
                     {index == 1 && <div className="right_police_exam_box">

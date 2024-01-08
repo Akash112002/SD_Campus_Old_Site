@@ -45,6 +45,7 @@ import Quizzes from "./pages/after_login/course_info/quizzes/Quizzes";
 import QuizPage from "./pages/after_login/course_info/quizzes/quiz_page/QuizPage";
 import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after_submit/AfterSubmit";
 import JobPage from "./pages/exams/job_particular_page/JobPage";
+import NotFound404 from "./pages/404/NotFound";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -106,7 +107,7 @@ const App = () => {
           <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/jobs" element={<Exams />} />
-          <Route path="/jobs/:slug" element={<ExamsDetails />} />
+          <Route path="/jobs/:categorySlug/:slug" element={<ExamsDetails />} />
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
@@ -118,13 +119,13 @@ const App = () => {
           <Route path="/quiz-description" element={<QuizDescription />} />
           <Route path="/quiz-page" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />
-
+          <Route path="/404" element={<NotFound404 />} />
           <Route
             path="/live-lecture/:batchSlug/:hashId"
             element={<LiveLecture />}
           />
 
-          <Route path="/job-page" element={<JobPage />} />
+          <Route path="/jobs/:categorySlug" element={<JobPage />} />
         </Routes>
       </div>
     </>

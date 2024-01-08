@@ -82,11 +82,11 @@ export default function MultipleTabs({ data }) {
           <Subjects batchId={data?.batchId} batchSlug={data?.slug} data={data} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
-          <Quizzes />
+          <Quizzes batchId={data?.batchId} />
         </CustomTabPanel>
 
         <CustomTabPanel value={value} index={3}>
-          <Announcements batchSlug={data?.slug} data={data}/>
+          <Announcements batchSlug={data?.slug} data={data} />
         </CustomTabPanel>
       </div>
     </>

@@ -17,12 +17,15 @@ const ExamsDetails = () => {
     blogById,
     getBlogFeaturedMedia,
     blogFeaturedMedia,
+    getLatestBlogs,
+    latestBlogs,
     loading,
   } = useContext(CoursesData);
   // console.log(location)
   const { slug } = useParams()
   useEffect(() => {
     getBlogById(slug);
+    getLatestBlogs()
     getBlogFeaturedMedia(location?.state?.id);
   }, [slug]);
   const navigate = useNavigate();
@@ -98,7 +101,7 @@ const ExamsDetails = () => {
                 </p> */}
                 </div>
                 <div className="exam_details_right">
-                  <LatestArticles />
+                  <LatestArticles blogs={latestBlogs} />
                 </div>
               </div>
 

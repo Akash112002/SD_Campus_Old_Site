@@ -218,7 +218,7 @@ const LiveLecture = () => {
                 </div>
               </div>
               <div className="live_right">
-                {lectureDetails?.LiveOrRecorded !== 'Live' && <div className="live_comment" onClick={handleToggleChat}>
+                {lectureDetails?.LiveOrRecorded == 'Live' && <div className="live_comment" onClick={handleToggleChat}>
                   <div
                     style={{
                       display: "flex",
@@ -235,7 +235,7 @@ const LiveLecture = () => {
 
                 {/* live chat box  */}
 
-                {isChatVisible && lectureDetails?.LiveOrRecorded !== 'Live' && (
+                {isChatVisible && lectureDetails?.LiveOrRecorded == 'Live' && (
                   < div className="chat-box">
                     <div className="inner_chat">
                       {/* <Stack direction="column" spacing={3}>
