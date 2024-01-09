@@ -65,6 +65,7 @@ const Exams = () => {
           </div>
           {
             categoryBlogs?.map((item, index) => {
+
               return (
 
                 <Wrapper>
@@ -72,6 +73,7 @@ const Exams = () => {
                     <div className="police_exam_div">
                       <ExamsBox
                         key={index}
+
                         title={item.title}
                         blog={item.data}
                       />
