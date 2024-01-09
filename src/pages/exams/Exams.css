@@ -4,27 +4,23 @@
   color: var(--dimBlack);
 }
 
-.teachers_exam,
-.police_exams {
-  display: flex;
-}
-
-.police_exams {
-  margin-bottom: 4rem;
-}
-
 .exams_top_courses {
   margin-top: 2rem;
 }
 
-.exam_box_div,
-.police_exam_div {
+.lower_blog_section {
   width: 100%;
+  display: flex;
+  gap: 1rem;
 }
 
-.right_teacher_exam_box,
-.right_police_exam_box {
-  width: 40%;
+.lower_blog_left {
+  width: 65% !important;
+}
+
+.lower_blog_right {
+  width: 30%;
+  margin-left: 1.5rem;
 }
 
 .exams_top_courses {
@@ -32,12 +28,23 @@
 }
 
 @media (max-width: 800px) {
-  .right_police_exam_box,
-  .right_teacher_exam_box {
+  .lower_blog_right {
     display: none;
   }
 
   .exam_title {
     font-size: 1.3rem;
+  }
+  .lower_blog_left {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 550px) {
+  .lower_blog_left {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
   }
 }

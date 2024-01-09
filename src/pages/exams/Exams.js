@@ -24,7 +24,8 @@ const Exams = () => {
     categoryBlogs,
     getAllCategory,
     courses,
-    getAllBlogs, allBlogs
+    getAllBlogs,
+    allBlogs,
   } = useContext(CoursesData);
   // const item = [1,2,3,4,5];
   const [items, setItems] = useState([]);
@@ -60,36 +61,52 @@ const Exams = () => {
         <div>
           <div>{/* <Header /> */}</div>
 
-          <div>
+          <div className="upper_blog_section">
             <Latest_Articles blog={latestBlogs} />
           </div>
-          {
-            categoryBlogs?.map((item, index) => {
-              return (
 
-                <Wrapper>
-                  <div className="police_exams">
-                    <div className="police_exam_div">
-                      <ExamsBox
-                        key={index}
-                        title={item.title}
-                        blog={item.data}
-                      />
-                    </div>
-                    {index == 0 && <div className="right_teacher_exam_box">
+          <Wrapper>
+            <div className="lower_blog_section">
+              <div className="lower_blog_left">
+                {" "}
+                {categoryBlogs?.map((item, index) => {
+                  return (
+                    <>
+                      <div className="blog_exams">
+                        <div className="blog_exam_box">
+                          <ExamsBox
+                            key={index}
+                            title={item.title}
+                            blog={item.data}
+                          />
+                        </div>
+                      </div>
+                      {/* {index == 0 && (
+                    <div className="right_teacher_exam_box">
                       <LatestArticles blog={latestBlogs} />
                     </div>
-                    }
-                    {index == 1 && <div className="right_police_exam_box">
+                  )}
+                  {index == 1 && (
+                    <div className="right_police_exam_box">
                       <BookCounselling />
                     </div>
-                    }
-                  </div>
-                </Wrapper>
-              )
-            })
-          }
+                  )} */}
+                    </>
+                  );
+                })}
+              </div>
+              <div className="lower_blog_right">
+                <div>
+                  <LatestArticles blog={latestBlogs} />
+                </div>
 
+                <div style={{ marginTop: "3rem" }}>
+                  {" "}
+                  <BookCounselling />
+                </div>
+              </div>{" "}
+            </div>
+          </Wrapper>
           {/* <Wrapper>
             <div className="teachers_exam">
               <div className="exam_box_div">
