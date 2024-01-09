@@ -73,6 +73,8 @@ const CategoryPage = ({ title }) => {
     },
   ];
 
+  const { slug } = useParams();
+
   const {
     getAllTestSeries,
     testSeries,
@@ -89,13 +91,14 @@ const CategoryPage = ({ title }) => {
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')
-    getCourses(location?.state?.name);
-    getAllTestSeries(location?.state?.name);
+    // getCourses(location?.state?.name);
+    getCourses(slug);
+    getAllTestSeries(slug);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
-  }, [location?.state?.name]);
+  }, [slug]);
+  // console.log("YT", youtube)
 
-  const { slug } = useParams();
   // console.log(courses)
 
   const settings = {
@@ -110,6 +113,7 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
+  // console.log('COURSES', courses?.data[0]?.category?.title)
   return (
     <>
       <Navbar />
@@ -160,7 +164,7 @@ const CategoryPage = ({ title }) => {
                   Home
                 </span>{" "}
                 {">"}{" "}
-                <span className="primary_color">{location?.state?.name}</span>
+                <span className="primary_color" style={{ textTransform: 'capitalize' }}>{courses?.data?.length !== 0 ? courses?.data[0]?.category?.title : slug}</span>
               </p>
 
               {/* <div className="search_sort">
@@ -178,7 +182,7 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                <div
+                {courses?.data?.length > 0 && <div
                   to="./view-all"
                   onClick={() => {
                     navigate("./view-all", {
@@ -192,7 +196,7 @@ const CategoryPage = ({ title }) => {
                   }}
                 >
                   <p>View All</p>
-                </div>
+                </div>}
               </div>
 
               {/* <div className="courses_and_materials">
@@ -260,14 +264,14 @@ const CategoryPage = ({ title }) => {
                 <Course_Exam_Box courses={courses} slug={slug} from="course" />
               </div>
 
-              <div className="mock_test_cointainer" data-aos="fade-right">
+              {/* <div className="mock_test_cointainer" data-aos="fade-right">
                 <div className="category_upper">
                   {" "}
                   <h2>
                     Best Mock Test{" "}
                     <span className="primary_color">For You</span>
                   </h2>
-                  <div
+                  {testSeries?.data?.length > 0 && <div
                     onClick={() => {
                       navigate("./view-all", {
                         state: {
@@ -280,7 +284,7 @@ const CategoryPage = ({ title }) => {
                     }}
                   >
                     <p>View All</p>
-                  </div>
+                  </div>}
                 </div>
                 <div className="mock_test_box_container">
                   {" "}
@@ -292,7 +296,7 @@ const CategoryPage = ({ title }) => {
                     title="Mock Test"
                   />
                 </div>
-              </div>
+              </div> */}
 
               {/* <div className="best_mock_test">
               
@@ -356,9 +360,9 @@ const CategoryPage = ({ title }) => {
                     India's top <span className="primary_color">educators</span>{" "}
                     to learn from
                   </h1>
-                  <NavLink to="./view-all">
+                  {/* <NavLink to="./view-all">
                     <p>View All</p>
-                  </NavLink>
+                  </NavLink> */}
                 </div>
 
                 <div className="top_educators_yt_container">
@@ -368,8 +372,8 @@ const CategoryPage = ({ title }) => {
                       <div className="frame_cont_category_page">
                         <iframe
                           id="frame"
-                          // src={item?.video_url}
-                          src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
+                          src={item?.video_url}
+                          // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
                           title="YouTube video player"
                           frameborder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -382,12 +386,12 @@ const CategoryPage = ({ title }) => {
                           {item.title?.length > 55 ? "..." : ""}
                         </h1>
 
-                        <p>
+                        {/* <p>
                           By:{" "}
                           <span className="primary_color">
                             {item.owner ? item?.owner : "Owner"}
                           </span>
-                        </p>
+                        </p> */}
                       </div>
                       {/* <img
                         src={playbtn}

@@ -1,49 +1,38 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./ExamsBox.css";
 import Wrapper from "../Wrapper/Wrapper";
 import examboximg1 from "../../assets/exmas/article1.png";
 import examboximg2 from "../../assets/exmas/article2.png";
+import { CoursesData } from "../../context/courses/Courses";
+import { useNavigate } from "react-router-dom";
+import { Stack } from "@mui/material";
 
-const ExamsBox = () => {
-  const examBoxData = [
-    {
-      img: examboximg1,
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-    },
-    {
-      img: examboximg2,
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-    },
-    {
-      img: examboximg1,
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-    },
-    {
-      img: examboximg1,
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-    },
-    {
-      img: examboximg1,
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-    },
-  ];
+const ExamsBox = ({ blog, title, category, slug, from }) => {
+  console.log('BLOGS', blog);
+  const navigate = useNavigate();
+
+
   return (
     <>
       <div className="exams_box_wrapper">
         <Wrapper>
+
+          <Stack direction='row' justifyContent='space-between' alignItems='center'>    <h1 className="exam_title">{title}</h1>
+            {from !== 'view-more' && <p className="view_more_category" onClick={() => { navigate(`/exams/${blog[0]?.category?.slug}`) }}>View More</p>}
+          </Stack>
+
           <div className="exams_box_container">
-            {examBoxData.map((item, index) => (
+            {blog?.map((item, index) => (
               <div
                 className="exams_box_item"
                 key={index}
-                onClick={() => (window.location.href = "/exam_details")}
+                onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
+                  state: {
+                    id: item?.id
+                  }
+                })}
               >
-                <img src={item.img} alt="bookimg" />
+                <img src={item?.featuredImage} alt="bookimg" className="exam_box_img" />
                 <h2>{item.title}</h2>
                 <button className="exam_box_btn">Read More</button>
               </div>

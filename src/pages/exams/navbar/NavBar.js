@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import "./NavBar.css";
 import hamburgerMenu from "../../../assets/hamburger.png";
 import logo from "../../../assets/logo.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
@@ -12,10 +12,11 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import Dropdown_Job_Menu from "../../../components/Dropdown_Job_Menu/Dropdown_Job_Menu";
 
 const NavBar = () => {
-  const { getAllCategory } = useContext(CoursesData);
+  const { getAllCategory, getBlogs, categoryBlogs } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
+    // getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -39,6 +40,8 @@ const NavBar = () => {
   };
 
   const token = localStorage.getItem("token");
+  const details = JSON.parse(localStorage.getItem("details"));
+  const name = details?.name;
   // console.log('token', token)
 
   //Popover
@@ -56,12 +59,11 @@ const NavBar = () => {
   const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
-    { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "/testseries", icon: null },
-    // {
-    //   title: "Exams",
-    //   hasDropdown: true,
-    // },
+    {
+      title: "Test Series",
+      path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
+      icon: null,
+    },
   ];
 
   let isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -75,6 +77,7 @@ const NavBar = () => {
     localStorage.removeItem("token");
     window.location.reload();
   };
+  const navigate = useNavigate();
 
   return (
     <>
@@ -90,95 +93,69 @@ const NavBar = () => {
           </div>
         </div>
 
-        <div className="menu_section">
-          <ul className={menuOpen ? "open" : ""}>
-            {menuOptions.map((item, index) => (
-              <>
-                <li
-                  key={index}
-                  style={{ display: "flex", alignItems: "center" }}
-                >
-                  <NavLink className="title" to={item.path}>
-                    {item.title}
-                  </NavLink>
-
-                  {/* {item.hasDropdown && (
-                    <div
-                      style={{
-                        marginLeft: "-12px",
-                        color: "var(--secondaryColor)",
-                        marginTop: "5px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {" "}
-                      <MdOutlineArrowDropDown />
-                    </div>
-                  )} */}
-                </li>
-              </>
-            ))}
-
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginLeft: "10px",
-                cursor: "pointer",
-                color: "var(--secondaryColor)",
-                fontWeight: "600",
-              }}
-              className="hover_menu li_exams"
-              onClick={handleExamClick}
-              onMouseEnter={handleHover}
-            >
-              Jobs <MdOutlineArrowDropDown />
-            </li>
-
-            <li className="nested_menu">
-              <Dropdown_Job_Menu />
-            </li>
-
-            {isMenuOpen && (
-              <div className="dropdown_menus" onMouseLeave={handleLeave}>
-                <div className="menu-items">
-                  <p>Govt. Exams</p>
-                  <div>Option 1</div>
-                  <div>Option 2</div>
-                  <div>Option 3</div>
-                  <div>Option 4</div>
-                  <div>Option 5</div>
-                  <div>Option 6</div>
-                </div>
-                <div className="menu-items">
-                  <p>Entrance Exam</p>
-                  <div>Option 7</div>
-                  <div>Option 8</div>
-                </div>
-                <div className="menu-items">
-                  <p>School</p>
-                  <div>Option 9</div>
-                  <div>Option 10</div>
-                  <div>Option 11</div>
-                  <div>Option 12</div>
-                </div>
-                <div className="menu-items">
-                  <p>Other Exam</p>
-                  <div>Option 13</div>
-                  <div>Option 14</div>
-                  <div>Option 15</div>
-                  <div>Option 16</div>
-                  <div>Option 17</div>
-                </div>
-              </div>
-            )}
-          </ul>
-        </div>
-
         <div className="right_section">
           {/* <div className="exams_search">
             <SearchIcon />
           </div> */}
+
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
+                <>
+                  <li
+                    key={index}
+                    style={{ display: "flex", alignItems: "center" }}
+                  >
+                    <NavLink className="title" to={item.path}>
+                      {item.title}
+                    </NavLink>
+                  </li>
+                </>
+              ))}
+
+              <li
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  marginLeft: "10px",
+                  cursor: "pointer",
+                  color: "var(--secondaryColor)",
+                  fontWeight: "600",
+                }}
+                className="hover_menu li_exams"
+                onClick={handleExamClick}
+                onMouseEnter={handleHover}
+              >
+                Exams <MdOutlineArrowDropDown />
+              </li>
+
+              {/* <li className="nested_menu">
+                <Dropdown_Job_Menu />
+              </li> */}
+
+              {isMenuOpen && (
+                <div className="dropdown_menus" onMouseLeave={handleLeave}>
+                  {categoryBlogs?.map((item, index) => {
+                    return (
+                      <div className="menu-items">
+                        <p>{item.title}</p>
+                        {item.data.map((item2, index2) => {
+                          return (
+                            <div key={index2}
+                              onClick={() => navigate(`/exams/${item2?.category?.slug}/${item2?.slug}`, {
+                                state: {
+                                  id: item2?.id
+                                }
+                              })}>{item2.title}</div>
+                          )
+                        })}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </ul>
+          </div>
 
           {!isLoggedIn && (
             <div className="login_signup">
@@ -188,7 +165,7 @@ const NavBar = () => {
             </div>
           )}
 
-          {userDetails && (
+          {isLoggedIn && (
             <>
               <AccountCircleIcon
                 aria-describedby={id}
@@ -209,13 +186,12 @@ const NavBar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2 }}>
-                {" "}
-                {userDetails?.FullName?.split(" ")[0]}
+              <Typography sx={{ p: 2, fontWeight: "500" }}>
+                {name ? name?.split(" ")[0] : "Me"}
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>
-                  <p>Logout</p>
+                  <p style={{ color: "#fff" }}>Logout</p>
                 </div>
               )}
             </Popover>

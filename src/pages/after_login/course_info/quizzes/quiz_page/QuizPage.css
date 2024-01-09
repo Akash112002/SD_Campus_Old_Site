@@ -1,0 +1,117 @@
+.quiz_page_container {
+  margin-top: 2rem;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.quiz_page_upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.quiz_page_upper img {
+  width: 2rem;
+}
+
+.quiz_option_number {
+  display: flex;
+  background: #f5e6fe;
+  padding: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.quiz_option_number > p {
+  background: #fff;
+  height: 2.8rem;
+  width: 2.8rem;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.quiz_option_number img {
+  width: 2.5rem;
+  cursor: pointer;
+}
+
+.quiz_ques_ans {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 3rem;
+}
+
+.quiz_question {
+  width: 70%;
+  font-weight: 600;
+  color: var(--textGray);
+  text-align: center;
+}
+
+.quiz_options {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  gap: 1.5rem 1.5rem;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tick_box {
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 130px;
+  padding: 1rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  cursor: pointer;
+}
+
+.quiz_page_lower {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 2rem;
+}
+
+.arrow_btn_div {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.arrow_btn_div img {
+  width: 2.5rem;
+  cursor: pointer;
+}

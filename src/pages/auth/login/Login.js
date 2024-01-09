@@ -16,11 +16,16 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 const Login = () => {
+
   const navigate = useNavigate();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
+
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
@@ -32,7 +37,7 @@ const Login = () => {
   const [userDetails, setUserDetails] = useState({
     // email_phoneNumber: "",
     // password: "",
-    user_phone: ""
+    user_phone: "",
     // deviceName: "POCO",
     // deviceConfig: "ABC123",
     // fcmtoken: "",
@@ -44,7 +49,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    signup(userDetails, location?.state?.from);
+    signup(userDetails, location?.state?.from, refer);
   };
   // console.log(userDetails)
 
@@ -66,11 +71,11 @@ const Login = () => {
         </Typography>
         <div className="login_right_input_container">
           <p>Please enter your mobile number to Login </p>
-          <FormControl variant="outlined">
+          <FormControl variant="outlined" className="email_input_conatiner">
             <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
             <OutlinedInput
               className="input_email"
-              type="text"
+              type="number"
               name="user_phone"
               onChange={(e) => handleChange(e)}
               label="number"
@@ -83,6 +88,7 @@ const Login = () => {
             Send OTP
           </Button>
         </div>
+        <p style={{ paddingTop: '10px', margin: "0px 10px 0px 10px" }}>By signing up, you agree to our <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/privacy-policy">Privacy Policy</a> and <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/terms-and-conditions">Terms of Service</a></p>
 
         {/* <div className="login_right_sign_in_with">
           <p>───── or sign in with ─────</p>

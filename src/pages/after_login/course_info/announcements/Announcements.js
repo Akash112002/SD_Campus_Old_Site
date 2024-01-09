@@ -1,0 +1,37 @@
+import React , {useContext , useEffect} from "react";
+import "./Announcements.css";
+import Wrapper from "../../../../components/Wrapper/Wrapper";
+import { CoursesData } from "../../../../context/courses/Courses";
+const Announcements = ({batchSlug , data}) => {
+  const { announcements , getAnnouncements } = useContext(CoursesData)
+  useEffect(() => {
+    getAnnouncements(batchSlug)
+  }, [])
+  
+  
+    return (
+    <>
+      <div className="announce_wrapper">
+        <Wrapper>
+          <div className="announce_container">
+            {announcements?.map((item, index) => (
+              <div className="announce_box" key={index}>
+                <div className="announce_descrip">
+                  <h2>{item.title}</h2>
+                  {/* <p>{item.content}</p> */}
+                  <div
+                // className="course_description"
+                dangerouslySetInnerHTML={{ __html: item?.description }}
+              />
+                </div>
+                <p>{item.createdAt}</p>
+              </div>
+            ))}
+          </div>
+        </Wrapper>
+      </div>
+    </>
+  );
+};
+
+export default Announcements;

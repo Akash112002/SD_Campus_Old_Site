@@ -29,14 +29,21 @@ const DiscountBanner = ({ course, payModal }) => {
         <div className="discount_left">
           <h1>{course?.batchName}</h1>
           <h2>
-            ₹{course?.discount}
-            <span className="old_price">
-              <del>₹{course?.amount}</del>
-            </span>
-            <span className="saved_amount">
-              (Saved ₹{course?.amount - course?.discount})
-            </span>
+            {course && course.amount > 0 ? (
+              <>
+                ₹{course.discount}
+                <span className="old_price">
+                  <del>₹{course.amount}</del>
+                </span>
+                <span className="saved_amount">
+                  (Saved ₹{course.amount - course.discount})
+                </span>
+              </>
+            ) : (
+              <span style={{ color: "green" }}>Free</span>
+            )}
           </h2>
+
         </div>
         <div className="discount_right">
           <CheckoutPopup course={course} payModal={payModal} />

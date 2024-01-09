@@ -1,6 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
+import Educators from "../../../components/Educators/Educators";
+import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
@@ -25,15 +27,13 @@ const TopEducators = ({ from, list }) => {
   useEffect(() => {
     getAllStaff();
   }, []);
-  // console.log('line55', staff)
-  //console.log('list', list)
   return (
     <>
       <div className="top_educators_wrapper" data-aos="fade-right">
         {from == "Course Details" && (
           <h1>
             Learn with India’s Best{" "}
-            <span className="primary_color">Educator</span>
+            <span className="primary_color">Educators</span>
           </h1>
         )}
         {from !== "Course Details" && (
@@ -60,6 +60,7 @@ const TopEducators = ({ from, list }) => {
           </>
         )}
 
+
         <div className="explore_heading_arrow_box">
           <div>
             <KeyboardArrowLeftIcon
@@ -79,51 +80,49 @@ const TopEducators = ({ from, list }) => {
         <div className="educators">
           {from !== "Course Details"
             ? staff?.data?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <img src={item.profilePhoto} alt="profile" />
-                  <div className="details">
-                    <p className="name">{item.FullName}</p>
-                    {/* <p className="std_count">10 Selections</p>
-                <p className="sub">
-                  {item.subject.toString().slice(0, 29)}{" "}
-                  {item.subject.toString()?.length > 30 ? "..." : ""}
-                </p> */}
-                  </div>
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 1s",
+                }}
+              >
+                <img src={item.profilePhoto} alt="profile" />
+                <div className="details">
+                  <p className="name">{item.FullName}</p>
+                  {/* <p className="std_count">10 Selections</p> */}
+                  <p className="sub">
+                    {item.subject.toString().split(",")[0]}
+                  </p>
                 </div>
-              ))
+              </div>
+            ))
             : list?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <img
-                    src={item.profilePhoto}
-                    alt="profile"
-                    style={{ height: "10rem" }}
-                  />
-                  <div className="details">
-                    <p className="name">{item.name}</p>
-                    {/* <p className="std_count">10 Selections</p>
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 1s",
+                }}
+              >
+                <img
+                  src={item.profilePhoto}
+                  alt="profile"
+                  style={{ height: "10rem" }}
+                />
+                <div className="details">
+                  <p className="name">{item.name}</p>
+                  {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
-                  </div>
                 </div>
-              ))}
+              </div>
+            ))}
         </div>
-        {/* </div> */}
       </div>
     </>
   );

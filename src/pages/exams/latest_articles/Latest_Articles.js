@@ -10,65 +10,6 @@ import { useNavigate } from "react-router-dom";
 
 const Latest_Articles = ({ blog }) => {
   const navigate = useNavigate()
-  const latest_articles = [
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article1,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article2,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article1,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article2,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article1,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article2,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article1,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-    {
-      title:
-        "General English Practice Sets Exam Warrior Series (English Medium)",
-      img: article1,
-      catergory: "DSSB",
-      date: "7 December 2023",
-    },
-  ];
-
   return (
     <>
       <div className="article_wrapper">
@@ -76,10 +17,12 @@ const Latest_Articles = ({ blog }) => {
           <h1 className="article_title">Latest Articles</h1>
           <div className="article_container">
             {/* {latest_articles.map((item, index) => ( */}
-            {blog?.map((item, index) => (
+            {blog?.blogs?.map((item, index) => (
               <div className="article_box" data-aos="fade-right">
-                <img src={latest_articles[0].img} alt="article_img" />
+                {/* <img src={latest_articles[0].img} alt="article_img" /> */}
+                <img src={item?.featuredImage} alt="article_img" />
                 <h2>{item.title?.rendered}</h2>
+                <h2>{item.title}</h2>
                 <div className="article_lower">
                   <div className="box_lower_left">
                     {/* <div className="box_left_upper">{item.catergory}</div> */}
@@ -88,12 +31,13 @@ const Latest_Articles = ({ blog }) => {
                         size={18}
                         style={{ color: "var(--textGray)" }}
                       />
-                      {item.date}
+                      {/* {item.date} */}
+                      {item.createdAt}
                     </div>
                   </div>
 
                   <button className="article_readmore_btn" onClick={() => {
-                    navigate(`/jobs/${item?.slug}`, {
+                    navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
                       state: {
                         id: item?.id
                       }
@@ -104,11 +48,11 @@ const Latest_Articles = ({ blog }) => {
             ))}
           </div>
         </Wrapper>
-        <div className="pagination">
+        {/* <div className="pagination">
           <Stack spacing={2}>
             <Pagination count={10} variant="outlined" color="secondary" />
           </Stack>
-        </div>
+        </div> */}
       </div>
     </>
   );

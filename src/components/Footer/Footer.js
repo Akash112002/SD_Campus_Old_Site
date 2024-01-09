@@ -37,16 +37,16 @@ const Footer = () => {
               <NavLink to="/">
                 <p>Home</p>
               </NavLink>
-              <NavLink to="/about">
+              <NavLink to="/about-us">
                 <p>About Us</p>
               </NavLink>
-              <NavLink to="/contact_us">
+              <NavLink to="/contact-us">
                 <p>Contact Us</p>
               </NavLink>
-              <NavLink to="/jobs">
+              <NavLink to="/exams">
                 <p>Exams</p>
               </NavLink>
-              <NavLink to="/carrier_with_us">
+              {/* <NavLink to="/carrier_with_us">
                 <p>Carrer with Us</p>
               </NavLink>
               <NavLink to="/our_initiative">
@@ -54,51 +54,45 @@ const Footer = () => {
               </NavLink>
               <NavLink to="/exam_info">
                 <p>Online Support</p>
-              </NavLink>
+              </NavLink> */}
             </div>
             <div className="courses">
               <h3>Products</h3>
-              <NavLink to="/bestselling_courses">
+              <NavLink to="https://store.sdcampus.com/popular-products">
                 <p>Live Classes</p>
               </NavLink>
-              <NavLink to="/just_launched">
+              <NavLink to="https://exams.sdcampus.com/">
                 <p>Mock Tests</p>
               </NavLink>
-              <NavLink to="/ssc_bank_exams">
+              <NavLink to="https://store.sdcampus.com/c/stationeries">
                 <p>Stationery Items</p>
               </NavLink>
-              <NavLink to="/">
+              <NavLink to="https://store.sdcampus.com/book">
                 <p>Study Material</p>
               </NavLink>
             </div>
 
             <div className="other_courses">
               <h3>Latest Online Coaching</h3>
-              <NavLink to="/UPSE_perlims_exams">
-                <p>Teaching Online Coaching</p>
+              <NavLink to="/bihar-teaching-exams">
+                <p>Teaching Online</p>
               </NavLink>
-              <NavLink to="/judiciary_exam">
-                <p>Defence Online Coaching</p>
+              <NavLink to="/defence-online-coaching">
+                <p>Defence Online</p>
               </NavLink>
-              <NavLink to="/state_PSC_courses">
-                <p>Police Exam Coaching</p>
+              <NavLink to="/police-exams">
+                <p>Police Exam</p>
               </NavLink>
-              <NavLink to="">
-                <p>NVS Online Coaching</p>
-              </NavLink>
+              {/* <NavLink to="">
+                <p>NVS Online</p>
+              </NavLink> */}
             </div>
             <div className="policies">
               <h3>Policies</h3>
-              <NavLink to="/terms_&_conditions">
+              <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
               </NavLink>
-              <NavLink to="/return_refund_policy">
-                <p>Return Policy</p>
-              </NavLink>
-              <NavLink to="">
-                <p> Refund Policy </p>
-              </NavLink>
-              <NavLink to="/privacy_policy">
+              <NavLink to="/privacy-policy">
                 <p>Privacy Policy</p>
               </NavLink>
 
@@ -140,13 +134,6 @@ const Footer = () => {
                 >
                   <FaXTwitter className="twitter" />
                 </a>
-                {/* <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <CgMail className="mail" />
-                </a> */}
                 <a
                   href="https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
                   target="_blank"

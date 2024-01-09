@@ -7,9 +7,11 @@ import { CoursesData } from "../../context/courses/Courses";
 import "./Blog.css";
 
 const Blog = () => {
-  const { getBlog, blog } = useContext(CoursesData);
+  const { getBlog, blog, getAllBlogs, allBlogs } = useContext(CoursesData);
   useEffect(() => {
     getBlog();
+
+    getAllBlogs()
   }, []);
   // console.log(blog?.data)
   return (

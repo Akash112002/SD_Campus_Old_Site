@@ -1,40 +1,50 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./LatestArticles.css";
 import { RiMenu3Fill } from "react-icons/ri";
 import { FaAngleRight } from "react-icons/fa6";
+import { CoursesData } from "../../context/courses/Courses";
+import { useNavigate } from "react-router-dom";
 
 const LatestArticles = () => {
-  const latest_articles = [
-    {
-      id: 0,
-      name: "Prelims Test series 2022",
-    },
-    {
-      id: 1,
-      name: "Distance Learning Program",
-    },
-    {
-      id: 2,
-      name: "Prepare For State PCS",
-    },
-    {
-      id: 3,
-      name: "Practice Quiz",
-    },
-    {
-      id: 4,
-      name: "Mains Answer Writing PracticePrelims Test series 2022",
-    },
-    {
-      id: 5,
-      name: "Mains Answer Writing Practice",
-    },
-    {
-      id: 6,
-      name: "Daily Current Affairs and Editorials",
-    },
-  ];
+  const navigate = useNavigate();
+  // const latest_articles = [
+  //   {
+  //     id: 0,
+  //     name: "Prelims Test series 2022",
+  //   },
+  //   {
+  //     id: 1,
+  //     name: "Distance Learning Program",
+  //   },
+  //   {
+  //     id: 2,
+  //     name: "Prepare For State PCS",
+  //   },
+  //   {
+  //     id: 3,
+  //     name: "Practice Quiz",
+  //   },
+  //   {
+  //     id: 4,
+  //     name: "Mains Answer Writing PracticePrelims Test series 2022",
+  //   },
+  //   {
+  //     id: 5,
+  //     name: "Mains Answer Writing Practice",
+  //   },
+  //   {
+  //     id: 6,
+  //     name: "Daily Current Affairs and Editorials",
+  //   },
+  // ];
 
+  const { getLatestBlogs, latestBlogs } = useContext(CoursesData);
+  // console.log(latestBlogs?.blogs);
+  // useEffect(() => {
+  //   getLatestBlogs();
+  // }, [])
+
+  console.log(latestBlogs)
   return (
     <>
       <div className="article_compo" data-aos="fade-left">
@@ -45,10 +55,14 @@ const LatestArticles = () => {
           </div>
 
           <div className="article_compo_lower">
-            {latest_articles.map((item, index) => (
+            {latestBlogs?.blogs?.map((item, index) => (
               <>
-                <div className="article_down_box">
-                  <p>{item.name}</p>
+                <div className="article_down_box" onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
+                  state: {
+                    id: item?.id
+                  }
+                })}>
+                  <p>{item.title}</p>
                   <FaAngleRight style={{ cursor: "pointer" }} />
                 </div>
                 <p

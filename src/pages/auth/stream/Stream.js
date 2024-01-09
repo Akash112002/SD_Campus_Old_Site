@@ -8,8 +8,12 @@ import ssc from "../../../assets/login/ssc.png";
 import teacher from "../../../assets/login/teacher.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
+import { NavLink, useSearchParams } from "react-router-dom";
 
 const Stream = () => {
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
   const stream = [
     {
       title: "Police Exam",
@@ -36,24 +40,23 @@ const Stream = () => {
       img: railway,
     },
   ];
-  const { updateUserStream, updateUserlanguage } = useContext(CoursesData)
-  const [language, setLanguage] = useState('')
-  const [streamList, setStreamList] = useState([])
+  const { updateUserStream, updateUserlanguage } = useContext(CoursesData);
+  const [language, setLanguage] = useState("");
+  const [streamList, setStreamList] = useState([]);
   const handleStreammList = (data) => {
-    if (streamList?.includes(data?.title)) {
-      let newArr = streamList?.filter((item) => item !== data?.title)
-      setStreamList(newArr)
-    }
-    else {
-      setStreamList((prev) => ([...prev, data?.title]))
-    }
-  }
-
+    setStreamList(data?.title);
+    // if (streamList?.includes(data?.title)) {
+    //   let newArr = streamList?.filter((item) => item !== data?.title);
+    //   setStreamList(newArr);
+    // } else {
+    //   setStreamList(data?.title);
+    // }
+  };
 
   const handleSave = () => {
-    updateUserStream(streamList)
-    updateUserlanguage(language)
-  }
+    updateUserStream(streamList, refer);
+    updateUserlanguage(language, refer);
+  };
   // console.log('STREAM', streamList)
   return (
     <>
@@ -61,11 +64,11 @@ const Stream = () => {
         <div className="lang_wrapper">
           <h2>Choose your medium</h2>
           <div className="lang_container">
-            <div className="english" onClick={() => setLanguage('en')}>
+            <div className="english" style={{ border: language == 'en' ? '2px solid black' : '' }} onClick={() => setLanguage("en")}>
               <p className="lang">A</p>
               <p>English</p>
             </div>
-            <div className="hindi" onClick={() => setLanguage('hi')}>
+            <div className="hindi" style={{ border: language == 'hi' ? '2px solid black' : '' }} onClick={() => setLanguage("hi")}>
               <p className="lang">अ</p>
               <p>Hindi</p>
             </div>
@@ -76,18 +79,25 @@ const Stream = () => {
           <h2>Select your stream</h2>
           <div className="stream_container">
             {stream?.map((item, index) => (
-              <div className="stream_box" key={index} onClick={() => {
-                handleStreammList(item)
-              }}>
+              <div
+                className="stream_box"
+                key={index}
+                style={{ border: item?.title == streamList ? '2px solid black' : '' }}
+                onClick={() => {
+                  handleStreammList(item);
+                }}
+              >
                 <img src={item.img} alt="" />
                 <p>{item.title}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="stream_btn">
-          <button onClick={() => handleSave()}>Save & Continue</button>
-        </div>
+        <NavLink to="/">
+          <div className="stream_btn">
+            <button onClick={() => handleSave()}>Save & Continue</button>
+          </div>
+        </NavLink>
       </div>
     </>
   );

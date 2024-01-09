@@ -8,11 +8,13 @@ import { CoursesDataContext } from "./context/courses/Courses";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import CacheBuster from 'react-cache-buster';
 import packageInfo from '../package.json';
+
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(
   <React.StrictMode>
     <BrowserRouter>
       <CoursesDataContext>
+
         <ScrollToTop />
         <CacheBuster
           currentVersion={packageInfo.version}
@@ -21,6 +23,7 @@ root.render(
           metaFileDirectory={'.'} //If public assets are hosted somewhere other than root on your server.
         ><App />
         </CacheBuster>
+
       </CoursesDataContext>
     </BrowserRouter>
   </React.StrictMode>

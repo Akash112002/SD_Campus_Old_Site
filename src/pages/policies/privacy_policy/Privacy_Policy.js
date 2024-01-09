@@ -12,278 +12,459 @@ const Privacy_Policy = () => {
         <Wrapper>
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
-              <h1>SD CAMPUS PRIVACY POLICY</h1>
+              <h1>Privacy Policy</h1>
+              <p>Last updated: January 04, 2023</p>
               <p>
-                Please read the following Privacy policy of the services made
-                available on www.pw.live or the equivalent PW Mobile Application
-                available on Google Play, ("SD Campus App”/ “Website”). The PW
-                App or Website on which the Services are availed may together be
-                referred to for convenience as the “Platform”.
+                This Privacy Policy describes Our policies and procedures on the
+                collection, use and disclosure of Your information when You use
+                the Service and tells You about Your privacy rights and how the
+                law protects You.
               </p>
               <p>
-                Please ensure that this Privacy Policy is perused by You before
-                availing any services from Us. This Privacy Policy shall be
-                updated from time to time and to stay abreast with our methods
-                of using Your information and protecting Your privacy, please
-                keep reviewing this Policy.
+                We use Your Personal data to provide and improve the Service. By
+                using the Service, You agree to the collection and use of
+                information in accordance with this Privacy Policy.{" "}
               </p>
-              <p>
-                By viewing the PW Platform, you agree to be bound by the terms
-                of this Privacy Policy.
-              </p>
-              <p>
-                By using the PW Platform and/or by providing Your information,
-                You consent to the collection and use of the information You
-                disclose on our Website in accordance with this Privacy Policy,
-                including but not limited to your consent for sharing your
-                information as per this Privacy Policy. If we decide to change
-                our Privacy Policy, We will post those changes on this page so
-                that You are always aware of what information We collect, how We
-                use it, and under what circumstances We disclose it. If You do
-                not agree for the forgoing, please do not continue to use or
-                access our Website.
-              </p>
-            </div>
-            <div className="privacy_policy_collection">
-              <h3>1. Collection of Personally Identifiable Information</h3>
-              <p>
-                1.1 We collect certain information about You to help us serve
-                You better. The information collected by Us is of the following
-                nature:
-              </p>
+              <div className="definition">
+                <h2>Interpretation and Definitions </h2>
+                <h3>Interpretation</h3>
+                <p>
+                  {" "}
+                  The words of which the initial letter is capitalized have
+                  meanings defined under the following conditions. The following
+                  definitions shall have the same meaning regardless of whether
+                  they appear in singular or in plural.
+                </p>
+                <h3>Definitions</h3>{" "}
+                <p> For the purposes of this Privacy Policy:</p>
+                <p>
+                  <span>Account</span> means a unique account created for You to
+                  access our Service or parts of our Service.
+                </p>
+                <p>
+                  <span>Affiliate</span> means an entity that controls, is
+                  controlled by or is under common control with a party, where
+                  "control" means ownership of 50% or more of the shares, equity
+                  interest or other securities entitled to vote for election of
+                  directors or other managing authority.
+                </p>
+                <p>
+                  <span>Application</span> refers to SD Campus, the software
+                  program provided by the Company.
+                </p>
+                <p>
+                  {" "}
+                  <span>Company</span> (referred to as either "the Company",
+                  "We", "Us" or "Our" in this Agreement) refers to SD Campus,
+                  Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad,
+                  Uttar Pradesh 201005.
+                </p>
+                <p>
+                  <span>Country</span> refers to: Uttar Pradesh, India
+                </p>
+                <p>
+                  <span>Device</span> means any device that can access the
+                  Service such as a computer, a cellphone or a digital tablet.
+                </p>
+                <p>
+                  <span>Personal</span> Data is any information that relates to
+                  an identified or identifiable individual.
+                </p>
+                <p>
+                  {" "}
+                  <span>Service</span> refers to the Application.
+                </p>
+                <p>
+                  <span>Service</span> Provider means any natural or legal
+                  person who processes the data on behalf of the Company. It
+                  refers to third-party companies or individuals employed by the
+                  Company to facilitate the Service, to provide the Service on
+                  behalf of the Company, to perform services related to the
+                  Service or to assist the Company in analyzing how the Service
+                  is used.
+                </p>
+                <p>
+                  {" "}
+                  <span>Usage Data</span> refers to data collected
+                  automatically, either generated by the use of the Service or
+                  from the Service infrastructure itself (for example, the
+                  duration of a page visit).
+                </p>
+                <p>
+                  <span>You</span> means the individual accessing or using the
+                  Service, or the company, or other legal entity on behalf of
+                  which such individual is accessing or using the Service, as
+                  applicable.
+                </p>
+              </div>
+              <div className="personal_data">
+                <h2>Collecting and Using Your Personal Data</h2>
+                <h3>Types of Data Collected</h3>
+                <h4> Personal Data</h4>
+                <p>
+                  We collect certain information about You to help us serve You better. The information collected by Us is of the following nature:
+                </p>
+                <p>
+                  <ul>
+                    <li>Name</li>
+                    <li>Telephone Number</li>
+                    <li>Email Address</li>
+                    <li>Service Address</li>
+                    <li>Other information about the service address which You give Us</li>
+                    <li>Information about your device</li>
+                    <li>Network information</li>
+                    <li>User uploaded photo</li>
+                    <li>Demographic information such as postcode, preferences and interests</li>
+                    <li>Any other personal information which you give us in connection while booking a service or is relevant to customer surveys and/or offers.</li>
+                  </ul>
+                </p>
 
-              <ul>
-                <li>Name</li>
-                <li>Telephone Number</li>
-                <li>Email Address</li>
-                <li>Service Address</li>
-                <li>
-                  Other information about the service address which You give Us
-                </li>
-                <li>Your IP address</li>
-                <li>Information about your device</li>
-                <li>Network information</li>
-                <li>College/ Institution Details and location</li>
-                <li>User uploaded photo and IDs</li>
-                <li>
-                  Demographic information such as postcode, preferences and
-                  interests
-                </li>
-                <li>
-                  Any other personal information which you give us in connection
-                  while booking a service or is relevant to customer surveys
-                  and/or offers.
-                </li>
-              </ul>
+                <h4>Usage Data</h4>
+                <p>
+                  Usage Data is collected automatically when using the Service.
+                </p>{" "}
+                <p>
+                  {" "}
+                  Usage Data may include information such as Your Device's
+                  Internet Protocol address (e.g. IP address), browser type,
+                  browser version, the pages of our Service that You visit, the
+                  time and date of Your visit, the time spent on those pages,
+                  unique device identifiers and other diagnostic data.
+                </p>
+                <p>
+                  When You access the Service by or through a mobile device, We
+                  may collect certain information automatically, including, but
+                  not limited to, the type of mobile device You use, Your mobile
+                  device unique ID, the IP address of Your mobile device, Your
+                  mobile operating system, the type of mobile Internet browser
+                  You use, unique device identifiers and other diagnostic data.
+                </p>
+                <p>
+                  {" "}
+                  We may also collect information that Your browser sends
+                  whenever You visit our Service or when You access the Service
+                  by or through a mobile device.
+                </p>
+                <h4>Information Collected while Using the Application</h4>
+                <p>
+                  {" "}
+                  While using Our Application, in order to provide features of
+                  Our Application, We may collect, with Your prior permission:
+                </p>
+                <p> Information regarding your location </p>
+                <p>
+                  {" "}
+                  We use this information to provide features of Our Service, to
+                  improve and customize Our Service. The information may be
+                  uploaded to the Company's servers and/or a Service Provider's
+                  server or it may be simply stored on Your device.
+                </p>
+                <p>
+                  {" "}
+                  You can enable or disable access to this information at any
+                  time, through Your Device settings.
+                </p>
+                <h3>Use of Your Personal Data</h3>
+                <p>
+                  The Company may use Personal Data for the following purposes:
+                </p>
+                <p>
+                  <span>To provide and maintain our Service</span>
+                  including to monitor the usage of our Service.
+                </p>{" "}
+                <p>
+                  {" "}
+                  <span>To manage Your Account:</span> to manage Your
+                  registration as a user of the Service. The Personal Data You
+                  provide can give You access to different functionalities of
+                  the Service that are available to You as a registered user.
+                </p>
+                <p>
+                  {" "}
+                  <span>For the performance of a contract:</span> the
+                  development, compliance and undertaking of the purchase
+                  contract for the products, items or services You have
+                  purchased or of any other contract with Us through the
+                  Service.
+                </p>
+                <p>
+                  <span>To contact You:</span>
+                  To contact You by email, telephone calls, SMS, or other
+                  equivalent forms of electronic communication, such as a mobile
+                  application's push notifications regarding updates or
+                  informative communications related to the functionalities,
+                  products or contracted services, including the security
+                  updates, when necessary or reasonable for their
+                  implementation.
+                </p>
+                <p>
+                  <span>To provide You</span> with news, special offers and
+                  general information about other goods, services and events
+                  which we offer that are similar to those that you have already
+                  purchased or enquired about unless You have opted not to
+                  receive such information.
+                </p>
+                <p>
+                  <span>To manage Your requests:</span> To attend and manage
+                  Your requests to Us.
+                </p>
+                <p>
+                  {" "}
+                  <span>For business transfers:</span> We may use Your
+                  information to evaluate or conduct a merger, divestiture,
+                  restructuring, reorganization, dissolution, or other sale or
+                  transfer of some or all of Our assets, whether as a going
+                  concern or as part of bankruptcy, liquidation, or similar
+                  proceeding, in which Personal Data held by Us about our
+                  Service users is among the assets transferred.
+                </p>
+                <p>
+                  <span>For other purposes:</span> We may use Your information
+                  for other purposes, such as data analysis, identifying usage
+                  trends, determining the effectiveness of our promotional
+                  campaigns and to evaluate and improve our Service, products,
+                  services, marketing and your experience.
+                </p>
+                <p>
+                  {" "}
+                  We may share Your personal information in the following
+                  situations:
+                </p>
+                <p>
+                  • <span> With Service Providers:</span>
+                  We may share Your personal information with Service Providers
+                  to monitor and analyze the use of our Service, to contact You.
+                </p>
+                <p>
+                  <span> For business transfers:</span>
+                  We may share or transfer Your personal information in
+                  connection with, or during negotiations of, any merger, sale
+                  of Company assets, financing, or acquisition of all or a
+                  portion of Our business to another company.
+                </p>
+                <p>
+                  <span> With Affiliates:</span>We may share Your information
+                  with Our affiliates, in which case we will require those
+                  affiliates to honor this Privacy Policy. Affiliates include
+                  Our parent company and any other subsidiaries, joint venture
+                  partners or other companies that We control or that are under
+                  common control with Us.
+                </p>
+                <p>
+                  <span>With business partners:</span> We may share Your
+                  information with Our business partners to offer You certain
+                  products, services or promotions.
+                </p>
+                <p>
+                  <span>With other users:</span> when You share personal
+                  information or otherwise interact in the public areas with
+                  other users, such information may be viewed by all users and
+                  may be publicly distributed outside.
+                </p>
+                <p>
+                  •<span> With Your consent:</span> We may disclose Your
+                  personal information for any other purpose with Your consent.
+                </p>
+                <h3>Retention of Your Personal Data</h3>
+                <p>
+                  The Company will retain Your Personal Data only for as long as
+                  is necessary for the purposes set out in this Privacy Policy.
+                  We will retain and use Your Personal Data to the extent
+                  necessary to comply with our legal obligations (for example,
+                  if we are required to retain your data to comply with
+                  applicable laws), resolve disputes, and enforce our legal
+                  agreements and policies.
+                </p>{" "}
+                <p>
+                  The Company will also retain Usage Data for internal analysis
+                  purposes. Usage Data is generally retained for a shorter
+                  period of time, except when this data is used to strengthen
+                  the security or to improve the functionality of Our Service,
+                  or We are legally obligated to retain this data for longer
+                  time periods.
+                </p>
+                <h3> Transfer of Your Personal Data</h3>
+                <p>
+                  Your information, including Personal Data, is processed at the
+                  Company's operating offices and in any other places where the
+                  parties involved in the processing are located. It means that
+                  this information may be transferred to — and maintained on —
+                  computers located outside of Your state, province, country or
+                  other governmental jurisdiction where the data protection laws
+                  may differ than those from Your jurisdiction.
+                </p>
+                <p>
+                  {" "}
+                  Your consent to this Privacy Policy followed by Your
+                  submission of such information represents Your agreement to
+                  that transfer.
+                </p>
+                <p>
+                  {" "}
+                  The Company will take all steps reasonably necessary to ensure
+                  that Your data is treated securely and in accordance with this
+                  Privacy Policy and no transfer of Your Personal Data will take
+                  place to an organization or a country unless there are
+                  adequate controls in place including the security of Your data
+                  and other personal information.
+                </p>
+                <h3>Delete Your Personal Data</h3>
+                <p>
+                  You have the right to delete or request that We assist in
+                  deleting the Personal Data that We have collected about You.
+                </p>
+                <p>
+                  Our Service may give You the ability to delete certain
+                  information about You from within the Service.
+                </p>
+                <p>
+                  {" "}
+                  You may update, amend, or delete Your information at any time
+                  by signing in to Your Account, if you have one, and visiting
+                  the account settings section that allows you to manage Your
+                  personal information. You may also contact Us to request
+                  access to, correct, or delete any personal information that
+                  You have provided to Us.
+                </p>
+                <p>
+                  Please note, however, that We may need to retain certain
+                  information when we have a legal obligation or lawful basis to
+                  do so.{" "}
+                </p>
+                <h3> Disclosure of Your Personal Data</h3>
+                <h4> Business Transactions</h4>
+                <p>
+                  {" "}
+                  If the Company is involved in a merger, acquisition or asset
+                  sale, Your Personal Data may be transferred. We will provide
+                  notice before Your Personal Data is transferred and becomes
+                  subject to a different Privacy Policy.
+                </p>
+                <h4>Law enforcement</h4>
+                <p>
+                  Under certain circumstances, the Company may be required to
+                  disclose Your Personal Data if required to do so by law or in
+                  response to valid requests by public authorities (e.g. a court
+                  or a government agency).
+                </p>
+                <h4>Other legal requirements</h4>
+                <p>
+                  {" "}
+                  The Company may disclose Your Personal Data in the good faith
+                  belief that such action is necessary to:
+                </p>
+                <p>
+                  • <span> Comply with a legal obligation</span>
+                </p>
+                <p>
+                  •{" "}
+                  <span>
+                    {" "}
+                    Protect and defend the rights or property of the Company
+                  </span>
+                </p>
+                <p>
+                  •{" "}
+                  <span>
+                    {" "}
+                    Prevent or investigate possible wrongdoing in connection
+                    with the Service
+                  </span>
+                </p>
+                <p>
+                  •{" "}
+                  <span>
+                    {" "}
+                    Protect the personal safety of Users of the Service or the
+                    public
+                  </span>
+                </p>
+                <p>
+                  • <span> Protect against legal liability</span>
+                </p>
+                <h3>Security of Your Personal Data</h3>
+                <p>
+                  The security of Your Personal Data is important to Us, but
+                  remember that no method of transmission over the Internet, or
+                  method of electronic storage is 100% secure. While We strive
+                  to use commercially acceptable means to protect Your Personal
+                  Data, We cannot guarantee its absolute security.
+                </p>
+              </div>
 
-              <p>
-                1.2 Information provided during Registration to create a profile
-                and use this Website and services, you may be asked to provide
-                the following information: your name, your username, password,
-                email address, the speciality in which you practice or intend to
-                practice (selected from a drop-down menu if applicable), year of
-                graduation or year of joining undergraduate medical program and
-                the name of your college or university. You may also choose to
-                provide a picture to be associated with your profile.
-              </p>
-              <p>
-                1.3 We also provide an option to register using Facebook. If you
-                select this option, you allow us to access your profile
-                information including the list of your friends. Please note that
-                if you register to the Platform through Facebook, You shall be
-                subject to the Terms & Conditions and Privacy Policy of
-                Facebook.
-              </p>
-              <p>
-                1.4 We will store your username, country and specialty on an
-                unencrypted server. Your password is cryptographically hashed
-                and your email address is encrypted. These information elements
-                are referred to collectively as your “Personal User
-                Information.” We collect and hold this information for the
-                purpose of administering your use of the Application.
-              </p>
+              <div className="children_policy">
+                <h2>Children's Privacy </h2>
+                <p>
+                  {" "}
+                  Our Service does not address anyone under the age of 13. We do
+                  not knowingly collect personally identifiable information from
+                  anyone under the age of 13. If You are a parent or guardian
+                  and You are aware that Your child has provided Us with
+                  Personal Data, please contact Us. If We become aware that We
+                  have collected Personal Data from anyone under the age of 13
+                  without verification of parental consent, We take steps to
+                  remove that information from Our servers.
+                </p>
+                <p>
+                  If We need to rely on consent as a legal basis for processing
+                  Your information and Your country requires consent from a
+                  parent, We may require Your parent's consent before We collect
+                  and use that information.
+                </p>
+              </div>
 
-              <p>1.5 You are solely responsible for</p>
-              <ol>
-                <li>
-                  maintaining the strict confidentiality of your Personal User
-                  Information
-                </li>
-                <li>
-                  not allowing another person to use your Personal User
-                  Information to access the Services
-                </li>
-                <li>
-                  any and all damages or losses that may be incurred or suffered
-                  as a result of any activities that occur in your Account
-                </li>
-                <li>
-                  ensuring that the information submitted by you complies with
-                  our terms and conditions
-                </li>
-                <li>
-                  ensuring that the information provided by you is correct and
-                  updated from time to time.
-                </li>
-              </ol>
-              <p>
-                1.6 You agree to immediately notify PW in writing by email to
-                support@pw.live of any unauthorized use of your Personal User
-                Information or any other breach of security. PW is not and shall
-                not be liable for any harm arising from or relating to the theft
-                of your Personal User Information that is under Your control,
-                your disclosure of your Personal User Information, or the use of
-                your Personal User Information by another person or entity.
-              </p>
-              <p>
-                1.7 On receiving personal information about You, You no longer
-                remain anonymous to Us. We may use this information to do
-                internal research on demographics, interests, and behaviour to
-                better understand, protect and serve our customers. This
-                information is compiled and analysed on an aggregated basis. We
-                indicate fields that are mandatory required to be filled and
-                fields that are optional. You may decide whether or not to
-                provide such information to Us.
-              </p>
-              <p>
-                1.8 You may choose not to provide us with any personal
-                information or information as required to provide any Services.
-                If we do not receive information required, we may choose not to
-                provide you with such Service. Service shall have the meaning
-                attributed to the phrase in the Terms of Use.
-              </p>
-              <p>
-                1.9 On our Website, you can browse without telling Us who you
-                are or revealing any personal information about Yourself. We may
-                automatically track certain information about You based on Your
-                behaviour on our Website. This information may include the URL
-                that You just came from (whether this URL is on our Website or
-                not), which URL You next go to (whether this URL is on our
-                Website or not), Your browser information, and Your IP address.
-              </p>
-              <p>
-                1.10 On our Websites, We use data collection devices such as
-                "cookies" on certain pages to help analyse our web page flow,
-                measure promotional effectiveness, and promote trust and safety.
-                "Cookies" are small files placed on your hard drive that assist
-                Us in providing our services. We offer certain features that are
-                only available through the use of a "cookie". You are always
-                free to decline our cookies if Your browser permits, although in
-                that case You may not be able to use certain features on the
-                Websites. Additionally, You may encounter "Cookies" or other
-                similar devices on certain pages of the Website that are placed
-                by third parties. We do not control the use of cookies by third
-                parties.
-              </p>
-            </div>
-            <div className="use_of_personal_info">
-              <h3>2. Use of Personal Information</h3>
-              <p>
-                2.1 The information collected by Us through our Website is used
-                by Us for various purposes to enable us to serve you better:
-              </p>
-              <ol>
-                <li>To find third party service providers</li>
-                <li>Internal record keeping</li>
-                <li>
-                  We may use the information to improve our products and
-                  services
-                </li>
-                <li>
-                  We may periodically send promotional emails or messages on the
-                  Website about new products, special offers or other
-                  information which We think You may find interesting using the
-                  email address which You have provided
-                </li>
-                <li>
-                  From time to time, we may use the information to customize the
-                  Website according to your interests.
-                </li>
-              </ol>
-              <p>
-                2.2 We may use personal information to resolve disputes that may
-                arise with the use of our Services, help promote a safe service
-                to all the customers, measure consumer interest in our services,
-                customize your experience, detect and protect Us against error,
-                fraud and other criminal activity, enforce our terms and
-                conditions.
-              </p>
-              <p>
-                2.3 We identify and use your IP address to help diagnose
-                problems with our server, and to administer our Websites. Your
-                IP address is also used to help identify You and to gather broad
-                demographic information.
-              </p>
-            </div>
-            <div className="sharing_of_personal_info">
-              <h3>3. Sharing of Personal Information</h3>
-              <p>
-                3.1 We may share your information with payment service
-                providers, regulatory authorities, and third-party agencies in
-                the event of any request from such authorities.
-              </p>
-              <p>
-                3.2 We may disclose Your personal information if required to do
-                so by law or in the good faith and belief that such disclosure
-                is reasonably necessary to respond to subpoenas, court orders,
-                or other legal process. We may disclose personal information to
-                law enforcement offices, third party rights owners, or others in
-                the good faith belief that such disclosure is reasonably
-                necessary to enforce our Terms or Privacy Policy; respond to
-                claims that an advertisement, posting or other content violates
-                the rights of a third party; or protect the rights, property or
-                personal safety of our customers or the general public.
-              </p>
-              <p>
-                3.3 We and our affiliates will share/sell some or all of the
-                collected information with another business entity should We (or
-                our assets) plan to merge with, or be acquired by that business
-                entity, or re-organization, amalgamation, restructuring of
-                business. Should such a transaction occur, that other business
-                entity (or the new combined entity) will be required to follow
-                this Privacy Policy with respect to all the information
-                collected.
-              </p>
-              <p>
-                3.4 We do not disclose personal information about identifiable
-                individuals to advertisers, but We may provide them with
-                aggregate and/or anonymised information about You to help
-                advertisers reach the kind of audience they want to target. We
-                may make use of the information We have collected from You to
-                enable Us to comply with our advertisers' wishes by displaying
-                their advertisement to that target audience.
-              </p>
-              <p>
-                3.5 If you choose to subscribe to any PW plan you may be
-                required to upload a copy of a valid government issued
-                identification document to allow access to the Platform.
-              </p>
-            </div>
-            <div className="information_saftey">
-              <h3>4. Information Safety</h3>
-              <p>
-                4.1 All information is saved and stored on servers which are
-                secured with passwords and pins to ensure no unauthorised person
-                has access to it. Once your information is in our possession we
-                adhere to strict security guidelines, protecting it against
-                unauthorized access.
-              </p>
-            </div>
-            <div className="choice_otp_out">
-              <h3>5. Choice/Opt-Out</h3>
-              <p>
-                5.1 We provide all customers with the opportunity to opt-out of
-                receiving non-essential (promotional, marketing-related)
-                communications from Us on behalf of our partners, and from Us in
-                general, after providing Us with personal information. If You
-                want to remove your contact information from all lists and
-                newsletters, please write to [contact@sdempire.co.in].
-              </p>
-              <p style={{ fontWeight: "700" }}>
-                All other terms and conditions as applicable under the Terms and
-                Conditions of Use www.pw.live/ will be applicable to You and
-                will be read along with this Privacy Policy.
-              </p>
+              <div className="links">
+                <h2> Links to Other Websites </h2>
+                <p>
+                  Our Service may contain links to other websites that are not
+                  operated by Us. If You click on a third party link, You will
+                  be directed to that third party's site. We strongly advise You
+                  to review the Privacy Policy of every site You visit.
+                </p>
+                <p>
+                  We have no control over and assume no responsibility for the
+                  content, privacy policies or practices of any third party
+                  sites or services.
+                </p>
+              </div>
+              <div className="dnd">
+                <h2>DND (Do Not Disturb) / NDNC (National Do Not Call)</h2>
+                <p>
+                  By using the Website and/or registering yourself at sdcampus.com you authorize us to contact you via email or phone call or sms and offer you our services, imparting product knowledge, offer promotional offers running on website & offers offered by the associated third parties, for which reasons, personally identifiable information may be collected. And irrespective of the fact if you have also registered yourself under DND or DNC or NCPR service, you still authorize us to give you a call from sdcampus.com for the above mentioned purposes till 365 days of your registration with us.</p>
+              </div>
+              <div className="changes">
+                <h2>Changes to this Privacy Policy</h2>
+                <p>
+                  We may update Our Privacy Policy from time to time. We will
+                  notify You of any changes by posting the new Privacy Policy on
+                  this page.
+                </p>
+                <p>
+                  We will let You know via email and/or a prominent notice on
+                  Our Service, prior to the change becoming effective and update
+                  the "Last updated" date at the top of this Privacy Policy.
+                </p>
+                <p>
+                  {" "}
+                  You are advised to review this Privacy Policy periodically for
+                  any changes. Changes to this Privacy Policy are effective when
+                  they are posted on this page.
+                </p>
+              </div>
+
+              <div className="contact_us">
+                <h3> Contact Us</h3>
+                <p>
+                  If you have any questions about this Privacy Policy, You can
+                  contact us:
+                </p>
+                <p>By email: <a href="mailto:contact@sdempire.co.in">contact@sdempire.co.in</a></p>
+                <p>
+                  By visiting this page on our website:
+                  <a href="https://www.sdcampus.com/"> https://www.sdcampus.com/</a>
+                </p>
+                <p>By phone number: <a href="tel:+917428394519">+917428394519</a></p>
+              </div>
             </div>
           </div>
         </Wrapper>

@@ -1,11 +1,12 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import login_bg from '../../../assets/login/otp_bg.png';
+// import login_bg from '../../../assets/login/otp_bg.png';
+import login_bg from '../../../assets/login/login_pic.png';
 import otp_img from '../../../assets/login/otp_img.png';
 import './OTP.css'
 import { Button, Typography } from '@mui/material';
 
 import OutlinedInput from '@mui/material/OutlinedInput';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { set } from 'js-cookie';
 // import { StoreData } from '../../../context/Store';
 import { Toaster } from 'react-hot-toast';
@@ -14,6 +15,9 @@ import { CoursesData } from '../../../context/courses/Courses';
 
 let correctOTP = 123456
 const OTP = () => {
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
 
   const [otp, setOtp] = useState(new Array(6).fill(""));
   const [otpError, setOtpError] = useState(null);
@@ -70,7 +74,7 @@ const OTP = () => {
   const handleVerify = () => {
     let digit = (100000 * otp?.hundredthousands + 10000 * otp?.tenthousands + 1000 * otp.thousands + 100 * otp?.hundreds + 10 * otp?.tens + 1 * otp?.ones)
     // console.log(digit)
-    verifyOtp(otp.join(""))
+    verifyOtp(otp.join(""), refer)
   }
   const handleResend = () => {
     resendOtp(location?.state?.phone)

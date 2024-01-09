@@ -36,6 +36,17 @@ import OrderFailed from "./pages/payment/OrderFailed";
 import OrderSuccess from "./pages/payment/OrderSuccess";
 import ViewAll from "./pages/view_all/ViewAll";
 import Stream from "./pages/auth/stream/Stream";
+import MyCourses from "./pages/after_login/my_courses/MyCourses";
+import CourseInfo from "./pages/after_login/course_info/CourseInfo";
+import SubjectDetails from "./pages/after_login/course_info/subjects/subject_detail/SubjectDetails";
+import LiveLecture from "./pages/after_login/course_info/subjects/live_lectures/LiveLecture";
+import QuizDescription from "./pages/after_login/course_info/quizzes/quiz_description/QuizDescription";
+import Quizzes from "./pages/after_login/course_info/quizzes/Quizzes";
+import QuizPage from "./pages/after_login/course_info/quizzes/quiz_page/QuizPage";
+import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after_submit/AfterSubmit";
+import JobPage from "./pages/exams/job_particular_page/JobPage";
+import NotFound404 from "./pages/404/NotFound";
+import NameUpdate from "./pages/auth/name/NameUpdate";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -55,6 +66,7 @@ const App = () => {
       <div style={{ width: "100%" }}>
         <Routes>
           <Route exact path="/login" element={<Login />} />
+          <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
@@ -72,8 +84,8 @@ const App = () => {
           <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact_us" element={<ContactUs />} />
+          <Route path="/about-us" element={<About />} />
+          <Route path="/contact-us" element={<ContactUs />} />
           {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
@@ -90,19 +102,32 @@ const App = () => {
           />
           <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
           <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
-          <Route path="/terms_&_conditions" element={<Terms_Conditions />} />
-          <Route path="/privacy_policy" element={<Privacy_Policy />} />
+          <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
+          <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
           {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
           <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
-          <Route path="/jobs" element={<Exams />} />
-          <Route path="/jobs/:slug" element={<ExamsDetails />} />
-
+          <Route path="/exams" element={<Exams />} />
+          <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} />
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
           <Route path="/stream" element={<Stream />} />
+          <Route path="/my-courses" element={<MyCourses />} />
+          <Route path="/my-courses/:slug" element={<CourseInfo />} />
+          <Route path="/subject-details" element={<SubjectDetails />} />
+          {/* <Route path="/live-lecture" element={<LiveLecture />} /> */}
+          <Route path="/quiz-description" element={<QuizDescription />} />
+          <Route path="/quiz-page" element={<QuizPage />} />
+          <Route path="/after-submit" element={<AfterSubmit />} />
+          <Route path="/404" element={<NotFound404 />} />
+          <Route
+            path="/live-lecture/:batchSlug/:hashId"
+            element={<LiveLecture />}
+          />
+
+          <Route path="/exams/:categorySlug" element={<JobPage />} />
         </Routes>
       </div>
     </>

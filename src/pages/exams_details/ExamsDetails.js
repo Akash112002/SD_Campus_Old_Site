@@ -4,10 +4,11 @@ import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import examDetailImg from "../../assets/exmas/article1.png";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
+import DOMPurify from 'dompurify';
 
 const ExamsDetails = () => {
   const location = useLocation();
@@ -15,16 +16,24 @@ const ExamsDetails = () => {
   const {
     getBlogById,
     blogById,
-    getBlogFeaturedMedia,
-    blogFeaturedMedia,
+    getLatestBlogs,
+    latestBlogs,
     loading,
   } = useContext(CoursesData);
   // console.log(location)
+  const { slug } = useParams()
   useEffect(() => {
-    getBlogById(location?.state?.id);
-    getBlogFeaturedMedia(location?.state?.id);
-  }, []);
+    getBlogById(slug);
+    getLatestBlogs()
+  }, [slug]);
   const navigate = useNavigate();
+  // console.log(blogById);
+  let sanitizedHTML = DOMPurify.sanitize(blogById?.desc);
+  sanitizedHTML = sanitizedHTML.replace(/<h3>\s*&nbsp;\s*<\/h3>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<h4>\s*&nbsp;\s*<\/h4>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*&nbsp;\s*<\/p>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<h2>\s*<br>\s*<\/h2>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*<br>\s*<\/p>/gi, '');
 
   return (
     <>
@@ -47,22 +56,24 @@ const ExamsDetails = () => {
           <Wrapper>
             <p
               style={{ fontWeight: "500", cursor: "pointer" }}
-              onClick={() => {
-                navigate("/");
-              }}
+
             >
-              Home {">"}{" "}
+              <span onClick={() => {
+                navigate("/");
+              }}>
+                Home {">"}{" "}
+              </span>
               <span
                 className="primary_color"
                 style={{ cursor: "pointer" }}
                 onClick={() => {
-                  navigate("/jobs");
+                  navigate("/exams");
                 }}
               >
                 Exams{">"}{" "}
               </span>
               <span className="primary_color" style={{ cursor: "pointer" }}>
-                {blogById?.title?.rendered}
+                {blogById?.title}
                 {/* General English Practice Sets Exam Warrior Series (English Medium) */}
               </span>
             </p>
@@ -72,15 +83,14 @@ const ExamsDetails = () => {
                   <h1>
                     {/* General English Practice Sets Exam Warrior Series (English
                   Medium) */}
-                    {blogById?.title?.rendered}
+                    {blogById?.title}
                   </h1>
-                  <img src={examDetailImg} alt="examdetailimg" />
+                  <img src={blogById?.featuredImage} alt="examdetailimg" />
                   <div className="exam-details-content">
                     <div
-                      dangerouslySetInnerHTML={{
-                        __html: blogById?.content?.rendered,
-                      }}
-                    ></div>
+                      style={{ color: 'gray' }}
+                    > {blogById?.excerptTitle}</div>
+                    <div dangerouslySetInnerHTML={{ __html: sanitizedHTML }} className="html-text"></div>
                   </div>
                   {/* <p>
                   Lorem Ipsum is simply dummy text of the printing and
@@ -91,7 +101,7 @@ const ExamsDetails = () => {
                 </p> */}
                 </div>
                 <div className="exam_details_right">
-                  <LatestArticles />
+                  <LatestArticles blogs={latestBlogs} />
                 </div>
               </div>
 

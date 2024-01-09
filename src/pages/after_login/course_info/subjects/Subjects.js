@@ -1,0 +1,113 @@
+import React, { useContext, useEffect } from "react";
+import "./Subjects.css";
+import maths from "../../../../assets/subjects/math.png";
+import science from "../../../../assets/subjects/science.png";
+import hindi from "../../../../assets/subjects/hindi.png";
+import { NavLink, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../../../context/courses/Courses";
+
+const Subjects = ({ batchId,batchSlug, data }) => {
+  const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
+  useEffect(() => {
+    getSubjectOfBatch(batchSlug)
+  }, [])
+  const subjects = [
+    {
+      img: maths,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: science,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: hindi,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: maths,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: science,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: hindi,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: science,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: hindi,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: maths,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: science,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+    {
+      img: hindi,
+      title: "Mathmatics",
+      chapters: "16 Chapters",
+    },
+  ];
+  // console.log(subjectOfBatch)
+  const navigate = useNavigate()
+  return (
+    <>
+      <div className="subject_wrapper">
+        <h2>Select your subjects & Start learning </h2>
+        <p
+          style={{
+            border: "1px solid #efefef",
+            marginTop: "1rem",
+            marginBottom: "1rem",
+          }}
+        ></p>
+
+        <div className="subject_container">
+          {subjectOfBatch?.map((item, index) => (
+            <div to="/subject-details" onClick={() => {
+              navigate('/subject-details', {
+                state: {
+                  batchId: batchId,
+                  batchSlug : batchSlug,
+                   subjectId: item?.id,
+                  batchName: data?.batchName,
+                  subjectName: item?.title
+                }
+              })
+            }}>
+              <div className="subject_box" key={index}>
+                <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />
+                <div className="sub_descrip">
+                  <p className="sub_name">{item.title}</p>
+                  <p className="chapters">{item.chapters}</p>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default Subjects;

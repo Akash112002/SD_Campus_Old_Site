@@ -89,7 +89,8 @@ const CheckoutPopup = ({ course, payModal }) => {
           Buy Now
         </button> */}
         <button onClick={() => {
-          window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+          handleClickOpen()
+          // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
         }} className="buy_now">
           Buy Now
         </button>
