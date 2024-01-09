@@ -59,12 +59,12 @@ const JobPage = () => {
         <Wrapper>
           <div className="jobpage_header">
             <p>
-              <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"}<span style={{ cursor: 'pointer' }} onClick={() => navigate('/jobs')}>Blogs</span>  {">"}{" "}
+              <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"}<span style={{ cursor: 'pointer' }} className="primary_color" onClick={() => navigate('/exams')}>Exams</span>  {">"}{" "}
               <span className="primary_color">{particularCategoryBlogs?.blogs ? particularCategoryBlogs?.blogs[0]?.category?.title : ''} </span>
             </p>
 
             <p className="job_header_blogs">
-              Blogs Category <FaSortDown />
+              {/* Blogs Category <FaSortDown /> */}
             </p>
           </div>
         </Wrapper>
@@ -93,7 +93,7 @@ const JobPage = () => {
               <div className="latest_blogs_container">
                 <h3>Latest Blogs</h3>
                 {latestBlogs?.blogs?.map((item, index) => (
-                  <div className="latest_blogs" key={index} onClick={() => navigate(`/jobs/${item?.category?.slug}/${item?.slug}`, {
+                  <div className="latest_blogs" key={index} onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
                     state: {
                       id: item?.id
                     }

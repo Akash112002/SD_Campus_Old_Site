@@ -22,7 +22,7 @@ const MyCourses = () => {
       getRecommendedCourses()
     }
     else {
-      navigate('/404')
+      navigate('/')
     }
   }, []);
   // console.log(myCourses)

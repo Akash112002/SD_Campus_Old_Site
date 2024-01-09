@@ -59,16 +59,11 @@ const NavBar = () => {
   const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
-    // { title: "Courses", path: "/courses", icon: null },
     {
       title: "Test Series",
       path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
       icon: null,
     },
-    // {
-    //   title: "Exams",
-    //   hasDropdown: true,
-    // },
   ];
 
   let isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -114,20 +109,6 @@ const NavBar = () => {
                     <NavLink className="title" to={item.path}>
                       {item.title}
                     </NavLink>
-
-                    {/* {item.hasDropdown && (
-                    <div
-                      style={{
-                        marginLeft: "-12px",
-                        color: "var(--secondaryColor)",
-                        marginTop: "5px",
-                        cursor: "pointer",
-                      }}
-                    >
-                      {" "}
-                      <MdOutlineArrowDropDown />
-                    </div>
-                  )} */}
                   </li>
                 </>
               ))}
@@ -145,12 +126,12 @@ const NavBar = () => {
                 onClick={handleExamClick}
                 onMouseEnter={handleHover}
               >
-                Jobs <MdOutlineArrowDropDown />
+                Exams <MdOutlineArrowDropDown />
               </li>
 
-              <li className="nested_menu">
+              {/* <li className="nested_menu">
                 <Dropdown_Job_Menu />
-              </li>
+              </li> */}
 
               {isMenuOpen && (
                 <div className="dropdown_menus" onMouseLeave={handleLeave}>
@@ -161,7 +142,7 @@ const NavBar = () => {
                         {item.data.map((item2, index2) => {
                           return (
                             <div key={index2}
-                              onClick={() => navigate(`/jobs/${item2?.category?.slug}/${item2?.slug}`, {
+                              onClick={() => navigate(`/exams/${item2?.category?.slug}/${item2?.slug}`, {
                                 state: {
                                   id: item2?.id
                                 }
@@ -171,35 +152,6 @@ const NavBar = () => {
                       </div>
                     );
                   })}
-                  {/* <div className="menu-items">
-                  <p>Govt. Exams</p>
-                  <div>Option 1</div>
-                  <div>Option 2</div>
-                  <div>Option 3</div>
-                  <div>Option 4</div>
-                  <div>Option 5</div>
-                  <div>Option 6</div>
-                </div>
-                <div className="menu-items">
-                  <p>Entrance Exam</p>
-                  <div>Option 7</div>
-                  <div>Option 8</div>
-                </div>
-                <div className="menu-items">
-                  <p>School</p>
-                  <div>Option 9</div>
-                  <div>Option 10</div>
-                  <div>Option 11</div>
-                  <div>Option 12</div>
-                </div>
-                <div className="menu-items">
-                  <p>Other Exam</p>
-                  <div>Option 13</div>
-                  <div>Option 14</div>
-                  <div>Option 15</div>
-                  <div>Option 16</div>
-                  <div>Option 17</div>
-                </div> */}
                 </div>
               )}
             </ul>

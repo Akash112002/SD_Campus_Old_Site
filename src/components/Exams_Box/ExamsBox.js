@@ -18,7 +18,7 @@ const ExamsBox = ({ blog, title, category, slug, from }) => {
         <Wrapper>
 
           <Stack direction='row' justifyContent='space-between' alignItems='center'>    <h1 className="exam_title">{title}</h1>
-            {from !== 'view-more' && <p className="view_more_category" onClick={() => { navigate(`/jobs/${blog[0]?.category?.slug}`) }}>View More</p>}
+            {from !== 'view-more' && <p className="view_more_category" onClick={() => { navigate(`/exams/${blog[0]?.category?.slug}`) }}>View More</p>}
           </Stack>
 
           <div className="exams_box_container">
@@ -26,7 +26,7 @@ const ExamsBox = ({ blog, title, category, slug, from }) => {
               <div
                 className="exams_box_item"
                 key={index}
-                onClick={() => navigate(`/jobs/${item?.category?.slug}/${item?.slug}`, {
+                onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
                   state: {
                     id: item?.id
                   }

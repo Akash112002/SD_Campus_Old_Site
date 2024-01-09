@@ -26,7 +26,7 @@ const CourseInfo = () => {
         <div className="courseinfo_wrapper">
           <p style={{ fontWeight: "500" }}>
 
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>   {">"} My    <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>Home</span>   {">"}{" "}
+            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>   {">"} My    <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>Courses</span>   {">"}{" "}
             <span className="primary_color">
               {myCourseByBatchId?.batchName}
               {/* SSC Foundation Mastery Live Course */}

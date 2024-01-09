@@ -57,7 +57,7 @@ const LatestArticles = () => {
           <div className="article_compo_lower">
             {latestBlogs?.blogs?.map((item, index) => (
               <>
-                <div className="article_down_box" onClick={() => navigate(`/jobs/${item?.category?.slug}/${item?.slug}`, {
+                <div className="article_down_box" onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
                   state: {
                     id: item?.id
                   }
