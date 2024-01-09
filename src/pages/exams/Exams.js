@@ -64,27 +64,24 @@ const Exams = () => {
           <div className="upper_blog_section">
             <Latest_Articles blog={latestBlogs} />
           </div>
-          {
-            categoryBlogs?.map((item, index) => {
-              return (
 
-                <Wrapper>
-                  <div className="lower_blog_section">
-                    <div className="lower_blog_left">
-                      {" "}
-                      {categoryBlogs?.map((item, index) => {
-                        return (
-                          <>
-                            <div className="blog_exams">
-                              <div className="blog_exam_box">
-                                <ExamsBox
-                                  key={index}
-                                  title={item.title}
-                                  blog={item.data}
-                                />
-                              </div>
-                            </div>
-                            {/* {index == 0 && (
+          <Wrapper>
+            <div className="lower_blog_section">
+              <div className="lower_blog_left">
+                {" "}
+                {categoryBlogs?.map((item, index) => {
+                  return (
+                    <>
+                      <div className="blog_exams">
+                        <div className="blog_exam_box">
+                          <ExamsBox
+                            key={index}
+                            title={item.title}
+                            blog={item.data}
+                          />
+                        </div>
+                      </div>
+                      {/* {index == 0 && (
                     <div className="right_teacher_exam_box">
                       <LatestArticles blog={latestBlogs} />
                     </div>
@@ -94,22 +91,22 @@ const Exams = () => {
                       <BookCounselling />
                     </div>
                   )} */}
-                          </>
-                        );
-                      })}
-                    </div>
-                    <div className="lower_blog_right">
-                      <div>
-                        <LatestArticles blog={latestBlogs} />
-                      </div>
+                    </>
+                  );
+                })}
+              </div>
+              <div className="lower_blog_right">
+                <div>
+                  <LatestArticles blog={latestBlogs} />
+                </div>
 
-                      <div style={{ marginTop: "3rem" }}>
-                        {" "}
-                        <BookCounselling />
-                      </div>
-                    </div>{" "}
-                  </div>
-                </Wrapper>
+                <div style={{ marginTop: "3rem" }}>
+                  {" "}
+                  <BookCounselling />
+                </div>
+              </div>{" "}
+            </div>
+          </Wrapper>
           {/* <Wrapper>
             <div className="teachers_exam">
               <div className="exam_box_div">
@@ -128,7 +125,7 @@ const Exams = () => {
             </div>
           </Wrapper> */}
 
-              {/* <Wrapper>
+          {/* <Wrapper>
             <div className="police_exams">
               <div className="police_exam_div">
                 <ExamsBox
@@ -145,12 +142,12 @@ const Exams = () => {
             </div>
           </Wrapper> */}
 
-              <div className="exams_top_courses">
-                <Wrapper>
-                  <TopCourses courses={courses} />
-                </Wrapper>
-              </div>
-              {/* <div>
+          <div className="exams_top_courses">
+            <Wrapper>
+              <TopCourses courses={courses} />
+            </Wrapper>
+          </div>
+          {/* <div>
             <Community />
           </div> */}
         </div>

@@ -229,7 +229,7 @@ const Navbar = () => {
             >
               <Typography sx={{ p: 2 }}>
                 {" "}
-                {name?.split(" ")[0]}
+                {name ? name?.split(" ")[0] : 'Me'}
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>
