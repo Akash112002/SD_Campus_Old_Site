@@ -23,9 +23,9 @@ const Navbar = () => {
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const handleSearchClick = () => {
-    setIsExpanded(!isExpanded);
-  };
+  // const handleSearchClick = () => {
+  //   setIsExpanded(!isExpanded);
+  // };
 
   const token = localStorage.getItem("token");
   // console.log('token', token)

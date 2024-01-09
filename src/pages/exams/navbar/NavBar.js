@@ -58,7 +58,11 @@ const NavBar = () => {
 
   const menuOptions = [
     // { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
+    {
+      title: "Test Series",
+      path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
+      icon: null,
+    },
     // {
     //   title: "Exams",
     //   hasDropdown: true,
@@ -92,19 +96,24 @@ const NavBar = () => {
           </div>
         </div>
 
-        <div className="menu_section">
-          <ul className={menuOpen ? "open" : ""}>
-            {menuOptions.map((item, index) => (
-              <>
-                <li
-                  key={index}
-                  style={{ display: "flex", alignItems: "center" }}
-                >
-                  <NavLink className="title" to={item.path}>
-                    {item.title}
-                  </NavLink>
+        <div className="right_section">
+          {/* <div className="exams_search">
+            <SearchIcon />
+          </div> */}
 
-                  {/* {item.hasDropdown && (
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
+                <>
+                  <li
+                    key={index}
+                    style={{ display: "flex", alignItems: "center" }}
+                  >
+                    <NavLink className="title" to={item.path}>
+                      {item.title}
+                    </NavLink>
+
+                    {/* {item.hasDropdown && (
                     <div
                       style={{
                         marginLeft: "-12px",
@@ -117,53 +126,56 @@ const NavBar = () => {
                       <MdOutlineArrowDropDown />
                     </div>
                   )} */}
-                </li>
-              </>
-            ))}
+                  </li>
+                </>
+              ))}
 
-            <li
-              style={{
-                display: "flex",
-                alignItems: "center",
-                marginLeft: "10px",
-                cursor: "pointer",
-                color: "var(--secondaryColor)",
-                fontWeight: "600",
-              }}
-              className="hover_menu li_exams"
-              onClick={handleExamClick}
-              onMouseEnter={handleHover}
-            >
-              Jobs <MdOutlineArrowDropDown />
-            </li>
+              <li
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  marginLeft: "10px",
+                  cursor: "pointer",
+                  color: "var(--secondaryColor)",
+                  fontWeight: "600",
+                }}
+                className="hover_menu li_exams"
+                onClick={handleExamClick}
+                onMouseEnter={handleHover}
+              >
+                Jobs <MdOutlineArrowDropDown />
+              </li>
 
-            <li className="nested_menu">
-              <Dropdown_Job_Menu />
-            </li>
+              <li className="nested_menu">
+                <Dropdown_Job_Menu />
+              </li>
 
-            {isMenuOpen && (
-              <div className="dropdown_menus" onMouseLeave={handleLeave}>
-                {
-                  categoryBlogs?.map((item, index) => {
+              {isMenuOpen && (
+                <div className="dropdown_menus" onMouseLeave={handleLeave}>
+                  {categoryBlogs?.map((item, index) => {
                     return (
                       <div className="menu-items">
                         <p>{item.title}</p>
                         {item.data.map((item2, index2) => {
                           return (
-                            <div key={index2}
-                              onClick={() => navigate(`/jobs/${item2?.slug}`, {
-                                state: {
-                                  id: item2?.id
-                                }
-                              })}>{item2.title}</div>
-                          )
+                            <div
+                              key={index2}
+                              onClick={() =>
+                                navigate(`/jobs/${item2?.slug}`, {
+                                  state: {
+                                    id: item2?.id,
+                                  },
+                                })
+                              }
+                            >
+                              {item2.title}
+                            </div>
+                          );
                         })}
-
                       </div>
-                    )
-                  })
-                }
-                {/* <div className="menu-items">
+                    );
+                  })}
+                  {/* <div className="menu-items">
                   <p>Govt. Exams</p>
                   <div>Option 1</div>
                   <div>Option 2</div>
@@ -192,15 +204,10 @@ const NavBar = () => {
                   <div>Option 16</div>
                   <div>Option 17</div>
                 </div> */}
-              </div>
-            )}
-          </ul>
-        </div>
-
-        <div className="right_section">
-          {/* <div className="exams_search">
-            <SearchIcon />
-          </div> */}
+                </div>
+              )}
+            </ul>
+          </div>
 
           {!isLoggedIn && (
             <div className="login_signup">
@@ -210,7 +217,7 @@ const NavBar = () => {
             </div>
           )}
 
-          {userDetails && (
+          {isLoggedIn && (
             <>
               <AccountCircleIcon
                 aria-describedby={id}
@@ -231,13 +238,12 @@ const NavBar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2 }}>
-                {" "}
-                {userDetails?.FullName?.split(" ")[0]}
+              <Typography sx={{ p: 2, fontWeight: "500" }}>
+                {name ? name?.split(" ")[0] : "Me"}
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>
-                  <p>Logout</p>
+                  <p style={{ color: "#fff" }}>Logout</p>
                 </div>
               )}
             </Popover>

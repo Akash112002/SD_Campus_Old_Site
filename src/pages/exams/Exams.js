@@ -55,7 +55,7 @@ const Exams = () => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div>
