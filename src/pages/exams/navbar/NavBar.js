@@ -40,6 +40,8 @@ const NavBar = () => {
   };
 
   const token = localStorage.getItem("token");
+  const details = JSON.parse(localStorage.getItem("details"));
+  const name = details?.name;
   // console.log('token', token)
 
   //Popover
