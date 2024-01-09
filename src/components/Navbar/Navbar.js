@@ -29,8 +29,8 @@ const Navbar = () => {
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
-  const details = JSON.parse(localStorage.getItem('details'))
-  const name = details?.name
+  const details = JSON.parse(localStorage.getItem("details"));
+  const name = details?.name;
 
   //Popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -48,7 +48,11 @@ const Navbar = () => {
 
   const menuOptions = [
     // { title: "Courses", path: "/courses", icon: null },
-    { title: "Test Series", path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp", icon: null },
+    {
+      title: "Test Series",
+      path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
+      icon: null,
+    },
     // { title: "Offline Courses", path: "/offline-courses", icon: null },
     // { title: "Offline Batches", path: "/offline-batches", icon: null },
     // { title: "Jobs", path: "/jobs", icon: null },
@@ -56,8 +60,8 @@ const Navbar = () => {
       title: "Store",
       path: token
         ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
+        : // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+          `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     // {
@@ -79,7 +83,7 @@ const Navbar = () => {
     : "";
   // const userDetails = ''
   const handleLogout = () => {
-    localStorage.clear()
+    localStorage.clear();
     localStorage.removeItem("userDetails");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
@@ -127,7 +131,11 @@ const Navbar = () => {
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
-                        <NavLink className="title" to={item.path} target="_blank">
+                        <NavLink
+                          className="title"
+                          to={item.path}
+                          target="_blank"
+                        >
                           {item.title}
                         </NavLink>
                       </li>
@@ -169,8 +177,8 @@ const Navbar = () => {
             to={
               token
                 ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                  `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
@@ -196,7 +204,6 @@ const Navbar = () => {
                 onClick={handleClick}
                 sx={{ fontSize: 30, cursor: "pointer" }}
               />{" "}
-
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
                   <p className="reg_btn">Logout</p>
@@ -205,8 +212,7 @@ const Navbar = () => {
             </>
           )}
 
-
-          {userDetails && (
+          {/* {userDetails && (
             <>
               <AccountCircleIcon
                 aria-describedby={id}
@@ -215,7 +221,8 @@ const Navbar = () => {
                 sx={{ fontSize: 30, cursor: "pointer" }}
               />{" "}
             </>
-          )}
+          )} */}
+
           <div>
             <Popover
               id={id}
@@ -227,19 +234,18 @@ const Navbar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2 }}>
-                {" "}
-                {name?.split(" ")[0]}
+              <Typography sx={{ p: 2, fontWeight: "500" }}>
+                {name ? name?.split(" ")[0] : "Me"}
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>
-                  <p>Logout</p>
+                  <p style={{ color: "#fff" }}>Logout</p>
                 </div>
               )}
             </Popover>
           </div>
         </div>
-      </nav >
+      </nav>
     </>
   );
 };

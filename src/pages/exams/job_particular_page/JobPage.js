@@ -93,10 +93,10 @@ const JobPage = () => {
                 ))}
               </div>
 
-              <div className="blog_youtube">
+              {/* <div className="blog_youtube">
                 <p>Youtube ─────────</p>
                 <ReactPlayer width={"100%"} height={300} url="video.mp4" />
-              </div>
+              </div> */}
 
               <div className="job_courses">
                 <p>Courses ─────────</p>
