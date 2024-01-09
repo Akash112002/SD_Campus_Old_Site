@@ -83,7 +83,7 @@
   }
 
   .menu_section > ul {
-    height: 18rem !important;
+    /* height: 18rem !important; */
     overflow: scroll;
   }
 }
