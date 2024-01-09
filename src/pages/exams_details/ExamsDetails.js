@@ -15,8 +15,6 @@ const ExamsDetails = () => {
   const {
     getBlogById,
     blogById,
-    getBlogFeaturedMedia,
-    blogFeaturedMedia,
     getLatestBlogs,
     latestBlogs,
     loading,
@@ -26,7 +24,6 @@ const ExamsDetails = () => {
   useEffect(() => {
     getBlogById(slug);
     getLatestBlogs()
-    getBlogFeaturedMedia(location?.state?.id);
   }, [slug]);
   const navigate = useNavigate();
   // console.log(blogById);

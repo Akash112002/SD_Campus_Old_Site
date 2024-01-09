@@ -8,9 +8,12 @@ import ssc from "../../../assets/login/ssc.png";
 import teacher from "../../../assets/login/teacher.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
-import { NavLink } from "react-router-dom";
+import { NavLink, useSearchParams } from "react-router-dom";
 
 const Stream = () => {
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
   const stream = [
     {
       title: "Police Exam",
@@ -51,8 +54,8 @@ const Stream = () => {
   };
 
   const handleSave = () => {
-    updateUserStream(streamList);
-    updateUserlanguage(language);
+    updateUserStream(streamList, refer);
+    updateUserlanguage(language, refer);
   };
   // console.log('STREAM', streamList)
   return (

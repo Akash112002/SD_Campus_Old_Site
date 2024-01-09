@@ -7,7 +7,7 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import { Stack } from "@mui/material";
 
-const ExamsBox = ({ blog, title, category, slug }) => {
+const ExamsBox = ({ blog, title, category, slug, from }) => {
   console.log('BLOGS', blog);
   const navigate = useNavigate();
 
@@ -18,7 +18,7 @@ const ExamsBox = ({ blog, title, category, slug }) => {
         <Wrapper>
 
           <Stack direction='row' justifyContent='space-between' alignItems='center'>    <h1 className="exam_title">{title}</h1>
-            <p className="view_more_category" onClick={() => { navigate(`/jobs/${blog[0]?.category?.slug}`) }}>View More</p>
+            {from !== 'view-more' && <p className="view_more_category" onClick={() => { navigate(`/jobs/${blog[0]?.category?.slug}`) }}>View More</p>}
           </Stack>
 
           <div className="exams_box_container">

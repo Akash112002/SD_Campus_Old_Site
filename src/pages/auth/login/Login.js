@@ -16,12 +16,16 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 
 const Login = () => {
 
   const navigate = useNavigate();
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
+
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
@@ -45,7 +49,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    signup(userDetails, location?.state?.from);
+    signup(userDetails, location?.state?.from, refer);
   };
   // console.log(userDetails)
 

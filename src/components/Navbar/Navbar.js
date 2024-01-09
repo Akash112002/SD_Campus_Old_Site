@@ -30,7 +30,7 @@ const Navbar = () => {
   const token = localStorage.getItem("token");
   // console.log('token', token)
   const details = JSON.parse(localStorage.getItem('details'))
-  const name = details?.name
+  const name = details?.name || details?.FullName
 
   //Popover
   const [anchorEl, setAnchorEl] = React.useState(null);
@@ -73,6 +73,7 @@ const Navbar = () => {
   // }, [fromLogin])
 
   const navigate = useNavigate();
+  var previousPageURL = document.referrer;
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -183,7 +184,7 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to="/login">
+              <NavLink className="login_link" to={`/login?refer=${previousPageURL}`}>
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>

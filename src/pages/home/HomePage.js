@@ -20,7 +20,7 @@ import Cookie from "../../components/Cookies/Cookie";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
-  const [clicked, setClicked] = useState();
+  const [clicked, setClicked] = useState('All');
   // console.log('line22', selectedCategory)
 
   const {

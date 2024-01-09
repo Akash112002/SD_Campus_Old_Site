@@ -16,7 +16,7 @@ const NavBar = () => {
 
   useEffect(() => {
     getAllCategory();
-    getBlogs();
+    // getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -151,7 +151,7 @@ const NavBar = () => {
                         {item.data.map((item2, index2) => {
                           return (
                             <div key={index2}
-                              onClick={() => navigate(`/jobs/${item2?.slug}`, {
+                              onClick={() => navigate(`/jobs/${item2?.category?.slug}/${item2?.slug}`, {
                                 state: {
                                   id: item2?.id
                                 }
@@ -210,7 +210,7 @@ const NavBar = () => {
             </div>
           )}
 
-          {userDetails && (
+          {isLoggedIn && (
             <>
               <AccountCircleIcon
                 aria-describedby={id}

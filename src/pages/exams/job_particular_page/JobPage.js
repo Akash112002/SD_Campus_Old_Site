@@ -12,6 +12,7 @@ import BookCounseling from "../../../components/Book_Counseling/BookCounseling";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import { useNavigate, useParams } from "react-router-dom";
+import ExamsBox from "../../../components/Exams_Box/ExamsBox";
 
 const JobPage = () => {
   const latest_blogs = [
@@ -42,14 +43,13 @@ const JobPage = () => {
     },
   ];
 
-  const { latestBlogs, getBlogs, getLatestBlogs, getCourses, courses, particularCategoryBlogs, getBlogsByCategory } =
+  const { latestBlogs, getLatestBlogs, getCourses, courses, particularCategoryBlogs, getBlogsByCategory } =
     useContext(CoursesData);
   const navigate = useNavigate()
   const { categorySlug } = useParams()
   useEffect(() => {
     getBlogsByCategory(categorySlug)
     getLatestBlogs();
-    // getBlogs();
     getCourses(categorySlug, 2);
   }, []);
   return (
@@ -72,7 +72,11 @@ const JobPage = () => {
         <Wrapper>
           <div className="jobpage_lower_container">
             <div className="jobpage_left">
-              <Latest_Articles blog={particularCategoryBlogs} />
+              {/* <Latest_Articles blog={particularCategoryBlogs} /> */}
+              <ExamsBox title={particularCategoryBlogs?.blogs ? particularCategoryBlogs?.blogs[0]?.title : []}
+                blog={particularCategoryBlogs?.blogs}
+                from='view-more'
+              />
               <div
                 style={{
                   display: "flex",
