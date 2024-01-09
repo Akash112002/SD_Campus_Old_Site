@@ -54,7 +54,7 @@ const Exams = () => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div>
@@ -157,4 +157,4 @@ const Exams = () => {
   );
 };
 
-export default Exams; 
+export default Exams;
