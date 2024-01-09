@@ -11,6 +11,7 @@ import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box
 import BookCounseling from "../../../components/Book_Counseling/BookCounseling";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
+import { useNavigate, useParams } from "react-router-dom";
 
 const JobPage = () => {
   const latest_blogs = [
@@ -41,13 +42,15 @@ const JobPage = () => {
     },
   ];
 
-  const { latestBlogs, getBlogs, getLatestBlogs, getCourses, courses } =
+  const { latestBlogs, getBlogs, getLatestBlogs, getCourses, courses, particularCategoryBlogs, getBlogsByCategory } =
     useContext(CoursesData);
-
+  const navigate = useNavigate()
+  const { categorySlug } = useParams()
   useEffect(() => {
+    getBlogsByCategory(categorySlug)
     getLatestBlogs();
-    getBlogs();
-    getCourses();
+    // getBlogs();
+    getCourses(categorySlug, 2);
   }, []);
   return (
     <>
@@ -56,8 +59,8 @@ const JobPage = () => {
         <Wrapper>
           <div className="jobpage_header">
             <p>
-              Home {">"} Blogs {">"}{" "}
-              <span className="primary_color">Teacher Exams </span>
+              <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>  {">"}<span style={{ cursor: 'pointer' }} onClick={() => navigate('/jobs')}>Blogs</span>  {">"}{" "}
+              <span className="primary_color">{particularCategoryBlogs?.blogs ? particularCategoryBlogs?.blogs[0]?.category?.title : ''} </span>
             </p>
 
             <p className="job_header_blogs">
@@ -69,7 +72,7 @@ const JobPage = () => {
         <Wrapper>
           <div className="jobpage_lower_container">
             <div className="jobpage_left">
-              <Latest_Articles blog={latestBlogs} />
+              <Latest_Articles blog={particularCategoryBlogs} />
               <div
                 style={{
                   display: "flex",
@@ -77,16 +80,20 @@ const JobPage = () => {
                   alignItems: "center",
                 }}
               >
-                <Stack spacing={2}>
+                {/* <Stack spacing={2}>
                   <Pagination count={10} color="secondary" />
-                </Stack>
+                </Stack> */}
               </div>
             </div>
             <div className="jobpage_right">
               <div className="latest_blogs_container">
                 <h3>Latest Blogs</h3>
-                {latest_blogs.map((item, index) => (
-                  <div className="latest_blogs" key={index}>
+                {latestBlogs?.blogs?.map((item, index) => (
+                  <div className="latest_blogs" key={index} onClick={() => navigate(`/jobs/${item?.category?.slug}/${item?.slug}`, {
+                    state: {
+                      id: item?.id
+                    }
+                  })}>
                     <img src={item.img} alt="" />
                     <p>{item.title}</p>
                   </div>

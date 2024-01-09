@@ -2,7 +2,7 @@
   width: 100%;
 }
 
-.jobpage_wrapper > img {
+.jobpage_wrapper>img {
   width: 100%;
 }
 
@@ -12,7 +12,7 @@
   padding: 1.2rem;
 }
 
-.jobpage_header > p {
+.jobpage_header>p {
   font-weight: 500;
 }
 
@@ -23,7 +23,7 @@
   margin-top: 2rem;
 }
 
-.job_header_blogs > p {
+.job_header_blogs>p {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -51,7 +51,7 @@
   -o-border-radius: 10px;
 }
 
-.latest_blogs_container > h3 {
+.latest_blogs_container>h3 {
   background: #b042f5;
   padding: 12px;
   color: white;
@@ -67,11 +67,18 @@
   align-items: center;
   gap: 0.7rem;
   padding: 10px;
+  cursor: pointer;
 }
 
-.latest_blogs > p {
+.latest_blogs>p {
   font-size: 0.8rem;
   font-weight: 500;
+  text-transform: capitalize;
+}
+
+.latest_blogs>p:hover {
+
+  color: #b042f5;
 }
 
 .blog_youtube,
@@ -81,13 +88,13 @@
   padding-bottom: 2rem;
 }
 
-.blog_youtube > p {
+.blog_youtube>p {
   padding: 15px;
   color: var(--secondaryColor);
   font-weight: 600;
 }
 
-.job_courses > p {
+.job_courses>p {
   padding: 15px;
   color: var(--secondaryColor);
   font-weight: 600;

@@ -30,7 +30,7 @@ const CourseDetails = () => {
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
-    // getLecturesByBatchId(location?.state?.id);
+    getLecturesByBatchId(batchSlug);
   }, []);
 
   // console.log(location)

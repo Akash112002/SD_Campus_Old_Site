@@ -73,6 +73,12 @@
   -o-border-radius: 5px;
 }
 
+.view_more_category {
+  cursor: pointer;
+  color: var(--secondaryColor);
+  font-weight: 700;
+}
+
 @media (max-width: 1024px) {
   .exams_box_container {
     width: 100%;

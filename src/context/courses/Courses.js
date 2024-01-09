@@ -58,6 +58,7 @@ export const CoursesDataContext = ({ children }) => {
     const [announcements, setAnnouncements] = useState([]);
     const [lectureDetails, setLectureDetails] = useState({});
     const [quizDetails, setQuizDetails] = useState([]);
+    const [particularCategoryBlogs, setParticularCategory] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -85,7 +86,7 @@ export const CoursesDataContext = ({ children }) => {
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=12`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit}`,
                 config
             )
             .then((res) => {
@@ -356,7 +357,7 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const getLecturesByBatchId = async (batchId) => {
+    const getLecturesByBatchId = async (batchSlug) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -367,7 +368,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesByBatchId/${batchId}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesByBatchSlug/${batchSlug}`,
                 config
             )
             .then((res) => {
@@ -629,38 +630,34 @@ export const CoursesDataContext = ({ children }) => {
 
         setCategoryBlogs(data);
 
-        // if( category) {
-        //     await axios
-        //     .get(
-        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?category=${category}`,
-        //         config
-        //     )
-        //     .then((res) => {
-        //         setBlog(res?.data?.data);
 
-        //         setLoading(false)
-        //         console.log("api response withCateory" ,res?.data?.data);
-        //         // console.log(res);
-        //         return res?.data?.data;
-        //     })
-        //     .catch((e) => console.log(e));
-        // }else{
-        //     await axios
-        //     .get(
-        //         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
-        //         config
-        //     )
-        //     .then((res) => {
-        //         setBlog(res?.data?.data);
-        //         setLoading(false);
-        //         console.log("api response" ,res);
-        //         return res?.data?.data;
-        //     })
-        //     .catch((e) => console.log(e));
-        // }
 
     };
 
+
+
+    const getBlogsByCategory = async (categorySlug) => {
+        setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${categorySlug}`,
+                config
+            )
+            .then((res) => {
+                setParticularCategory(res?.data?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+    };
 
 
 
@@ -1396,8 +1393,9 @@ export const CoursesDataContext = ({ children }) => {
         getLectureById: getLectureById,
         getAnnouncements: getAnnouncements,
         getQuizByBatch: getQuizByBatch,
+        getBlogsByCategory: getBlogsByCategory,
 
-
+        particularCategoryBlogs: particularCategoryBlogs,
         quizDetails: quizDetails,
         dppsOfBatch: dppsOfBatch,
         lectureDetails: lectureDetails,

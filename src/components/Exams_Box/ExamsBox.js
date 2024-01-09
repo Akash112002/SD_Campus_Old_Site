@@ -5,9 +5,10 @@ import examboximg1 from "../../assets/exmas/article1.png";
 import examboximg2 from "../../assets/exmas/article2.png";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
+import { Stack } from "@mui/material";
 
-const ExamsBox = ({ blog, title, category }) => {
-  // console.log(blogCategory);
+const ExamsBox = ({ blog, title, category, slug }) => {
+  console.log('BLOGS', blog);
   const navigate = useNavigate();
 
 
@@ -15,7 +16,11 @@ const ExamsBox = ({ blog, title, category }) => {
     <>
       <div className="exams_box_wrapper">
         <Wrapper>
-          <h1 className="exam_title">{title}</h1>
+
+          <Stack direction='row' justifyContent='space-between' alignItems='center'>    <h1 className="exam_title">{title}</h1>
+            <p className="view_more_category" onClick={() => { navigate(`/jobs/${blog[0]?.category?.slug}`) }}>View More</p>
+          </Stack>
+
           <div className="exams_box_container">
             {blog?.map((item, index) => (
               <div
