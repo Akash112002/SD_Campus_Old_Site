@@ -66,12 +66,12 @@ const SimilarCourses = ({ course }) => {
           )} */}
         </div>
 
-        <button
+        {/* <button
           className="explore_courses"
           onClick={() => navigate("/courses")}
         >
           Explore Courses
-        </button>
+        </button> */}
       </div>
     </>
   );

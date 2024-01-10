@@ -18,7 +18,7 @@ const LearningJunction = () => {
   const { getBlogs, blog } = useContext(CoursesData);
   const navigate = useNavigate()
   useEffect(() => {
-    getBlogs()
+    // getBlogs()
   }, [])
   return (
     <>

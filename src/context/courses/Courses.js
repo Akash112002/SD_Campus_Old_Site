@@ -15,7 +15,7 @@ import axios from "axios";
 
 import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
 import Cookies from "js-cookie";
@@ -23,6 +23,7 @@ import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
+
     const [courses, setCourses] = useState();
     const [course, setCourse] = useState();
     const [testSeries, setTestSeries] = useState();
@@ -72,9 +73,12 @@ export const CoursesDataContext = ({ children }) => {
 
     const navigate = useNavigate();
 
+    var previousPageURL = document.referrer;
+
 
     const getCourses = async (stream, limit) => {
         if (!stream) stream = ''
+        if (!limit) limit = 8
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -86,7 +90,8 @@ export const CoursesDataContext = ({ children }) => {
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit
+                }`,
                 config
             )
             .then((res) => {
@@ -280,7 +285,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllStaff?limit=10`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllStaff?limit=25`,
                 config
             )
             .then((res) => {
@@ -313,7 +318,7 @@ export const CoursesDataContext = ({ children }) => {
             category = categoryId
         }
         else { category = '' }
-        console.log("LINE292", categoryId)
+
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -742,7 +747,7 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const getLatestBlogs = async () => {
+    const getLatestBlogs = async (limit) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -764,7 +769,7 @@ export const CoursesDataContext = ({ children }) => {
         //     .catch((e) => console.log(e));
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog?pageSize=${limit}`,
                 config
             )
             .then((res) => {
@@ -849,7 +854,9 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
-    const signup = (details, from) => {
+    const signup = (details, from, refer) => {
+        const previousPageBase = previousPageURL?.split('?')[0]
+
         const utm_campaign = Cookies.get('utm_campaign');
         const utm_medium = Cookies.get('utm_medium');
         const utm_source = Cookies.get('utm_source');
@@ -887,7 +894,7 @@ export const CoursesDataContext = ({ children }) => {
                         // toast.success('OTP Sent')
                         // localStorage.setItem('isOtpAccess', true)
                         setTimeout(() => {
-                            navigate('/otp', {
+                            navigate(`/otp?refer=${refer}`, {
                                 state: {
                                     otp: res?.data?.msg,
                                     phone: details?.user_phone,
@@ -947,7 +954,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     };
     //verify OTP
-    const verifyOtp = (otp) => {
+    const verifyOtp = (otp, refer) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -973,12 +980,65 @@ export const CoursesDataContext = ({ children }) => {
                     localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     localStorage.setItem('isLoggedIn', true)
                     localStorage.removeItem('isOtpAccess')
-                    if (res?.data?.data?.isNew) {
-                        navigate('/stream')
+                    if (res?.data?.data?.isNew || res?.data?.data?.name == 'Name' | res?.data?.data?.name == '') {
+                        navigate(`/name?refer=${refer}`,)
                     }
                     else {
 
-                        navigate('/my-courses')
+                        window?.location?.replace(refer)
+                        // navigate('/my-courses')
+                    }
+
+                }
+                if (!res?.data?.status) {
+                    // console.log('coming')
+                    toast.error(res?.data?.msg)
+                }
+                // if (res?.data?.msg == "jwt malformed") {
+                //   navigate("/login");
+                // } else {
+                //   toast.success("Review posted");
+                //   // getProductReviews(Id);
+                // }
+                // console.log(res)
+
+                // setBanner(res?.data);
+            })
+            .catch((e) => console.log(e));
+    };
+    const updateUserName = (name, refer) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { name: name };
+        axios
+            .put(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserName`,
+                data,
+                config
+            )
+            .then((res) => {
+                // var previousPageURL = document.referrer;
+
+
+                if (res?.data?.status) {
+                    toast.success(res?.data?.msg)
+                    // localStorage.setItem('token', res?.data?.data?.token)
+                    localStorage.setItem('details', JSON.stringify(res?.data?.data))
+                    // navigate('/stream')
+                    // localStorage.setItem('isLoggedIn', true)
+                    // localStorage.removeItem('isOtpAccess')
+                    if (res?.data?.data?.isNew) {
+                        navigate(`/stream?refer=${refer}`)
+                    }
+                    else {
+                        window.location.replace(refer)
+                        // navigate('/my-courses')
                     }
 
                 }
@@ -1394,6 +1454,8 @@ export const CoursesDataContext = ({ children }) => {
         getAnnouncements: getAnnouncements,
         getQuizByBatch: getQuizByBatch,
         getBlogsByCategory: getBlogsByCategory,
+
+        updateUserName: updateUserName,
 
         particularCategoryBlogs: particularCategoryBlogs,
         quizDetails: quizDetails,

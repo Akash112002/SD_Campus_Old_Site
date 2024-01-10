@@ -39,7 +39,7 @@ const LiveLecture = () => {
 
 
   const details = JSON.parse(localStorage.getItem('details'))
-  const name = details?.name
+  const name = details?.name || details?.FullName
 
 
   const [msg, setMsg] = useState('')

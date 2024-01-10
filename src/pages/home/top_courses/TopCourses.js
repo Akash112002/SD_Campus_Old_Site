@@ -68,7 +68,7 @@ const TopCourses = ({
             // checkForSamePage = selectedCategory == '' ? '' : setClicked('')
 
             check = item?.name == selectedCategory;
-
+            // console.log('Tags one', item)
             return (
               <p
                 key={index}
@@ -83,7 +83,7 @@ const TopCourses = ({
                     clicked == item?.id ? "white" : check ? "white" : "black",
                 }}
                 onClick={() => {
-                  handleCategoryChange(item?.name);
+                  handleCategoryChange(item?.slug);
                   setClicked(item?.id);
                   setSelectedCategory("");
                 }}

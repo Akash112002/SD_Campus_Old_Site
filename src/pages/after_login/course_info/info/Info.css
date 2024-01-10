@@ -30,6 +30,7 @@
 
 .info_lower>img {
   width: 100%;
+  max-height: 350px;
 }
 
 .info_description {

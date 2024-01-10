@@ -16,22 +16,21 @@ import BookCounselling from "../../components/Book_Counseling/BookCounseling";
 const Exams = () => {
   const {
     getBlogs,
-    blog,
+
     loading,
     getLatestBlogs,
     latestBlogs,
-    category,
+
     categoryBlogs,
-    getAllCategory,
+
     courses,
-    getAllBlogs,
-    allBlogs,
+
   } = useContext(CoursesData);
   // const item = [1,2,3,4,5];
   const [items, setItems] = useState([]);
   //  console.log(category);
   useEffect(() => {
-    getLatestBlogs();
+    getLatestBlogs(6);
     // getAllCategory();
     getBlogs();
     // getAllBlogs()

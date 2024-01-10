@@ -5,7 +5,7 @@ import FreeLive from "../courses/free_live_classes/FreeLive";
 import Faq from "../courses/asked_Ques/Faq";
 import Testimonial from "../home/testimonial/Testimonial";
 import { LuRadio } from "react-icons/lu";
-import { AiOutlineWhatsApp } from "react-icons/ai";
+import { AiOutlineWhatsApp, AiOutlineCloudDownload } from "react-icons/ai";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
 import BookCounselling from "./book_counselling/BookCounselling";
@@ -57,15 +57,24 @@ const CourseDetails = () => {
               </p>
 
               <div className="download_course_btn">
-                <p>Course Curriculum & Syllabus</p>
-                <button
+                {/* <p>Course Planner</p> */}
+                {localStorage.getItem("isLoggedIn") ? (<button
                   onClick={() =>
-                    window.open(`https://wa.me/7428394519`, "_blank")
+                    window.open(`${fullContentVisible?.planner?.fileLoc}`, "_blank")
+                  }
+                >
+                  <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
+                  Download Course Planner
+                </button>) : (<button
+                  onClick={
+                    () =>
+                      window.open(`https://wa.me/7428394519`, "_blank")
                   }
                 >
                   <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
                   Contact to Support
-                </button>
+                </button>)}
+
               </div>
             </div>
             <div className="course_details_rightside">
@@ -89,12 +98,12 @@ const CourseDetails = () => {
           <CoursesDescription course={course?.data} />
         </Wrapper>
       </div>
-
-      <div className="free_live_classess">
+      {localStorage.getItem("isLoggedIn") ? (<div className="free_live_classess">
         <Wrapper>
           <TopEducators from="Course Details" list={course?.data?.teachers} />
         </Wrapper>
-      </div>
+      </div>) : ""}
+
       <div className="free_live_classess">
         <Wrapper>
           <FreeLive Id={location?.state?.id} />

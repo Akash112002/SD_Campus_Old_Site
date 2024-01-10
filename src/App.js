@@ -46,6 +46,7 @@ import QuizPage from "./pages/after_login/course_info/quizzes/quiz_page/QuizPage
 import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after_submit/AfterSubmit";
 import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
+import NameUpdate from "./pages/auth/name/NameUpdate";
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -65,6 +66,7 @@ const App = () => {
       <div style={{ width: "100%" }}>
         <Routes>
           <Route exact path="/login" element={<Login />} />
+          <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
@@ -82,8 +84,8 @@ const App = () => {
           <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact_us" element={<ContactUs />} />
+          <Route path="/about-us" element={<About />} />
+          <Route path="/contact-us" element={<ContactUs />} />
           {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
@@ -106,8 +108,8 @@ const App = () => {
           {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
           <Route path="/blog" element={<Exams />} />
           <Route path="/blog/:id" element={<Blogdata />} />
-          <Route path="/jobs" element={<Exams />} />
-          <Route path="/jobs/:categorySlug/:slug" element={<ExamsDetails />} />
+          <Route path="/exams" element={<Exams />} />
+          <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} />
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
@@ -125,7 +127,7 @@ const App = () => {
             element={<LiveLecture />}
           />
 
-          <Route path="/jobs/:categorySlug" element={<JobPage />} />
+          <Route path="/exams/:categorySlug" element={<JobPage />} />
         </Routes>
       </div>
     </>
