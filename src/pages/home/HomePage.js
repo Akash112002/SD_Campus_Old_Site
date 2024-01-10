@@ -50,7 +50,7 @@ const HomePage = () => {
         <Banner banner={banner?.data} />
       </section>
 
-      <section className="explore_learning">
+      {/* <section className="explore_learning">
         <Wrapper>
           <Explore
             category={category?.data}
@@ -59,7 +59,7 @@ const HomePage = () => {
             title="Learning"
           />
         </Wrapper>
-      </section>
+      </section> */}
 
       <section className="top_courses">
         <Wrapper>

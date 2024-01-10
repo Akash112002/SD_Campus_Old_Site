@@ -47,13 +47,17 @@ import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after
 import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
-
+import TagManager from 'react-gtm-module';
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;
 
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
+  }, []);
+
+  useEffect(() => {
+    TagManager.initialize({ gtmId: 'GTM-TL7L7THB' });
   }, []);
 
   // console.log(process.env);
