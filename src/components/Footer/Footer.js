@@ -21,15 +21,24 @@ const Footer = () => {
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
-                SD Campus is Student’s First Choice Learning Platform in India.  Our expert educators bring a wealth of knowledge, ensuring personalized attention and comprehensive exam preparation for different competitive examination including TET(Teaching Eligibility Test), Defence, Police Exams, Sainik School, JNV School etc.
+                SD Campus is Student's First Choice Learning Platform in
+                India. We ensures your comprehensive exam preparation for TET(Teaching
+                Eligibility Test), Defence, Police Exams, Sainik School, JNV School and other
+                competitive examinations.
               </p>
             </div>
             <div className="call_us">
               <h3>Call us for</h3>
-              <p>Counseling: +91 7428394519</p>
-              <p>Support: +91 7428394519</p>
+              <p> Support & Counseling</p>
+              <NavLink to="tel:+917428394519">
+                <p>+91 7428394519</p>
+              </NavLink>
+              <NavLink to="mailto:info@sdempire.co.in">
+                <p>info@sdempire.co.in</p>
+              </NavLink>
+              {/* <p> <a href="tel:+917428394519">+91 7428394519</a></p> */}
+              {/* <p><a href="mailto:info@sdempire.co.in">info@sdempire.co.in</a></p> */}
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
-              <p>Email: contact@sdempire.co.in</p>
             </div>
 
             <div className="company">
@@ -159,11 +168,16 @@ const Footer = () => {
             </div>
             <div className="upper_right">
               <p>INSTANT SUPPORT</p>
-              <FaWhatsappSquare className="whatsapp" />
+
               <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
-                <p style={{ cursor: "pointer" }}>Whatsapp</p>
+                <FaWhatsappSquare className="whatsapp" />
+                {/* <p style={{ cursor: "pointer" }}>Whatsapp</p> */}
               </NavLink>
             </div>
+          </div>
+          <div className="copyright" style={{}}>
+            <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
+            <p style={{ textAlign: "right", paddingTop: "5px" }}> Copyright &copy; {new Date().getFullYear()} SD Campus EdTech Pvt. Ltd. All rights reserved. </p>
           </div>
         </Wrapper>
       </footer>

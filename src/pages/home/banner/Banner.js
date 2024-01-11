@@ -18,7 +18,7 @@ const Banner = ({ banner }) => {
     nextArrow: <CustomNextArrow />,
   };
 
-  //console.log('banner', banner)
+  // console.log('banner', banner)
   return (
     <>
       <div>
@@ -27,7 +27,21 @@ const Banner = ({ banner }) => {
             return (
               <div className="banner" key={index}>
                 {item.link === "batch" ? (
-                  <a href={"courses_details/" + item.linkWith}>
+                  // navigate(
+                  //   `/${item?.category?.slug !== ""
+                  //     ? item?.category?.slug
+                  //     : "category"
+                  //   }/${item?.batchSlug !== ""
+                  //     ? item?.batchSlug
+                  //     : "batch-name"
+                  //   }`,
+                  //   {
+                  //     state: {
+                  //       id: item?.id,
+                  //     },
+                  //   }
+                  // );
+                  <a href="#">
                     {" "}
                     <img src={item?.url} alt={item?.title} />
                   </a>
