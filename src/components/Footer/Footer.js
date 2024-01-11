@@ -6,7 +6,6 @@ import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
-
 import logo from "../../assets/logo_store.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
@@ -21,10 +20,10 @@ const Footer = () => {
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
-                SD Campus is Student's First Choice Learning Platform in
-                India. We ensures your comprehensive exam preparation for TET(Teaching
-                Eligibility Test), Defence, Police Exams, Sainik School, JNV School and other
-                competitive examinations.
+                SD Campus is Student's First Choice Learning Platform in India.
+                We ensures your comprehensive exam preparation for TET(Teaching
+                Eligibility Test), Defence, Police Exams, Sainik School, JNV
+                School and other competitive examinations.
               </p>
             </div>
             <div className="call_us">
@@ -177,7 +176,11 @@ const Footer = () => {
           </div>
           <div className="copyright" style={{}}>
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
-            <p style={{ textAlign: "right", paddingTop: "5px" }}> Copyright &copy; {new Date().getFullYear()} SD Campus EdTech Pvt. Ltd. All rights reserved. </p>
+            <p style={{ textAlign: "right", paddingTop: "5px" }}>
+              {" "}
+              Copyright &copy; {new Date().getFullYear()} SD Campus EdTech Pvt.
+              Ltd. All rights reserved.{" "}
+            </p>
           </div>
         </Wrapper>
       </footer>

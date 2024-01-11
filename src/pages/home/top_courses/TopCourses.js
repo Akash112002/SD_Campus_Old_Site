@@ -30,7 +30,8 @@ const TopCourses = ({
     <>
       <div className="top_courses_wrapper" data-aos="fade-right">
         <h1>
-          Latest <span className="primary_color">Competitive Exam </span> Courses{" "}
+          Latest <span className="primary_color">Competitive Exam </span>{" "}
+          Courses{" "}
           {/* <span className="primary_color">Complete Study Material</span> */}
         </h1>
 
@@ -43,14 +44,14 @@ const TopCourses = ({
                   clicked == "All"
                     ? "#9603f2"
                     : selectedCategory == "All"
-                      ? "#9603f2"
-                      : "white",
+                    ? "#9603f2"
+                    : "white",
                 color:
                   clicked == "All"
                     ? "white"
                     : selectedCategory == "All"
-                      ? "white"
-                      : "black",
+                    ? "white"
+                    : "black",
               }}
               onClick={() => {
                 handleCategoryChange("");
@@ -77,8 +78,8 @@ const TopCourses = ({
                     clicked == item?.id
                       ? "#9603f2"
                       : check
-                        ? "#9603f2"
-                        : "white",
+                      ? "#9603f2"
+                      : "white",
                   color:
                     clicked == item?.id ? "white" : check ? "white" : "black",
                 }}
