@@ -11,10 +11,16 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
+import { MdOutlineArrowDropDown } from "react-icons/md";
 
 const Navbar = () => {
-  const { getAllCategory, category, selectedCategory, setSelectedCategory } =
-    useContext(CoursesData);
+  const {
+    getAllCategory,
+    category,
+    selectedCategory,
+    setSelectedCategory,
+    categoryBlogs,
+  } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
@@ -22,6 +28,18 @@ const Navbar = () => {
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const handleExamClick = () => {
+    setMenuOpen(!isMenuOpen);
+  };
+
+  const handleHover = () => {
+    setMenuOpen(true);
+  };
+  const handleLeave = () => {
+    setMenuOpen(false);
+  };
 
   // const handleSearchClick = () => {
   //   setIsExpanded(!isExpanded);
@@ -113,6 +131,55 @@ const Navbar = () => {
                 <>
                   {item.title == "Store" && "Search" ? (
                     <>
+                      <li
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          marginLeft: "10px",
+                          cursor: "pointer",
+                          color: "var(--secondaryColor)",
+                          fontWeight: "600",
+                        }}
+                        className="hover_menu li_exams mobile_li"
+                        onClick={handleExamClick}
+                        onMouseEnter={handleHover}
+                      >
+                        Exams <MdOutlineArrowDropDown />
+                      </li>
+
+                      {isMenuOpen && (
+                        <div
+                          className="dropdown_menus"
+                          onMouseLeave={handleLeave}
+                        >
+                          {categoryBlogs?.map((item, index) => {
+                            return (
+                              <div className="menu-items">
+                                <p>{item.title}</p>
+                                {item.data.map((item2, index2) => {
+                                  return (
+                                    <div
+                                      key={index2}
+                                      onClick={() =>
+                                        navigate(
+                                          `/exams/${item2?.category?.slug}/${item2?.slug}`,
+                                          {
+                                            state: {
+                                              id: item2?.id,
+                                            },
+                                          }
+                                        )
+                                      }
+                                    >
+                                      {item2.title}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                       <li key={index} className="mobile_li">
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
@@ -164,7 +231,7 @@ const Navbar = () => {
               token
                 ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
                 : // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                  `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
@@ -177,19 +244,37 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to={`/login?refer=${previousPageURL}`}>
+              <NavLink
+                className="login_link"
+                to={`/login?refer=${previousPageURL}`}
+              >
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
           )}
           {isLoggedIn !== null && (
             <>
-              <AccountCircleIcon
+              <div
                 aria-describedby={id}
-                variant="contained"
                 onClick={handleClick}
-                sx={{ fontSize: 30, cursor: "pointer" }}
-              />{" "}
+                style={{
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <AccountCircleIcon
+                  aria-describedby={id}
+                  variant="contained"
+                  onClick={handleClick}
+                  sx={{ fontSize: 30, cursor: "pointer" }}
+                />{" "}
+                <p style={{ fontWeight: "500" }}>
+                  {" "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+              </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
                   <p className="reg_btn">Logout</p>

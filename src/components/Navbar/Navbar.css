@@ -254,6 +254,10 @@
   .search-icon {
     display: none;
   }
+
+  .li_exams {
+    display: flex;
+  }
 }
 
 @media (max-width: 600px) {

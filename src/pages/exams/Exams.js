@@ -12,6 +12,7 @@ import { CircularProgress } from "@mui/material";
 import ExamsBox from "../../components/Exams_Box/ExamsBox";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import BookCounselling from "../../components/Book_Counseling/BookCounseling";
+import Navbar from "../../components/Navbar/Navbar";
 
 const Exams = () => {
   const {
@@ -24,7 +25,6 @@ const Exams = () => {
     categoryBlogs,
 
     courses,
-
   } = useContext(CoursesData);
   // const item = [1,2,3,4,5];
   const [items, setItems] = useState([]);
@@ -42,7 +42,8 @@ const Exams = () => {
 
   return (
     <>
-      <NavBar />
+      {/* <NavBar /> */}
+      <Navbar />
 
       {loading ? (
         <div
