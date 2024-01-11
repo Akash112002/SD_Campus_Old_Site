@@ -255,9 +255,9 @@
     display: none;
   }
 
-  .li_exams {
+  /* .li_exams {
     display: flex;
-  }
+  } */
 }
 
 @media (max-width: 600px) {
@@ -275,6 +275,10 @@
 
   .nav_store {
     display: none;
+  }
+
+  .li_exams {
+    display: none !important;
   }
 
   .navbar ul li {

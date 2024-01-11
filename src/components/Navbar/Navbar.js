@@ -20,10 +20,12 @@ const Navbar = () => {
     selectedCategory,
     setSelectedCategory,
     categoryBlogs,
+    getBlogs,
   } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
+    getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);

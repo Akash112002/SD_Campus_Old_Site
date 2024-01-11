@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Exams.css";
-import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
 import Latest_Articles from "./latest_articles/Latest_Articles";
 import Footer from "../../components/Footer/Footer";
@@ -17,13 +16,10 @@ import Navbar from "../../components/Navbar/Navbar";
 const Exams = () => {
   const {
     getBlogs,
-
     loading,
     getLatestBlogs,
     latestBlogs,
-
     categoryBlogs,
-
     courses,
   } = useContext(CoursesData);
   // const item = [1,2,3,4,5];
@@ -32,7 +28,7 @@ const Exams = () => {
   useEffect(() => {
     getLatestBlogs(6);
     // getAllCategory();
-    getBlogs();
+    // getBlogs();
     // getAllBlogs()
     // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
   }, []);
@@ -42,7 +38,6 @@ const Exams = () => {
 
   return (
     <>
-      {/* <NavBar /> */}
       <Navbar />
 
       {loading ? (
