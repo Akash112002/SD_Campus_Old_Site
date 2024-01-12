@@ -26,32 +26,24 @@ const Banner = ({ banner }) => {
           {banner?.map((item, index) => {
             return (
               <div className="banner" key={index}>
-                {item.link === "batch" ? (
-                  // navigate(
-                  //   `/${item?.category?.slug !== ""
-                  //     ? item?.category?.slug
-                  //     : "category"
-                  //   }/${item?.batchSlug !== ""
-                  //     ? item?.batchSlug
-                  //     : "batch-name"
-                  //   }`,
-                  //   {
-                  //     state: {
-                  //       id: item?.id,
-                  //     },
-                  //   }
-                  // );
-                  <a href="#">
-                    {" "}
-                    <img src={item?.url} alt={item?.title} />
-                  </a>
-                ) : (
-                  <a href="#">
-                    {" "}
-                    <img src={item?.url} alt={item?.title} />
+                {item && (
+                  <a
+                    href={
+                      item.link === "batch"
+                        ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                        : item.link === "category"
+                          ? `${item.categoryDetails?.slug}`
+                          : item.link === "link"
+                            ? `${item.linkWith}`
+                            : "#"
+                    }
+                    target={item.link === "link" ? "_blank" : "_self"}
+                  >
+                    <img src={item.url} alt={item.title} />
                   </a>
                 )}
               </div>
+
             );
           })}
         </Slider>

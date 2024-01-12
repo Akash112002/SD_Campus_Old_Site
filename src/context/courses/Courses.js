@@ -591,7 +591,7 @@ export const CoursesDataContext = ({ children }) => {
     const getBlogs = async (stream) => {
         let category = "";
         if (stream) category = stream;
-        console.log("res Catgeory" + category);
+        // console.log("res Catgeory" + category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
