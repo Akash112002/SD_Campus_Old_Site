@@ -48,6 +48,17 @@ import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
 import TagManager from 'react-gtm-module';
+import { pdfjs } from "react-pdf";
+import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
+
+pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+
+// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+//   "pdfjs-dist/build/pdf.worker.min.js",
+//   import.meta.url
+// ).toString();
+
+
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
   const l = window.location.pathname;

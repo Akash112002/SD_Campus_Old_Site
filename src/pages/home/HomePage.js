@@ -17,6 +17,8 @@ import { CoursesData } from "../../context/courses/Courses";
 import India_TopEducators from "../course_details/india_top_educators/India_TopEducators";
 import { Toaster } from "react-hot-toast";
 import Cookie from "../../components/Cookies/Cookie";
+import NameModal from "../../components/NameModal/NameModal";
+
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
@@ -34,6 +36,18 @@ const HomePage = () => {
     setSelectedCategory,
   } = useContext(CoursesData);
 
+  const details = JSON.parse(localStorage.getItem("details"))
+  const isNameAdded = details?.name
+
+  const [updateName, setUpdateName] = useState(false)
+  useEffect(() => {
+    setTimeout(() => {
+      if (isNameAdded == '' || isNameAdded == 'Name') {
+        setUpdateName(true)
+      }
+    }, 3000)
+
+  }, [])
   useEffect(() => {
     setSelectedCategory("");
     getCourses();
@@ -46,11 +60,12 @@ const HomePage = () => {
     <>
       <Navbar />
       <Toaster />
+      <NameModal updateName={updateName} setUpdateName={setUpdateName} />
       <section className="hero_section">
         <Banner banner={banner?.data} />
       </section>
 
-      {/* <section className="explore_learning">
+      <section className="explore_learning">
         <Wrapper>
           <Explore
             category={category?.data}
@@ -59,12 +74,14 @@ const HomePage = () => {
             title="Learning"
           />
         </Wrapper>
-      </section> */}
+      </section>
+
+
 
       <section className="top_courses">
         <Wrapper>
           <TopCourses
-            courses={courses}
+            courses={courses?.data}
             category={category?.data}
             selectedCategory={selectedCategory}
             setSelectedCategory={setSelectedCategory}

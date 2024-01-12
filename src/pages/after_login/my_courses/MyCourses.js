@@ -10,6 +10,9 @@ import { CoursesData } from "../../../context/courses/Courses";
 import VideoBox from "../../../components/YT_Video_Box/VideoBox";
 import poster1 from "../../../assets/category/poster1.png";
 import { NavLink, useNavigate } from "react-router-dom";
+import { Button, Card, Typography } from "@mui/material";
+import NotFound from "../../../components/NotFound/NotFound";
+
 
 const MyCourses = () => {
   const { getCourses, courses, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
@@ -92,7 +95,7 @@ const MyCourses = () => {
           <div className="mycourses">
             <h1>My Courses</h1>
             <div className="mycourse_container">
-              {myCourses?.map((item, index) => (
+              {myCourses?.length > 0 ? myCourses?.map((item, index) => (
                 <div className="mycourses_box">
                   <img src={item?.banner} alt="cover" />
 
@@ -131,7 +134,7 @@ const MyCourses = () => {
                     <button>Let's Study</button>
                   </div>
                 </div>
-              ))}
+              )) : <NotFound title={"New Courses"} />}
             </div>
           </div>
           <div className="recommended_courses">

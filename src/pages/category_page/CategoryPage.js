@@ -10,7 +10,7 @@ import Faq from "../courses/asked_Ques/Faq";
 import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
-import { CircularProgress, Stack } from "@mui/material";
+import { CircularProgress, MenuItem, Select, Stack, Typography } from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import ytposter from "../../assets/YT/poster.png";
@@ -22,6 +22,7 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
+import { Menu } from "@mui/icons-material";
 
 const CustomPrevArrow = (props) => {
   return (
@@ -85,6 +86,10 @@ const CategoryPage = ({ title }) => {
     getallYoutube,
     banner,
     youtube,
+    getFreeCourses,
+    getPaidCourses,
+    paidCoursesData,
+    freeCoursesData
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(location)
@@ -97,6 +102,22 @@ const CategoryPage = ({ title }) => {
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [slug]);
+
+  const handleTypeChange = (type) => {
+    if (type == 'free') {
+      setFilter('free')
+      console.log('camee')
+      getFreeCourses(slug)
+    }
+    if (type == 'paid') {
+      setFilter('paid')
+      getPaidCourses(slug)
+    }
+    if (type == 'all') {
+      setFilter('all')
+      getCourses(slug)
+    }
+  }
   // console.log("YT", youtube)
 
   // console.log(courses)
@@ -113,7 +134,8 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  // console.log('COURSES', courses?.data[0]?.category?.title)
+  console.log('FREE-COURSES', freeCoursesData)
+  console.log('COURSES', courses)
   return (
     <>
       <Navbar />
@@ -174,13 +196,20 @@ const CategoryPage = ({ title }) => {
                 </span>
               </p>
 
-              {/* <div className="search_sort">
-                <select id="sort">
-                  <option value="" onClick={() => setFilter('all')}>All</option>
-                  <option value="freecourses" onClick={() => setFilter('free')}>Free Courses</option>
-                  <option value="paidcourses" onClick={() => setFilter('paid')}>Paid Courses</option>
-                </select>
-              </div> */}
+              <div className="search_sort" onClick={() => console.log('hello')}>
+                {/* <Typography>Filter</Typography> */}
+                < Select
+                  sx={{ height: '25px', width: '100px' }}
+
+                  value={filter}
+                >
+                  <MenuItem value="all" onClick={() => handleTypeChange('all')}>All</MenuItem>
+                  <MenuItem value="free" onClick={() => {
+                    handleTypeChange('free')
+                  }}>Free Courses</MenuItem>
+                  <MenuItem value="paid" onClick={() => handleTypeChange('paid')}>Paid Courses</MenuItem>
+                </Select>
+              </div>
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
@@ -270,7 +299,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={courses} slug={slug} from="course" />
+                <Course_Exam_Box courses={filter == 'all' ? courses?.data : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
               </div>
 
               {/* <div className="mock_test_cointainer" data-aos="fade-right">
@@ -422,8 +451,8 @@ const CategoryPage = ({ title }) => {
                 <Faq />
               </div>
             </div>
-          </Wrapper>
-        </div>
+          </Wrapper >
+        </div >
       )}
       <Footer />
     </>

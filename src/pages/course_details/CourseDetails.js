@@ -26,7 +26,7 @@ const CourseDetails = () => {
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
   const { Id, batchSlug } = useParams();
-  console.log(batchSlug)
+  //console.log(batchSlug)
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);

@@ -60,6 +60,8 @@ export const CoursesDataContext = ({ children }) => {
     const [lectureDetails, setLectureDetails] = useState({});
     const [quizDetails, setQuizDetails] = useState([]);
     const [particularCategoryBlogs, setParticularCategory] = useState([]);
+    const [paidCoursesData, setPaidCoursesData] = useState([]);
+    const [freeCoursesData, setFreeCoursesData] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -73,7 +75,7 @@ export const CoursesDataContext = ({ children }) => {
 
     const navigate = useNavigate();
 
-    var previousPageURL = document.referrer;
+    var previousPageURL = document.refrer;
 
 
     const getCourses = async (stream, limit) => {
@@ -84,7 +86,7 @@ export const CoursesDataContext = ({ children }) => {
         const config = {
             headers: {
                 "content-type": "application/json",
-                // Authorization: `Bearer ${authToken}`,
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
             },
         };
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
@@ -589,7 +591,7 @@ export const CoursesDataContext = ({ children }) => {
     const getBlogs = async (stream) => {
         let category = "";
         if (stream) category = stream;
-        console.log("res Catgeory" + category);
+        // console.log("res Catgeory" + category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -611,7 +613,7 @@ export const CoursesDataContext = ({ children }) => {
 
         let data = await Promise.all(
             allCategory.data?.data?.map(async (item, index) => {
-                console.log(item);
+                // console.log(item);
                 const newDataForItem = await axios
                     .get(
                         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}`,
@@ -854,7 +856,7 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
-    const signup = (details, from, refer) => {
+    const signup = (details, from, ref) => {
         const previousPageBase = previousPageURL?.split('?')[0]
 
         const utm_campaign = Cookies.get('utm_campaign');
@@ -894,7 +896,7 @@ export const CoursesDataContext = ({ children }) => {
                         // toast.success('OTP Sent')
                         // localStorage.setItem('isOtpAccess', true)
                         setTimeout(() => {
-                            navigate(`/otp?refer=${refer}`, {
+                            navigate(`/otp?ref=${ref}`, {
                                 state: {
                                     otp: res?.data?.msg,
                                     phone: details?.user_phone,
@@ -954,7 +956,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     };
     //verify OTP
-    const verifyOtp = (otp, refer) => {
+    const verifyOtp = (otp, ref) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -971,7 +973,7 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                // var previousPageURL = document.referrer;
+                // var previousPageURL = document.refrer;
 
 
                 if (res?.data?.status) {
@@ -980,12 +982,12 @@ export const CoursesDataContext = ({ children }) => {
                     localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     localStorage.setItem('isLoggedIn', true)
                     localStorage.removeItem('isOtpAccess')
-                    if (res?.data?.data?.isNew || res?.data?.data?.name == 'Name' | res?.data?.data?.name == '') {
-                        navigate(`/name?refer=${refer}`,)
+                    if (res?.data?.data?.name == 'Name' | res?.data?.data?.name == '') {
+                        navigate(`/name?ref=${ref}`,)
                     }
                     else {
 
-                        window?.location?.replace(refer)
+                        window?.location?.replace(ref)
                         // navigate('/my-courses')
                     }
 
@@ -1006,7 +1008,7 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const updateUserName = (name, refer) => {
+    const updateUserName = (name, ref) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -1023,7 +1025,7 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                // var previousPageURL = document.referrer;
+                // var previousPageURL = document.refrer;
 
 
                 if (res?.data?.status) {
@@ -1034,10 +1036,10 @@ export const CoursesDataContext = ({ children }) => {
                     // localStorage.setItem('isLoggedIn', true)
                     // localStorage.removeItem('isOtpAccess')
                     if (res?.data?.data?.isNew) {
-                        navigate(`/stream?refer=${refer}`)
+                        navigate(`/stream?ref=${ref}`)
                     }
                     else {
-                        window.location.replace(refer)
+                        window.location.replace(ref)
                         // navigate('/my-courses')
                     }
 
@@ -1403,6 +1405,58 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
+    const getPaidCourses = async (stream) => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setPaidCoursesData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
+    const getFreeCourses = async (stream) => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setFreeCoursesData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
 
 
 
@@ -1456,6 +1510,8 @@ export const CoursesDataContext = ({ children }) => {
         getBlogsByCategory: getBlogsByCategory,
 
         updateUserName: updateUserName,
+        getFreeCourses: getFreeCourses,
+        getPaidCourses: getPaidCourses,
 
         particularCategoryBlogs: particularCategoryBlogs,
         quizDetails: quizDetails,
@@ -1497,6 +1553,8 @@ export const CoursesDataContext = ({ children }) => {
         , subjectOfBatch: subjectOfBatch
         , lecturesOfBatch: lecturesOfBatch
         , notesOfBatch: notesOfBatch
+        , paidCoursesData: paidCoursesData
+        , freeCoursesData: freeCoursesData
 
 
     };

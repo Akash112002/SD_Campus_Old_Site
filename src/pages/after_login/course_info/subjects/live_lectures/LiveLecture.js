@@ -19,6 +19,7 @@ import CryptoJS from "crypto-js";
 import { CoursesData } from "../../../../../context/courses/Courses";
 import socket from "./sockets.js";
 import { Button, TextField } from "@mui/material";
+import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import YoutubePlayer from "../../../../../components/Youtube_player/YoutubePlayer.js";
 
 const LiveLecture = () => {
@@ -148,9 +149,11 @@ const LiveLecture = () => {
                           // }}
                         >
                           <span className="video_tag">Recorded</span>
+                        {/* <iframe src="https://www.youtube.com/watch?v=DeT65f9vXyY" /> */}
                           <ReactPlayer
 
-                          url={lectureDetails?.link}
+                          // url={lectureDetails?.link}
+                          url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
                           width="800px"
                           height="400px"
                           style={{ border: '1px solid lightgray', overflow: 'hidden', borderRadius: '5px' }}
@@ -160,14 +163,17 @@ const LiveLecture = () => {
                           playing={true}
                           config={{ youtube: { playerVars: { disablekb: 1 } } }}
                         />
+                        {/* <CustomVideoPlayer /> */}
                         </div>
                       )}
                     {lectureDetails?.lectureType === "APP" &&
                       lectureDetails?.LiveOrRecorded == "Live" && (
                         <div>
                           <span className="video_tag">Live</span>
+                        {/* <iframe src="https://www.youtube.com/watch?v=DeT65f9vXyY" /> */}
                           <ReactPlayer
-                            url={lectureDetails?.link}
+                            // url={lectureDetails?.link}
+                          url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
                             width="98%"
                             height="100%"
                             controls
@@ -186,7 +192,7 @@ const LiveLecture = () => {
                             controls
                             className="custom-player"
                           />
-                        </div>
+                        {/* <CustomVideoPlayer /> */}                        </div>
                       )}
                   </div>
                   <h1>{lectureDetails?.lectureTitle}</h1>

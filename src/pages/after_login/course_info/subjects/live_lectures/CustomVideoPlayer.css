@@ -1,0 +1,29 @@
+/* CustomVideoPlayer.css */
+.custom-video-player-container {
+    position: relative;
+}
+
+.custom-controls-container {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.custom-controls-container button {
+    margin-right: 10px;
+    background-color: #3498db;
+    color: #fff;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.custom-controls-container input {
+    margin-right: 10px;
+}

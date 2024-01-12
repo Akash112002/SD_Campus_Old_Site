@@ -17,7 +17,7 @@ let correctOTP = 123456
 const OTP = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const refer = searchParams.get('refer')
+  const ref = searchParams.get('ref')
 
   const [otp, setOtp] = useState(new Array(6).fill(""));
   const [otpError, setOtpError] = useState(null);
@@ -27,7 +27,7 @@ const OTP = () => {
     let newArr = [...otp];
     newArr[index] = value;
     setOtp(newArr);
-    console.log(value)
+    //console.log(value)
     if (value && index < 6 - 1) {
       otpBoxReference.current[index + 1].focus()
     }
@@ -74,7 +74,7 @@ const OTP = () => {
   const handleVerify = () => {
     let digit = (100000 * otp?.hundredthousands + 10000 * otp?.tenthousands + 1000 * otp.thousands + 100 * otp?.hundreds + 10 * otp?.tens + 1 * otp?.ones)
     // console.log(digit)
-    verifyOtp(otp.join(""), refer)
+    verifyOtp(otp.join(""), ref)
   }
   const handleResend = () => {
     resendOtp(location?.state?.phone)

@@ -5,6 +5,7 @@ import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 
+
 const Notes = ({ subjectData }) => {
   const { notesOfBatch, getNotes } = useContext(CoursesData)
   useEffect(() => {
@@ -45,7 +46,7 @@ const Notes = ({ subjectData }) => {
                     <div className="pdf_right">
                       {/* <img src={resItem.downloadIcon} alt="icon" /> */}
                       <img src={downloadIcon} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
-
+                      {/* <PDFViewer pdfUrl={resItem?.file?.fileLoc} /> */}
                       {/* <button>
                         <downloadIcon />
                         <a href={resItem?.file?.fileLoc} download="My_File.pdf"> </a>
