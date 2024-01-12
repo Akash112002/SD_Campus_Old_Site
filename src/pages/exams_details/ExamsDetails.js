@@ -49,7 +49,7 @@ const ExamsDetails = () => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary"/>
         </div>
       ) : (
         <div className="exam_details_wrapper">
