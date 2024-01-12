@@ -83,7 +83,7 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  console.log("PREVIOS", previousPageURL)
+  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -307,6 +307,12 @@ const Navbar = () => {
             >
               <Typography sx={{ p: 2, fontWeight: "500" }}>
                 {name ? name?.split(" ")[0] : "Me"}
+              </Typography>
+              <Typography sx={{ p: 2, fontWeight: "500" }}>
+                My Profile
+              </Typography>
+              <Typography sx={{ p: 2, fontWeight: "500" }} onClick={() => navigate('/my-courses')}>
+                My Courses
               </Typography>
               {isLoggedIn !== null && (
                 <div className="login_signup" onClick={() => handleLogout()}>

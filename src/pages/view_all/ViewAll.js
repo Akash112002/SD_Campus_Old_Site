@@ -73,7 +73,7 @@ const ViewAll = () => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={location?.state?.from == 'test' ? testSeries : courses} slug={slug} />
+                <Course_Exam_Box courses={location?.state?.from == 'test' ? testSeries?.data : courses?.data} slug={slug} />
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}

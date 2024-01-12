@@ -60,6 +60,8 @@ export const CoursesDataContext = ({ children }) => {
     const [lectureDetails, setLectureDetails] = useState({});
     const [quizDetails, setQuizDetails] = useState([]);
     const [particularCategoryBlogs, setParticularCategory] = useState([]);
+    const [paidCoursesData, setPaidCoursesData] = useState([]);
+    const [freeCoursesData, setFreeCoursesData] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -84,7 +86,7 @@ export const CoursesDataContext = ({ children }) => {
         const config = {
             headers: {
                 "content-type": "application/json",
-                // Authorization: `Bearer ${authToken}`,
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
             },
         };
         // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
@@ -611,7 +613,7 @@ export const CoursesDataContext = ({ children }) => {
 
         let data = await Promise.all(
             allCategory.data?.data?.map(async (item, index) => {
-                console.log(item);
+                // console.log(item);
                 const newDataForItem = await axios
                     .get(
                         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}`,
@@ -1403,6 +1405,58 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
+    const getPaidCourses = async (stream) => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setPaidCoursesData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
+    const getFreeCourses = async (stream) => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setFreeCoursesData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
 
 
 
@@ -1456,6 +1510,8 @@ export const CoursesDataContext = ({ children }) => {
         getBlogsByCategory: getBlogsByCategory,
 
         updateUserName: updateUserName,
+        getFreeCourses: getFreeCourses,
+        getPaidCourses: getPaidCourses,
 
         particularCategoryBlogs: particularCategoryBlogs,
         quizDetails: quizDetails,
@@ -1497,6 +1553,8 @@ export const CoursesDataContext = ({ children }) => {
         , subjectOfBatch: subjectOfBatch
         , lecturesOfBatch: lecturesOfBatch
         , notesOfBatch: notesOfBatch
+        , paidCoursesData: paidCoursesData
+        , freeCoursesData: freeCoursesData
 
 
     };
