@@ -22,6 +22,8 @@ import { Toaster } from "react-hot-toast";
 const Login = () => {
 
   const navigate = useNavigate();
+  var previousPageURL = document.referrer
+  console.log('PreviosLogin', previousPageURL)
 
   const [searchParams, setSearchParams] = useSearchParams();
   const refer = searchParams.get('refer')

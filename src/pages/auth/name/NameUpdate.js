@@ -22,7 +22,7 @@ import { Toaster } from "react-hot-toast";
 const NameUpdate = () => {
 
     const [searchParams, setSearchParams] = useSearchParams();
-    const refer = searchParams.get('refer')
+    const ref = searchParams.get('ref')
 
     const navigate = useNavigate();
     const { updateUserName } = useContext(CoursesData);
@@ -42,7 +42,7 @@ const NameUpdate = () => {
     };
 
     const handleSubmit = () => {
-        updateUserName(userDetails, refer);
+        updateUserName(userDetails, ref);
     };
     console.log(userDetails)
 

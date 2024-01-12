@@ -78,6 +78,7 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
+  console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -192,7 +193,7 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to={`/login?refer=${previousPageURL}`}>
+              <NavLink className="login_link" to={`/login?ref=${window.location.href}`}>
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>

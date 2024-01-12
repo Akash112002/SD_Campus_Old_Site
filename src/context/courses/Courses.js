@@ -73,7 +73,7 @@ export const CoursesDataContext = ({ children }) => {
 
     const navigate = useNavigate();
 
-    var previousPageURL = document.referrer;
+    var previousPageURL = document.refrer;
 
 
     const getCourses = async (stream, limit) => {
@@ -853,7 +853,7 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
-    const signup = (details, from, refer) => {
+    const signup = (details, from, ref) => {
         const previousPageBase = previousPageURL?.split('?')[0]
 
         const utm_campaign = Cookies.get('utm_campaign');
@@ -893,7 +893,7 @@ export const CoursesDataContext = ({ children }) => {
                         // toast.success('OTP Sent')
                         // localStorage.setItem('isOtpAccess', true)
                         setTimeout(() => {
-                            navigate(`/otp?refer=${refer}`, {
+                            navigate(`/otp?ref=${ref}`, {
                                 state: {
                                     otp: res?.data?.msg,
                                     phone: details?.user_phone,
@@ -953,7 +953,7 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
     };
     //verify OTP
-    const verifyOtp = (otp, refer) => {
+    const verifyOtp = (otp, ref) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -970,7 +970,7 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                // var previousPageURL = document.referrer;
+                // var previousPageURL = document.refrer;
 
 
                 if (res?.data?.status) {
@@ -979,12 +979,12 @@ export const CoursesDataContext = ({ children }) => {
                     localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     localStorage.setItem('isLoggedIn', true)
                     localStorage.removeItem('isOtpAccess')
-                    if (res?.data?.data?.isNew || res?.data?.data?.name == 'Name' | res?.data?.data?.name == '') {
-                        navigate(`/name?refer=${refer}`,)
+                    if (res?.data?.data?.name == 'Name' | res?.data?.data?.name == '') {
+                        navigate(`/name?ref=${ref}`,)
                     }
                     else {
 
-                        window?.location?.replace(refer)
+                        window?.location?.replace(ref)
                         // navigate('/my-courses')
                     }
 
@@ -1005,7 +1005,7 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const updateUserName = (name, refer) => {
+    const updateUserName = (name, ref) => {
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -1022,7 +1022,7 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                // var previousPageURL = document.referrer;
+                // var previousPageURL = document.refrer;
 
 
                 if (res?.data?.status) {
@@ -1033,10 +1033,10 @@ export const CoursesDataContext = ({ children }) => {
                     // localStorage.setItem('isLoggedIn', true)
                     // localStorage.removeItem('isOtpAccess')
                     if (res?.data?.data?.isNew) {
-                        navigate(`/stream?refer=${refer}`)
+                        navigate(`/stream?ref=${ref}`)
                     }
                     else {
-                        window.location.replace(refer)
+                        window.location.replace(ref)
                         // navigate('/my-courses')
                     }
 
