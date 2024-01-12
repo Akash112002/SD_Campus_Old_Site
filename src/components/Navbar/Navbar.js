@@ -11,17 +11,37 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
+import { MdOutlineArrowDropDown } from "react-icons/md";
 
 const Navbar = () => {
-  const { getAllCategory, category, selectedCategory, setSelectedCategory } =
-    useContext(CoursesData);
+  const {
+    getAllCategory,
+    category,
+    selectedCategory,
+    setSelectedCategory,
+    categoryBlogs,
+    getBlogs,
+  } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
+    getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const handleExamClick = () => {
+    setMenuOpen(!isMenuOpen);
+  };
+
+  const handleHover = () => {
+    setMenuOpen(true);
+  };
+  const handleLeave = () => {
+    setMenuOpen(false);
+  };
 
   // const handleSearchClick = () => {
   //   setIsExpanded(!isExpanded);
@@ -47,34 +67,19 @@ const Navbar = () => {
   const id = open ? "simple-popover" : undefined;
 
   const menuOptions = [
-    // { title: "Courses", path: "/courses", icon: null },
     {
       title: "Test Series",
       path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
       icon: null,
     },
-    // { title: "Offline Courses", path: "/offline-courses", icon: null },
-    // { title: "Offline Batches", path: "/offline-batches", icon: null },
-    // { title: "Jobs", path: "/jobs", icon: null },
     {
       title: "Store",
       path: token
         ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        : // ? `http://localhost:3001/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
+        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
-    // {
-    //   title: "Search",
-    //   path: "",
-    //   icon: <SearchIcon />,
-    // },
   ];
-
-  // useEffect(() => {
-  //   if (window.location.pathname !== '/login') setFromLogin(false)
-
-  // }, [fromLogin])
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
@@ -129,6 +134,55 @@ const Navbar = () => {
                 <>
                   {item.title == "Store" && "Search" ? (
                     <>
+                      <li
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          marginLeft: "10px",
+                          cursor: "pointer",
+                          color: "var(--secondaryColor)",
+                          fontWeight: "600",
+                        }}
+                        className="hover_menu li_exams mobile_li"
+                        onClick={handleExamClick}
+                        onMouseEnter={handleHover}
+                      >
+                        Exams <MdOutlineArrowDropDown />
+                      </li>
+
+                      {isMenuOpen && (
+                        <div
+                          className="dropdown_menus"
+                          onMouseLeave={handleLeave}
+                        >
+                          {categoryBlogs?.map((item, index) => {
+                            return (
+                              <div className="menu-items">
+                                <p>{item.title}</p>
+                                {item.data.map((item2, index2) => {
+                                  return (
+                                    <div
+                                      key={index2}
+                                      onClick={() =>
+                                        navigate(
+                                          `/exams/${item2?.category?.slug}/${item2?.slug}`,
+                                          {
+                                            state: {
+                                              id: item2?.id,
+                                            },
+                                          }
+                                        )
+                                      }
+                                    >
+                                      {item2.title}
+                                    </div>
+                                  );
+                                })}
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
                       <li key={index} className="mobile_li">
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
@@ -200,12 +254,27 @@ const Navbar = () => {
           )}
           {isLoggedIn !== null && (
             <>
-              <AccountCircleIcon
+              <div
                 aria-describedby={id}
-                variant="contained"
                 onClick={handleClick}
-                sx={{ fontSize: 30, cursor: "pointer" }}
-              />{" "}
+                style={{
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <AccountCircleIcon
+                  aria-describedby={id}
+                  variant="contained"
+                  onClick={handleClick}
+                  sx={{ fontSize: 30, cursor: "pointer" }}
+                />{" "}
+                <p style={{ fontWeight: "500" }}>
+                  {" "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+              </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
                   <p className="reg_btn">Logout</p>

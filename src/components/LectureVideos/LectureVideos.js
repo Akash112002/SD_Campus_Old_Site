@@ -8,7 +8,19 @@ import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
-
+  function formatDateTime(inputDateTimeString) {
+    var date = new Date(inputDateTimeString);
+    // console.log("Dat", date)
+    var options = {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      hour: 'numeric',
+      hour12: true
+    };
+    var formattedDate = date.toLocaleString('en-US', options);
+    return formattedDate;
+  }
 
   return (
     <>
@@ -31,21 +43,29 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
 
                     <div className="descrip_mid">
                       <div className="left_descrip">
-                        <IoCalendarOutline />{" "}
+                        {/* <IoCalendarOutline />{" "}
                         <span>
                           {" "}
                           Start on{" "}
                           <span style={{ color: "#000" }}>{item.starting_date}</span>
+                        </span> */}
+                        <span>
+                          {" "}
+                          By : {" "}
+                          <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
                         </span>
                       </div>
                       <div className="right_descrip">
-                        <GoClock /> {item?.duration} min
+                        <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
+                          <GoClock /> {item?.duration} min.
+                        </span>
+
                       </div>
                     </div>
-
+                    {/* 
                     <p>
                       By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                    </p>
+                    </p> */}
                   </div>
                   <img src={playbtn} alt="playbtn" className="yt_play_btn" />
                 </div>

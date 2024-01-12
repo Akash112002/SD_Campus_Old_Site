@@ -78,6 +78,7 @@ export const CoursesDataContext = ({ children }) => {
 
     const getCourses = async (stream, limit) => {
         if (!stream) stream = ''
+        if (!limit) limit = 8
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -284,7 +285,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllStaff?limit=10`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllStaff?limit=25`,
                 config
             )
             .then((res) => {

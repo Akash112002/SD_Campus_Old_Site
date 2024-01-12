@@ -8,6 +8,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
+import DOMPurify from 'dompurify';
 
 const ExamsDetails = () => {
   const location = useLocation();
@@ -27,6 +28,12 @@ const ExamsDetails = () => {
   }, [slug]);
   const navigate = useNavigate();
   // console.log(blogById);
+  let sanitizedHTML = DOMPurify.sanitize(blogById?.desc);
+  sanitizedHTML = sanitizedHTML.replace(/<h3>\s*&nbsp;\s*<\/h3>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<h4>\s*&nbsp;\s*<\/h4>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*&nbsp;\s*<\/p>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<h2>\s*<br>\s*<\/h2>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*<br>\s*<\/p>/gi, '');
 
   return (
     <>
@@ -60,7 +67,7 @@ const ExamsDetails = () => {
                 className="primary_color"
                 style={{ cursor: "pointer" }}
                 onClick={() => {
-                  navigate("/jobs");
+                  navigate("/exams");
                 }}
               >
                 Exams{">"}{" "}
@@ -83,11 +90,7 @@ const ExamsDetails = () => {
                     <div
                       style={{ color: 'gray' }}
                     > {blogById?.excerptTitle}</div>
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: blogById?.desc,
-                      }}
-                    ></div>
+                    <div dangerouslySetInnerHTML={{ __html: sanitizedHTML }} className="html-text"></div>
                   </div>
                   {/* <p>
                   Lorem Ipsum is simply dummy text of the printing and

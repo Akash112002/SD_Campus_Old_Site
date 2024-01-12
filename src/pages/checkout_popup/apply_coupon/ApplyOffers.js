@@ -4,7 +4,7 @@ import poster from "../../../assets/poster1.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
-import { padding } from "@mui/system";
+// import { padding } from "@mui/system";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
   console.log('line6', course)

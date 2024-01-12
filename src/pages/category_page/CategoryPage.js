@@ -264,7 +264,7 @@ const CategoryPage = ({ title }) => {
                 <Course_Exam_Box courses={courses} slug={slug} from="course" />
               </div>
 
-              <div className="mock_test_cointainer" data-aos="fade-right">
+              {/* <div className="mock_test_cointainer" data-aos="fade-right">
                 <div className="category_upper">
                   {" "}
                   <h2>
@@ -296,7 +296,7 @@ const CategoryPage = ({ title }) => {
                     title="Mock Test"
                   />
                 </div>
-              </div>
+              </div> */}
 
               {/* <div className="best_mock_test">
               
@@ -386,12 +386,12 @@ const CategoryPage = ({ title }) => {
                           {item.title?.length > 55 ? "..." : ""}
                         </h1>
 
-                        <p>
+                        {/* <p>
                           By:{" "}
                           <span className="primary_color">
                             {item.owner ? item?.owner : "Owner"}
                           </span>
-                        </p>
+                        </p> */}
                       </div>
                       {/* <img
                         src={playbtn}

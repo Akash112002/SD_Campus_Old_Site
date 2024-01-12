@@ -65,10 +65,6 @@
     height: 25rem;
     width: 40rem;
   }
-
-  .li_exams {
-    display: none !important;
-  }
 }
 
 @media (max-width: 500px) {
@@ -83,7 +79,7 @@
   }
 
   .menu_section > ul {
-    height: 18rem !important;
+    /* height: 18rem !important; */
     overflow: scroll;
   }
 }
