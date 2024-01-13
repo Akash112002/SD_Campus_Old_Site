@@ -47,9 +47,12 @@ import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after
 import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
-import TagManager from 'react-gtm-module';
+import TagManager from "react-gtm-module";
 import { pdfjs } from "react-pdf";
 import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
+import MyProfile from "./pages/my_profile/MyProfile";
+import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
+import MyPurchase from "./pages/my_purchase/MyPurchase";
 
 pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -57,7 +60,6 @@ pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 //   "pdfjs-dist/build/pdf.worker.min.js",
 //   import.meta.url
 // ).toString();
-
 
 const App = () => {
   const [fromLogin, setFromLogin] = useState(false);
@@ -68,7 +70,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    TagManager.initialize({ gtmId: 'GTM-TL7L7THB' });
+    TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
   }, []);
 
   // console.log(process.env);
@@ -143,6 +145,10 @@ const App = () => {
           />
 
           <Route path="/exams/:categorySlug" element={<JobPage />} />
+
+          <Route path="/my-profile" element={<MyProfile />} />
+          <Route path="/empty-purchase" element={<EmptyPurchase />} />
+          <Route path="/my-purchase" element={<MyPurchase />} />
         </Routes>
       </div>
     </>
