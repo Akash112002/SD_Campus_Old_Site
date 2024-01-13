@@ -134,8 +134,8 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  console.log('FREE-COURSES', freeCoursesData)
-  console.log('COURSES', courses)
+  // console.log('FREE-COURSES', freeCoursesData)
+  // console.log('COURSES', courses)
   return (
     <>
       <Navbar />
@@ -196,7 +196,7 @@ const CategoryPage = ({ title }) => {
                 </span>
               </p>
 
-              <div className="search_sort" onClick={() => console.log('hello')}>
+              <div className="search_sort" onClick={() => console.log('')}>
                 {/* <Typography>Filter</Typography> */}
                 < Select
                   sx={{ height: '25px', width: '100px' }}

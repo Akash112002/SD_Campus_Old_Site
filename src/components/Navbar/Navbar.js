@@ -287,20 +287,23 @@ const Navbar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2, fontWeight: "500" }}>
-                {name ? name?.split(" ")[0] : "Me"}
-              </Typography>
-              <Typography sx={{ p: 2, fontWeight: "500" }}>
-                My Profile
-              </Typography>
-              <Typography sx={{ p: 2, fontWeight: "500" }} onClick={() => navigate('/my-courses')}>
-                My Courses
-              </Typography>
               {isLoggedIn !== null && (
-                <div className="login_signup" onClick={() => handleLogout()}>
-                  <p style={{ color: "#fff" }}>Logout</p>
-                </div>
+                <>
+                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    {name ? name.split(" ")[0] : "Me"}
+                  </Typography>
+                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    My Profile
+                  </Typography>
+                  <Typography sx={{ p: 2, fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
+                    My Courses
+                  </Typography>
+                  <div className="login_signup" onClick={handleLogout}>
+                    <p style={{ color: "#fff" }}>Logout</p>
+                  </div>
+                </>
               )}
+
             </Popover>
           </div>
         </div>
