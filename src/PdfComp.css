@@ -1,0 +1,76 @@
+.pdf-viewer-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background-color: #fff;
+}
+
+.pdf-viewer-controls {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.pdf-viewer-controls button {
+    margin: 0 10px;
+    padding: 12px 20px;
+    cursor: pointer;
+    border: none;
+    background-color: #2ecc71;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+.pdf-viewer-controls button:hover {
+    background-color: #27ae60;
+}
+
+.page-info {
+    margin: 0 20px;
+    font-size: 18px;
+    color: #333;
+}
+
+
+
+.pdf-viewer-pages {
+    background-color: rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    /* justify-content: center; */
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: 70vh;
+    width: 60%;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.pdf-viewer-actions {
+    margin-top: 20px;
+}
+
+.pdf-viewer-actions button {
+    padding: 15px 30px;
+    cursor: pointer;
+    border: none;
+    background-color: #3498db;
+    color: #fff;
+    border-radius: 8px;
+    font-size: 18px;
+    outline: none;
+    transition: background-color 0.3s;
+}
+
+.pdf-viewer-actions button:disabled {
+    background-color: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.pdf-viewer-actions button:hover {
+    background-color: #2980b9;
+}

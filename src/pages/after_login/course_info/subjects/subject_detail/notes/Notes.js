@@ -4,9 +4,35 @@ import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
+import { PdfPreview } from "../../../../../../PDFViewer";
 
+import CloseIcon from '@mui/icons-material/Close';
+import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
+
+
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+
+
+const style = {
+  position: 'fixed',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: '100%',
+  marginTop: '10px',
+  bgcolor: 'background.paper',
+  // border: '2px solid #000',
+  zIndex: '1000',
+  boxShadow: 24,
+  p: 4,
+};
 
 const Notes = ({ subjectData }) => {
+
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
   const { notesOfBatch, getNotes } = useContext(CoursesData)
   useEffect(() => {
     getNotes(subjectData?.batchSlug, subjectData?.subjectId)
@@ -21,6 +47,11 @@ const Notes = ({ subjectData }) => {
     link.click();
     document.body.removeChild(link);
   };
+
+
+
+
+
 
 
   // console.log(notesOfBatch)
@@ -46,7 +77,20 @@ const Notes = ({ subjectData }) => {
                     <div className="pdf_right">
                       {/* <img src={resItem.downloadIcon} alt="icon" /> */}
                       <img src={downloadIcon} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
-                      {/* <PDFViewer pdfUrl={resItem?.file?.fileLoc} /> */}
+                      <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={handleOpen}><RemoveRedEyeIcon sx={{ color: '#b142f5' }} /></span>
+                      <div>
+
+
+                        <div style={{ ...style, display: open ? 'block' : 'none' }}>
+
+                          <Box sx={style}>
+                            <span className="cross-icon" onClick={handleClose}><CloseIcon /></span>
+                            <PdfPreview pdfUrl={resItem?.file?.fileLoc} />
+                          </Box>
+
+                        </div>
+                      </div>
+
                       {/* <button>
                         <downloadIcon />
                         <a href={resItem?.file?.fileLoc} download="My_File.pdf"> </a>
@@ -60,8 +104,8 @@ const Notes = ({ subjectData }) => {
               </div>
             ))}
           </div>
-        </Wrapper>
-      </div>
+        </Wrapper >
+      </div >
     </>
   );
 };

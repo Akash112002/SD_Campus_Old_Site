@@ -148,7 +148,7 @@ const LiveLecture = () => {
                       >
                         <span className="video_tag">Recorded</span>
                         {/* <iframe src="https://www.youtube.com/watch?v=DeT65f9vXyY" /> */}
-                        <ReactPlayer
+                        {/* <ReactPlayer
 
                           // url={lectureDetails?.link}
                           url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
@@ -160,8 +160,8 @@ const LiveLecture = () => {
                           light={true}
                           playing={true}
                           config={{ youtube: { playerVars: { disablekb: 1 } } }}
-                        />
-                        {/* <CustomVideoPlayer /> */}
+                        /> */}
+                        <CustomVideoPlayer videoId='-mgGnx1p3b8' />
 
                       </div>
                     }
@@ -183,14 +183,14 @@ const LiveLecture = () => {
                     {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
                       <div>
                         <span className="video_tag">Recorded</span>
-                        <ReactPlayer
+                        {/* <ReactPlayer
                           url={lectureDetails?.link}
                           width="98%"
                           height="100%"
                           controls
                           className="custom-player"
-                        />
-                        {/* <CustomVideoPlayer /> */}
+                        /> */}
+                        <CustomVideoPlayer videoId='-mgGnx1p3b8' />
                       </div>
                     }
 
