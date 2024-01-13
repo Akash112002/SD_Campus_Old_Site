@@ -48,13 +48,14 @@ import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
 import TagManager from "react-gtm-module";
-import { pdfjs } from "react-pdf";
-import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
+import { PdfPreview } from "./PDFViewer";
+// import { pdfjs } from "react-pdf";
+// import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
 import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 
-pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+// pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 // pdfjs.GlobalWorkerOptions.workerSrc = new URL(
 //   "pdfjs-dist/build/pdf.worker.min.js",
@@ -82,6 +83,7 @@ const App = () => {
       {/* </Box> */}
       <div style={{ width: "100%" }}>
         <Routes>
+          <Route exact path="/pdfShow" element={<PdfPreview />} />
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />

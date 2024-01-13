@@ -1,29 +1,31 @@
 /* CustomVideoPlayer.css */
-.custom-video-player-container {
+.custom-video-player {
     position: relative;
+    width: 100%;
 }
 
-.custom-controls-container {
+.video {
+    width: 100%;
+}
+
+.controls {
     position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
     display: flex;
-    align-items: center;
-    background-color: rgba(0, 0, 0, 0.7);
-    padding: 10px;
-    border-radius: 5px;
+    justify-content: space-between;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px;
 }
 
-.custom-controls-container button {
-    margin-right: 10px;
-    background-color: #3498db;
+button {
+    background-color: transparent;
     color: #fff;
     border: none;
-    padding: 5px 10px;
     cursor: pointer;
 }
 
-.custom-controls-container input {
-    margin-right: 10px;
+input {
+    width: 100px;
+    margin: 0 8px;
 }

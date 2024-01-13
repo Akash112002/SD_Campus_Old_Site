@@ -135,6 +135,7 @@ const Navbar = () => {
                   {item.title == "Store" && "Search" ? (
                     <>
                       <li
+                        key={index}
                         style={{
                           display: "flex",
                           alignItems: "center",
@@ -152,6 +153,7 @@ const Navbar = () => {
 
                       {isMenuOpen && (
                         <div
+                          key={index}
                           className="dropdown_menus"
                           onMouseLeave={handleLeave}
                         >

@@ -13,13 +13,13 @@ const DropdownOption = ({
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
-  // console.log("categoryList", category);
+
   const navigate = useNavigate();
   return (
     <>
       <div className="dropdown">
         <button onClick={toggleDropdown} className="dropdown-button">
-          {selectedCategory != "" ? selectedCategory : "Explore Courses"}{" "}
+          {(selectedCategory != "" && selectedCategory !== 'All') ? selectedCategory : "Explore Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
         </button>
         {isOpen && (
