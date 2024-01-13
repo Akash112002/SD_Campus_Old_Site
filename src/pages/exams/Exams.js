@@ -13,6 +13,7 @@ import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import BookCounselling from "../../components/Book_Counseling/BookCounseling";
 import Navbar from "../../components/Navbar/Navbar";
 
+
 const Exams = () => {
   const {
     getBlogs,
@@ -39,7 +40,7 @@ const Exams = () => {
   return (
     <>
       <Navbar />
-
+      
       {loading ? (
         <div
           style={{

@@ -27,7 +27,7 @@ const OTP = () => {
     let newArr = [...otp];
     newArr[index] = value;
     setOtp(newArr);
-    console.log(value)
+    //console.log(value)
     if (value && index < 6 - 1) {
       otpBoxReference.current[index + 1].focus()
     }

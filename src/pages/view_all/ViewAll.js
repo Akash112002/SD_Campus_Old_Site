@@ -12,15 +12,16 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 const ViewAll = () => {
-  const { loading, getCourses, courses, testSeries, getAllTestSeries } = useContext(CoursesData);
-  const location = useLocation()
-  const navigate = useNavigate()
+  const { loading, getCourses, courses, testSeries, getAllTestSeries } =
+    useContext(CoursesData);
+  const location = useLocation();
+  const navigate = useNavigate();
   // console.log(location)
-  const { slug } = useParams()
+  const { slug } = useParams();
   useEffect(() => {
     getCourses(slug);
-    getAllTestSeries(slug)
-  }, [])
+    getAllTestSeries(slug);
+  }, []);
   return (
     <>
       <Navbar />
@@ -34,7 +35,7 @@ const ViewAll = () => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div className="railway_wrapper">
@@ -46,12 +47,35 @@ const ViewAll = () => {
           <Wrapper>
             <div className="category_upper_part">
               <p>
-                <span onClick={() => { navigate('/') }}  >Home  </span>{">"}<span style={{ cursor: 'pointer', textTransform: 'capitalize' }} onClick={() => navigate(`/${location?.state?.slug}`, {
-                  state: {
-                    name: location?.state?.name
+                <span
+                  onClick={() => {
+                    navigate("/");
+                  }}
+                >
+                  Home{" "}
+                </span>
+                {">"}{" "}
+                <span
+                  style={{ cursor: "pointer", textTransform: "capitalize" }}
+                  onClick={() =>
+                    navigate(`/${location?.state?.slug}`, {
+                      state: {
+                        name: location?.state?.name,
+                      },
+                    })
                   }
-                })}>{courses?.data?.length !== 0 ? courses?.data[0]?.category?.title : slug}</span> {" >"}{" "}
-                <span className="primary_color" >New {location?.state?.from == 'test' ? "Test Series" : 'Courses'}  for You</span>
+                >
+                  {courses?.data?.length !== 0
+                    ? courses?.data[0]?.category?.title
+                    : slug}
+                </span>
+                {"  "}
+                {">"}{" "}
+                <span className="primary_color">
+                  New{" "}
+                  {location?.state?.from == "test" ? "Test Series" : "Courses"}{" "}
+                  for You
+                </span>
               </p>
 
               {/* <div className="search_sort">
@@ -73,7 +97,12 @@ const ViewAll = () => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={location?.state?.from == 'test' ? testSeries?.data : courses?.data} slug={slug} />
+                <Course_Exam_Box
+                  courses={
+                    location?.state?.from == "test" ? testSeries : courses
+                  }
+                  slug={slug}
+                />
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}

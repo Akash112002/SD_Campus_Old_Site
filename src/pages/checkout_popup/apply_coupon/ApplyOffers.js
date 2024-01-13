@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 // import { padding } from "@mui/system";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
-  console.log('line6', course)
+  // console.log('line6', course)
 
   const [couponReset, setCouponReset] = useState(true);
   const {

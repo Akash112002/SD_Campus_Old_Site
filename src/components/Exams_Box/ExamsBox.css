@@ -35,7 +35,8 @@
   -o-transition: transform 0.2s ease-in-out;
 }
 
-.exam_box_img {}
+.exam_box_img {
+}
 
 .exams_box_item:hover {
   transform: scale(1.03);
@@ -45,12 +46,12 @@
   -o-transform: scale(1.03);
 }
 
-.exams_box_item>img {
+.exams_box_item > img {
   width: 100%;
   height: 50%;
 }
 
-.exams_box_item>h2 {
+.exams_box_item > h2 {
   font-size: 1rem;
   font-weight: 600;
   margin-top: 1rem;
@@ -112,9 +113,16 @@
     justify-content: center;
     align-items: center;
     gap: 1.5rem 1rem;
+    margin-right: 1rem;
   }
 
   .exams_box_item {
     width: 17rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .exams_box_container {
+    margin-left: -0.8rem;
   }
 }

@@ -157,9 +157,9 @@ const Navbar = () => {
                         >
                           {categoryBlogs?.map((item, index) => {
                             return (
-                              <div className="menu-items">
-                                <p>{item.title}</p>
-                                {item.data.map((item2, index2) => {
+                              <div className="menu-items" key={index}>
+                                <p><strong>{item.title}</strong></p>
+                                {item?.data?.map((item2, index2) => {
                                   return (
                                     <div
                                       key={index2}
@@ -183,7 +183,7 @@ const Navbar = () => {
                           })}
                         </div>
                       )}
-                      <li key={index} className="mobile_li">
+                      <li className="mobile_li">
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
@@ -213,30 +213,12 @@ const Navbar = () => {
               ))}
             </ul>
           </div>
-          {/* 
-          <div className="menu_section">
-            <ul className={menuOpen ? "open" : ""}>
-              {menuOptions.map((item, index) => (
-                <>
-                  <li key={index}>
-                    <div>{item?.icon ? item.icon : null}</div>
-                    <NavLink className="title" to={item.path}>
-                      {item.title}
-                    </NavLink>
-                  </li>
-                </>
-              ))}
-            </ul>
-          </div> */}
-
           <NavLink
             to={
               token
                 ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
-            // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
           >
             <div className="nav_store">
@@ -305,20 +287,23 @@ const Navbar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2, fontWeight: "500" }}>
-                {name ? name?.split(" ")[0] : "Me"}
-              </Typography>
-              <Typography sx={{ p: 2, fontWeight: "500" }}>
-                My Profile
-              </Typography>
-              <Typography sx={{ p: 2, fontWeight: "500" }} onClick={() => navigate('/my-courses')}>
-                My Courses
-              </Typography>
               {isLoggedIn !== null && (
-                <div className="login_signup" onClick={() => handleLogout()}>
-                  <p style={{ color: "#fff" }}>Logout</p>
-                </div>
+                <>
+                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    {name ? name.split(" ")[0] : "Me"}
+                  </Typography>
+                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    My Profile
+                  </Typography>
+                  <Typography sx={{ p: 2, fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
+                    My Courses
+                  </Typography>
+                  <div className="login_signup" onClick={handleLogout}>
+                    <p style={{ color: "#fff" }}>Logout</p>
+                  </div>
+                </>
               )}
+
             </Popover>
           </div>
         </div>

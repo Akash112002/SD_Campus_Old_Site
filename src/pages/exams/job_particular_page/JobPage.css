@@ -121,4 +121,14 @@
     width: 13rem;
     margin-top: -5px;
   }
+
+  .jobpage_left {
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .jobpage_left {
+    margin-left: -0.1rem;
+  }
 }

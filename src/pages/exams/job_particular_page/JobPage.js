@@ -72,7 +72,7 @@ const JobPage = () => {
         <p style={{ border: "1px solid #efefef" }}></p>
         <Wrapper>
           <div className="jobpage_lower_container">
-            <div className="jobpage_left">
+            <div className="jobpage_left" >
               {/* <Latest_Articles blog={particularCategoryBlogs} /> */}
               <ExamsBox
                 title={

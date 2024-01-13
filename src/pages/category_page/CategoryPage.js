@@ -134,8 +134,8 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  console.log('FREE-COURSES', freeCoursesData)
-  console.log('COURSES', courses)
+  // console.log('FREE-COURSES', freeCoursesData)
+  // console.log('COURSES', courses)
   return (
     <>
       <Navbar />
@@ -149,7 +149,7 @@ const CategoryPage = ({ title }) => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div className="railway_wrapper">
@@ -186,10 +186,17 @@ const CategoryPage = ({ title }) => {
                   Home
                 </span>{" "}
                 {">"}{" "}
-                <span className="primary_color" style={{ textTransform: 'capitalize' }}>{courses?.data?.length !== 0 ? courses?.data[0]?.category?.title : slug}</span>
+                <span
+                  className="primary_color"
+                  style={{ textTransform: "capitalize" }}
+                >
+                  {courses?.data?.length !== 0
+                    ? courses?.data[0]?.category?.title
+                    : slug}
+                </span>
               </p>
 
-              <div className="search_sort" onClick={() => console.log('hello')}>
+              <div className="search_sort" onClick={() => console.log('')}>
                 {/* <Typography>Filter</Typography> */}
                 < Select
                   sx={{ height: '25px', width: '100px' }}
@@ -211,21 +218,23 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                {courses?.data?.length > 0 && <div
-                  to="./view-all"
-                  onClick={() => {
-                    navigate("./view-all", {
-                      state: {
-                        data: courses,
-                        slug: slug,
-                        name: location?.state?.name,
-                        from: "course",
-                      },
-                    });
-                  }}
-                >
-                  <p>View All</p>
-                </div>}
+                {courses?.data?.length > 0 && (
+                  <div
+                    to="./view-all"
+                    onClick={() => {
+                      navigate("./view-all", {
+                        state: {
+                          data: courses,
+                          slug: slug,
+                          name: location?.state?.name,
+                          from: "course",
+                        },
+                      });
+                    }}
+                  >
+                    <p>View All</p>
+                  </div>
+                )}
               </div>
 
               {/* <div className="courses_and_materials">
