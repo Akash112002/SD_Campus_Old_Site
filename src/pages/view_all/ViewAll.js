@@ -1,27 +1,48 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./ViewAll.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Footer from "../../components/Footer/Footer";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "../courses/asked_Ques/Faq";
-import { CircularProgress, Stack } from "@mui/material";
+import { CircularProgress, MenuItem, Select, Stack } from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 const ViewAll = () => {
-  const { loading, getCourses, courses, testSeries, getAllTestSeries } =
+  const { loading, getCourses, courses, testSeries, getAllTestSeries, getFreeCourses,
+    getPaidCourses,
+    paidCoursesData,
+    freeCoursesData } =
     useContext(CoursesData);
   const location = useLocation();
   const navigate = useNavigate();
-  // console.log(location)
+
   const { slug } = useParams();
   useEffect(() => {
     getCourses(slug);
     getAllTestSeries(slug);
   }, []);
+  const [filter, setFilter] = useState("all");
+  const limit = 8
+  const handleTypeChange = (type) => {
+    if (type == 'free') {
+      setFilter('free')
+
+      getFreeCourses(slug, limit)
+    }
+    if (type == 'paid') {
+      setFilter('paid')
+      getPaidCourses(slug, limit)
+    }
+    if (type == 'all') {
+      setFilter('all')
+      getCourses(slug, limit)
+    }
+  }
+
   return (
     <>
       <Navbar />
@@ -78,13 +99,20 @@ const ViewAll = () => {
                 </span>
               </p>
 
-              {/* <div className="search_sort">
-                <select id="sort">
-                  <option value="">All</option>
-                  <option value="freecourses">Free Courses</option>
-                  <option value="paidcourses">Paid Courses</option>
-                </select>
-              </div> */}
+              <div className="search_sort" >
+                {/* <Typography>Filter</Typography> */}
+                < Select
+                  sx={{ height: '25px', width: '100px' }}
+
+                  value={filter}
+                >
+                  <MenuItem value="all" onClick={() => handleTypeChange('all')}>All</MenuItem>
+                  <MenuItem value="free" onClick={() => {
+                    handleTypeChange('free')
+                  }}>Free Courses</MenuItem>
+                  <MenuItem value="paid" onClick={() => handleTypeChange('paid')}>Paid Courses</MenuItem>
+                </Select>
+              </div>
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
@@ -97,12 +125,14 @@ const ViewAll = () => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box
+                {/* <Course_Exam_Box
                   courses={
-                    location?.state?.from == "test" ? testSeries : courses
+                    location?.state?.from == "test" ? testSeries : courses?.data
                   }
                   slug={slug}
-                />
+                /> */}
+                <Course_Exam_Box courses={filter == 'all' ? courses?.data : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
+
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}

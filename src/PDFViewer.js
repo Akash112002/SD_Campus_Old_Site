@@ -17,7 +17,7 @@ export const PdfPreview = ({ pdfUrl, setOpen, open }) => {
         <div className="App">
 
 
-            <PdfComp pdfUrl={pdf} />
+            <PdfComp pdfUrl={pdfUrl} />
         </div>
     );
 }

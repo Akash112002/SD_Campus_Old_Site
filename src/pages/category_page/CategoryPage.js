@@ -97,25 +97,25 @@ const CategoryPage = ({ title }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    getCourses(slug);
+    getCourses(slug, 8);
     getAllTestSeries(slug);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [slug]);
-
+  const limit = 8
   const handleTypeChange = (type) => {
     if (type == 'free') {
       setFilter('free')
-      console.log('camee')
-      getFreeCourses(slug)
+
+      getFreeCourses(slug, limit)
     }
     if (type == 'paid') {
       setFilter('paid')
-      getPaidCourses(slug)
+      getPaidCourses(slug, limit)
     }
     if (type == 'all') {
       setFilter('all')
-      getCourses(slug)
+      getCourses(slug, limit)
     }
   }
   // console.log("YT", youtube)
@@ -134,8 +134,7 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  // console.log('FREE-COURSES', freeCoursesData)
-  // console.log('COURSES', courses)
+
   return (
     <>
       <Navbar />
@@ -196,7 +195,7 @@ const CategoryPage = ({ title }) => {
                 </span>
               </p>
 
-              <div className="search_sort" onClick={() => console.log('')}>
+              <div className="search_sort" >
                 {/* <Typography>Filter</Typography> */}
                 < Select
                   sx={{ height: '25px', width: '100px' }}

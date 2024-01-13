@@ -80,7 +80,7 @@ export const CoursesDataContext = ({ children }) => {
 
     const getCourses = async (stream, limit) => {
         if (!stream) stream = ''
-        if (!limit) limit = 8
+        if (!limit) limit = 100
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -1405,20 +1405,20 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getPaidCourses = async (stream) => {
+    const getPaidCourses = async (stream, limit) => {
         // setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
             headers: {
                 "content-type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
             },
         };
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}&limit=${limit}`,
                 config
             )
             .then((res) => {
@@ -1431,20 +1431,20 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
-    const getFreeCourses = async (stream) => {
+    const getFreeCourses = async (stream, limit) => {
         // setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
             headers: {
                 "content-type": "application/json",
-                Authorization: `Bearer ${authToken}`,
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
             },
         };
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}&limit=${limit}`,
                 config
             )
             .then((res) => {
