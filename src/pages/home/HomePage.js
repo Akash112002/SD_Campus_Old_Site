@@ -18,6 +18,7 @@ import India_TopEducators from "../course_details/india_top_educators/India_TopE
 import { Toaster } from "react-hot-toast";
 import Cookie from "../../components/Cookies/Cookie";
 import NameModal from "../../components/NameModal/NameModal";
+import StreamUpdate from "../../components/StreamModal/StreamUpdate";
 
 // import { CoursesData } from "../../context/courses/Courses";
 
@@ -38,14 +39,21 @@ const HomePage = () => {
 
   const details = JSON.parse(localStorage.getItem("details"))
   const isNameAdded = details?.name
+  const isStreamAdded = details?.stream
 
   const [updateName, setUpdateName] = useState(false)
+  const [updateStream, setUpdateStream] = useState(false)
   useEffect(() => {
     setTimeout(() => {
       if (isNameAdded == '' || isNameAdded == 'Name') {
         setUpdateName(true)
       }
     }, 3000)
+    setTimeout(() => {
+      if (isStreamAdded?.length == 0) {
+        setUpdateStream(true)
+      }
+    }, 6000)
 
   }, [])
   useEffect(() => {
@@ -60,6 +68,7 @@ const HomePage = () => {
     <>
       <Navbar />
       <Toaster />
+      <StreamUpdate updateStream={updateStream} setUpdateStream={setUpdateStream} />
       <NameModal updateName={updateName} setUpdateName={setUpdateName} />
       <section className="hero_section">
         <Banner banner={banner?.data} />
