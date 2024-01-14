@@ -79,7 +79,7 @@ export const CoursesDataContext = ({ children }) => {
 
 
     const getCourses = async (stream, limit) => {
-        if (!stream) stream = ''
+        if (!stream) stream = 'All'
         if (!limit) limit = 100
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -863,13 +863,13 @@ export const CoursesDataContext = ({ children }) => {
         var utm_medium = Cookies.get('utm_medium');
         var utm_source = Cookies.get('utm_source');
         if (utm_campaign == '') {
-            utm_campaign = 'shareapp'
+            utm_campaign = 'direct_search'
         }
         if (utm_medium == '') {
-            utm_medium = 'refer'
+            utm_medium = 'direct_search'
         }
         if (utm_source == '') {
-            utm_source = 'campuswebsite'
+            utm_source = 'sdcampuswebsite'
         }
         const token = localStorage.getItem("token");
         const authToken = token;

@@ -117,7 +117,7 @@ const StreamUpdate = ({ updateStream, setUpdateStream }) => {
                         </div> */}
 
                         <div className="select_stream">
-                            <h2>Update Your Stream Now</h2>
+                            <h2>Select Your Exams Category</h2>
                             <div className="stream_container">
                                 {category?.data?.map((item, index) => (
                                     <div
