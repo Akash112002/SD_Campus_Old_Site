@@ -1,6 +1,11 @@
 # https://www.robotstxt.org/robotstxt.html
+
 User-agent: *
-Disallow: /*
-Allow: /$
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
 
 Sitemap: https://www.sdcampus.com/sitemap.xml

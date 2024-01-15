@@ -80,7 +80,7 @@ export const CoursesDataContext = ({ children }) => {
 
     const getCourses = async (stream, limit) => {
         if (!stream) stream = 'All'
-        if (!limit) limit = 100
+        if (!limit) limit = 30
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {

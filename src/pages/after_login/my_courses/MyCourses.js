@@ -134,7 +134,7 @@ const MyCourses = () => {
                     <button>Let's Study</button>
                   </div>
                 </div>
-              )) : <NotFound title={"New Courses"} />}
+              )) : <NotFound title={"Course"} />}
             </div>
           </div>
           <div className="recommended_courses">
