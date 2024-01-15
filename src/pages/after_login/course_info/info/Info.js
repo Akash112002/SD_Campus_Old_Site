@@ -37,7 +37,7 @@ const Info = ({ data }) => {
           ></p>
 
           <div className="info_lower">
-            <img src={data?.banner} alt="poster" />
+            {/* <img src={data?.banner} alt="poster" /> */}
 
             <div className="info_description">
               <p>Start Date : {data?.startingDate}</p>

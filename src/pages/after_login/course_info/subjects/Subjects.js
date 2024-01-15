@@ -6,7 +6,7 @@ import hindi from "../../../../assets/subjects/hindi.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-const Subjects = ({ batchId,batchSlug, data }) => {
+const Subjects = ({ batchId, batchSlug, data }) => {
   const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
   useEffect(() => {
     getSubjectOfBatch(batchSlug)
@@ -73,7 +73,7 @@ const Subjects = ({ batchId,batchSlug, data }) => {
   return (
     <>
       <div className="subject_wrapper">
-        <h2>Select your subjects & Start learning </h2>
+        <h2>Choose your favourite subject & start learning </h2>
         <p
           style={{
             border: "1px solid #efefef",
@@ -88,8 +88,8 @@ const Subjects = ({ batchId,batchSlug, data }) => {
               navigate('/subject-details', {
                 state: {
                   batchId: batchId,
-                  batchSlug : batchSlug,
-                   subjectId: item?.id,
+                  batchSlug: batchSlug,
+                  subjectId: item?.id,
                   batchName: data?.batchName,
                   subjectName: item?.title
                 }

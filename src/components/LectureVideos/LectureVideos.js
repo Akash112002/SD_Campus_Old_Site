@@ -36,8 +36,8 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
 
               <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
                 <div className="yt_box" key={index}>
-                  <img src={ytposter} alt="ytPoster" />
-
+                  {/* <img src={ytposter} alt="ytPoster" /> */}
+                  <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
                   <div className="yt_description">
                     <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
 
@@ -67,7 +67,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
                       By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
                     </p> */}
                   </div>
-                  <img src={playbtn} alt="playbtn" className="yt_play_btn" />
+
                 </div>
               </NavLink>
             )

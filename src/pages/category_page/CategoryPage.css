@@ -112,7 +112,9 @@
 }
 
 .yt_box>img {
-  width: 100%;
+  width: 100px;
+  height: 100px;
+  /* align-items: center; */
 }
 
 .yt_description {
