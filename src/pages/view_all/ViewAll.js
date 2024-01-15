@@ -10,9 +10,12 @@ import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import Banner from "../home/banner/Banner";
 
 const ViewAll = () => {
   const { loading, getCourses, courses, testSeries, getAllTestSeries, getFreeCourses,
+    getBanner,
+    banner,
     getPaidCourses,
     paidCoursesData,
     freeCoursesData } =
@@ -24,6 +27,10 @@ const ViewAll = () => {
   useEffect(() => {
     getCourses(slug);
     getAllTestSeries(slug);
+    setTimeout(() => {
+      getBanner(courses?.data ? courses?.data[0]?.category?.id : '')
+    }, 2000)
+    // getBannner()
   }, []);
   const [filter, setFilter] = useState("all");
   const limit = 8
@@ -43,6 +50,7 @@ const ViewAll = () => {
     }
   }
 
+
   return (
     <>
       <Navbar />
@@ -60,11 +68,13 @@ const ViewAll = () => {
         </div>
       ) : (
         <div className="railway_wrapper">
-          <div className="category_banner">
+          {/* <div className="category_banner">
             {" "}
             <img src={poster1} alt="banner" />
-          </div>
-
+          </div> */}
+          <section className="hero_section">
+            <Banner banner={banner?.data} />
+          </section>
           <Wrapper>
             <div className="category_upper_part">
               <p>

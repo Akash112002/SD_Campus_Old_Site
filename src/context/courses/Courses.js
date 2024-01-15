@@ -79,7 +79,7 @@ export const CoursesDataContext = ({ children }) => {
 
 
     const getCourses = async (stream, limit) => {
-        if (!stream) stream = ''
+        if (!stream) stream = 'All'
         if (!limit) limit = 100
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -859,9 +859,18 @@ export const CoursesDataContext = ({ children }) => {
     const signup = (details, from, ref) => {
         const previousPageBase = previousPageURL?.split('?')[0]
 
-        const utm_campaign = Cookies.get('utm_campaign');
-        const utm_medium = Cookies.get('utm_medium');
-        const utm_source = Cookies.get('utm_source');
+        var utm_campaign = Cookies.get('utm_campaign');
+        var utm_medium = Cookies.get('utm_medium');
+        var utm_source = Cookies.get('utm_source');
+        if (utm_campaign == '') {
+            utm_campaign = 'direct_search'
+        }
+        if (utm_medium == '') {
+            utm_medium = 'direct_search'
+        }
+        if (utm_source == '') {
+            utm_source = 'sdcampuswebsite'
+        }
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -1080,6 +1089,7 @@ export const CoursesDataContext = ({ children }) => {
             .then((res) => {
                 if (res?.data?.status) {
                     toast.success(res?.data?.msg)
+                    localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     // localStorage.setItem('token', res?.data?.data?.token)
                     // localStorage.setItem('isLoggedIn', true)
                     // localStorage.removeItem('isOtpAccess')
@@ -1120,6 +1130,7 @@ export const CoursesDataContext = ({ children }) => {
             .then((res) => {
                 if (res?.data?.status) {
                     toast.success(res?.data?.msg)
+                    localStorage.setItem('details', JSON.stringify(res?.data?.data))
                     // localStorage.setItem('token', res?.data?.data?.token)
                     // localStorage.setItem('isLoggedIn', true)
                     // localStorage.removeItem('isOtpAccess')

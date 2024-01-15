@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Stream.css";
 import police from "../../../assets/login/police.png";
 import civil from "../../../assets/login/civil.png";
@@ -40,11 +40,14 @@ const Stream = () => {
       img: railway,
     },
   ];
-  const { updateUserStream, updateUserlanguage } = useContext(CoursesData);
+  const { updateUserStream, updateUserlanguage, getAllCategory, category } = useContext(CoursesData);
   const [language, setLanguage] = useState("");
   const [streamList, setStreamList] = useState([]);
+
+  useEffect(() => { getAllCategory() }, [])
+
   const handleStreammList = (data) => {
-    setStreamList(data?.title);
+    setStreamList(data?.name);
     // if (streamList?.includes(data?.title)) {
     //   let newArr = streamList?.filter((item) => item !== data?.title);
     //   setStreamList(newArr);
@@ -57,7 +60,7 @@ const Stream = () => {
     updateUserStream(streamList, refer);
     updateUserlanguage(language, refer);
   };
-  // console.log('STREAM', streamList)
+  console.log('STREAM', category)
   return (
     <>
       <div className="stream_wrapper">
@@ -78,17 +81,17 @@ const Stream = () => {
         <div className="select_stream">
           <h2>Select your stream</h2>
           <div className="stream_container">
-            {stream?.map((item, index) => (
+            {category?.data?.map((item, index) => (
               <div
                 className="stream_box"
                 key={index}
-                style={{ border: item?.title == streamList ? '2px solid black' : '' }}
+                style={{ border: item?.name == streamList ? '2px solid black' : '' }}
                 onClick={() => {
                   handleStreammList(item);
                 }}
               >
-                <img src={item.img} alt="" />
-                <p>{item.title}</p>
+                <img src={item?.banner} alt="" />
+                <p>{item?.name}</p>
               </div>
             ))}
           </div>
