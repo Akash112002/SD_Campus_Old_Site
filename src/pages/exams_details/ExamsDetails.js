@@ -1,6 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./ExamsDetails.css";
-import NavBar from "../exams/navbar/NavBar";
+// import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import examDetailImg from "../../assets/exmas/article1.png";
@@ -8,36 +8,32 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
-import DOMPurify from 'dompurify';
+import DOMPurify from "dompurify";
 import { Helmet } from "react-helmet-async";
+import Navbar from "../../components/Navbar/Navbar";
 const ExamsDetails = () => {
   const location = useLocation();
 
-  const {
-    getBlogById,
-    blogById,
-    getLatestBlogs,
-    latestBlogs,
-    loading,
-  } = useContext(CoursesData);
+  const { getBlogById, blogById, getLatestBlogs, latestBlogs, loading } =
+    useContext(CoursesData);
   // console.log(location)
-  const { slug } = useParams()
+  const { slug } = useParams();
   useEffect(() => {
     getBlogById(slug);
-    getLatestBlogs()
+    getLatestBlogs();
   }, [slug]);
   const navigate = useNavigate();
   // console.log(blogById);
   let sanitizedHTML = DOMPurify.sanitize(blogById?.desc);
-  sanitizedHTML = sanitizedHTML.replace(/<h3>\s*&nbsp;\s*<\/h3>/gi, '');
-  sanitizedHTML = sanitizedHTML.replace(/<h4>\s*&nbsp;\s*<\/h4>/gi, '');
-  sanitizedHTML = sanitizedHTML.replace(/<p>\s*&nbsp;\s*<\/p>/gi, '');
-  sanitizedHTML = sanitizedHTML.replace(/<h2>\s*<br>\s*<\/h2>/gi, '');
-  sanitizedHTML = sanitizedHTML.replace(/<p>\s*<br>\s*<\/p>/gi, '');
+  sanitizedHTML = sanitizedHTML.replace(/<h3>\s*&nbsp;\s*<\/h3>/gi, "");
+  sanitizedHTML = sanitizedHTML.replace(/<h4>\s*&nbsp;\s*<\/h4>/gi, "");
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*&nbsp;\s*<\/p>/gi, "");
+  sanitizedHTML = sanitizedHTML.replace(/<h2>\s*<br>\s*<\/h2>/gi, "");
+  sanitizedHTML = sanitizedHTML.replace(/<p>\s*<br>\s*<\/p>/gi, "");
 
   return (
     <>
-      <NavBar />
+      <Navbar />
       {/* <Helmet>
 
       </Helmet> */}
@@ -66,18 +62,17 @@ const ExamsDetails = () => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary"/>
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div className="exam_details_wrapper">
           <Wrapper>
-            <p
-              style={{ fontWeight: "500", cursor: "pointer" }}
-
-            >
-              <span onClick={() => {
-                navigate("/");
-              }}>
+            <p style={{ fontWeight: "500", cursor: "pointer" }}>
+              <span
+                onClick={() => {
+                  navigate("/");
+                }}
+              >
                 Home {">"}{" "}
               </span>
               <span
@@ -96,15 +91,17 @@ const ExamsDetails = () => {
             <div className="exam_details_container">
               <div className="exam_details_header">
                 <div className="exam_details_left">
-                  <h1>
-                    {blogById?.title}
-                  </h1>
+                  <h1>{blogById?.title}</h1>
                   <img src={blogById?.featuredImage} alt="examdetailimg" />
                   <div className="exam-details-content">
+                    <div style={{ color: "gray" }}>
+                      {" "}
+                      {blogById?.excerptTitle}
+                    </div>
                     <div
-                      style={{ color: 'gray' }}
-                    > {blogById?.excerptTitle}</div>
-                    <div dangerouslySetInnerHTML={{ __html: sanitizedHTML }} className="html-text"></div>
+                      dangerouslySetInnerHTML={{ __html: sanitizedHTML }}
+                      className="html-text"
+                    ></div>
                   </div>
                 </div>
                 <div className="exam_details_right">

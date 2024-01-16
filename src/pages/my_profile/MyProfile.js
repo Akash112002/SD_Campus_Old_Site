@@ -45,52 +45,68 @@ const MyProfile = () => {
             </div>
             <div className="profile_lower">
               <div className="lower_profile_box">
-                <div className="lower_profile_left">
-                  <FaRegCircleUser className="profile_icon" />
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
+                >
+                  <div className="lower_profile_left">
+                    <FaRegCircleUser className="profile_icon" />
+                  </div>
+                  <div className="lower_profile_mid">
+                    <p>Personal Information</p>
+                    <p className="lower_descrip">
+                      Edit Phone, Email, Profile Name,Address
+                    </p>
+                  </div>
                 </div>
-                <div className="lower_profile_mid">
-                  <p>Personal Information</p>
-                  <p className="lower_descrip">
-                    Edit Phone, Email, Profile Name,Address
-                  </p>
-                </div>
+
                 <div className="lower_profile_right">
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
               <div className="lower_profile_box">
-                {" "}
-                <div className="lower_profile_left">
-                  <MdAutoStories className="profile_icon" />
-                </div>
-                <div className="lower_profile_mid">
-                  <p>Courses</p>
-                  <p className="lower_descrip">See your enrolled courses</p>
-                </div>
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
+                >
+                  {" "}
+                  <div className="lower_profile_left">
+                    <MdAutoStories className="profile_icon" />
+                  </div>
+                  <div className="lower_profile_mid">
+                    <p>Courses</p>
+                    <p className="lower_descrip">See your enrolled courses</p>
+                  </div>
+                </div>{" "}
                 <div className="lower_profile_right">
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
               <div className="lower_profile_box">
-                {" "}
-                <div className="lower_profile_left">
-                  <MdOutlineCardTravel className="profile_icon" />
-                </div>
-                <div className="lower_profile_mid">
-                  <p>My Purchase</p>
-                  <p className="lower_descrip">See your purchases courses</p>
-                </div>
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
+                >
+                  {" "}
+                  <div className="lower_profile_left">
+                    <MdOutlineCardTravel className="profile_icon" />
+                  </div>
+                  <div className="lower_profile_mid">
+                    <p>My Purchase</p>
+                    <p className="lower_descrip">See your purchases courses</p>
+                  </div>
+                </div>{" "}
                 <div className="lower_profile_right">
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
               <div className="lower_profile_box">
-                {" "}
-                <div className="lower_profile_left">
-                  <MdLogout className="profile_icon" />
-                </div>
-                <div className="lower_profile_mid">
-                  <p>Logout</p>
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "1rem" }}
+                >
+                  <div className="lower_profile_left">
+                    <MdLogout className="profile_icon" />
+                  </div>
+                  <div className="lower_profile_mid">
+                    <p>Logout</p>
+                  </div>{" "}
                 </div>
                 <div></div>
               </div>

@@ -134,24 +134,27 @@ const Navbar = () => {
                 <>
                   {item.title == "Store" && "Search" ? (
                     <>
-                      <li
-                        key={index}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          marginLeft: "10px",
-                          cursor: "pointer",
-                          color: "var(--secondaryColor)",
-                          fontWeight: "600",
-                        }}
-                        className="hover_menu li_exams mobile_li"
-                        onClick={handleExamClick}
-                        onMouseEnter={handleHover}
-                      >
-                        Exams <MdOutlineArrowDropDown />
-                      </li>
+                      <NavLink to="/exams">
+                        <li
+                          key={index}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            marginLeft: "10px",
+                            cursor: "pointer",
+                            fontWeight: "600",
+                            marginTop: "8px",
+                            color: "#000",
+                          }}
+                          className="hover_menu li_exams mobile_li"
+                          // onClick={handleExamClick}
+                          // onMouseEnter={handleHover}
+                        >
+                          Exams {/* <MdOutlineArrowDropDown /> */}
+                        </li>
+                      </NavLink>
 
-                      {isMenuOpen && (
+                      {/* {isMenuOpen && (
                         <div
                           key={index}
                           className="dropdown_menus"
@@ -160,7 +163,9 @@ const Navbar = () => {
                           {categoryBlogs?.map((item, index) => {
                             return (
                               <div className="menu-items" key={index}>
-                                <p><strong>{item.title}</strong></p>
+                                <p>
+                                  <strong>{item.title}</strong>
+                                </p>
                                 {item?.data?.map((item2, index2) => {
                                   return (
                                     <div
@@ -184,7 +189,8 @@ const Navbar = () => {
                             );
                           })}
                         </div>
-                      )}
+                      )} */}
+
                       <li className="mobile_li">
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
@@ -231,7 +237,10 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to={`/login?ref=${window.location.href}`}>
+              <NavLink
+                className="login_link"
+                to={`/login?ref=${window.location.href}`}
+              >
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
@@ -254,7 +263,7 @@ const Navbar = () => {
                   onClick={handleClick}
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "500" }}>
+                <p style={{ fontWeight: "600" }}>
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>
@@ -305,7 +314,6 @@ const Navbar = () => {
                   </div>
                 </>
               )}
-
             </Popover>
           </div>
         </div>
