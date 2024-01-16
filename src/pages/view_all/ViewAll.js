@@ -33,7 +33,7 @@ const ViewAll = () => {
     // getBannner()
   }, []);
   const [filter, setFilter] = useState("all");
-  const limit = 8
+  const limit = 100
   const handleTypeChange = (type) => {
     if (type == 'free') {
       setFilter('free')

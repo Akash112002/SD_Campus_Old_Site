@@ -58,17 +58,13 @@ const CourseDetails = () => {
 
               <div className="download_course_btn">
                 {/* <p>Course Planner</p> */}
-                {localStorage.getItem("isLoggedIn") ? (<button
-                  onClick={() =>
-                    window.open(`${fullContentVisible?.planner?.fileLoc}`, "_blank")
-                  }
-                >
-                  <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
-                  Download Course Planner
+                {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (<button >
+                  <a style={{ display: "contents" }} href={course?.data?.planner?.fileLoc}> <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
+                    Download Course Planner </a>
                 </button>) : (<button
                   onClick={
                     () =>
-                      window.open(`https://wa.me/7428394519`, "_blank")
+                      window.open(`https://wa.me/7428394519`)
                   }
                 >
                   <AiOutlineWhatsApp style={{ fontSize: "18px" }} />

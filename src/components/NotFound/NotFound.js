@@ -8,7 +8,7 @@ const NotFound = ({ title }) => {
     <>
       <div className="not_found_wrapper">
         <img src={notfoundimg} alt="notfound"></img>
-        <p className="notfound_text">Ohoo, No any {title} found!</p>
+        <p className="notfound_text">No {title} found!</p>
         <NavLink to="/">
           <button className="notfound_explore">Explore Now</button>
         </NavLink>

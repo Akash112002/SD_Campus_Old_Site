@@ -1,6 +1,6 @@
 {
   "name": "sdcampus-website",
-  "version": "1.2.8",
+  "version": "1.3.3",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -50,7 +50,7 @@
     "start": "react-scripts start",
     "prod": "npm run generate-meta-tag && npx env-cmd -f .env react-scripts start",
     "dev": "npm run generate-meta-tag && npx env-cmd -f .env.development react-scripts start",
-    "build": "react-scripts generate-meta-tag && react-scripts build",
+    "build": "GENERATE_SOURCEMAP=false react-scripts generate-meta-tag && GENERATE_SOURCEMAP=false react-scripts build",
     "generate-meta-tag": "node ./node_modules/react-cache-buster/dist/generate-meta-tag.js",
     "deploy": "aws s3 sync build/ s3://sdcampus.com",
     "deploy-prod": "npm run build && npm run deploy",

@@ -29,6 +29,7 @@ const style = {
 const FreeLive = ({ Id }) => {
   const [open, setOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
+  const [lectTitle, setlectTitle] = React.useState("")
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -63,7 +64,7 @@ const FreeLive = ({ Id }) => {
         <div style={style} className="video_player_box">
           <Container maxWidth="md">
             <div className="video_player_header">
-              <p>You Are Watching </p>
+              <p>{lectTitle ? lectTitle : "You Are Watching"} </p>
               <span onClick={handleClose}>
                 <CloseIcon />
               </span>
@@ -137,56 +138,35 @@ const FreeLive = ({ Id }) => {
                   </div>
                 </div>
                 <div className="live_class_buttons">
-                  {index === 0 ? (
-                    <button
-                      style={{
-                        color: "var(--primaryColor)",
-                        border: "1px solid var(--primaryColor)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "5px",
-                      }}
-                    >
-                      <FaUnlockKeyhole /> Lecture {index}
-                    </button>
-                  ) : (
-                    <button
-                      style={{
-                        color: "var(--primaryColor)",
-                        border: "1px solid var(--primaryColor)",
-                      }}
-                    >
-                      <FaLock /> Lecture {index}
-                    </button>
-                  )}
+                  <button
+                    style={{
+                      color: "var(--primaryColor)",
+                      border: "1px solid var(--primaryColor)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                    }}
+                  >
+                    <FaUnlockKeyhole /> Lecture {index}
+                  </button>
 
-                  {index === 0 ? (
-                    <button
-                      style={{
-                        color: "var(--primaryColor)",
-                        border: "1px solid var(--primaryColor)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "5px",
-                      }}
-                      onClick={() => {
-                        handleOpen();
-                        setDemoLink(item?.link);
-                      }}
-                    >
-                      <FaCirclePlay /> Watch Demo
-                    </button>
-                  ) : (
-                    <button
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        gap: "5px",
-                      }}
-                    >
-                      <IoNotifications /> Remind me
-                    </button>
-                  )}
+                  <button
+                    style={{
+                      color: "var(--primaryColor)",
+                      border: "1px solid var(--primaryColor)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                    }}
+                    onClick={() => {
+                      handleOpen();
+                      setlectTitle(item?.name);
+                      setDemoLink(item?.link);
+                    }}
+                  >
+                    <FaCirclePlay /> Watch Demo
+                  </button>
+
                 </div>
               </div>
             ))
