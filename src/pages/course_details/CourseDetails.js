@@ -15,6 +15,7 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
+import { Helmet } from "react-helmet-async";
 
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -39,6 +40,20 @@ const CourseDetails = () => {
   return (
     <>
       <Navbar />
+      <Helmet>
+        <title>{course?.data?.batchName}</title>
+        <meta name="description" content={course?.data?.batchName} />
+        <link rel="canonical" href={window.location.href} />
+        <meta property="og:title" content={course?.data?.batchName} />
+        <meta property="og:description" content={course?.data?.batchName} />
+        <meta property="og:image" content={course?.data?.banner} />
+        <meta property="og:url" content={window.location.href} />
+        <meta property="og:type" content="website" />
+        <meta name="twitter:title" content={course?.data?.batchName} />
+        <meta name="twitter:description" content={course?.data?.batchName} />
+        <meta name="twitter:image" content={course?.data?.banner} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </Helmet>
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_header">
