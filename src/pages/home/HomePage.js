@@ -21,6 +21,7 @@ import NameModal from "../../components/NameModal/NameModal";
 import StreamUpdate from "../../components/StreamModal/StreamUpdate";
 import Centers from "./campus_centers/Centers";
 import Result from "./results/Result";
+import YT_Player from "../../components/YT_Player/YT_Player";
 
 // import { CoursesData } from "../../context/courses/Courses";
 
@@ -150,6 +151,10 @@ const HomePage = () => {
           <LearningJunction />
         </Wrapper>
       </section> */}
+      <Wrapper>
+        {" "}
+        {/* <YT_Player /> */}
+      </Wrapper>
 
       <Cookie />
       <Footer />

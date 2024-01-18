@@ -5,7 +5,7 @@
   align-items: center;
   margin-top: 3rem;
   margin-bottom: 2rem;
-  padding: 2.5rem;
+  padding: 2rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -34,8 +34,9 @@
 }
 
 .center_benifits > p {
-  font-weight: 500;
+  font-weight: 600;
   color: var(--textGray);
+  width: 80%;
 }
 
 .center_benifit_container {
@@ -68,6 +69,12 @@
   .center_benifit_container {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   }
+
+  .visit_left > h1 {
+    font-size: 1.8rem;
+    text-align: center;
+    font-weight: 600;
+  }
 }
 
 @media (max-width: 550px) {
@@ -81,6 +88,10 @@
 
   .center_benifits > img {
     width: 2.2rem;
+  }
+
+  .visitcenter_container {
+    padding: 1.2rem;
   }
 }
 

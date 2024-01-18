@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./Result.css";
 import resultImg from "../../../assets/result.png";
 import "slick-carousel/slick/slick.css";
@@ -7,9 +7,12 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 
 const Result = () => {
+  const [selectedDiv, setSelectedDiv] = useState(null);
+
   const settings = {
     infinite: true,
     speed: 500,
+    autoplay: true,
     slidesToShow: 1,
     slidesToScroll: 1,
     prevArrow: <CustomPrevArrow />,
@@ -24,6 +27,10 @@ const Result = () => {
     "SSC GD",
   ];
 
+  const handleDivClick = (index) => {
+    setSelectedDiv(index);
+  };
+
   return (
     <>
       <div className="result_conatiner">
@@ -34,7 +41,14 @@ const Result = () => {
         <div className="category_conatiner">
           {result_category.map((item, index) => (
             <div key={index} className="category_item">
-              <p>{item}</p>
+              <p
+                className={`selectable-p ${
+                  selectedDiv === index ? "selected-p" : ""
+                }`}
+                onClick={() => handleDivClick(index)}
+              >
+                {item}
+              </p>
             </div>
           ))}
         </div>

@@ -48,6 +48,18 @@
   cursor: pointer;
   font-weight: 500;
 }
+
+.selectable-p {
+  padding: 10px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+.selected-p {
+  border: 1px solid var(--secondaryColor);
+  background: var(--secondaryColor);
+  color: #fff;
+}
 .result_right_arrow {
   right: -2%;
 }
@@ -70,5 +82,9 @@
 
   .category_conatiner {
     gap: 0.6rem;
+  }
+
+  .result_conatiner > h1 {
+    font-size: 1.4rem;
   }
 }
