@@ -1,6 +1,6 @@
 import React from "react";
 import "./VisitCenter.css";
-import visitCenter from "../../../../../assets/center.png";
+import visitCenter from "../../../../../assets/visitcenter.png";
 import visit1 from "../../../../../assets/visit1.png";
 import visit2 from "../../../../../assets/visit2.png";
 import visit3 from "../../../../../assets/visit3.png";

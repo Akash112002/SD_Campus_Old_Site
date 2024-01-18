@@ -121,3 +121,6 @@
     font-size: 1.2rem;
   }
 }
+
+@media (max-width: 400px) {
+}
