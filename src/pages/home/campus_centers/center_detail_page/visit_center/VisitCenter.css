@@ -1,0 +1,44 @@
+.visitcenter_container {
+  background: #fdffab;
+  display: flex;
+  justify-content: space-between !important;
+  align-items: center;
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+  padding: 2.5rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.visit_right > img {
+  width: 100%;
+}
+
+.visit_left {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 40%;
+}
+
+.visit_right {
+  width: 60%;
+}
+.center_benifits {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.center_benifit_container {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.center_benifits > img {
+  width: 2.5rem;
+}

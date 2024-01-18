@@ -79,6 +79,10 @@ const Navbar = () => {
         : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
+    {
+      title: "Exams",
+      path: "/exams",
+    },
   ];
 
   const navigate = useNavigate();
@@ -134,7 +138,7 @@ const Navbar = () => {
                 <>
                   {item.title == "Store" && "Search" ? (
                     <>
-                      <NavLink to="/exams">
+                      {/* <NavLink to="/exams">
                         <li
                           key={index}
                           style={{
@@ -147,12 +151,12 @@ const Navbar = () => {
                             color: "#000",
                           }}
                           className="hover_menu li_exams mobile_li"
-                          // onClick={handleExamClick}
-                          // onMouseEnter={handleHover}
+                          onClick={handleExamClick}
+                          onMouseEnter={handleHover}
                         >
-                          Exams {/* <MdOutlineArrowDropDown /> */}
+                          Exams <MdOutlineArrowDropDown /> 
                         </li>
-                      </NavLink>
+                      </NavLink> */}
 
                       {/* {isMenuOpen && (
                         <div
@@ -198,7 +202,7 @@ const Navbar = () => {
                         <NavLink
                           className="title"
                           to={item.path}
-                          target="_blank"
+                          // target="_blank"
                         >
                           {item.title}
                         </NavLink>

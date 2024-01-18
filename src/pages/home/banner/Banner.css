@@ -1,14 +1,14 @@
-.banner a>img {
+.banner a > img {
   /* width: 20rem; */
   width: 100%;
   /* height: 65vh; */
 }
 
-.slick-slider>.slik-prev {
+.slick-slider > .slik-prev {
   background: blue !important;
 }
 
-.banner a>img {
+.banner a > img {
   position: relative;
 }
 
@@ -48,7 +48,6 @@
 }
 
 @media (max-width: 1000px) {
-
   .left_arrow,
   .right_arrow {
     font-size: 30px;
@@ -64,7 +63,6 @@
 }
 
 @media (max-width: 800px) {
-
   .left_arrow,
   .right_arrow {
     position: absolute;
@@ -82,7 +80,6 @@
 }
 
 @media (max-width: 500px) {
-
   .left_arrow,
   .right_arrow {
     display: none;
