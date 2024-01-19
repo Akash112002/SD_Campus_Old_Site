@@ -22,7 +22,7 @@ import StreamUpdate from "../../components/StreamModal/StreamUpdate";
 import Centers from "./campus_centers/Centers";
 import Result from "./results/Result";
 import YT_Player from "../../components/YT_Player/YT_Player";
-
+import MetaTags from "../../components/MetaData/MetaTag";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
@@ -68,6 +68,20 @@ const HomePage = () => {
   // console.log(selectedCategory)
   return (
     <>
+      <MetaTags
+
+        title="SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations"
+        description="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        canonical={window.location.href}
+        ogTitle="SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations"
+        ogDescription="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        ogImage="https://www.sdcampus.com/feature_image.png"
+        ogUrl={window.location.href}
+        twitterTitle="SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations"
+        twitterDescription="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        twitterImage="https://www.sdcampus.com/feature_image.png"
+      />
+
       <Navbar />
       <Toaster />
       <StreamUpdate

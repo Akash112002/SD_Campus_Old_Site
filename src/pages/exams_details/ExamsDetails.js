@@ -11,6 +11,7 @@ import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import DOMPurify from "dompurify";
 import { Helmet } from "react-helmet-async";
 import Navbar from "../../components/Navbar/Navbar";
+import MetaTags from "../../components/MetaData/MetaTag";
 const ExamsDetails = () => {
   const location = useLocation();
 
@@ -37,20 +38,33 @@ const ExamsDetails = () => {
       {/* <Helmet>
 
       </Helmet> */}
-      <Helmet>
-        <title>{blogById?.title}</title>
-        <meta name="description" content={blogById?.excerptTitle} />
-        <link rel="canonical" href={window.location.href} />
-        <meta property="og:title" content={blogById?.title} />
-        <meta property="og:description" content={blogById?.excerptTitle} />
-        <meta property="og:image" content={blogById?.featuredImage} />
-        <meta property="og:url" content={window.location.href} />
+      <MetaTags
+
+        title={blogById?.title}
+        description={blogById?.excerptTitle}
+        canonical={window.location.href}
+        ogTitle={blogById?.title}
+        ogDescription={blogById?.excerptTitle}
+        ogImage={blogById?.featuredImage}
+        ogUrl={window.location.href}
+        twitterTitle={blogById?.title}
+        twitterDescription={blogById?.excerptTitle}
+        twitterImage={blogById?.featuredImage}
+      />
+      {/* <Helmet>
+        <title></title>
+        <meta name="description" content= />
+        <link rel="canonical" href= />
+        <meta property="og:title" content />
+        <meta property="og:description" content= />
+        <meta property="og:image" content= />
+        <meta property="og:url" content= />
         <meta property="og:type" content="website" />
-        <meta name="twitter:title" content={blogById?.title} />
-        <meta name="twitter:description" content={blogById?.excerptTitle} />
-        <meta name="twitter:image" content={blogById?.featuredImage} />
+        <meta name="twitter:title" content= />
+        <meta name="twitter:description" content= />
+        <meta name="twitter:image" content= />
         <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      </Helmet> */}
 
       {loading ? (
         <div
