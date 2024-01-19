@@ -16,6 +16,9 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 import { Helmet } from "react-helmet-async";
+import { HeadProvider, Title, Link, Meta } from 'react-head';
+
+// import JSXSchema from "jsx-schema";
 
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -40,20 +43,29 @@ const CourseDetails = () => {
   return (
     <>
       <Navbar />
-      <Helmet>
-        <title>{course?.data?.batchName}</title>
-        <meta name="description" content={course?.data?.batchName} />
-        <link rel="canonical" href={window.location.href} />
-        <meta property="og:title" content={course?.data?.batchName} />
-        <meta property="og:description" content={course?.data?.batchName} />
-        <meta property="og:image" content={course?.data?.banner} />
-        <meta property="og:url" content={window.location.href} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:title" content={course?.data?.batchName} />
-        <meta name="twitter:description" content={course?.data?.batchName} />
-        <meta name="twitter:image" content={course?.data?.banner} />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet>
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>{course?.data?.batchName}</Title>
+        <Meta name="description" content={course?.data?.batchName} />
+        <Meta name="robots" content="max-image-preview:large" />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={course?.data?.batchName} />
+        <Meta property="og:description" content={course?.data?.batchName} />
+        <Meta property="og:image" content={course?.data?.banner} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={course?.data?.batchName} />
+        <Meta name="twitter:description" content={course?.data?.batchName} />
+        <Meta name=" twitter:image" content={course?.data?.banner} />
+      </HeadProvider>
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_header">

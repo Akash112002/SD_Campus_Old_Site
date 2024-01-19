@@ -55,7 +55,6 @@ import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
-
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 // pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -79,9 +78,6 @@ const App = () => {
 
   return (
     <>
-      {/* <Box sx={{ height: '90vh', flexGrow: 1 }}> */}
-
-      {/* </Box> */}
       <div style={{ width: "100%" }}>
         <Routes>
           <Route exact path="/pdfShow" element={<PdfPreview />} />

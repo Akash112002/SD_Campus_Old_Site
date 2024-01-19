@@ -12,6 +12,7 @@ import DOMPurify from "dompurify";
 import { Helmet } from "react-helmet-async";
 import Navbar from "../../components/Navbar/Navbar";
 import MetaTags from "../../components/MetaData/MetaTag";
+import { HeadProvider, Title, Link, Meta } from 'react-head';
 const ExamsDetails = () => {
   const location = useLocation();
 
@@ -38,33 +39,85 @@ const ExamsDetails = () => {
       {/* <Helmet>
 
       </Helmet> */}
-      <MetaTags
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>{blogById?.title}</Title>
+        <Meta name="description" content={blogById?.excerptTitle} />
+        <Meta name="robots" content="max-image-preview:large" />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={blogById?.title} />
+        <Meta property="og:description" content={blogById?.excerptTitle} />
+        <Meta property="og:image" content={blogById?.featuredImage} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={blogById?.title} />
+        <Meta name="twitter:description" content={blogById?.excerptTitle} />
+        <Meta name=" twitter:image" content={blogById?.featuredImage} />
 
-        title={blogById?.title}
-        description={blogById?.excerptTitle}
-        canonical={window.location.href}
-        ogTitle={blogById?.title}
-        ogDescription={blogById?.excerptTitle}
-        ogImage={blogById?.featuredImage}
-        ogUrl={window.location.href}
-        twitterTitle={blogById?.title}
-        twitterDescription={blogById?.excerptTitle}
-        twitterImage={blogById?.featuredImage}
-      />
-      {/* <Helmet>
-        <title></title>
-        <meta name="description" content= />
-        <link rel="canonical" href= />
-        <meta property="og:title" content />
-        <meta property="og:description" content= />
-        <meta property="og:image" content= />
-        <meta property="og:url" content= />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:title" content= />
-        <meta name="twitter:description" content= />
-        <meta name="twitter:image" content= />
-        <meta name="twitter:card" content="summary_large_image" />
-      </Helmet> */}
+      </HeadProvider>
+
+      <Helmet>
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": blogById?.title,
+            "description": blogById?.excerptTitle,
+            "datePublished": blogById?.createdAt,
+            "author": {
+              "@type": "Person",
+              "name": "Admin"
+            },
+            "publisher": {
+              "@type": "Organization",
+              "name": "SD Campus",
+              "logo": {
+                "@type": "ImageObject",
+                "url": blogById?.featuredImage
+              }
+            }
+          })}
+        </script>
+
+        <script type="application/ld+json">
+          {
+            JSON.stringify({
+              "@context": "https://schema.org/",
+              "@type": "Organization",
+              "name": blogById?.title,
+              "url": window.location.href,
+              "logo": "https://www.sdcampus.com/logo.png",
+              "image": blogById?.featuredImage,
+              "email": "info@sdempire.co.in",
+              "description": blogById?.excerptTitle,
+              "address": {
+                "@type": "PostalAddress",
+                "postalCode": "201005",
+                "streetAddress": "Plot No-16, Block 7, Sector 5, Rajendra Nagar",
+                "addressCountry": "India",
+                "addressRegion": "Uttar Pradesh",
+                "addressLocality": "Ghaziabad"
+              },
+              "telephone": "7428394519",
+              "sameAs": [
+                "Facebook: https://www.facebook.com/sdcampus1",
+                "Instagram: https://www.instagram.com/sd_campus/",
+                "Youtube: https://www.youtube.com/@teachingexamssdcampus",
+                "Linkedin: https://www.linkedin.com/company/sd-campus/",
+                "Twitter: https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
+              ]
+            })}
+        </script>
+
+      </Helmet>
 
       {loading ? (
         <div
