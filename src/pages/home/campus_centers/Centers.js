@@ -3,6 +3,7 @@ import "./Centers.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import centerImg from "../../../assets/center.png";
 import locationIcon from "../../../assets/centerLocation.png";
+import { NavLink } from "react-router-dom";
 
 const Centers = () => {
   const centerLocation = [
@@ -71,7 +72,9 @@ const Centers = () => {
               </div>
             </>
           ))}
-          <button className="know_more_btn">Know More</button>
+          <NavLink to="/center-details">
+            <button className="know_more_btn">Know More</button>
+          </NavLink>
         </div>
       </div>
     </>
