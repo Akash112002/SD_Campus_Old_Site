@@ -18,7 +18,7 @@ import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
-
+import { HeadProvider, Title, Link, Meta } from 'react-head';
 const Login = () => {
 
   const navigate = useNavigate();
@@ -56,16 +56,45 @@ const Login = () => {
   // console.log(userDetails)
 
   return (
+
     <div className="login_container">
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="./site.webmanifest" />
+        <Title>SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations</Title>
+        <Meta name="description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
+        <Meta name="robots" content="max-image-preview:large" />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
+    Examinations" />
+        <Meta property="og:description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
+        <Meta property="og:image" content="https://www.sdcampus.com/feature_image.png" />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government
+    Entrance Examinations" />
+        <Meta name="twitter:description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
+        <Meta name="twitter:image" content="https://www.sdcampus.com/feature_image.png" />
+      </HeadProvider>
       <div className="login_left">
         <img
-          src={login_bg}
+          src={login_bg} alt="login_pic.png"
           style={{ objectFit: "cover", height: "100%", width: "100%" }}
         />
       </div>
       <Toaster />
       <div className="login_right">
-        <img src={logo} alt="logo" />
+        <img src={logo} alt='logo.png' />
         <Typography className="login_right_title">
           <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
           <br />
@@ -92,12 +121,7 @@ const Login = () => {
         </div>
         <p style={{ paddingTop: '10px', margin: "0px 10px 0px 10px" }}>By signing up, you agree to our <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/privacy-policy">Privacy Policy</a> and <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/terms-and-conditions">Terms of Service</a></p>
 
-        {/* <div className="login_right_sign_in_with">
-          <p>───── or sign in with ─────</p>
-        </div>
-        <div className="login_right_google">
-          <img src={googleIcon} alt="google" />
-        </div> */}
+
       </div>
     </div>
   );
