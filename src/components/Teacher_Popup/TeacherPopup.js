@@ -4,20 +4,22 @@ import educator from "../../assets/profilepic/sanjay_sir.png";
 import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
 
-const TeacherPopup = ({ setShowPopup }) => {
+const TeacherPopup = ({ data, setShowPopup }) => {
+  // console.log("Teacher Data", data)
+  // const subjects = data?.subject?.toString()?.split(",");
   return (
     <>
       <div className="teacher_popup_container ">
         <div className="teacher_popup ">
           <div className="teacher_popup_upper">
             <div className="popup_left">
-              <img src={educator} alt="" />
+              <img src={data?.profilePhoto} alt="" style={{ height: "120px" }} className="faculty_pupupimg" />
             </div>
             <div className="popup_mid">
-              <h2>Sanjay Sir</h2>
-              <p style={{ color: "var(--textGray)", fontWeight: "500" }}>
+              <h2>{data?.FullName}</h2>
+              {/* <p style={{ color: "var(--textGray)", fontWeight: "500" }}>
                 50000+ Students Taught
-              </p>
+              </p> */}
               <p
                 style={{
                   display: "flex",
@@ -28,7 +30,8 @@ const TeacherPopup = ({ setShowPopup }) => {
                 }}
               >
                 <PiGraduationCapLight />
-                <span>Subject Name</span>
+                <span>{data?.subject.toString()?.split(",")[0]}</span>
+
               </p>
             </div>
             <div className="popup_right">
@@ -39,13 +42,19 @@ const TeacherPopup = ({ setShowPopup }) => {
             </div>
           </div>
           <div className="teacher_popup_lower">
-            <h2>Experience & Expertise</h2>
+            {/* <h2>Experience & Expertise</h2> */}
+            <h2>Expertise</h2>
             <div className="lower_popup_description">
-              <p>Renowned Faculty of Science & Technology</p>
-              <p>
+              {/* <p>
+                {subjects && subjects.map((subject, index) => (
+                  <span key={index}>{subject} <br></br></span>
+                ))}
+              </p> */}
+              <p>{data?.subject} </p>
+              {/* <p>
                 15+ years of UPSC teaching experience with renowned institutes
-              </p>
-              <p>Mock Interview Panel list & Interview Expert</p>
+              </p> */}
+              {/* <p>Mock Interview Panel list & Interview Expert</p> */}
             </div>
           </div>
         </div>
