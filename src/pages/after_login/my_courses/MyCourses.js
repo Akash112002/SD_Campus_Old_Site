@@ -9,7 +9,7 @@ import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box
 import { CoursesData } from "../../../context/courses/Courses";
 import VideoBox from "../../../components/YT_Video_Box/VideoBox";
 import poster1 from "../../../assets/category/poster1.png";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, redirect, useNavigate } from "react-router-dom";
 import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
 
@@ -25,7 +25,7 @@ const MyCourses = () => {
       getRecommendedCourses()
     }
     else {
-      navigate('/')
+      navigate('/login')
     }
   }, []);
   // console.log(myCourses)

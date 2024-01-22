@@ -5,10 +5,14 @@ import infoPoster from "../../../../assets/courseInfoposter.png";
 import VideoBox from "../../../../components/YT_Video_Box/VideoBox";
 import Educators from "../../../../components/Educators/Educators";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
-
+import { useNavigate } from "react-router-dom";
 
 const Info = ({ data }) => {
 
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <>
       <div className="info_wrapper">

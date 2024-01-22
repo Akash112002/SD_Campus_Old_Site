@@ -12,7 +12,7 @@ import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-
+import { useNavigate } from "react-router-dom";
 
 const style = {
   position: 'fixed',
@@ -50,7 +50,10 @@ const Notes = ({ subjectData }) => {
 
 
 
-
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
 
 
 
@@ -69,26 +72,26 @@ const Notes = ({ subjectData }) => {
                   return <div className="pdf_box">
                     <div className="pdf_left">
                       <img src={pdfIcon} alt="icon" />
-                      <div>
-                        <p className="pdf_title">{resItem.resource_title}</p>
-                        <p className="pdf_size">{resItem?.file.fileSize}</p>
+                      <div key={index}>
+                        <p className="pdf_title">{resItem?.resource_title}</p>
+                        <p className="pdf_size">{resItem?.file?.fileSize}</p>
                       </div>
                     </div>
                     <div className="pdf_right">
                       {/* <img src={resItem.downloadIcon} alt="icon" /> */}
-                      <img src={downloadIcon} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
-                      <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={handleOpen}><RemoveRedEyeIcon sx={{ color: '#b142f5' }} /></span>
+                      <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
+                      {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={handleOpen}><RemoveRedEyeIcon sx={{ color: '#b142f5' }} /></span> */}
                       <div>
 
 
-                        <div style={{ ...style, display: open ? 'block' : 'none' }}>
+                        {/* <div style={{ ...style, display: open ? 'block' : 'none' }}>
 
                           <Box sx={style}>
                             <span className="cross-icon" onClick={handleClose}><CloseIcon /></span>
                             <PdfPreview pdfUrl={resItem?.file?.fileLoc} />
                           </Box>
 
-                        </div>
+                        </div> */}
                       </div>
 
                       {/* <button>

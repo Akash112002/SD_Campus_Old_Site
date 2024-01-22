@@ -7,6 +7,10 @@
   width: 100%;
 }
 
+.lecture_title {
+  padding: 10px 0px 10px 0px;
+}
+
 .livelecture_upper {
   display: flex;
   justify-content: space-between;
@@ -57,10 +61,6 @@
   color: var(--secondaryColor);
 
   border-radius: 10px 10px 0px 0px;
-  -webkit-border-radius: ;
-  -moz-border-radius: ;
-  -ms-border-radius: ;
-  -o-border-radius: ;
   font-size: 1.1rem;
   cursor: pointer;
 }

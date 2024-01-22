@@ -7,7 +7,7 @@ import { IoMdTime } from "react-icons/io";
 import { IoLanguageOutline } from "react-icons/io5";
 import { NavLink } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
-
+import { useNavigate } from "react-router-dom";
 const Quizzes = ({ batchId }) => {
   const quizzes = [
     {
@@ -61,59 +61,23 @@ const Quizzes = ({ batchId }) => {
     getQuizByBatch(batchId)
   }, [])
   // console.log("QUIZ DETAILS", quizDetails)
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
 
   return (
     <>
       <div className="quiz_wrapper">
         <Wrapper>
-          <h1 className="quiz_title">All Quizzes</h1>
+          <h1 className="quiz_title">All Tests</h1>
           <div className="quiz_container">
-            {/* {quizzes?.is_attempted?.map((item, index) => (
+
+            {quizDetails?.not_attempted?.length > 0 ? quizDetails?.not_attempted?.map((item, index) => (
               <div className="quiz_box" key={index}>
                 <div className="quiz_left">
                   <div className="left_upper">
                     <p className="live_quiz"> • LIVE TEST</p>
-                    <p>{item.tag}</p>
-                    <p>+ 16 More</p>
-                  </div>
-                  <div className="left_mid">
-                    <h2>{item.title}</h2>
-                    <div className="mid_detail">
-                      <p>
-                        <FaRegCircleQuestion />
-                        <span>{item.no_of_ques}</span>
-                      </p>
-                      <p>
-                        <GrDocumentText />
-                        <span>{item.marks}</span>
-                      </p>
-                      <p>
-                        <IoMdTime />
-                        <span>{item.time}</span>
-                      </p>
-                    </div>
-                  </div>
-                  <div className="left_lower">
-                    <p>
-                      Syllabus <IoLanguageOutline />
-                      <span>{item.syllabus}</span>
-                    </p>
-                    <p>{item.date_of_quiz}</p>
-                  </div>
-                </div>
-                <NavLink to="/quiz-description">
-                  <div className="quiz_right">
-                    <button>Start Now</button>
-                  </div>
-                </NavLink>
-              </div>
-            ))} */}
-            {quizzes?.not_attempted?.length > 0 ? quizzes?.not_attempted?.map((item, index) => (
-              <div className="quiz_box" key={index}>
-                <div className="quiz_left">
-                  <div className="left_upper">
-                    <p className="live_quiz"> • LIVE TEST</p>
-                    {/* <p>{item.tag}</p> */}
                     <p>UPSC Civ…</p>
                     <p>+ 16 More</p>
                   </div>
@@ -148,15 +112,16 @@ const Quizzes = ({ batchId }) => {
                   </div>
                 </NavLink>
               </div>
-            )) : 'No Quizzes Found'}
+            )) : "Test Not Found"
+            }
           </div>
 
-          {quizzes?.is_attempted?.length > 0 && <div>
+          {quizDetails?.is_attempted?.length > 0 && <div>
             <h2 className="quiz_title" style={{ marginTop: "2rem" }}>
               Attempted Quiz
             </h2>
             <div className="quiz_container">
-              {quizzes?.is_attempted?.map((item, index) => (
+              {quizDetails?.is_attempted?.map((item, index) => (
                 <div className="quiz_box" key={index}>
                   <div className="quiz_left">
                     <div className="left_upper">

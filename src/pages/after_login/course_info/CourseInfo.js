@@ -19,6 +19,9 @@ const CourseInfo = () => {
 
 
   const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <>
       <Navbar />

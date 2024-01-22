@@ -21,9 +21,14 @@ import socket from './sockets.js';
 import { Button, TextField } from "@mui/material";
 import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
-
+import { useNavigate } from "react-router-dom";
 
 const LiveLecture = () => {
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
+
   const { batchSlug, hashId } = useParams();
   let secretKey = "SDCAMPUS";
   const bytes = CryptoJS.AES.decrypt(CryptoJS.enc.Base64.parse(hashId).toString(CryptoJS.enc.Utf8), secretKey);;
@@ -120,111 +125,35 @@ const LiveLecture = () => {
                   {" "}
                   {/* <img src={liveImg} alt="Live Img" /> */}
                   <div style={{ borderRadius: "20px" }}>
-                    {" "}
-                    {/* app or yt --> two condition -----> Live Or Recorded  
-                        if lIve then chat open  and if app then hlsplayer , youtube then youtube player 
-                        take care of if student will not go on youtb */}
-                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
-                      <div>
-                        {/* <span className="video_tag">Live</span> */}
-                        {/* <ReactPlayer
-                          url={lectureDetails?.link}
-                          width="98%"
-                          height="100%"
-                          controls
-                          className="custom-player"
-                        /> */}
-                        <VideoPlayer link={lectureDetails?.link} type='Live' title={lectureDetails?.lectureTitle} />
-
-
-                      </div>
-                    }
-                    {(lectureDetails?.lectureType !== 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
-                      <div style={{ position: 'relative' }}
-                      // onMouseEnter={() => {
-                      //   setShowTag(true)
-                      // }}
-                      // onMouseLeave={() => {
-                      //   setShowTag(false)
-                      // }}
-                      >
-                        {/* <span className="video_tag">Recorded</span> */}
+                    <h1 className="lecture_title">
+                      {lectureDetails?.lectureTitle}
+                    </h1>
+                    {(lectureDetails?.lectureType && lectureDetails?.LiveOrRecorded) &&
+                      <div style={{ position: 'relative', "display": "inline-flex" }}>
                         <VideoPlayer link={lectureDetails?.link} type='Recorded' title={lectureDetails?.lectureTitle} />
-                        {/* <ReactPlayer
-
-                          url={lectureDetails?.link}
-                          // url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
-                          width="800px"
-                          height="400px"
-                          style={{ border: '1px solid lightgray', overflow: 'hidden', borderRadius: '5px' }}
-                          controls
-                          className="custom-player"
-                          light={true}
-                          playing={true}
-                          config={{ youtube: { playerVars: { disablekb: 1 } } }}
-                        /> */}
-                        {/* <CustomVideoPlayer videoId='-mgGnx1p3b8' /> */}
-
-                      </div>
-                    }
-                    {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
-                      <div>
-                        {/* <span className="video_tag">Live</span> */}
-                        <VideoPlayer link={lectureDetails?.link} type='Live' title={lectureDetails?.lectureTitle} />
-                        {/* <ReactPlayer
-                          url={lectureDetails?.link}
-                          // url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
-                          width="98%"
-                          height="100%"
-                          controls
-                          className="custom-player"
-                        /> */}
-
-                      </div>
-                    }
-                    {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
-                      <div>
-                        {/* <span className="video_tag">Recorded</span> */}
-                        <VideoPlayer link={lectureDetails?.link} type='Recorded' title={lectureDetails?.lectureTitle} />
-                        {/* <ReactPlayer
-                          url={lectureDetails?.link}
-                          width="98%"
-                          height="100%"
-                          controls
-                          className="custom-player"
-                        /> */}
-                        {/* <CustomVideoPlayer videoId='-mgGnx1p3b8' /> */}
                       </div>
                     }
 
+                    <div className="live_dpp">
+                      <p className="live_dpp_title">Resoures shared with you</p>
+                      <p style={{ border: "1px solid #e7e7e7" }}></p>
+                      {(lectureDetails?.material?.fileLoc || lectureDetails?.dpp?.fileLoc) && <div className="live_dpp_pdf">
+                        {lectureDetails?.material?.fileName && <div className="dpp_notes_download">
+                          <img src={pdficon} alt="pdficon" />
+                          {lectureDetails?.material?.fileName}
+                          <img src={downloadpdf} alt="downloadpdf" />
+                        </div>}
+                        {lectureDetails?.dpp?.fileName && <div className="dpp_notes_download">
+                          <img src={pdficon} alt="pdficon" />
+                          {lectureDetails?.dpp?.fileName}
+                          <img src={downloadpdf} alt="downloadpdf" />
+                        </div>}
+                      </div>}
+                    </div>
                   </div>
-                  <h1>
-                    {lectureDetails?.lectureTitle}
-                  </h1>
-                  <p>
-                    By:{" "}
-                    <span style={{ fontWeight: "600", color: "#000" }}>
-                      {lectureDetails?.teacher?.name}
-                    </span>
-                  </p>
                 </div>
 
-                <div className="live_dpp">
-                  <p className="live_dpp_title">DPP Shared with you</p>
-                  <p style={{ border: "1px solid #e7e7e7" }}></p>
-                  {(lectureDetails?.material?.fileLoc || lectureDetails?.dpp?.fileLoc) && <div className="live_dpp_pdf">
-                    {lectureDetails?.material?.fileName && <div className="dpp_notes_download">
-                      <img src={pdficon} alt="pdficon" />
-                      {lectureDetails?.material?.fileName}
-                      <img src={downloadpdf} alt="downloadpdf" />
-                    </div>}
-                    {lectureDetails?.dpp?.fileName && <div className="dpp_notes_download">
-                      <img src={pdficon} alt="pdficon" />
-                      {lectureDetails?.dpp?.fileName}
-                      <img src={downloadpdf} alt="downloadpdf" />
-                    </div>}
-                  </div>}
-                </div>
+
               </div>
               <div className="live_right">
                 {lectureDetails?.LiveOrRecorded == 'Live' && <div className="live_comment" onClick={handleToggleChat}>
@@ -247,135 +176,6 @@ const LiveLecture = () => {
                 {isChatVisible && lectureDetails?.LiveOrRecorded == 'Live' && (
                   < div className="chat-box">
                     <div className="inner_chat">
-                      {/* <Stack direction="column" spacing={3}>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-
-                        <div
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "8px",
-                          }}
-                        >
-                          {" "}
-                          <Avatar alt="Remy Sharp" src={avatarimg} />
-                          <span
-                            style={{
-                              fontWeight: "500",
-                              color: "var(--textGray)",
-                            }}
-                          >
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              Jay
-                            </span>{" "}
-                            : Dolor Sit Amet
-                          </span>
-                        </div>
-                      </Stack> */}
                       <div style={{ overflowY: 'scroll', padding: '20px', height: '60vh', display: 'flex', flexDirection: 'column' }}>
                         {messagelist?.map((item, index) => {
                           // console.log(item)
@@ -422,7 +222,7 @@ const LiveLecture = () => {
               </div>
             </div>
 
-            <div className="upcoming_lectures">
+            {/* <div className="upcoming_lectures">
               <h2>Upcoming Lectures</h2>
               <LectureVideos />
               <LectureVideos />
@@ -432,7 +232,7 @@ const LiveLecture = () => {
               <h2>Previous Lectures</h2>
               <LectureVideos />
               <LectureVideos />
-            </div>
+            </div> */}
           </div>
         </Wrapper >
       </div >

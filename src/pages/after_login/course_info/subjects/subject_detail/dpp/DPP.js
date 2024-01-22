@@ -4,7 +4,7 @@ import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
-
+import { useNavigate } from "react-router-dom";
 const DPP = ({ subjectData }) => {
   const { dppsOfBatch, getDPPs } = useContext(CoursesData)
   useEffect(() => {
@@ -21,7 +21,10 @@ const DPP = ({ subjectData }) => {
     document.body.removeChild(link);
   };
 
-
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
 
   return (
     <>
@@ -30,16 +33,16 @@ const DPP = ({ subjectData }) => {
           <div className="dpp_download_container">
             {dppsOfBatch?.length > 0 ? dppsOfBatch?.map((item, index) => (
               <div className="dpp_download_box" key={index}>
-                <p className="dpp_heading">{item.title}</p>
+                <p className="dpp_heading">{item?.title}</p>
                 <p style={{ border: "1px solid #efefef" }}></p>
-                {item.res.map((item2) => {
+                {item?.res?.map((item2) => {
                   return (
                     <div className="dpp_box">
                       <div className="dpp_left">
                         <img src={pdfIcon} alt="icon" />
                         <div>
-                          <p className="dpp_title">{item2.resource_title}</p>
-                          <p className="dpp_size">{item2.file?.fileSize}</p>
+                          <p className="dpp_title">{item2?.resource_title}</p>
+                          <p className="dpp_size">{item2?.file?.fileSize}</p>
                         </div>
                       </div>
                       <div className="dpp_right">
@@ -48,19 +51,6 @@ const DPP = ({ subjectData }) => {
                     </div>
                   )
                 })}
-                {/* <p style={{ border: "1px solid #efefef" }}></p>
-                <div className="dpp_box">
-                  <div className="dpp_left">
-                    <img src={item.icon} alt="icon" />
-                    <div>
-                      <p className="dpp_title">{item.title}</p>
-                      <p className="dpp_size">{item.size}</p>
-                    </div>
-                  </div>
-                  <div className="dpp_right">
-                    <img src={item.downloadIcon} alt="icon" />
-                  </div>
-                </div> */}
               </div>
             )) : <div style={{ height: '50vh', fontSize: '25px', display: 'flex', alignItems: 'center', width: '100%' }}>No DPP Available</div>}
           </div>

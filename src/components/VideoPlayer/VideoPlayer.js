@@ -120,7 +120,7 @@ const PrettoSlider = withStyles({
         borderRadius: 4,
     },
     rail: {
-        height: 8,
+        height: 4,
         borderRadius: 4,
     },
 })(Slider);
@@ -164,11 +164,11 @@ function VideoPlayer({ link, type, title }) {
         controls: false,
         light: false,
 
-        muted: true,
+        muted: false,
         played: 0,
         duration: 0,
         playbackRate: 1.0,
-        volume: 1,
+        volume: 20,
         loop: false,
         seeking: false,
     });
@@ -253,7 +253,7 @@ function VideoPlayer({ link, type, title }) {
     };
 
     const handleMouseMove = () => {
-        console.log("mousemove");
+        // console.log("mousemove");
         controlsRef.current.style.visibility = "visible";
         count = 0;
     };

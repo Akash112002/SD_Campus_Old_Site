@@ -202,7 +202,7 @@ const Navbar = () => {
                         <NavLink
                           className="title"
                           to={item.path}
-                          // target="_blank"
+                        // target="_blank"
                         >
                           {item.title}
                         </NavLink>
@@ -304,15 +304,15 @@ const Navbar = () => {
             >
               {isLoggedIn !== null && (
                 <>
-                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
-                  </Typography>
+                  </Typography> */}
                   {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     My Profile
-                  </Typography>
+                  </Typography>*/}
                   <Typography sx={{ p: 2, fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
                     My Courses
-                  </Typography> */}
+                  </Typography>
                   <div className="login_signup" onClick={handleLogout}>
                     <p style={{ color: "#fff" }}>Logout</p>
                   </div>
