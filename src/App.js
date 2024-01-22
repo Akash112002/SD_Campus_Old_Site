@@ -80,6 +80,7 @@ const App = () => {
     <>
       <div style={{ width: "100%" }}>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route exact path="/pdfShow" element={<PdfPreview />} />
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
@@ -87,43 +88,17 @@ const App = () => {
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
-
-          <Route path="/" element={<HomePage />} />
           <Route path="/:slug" element={<CategoryPage />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route exact path="/testseries" element={<TestSeries />} />
-          <Route
-            exact
-            path="/testseries_details"
-            element={<TestSeriesDetails />}
-          />
           <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about-us" element={<About />} />
           <Route path="/contact-us" element={<ContactUs />} />
-          {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
-
-          <Route
-            path="/bestselling_courses"
-            element={<Bestselling_Courses />}
-          />
-          <Route path="/just_launched" element={<JustLaunched />} />
-          <Route path="/ssc_bank_exams" element={<Ssc_Bank_Exams />} />
-          <Route
-            path="/UPSE_perlims_exams"
-            element={<UPSE_Perlims_Courses />}
-          />
-          <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
-          <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
           <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
           <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
-          {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
-          <Route path="/blog" element={<Exams />} />
-          <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/exams" element={<Exams />} />
           <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} />
           <Route path="/orderSuccess" element={<OrderSuccess />} />
@@ -133,7 +108,6 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
-          {/* <Route path="/live-lecture" element={<LiveLecture />} /> */}
           <Route path="/quiz-description" element={<QuizDescription />} />
           <Route path="/quiz-page" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />

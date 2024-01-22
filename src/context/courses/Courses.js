@@ -749,7 +749,7 @@ export const CoursesDataContext = ({ children }) => {
             })
             .catch((e) => console.log(e));
     };
-    const getLatestBlogs = async (limit) => {
+    const getLatestBlogs = (limit) => {
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
