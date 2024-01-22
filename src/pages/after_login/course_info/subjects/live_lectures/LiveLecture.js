@@ -20,6 +20,7 @@ import { CoursesData } from "../../../../../context/courses/Courses";
 import socket from './sockets.js';
 import { Button, TextField } from "@mui/material";
 import CustomVideoPlayer from "./CustomVideoPlayer.js";
+import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 
 
 const LiveLecture = () => {
@@ -125,14 +126,15 @@ const LiveLecture = () => {
                         take care of if student will not go on youtb */}
                     {(lectureDetails?.lectureType !== 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
                       <div>
-                        <span className="video_tag">Live</span>
-                        <ReactPlayer
+                        {/* <span className="video_tag">Live</span> */}
+                        {/* <ReactPlayer
                           url={lectureDetails?.link}
                           width="98%"
                           height="100%"
                           controls
                           className="custom-player"
-                        />
+                        /> */}
+                        <VideoPlayer link={lectureDetails?.link} type='Live' title={lectureDetails?.lectureTitle} />
 
 
                       </div>
@@ -146,9 +148,9 @@ const LiveLecture = () => {
                       //   setShowTag(false)
                       // }}
                       >
-                        <span className="video_tag">Recorded</span>
-                        {/* <iframe src="https://www.youtube.com/watch?v=DeT65f9vXyY" /> */}
-                        <ReactPlayer
+                        {/* <span className="video_tag">Recorded</span> */}
+                        <VideoPlayer link={lectureDetails?.link} type='Recorded' title={lectureDetails?.lectureTitle} />
+                        {/* <ReactPlayer
 
                           url={lectureDetails?.link}
                           // url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
@@ -160,36 +162,37 @@ const LiveLecture = () => {
                           light={true}
                           playing={true}
                           config={{ youtube: { playerVars: { disablekb: 1 } } }}
-                        />
+                        /> */}
                         {/* <CustomVideoPlayer videoId='-mgGnx1p3b8' /> */}
 
                       </div>
                     }
                     {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Live") &&
                       <div>
-                        <span className="video_tag">Live</span>
-                        {/* <iframe src="https://www.youtube.com/watch?v=DeT65f9vXyY" /> */}
-                        <ReactPlayer
+                        {/* <span className="video_tag">Live</span> */}
+                        <VideoPlayer link={lectureDetails?.link} type='Live' title={lectureDetails?.lectureTitle} />
+                        {/* <ReactPlayer
                           url={lectureDetails?.link}
                           // url='https://youtu.be/t0Q2otsqC4I?si=m42uAOr-sPplyE9H'
                           width="98%"
                           height="100%"
                           controls
                           className="custom-player"
-                        />
+                        /> */}
 
                       </div>
                     }
                     {(lectureDetails?.lectureType === 'APP' && lectureDetails?.LiveOrRecorded == "Recorded") &&
                       <div>
-                        <span className="video_tag">Recorded</span>
-                        <ReactPlayer
+                        {/* <span className="video_tag">Recorded</span> */}
+                        <VideoPlayer link={lectureDetails?.link} type='Recorded' title={lectureDetails?.lectureTitle} />
+                        {/* <ReactPlayer
                           url={lectureDetails?.link}
                           width="98%"
                           height="100%"
                           controls
                           className="custom-player"
-                        />
+                        /> */}
                         {/* <CustomVideoPlayer videoId='-mgGnx1p3b8' /> */}
                       </div>
                     }
