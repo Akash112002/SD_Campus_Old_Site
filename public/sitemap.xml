@@ -6,7 +6,7 @@
 <loc>https://www.sdcampus.com/exams</loc>
 </url>
 <url>
-<loc>https://www.sdcampus.com/exams/jnv-school</loc>
+<loc>https://www.sdcampus.com/exams/*</loc>
 </url>
 <url>
 <loc>https://www.sdcampus.com/about-us</loc>

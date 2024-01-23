@@ -178,7 +178,7 @@ const Footer = () => {
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
             <p style={{ textAlign: "right", paddingTop: "5px" }}>
               {" "}
-              Copyright &copy; {new Date().getFullYear()} SD Campus EdTech Pvt.
+              Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt.
               Ltd. All rights reserved.{" "}
             </p>
           </div>
