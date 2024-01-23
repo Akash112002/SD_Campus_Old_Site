@@ -5,23 +5,21 @@ import { CoursesData } from "../../../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 
 const Lectures = ({ subjectData }) => {
-  const { lecturesOfBatch, getLecturesOfSubject } = useContext(CoursesData)
+  const { lecturesOfBatch, getLecturesOfSubject } = useContext(CoursesData);
   useEffect(() => {
-    getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId)
-  }, [])
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+    getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);
+  }, []);
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   return (
     <>
       <div className="lower_videos">
-        <LectureVideos lecturesOfBatch={lecturesOfBatch} batchSlug={subjectData?.batchSlug} />
-        {/* <LectureVideos />
-        <LectureVideos />
-        <LectureVideos />
-        <LectureVideos />
-        <LectureVideos /> */}
+        <LectureVideos
+          lecturesOfBatch={lecturesOfBatch}
+          batchSlug={subjectData?.batchSlug}
+        />
       </div>
     </>
   );

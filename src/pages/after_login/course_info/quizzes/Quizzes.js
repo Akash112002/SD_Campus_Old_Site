@@ -28,42 +28,15 @@ const Quizzes = ({ batchId }) => {
       syllabus: "English, Hindi ",
       date_of_quiz: "24 Oct, 3:30 to 26 Oct, 15:30",
     },
-    {
-      title: "Geography for All PSC Exams (Memory Capsule) - Mini Live Test",
-      tag: "UPSC Civ…",
-      no_of_ques: " 30 Questions",
-      marks: " 60 Marks",
-      time: " 35 Mins",
-      syllabus: " Hindi ",
-      date_of_quiz: "24 Oct, 3:30 to 26 Oct, 15:30",
-    },
-    {
-      title: "Geography for All PSC Exams (Memory Capsule) - Mini Live Test",
-      tag: "UPSC Civ…",
-      no_of_ques: " 30 Questions",
-      marks: " 60 Marks",
-      time: " 35 Mins",
-      syllabus: "English, Hindi ",
-      date_of_quiz: "24 Oct, 3:30 to 26 Oct, 15:30",
-    },
-    {
-      title: "Geography for All PSC Exams (Memory Capsule) - Mini Live Test",
-      tag: "UPSC Civ…",
-      no_of_ques: " 30 Questions",
-      marks: " 60 Marks",
-      time: " 35 Mins",
-      syllabus: "English ",
-      date_of_quiz: "24 Oct, 3:30 to 26 Oct, 15:30",
-    },
   ];
-  const { getQuizByBatch, quizDetails } = useContext(CoursesData)
+  const { getQuizByBatch, quizDetails } = useContext(CoursesData);
   useEffect(() => {
-    getQuizByBatch(batchId)
-  }, [])
+    getQuizByBatch(batchId);
+  }, []);
   // console.log("QUIZ DETAILS", quizDetails)
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
 
   return (
@@ -72,98 +45,100 @@ const Quizzes = ({ batchId }) => {
         <Wrapper>
           <h1 className="quiz_title">All Tests</h1>
           <div className="quiz_container">
-
-            {quizDetails?.not_attempted?.length > 0 ? quizDetails?.not_attempted?.map((item, index) => (
-              <div className="quiz_box" key={index}>
-                <div className="quiz_left">
-                  <div className="left_upper">
-                    <p className="live_quiz"> • LIVE TEST</p>
-                    <p>UPSC Civ…</p>
-                    <p>+ 16 More</p>
-                  </div>
-                  <div className="left_mid">
-                    <h2>{item?.quiz_title}</h2>
-                    <div className="mid_detail">
-                      <p>
-                        <FaRegCircleQuestion />
-                        <span>{item?.no_ques}</span>
-                      </p>
-                      <p>
-                        <GrDocumentText />
-                        <span>{item?.eachQueMarks * item?.no_ques}</span>
-                      </p>
-                      <p>
-                        <IoMdTime />
-                        <span>{item?.duration}</span>
-                      </p>
-                    </div>
-                  </div>
-                  <div className="left_lower">
-                    <p>
-                      Syllabus <IoLanguageOutline />
-                      <span>English</span>
-                    </p>
-                    <p>{item?.quiz_created_at}</p>
-                  </div>
-                </div>
-                <NavLink to="/quiz-description">
-                  <div className="quiz_right">
-                    <button>Start Now</button>
-                  </div>
-                </NavLink>
-              </div>
-            )) : "Test Not Found"
-            }
-          </div>
-
-          {quizDetails?.is_attempted?.length > 0 && <div>
-            <h2 className="quiz_title" style={{ marginTop: "2rem" }}>
-              Attempted Quiz
-            </h2>
-            <div className="quiz_container">
-              {quizDetails?.is_attempted?.map((item, index) => (
-                <div className="quiz_box" key={index}>
-                  <div className="quiz_left">
-                    <div className="left_upper">
-                      <p className="live_quiz"> • LIVE TEST</p>
-                      {/* <p>{item.tag}</p> */}
-                      <p>UPSC Civ…</p>
-                      <p>+ 16 More</p>
-                    </div>
-                    <div className="left_mid">
-                      <h2>{item?.quiz_title}</h2>
-                      <div className="mid_detail">
+            {quizDetails?.not_attempted?.length > 0
+              ? quizDetails?.not_attempted?.map((item, index) => (
+                  <div className="quiz_box" key={index}>
+                    <div className="quiz_left">
+                      <div className="left_upper_quiz">
+                        <p className="live_quiz"> • LIVE TEST</p>
+                        <p>UPSC Civ…</p>
+                        <p>+ 16 More</p>
+                      </div>
+                      <div className="left_mid">
+                        <h2>{item?.quiz_title}</h2>
+                        <div className="mid_detail">
+                          <p>
+                            <FaRegCircleQuestion />
+                            <span>{item?.no_ques}</span>
+                          </p>
+                          <p>
+                            <GrDocumentText />
+                            <span>{item?.eachQueMarks * item?.no_ques}</span>
+                          </p>
+                          <p>
+                            <IoMdTime />
+                            <span>{item?.duration}</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="left_lower">
                         <p>
-                          <FaRegCircleQuestion />
-                          <span>{item?.no_ques}</span>
+                          Syllabus <IoLanguageOutline />
+                          <span>English</span>
                         </p>
-                        <p>
-                          <GrDocumentText />
-                          <span>{item?.eachQueMarks * item?.no_ques}</span>
-                        </p>
-                        <p>
-                          <IoMdTime />
-                          <span>{item.quiz_duration}</span>
-                        </p>
+                        <p>{item?.quiz_created_at}</p>
                       </div>
                     </div>
-                    <div className="left_lower">
-                      <p>
-                        Syllabus <IoLanguageOutline />
-                        {/* <span>{item.syllabus}</span> */}
-                        <span>English</span>
-                      </p>
-                      <p>{item?.quiz_created_at}</p>
+                    <NavLink to="/quiz-description">
+                      <div className="quiz_right">
+                        <button>Start Now</button>
+                      </div>
+                    </NavLink>
+                  </div>
+                ))
+              : "Test Not Found"}
+          </div>
+
+          {quizDetails?.is_attempted?.length > 0 && (
+            <div>
+              <h2 className="quiz_title" style={{ marginTop: "2rem" }}>
+                Attempted Quiz
+              </h2>
+              <div className="quiz_container">
+                {quizDetails?.is_attempted?.map((item, index) => (
+                  <div className="quiz_box" key={index}>
+                    <div className="quiz_left">
+                      <div className="left_upper">
+                        <p className="live_quiz"> • LIVE TEST</p>
+                        {/* <p>{item.tag}</p> */}
+                        <p>UPSC Civ…</p>
+                        <p>+ 16 More</p>
+                      </div>
+                      <div className="left_mid">
+                        <h2>{item?.quiz_title}</h2>
+                        <div className="mid_detail">
+                          <p>
+                            <FaRegCircleQuestion />
+                            <span>{item?.no_ques}</span>
+                          </p>
+                          <p>
+                            <GrDocumentText />
+                            <span>{item?.eachQueMarks * item?.no_ques}</span>
+                          </p>
+                          <p>
+                            <IoMdTime />
+                            <span>{item.quiz_duration}</span>
+                          </p>
+                        </div>
+                      </div>
+                      <div className="left_lower">
+                        <p>
+                          Syllabus <IoLanguageOutline />
+                          {/* <span>{item.syllabus}</span> */}
+                          <span>English</span>
+                        </p>
+                        <p>{item?.quiz_created_at}</p>
+                      </div>
+                    </div>
+
+                    <div className="quiz_right">
+                      <button>Result</button>
                     </div>
                   </div>
-
-                  <div className="quiz_right">
-                    <button>Result</button>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>}
+          )}
         </Wrapper>
       </div>
     </>
