@@ -135,83 +135,20 @@ const Navbar = () => {
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
-                <>
-                  {item.title == "Store" && "Search" ? (
+                <React.Fragment key={index}>
+                  {item.title === "Store" && "Search" ? (
                     <>
-                      {/* <NavLink to="/exams">
-                        <li
-                          key={index}
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            marginLeft: "10px",
-                            cursor: "pointer",
-                            fontWeight: "600",
-                            marginTop: "8px",
-                            color: "#000",
-                          }}
-                          className="hover_menu li_exams mobile_li"
-                          onClick={handleExamClick}
-                          onMouseEnter={handleHover}
-                        >
-                          Exams <MdOutlineArrowDropDown /> 
-                        </li>
-                      </NavLink> */}
-
-                      {/* {isMenuOpen && (
-                        <div
-                          key={index}
-                          className="dropdown_menus"
-                          onMouseLeave={handleLeave}
-                        >
-                          {categoryBlogs?.map((item, index) => {
-                            return (
-                              <div className="menu-items" key={index}>
-                                <p>
-                                  <strong>{item.title}</strong>
-                                </p>
-                                {item?.data?.map((item2, index2) => {
-                                  return (
-                                    <div
-                                      key={index2}
-                                      onClick={() =>
-                                        navigate(
-                                          `/exams/${item2?.category?.slug}/${item2?.slug}`,
-                                          {
-                                            state: {
-                                              id: item2?.id,
-                                            },
-                                          }
-                                        )
-                                      }
-                                    >
-                                      {item2.title}
-                                    </div>
-                                  );
-                                })}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      )} */}
-
                       <li className="mobile_li">
-                        <div className="store_icon">
-                          {item?.icon ? item.icon : null}
-                        </div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          // target="_blank"
-                        >
+                        <div className="store_icon">{item?.icon ? item.icon : null}</div>
+                        <NavLink className="title" to={item.path}>
                           {item.title}
                         </NavLink>
                       </li>
                       {/* <li>
-                        <div className="mobile_search">
-                          <input type="text" placeholder="Search here..." />
-                        </div>
-                      </li> */}
+          <div className="mobile_search">
+            <input type="text" placeholder="Search here..." />
+          </div>
+        </li> */}
                     </>
                   ) : (
                     <li key={index}>
@@ -221,7 +158,7 @@ const Navbar = () => {
                       </NavLink>
                     </li>
                   )}
-                </>
+                </React.Fragment>
               ))}
             </ul>
           </div>
@@ -304,15 +241,15 @@ const Navbar = () => {
             >
               {isLoggedIn !== null && (
                 <>
-                  <Typography sx={{ p: 2, fontWeight: "500" }}>
+                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
-                  </Typography>
+                  </Typography> */}
                   {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     My Profile
-                  </Typography>
+                  </Typography>*/}
                   <Typography sx={{ p: 2, fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
                     My Courses
-                  </Typography> */}
+                  </Typography>
                   <div className="login_signup" onClick={handleLogout}>
                     <p style={{ color: "#fff" }}>Logout</p>
                   </div>

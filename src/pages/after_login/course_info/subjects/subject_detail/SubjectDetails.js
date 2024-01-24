@@ -11,6 +11,9 @@ const SubjectDetails = () => {
 
   const location = useLocation()
   const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <>
       <Navbar />

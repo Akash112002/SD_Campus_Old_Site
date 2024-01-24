@@ -23,6 +23,7 @@ import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
 import { Menu } from "@mui/icons-material";
+import { HeadProvider, Title, Meta } from 'react-head';
 
 const CustomPrevArrow = (props) => {
   return (
@@ -47,35 +48,7 @@ const CustomNextArrow = (props) => {
 };
 
 const CategoryPage = ({ title }) => {
-  const top_educators_videos = [
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-  ];
-
   const { slug } = useParams();
-
   const {
     getAllTestSeries,
     testSeries,
@@ -120,7 +93,7 @@ const CategoryPage = ({ title }) => {
   }
   // console.log("YT", youtube)
 
-  // console.log(courses)
+  console.log("Cate", courses?.data[0])
 
   const settings = {
     infinite: true,
@@ -137,6 +110,33 @@ const CategoryPage = ({ title }) => {
 
   return (
     <>
+
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>SD Campus: {courses?.data[0]?.category.title}</Title>
+        <Meta name="description" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta name="keywords" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Link rel="canonical" href={`/${courses?.data[0]?.category.slug}`} />
+        <link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={courses?.data[0]?.category.title} />
+        <Meta property="og:description" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta property="og:image" content={courses?.data[0]?.banner} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={courses?.data[0]?.category.title} />
+        <Meta name="twitter:description" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta name=" twitter:image" content={courses?.data[0]?.banner} />
+      </HeadProvider>
+
       <Navbar />
       {loading ? (
         <div
@@ -412,9 +412,9 @@ const CategoryPage = ({ title }) => {
                           src={item?.video_url}
                           // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
                           title="YouTube video player"
-                          frameborder="0"
+                          frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowfullscreen
+                          allowFullScreen
                         ></iframe>
                       </div>
                       <div className="yt_description">

@@ -35,12 +35,12 @@ const Exams = () => {
   }, []);
 
   // n -
-  // console.log(categoryBlogs);
+  // console.log("LETBlog", getLatestBlogs);
 
   return (
     <>
       <Navbar />
-      
+
       {loading ? (
         <div
           style={{

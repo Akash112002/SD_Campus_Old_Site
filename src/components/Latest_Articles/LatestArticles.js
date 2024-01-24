@@ -44,7 +44,7 @@ const LatestArticles = () => {
   //   getLatestBlogs();
   // }, [])
 
-  console.log(latestBlogs)
+  // console.log(latestBlogs)
   return (
     <>
       <div className="article_compo" data-aos="fade-left">
@@ -56,7 +56,7 @@ const LatestArticles = () => {
 
           <div className="article_compo_lower">
             {latestBlogs?.blogs?.map((item, index) => (
-              <>
+              <React.Fragment key={item.id}>
                 <div className="article_down_box" onClick={() => navigate(`/exams/${item?.category?.slug}/${item?.slug}`, {
                   state: {
                     id: item?.id
@@ -65,13 +65,16 @@ const LatestArticles = () => {
                   <p>{item.title}</p>
                   <FaAngleRight style={{ cursor: "pointer" }} />
                 </div>
-                <p
-                  style={{
-                    border: "1px solid #DFDFDF",
-                    marginTop: "5px",
-                  }}
-                ></p>
-              </>
+                {index < latestBlogs.blogs.length - 1 && (
+                  <p
+                    key={`separator-${index}`}
+                    style={{
+                      border: "1px solid #DFDFDF",
+                      marginTop: "5px",
+                    }}
+                  ></p>
+                )}
+              </React.Fragment>
             ))}
           </div>
         </div>

@@ -46,7 +46,8 @@ const ExamsDetails = () => {
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
         <Title>{blogById?.title}</Title>
         <Meta name="description" content={blogById?.excerptTitle} />
-        <Meta name="robots" content="max-image-preview:large" />
+        <Meta name="keywords" content={blogById?.excerptTitle} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus -" />
@@ -74,7 +75,7 @@ const ExamsDetails = () => {
             "datePublished": blogById?.createdAt,
             "author": {
               "@type": "Person",
-              "name": "Admin"
+              "name": "SD Campus Admin"
             },
             "publisher": {
               "@type": "Organization",

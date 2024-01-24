@@ -78,7 +78,8 @@ const HomePage = () => {
         <Title>SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations</Title>
         <Meta name="description"
           content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
-        <Meta name="robots" content="max-image-preview:large" />
+        <Meta name="keywords" content="SD, SD Campus, sdcampus, sd campus website, student's dream campus" />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus -" />

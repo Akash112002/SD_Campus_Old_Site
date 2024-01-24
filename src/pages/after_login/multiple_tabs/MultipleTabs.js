@@ -9,8 +9,13 @@ import Info from "../course_info/info/Info";
 import Subjects from "../course_info/subjects/Subjects";
 import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
+import { NavLink, redirect, useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   const { children, value, index, ...other } = props;
 
   return (
@@ -66,7 +71,7 @@ export default function MultipleTabs({ data }) {
             >
               <Tab label="Info" {...a11yProps(0)} />
               <Tab label="Lectures" {...a11yProps(1)} />
-              <Tab label="Test Series" {...a11yProps(2)} />
+              <Tab label="Tests" {...a11yProps(2)} />
 
               <Tab label="Announcements" {...a11yProps(3)} />
             </Tabs>

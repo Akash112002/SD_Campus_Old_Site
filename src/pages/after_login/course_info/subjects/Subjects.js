@@ -70,6 +70,9 @@ const Subjects = ({ batchId, batchSlug, data }) => {
   ];
   // console.log(subjectOfBatch)
   const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <>
       <div className="subject_wrapper">
@@ -98,8 +101,8 @@ const Subjects = ({ batchId, batchSlug, data }) => {
               <div className="subject_box" key={index}>
                 <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />
                 <div className="sub_descrip">
-                  <p className="sub_name">{item.title}</p>
-                  <p className="chapters">{item.chapters}</p>
+                  <p className="sub_name">{item?.title}</p>
+                  <p className="chapters">{item?.chapters}</p>
                 </div>
               </div>
             </div>

@@ -50,7 +50,8 @@ const CourseDetails = () => {
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
         <Title>{course?.data?.batchName}</Title>
         <Meta name="description" content={course?.data?.batchName} />
-        <Meta name="robots" content="max-image-preview:large" />
+        <Meta name="keywords" content={course?.data?.batchName} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus -" />
@@ -66,6 +67,29 @@ const CourseDetails = () => {
         <Meta name="twitter:description" content={course?.data?.batchName} />
         <Meta name=" twitter:image" content={course?.data?.banner} />
       </HeadProvider>
+      <Helmet>
+        <script type="application/ld+json">
+          {
+            JSON.stringify({
+              "@context": "http://schema.org/",
+              "@type": "Course",
+              "name": `${course?.data?.batchName}`,
+              "image": course?.data?.banner,
+              "description": course?.data?.description,
+              "url": location.href,
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": `INR`,
+                "price": course?.data?.discount,
+                "availability": `In Stock`,
+                "seller": {
+                  "@type": "Organization",
+                  "name": "SD Campus"
+                }
+              }
+            })}
+        </script>
+      </Helmet>
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_header">

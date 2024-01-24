@@ -12,16 +12,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import ExamsBox from "../../../components/Exams_Box/ExamsBox";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
-
+import { HeadProvider, Title, Link, Meta } from 'react-head';
 const JobPage = () => {
-  // const latest_blogs = [
-  //   {
-  //     img: latestblog,
-  //     title:
-  //       "General EnglishPractice Sets Exam Warrior Series (English Medium)",
-  //   },
-
-  // ];
 
   const {
     latestBlogs,
@@ -38,8 +30,35 @@ const JobPage = () => {
     getLatestBlogs();
     getCourses(categorySlug, 2);
   }, []);
+  console.log("Per", latestBlogs)
+  const title = latestBlogs?.blogs[0]?.category?.title + ":" + latestBlogs?.blogs[0]?.title
   return (
     <>
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>{title}</Title>
+        <Meta name="description" content={latestBlogs?.blogs?.map((item) => item.title)} />
+        <Meta name="keywords" content={latestBlogs?.blogs?.map((item) => item.title)} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={title} />
+        <Meta property="og:description" content={latestBlogs?.blogs?.map((item) => item.title)} />
+        <Meta property="og:image" content={latestBlogs?.blogs[0]?.featuredImage} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={title} />
+        <Meta name="twitter:description" content={latestBlogs?.blogs?.map((item) => item.title)} />
+        <Meta name=" twitter:image" content={latestBlogs?.blogs[0]?.featuredImage} />
+      </HeadProvider>
+
       <Navbar />
       <div className="jobpage_wrapper">
         <Wrapper>
