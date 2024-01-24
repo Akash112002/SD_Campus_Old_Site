@@ -6,105 +6,104 @@ import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
 import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 
-const TopCourses = ({
-  courses,
-  category,
-  selectedCategory,
-  setSelectedCategory,
-  setClicked,
-  clicked,
-  from,
-}) => {
-  // console.log(courses)
+const
+  TopCourses = ({
+    courses,
+    category,
+    selectedCategory,
+    setSelectedCategory,
+    setClicked,
+    clicked,
+    from,
+  }) => {
+    const navigate = useNavigate();
+    const { getCourses } = useContext(CoursesData);
+    const handleCategoryChange = (stream) => {
+      getCourses(stream);
+    };
+    useEffect(() => {
+      getCourses(selectedCategory, 10);
+    }, [selectedCategory]);
 
-  const navigate = useNavigate();
-  const { getCourses } = useContext(CoursesData);
-  const handleCategoryChange = (stream) => {
-    getCourses(stream);
-  };
-  useEffect(() => {
-    getCourses(selectedCategory);
-  }, [selectedCategory]);
+    return (
+      <>
+        <div className="top_courses_wrapper" data-aos="fade-right">
+          <h1>
+            Latest <span className="primary_color">Competitive Exam </span>{" "}
+            Courses{" "}
+            {/* <span className="primary_color">Complete Study Material</span> */}
+          </h1>
 
-  return (
-    <>
-      <div className="top_courses_wrapper" data-aos="fade-right">
-        <h1>
-          Latest <span className="primary_color">Competitive Exam </span>{" "}
-          Courses{" "}
-          {/* <span className="primary_color">Complete Study Material</span> */}
-        </h1>
-
-        <div className="courses_names">
-          {from !== "courses" && (
-            <p
-              // key={index}
-              style={{
-                background:
-                  clicked == "All"
-                    ? "#9603f2"
-                    : selectedCategory == "All"
-                    ? "#9603f2"
-                    : "white",
-                color:
-                  clicked == "All"
-                    ? "white"
-                    : selectedCategory == "All"
-                    ? "white"
-                    : "black",
-              }}
-              onClick={() => {
-                handleCategoryChange("");
-                setClicked("All");
-                setSelectedCategory("");
-              }}
-            >
-              All
-            </p>
-          )}
-          {category?.map((item, index) => {
-            // console.log(item?.name == selectedCategory)
-            let check = false;
-            let checkForSamePage = false;
-            // checkForSamePage = selectedCategory == '' ? '' : setClicked('')
-
-            check = item?.name == selectedCategory;
-            // console.log('Tags one', item)
-            return (
+          <div className="courses_names">
+            {from !== "courses" && (
               <p
-                key={index}
+                // key={index}
                 style={{
                   background:
-                    clicked == item?.id
+                    clicked == "All"
                       ? "#9603f2"
-                      : check
-                      ? "#9603f2"
-                      : "white",
+                      : selectedCategory == "All"
+                        ? "#9603f2"
+                        : "white",
                   color:
-                    clicked == item?.id ? "white" : check ? "white" : "black",
+                    clicked == "All"
+                      ? "white"
+                      : selectedCategory == "All"
+                        ? "white"
+                        : "black",
                 }}
                 onClick={() => {
-                  handleCategoryChange(item?.slug);
-                  setClicked(item?.id);
+                  handleCategoryChange("");
+                  setClicked("All");
                   setSelectedCategory("");
                 }}
               >
-                {item.name}
+                All
               </p>
-            );
-          })}
-        </div>
-        <Course_Exam_Box courses={courses} />
+            )}
+            {category?.map((item, index) => {
+              // console.log(item?.name == selectedCategory)
+              let check = false;
+              let checkForSamePage = false;
+              // checkForSamePage = selectedCategory == '' ? '' : setClicked('')
 
-        {/* <button
+              check = item?.name == selectedCategory;
+              // console.log('Tags one', item)
+              return (
+                <p
+                  key={index}
+                  style={{
+                    background:
+                      clicked == item?.id
+                        ? "#9603f2"
+                        : check
+                          ? "#9603f2"
+                          : "white",
+                    color:
+                      clicked == item?.id ? "white" : check ? "white" : "black",
+                  }}
+                  onClick={() => {
+                    handleCategoryChange(item?.slug);
+                    setClicked(item?.id);
+                    setSelectedCategory("");
+                  }}
+                >
+                  {item.name}
+                </p>
+              );
+            })}
+          </div>
+          <Course_Exam_Box courses={courses} />
+
+          {/* <button
           className="explore_exam"
           onClick={() => window.open("/", "_blank")}
         >
           Load More
         </button> */}
-      </div>
-    </>
-  );
-};
+        </div>
+      </>
+    );
+  };
 
 export default TopCourses;

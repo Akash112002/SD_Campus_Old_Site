@@ -63,8 +63,6 @@ import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterD
 // ).toString();
 
 const App = () => {
-  const [fromLogin, setFromLogin] = useState(false);
-  const l = window.location.pathname;
 
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });

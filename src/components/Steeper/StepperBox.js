@@ -73,7 +73,7 @@ const StepperBox = ({ coupon, course }) => {
   const {
 
     verifyCouponResponse,
-    initiatePayment
+    initiatePayment, freePurchaseCourses
   } = useContext(CoursesData);
 
   const navigate = useNavigate()
@@ -99,6 +99,7 @@ const StepperBox = ({ coupon, course }) => {
       initiatePayment(dataForGenerate);
     }
     else {
+      freePurchaseCourses(course?.id)
       toast.success("Success")
       setTimeout(() => {
         navigate('/my-courses')

@@ -62,6 +62,7 @@ export const CoursesDataContext = ({ children }) => {
     const [particularCategoryBlogs, setParticularCategory] = useState([]);
     const [paidCoursesData, setPaidCoursesData] = useState([]);
     const [freeCoursesData, setFreeCoursesData] = useState([]);
+    const [freePurchaseCourse, setFreePurchaseCourse] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -1469,6 +1470,57 @@ export const CoursesDataContext = ({ children }) => {
 
     };
 
+    //free course purchase
+    const freePurchaseCourses = (batchId) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        const data = { batchId: batchId }
+        axios
+            .post(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freePurchaseCourses`,
+                data, config
+            )
+            .then((res) => {
+                // setBanner(res?.data);
+
+            })
+            .catch((e) => console.log(e));
+    }
+
+    const [myProfileData, setMyProfileData] = useState([])
+    //My Profile
+    const myProfile = async (stream, limit) => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/myProfile`,
+                config
+            )
+            .then((res) => {
+                // console.log(res);
+                // setBlog(res?.data?.data);
+
+                setMyProfileData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
 
 
 
@@ -1523,6 +1575,12 @@ export const CoursesDataContext = ({ children }) => {
         updateUserName: updateUserName,
         getFreeCourses: getFreeCourses,
         getPaidCourses: getPaidCourses,
+        freePurchaseCourses: freePurchaseCourses,
+        myProfile: myProfile,
+        myProfileData: myProfileData,
+        freePurchaseCourse: freePurchaseCourse,
+
+
 
         particularCategoryBlogs: particularCategoryBlogs,
         quizDetails: quizDetails,

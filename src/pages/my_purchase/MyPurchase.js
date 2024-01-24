@@ -1,12 +1,19 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./MyPurchase.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import purchase_img from "../../assets/purchase_img.png";
 import { GrDownload } from "react-icons/gr";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
+import { CoursesData } from "../../context/courses/Courses";
 
 const MyPurchase = () => {
+
+  const { getMyCourses, myCourses } = useContext(CoursesData)
+
+  useEffect(() => { getMyCourses() }, [])
+
+
   const successfull_purchase = [
     {
       orderId: "SDPB3/001",

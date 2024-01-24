@@ -96,8 +96,8 @@ const LiveLecture = () => {
   useEffect(() => {
     recieveMessage()
 
-  }, [])
-
+  }, [socket])
+  // console.log(socket)
   const handleChange = (e) => {
     // console.log(e.target.value)
     if (e.target.value !== '') { setMsg(e.target.value) }
@@ -380,13 +380,18 @@ const LiveLecture = () => {
                         {messagelist?.map((item, index) => {
                           // console.log(item)
                           // console.log
-                          return <Stack key={index} direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
-                          }>
+                          if (index % 2 == 0) {
+                            return <Stack key={index} direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
+                            }>
 
-                            <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;
-                            <h5 style={{ textAlign: 'start' }}>{item?.name} : </h5><br /> &nbsp;<span style={{ fontSize: '12px' }}>{item?.message}</span>
+                              <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;
+                              <h5 style={{ textAlign: 'start' }}>{item?.name} : </h5><br /> &nbsp;<span style={{ fontSize: '12px' }}>{item?.message}</span>
 
-                          </ Stack>
+                            </ Stack>
+                          }
+                          else {
+                            return
+                          }
 
                         })}
 
