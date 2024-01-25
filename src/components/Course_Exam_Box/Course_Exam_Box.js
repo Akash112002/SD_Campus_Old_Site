@@ -1,16 +1,20 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./Course_Exam_Box.css";
 import { IoCalendarOutline } from "react-icons/io5";
 import { IoMdStarOutline } from "react-icons/io";
 import { IoIosClock } from "react-icons/io";
 import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
+import toast, { Toaster } from "react-hot-toast";
 
 const Course_Exam_Box = ({ courses, slug, from, filter }) => {
   const navigate = useNavigate();
-  // console.log(slug)
+  const { freePurchaseCourses } = useContext(CoursesData)
+  // console.log('COurses', courses)
   return (
     <>
+      {/* <Toaster /> */}
       <div className="quality_courses">
         {/* {quality_courses.map((item, index) => ( */}
         {from !== 'myCourses' ? (courses?.length > 0 ? (
@@ -115,21 +119,31 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                   onClick={() => {
                     if (from !== "test") {
                       if (localStorage.getItem("isLoggedIn")) {
-                        navigate(
-                          `/${item?.category?.slug !== ""
-                            ? item?.category?.slug
-                            : "category"
-                          }/${item?.batchSlug !== ""
-                            ? item?.batchSlug
-                            : "batch-name"
-                          }`,
-                          {
-                            state: {
-                              id: item?.id,
-                              payModal: true,
-                            },
-                          }
-                        );
+                        if (item?.salePrice == '0') {
+                          freePurchaseCourses(item?.id)
+
+                          setTimeout(() => {
+                            navigate('/my-courses')
+                          }, 1500)
+
+                        }
+                        else {
+                          navigate(
+                            `/${item?.category?.slug !== ""
+                              ? item?.category?.slug
+                              : "category"
+                            }/${item?.batchSlug !== ""
+                              ? item?.batchSlug
+                              : "batch-name"
+                            }`,
+                            {
+                              state: {
+                                id: item?.id,
+                                payModal: true,
+                              },
+                            }
+                          );
+                        }
                       } else {
                         navigate("/login");
                       }
@@ -217,20 +231,31 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
                   className="explore_now"
                   onClick={() => {
                     if (from !== "test") {
-                      navigate(
-                        `/${item?.category?.slug !== ""
-                          ? item?.category?.slug
-                          : "category"
-                        }/${item?.batchSlug !== ""
-                          ? item?.batchSlug
-                          : "batch-name"
-                        }`,
-                        {
-                          state: {
-                            id: item?.id,
-                          },
-                        }
-                      );
+                      if (item?.salePrice == '0') {
+
+                        freePurchaseCourses(item?.id)
+                        // toast.success("Success")
+                        setTimeout(() => {
+                          navigate('/my-courses')
+                        }, 1500)
+
+                      }
+                      else {
+                        navigate(
+                          `/${item?.category?.slug !== ""
+                            ? item?.category?.slug
+                            : "category"
+                          }/${item?.batchSlug !== ""
+                            ? item?.batchSlug
+                            : "batch-name"
+                          }`,
+                          {
+                            state: {
+                              id: item?.id,
+                            },
+                          }
+                        );
+                      }
                     }
                   }}
                 // if(from=='test'){
@@ -278,7 +303,7 @@ const Course_Exam_Box = ({ courses, slug, from, filter }) => {
         ) : (
           <NotFound title={"New Courses"} />
         ) : ""}
-      </div>
+      </div >
     </>
   );
 };

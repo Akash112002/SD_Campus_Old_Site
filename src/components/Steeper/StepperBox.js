@@ -100,7 +100,6 @@ const StepperBox = ({ coupon, course }) => {
     }
     else {
       freePurchaseCourses(course?.id)
-      toast.success("Success")
       setTimeout(() => {
         navigate('/my-courses')
       }, 1500)

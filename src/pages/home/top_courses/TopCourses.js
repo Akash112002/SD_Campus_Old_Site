@@ -22,7 +22,7 @@ const
       getCourses(stream);
     };
     useEffect(() => {
-      getCourses(selectedCategory, 10);
+      getCourses(selectedCategory, 8);
     }, [selectedCategory]);
 
     return (

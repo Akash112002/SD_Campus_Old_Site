@@ -44,7 +44,7 @@ const NameUpdate = () => {
     const handleSubmit = () => {
         updateUserName(userDetails, ref);
     };
-    console.log(userDetails)
+    // console.log(userDetails)
 
     return (
         <div className="login_container">

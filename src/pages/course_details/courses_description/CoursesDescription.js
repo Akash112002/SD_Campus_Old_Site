@@ -1,12 +1,45 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import "./CoursesDescription.css";
 import { BsArrowRight } from "react-icons/bs";
+import { CoursesData } from "../../../context/courses/Courses";
+import toast, { Toaster } from "react-hot-toast";
 
-const CoursesDescription = ({ course }) => {
+const CoursesDescription = ({ course, category }) => {
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
+  const { postCTA } = useContext(CoursesData)
+  // console.log('COURSE', course)
+  const [userDetails, setUserDetails] = useState({
+    fullName: '',
+    phoneNumber: '',
+    msg: '',
+
+  });
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    // setUserDetails(value)
+    setUserDetails((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const sendCTA = () => {
+    // setUserDetails((prev) => ({ ...prev, category: course?.id }));
+    if (userDetails?.fullName !== '' && userDetails?.phoneNumber !== '' && userDetails?.msg !== '') {
+      postCTA(userDetails, course?.categoryDetails?.id)
+      setUserDetails({
+        fullName: '',
+        phoneNumber: '',
+        msg: '',
+      })
+    }
+    else {
+      toast.error('Fill Details')
+    }
+  }
+  // console.log('USER_DETAILS', userDetails)
 
   return (
     <>
+      <Toaster />
       <div className="courses_description_wrapper" data-aos="fade-right">
         <div className="courses_description_container">
           <div className="course_description_left">
@@ -35,24 +68,27 @@ const CoursesDescription = ({ course }) => {
                 </div>
                 <p style={{ border: "1px solid #efefef" }}></p>
                 <div className="free_counselling_down">
-                  <input placeholder="Enter Full Name Here*" />
-                  <input placeholder="Enter Your Mobile No.*" />
+                  <input placeholder="Enter Full Name Here*" value={userDetails?.fullName} name="fullName" onChange={(e) => handleChange(e)} />
+                  <input placeholder="Enter Your Mobile No.*" type='number' value={userDetails?.phoneNumber} name="phoneNumber" onChange={(e) => handleChange(e)} />
                   {/* <input placeholder="Select Courses" /> */}
 
-                  <select id="selectBox" className="custom_select">
+                  {/* <select id="selectBox" className="custom_select">
                     <option value="">Select Courses</option>
                     <option value="option1">Option 1</option>
                     <option value="option2">Option 2</option>
                     <option value="option3">Option 3</option>
-                  </select>
+                  </select> */}
                   <div className="custom-arrow"></div>
 
                   <input
                     placeholder="Tell Us what you Need..."
+                    name="msg"
                     className="input_description"
+                    value={userDetails?.msg}
+                    onChange={(e) => handleChange(e)}
                   />
                 </div>
-                <p className="try_free_classes">
+                <p className="try_free_classes" onClick={() => sendCTA()}>
                   Try Free Classes <BsArrowRight />
                 </p>
               </div>

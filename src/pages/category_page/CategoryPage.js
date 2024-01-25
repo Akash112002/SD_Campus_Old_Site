@@ -65,13 +65,15 @@ const CategoryPage = ({ title }) => {
     freeCoursesData
   } = useContext(CoursesData);
   const location = useLocation();
-  // console.log(location)
+  // console.log(courses?.data?.length)
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    getCourses(slug, 8);
-    getAllTestSeries(slug);
+    if (slug) { getCourses(slug, 8); }
+
+
+    // getAllTestSeries(slug);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [slug]);
@@ -93,7 +95,7 @@ const CategoryPage = ({ title }) => {
   }
   // console.log("YT", youtube)
 
-  console.log("Cate", courses?.data[0])
+  // console.log("Cate", courses?.data[0])
 
   const settings = {
     infinite: true,

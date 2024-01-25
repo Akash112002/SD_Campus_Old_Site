@@ -25,7 +25,7 @@ const Navbar = () => {
 
   useEffect(() => {
     getAllCategory();
-    getBlogs();
+    // getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
