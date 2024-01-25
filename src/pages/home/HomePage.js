@@ -23,8 +23,10 @@ import Centers from "./campus_centers/Centers";
 import Result from "./results/Result";
 import YT_Player from "../../components/YT_Player/YT_Player";
 import MetaTags from "../../components/MetaData/MetaTag";
-import { HeadProvider, Title, Link, Meta } from 'react-head';
+import { HeadProvider, Title, Link, Meta } from "react-head";
 import { Helmet } from "react-helmet";
+import { FaWhatsappSquare } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 // import { CoursesData } from "../../context/courses/Courses";
 
 const HomePage = () => {
@@ -75,29 +77,56 @@ const HomePage = () => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="./site.webmanifest" />
-        <Title>SD Campus: India’s Most Affordable Ed-tech Platform for School and Government Entrance Examinations</Title>
-        <Meta name="description"
-          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
-        <Meta name="keywords" content="SD, SD Campus, sdcampus, sd campus website, student's dream campus" />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Title>
+          SD Campus: India’s Most Affordable Ed-tech Platform for School and
+          Government Entrance Examinations
+        </Title>
+        <Meta
+          name="description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        />
+        <Meta
+          name="keywords"
+          content="SD, SD Campus, sdcampus, sd campus website, student's dream campus"
+        />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus -" />
         <Meta property="og:type" content="website" />
-        <Meta property="og:title" content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
-    Examinations" />
-        <Meta property="og:description"
-          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
-        <Meta property="og:image" content="https://www.sdcampus.com/feature_image.png" />
+        <Meta
+          property="og:title"
+          content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
+    Examinations"
+        />
+        <Meta
+          property="og:description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        />
+        <Meta
+          property="og:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
-        <Meta name="twitter:title" content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government
-    Entrance Examinations" />
-        <Meta name="twitter:description"
-          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc." />
-        <Meta name="twitter:image" content="https://www.sdcampus.com/feature_image.png" />
+        <Meta
+          name="twitter:title"
+          content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government
+    Entrance Examinations"
+        />
+        <Meta
+          name="twitter:description"
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+        />
+        <Meta
+          name="twitter:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
       </HeadProvider>
 
       <Navbar />
@@ -107,11 +136,13 @@ const HomePage = () => {
         setUpdateStream={setUpdateStream}
       />
       <NameModal updateName={updateName} setUpdateName={setUpdateName} />
-      <section className="hero_section">
-        <Banner banner={banner?.data} />
-      </section>
 
-      {/* <section className="explore_learning">
+      <div className="main-wrapper">
+        <section className="hero_section">
+          <Banner banner={banner?.data} />
+        </section>
+
+        {/* <section className="explore_learning">
         <Wrapper>
           <Explore
             category={category?.data}
@@ -122,74 +153,79 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="top_courses">
-        <Wrapper>
-          <TopCourses
-            courses={courses?.data}
-            category={category?.data}
-            selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
-            clicked={clicked}
-            setClicked={setClicked}
-          />
-        </Wrapper>
-      </section>
-      <section className="top_educators">
-        <Wrapper>
-          <TopEducators from="Home Page" />
-        </Wrapper>
-      </section>
-      <section className="why_sd_section">
-        <Wrapper>
-          <WhySD />
-        </Wrapper>
-      </section>
-      {/* <section className="popular_exams">
+        <section className="top_courses">
+          <Wrapper>
+            <TopCourses
+              courses={courses?.data}
+              category={category?.data}
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              clicked={clicked}
+              setClicked={setClicked}
+            />
+          </Wrapper>
+        </section>
+        <section className="top_educators">
+          <Wrapper>
+            <TopEducators from="Home Page" />
+          </Wrapper>
+        </section>
+        <section className="why_sd_section">
+          <Wrapper>
+            <WhySD />
+          </Wrapper>
+        </section>
+        {/* <section className="popular_exams">
         <Wrapper>
           <PopularExams title="Exams" />
         </Wrapper>
       </section> */}
 
-      {/* <section className="campus_center_section">
+        {/* <section className="campus_center_section">
         <Wrapper>
           <Centers />
         </Wrapper>
       </section> */}
 
-      <section className="our_students_parents_love">
-        <Wrapper>
-          <Love />
-        </Wrapper>
-      </section>
+        <section className="our_students_parents_love">
+          <Wrapper>
+            <Love />
+          </Wrapper>
+        </section>
 
-      {/* <section className="results_section">
+        {/* <section className="results_section">
         <Wrapper>
           <Result />
         </Wrapper>
       </section> */}
 
-      <section className="testimonials_section">
-        <Wrapper>
-          <Testimonial />
-        </Wrapper>
-      </section>
-      <section className="refer_section">
-        <Wrapper>
-          <Refer />
-        </Wrapper>
-      </section>
-      {/* <section className="learning_junction_section">
+        <section className="testimonials_section">
+          <Wrapper>
+            <Testimonial />
+          </Wrapper>
+        </section>
+        <section className="refer_section">
+          <Wrapper>
+            <Refer />
+          </Wrapper>
+        </section>
+        {/* <section className="learning_junction_section">
         <Wrapper>
           <LearningJunction />
         </Wrapper>
       </section> */}
-      <Wrapper>
-        {" "}
-        {/* <YT_Player /> */}
-      </Wrapper>
+        <Wrapper> {/* <YT_Player /> */}</Wrapper>
 
-      <Cookie />
-      <Footer />
+        <div className="floating-icon">
+          <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
+            {" "}
+            <FaWhatsappSquare />
+          </NavLink>
+        </div>
+
+        <Cookie />
+        <Footer />
+      </div>
     </>
   );
 };

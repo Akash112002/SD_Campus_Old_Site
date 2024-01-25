@@ -1,3 +1,7 @@
+.main-wrapper {
+  position: relative;
+}
+
 .hero_section {
   width: 100%;
 }
@@ -65,6 +69,18 @@
   margin-top: 4rem;
   width: 100%;
   height: 100%;
+}
+
+.floating-icon > a {
+  position: fixed;
+  bottom: 1.6rem;
+  right: 2.5rem;
+  font-size: 3.5rem;
+  text-align: center;
+  line-height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  color: #55d66f;
 }
 
 @media (max-width: 550px) {
