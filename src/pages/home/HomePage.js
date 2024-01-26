@@ -62,7 +62,7 @@ const HomePage = () => {
   }, []);
   useEffect(() => {
     setSelectedCategory("All");
-    getCourses();
+    // getCourses();
     getAllCategory();
     getBanner();
   }, []);

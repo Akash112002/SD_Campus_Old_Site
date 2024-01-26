@@ -81,7 +81,7 @@ export const CoursesDataContext = ({ children }) => {
     var previousPageURL = document.refrer;
 
 
-    const getCourses = async (stream, limit) => {
+    const getCourses = async (stream, limit, from) => {
         if (!stream) stream = 'All'
         if (!limit) limit = 50
         const token = localStorage.getItem("token");
@@ -100,9 +100,13 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setCourses(res?.data);
 
-                // console.log('line48', res?.data)
+                if (from == 'CategoryPage' && res?.data?.status == false) {
+                    navigate('/404')
+                } else {
+                    setCourses(res?.data);
+                }
+
             })
             .catch((e) => console.log(e));
     };

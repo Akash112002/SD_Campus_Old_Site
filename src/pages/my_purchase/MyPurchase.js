@@ -7,6 +7,7 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
+import { Category } from "@mui/icons-material";
 
 const MyPurchase = () => {
 
@@ -128,7 +129,7 @@ const MyPurchase = () => {
                     <button className="purchase_download_btn">
                       <GrDownload /> Download Invoice
                     </button>
-                    <button className="purchase_batch_btn">Go To Batch</button>
+                    <button className="purchase_batch_btn" onClick={() => navigate(`/${item?.category?.categorySlug}/${item?.batchDetails?.batchSlug}`)}>Go To Batch</button>
                   </div>
                 </div>) : <div className="purchase_box" key={index}>
                   {" "}

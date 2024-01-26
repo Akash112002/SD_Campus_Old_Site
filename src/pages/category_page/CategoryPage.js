@@ -70,7 +70,7 @@ const CategoryPage = ({ title }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    if (slug) { getCourses(slug, 8); }
+    if (slug) { getCourses(slug, 8, 'CategoryPage'); }
 
 
     // getAllTestSeries(slug);
@@ -118,7 +118,7 @@ const CategoryPage = ({ title }) => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
-        <Title>SD Campus: {courses?.data[0]?.category.title}</Title>
+        <Title>SD Campus: {courses?.data ? courses?.data[0]?.category.title : 'title'}</Title>
         <Meta name="description" content={courses?.data?.map((item) => item.batchName)} />
         <Meta name="keywords" content={courses?.data?.map((item) => item.batchName)} />
         <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
