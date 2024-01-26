@@ -82,7 +82,8 @@ export const CoursesDataContext = ({ children }) => {
 
 
     const getCourses = async (stream, limit, from) => {
-        if (!stream) stream = 'All'
+        // console.log("Stream", stream)
+        stream = (stream === "All") ? null : stream;
         if (!limit) limit = 50
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -523,7 +524,8 @@ export const CoursesDataContext = ({ children }) => {
 
 
     //CTA
-    const postCTA = (details, categoryId) => {
+    const postCTA = (details) => {
+        console.log("Details", details)
         const token = localStorage.getItem("token");
         const authToken = token;
         const config = {
@@ -532,16 +534,16 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        const data = { ...details, category: categoryId }
+        const data = { ...details }
         axios
             .post(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/createCTA`,
                 data, config
             )
             .then((res) => {
-                // toast.success(res?.data?.msg)
+                toast.success(res?.data?.msg)
                 // setBanner(res?.data);
-                alert(res?.data?.msg)
+                // alert(res?.data?.msg)
             })
             .catch((e) => console.log(e));
     }
@@ -599,7 +601,6 @@ export const CoursesDataContext = ({ children }) => {
     const getBlogs = async (stream) => {
         let category = "";
         if (stream) category = stream;
-        // console.log("res Catgeory" + category);
         setLoading(true)
         const token = localStorage.getItem("token");
         const authToken = token;
@@ -614,11 +615,6 @@ export const CoursesDataContext = ({ children }) => {
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAllCategory`,
                 config
             )
-        // const response = allCategory?.data?.data
-        // console.log(response);
-
-
-
         let data = await Promise.all(
             allCategory.data?.data?.map(async (item, index) => {
                 // console.log(item);
@@ -686,16 +682,6 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        // axios
-        //     .get(
-        //         `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
-        //         config
-        //     )
-        //     .then((res) => {
-        //         setBlogById(res?.data);
-        //         setLoading(false)
-        //     })
-        //     .catch((e) => console.log(e));
         axios
             .get(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
@@ -717,16 +703,6 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        // axios
-        //     .get(
-        //         `https://sdblog.trando.in/wp-json/wp/v2/posts/${id}/?per_page=10`,
-        //         config
-        //     )
-        //     .then((res) => {
-        //         setBlogById(res?.data);
-        //         setLoading(false)
-        //     })
-        //     .catch((e) => console.log(e));
         axios
             .get(
                 `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlog?slug=${id}`,
@@ -767,19 +743,9 @@ export const CoursesDataContext = ({ children }) => {
                 Authorization: `Bearer ${authToken}`,
             },
         };
-        // axios
-        //     .get(
-        //         ` https://sdblog.trando.in/wp-json/wp/v2/posts?per_page=10`,
-        //         config
-        //     )
-        //     .then((res) => {
-        //         setBlog(res?.data);
-        //         setLoading(false)
-        //     })
-        //     .catch((e) => console.log(e));
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog?pageSize=${limit}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog?platform=website&?pageSize=${limit}`,
                 config
             )
             .then((res) => {

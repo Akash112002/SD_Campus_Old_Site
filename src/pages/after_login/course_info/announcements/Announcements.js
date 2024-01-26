@@ -19,19 +19,18 @@ const Announcements = ({ batchSlug, data }) => {
       <div className="announce_wrapper">
         <Wrapper>
           <div className="announce_container">
-            {announcements?.map((item, index) => (
+            {announcements?.length > 0 ? announcements?.map((item, index) => (
               <div className="announce_box" key={index}>
                 <div className="announce_descrip">
                   <h2>{item.title}</h2>
                   {/* <p>{item.content}</p> */}
                   <div
-                    // className="course_description"
                     dangerouslySetInnerHTML={{ __html: item?.description }}
                   />
                 </div>
                 <p>{item.createdAt}</p>
               </div>
-            ))}
+            )) : "No Class Announcements"}
           </div>
         </Wrapper>
       </div>

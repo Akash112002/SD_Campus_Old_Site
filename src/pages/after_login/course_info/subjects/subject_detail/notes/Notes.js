@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Notes.css";
 import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
@@ -9,6 +9,13 @@ import { PdfPreview } from "../../../../../../PDFViewer";
 import CloseIcon from '@mui/icons-material/Close';
 import RemoveRedEyeIcon from '@mui/icons-material/RemoveRedEye';
 
+// Core viewer
+import { Viewer } from '@react-pdf-viewer/core';
+import { defaultLayoutPlugin } from '@react-pdf-viewer/default-layout';
+
+// Import styles
+import '@react-pdf-viewer/core/lib/styles/index.css';
+import '@react-pdf-viewer/default-layout/lib/styles/index.css';
 
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
@@ -22,15 +29,14 @@ const style = {
   width: '100%',
   marginTop: '10px',
   bgcolor: 'background.paper',
-  // border: '2px solid #000',
   zIndex: '1000',
   boxShadow: 24,
   p: 4,
 };
 
 const Notes = ({ subjectData }) => {
-
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false); // Track full-screen mode
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
   const { notesOfBatch, getNotes } = useContext(CoursesData)
@@ -48,16 +54,25 @@ const Notes = ({ subjectData }) => {
     document.body.removeChild(link);
   };
 
-
-
   const navigate = useNavigate()
   if (!localStorage.getItem('isLoggedIn')) {
     navigate('/login')
   }
 
+  const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
-
-  // console.log(notesOfBatch)
+  // Function to toggle full-screen mode
+  const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setFullScreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setFullScreen(false);
+      }
+    }
+  };
 
   return (
     <>
@@ -78,32 +93,18 @@ const Notes = ({ subjectData }) => {
                       </div>
                     </div>
                     <div className="pdf_right">
-                      {/* <img src={resItem.downloadIcon} alt="icon" /> */}
-                      <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} />
-                      {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={handleOpen}><RemoveRedEyeIcon sx={{ color: '#b142f5' }} /></span> */}
-                      <div>
-
-
-                        {/* <div style={{ ...style, display: open ? 'block' : 'none' }}>
-
-                          <Box sx={style}>
-                            <span className="cross-icon" onClick={handleClose}><CloseIcon /></span>
-                            <PdfPreview pdfUrl={resItem?.file?.fileLoc} />
-                          </Box>
-
-                        </div> */}
-                      </div>
-
-                      {/* <button>
-                        <downloadIcon />
-                        <a href={resItem?.file?.fileLoc} download="My_File.pdf"> </a>
-                       </button> */}
+                      {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
+                      {open && (
+                        <Viewer
+                          fileUrl={resItem?.file?.fileLoc}
+                          plugins={[defaultLayoutPluginInstance]}
+                        />
+                      )}
+                      <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={handleOpen}><RemoveRedEyeIcon sx={{ color: '#b142f5' }} /></span>
+                      <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span>
                     </div>
                   </div>
                 })}
-
-                {/* <p style={{ border: "1px solid #efefef" }}></p> */}
-
               </div>
             ))}
           </div>

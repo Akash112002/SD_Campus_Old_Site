@@ -112,7 +112,7 @@ const ViewAll = () => {
                   Home{" "}
                 </span>
                 {">"}{" "}
-                <span
+                <span className="primary_color"
                   style={{ cursor: "pointer", textTransform: "capitalize" }}
                   onClick={() =>
                     navigate(`/${location?.state?.slug}`, {
@@ -127,12 +127,12 @@ const ViewAll = () => {
                     : slug}
                 </span>
                 {"  "}
-                {">"}{" "}
+                {/* {">"}{" "}
                 <span className="primary_color">
                   New{" "}
                   {location?.state?.from == "test" ? "Test Series" : "Courses"}{" "}
                   for You
-                </span>
+                </span> */}
               </p>
 
               <div className="search_sort" >
