@@ -812,7 +812,7 @@ export const CoursesDataContext = ({ children }) => {
                 setVerifyCouponResponse(res?.data);
                 if (
                     res?.data?.msg == "Coupon Code Not Found Or Expired" ||
-                    res?.data?.msg == "Invalid Coupon Code"
+                    res?.data?.msg == "Invalid Coupon Code" || res?.data?.status == false
                 ) {
                     toast.error(res?.data?.msg);
                 } else {

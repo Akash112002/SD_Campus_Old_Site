@@ -115,7 +115,7 @@ const CourseDetails = () => {
                 </button>) : (<button
                   onClick={
                     () =>
-                      window.open(`https://wa.me/7428394519`)
+                      window.open(`https://wa.me/7428394519?text=${course?.data?.batchName}`)
                   }
                 >
                   <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
@@ -163,11 +163,11 @@ const CourseDetails = () => {
         </Wrapper>
       </div> */}
 
-      <div className="similar_courses">
+      {/* <div className="similar_courses">
         <Wrapper>
           <SimilarCourses course={course?.data?.stream} />
         </Wrapper>
-      </div>
+      </div> */}
 
       <div className="FAQ_Section">
         <Wrapper>

@@ -43,7 +43,18 @@ const MyProfile = () => {
   const handleClose = () => { setOpen(false) }
   const navigate = useNavigate()
 
-  useEffect(() => { myProfile() }, [])
+  const isLoggedIn = localStorage.getItem('isLoggedIn')
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      myProfile()
+    }
+    else {
+      navigate('/login')
+    }
+  }, []);
+
+  // useEffect(() => { myProfile() }, [])
   const handleLogout = () => {
     localStorage.clear();
     localStorage.removeItem("userDetails");
@@ -89,7 +100,7 @@ const MyProfile = () => {
                   alt="profile"
                   className="profile_upload_icon"
                 />
-                <img src={cameraIcon} alt="camera" className="camera_icon" />
+                {/* <img src={cameraIcon} alt="camera" className="camera_icon" /> */}
               </div>
 
               <h3>{myProfileData?.FullName}</h3>

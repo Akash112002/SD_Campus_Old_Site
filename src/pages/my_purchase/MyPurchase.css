@@ -48,9 +48,7 @@
 
 .successfull_purchase,
 .failed_purchase {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: contents;
 }
 
 .purchase_box_lower {
@@ -111,7 +109,7 @@
   color: var(--primaryColor);
 }
 
-.failed_box_lower > p {
+.failed_box_lower>p {
   background: #fdf4e4;
   padding: 10px;
   font-weight: 500;
@@ -143,7 +141,7 @@
     font-size: 0.7rem;
   }
 
-  .failed_box_lower > p {
+  .failed_box_lower>p {
     font-size: 0.8rem;
   }
 }

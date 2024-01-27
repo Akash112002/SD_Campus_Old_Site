@@ -30,57 +30,6 @@ const MyCourses = () => {
   }, []);
   // console.log(myCourses)
 
-  const my_courses = [
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-  ];
-
   const navigate = useNavigate()
 
   return (
@@ -93,7 +42,7 @@ const MyCourses = () => {
             <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
           </p>
           <div className="mycourses">
-            <h1>My Courses</h1>
+            {/* <h1>My Courses</h1> */}
             <div className="mycourse_container">
               {myCourses?.length > 0 ? myCourses?.map((item, index) => (
                 <div className="mycourses_box">
@@ -137,7 +86,7 @@ const MyCourses = () => {
               )) : <NotFound title={"Course"} />}
             </div>
           </div>
-          <div className="recommended_courses">
+          {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}
               <h2>Recommended courses for You</h2>
@@ -147,7 +96,7 @@ const MyCourses = () => {
             </div>
 
             <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
-          </div>
+          </div> */}
 
           <div className="youtube_free_courses">
             <VideoBox yt_title="Free Learning" view="View All" />

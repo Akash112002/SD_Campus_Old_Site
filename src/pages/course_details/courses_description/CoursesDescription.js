@@ -15,8 +15,8 @@ const CoursesDescription = ({ course }) => {
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
-      utm_campaign: course?.batchName || '',
-      utm_source: course?.batchName || '',
+      utm_campaign: course?.batchName || 'direct_search',
+      utm_source: course?.batchName || 'sdcampus_website',
       utm_medium: 'sdcampus_website'
     }));
   }, []);
@@ -38,7 +38,7 @@ const CoursesDescription = ({ course }) => {
 
   const sendCTA = () => {
     const { fullName, phoneNumber, msg, category, utm_campaign, utm_source, utm_medium } = userDetails;
-    console.log("UU", userDetails, course)
+    // console.log("UU", userDetails, course,)
     if (fullName.trim() !== "" && phoneNumber.trim() !== "" && msg.trim() !== "" && category && utm_campaign.trim() !== "" && utm_medium.trim() !== "" && utm_source.trim() !== "") {
       postCTA(userDetails);
       setUserDetails({

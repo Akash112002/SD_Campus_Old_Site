@@ -31,16 +31,12 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
 
   const handleVerifyCouponCode = () => {
     let helper = [];
-    // const products = cart?.data?.map((item) => {
-    //   return helper.push(item?.id);
-    // });
-    // console.log('line231', helper)
     setCouponReset(true);
     const data = {
       couponCode: couponCode,
       // link: item?.link,
       linkWith: helper,
-      link: "product",
+      link: "batch",
     };
     if (couponCode !== "") {
       verifyCoupon(data);

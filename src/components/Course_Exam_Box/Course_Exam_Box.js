@@ -36,9 +36,9 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                   {item?.realPrice === "0" ? (
                     <p className="course_price">Free</p>
                   ) : (
-                    <p className="course_price">₹{item.realPrice} <span><del>₹{item?.salePrice}</del></span></p>
+                    <p className="course_price">₹{item.salePrice} <span><del>₹{item?.realPrice}</del></span></p>
                   )}
-                  <p className="course_discount">{((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0)}% OFF</p>
+                  <p className="course_discount">{((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0) > 0 ? ((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0) + "% OFF" : "Free"}</p>
                 </p>
               </div>
               <div className="courses_btns">
@@ -88,13 +88,13 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                   </span>
                 </p>
                 <p className="course_duration">
-                  <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>150 Days</span>
+                  <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>{item.duration} Days</span>
                 </p>
                 <p className="price_discount">
                   {item?.realPrice === "0" ? (
                     <p className="course_price">Free</p>
                   ) : (
-                    <p className="course_price">₹100 <span><del>₹500</del></span></p>
+                    <p className="course_price">₹{item.realPrice} <span><del>₹{item?.salePrice}</del></span></p>
                   )}
                   <p className="course_discount">{((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0)}% OFF</p>
                 </p>

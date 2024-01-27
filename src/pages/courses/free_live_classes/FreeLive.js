@@ -65,10 +65,7 @@ const FreeLive = ({ Id }) => {
       </Modal>
 
       <div className="free_live_wrapper" data-aos="fade-right">
-        <h1>
-          <span className="free">FREE</span> &nbsp; Free Live Classes for
-          Competitive Exams Preparation
-        </h1>
+        <h1> <span className="free">FREE</span> &nbsp; Demo Classes </h1>
         <div className="free_live">
           {lectures?.data?.batchLectures?.length > 0 ? (
             lectures?.data?.batchLectures?.map((item, index) => (
@@ -136,7 +133,7 @@ const FreeLive = ({ Id }) => {
               </div>
             ))
           ) : (
-            <NotFound title={"Free live Classes"} />
+            <NotFound title={"Demo Classes"} />
           )}
         </div>
       </div>
