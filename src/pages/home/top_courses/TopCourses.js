@@ -19,10 +19,10 @@ const
     const navigate = useNavigate();
     const { getCourses } = useContext(CoursesData);
     const handleCategoryChange = (stream) => {
-      getCourses(stream);
+      getCourses(stream, 8);
     };
     useEffect(() => {
-      getCourses(selectedCategory, 10);
+      getCourses(selectedCategory, 8);
     }, [selectedCategory]);
 
     return (

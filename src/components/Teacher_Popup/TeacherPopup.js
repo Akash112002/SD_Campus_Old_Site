@@ -51,9 +51,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 ))}
               </p> */}
               <p>{data?.subject} </p>
-              {/* <p>
-                15+ years of UPSC teaching experience with renowned institutes
-              </p> */}
+              <p> {data?.qualification}</p>
               {/* <p>Mock Interview Panel list & Interview Expert</p> */}
             </div>
           </div>

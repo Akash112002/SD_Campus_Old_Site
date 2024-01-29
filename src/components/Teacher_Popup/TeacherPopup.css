@@ -103,7 +103,7 @@
 
 @media (max-width: 380px) {
   .teacher_popup {
-    height: 63vh;
+    height: auto;
   }
 
   .popup_close_icon {

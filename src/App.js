@@ -121,6 +121,7 @@ const App = () => {
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
           <Route path="/my-purchase" element={<MyPurchase />} />
           <Route path="/center-details" element={<CenterDetail />} />
+          <Route path='*' exact={true} element={<NotFound404 />} />
         </Routes>
       </div>
     </>

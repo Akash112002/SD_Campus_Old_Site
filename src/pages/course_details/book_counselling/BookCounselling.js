@@ -8,7 +8,14 @@ const BookCounselling = () => {
   const [ctaNumber, setCtaNumber] = useState();
   const { postCTA } = useContext(CoursesData);
   const handleCTA = () => {
-    postCTA(ctaNumber);
+    postCTA({
+      fullName: '',
+      msg: '',
+      utm_campaign: '',
+      utm_source: '',
+      utm_medium: '',
+      phoneNumber: ctaNumber
+    });
   };
   return (
     <>

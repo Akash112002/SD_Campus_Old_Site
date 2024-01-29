@@ -33,7 +33,7 @@ const Quizzes = ({ batchId }) => {
   useEffect(() => {
     getQuizByBatch(batchId);
   }, []);
-  // console.log("QUIZ DETAILS", quizDetails)
+  console.log("QUIZ DETAILS", quizDetails)
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
@@ -47,45 +47,42 @@ const Quizzes = ({ batchId }) => {
           <div className="quiz_container">
             {quizDetails?.not_attempted?.length > 0
               ? quizDetails?.not_attempted?.map((item, index) => (
-                  <div className="quiz_box" key={index}>
-                    <div className="quiz_left">
-                      <div className="left_upper_quiz">
-                        <p className="live_quiz"> • LIVE TEST</p>
-                        <p>UPSC Civ…</p>
-                        <p>+ 16 More</p>
-                      </div>
-                      <div className="left_mid">
-                        <h2>{item?.quiz_title}</h2>
-                        <div className="mid_detail">
-                          <p>
-                            <FaRegCircleQuestion />
-                            <span>{item?.no_ques}</span>
-                          </p>
-                          <p>
-                            <GrDocumentText />
-                            <span>{item?.eachQueMarks * item?.no_ques}</span>
-                          </p>
-                          <p>
-                            <IoMdTime />
-                            <span>{item?.duration}</span>
-                          </p>
-                        </div>
-                      </div>
-                      <div className="left_lower">
+                <div className="quiz_box" key={index}>
+                  <div className="quiz_left">
+                    <div className="left_upper_quiz">
+                      <p className="live_quiz"> • LIVE TEST</p>
+                      <h4>{item?.quiz_title}</h4>
+                    </div>
+                    <div className="left_mid">
+                      <p dangerouslySetInnerHTML={{ __html: item?.quiz_desc }}></p>
+                      <div className="mid_detail">
                         <p>
-                          Syllabus <IoLanguageOutline />
-                          <span>English</span>
+
+                          <span>{item?.no_ques} Questions</span>
                         </p>
-                        <p>{item?.quiz_created_at}</p>
+                        <p>
+                          <span><strong>Total Marks :</strong> {item?.eachQueMarks * item?.no_ques}</span>
+                        </p>
+                        <p>
+                          <span><strong>Duration :</strong> {item?.quiz_duration} Min.</span>
+                        </p>
                       </div>
                     </div>
-                    <NavLink to="/quiz-description">
-                      <div className="quiz_right">
-                        <button>Start Now</button>
-                      </div>
-                    </NavLink>
+                    <div className="left_lower">
+                      <p>
+                        <strong>Medium :</strong> {item?.language === "en" ? "English" : (item?.language === "hi" ? "Hindi" : "Bilingual")}
+                      </p>
+                      <p><strong>StartAt :</strong> {item?.quiz_created_at}</p>
+                      <p><strong>Negative Marking :</strong> {item?.is_negative == true ? item?.negativeMarks : "No"}</p>
+                    </div>
                   </div>
-                ))
+                  <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US">
+                    <div className="quiz_right">
+                      <button>Start Test</button>
+                    </div>
+                  </NavLink>
+                </div>
+              ))
               : "Test Not Found"}
           </div>
 
@@ -98,42 +95,39 @@ const Quizzes = ({ batchId }) => {
                 {quizDetails?.is_attempted?.map((item, index) => (
                   <div className="quiz_box" key={index}>
                     <div className="quiz_left">
-                      <div className="left_upper">
-                        <p className="live_quiz"> • LIVE TEST</p>
-                        {/* <p>{item.tag}</p> */}
-                        <p>UPSC Civ…</p>
-                        <p>+ 16 More</p>
+                      <div className="left_upper_quiz">
+                        {/* <p className="live_quiz"> • LIVE TEST</p> */}
+                        <h4>{item?.quiz_title}</h4>
                       </div>
                       <div className="left_mid">
-                        <h2>{item?.quiz_title}</h2>
+                        <p dangerouslySetInnerHTML={{ __html: item?.quiz_desc }}></p>
                         <div className="mid_detail">
                           <p>
-                            <FaRegCircleQuestion />
-                            <span>{item?.no_ques}</span>
+
+                            <span><strong>{item?.no_ques} Questions</strong></span>
                           </p>
                           <p>
-                            <GrDocumentText />
-                            <span>{item?.eachQueMarks * item?.no_ques}</span>
+                            <span><strong>Total Marks :</strong> {item?.eachQueMarks * item?.no_ques}</span>
                           </p>
                           <p>
-                            <IoMdTime />
-                            <span>{item.quiz_duration}</span>
+                            <span><strong>Duration :</strong> {item?.quiz_duration} Min.</span>
                           </p>
                         </div>
                       </div>
                       <div className="left_lower">
                         <p>
-                          Syllabus <IoLanguageOutline />
-                          {/* <span>{item.syllabus}</span> */}
-                          <span>English</span>
+                          <strong>Medium :</strong> {item?.language === "en" ? "English" : (item?.language === "hi" ? "Hindi" : "Bilingual")}
                         </p>
-                        <p>{item?.quiz_created_at}</p>
+                        <p><strong>StartAt :</strong> {item?.quiz_created_at}</p>
+                        <p><strong>Negative Marking :</strong> {item?.is_negative == true ? item?.negativeMarks : "No"}</p>
                       </div>
                     </div>
 
-                    <div className="quiz_right">
-                      <button>Result</button>
-                    </div>
+                    <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US">
+                      <div className="quiz_right">
+                        <button>View Result</button>
+                      </div>
+                    </NavLink>
                   </div>
                 ))}
               </div>

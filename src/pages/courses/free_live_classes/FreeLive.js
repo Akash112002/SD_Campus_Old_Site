@@ -33,18 +33,6 @@ const FreeLive = ({ Id }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const free_live_classes = [
-    {
-      class_name: "SSC CGL English Quiz",
-      class_title: "SSC CGL English Quiz",
-      date: "18th Sep",
-      time: "8:30 PM",
-      button_1: "Remind Me",
-      button_2: "View Series",
-      teacher_name: "XYZ Sir",
-    },
-  ];
-
   const { getLecturesByBatchId, lectures } = useContext(CoursesData);
 
   useEffect(() => {
@@ -54,7 +42,6 @@ const FreeLive = ({ Id }) => {
   // console.log('line65', lectures)
   return (
     <>
-      {/* <Button onClick={handleOpen}>Open modal</Button> */}
       <Modal
         open={open}
         onClose={handleClose}
@@ -78,36 +65,11 @@ const FreeLive = ({ Id }) => {
       </Modal>
 
       <div className="free_live_wrapper" data-aos="fade-right">
-        <h1>
-          <span className="free">FREE</span> &nbsp; Free Live Classes for
-          Competitive Exams Preparation
-        </h1>
+        <h1> <span className="free">FREE</span> &nbsp; Demo Classes </h1>
         <div className="free_live">
-          {/* <div className="free_live_class_box">
-            <span className="free2">FREE</span>&nbsp;
-            <span className="free_live_name">SSC CGL English Speed Quiz</span>
-            <div className="name_details">
-              <div className="live_class_left_side ">
-                <h1>SSC CGL English Expect</h1>
-                <p>
-                  <span className="live_dot">🔴</span>&nbsp; &nbsp;
-                  <span className="live_now">LIVE NOW</span>
-                </p>
-              </div>
-              <div className="live_class_right_side">
-                <img src={freeliveimg} alt="freeliveicon" />
-              </div>
-            </div>
-            <div className="live_class_buttons">
-              <button className="join_class">Join This Class</button>
-              <button>View Series</button>
-            </div>
-          </div> */}
-
-          {/* {free_live_classes.map((item, index) => ( */}
           {lectures?.data?.batchLectures?.length > 0 ? (
             lectures?.data?.batchLectures?.map((item, index) => (
-              <div className="free_live_class_box">
+              <div className="free_live_class_box" key={index}>
                 <span className="free2">{index === 0 ? "FREE" : "PAID"}</span>
                 &nbsp;
                 <span className="free_live_name">{item?.subjects}</span>
@@ -171,7 +133,7 @@ const FreeLive = ({ Id }) => {
               </div>
             ))
           ) : (
-            <NotFound title={"Free live Classes"} />
+            <NotFound title={"Demo Classes"} />
           )}
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./MyProfile.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Navbar from "../../components/Navbar/Navbar";
@@ -13,12 +13,48 @@ import { HiChevronRight } from "react-icons/hi2";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+import Modal from '@mui/material/Modal';
+import { Box } from "@mui/material";
+import UpdateUserProfile from "./UpdateUserProfile/UpdateUserProfile";
 
+const style = {
+  position: 'absolute',
+  display: 'flex',
+  justifyContent: 'center',
+  alignItems: 'center',
+  flexDirection: 'column',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 500,
+  height: '60vh',
+  bgcolor: 'white',
+  // border: '3px solid lightgray',
+  boxShadow: 24,
+  borderRadius: '20px',
+  p: 4,
+};
 const MyProfile = () => {
   const { myProfile, myProfileData } = useContext(CoursesData)
+  const [open, setOpen] = useState(false)
+  const handleOpen = () => { setOpen(true) }
+  const handleClose = () => { setOpen(false) }
   const navigate = useNavigate()
 
-  useEffect(() => { myProfile() }, [])
+  const isLoggedIn = localStorage.getItem('isLoggedIn')
+
+  useEffect(() => {
+    if (isLoggedIn) {
+      myProfile()
+    }
+    else {
+      navigate('/login')
+    }
+  }, []);
+
+  // useEffect(() => { myProfile() }, [])
   const handleLogout = () => {
     localStorage.clear();
     localStorage.removeItem("userDetails");
@@ -36,6 +72,21 @@ const MyProfile = () => {
     <>
       <Navbar />
       <Toaster />
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <Box sx={style}>
+          {/* <Typography sx={{ textAlign: 'center', fontSize: '20px', fontWeight: '500' }}>
+            Update Your Name
+          </Typography> */}
+          <UpdateUserProfile userData={myProfileData} handleClose={handleClose} />
+
+
+        </Box>
+      </Modal >
       <div className="my_profile_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1rem" }}>
@@ -49,7 +100,7 @@ const MyProfile = () => {
                   alt="profile"
                   className="profile_upload_icon"
                 />
-                <img src={cameraIcon} alt="camera" className="camera_icon" />
+                {/* <img src={cameraIcon} alt="camera" className="camera_icon" /> */}
               </div>
 
               <h3>{myProfileData?.FullName}</h3>
@@ -63,7 +114,7 @@ const MyProfile = () => {
                 {myProfileData?.enrollId}
               </p>
             </div>
-            <div className="profile_lower">
+            <div className="profile_lower" onClick={() => handleOpen()}>
               <div className="lower_profile_box">
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "1rem" }}

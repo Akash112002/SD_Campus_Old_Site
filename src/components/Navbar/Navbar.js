@@ -25,7 +25,7 @@ const Navbar = () => {
 
   useEffect(() => {
     getAllCategory();
-    getBlogs();
+    // getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -244,10 +244,10 @@ const Navbar = () => {
                   {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography> */}
-                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
+                  <Typography sx={{ padding: "10px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-profile')}>
                     My Profile
-                  </Typography>*/}
-                  <Typography sx={{ p: 2, fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
+                  </Typography>
+                  <Typography sx={{ padding: "8px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
                     My Courses
                   </Typography>
                   <div className="login_signup" onClick={handleLogout}>

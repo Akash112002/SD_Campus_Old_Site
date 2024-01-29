@@ -12,32 +12,6 @@ const VideoBox = ({ yt_title, view }) => {
     getallYoutube()
   }, [])
 
-  const top_educators_videos = [
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-  ];
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
