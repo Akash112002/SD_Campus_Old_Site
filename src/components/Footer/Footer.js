@@ -66,7 +66,7 @@ const Footer = () => {
             </div>
             <div className="courses">
               <h3>Products</h3>
-              <NavLink to="https://store.sdcampus.com/popular-products">
+              <NavLink to="/my-courses">
                 <p>Live Classes</p>
               </NavLink>
               <NavLink to="https://exams.sdcampus.com/">
