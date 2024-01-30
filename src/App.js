@@ -74,11 +74,39 @@ const App = () => {
 
   // console.log(process.env);
 
+  const redirectionMap = {
+    "/blogs": "/exams",
+    "/courses": "/",
+    "/exam_info": "/exams",
+    "/zfowysg37270betidm72m": "/",
+    "/vjkrnwa31182xetidm37i.htm": "/",
+    "/product/jnv/": "/",
+    "/vakdzno8926xetidm81i": "/",
+    "/chandigarh-jbt-teacher-salary": "/other-teaching-exams",
+    "/all-courses/": "/",
+    "/product/nda-prabal/": "/defence-online-coaching",
+    // Add more redirections based on your provided data
+  };
+
+  const [redirectUrl, setRedirectUrl] = useState(null);
+
+  useEffect(() => {
+    const currentPath = window.location.pathname;
+    const redirectPath = redirectionMap[currentPath];
+    if (redirectPath) {
+      setRedirectUrl(redirectPath);
+    }
+  }, []);
+
   return (
     <>
       <div style={{ width: "100%" }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          {/* {Object.keys(redirectionMap).map(from => (
+            <Route key={from} path={from} exact />
+          ))} */}
+          {/* {redirectUrl && <Route render={() => window.location.replace(redirectUrl)} />} */}
           <Route exact path="/pdfShow" element={<PdfPreview />} />
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
