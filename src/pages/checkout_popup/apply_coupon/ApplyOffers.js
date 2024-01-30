@@ -7,7 +7,7 @@ import toast, { Toaster } from "react-hot-toast";
 // import { padding } from "@mui/system";
 
 const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
-  // console.log('line6', course)
+
 
   const [couponReset, setCouponReset] = useState(true);
   const {
@@ -35,7 +35,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
     const data = {
       couponCode: couponCode,
       // link: item?.link,
-      linkWith: helper,
+      linkWith: course?.id,
       link: "batch",
     };
     if (couponCode !== "") {

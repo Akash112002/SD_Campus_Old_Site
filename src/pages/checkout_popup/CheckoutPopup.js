@@ -47,7 +47,7 @@ const CheckoutPopup = ({ course, payModal }) => {
   const navigate = useNavigate()
   const handleClickOpen = () => {
     if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
-    else (navigate('/login'))
+    else (navigate(`/login?ref=${window.location.href}`))
   };
 
   const handleClose = (value) => {

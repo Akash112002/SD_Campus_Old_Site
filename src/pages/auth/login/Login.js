@@ -26,7 +26,7 @@ const Login = () => {
   // console.log('PreviosLogin', previousPageURL)
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const refer = searchParams.get('refer')
+  const ref = searchParams.get('ref')
 
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
@@ -51,7 +51,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    signup(userDetails, location?.state?.from, refer);
+    signup(userDetails, location?.state?.from, ref);
   };
   // console.log(userDetails)
 

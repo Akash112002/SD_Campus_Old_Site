@@ -118,9 +118,9 @@ const CategoryPage = ({ title }) => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
-        <Title>SD Campus: {courses?.data ? courses?.data[0]?.category.title : 'title'}</Title>
-        <Meta name="description" content={courses?.data?.map((item) => item.batchName)} />
-        <Meta name="keywords" content={courses?.data?.map((item) => item.batchName)} />
+        <Title>{courses?.data ? courses?.data[0]?.category.metaTitle : 'title'}</Title>
+        <Meta name="description" content={courses?.data[0]?.category.metaDesc} />
+        <Meta name="keywords" content={courses?.data[0]?.category.metaDesc} />
         <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={`/${courses?.data[0]?.category.slug}`} />
         <link rel="canonical" href={window.location.href} />
@@ -128,14 +128,14 @@ const CategoryPage = ({ title }) => {
         <Meta property="og:site_name" content="SD Campus -" />
         <Meta property="og:type" content="website" />
         <Meta property="og:title" content={courses?.data[0]?.category.title} />
-        <Meta property="og:description" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta property="og:description" content={courses?.data[0]?.category.metaDesc} />
         <Meta property="og:image" content={courses?.data[0]?.banner} />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
-        <Meta name="twitter:title" content={courses?.data[0]?.category.title} />
-        <Meta name="twitter:description" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta name="twitter:title" content={courses?.data[0]?.category.metaTitle} />
+        <Meta name="twitter:description" content={courses?.data[0]?.category.metaDesc} />
         <Meta name=" twitter:image" content={courses?.data[0]?.banner} />
       </HeadProvider>
 

@@ -60,7 +60,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                         navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                       }
                     } else {
-                      navigate("/login");
+                      navigate(`/login?ref=${window.location.href}`);
                     }
                   }
                 }}>Buy Now</button>
@@ -118,7 +118,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     if (localStorage.getItem("isLoggedIn")) {
                       navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                     } else {
-                      navigate("/login");
+                      navigate(`/login?ref=${window.location.href}`);
                     }
                   }
                 }}>Buy Now</button>
