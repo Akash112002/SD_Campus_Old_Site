@@ -773,17 +773,17 @@ async function generateSitemap() {
 
         let courseMap = []
         for (var i = 0; i < batcheUrls.length; i++) {
-            courseMap.push({ categorySlug: batcheUrls[i].cat, batchSlug: batcheUrls[i].slug });
+            courseMap.push({ categorySlug: batcheUrls[i].cat, batchSlug: batcheUrls[i].slug, lastmod: lastModifiedDate, changefreq: changeFrequency, priority: priorityValue });
         }
 
         let examsCatMap = [];
         for (var i = 0; i < cateUrls.length; i++) {
-            examsCatMap.push({ categorySlug: cateUrls[i] });
+            examsCatMap.push({ categorySlug: cateUrls[i], lastmod: lastModifiedDate, changefreq: changeFrequency, priority: priorityValue });
         }
 
         let examsCatPostMap = [];
         for (var i = 0; i < examsCateBlogUrls.length; i++) {
-            examsCatPostMap.push({ categorySlug: examsCateBlogUrls[i].cat, slug: examsCateBlogUrls[i].slug });
+            examsCatPostMap.push({ categorySlug: examsCateBlogUrls[i].cat, slug: examsCateBlogUrls[i].slug, lastmod: lastModifiedDate, changefreq: changeFrequency, priority: priorityValue });
         }
         // console.log(courseCatMap)
         const paramsConfig = {
@@ -798,7 +798,11 @@ async function generateSitemap() {
         await sitemap
             .applyParams(paramsConfig)
             .build("https://www.sdcampus.com")
-            .save("./public/sitemap.xml");
+            .save("./public/sitemap.xml", {
+                lastmod: true,
+                changefreq: true,
+                priority: true
+            });
 
         console.log("Sitemap generated successfully!");
     } catch (e) {
