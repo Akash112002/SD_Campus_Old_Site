@@ -46,7 +46,7 @@ const MyCourses = () => {
             <div className="mycourse_container">
               {myCourses?.length > 0 ? myCourses?.map((item, index) => (
                 <div className="mycourses_box">
-                  <img src={item?.banner} alt="cover" />
+                  <img src={item?.banner} alt="cover" style={{height :'150px'}}/>
 
                   <div className="mycourse_description">
                     <h2>{item?.batchName}</h2>
