@@ -174,9 +174,9 @@ const Footer = () => {
               </NavLink>
             </div>
           </div>
-          <div className="copyright" style={{}}>
+          <div className="copyright">
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
-            <p style={{ textAlign: "right", paddingTop: "5px" }}>
+            <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
               Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt.
               Ltd. All rights reserved.{" "}
