@@ -80,7 +80,15 @@ const StepperBox = ({ coupon, course }) => {
 
   // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
-    let amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+    let amount
+    if (verifyCouponResponse) {
+      amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+    }
+    else {
+      amount = parseFloat(course?.discount)
+    }
     // console.log(course?.amount)
     // const helper =
     const dataForGenerate = {

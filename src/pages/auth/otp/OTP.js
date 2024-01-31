@@ -110,7 +110,7 @@ const OTP = () => {
                     <OutlinedInput className='otp_input' placeholder="" onChange={(e) => setOtp(prev => ({ ...prev, ones: e.target.value }))} /> */}
         </div>
         <div className='otp_right_register'>
-          <p>{location?.state?.otp} <span style={{ cursor: 'pointer' }} onClick={() => { navigate('/signup') }}>Change</span></p>
+          <p>{location?.state?.otp} <span style={{ cursor: 'pointer' }} onClick={() => { navigate(`/login?ref=${ref}`) }}>Change</span></p>
 
         </div>
         <div className='otp_right_button_cont'>
