@@ -162,15 +162,20 @@ const CategoryPage = ({ title }) => {
                 {banner?.data?.map((item, index) => {
                   return (
                     <div className="banner" key={index}>
-                      {item.link === "batch" ? (
-                        <a href={"courses_details/" + item.linkWith}>
-                          {" "}
-                          <img src={item?.url} alt={item?.title} />
-                        </a>
-                      ) : (
-                        <a href="#">
-                          {" "}
-                          <img src={item?.url} alt={item?.title} />
+                      {item && (
+                        <a
+                          href={
+                            item.link === "batch"
+                              ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                              : item.link === "category"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
+                          }
+                          target={item.link === "link" ? "_blank" : "_self"}
+                        >
+                          <img src={item.url} alt={item.title} />
                         </a>
                       )}
                     </div>
