@@ -4,6 +4,7 @@ Disallow: /*.php$
 Disallow: /*.html$
 Disallow: /*.htm$
 Disallow: /blog/*.php
+Disallow: /blogs/*.php
 
 
 Sitemap: https://www.sdcampus.com/sitemap.xml
