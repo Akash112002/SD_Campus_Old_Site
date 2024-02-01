@@ -747,7 +747,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog?platform=website&?pageSize=${limit}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLatestBlog?platform=website&pageSize=${limit}`,
                 config
             )
             .then((res) => {

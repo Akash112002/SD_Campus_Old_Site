@@ -26,7 +26,7 @@ const getSiteMap = async () => {
 
     axios
         .get(
-            `http://localhost:3002/api/v1/webContains/getSiteMap`,
+            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSiteMap`,
             config
         )
         .then((res) => {
