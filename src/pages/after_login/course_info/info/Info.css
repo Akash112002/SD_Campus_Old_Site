@@ -15,7 +15,7 @@
   justify-content: space-between;
 }
 
-.laptop_btn>button {
+.laptop_btn > button {
   background: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -24,11 +24,11 @@
   padding: 10px 15px;
 }
 
-.info_upper>h2 {
+.info_upper > h2 {
   font-weight: 600;
 }
 
-.info_lower>img {
+.info_lower > img {
   width: 100%;
   max-height: 350px;
 }
@@ -53,15 +53,17 @@ ol {
   margin-left: 1rem;
 }
 
-ol>li {
+ol > li {
   margin-top: 0.5rem;
 }
 
 .know_your_teachers {
   margin-top: 2rem;
+  /* display: flex;
+  align-items: flex-start; */
 }
 
-.know_your_teachers>h2 {
+.know_your_teachers > h2 {
   font-weight: 600;
 }
 
@@ -70,11 +72,11 @@ ol>li {
 }
 
 @media (max-width: 550px) {
-  .info_upper>h2 {
+  .info_upper > h2 {
     font-size: 1.3rem;
   }
 
-  .info_upper>button {
+  .info_upper > button {
     padding: 10px;
   }
 
@@ -82,7 +84,7 @@ ol>li {
     font-size: 0.9rem;
   }
 
-  ol>li {
+  ol > li {
     font-size: 0.9rem;
   }
 
@@ -90,7 +92,7 @@ ol>li {
     display: flex;
   }
 
-  .phone_btn>button {
+  .phone_btn > button {
     background: #fff;
     font-weight: 600;
     cursor: pointer;
@@ -107,15 +109,15 @@ ol>li {
 }
 
 @media (max-width: 400px) {
-  .info_upper>h2 {
+  .info_upper > h2 {
     font-size: 1.1rem;
   }
 
-  .info_upper>button {
+  .info_upper > button {
     padding: 8px;
   }
 
-  .phone_btn>button {
+  .phone_btn > button {
     background: #fff;
     font-weight: 600;
     cursor: pointer;
