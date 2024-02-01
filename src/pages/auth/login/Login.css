@@ -21,10 +21,7 @@
 }
 
 .login_left {
-  background: linear-gradient(
-    rgba(103, 61, 230, 100),
-    rgba(226, 225, 254, 100)
-  );
+  background: var(--secondaryColor);
   width: 35%;
   display: flex;
   justify-content: center;
@@ -73,7 +70,7 @@
   color: var(--textGray);
 }
 
-.input_email {
+.login_input_email {
   display: flex !important;
   width: 400px !important;
   /* padding: 16px 385px 15px 22px; */
@@ -101,7 +98,7 @@
   cursor: pointer;
 }
 
-.login_right_button {
+.login_right_btn {
   margin-top: 20px !important;
   color: #fff !important;
   width: 400px !important;
@@ -154,6 +151,37 @@
   }
 } */
 
+@media (max-width: 1124px) {
+  .login_left > img {
+    margin-left: 1rem;
+    left: 5%;
+    height: 80%;
+  }
+
+  .login_input_email {
+    width: 280px !important;
+  }
+
+  .login_right_btn {
+    width: 290px !important;
+    font-size: 1rem !important;
+  }
+
+  .login_bottom_text {
+    width: 70%;
+  }
+
+  .login_right_img > img {
+    width: 17rem;
+  }
+}
+
+@media (max-width: 1000px) {
+  .login_left > img {
+    display: none;
+  }
+}
+
 @media (max-width: 768px) {
   .login_left {
     display: none;
@@ -165,11 +193,11 @@
     font-size: 1.4rem;
   }
 
-  .input_email {
+  .login_input_email {
     width: 320px !important;
   }
 
-  .login_right_button {
+  .login_right_btn {
     width: 300px !important;
     font-size: 1rem !important;
   }
@@ -179,10 +207,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background: linear-gradient(
-      rgba(103, 61, 230, 100),
-      rgba(226, 225, 254, 100)
-    );
+    background: var(--secondaryColor);
     height: 100%;
   }
 
@@ -203,16 +228,31 @@
   }
 }
 
-@media (max-width: 350px) {
-  .input_email {
+@media (max-width: 400px) {
+  .login_input_email {
     width: 260px !important;
-  }
-  .email_input_conatiner {
-    margin-left: 10px !important;
   }
 
-  .login_right_button {
+  .login_right_btn {
     width: 260px !important;
+  }
+
+  .login_right_input_container {
+    margin-left: 15px;
+  }
+}
+
+@media (max-width: 350px) {
+  .login_input_email {
+    width: 100% !important;
+  }
+
+  .login_right_input_container {
+    margin-right: 1rem;
+  }
+
+  .login_right_btn {
+    width: 220px !important;
   }
 
   .login_right_input_container > p {

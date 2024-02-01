@@ -132,7 +132,7 @@ const Login = () => {
             <FormControl variant="outlined" className="email_input_conatiner">
               <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
               <OutlinedInput
-                className="input_email"
+                className="login_input_email"
                 type="number"
                 name="user_phone"
                 onChange={(e) => handleChange(e)}
@@ -142,7 +142,7 @@ const Login = () => {
           </div>
           {/* <p className="login_forgetPassword">Forgot Password?</p> */}
           <div className="login_right_button_cont">
-            <Button className="login_right_button" onClick={handleSubmit}>
+            <Button className=" login_right_btn" onClick={handleSubmit}>
               Send OTP
             </Button>
           </div>
