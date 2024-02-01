@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, NavLink } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
@@ -55,6 +55,7 @@ import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
+import { FaWhatsappSquare } from "react-icons/fa";
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 // pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -63,7 +64,6 @@ import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterD
 // ).toString();
 
 const App = () => {
-
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
   }, []);
@@ -149,8 +149,15 @@ const App = () => {
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
           <Route path="/my-purchase" element={<MyPurchase />} />
           <Route path="/center-details" element={<CenterDetail />} />
-          <Route path='*' exact={true} element={<NotFound404 />} />
+          <Route path="*" exact={true} element={<NotFound404 />} />
         </Routes>
+
+        <div className="floating-icon">
+          <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
+            {" "}
+            <FaWhatsappSquare />
+          </NavLink>
+        </div>
       </div>
     </>
   );
