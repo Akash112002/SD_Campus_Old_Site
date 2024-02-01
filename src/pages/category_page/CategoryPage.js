@@ -24,6 +24,7 @@ import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
 import { Menu } from "@mui/icons-material";
 import { HeadProvider, Title, Meta } from 'react-head';
+import { ToastBar, Toaster } from "react-hot-toast";
 
 const CustomPrevArrow = (props) => {
   return (
@@ -140,6 +141,7 @@ const CategoryPage = ({ title }) => {
       </HeadProvider>
 
       <Navbar />
+      <Toaster />
       {loading ? (
         <div
           style={{
@@ -160,6 +162,7 @@ const CategoryPage = ({ title }) => {
             <div>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
+
                   return (
                     <div className="banner" key={index}>
                       {item && (

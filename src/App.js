@@ -56,6 +56,7 @@ import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
 import { FaWhatsappSquare } from "react-icons/fa";
+
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
 // pdfjs.GlobalWorkerOptions.workerSrc = new URL(
@@ -145,6 +146,7 @@ const App = () => {
 
           <Route path="/exams/:categorySlug" element={<JobPage />} />
 
+          {/* <Route path="/sitemap" element={< />} /> */}
           <Route path="/my-profile" element={<MyProfile />} />
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
           <Route path="/my-purchase" element={<MyPurchase />} />

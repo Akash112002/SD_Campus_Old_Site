@@ -22,14 +22,14 @@ const Exams = () => {
     latestBlogs,
     categoryBlogs,
     courses,
+    getCourses
   } = useContext(CoursesData);
-  // const item = [1,2,3,4,5];
-  const [items, setItems] = useState([]);
-  //  console.log(category);
+
   useEffect(() => {
     getLatestBlogs(6);
     // getAllCategory();
-    // getBlogs();
+    getBlogs();
+    getCourses('All', 8)
     // getAllBlogs()
     // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
   }, []);
@@ -138,11 +138,11 @@ const Exams = () => {
             </div>
           </Wrapper> */}
 
-          <div className="exams_top_courses">
+          {/* <div className="exams_top_courses">
             <Wrapper>
               <TopCourses courses={courses} />
             </Wrapper>
-          </div>
+          </div> */}
           {/* <div>
             <Community />
           </div> */}

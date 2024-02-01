@@ -22,15 +22,17 @@ const JobPage = () => {
     courses,
     particularCategoryBlogs,
     getBlogsByCategory,
+    // getBlogs
   } = useContext(CoursesData);
   const navigate = useNavigate();
   const { categorySlug } = useParams();
   useEffect(() => {
+    // getBlogs()
     getBlogsByCategory(categorySlug);
     getLatestBlogs();
     getCourses(categorySlug, 2);
   }, []);
-  console.log("Per", latestBlogs)
+  // console.log("Per", courses)
   const title = latestBlogs?.blogs[0]?.category?.title + ":" + latestBlogs?.blogs[0]?.title
   return (
     <>
@@ -144,7 +146,7 @@ const JobPage = () => {
                 <p>Courses ─────────</p>
                 <div style={{ marginTop: "1rem", padding: "20px" }}>
                   {" "}
-                  <Course_Exam_Box courses={courses} />{" "}
+                  <Course_Exam_Box courses={courses?.data} />{" "}
                 </div>
               </div>
 

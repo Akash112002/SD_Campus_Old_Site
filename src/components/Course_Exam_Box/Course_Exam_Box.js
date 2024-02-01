@@ -5,17 +5,18 @@ import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import toast from "react-hot-toast";
+import { Skeleton, Stack } from "@mui/material";
 
-const CourseExamBox = ({ courses, slug, from, filter }) => {
+const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
   const navigate = useNavigate();
   const { freePurchaseCourses } = useContext(CoursesData);
-
+  // console.log('Courses', courses)
   return (
     <div className="quality_courses">
       {from !== 'myCourses' ? (
-        courses?.length > 0 ? (
+        !loading ? (courses?.length > 0 ? (
           courses.map((item, index) => (
-            <div className="quality_course_box" key={index}>
+            (<div className="quality_course_box" key={index}>
               <img src={item.banner} alt="posterImg" height={150} width={400} />
               <div className="course_box_description">
                 <h1>{item.batchName?.slice(0, 25)}{item.batchName?.length > 25 ? "..." : ""}</h1>
@@ -52,27 +53,37 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     if (localStorage.getItem("isLoggedIn")) {
                       if (item?.salePrice === '0') {
                         freePurchaseCourses(item?.id);
-                        toast.success("Course Purchased Successfully!");
-                        setTimeout(() => {
-                          navigate('/my-courses');
-                        }, 1500);
+                        // toast.success("Course Purchased Successfully!");
+                        // setTimeout(() => {
+                        //   navigate('/my-courses');
+                        // }, 1500);
                       } else {
                         navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                       }
                     } else {
-                      navigate(`/login?ref=${window.location.href}`);
+                      navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
                     }
                   }
                 }}>Buy Now</button>
               </div>
-            </div>
+            </div>)
           ))
         ) : (
           <NotFound title={"Course"} />
-        )
+        )) : [1, 2, 3, 4].map(() => {
+          return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
+            <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
+            <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
+            <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
+            <Stack direction='row' spacing={1}>
+              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+            </Stack>
+          </Stack>
+        })
       ) : (
         from === 'myCourses' && courses?.length !== 0 ? (
-          courses.map((item, index) => (
+          !loading ? (courses.map((item, index) => (
             <div className="quality_course_box" key={index}>
               <img src={item.banner} alt="posterImg" height={150} width={400} />
               <div className="course_box_description">
@@ -104,10 +115,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                   if (from !== "test") {
                     if (item?.salePrice === '0') {
                       freePurchaseCourses(item?.id);
-                      toast.success("Course Purchased Successfully!");
-                      setTimeout(() => {
-                        navigate('/my-courses');
-                      }, 1500);
+                      // toast.success("Course Purchased Successfully!");
+                      // setTimeout(() => {
+                      //   navigate('/my-courses');
+                      // }, 1500);
                     } else {
                       navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
                     }
@@ -118,18 +129,29 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     if (localStorage.getItem("isLoggedIn")) {
                       navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                     } else {
-                      navigate(`/login?ref=${window.location.href}`);
+                      navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
                     }
                   }
                 }}>Buy Now</button>
               </div>
             </div>
           ))
-        ) : (
-          <NotFound title={"New Courses"} />
-        )
-      )}
-    </div>
+          ) : (
+            <NotFound title={"New Courses"} />
+          )) : [1, 2, 3, 4].map(() => {
+            return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
+              <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
+              <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
+              <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
+              <Stack direction='row' spacing={1}>
+                <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+                <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+              </Stack>
+            </Stack>
+          })
+      )
+      }
+    </div >
   );
 };
 
