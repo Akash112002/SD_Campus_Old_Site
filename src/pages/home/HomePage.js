@@ -40,6 +40,7 @@ const HomePage = () => {
     banner,
     selectedCategory,
     setSelectedCategory,
+    getSiteMap
   } = useContext(CoursesData);
 
   const details = JSON.parse(localStorage.getItem("details"));
@@ -49,6 +50,7 @@ const HomePage = () => {
   const [updateName, setUpdateName] = useState(false);
   const [updateStream, setUpdateStream] = useState(false);
   useEffect(() => {
+
     setTimeout(() => {
       if (isNameAdded == "" || isNameAdded == "Name") {
         setUpdateName(true);

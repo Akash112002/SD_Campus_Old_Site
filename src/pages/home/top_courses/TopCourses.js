@@ -17,13 +17,14 @@ const
     from,
   }) => {
     const navigate = useNavigate();
-    const { getCourses } = useContext(CoursesData);
+    const { getCourses, loading } = useContext(CoursesData);
     const handleCategoryChange = (stream) => {
       getCourses(stream, 8);
     };
     useEffect(() => {
       getCourses(selectedCategory, 8);
     }, [selectedCategory]);
+
 
     return (
       <>
@@ -93,7 +94,7 @@ const
               );
             })}
           </div>
-          <Course_Exam_Box courses={courses} />
+          <Course_Exam_Box courses={courses} loading={loading} />
 
           {/* <button
           className="explore_exam"

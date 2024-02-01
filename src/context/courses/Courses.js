@@ -82,7 +82,8 @@ export const CoursesDataContext = ({ children }) => {
 
 
     const getCourses = async (stream, limit, from) => {
-        // console.log("Stream", stream)
+
+        setLoading(true)
         stream = (stream === "All") ? '' : stream;
         if (!limit) limit = 50
         const token = localStorage.getItem("token");
@@ -106,6 +107,7 @@ export const CoursesDataContext = ({ children }) => {
                     navigate('/404')
                 } else {
                     setCourses(res?.data);
+                    setLoading(false)
                 }
 
             })
@@ -1520,6 +1522,9 @@ export const CoursesDataContext = ({ children }) => {
             .then((res) => {
                 if (res?.data?.status) {
                     toast.success(res?.data?.msg)
+                    setTimeout(() => {
+                        navigate('/my-courses');
+                    }, 1500);
 
                 }
                 else {
@@ -1585,6 +1590,34 @@ export const CoursesDataContext = ({ children }) => {
             .catch((e) => console.log(e));
 
     };
+    //SiteMap
+    const [sitemapData, setSiteMapData] = useState()
+    const getSiteMap = async () => {
+        // setLoading(true)
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken ? authToken : ''}`,
+            },
+        };
+
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSiteMap`,
+                config
+            )
+            .then((res) => {
+                setSiteMapData(res);
+                // setBlog(res?.data?.data);
+
+                // setMyPurchaseData(res?.data?.data);
+                // setLoading(false)
+            })
+            .catch((e) => console.log(e));
+
+    };
 
 
 
@@ -1643,6 +1676,8 @@ export const CoursesDataContext = ({ children }) => {
         myProfile: myProfile,
         myPurchase: myPurchase,
         updateUserProfile: updateUserProfile,
+        getSiteMap: getSiteMap,
+        sitemapData: sitemapData,
         myProfileData: myProfileData,
         myPurchaseData: myPurchaseData,
         freePurchaseCourse: freePurchaseCourse,
