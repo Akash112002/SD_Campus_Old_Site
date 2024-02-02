@@ -18,80 +18,101 @@ import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import login_logo from "../../../assets/logo_store.png";
 
 const NameUpdate = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const ref = searchParams.get("ref");
 
-    const [searchParams, setSearchParams] = useSearchParams();
-    const ref = searchParams.get('ref')
+  const navigate = useNavigate();
+  const { updateUserName } = useContext(CoursesData);
+  const [showPassword, setShowPassword] = useState(false);
+  const location = useLocation();
+  const handleClickShowPassword = () => setShowPassword((show) => !show);
+  const handleMouseDownPassword = (event) => {
+    event.preventDefault();
+  };
 
-    const navigate = useNavigate();
-    const { updateUserName } = useContext(CoursesData);
-    const [showPassword, setShowPassword] = useState(false);
-    const location = useLocation();
-    const handleClickShowPassword = () => setShowPassword((show) => !show);
-    const handleMouseDownPassword = (event) => {
-        event.preventDefault();
-    };
+  const [userDetails, setUserDetails] = useState();
 
-    const [userDetails, setUserDetails] = useState();
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setUserDetails(value);
+    // setUserDetails((prev) => ({ ...prev, [name]: value }));
+  };
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setUserDetails(value)
-        // setUserDetails((prev) => ({ ...prev, [name]: value }));
-    };
+  const handleSubmit = () => {
+    updateUserName(userDetails, ref);
+  };
+  // console.log(userDetails)
 
-    const handleSubmit = () => {
-        updateUserName(userDetails, ref);
-    };
-    // console.log(userDetails)
+  return (
+    <div className="name_update_wrapper">
+      <div className="name_update_container">
+        <div className="login_left">
+          <img src={login_bg} />
+        </div>
+        <Toaster />
+        <div className="login_right">
+          <div className="login_right_img">
+            <img src={login_logo} alt="logo" />
+          </div>
+          <Typography className="login_right_title">
+            <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
+              Welcome to
+            </span>{" "}
+            <br />
+            <span>SD Campus</span>
+          </Typography>
+          <div className="login_right_input_container">
+            <p>Please enter your name </p>
+            <FormControl variant="outlined" className="email_input_conatiner">
+              <InputLabel style={{ width: "20rem" }}>Name</InputLabel>
+              <OutlinedInput
+                className="login_input_email"
+                type="text"
+                name="name"
+                onChange={(e) => handleChange(e)}
+                // label="number"
+              />
+            </FormControl>
+          </div>
+          {/* <p className="login_forgetPassword">Forgot Password?</p> */}
+          <div className="login_right_button_cont">
+            <Button className="login_right_btn" onClick={handleSubmit}>
+              Update
+            </Button>
+          </div>
+          <p
+            style={{ paddingTop: "10px", margin: "0px 10px 0px 10px" }}
+            className="login_bottom_text"
+          >
+            By signing up, you agree to our{" "}
+            <a
+              style={{ color: "#9603f2" }}
+              href="https://www.sdcampus.com/privacy-policy"
+            >
+              Privacy Policy
+            </a>{" "}
+            and{" "}
+            <a
+              style={{ color: "#9603f2" }}
+              href="https://www.sdcampus.com/terms-and-conditions"
+            >
+              Terms of Service
+            </a>
+          </p>
 
-    return (
-        <div className="login_container">
-            <div className="login_left">
-                <img
-                    src={login_bg}
-                    style={{ objectFit: "cover", height: "100%", width: "100%" }}
-                />
-            </div>
-            <Toaster />
-            <div className="login_right">
-                <img src={logo} alt="logo" />
-                <Typography className="login_right_title">
-                    <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
-                    <br />
-                    <span>SD Campus</span>
-                </Typography>
-                <div className="login_right_input_container">
-                    <p>Please enter your name </p>
-                    <FormControl variant="outlined" className="email_input_conatiner">
-                        <InputLabel style={{ width: "20rem" }}>Name</InputLabel>
-                        <OutlinedInput
-                            className="input_email"
-                            type="text"
-                            name="name"
-                            onChange={(e) => handleChange(e)}
-                        // label="number"
-                        />
-                    </FormControl>
-                </div>
-                {/* <p className="login_forgetPassword">Forgot Password?</p> */}
-                <div className="login_right_button_cont">
-                    <Button className="login_right_button" onClick={handleSubmit}>
-                        Update
-                    </Button>
-                </div>
-                <p style={{ paddingTop: '10px', margin: "0px 10px 0px 10px" }}>By signing up, you agree to our <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/privacy-policy">Privacy Policy</a> and <a style={{ color: "#9603f2" }} href="https://www.sdcampus.com/terms-and-conditions">Terms of Service</a></p>
-
-                {/* <div className="login_right_sign_in_with">
+          {/* <div className="login_right_sign_in_with">
           <p>───── or sign in with ─────</p>
         </div>
         <div className="login_right_google">
           <img src={googleIcon} alt="google" />
         </div> */}
-            </div>
         </div>
-    );
+      </div>
+    </div>
+  );
 };
 
 export default NameUpdate;
