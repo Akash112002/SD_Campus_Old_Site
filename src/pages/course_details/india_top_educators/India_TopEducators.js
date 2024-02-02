@@ -33,9 +33,9 @@ const India_TopEducators = () => {
                   id="frame"
                   src={item?.video_url}
                   title={item?.title}
-                  frameborder="0"
+                  frameBorder="0"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowfullscreen
+                  allowFullScreen
                 ></iframe>
 
                 {/* <img src={item.playBtn} alt="playbutton" className="play_btn" /> */}

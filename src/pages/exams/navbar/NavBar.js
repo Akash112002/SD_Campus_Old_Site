@@ -16,7 +16,7 @@ const NavBar = () => {
 
   useEffect(() => {
     getAllCategory();
-    // getBlogs();
+    getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -141,13 +141,22 @@ const NavBar = () => {
                         <p>{item.title}</p>
                         {item.data.map((item2, index2) => {
                           return (
-                            <div key={index2}
-                              onClick={() => navigate(`/exams/${item2?.category?.slug}/${item2?.slug}`, {
-                                state: {
-                                  id: item2?.id
-                                }
-                              })}>{item2.title}</div>
-                          )
+                            <div
+                              key={index2}
+                              onClick={() =>
+                                navigate(
+                                  `/exams/${item2?.category?.slug}/${item2?.slug}`,
+                                  {
+                                    state: {
+                                      id: item2?.id,
+                                    },
+                                  }
+                                )
+                              }
+                            >
+                              {item2.title}
+                            </div>
+                          );
                         })}
                       </div>
                     );

@@ -254,6 +254,10 @@
   .search-icon {
     display: none;
   }
+
+  /* .li_exams {
+    display: flex;
+  } */
 }
 
 @media (max-width: 600px) {
@@ -266,11 +270,15 @@
     left: -1px;
     width: 100%;
     background: #fff;
-    height: 13rem;
+    /* height: 13rem; */
   }
 
   .nav_store {
     display: none;
+  }
+
+  .li_exams {
+    display: none !important;
   }
 
   .navbar ul li {

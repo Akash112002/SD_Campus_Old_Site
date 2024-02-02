@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Exams.css";
-import NavBar from "../exams/navbar/NavBar";
 import Header from "./header/Header";
 import Latest_Articles from "./latest_articles/Latest_Articles";
 import Footer from "../../components/Footer/Footer";
@@ -12,37 +11,35 @@ import { CircularProgress } from "@mui/material";
 import ExamsBox from "../../components/Exams_Box/ExamsBox";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import BookCounselling from "../../components/Book_Counseling/BookCounseling";
+import Navbar from "../../components/Navbar/Navbar";
+
 
 const Exams = () => {
   const {
     getBlogs,
-
     loading,
     getLatestBlogs,
     latestBlogs,
-
     categoryBlogs,
-
     courses,
-
+    getCourses
   } = useContext(CoursesData);
-  // const item = [1,2,3,4,5];
-  const [items, setItems] = useState([]);
-  //  console.log(category);
+
   useEffect(() => {
     getLatestBlogs(6);
     // getAllCategory();
     getBlogs();
+    getCourses('All', 8)
     // getAllBlogs()
     // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
   }, []);
 
   // n -
-  // console.log(categoryBlogs);
+  // console.log("LETBlog", getLatestBlogs);
 
   return (
     <>
-      <NavBar />
+      <Navbar />
 
       {loading ? (
         <div
@@ -141,11 +138,11 @@ const Exams = () => {
             </div>
           </Wrapper> */}
 
-          <div className="exams_top_courses">
+          {/* <div className="exams_top_courses">
             <Wrapper>
               <TopCourses courses={courses} />
             </Wrapper>
-          </div>
+          </div> */}
           {/* <div>
             <Community />
           </div> */}

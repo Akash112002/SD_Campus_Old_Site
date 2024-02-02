@@ -1,5 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, NavLink } from "react-router-dom";
 import HomePage from "./pages/home/HomePage";
 import TestSeries from "./pages/testseries/TestSeries";
 import Courses from "./pages/courses/Courses";
@@ -47,67 +47,85 @@ import AfterSubmit from "./pages/after_login/course_info/quizzes/quiz_page/after
 import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
+import TagManager from "react-gtm-module";
+import { PdfPreview } from "./PDFViewer";
+// import { pdfjs } from "react-pdf";
+// import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
+import MyProfile from "./pages/my_profile/MyProfile";
+import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
+import MyPurchase from "./pages/my_purchase/MyPurchase";
+import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
+import { FaWhatsappSquare } from "react-icons/fa";
+
+// pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+
+// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+//   "pdfjs-dist/build/pdf.worker.min.js",
+//   import.meta.url
+// ).toString();
 
 const App = () => {
-  const [fromLogin, setFromLogin] = useState(false);
-  const l = window.location.pathname;
-
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
   }, []);
 
+  useEffect(() => {
+    TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
+  }, []);
+
   // console.log(process.env);
+
+  const redirectionMap = {
+    "/blogs": "/exams",
+    "/courses": "/",
+    "/exam_info": "/exams",
+    "/zfowysg37270betidm72m": "/",
+    "/vjkrnwa31182xetidm37i.htm": "/",
+    "/product/jnv/": "/",
+    "/vakdzno8926xetidm81i": "/",
+    "/chandigarh-jbt-teacher-salary": "/other-teaching-exams",
+    "/all-courses/": "/",
+    "/product/nda-prabal/": "/defence-online-coaching",
+    // Add more redirections based on your provided data
+  };
+
+  const [redirectUrl, setRedirectUrl] = useState(null);
+
+  useEffect(() => {
+    const currentPath = window.location.pathname;
+    const redirectPath = redirectionMap[currentPath];
+    if (redirectPath) {
+      setRedirectUrl(redirectPath);
+    }
+  }, []);
 
   return (
     <>
-      {/* <Box sx={{ height: '90vh', flexGrow: 1 }}> */}
-
-      {/* </Box> */}
       <div style={{ width: "100%" }}>
         <Routes>
+          <Route path="/" element={<HomePage />} />
+          {/* {Object.keys(redirectionMap).map(from => (
+            <Route key={from} path={from} exact />
+          ))} */}
+          {/* {redirectUrl && <Route render={() => window.location.replace(redirectUrl)} />} */}
+          <Route exact path="/pdfShow" element={<PdfPreview />} />
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />
           <Route exact path="/otp" element={<OTP />} />
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
-
-          <Route path="/" element={<HomePage />} />
           <Route path="/:slug" element={<CategoryPage />} />
-          <Route path="/courses" element={<Courses />} />
-          <Route exact path="/testseries" element={<TestSeries />} />
-          <Route
-            exact
-            path="/testseries_details"
-            element={<TestSeriesDetails />}
-          />
           <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about-us" element={<About />} />
           <Route path="/contact-us" element={<ContactUs />} />
-          {/* <Route path="/blog" element={<Blog />} /> */}
           <Route path="/carrier_with_us" element={<CarrierWith_Us />} />
           <Route path="/our_initiative" element={<Our_Initiative />} />
-
-          <Route
-            path="/bestselling_courses"
-            element={<Bestselling_Courses />}
-          />
-          <Route path="/just_launched" element={<JustLaunched />} />
-          <Route path="/ssc_bank_exams" element={<Ssc_Bank_Exams />} />
-          <Route
-            path="/UPSE_perlims_exams"
-            element={<UPSE_Perlims_Courses />}
-          />
-          <Route path="/judiciary_exam" element={<Judiciary_Exams />} />
-          <Route path="/state_PSC_courses" element={<State_PSC_Courses />} />
           <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
           <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
-          {/* <Route path="/category/:name" element={<CategoryPage />} /> */}
-          <Route path="/blog" element={<Exams />} />
-          <Route path="/blog/:id" element={<Blogdata />} />
           <Route path="/exams" element={<Exams />} />
           <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} />
           <Route path="/orderSuccess" element={<OrderSuccess />} />
@@ -117,7 +135,6 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
-          {/* <Route path="/live-lecture" element={<LiveLecture />} /> */}
           <Route path="/quiz-description" element={<QuizDescription />} />
           <Route path="/quiz-page" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />
@@ -128,7 +145,21 @@ const App = () => {
           />
 
           <Route path="/exams/:categorySlug" element={<JobPage />} />
+
+          {/* <Route path="/sitemap" element={< />} /> */}
+          <Route path="/my-profile" element={<MyProfile />} />
+          <Route path="/empty-purchase" element={<EmptyPurchase />} />
+          <Route path="/my-purchase" element={<MyPurchase />} />
+          <Route path="/center-details" element={<CenterDetail />} />
+          <Route path="*" exact={true} element={<NotFound404 />} />
         </Routes>
+
+        <div className="floating-icon">
+          <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
+            {" "}
+            <FaWhatsappSquare />
+          </NavLink>
+        </div>
       </div>
     </>
   );

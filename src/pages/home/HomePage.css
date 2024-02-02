@@ -1,3 +1,7 @@
+.main-wrapper {
+  position: relative;
+}
+
 .hero_section {
   width: 100%;
 }
@@ -36,6 +40,18 @@
   background: #f4e6fe;
 }
 
+.campus_center_section {
+  margin-top: 4rem;
+  width: 100%;
+  height: 100%;
+}
+
+.results_section {
+  margin-top: 4rem;
+  width: 100%;
+  height: 100%;
+}
+
 .testimonials_section {
   margin-top: 4rem;
   width: 100%;
@@ -55,8 +71,23 @@
   height: 100%;
 }
 
+.floating-icon > a {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 2rem;
+  font-size: 3.5rem;
+  cursor: pointer;
+  color: #55d66f;
+}
+
 @media (max-width: 550px) {
   .top_courses {
     margin-top: 3rem;
+  }
+
+  .floating-icon > a {
+    position: fixed;
+    bottom: 1rem;
+    right: 1.8rem;
   }
 }

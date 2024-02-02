@@ -1,23 +1,23 @@
 import React from "react";
 import "./Love.css";
-
+import Counter from "../../../components/CountUp/CountUp";
 const Love = () => {
   const counts = [
     {
-      numbers: "100K+",
+      numbers: 100000,
       sourse: "Happy Students",
     },
     {
-      numbers: "31300+",
+      numbers: 31300,
       sourse: "Video Lectures",
     },
     {
-      numbers: "3000+",
+      numbers: 3000,
       sourse: "Free Test",
     },
     {
-      numbers: "3000+",
-      sourse: "Hour Weekly Content on YT",
+      numbers: 3000,
+      sourse: "Hours Weekly Content on YT",
     },
   ];
   return (
@@ -30,7 +30,8 @@ const Love = () => {
         <div className="counts_container">
           {counts.map((item, index) => (
             <div className="counts_box" key={index}>
-              <h1>{item.numbers}</h1>
+
+              <h1><Counter number={item.numbers} /> </h1>
               <p>{item.sourse}</p>
             </div>
           ))}

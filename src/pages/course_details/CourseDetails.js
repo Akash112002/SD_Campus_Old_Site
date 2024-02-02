@@ -15,6 +15,10 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
+import { Helmet } from "react-helmet-async";
+import { HeadProvider, Title, Link, Meta } from 'react-head';
+
+// import JSXSchema from "jsx-schema";
 
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -26,7 +30,7 @@ const CourseDetails = () => {
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
   const { Id, batchSlug } = useParams();
-  console.log(batchSlug)
+  //console.log(batchSlug)
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
@@ -39,6 +43,53 @@ const CourseDetails = () => {
   return (
     <>
       <Navbar />
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>{course?.data?.batchName}</Title>
+        <Meta name="description" content={course?.data?.batchName} />
+        <Meta name="keywords" content={course?.data?.batchName} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={course?.data?.batchName} />
+        <Meta property="og:description" content={course?.data?.batchName} />
+        <Meta property="og:image" content={course?.data?.banner} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={course?.data?.batchName} />
+        <Meta name="twitter:description" content={course?.data?.batchName} />
+        <Meta name=" twitter:image" content={course?.data?.banner} />
+      </HeadProvider>
+      <Helmet>
+        <script type="application/ld+json">
+          {
+            JSON.stringify({
+              "@context": "http://schema.org/",
+              "@type": "Course",
+              "name": `${course?.data?.batchName}`,
+              "image": course?.data?.banner,
+              "description": course?.data?.description,
+              "url": location.href,
+              "offers": {
+                "@type": "Offer",
+                "priceCurrency": `INR`,
+                "price": course?.data?.discount,
+                "availability": `In Stock`,
+                "seller": {
+                  "@type": "Organization",
+                  "name": "SD Campus"
+                }
+              }
+            })}
+        </script>
+      </Helmet>
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_header">
@@ -58,17 +109,13 @@ const CourseDetails = () => {
 
               <div className="download_course_btn">
                 {/* <p>Course Planner</p> */}
-                {localStorage.getItem("isLoggedIn") ? (<button
-                  onClick={() =>
-                    window.open(`${fullContentVisible?.planner?.fileLoc}`, "_blank")
-                  }
-                >
-                  <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
-                  Download Course Planner
+                {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (<button >
+                  <a style={{ display: "contents" }} href={course?.data?.planner?.fileLoc}> <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
+                    Download Course Planner </a>
                 </button>) : (<button
                   onClick={
                     () =>
-                      window.open(`https://wa.me/7428394519`, "_blank")
+                      window.open(`https://wa.me/7428394519?text=${course?.data?.batchName}`)
                   }
                 >
                   <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
@@ -116,11 +163,11 @@ const CourseDetails = () => {
         </Wrapper>
       </div> */}
 
-      <div className="similar_courses">
+      {/* <div className="similar_courses">
         <Wrapper>
           <SimilarCourses course={course?.data?.stream} />
         </Wrapper>
-      </div>
+      </div> */}
 
       <div className="FAQ_Section">
         <Wrapper>

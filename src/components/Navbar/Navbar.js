@@ -11,17 +11,37 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
+import { MdOutlineArrowDropDown } from "react-icons/md";
 
 const Navbar = () => {
-  const { getAllCategory, category, selectedCategory, setSelectedCategory } =
-    useContext(CoursesData);
+  const {
+    getAllCategory,
+    category,
+    selectedCategory,
+    setSelectedCategory,
+    categoryBlogs,
+    getBlogs,
+  } = useContext(CoursesData);
 
   useEffect(() => {
     getAllCategory();
+    // getBlogs();
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isMenuOpen, setMenuOpen] = useState(false);
+
+  const handleExamClick = () => {
+    setMenuOpen(!isMenuOpen);
+  };
+
+  const handleHover = () => {
+    setMenuOpen(true);
+  };
+  const handleLeave = () => {
+    setMenuOpen(false);
+  };
 
   // const handleSearchClick = () => {
   //   setIsExpanded(!isExpanded);
@@ -59,10 +79,15 @@ const Navbar = () => {
         : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
+    {
+      title: "Exams",
+      path: "/exams",
+    },
   ];
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
+  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -110,26 +135,20 @@ const Navbar = () => {
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
-                <>
-                  {item.title == "Store" && "Search" ? (
+                <React.Fragment key={index}>
+                  {item.title === "Store" && "Search" ? (
                     <>
-                      <li key={index} className="mobile_li">
-                        <div className="store_icon">
-                          {item?.icon ? item.icon : null}
-                        </div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
+                      <li className="mobile_li">
+                        <div className="store_icon">{item?.icon ? item.icon : null}</div>
+                        <NavLink className="title" to={item.path}>
                           {item.title}
                         </NavLink>
                       </li>
                       {/* <li>
-                        <div className="mobile_search">
-                          <input type="text" placeholder="Search here..." />
-                        </div>
-                      </li> */}
+          <div className="mobile_search">
+            <input type="text" placeholder="Search here..." />
+          </div>
+        </li> */}
                     </>
                   ) : (
                     <li key={index}>
@@ -139,34 +158,16 @@ const Navbar = () => {
                       </NavLink>
                     </li>
                   )}
-                </>
+                </React.Fragment>
               ))}
             </ul>
           </div>
-          {/* 
-          <div className="menu_section">
-            <ul className={menuOpen ? "open" : ""}>
-              {menuOptions.map((item, index) => (
-                <>
-                  <li key={index}>
-                    <div>{item?.icon ? item.icon : null}</div>
-                    <NavLink className="title" to={item.path}>
-                      {item.title}
-                    </NavLink>
-                  </li>
-                </>
-              ))}
-            </ul>
-          </div> */}
-
           <NavLink
             to={
               token
                 ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : // ? `http://localhost:3001?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
-            // to={token ? `http://localhost:3000/${token}` : "http://localhost:3000/"}
             target="_blank"
           >
             <div className="nav_store">
@@ -177,19 +178,37 @@ const Navbar = () => {
 
           {!isLoggedIn && (
             <div className="login_signup">
-              <NavLink className="login_link" to={`/login?refer=${previousPageURL}`}>
+              <NavLink
+                className="login_link"
+                to={`/login?ref=${window.location.href}`}
+              >
                 <p className="reg_btn">Login/SignUp</p>
               </NavLink>
             </div>
           )}
           {isLoggedIn !== null && (
             <>
-              <AccountCircleIcon
+              <div
                 aria-describedby={id}
-                variant="contained"
                 onClick={handleClick}
-                sx={{ fontSize: 30, cursor: "pointer" }}
-              />{" "}
+                style={{
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <AccountCircleIcon
+                  aria-describedby={id}
+                  variant="contained"
+                  onClick={handleClick}
+                  sx={{ fontSize: 30, cursor: "pointer" }}
+                />{" "}
+                <p style={{ fontWeight: "600" }}>
+                  {" "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+              </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
                   <p className="reg_btn">Logout</p>
@@ -220,13 +239,21 @@ const Navbar = () => {
                 horizontal: "left",
               }}
             >
-              <Typography sx={{ p: 2, fontWeight: "500" }}>
-                {name ? name?.split(" ")[0] : "Me"}
-              </Typography>
               {isLoggedIn !== null && (
-                <div className="login_signup" onClick={() => handleLogout()}>
-                  <p style={{ color: "#fff" }}>Logout</p>
-                </div>
+                <>
+                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    {name ? name.split(" ")[0] : "Me"}
+                  </Typography> */}
+                  <Typography sx={{ padding: "10px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-profile')}>
+                    My Profile
+                  </Typography>
+                  <Typography sx={{ padding: "8px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
+                    My Courses
+                  </Typography>
+                  <div className="login_signup" onClick={handleLogout}>
+                    <p style={{ color: "#fff" }}>Logout</p>
+                  </div>
+                </>
               )}
             </Popover>
           </div>

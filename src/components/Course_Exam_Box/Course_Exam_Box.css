@@ -104,9 +104,6 @@
   cursor: pointer;
 }
 
-/* #ff5c5c
- #f0134d */
-
 @media (max-width: 768px) {
   .quality_courses {
     height: 100%;
@@ -129,5 +126,13 @@
 
   .quality_courses::-webkit-scrollbar-thumb {
     background: transparent;
+  }
+}
+
+@media (max-width: 550px) {
+  .quality_courses {
+    height: 100vh;
+    flex-direction: column;
+    overflow-y: auto;
   }
 }

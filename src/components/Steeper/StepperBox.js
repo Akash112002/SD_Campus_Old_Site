@@ -73,14 +73,22 @@ const StepperBox = ({ coupon, course }) => {
   const {
 
     verifyCouponResponse,
-    initiatePayment
+    initiatePayment, freePurchaseCourses
   } = useContext(CoursesData);
 
   const navigate = useNavigate()
 
   // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
-    let amount = parseInt(course?.discount)
+
+    let amount
+    if (verifyCouponResponse) {
+      amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+    }
+    else {
+      amount = parseFloat(course?.discount)
+    }
     // console.log(course?.amount)
     // const helper =
     const dataForGenerate = {
@@ -99,7 +107,7 @@ const StepperBox = ({ coupon, course }) => {
       initiatePayment(dataForGenerate);
     }
     else {
-      toast.success("Success")
+      freePurchaseCourses(course?.id)
       setTimeout(() => {
         navigate('/my-courses')
       }, 1500)

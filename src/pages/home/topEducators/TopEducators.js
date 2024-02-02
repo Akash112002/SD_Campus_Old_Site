@@ -2,17 +2,19 @@ import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import Educators from "../../../components/Educators/Educators";
-import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 
 const TopEducators = ({ from, list }) => {
   const { staff, getAllStaff } = useContext(CoursesData);
 
+  const [showPopup, setShowPopup] = useState(false);
+
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
-
+  const [staffData, setstaffData] = useState(null);
   // console.log(staff)
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
@@ -60,7 +62,6 @@ const TopEducators = ({ from, list }) => {
           </>
         )}
 
-
         <div className="explore_heading_arrow_box">
           <div>
             <KeyboardArrowLeftIcon
@@ -87,6 +88,7 @@ const TopEducators = ({ from, list }) => {
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
+                onClick={() => { setstaffData(item); setShowPopup(true) }}
               >
                 <img src={item.profilePhoto} alt="profile" />
                 <div className="details">
@@ -106,7 +108,9 @@ const TopEducators = ({ from, list }) => {
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
+              // onClick={() => { setstaffData(item); setShowPopup(true) }}
               >
+
                 <img
                   src={item.profilePhoto}
                   alt="profile"
@@ -119,11 +123,13 @@ const TopEducators = ({ from, list }) => {
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+
                 </div>
               </div>
             ))}
         </div>
       </div>
+      {showPopup && <TeacherPopup data={staffData} setShowPopup={setShowPopup} />}
     </>
   );
 };

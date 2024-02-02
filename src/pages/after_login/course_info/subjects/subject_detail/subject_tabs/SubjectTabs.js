@@ -8,10 +8,14 @@ import Box from "@mui/material/Box";
 import Notes from "../notes/Notes";
 import DPP from "../dpp/DPP";
 import LectureVideos from "../lectures/Lectures";
+import { useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
-
+  const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <div
       role="tabpanel"
@@ -74,13 +78,13 @@ export default function SubjectTabs({ subjectData }) {
 
       <div>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <LectureVideos subjectData={subjectData}  />
+          <LectureVideos subjectData={subjectData} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Notes subjectData={subjectData} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
-          <DPP subjectData={subjectData}/>
+          <DPP subjectData={subjectData} />
         </CustomTabPanel>
       </div>
     </>

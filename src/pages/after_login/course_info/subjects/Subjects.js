@@ -6,7 +6,7 @@ import hindi from "../../../../assets/subjects/hindi.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-const Subjects = ({ batchId,batchSlug, data }) => {
+const Subjects = ({ batchId, batchSlug, data }) => {
   const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
   useEffect(() => {
     getSubjectOfBatch(batchSlug)
@@ -70,10 +70,13 @@ const Subjects = ({ batchId,batchSlug, data }) => {
   ];
   // console.log(subjectOfBatch)
   const navigate = useNavigate()
+  if (!localStorage.getItem('isLoggedIn')) {
+    navigate('/login')
+  }
   return (
     <>
       <div className="subject_wrapper">
-        <h2>Select your subjects & Start learning </h2>
+        <h2>Choose your favourite subject & start learning </h2>
         <p
           style={{
             border: "1px solid #efefef",
@@ -88,8 +91,8 @@ const Subjects = ({ batchId,batchSlug, data }) => {
               navigate('/subject-details', {
                 state: {
                   batchId: batchId,
-                  batchSlug : batchSlug,
-                   subjectId: item?.id,
+                  batchSlug: batchSlug,
+                  subjectId: item?.id,
                   batchName: data?.batchName,
                   subjectName: item?.title
                 }
@@ -98,8 +101,8 @@ const Subjects = ({ batchId,batchSlug, data }) => {
               <div className="subject_box" key={index}>
                 <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />
                 <div className="sub_descrip">
-                  <p className="sub_name">{item.title}</p>
-                  <p className="chapters">{item.chapters}</p>
+                  <p className="sub_name">{item?.title}</p>
+                  <p className="chapters">{item?.chapters}</p>
                 </div>
               </div>
             </div>

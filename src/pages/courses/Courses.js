@@ -35,7 +35,7 @@ const Courses = () => {
   } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses();
+    getCourses(false, 8);
     setSelectedCategory("");
   }, []);
 

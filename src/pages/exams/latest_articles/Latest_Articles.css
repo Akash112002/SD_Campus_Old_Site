@@ -20,7 +20,8 @@
 }
 
 .article_box {
-  height: 350px;
+  height: 340px;
+  width: 400px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

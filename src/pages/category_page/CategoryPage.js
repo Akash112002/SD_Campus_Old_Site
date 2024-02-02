@@ -10,7 +10,7 @@ import Faq from "../courses/asked_Ques/Faq";
 import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
-import { CircularProgress, Stack } from "@mui/material";
+import { CircularProgress, MenuItem, Select, Stack, Typography } from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import ytposter from "../../assets/YT/poster.png";
@@ -22,6 +22,9 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
+import { Menu } from "@mui/icons-material";
+import { HeadProvider, Title, Meta } from 'react-head';
+import { ToastBar, Toaster } from "react-hot-toast";
 
 const CustomPrevArrow = (props) => {
   return (
@@ -46,35 +49,7 @@ const CustomNextArrow = (props) => {
 };
 
 const CategoryPage = ({ title }) => {
-  const top_educators_videos = [
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-    {
-      img: ytposter,
-      title:
-        "2 लाख से अधिक पद सबसे बड़ी भर्ती | Railway New Vacancy 2023 | Railway Bharti Latest Update 2023",
-      owner: "Sanjay Sir",
-    },
-  ];
-
   const { slug } = useParams();
-
   const {
     getAllTestSeries,
     testSeries,
@@ -85,21 +60,43 @@ const CategoryPage = ({ title }) => {
     getallYoutube,
     banner,
     youtube,
+    getFreeCourses,
+    getPaidCourses,
+    paidCoursesData,
+    freeCoursesData
   } = useContext(CoursesData);
   const location = useLocation();
-  // console.log(location)
+  // console.log(courses?.data?.length)
   const navigate = useNavigate();
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    getCourses(slug);
-    getAllTestSeries(slug);
+    if (slug) { getCourses(slug, 8, 'CategoryPage'); }
+
+
+    // getAllTestSeries(slug);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [slug]);
+  const limit = 8
+  const handleTypeChange = (type) => {
+    if (type == 'free') {
+      setFilter('free')
+
+      getFreeCourses(slug, limit)
+    }
+    if (type == 'paid') {
+      setFilter('paid')
+      getPaidCourses(slug, limit)
+    }
+    if (type == 'all') {
+      setFilter('all')
+      getCourses(slug, limit)
+    }
+  }
   // console.log("YT", youtube)
 
-  // console.log(courses)
+  // console.log("Cate", courses?.data[0])
 
   const settings = {
     infinite: true,
@@ -113,10 +110,38 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  // console.log('COURSES', courses?.data[0]?.category?.title)
+
   return (
     <>
+
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
+        <Title>{courses?.data ? courses?.data[0]?.category.metaTitle : 'title'}</Title>
+        <Meta name="description" content={courses?.data[0]?.category.metaDesc} />
+        <Meta name="keywords" content={courses?.data[0]?.category.metaDesc} />
+        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Link rel="canonical" href={`/${courses?.data[0]?.category.slug}`} />
+        <link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:type" content="website" />
+        <Meta property="og:title" content={courses?.data[0]?.category.title} />
+        <Meta property="og:description" content={courses?.data[0]?.category.metaDesc} />
+        <Meta property="og:image" content={courses?.data[0]?.banner} />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta name="twitter:title" content={courses?.data[0]?.category.metaTitle} />
+        <Meta name="twitter:description" content={courses?.data[0]?.category.metaDesc} />
+        <Meta name=" twitter:image" content={courses?.data[0]?.banner} />
+      </HeadProvider>
+
       <Navbar />
+      <Toaster />
       {loading ? (
         <div
           style={{
@@ -127,7 +152,7 @@ const CategoryPage = ({ title }) => {
           }}
         >
           {" "}
-          <CircularProgress />
+          <CircularProgress color="secondary" />
         </div>
       ) : (
         <div className="railway_wrapper">
@@ -137,17 +162,23 @@ const CategoryPage = ({ title }) => {
             <div>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
+
                   return (
                     <div className="banner" key={index}>
-                      {item.link === "batch" ? (
-                        <a href={"courses_details/" + item.linkWith}>
-                          {" "}
-                          <img src={item?.url} alt={item?.title} />
-                        </a>
-                      ) : (
-                        <a href="#">
-                          {" "}
-                          <img src={item?.url} alt={item?.title} />
+                      {item && (
+                        <a
+                          href={
+                            item.link === "batch"
+                              ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                              : item.link === "category"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
+                          }
+                          target={item.link === "link" ? "_blank" : "_self"}
+                        >
+                          <img src={item.url} alt={item.title} />
                         </a>
                       )}
                     </div>
@@ -164,16 +195,30 @@ const CategoryPage = ({ title }) => {
                   Home
                 </span>{" "}
                 {">"}{" "}
-                <span className="primary_color" style={{ textTransform: 'capitalize' }}>{courses?.data?.length !== 0 ? courses?.data[0]?.category?.title : slug}</span>
+                <span
+                  className="primary_color"
+                  style={{ textTransform: "capitalize" }}
+                >
+                  {courses?.data?.length !== 0
+                    ? courses?.data[0]?.category?.title
+                    : slug}
+                </span>
               </p>
 
-              {/* <div className="search_sort">
-                <select id="sort">
-                  <option value="" onClick={() => setFilter('all')}>All</option>
-                  <option value="freecourses" onClick={() => setFilter('free')}>Free Courses</option>
-                  <option value="paidcourses" onClick={() => setFilter('paid')}>Paid Courses</option>
-                </select>
-              </div> */}
+              <div className="search_sort" >
+                {/* <Typography>Filter</Typography> */}
+                < Select
+                  sx={{ height: '25px', width: '100px' }}
+
+                  value={filter}
+                >
+                  <MenuItem value="all" onClick={() => handleTypeChange('all')}>All</MenuItem>
+                  <MenuItem value="free" onClick={() => {
+                    handleTypeChange('free')
+                  }}>Free Courses</MenuItem>
+                  <MenuItem value="paid" onClick={() => handleTypeChange('paid')}>Paid Courses</MenuItem>
+                </Select>
+              </div>
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
@@ -182,21 +227,23 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                {courses?.data?.length > 0 && <div
-                  to="./view-all"
-                  onClick={() => {
-                    navigate("./view-all", {
-                      state: {
-                        data: courses,
-                        slug: slug,
-                        name: location?.state?.name,
-                        from: "course",
-                      },
-                    });
-                  }}
-                >
-                  <p>View All</p>
-                </div>}
+                {courses?.data?.length > 0 && (
+                  <div
+                    to="./view-all"
+                    onClick={() => {
+                      navigate("./view-all", {
+                        state: {
+                          data: courses,
+                          slug: slug,
+                          name: location?.state?.name,
+                          from: "course",
+                        },
+                      });
+                    }}
+                  >
+                    <p>View All</p>
+                  </div>
+                )}
               </div>
 
               {/* <div className="courses_and_materials">
@@ -261,7 +308,7 @@ const CategoryPage = ({ title }) => {
               </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={courses} slug={slug} from="course" />
+                <Course_Exam_Box courses={filter == 'all' ? courses?.data : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
               </div>
 
               {/* <div className="mock_test_cointainer" data-aos="fade-right">
@@ -375,9 +422,9 @@ const CategoryPage = ({ title }) => {
                           src={item?.video_url}
                           // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
                           title="YouTube video player"
-                          frameborder="0"
+                          frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowfullscreen
+                          allowFullScreen
                         ></iframe>
                       </div>
                       <div className="yt_description">
@@ -413,8 +460,8 @@ const CategoryPage = ({ title }) => {
                 <Faq />
               </div>
             </div>
-          </Wrapper>
-        </div>
+          </Wrapper >
+        </div >
       )}
       <Footer />
     </>

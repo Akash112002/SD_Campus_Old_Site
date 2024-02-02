@@ -9,7 +9,10 @@ import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box
 import { CoursesData } from "../../../context/courses/Courses";
 import VideoBox from "../../../components/YT_Video_Box/VideoBox";
 import poster1 from "../../../assets/category/poster1.png";
-import { NavLink, useNavigate } from "react-router-dom";
+import { NavLink, redirect, useNavigate } from "react-router-dom";
+import { Button, Card, Typography } from "@mui/material";
+import NotFound from "../../../components/NotFound/NotFound";
+
 
 const MyCourses = () => {
   const { getCourses, courses, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
@@ -22,61 +25,10 @@ const MyCourses = () => {
       getRecommendedCourses()
     }
     else {
-      navigate('/')
+      navigate('/login')
     }
   }, []);
   // console.log(myCourses)
-
-  const my_courses = [
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-    {
-      title: "SSC Foundation Mastery Live Course",
-      img: coursePic,
-      startDate: "20 Sep 2023",
-      endDate: "26 Nov 2023",
-    },
-  ];
 
   const navigate = useNavigate()
 
@@ -90,11 +42,11 @@ const MyCourses = () => {
             <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
           </p>
           <div className="mycourses">
-            <h1>My Courses</h1>
+            {/* <h1>My Courses</h1> */}
             <div className="mycourse_container">
-              {myCourses?.map((item, index) => (
+              {myCourses?.length > 0 ? myCourses?.map((item, index) => (
                 <div className="mycourses_box">
-                  <img src={item?.banner} alt="cover" />
+                  <img src={item?.banner} alt="cover" style={{height :'150px'}}/>
 
                   <div className="mycourse_description">
                     <h2>{item?.batchName}</h2>
@@ -131,10 +83,10 @@ const MyCourses = () => {
                     <button>Let's Study</button>
                   </div>
                 </div>
-              ))}
+              )) : <NotFound title={"Course"} />}
             </div>
           </div>
-          <div className="recommended_courses">
+          {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}
               <h2>Recommended courses for You</h2>
@@ -144,7 +96,7 @@ const MyCourses = () => {
             </div>
 
             <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
-          </div>
+          </div> */}
 
           <div className="youtube_free_courses">
             <VideoBox yt_title="Free Learning" view="View All" />
