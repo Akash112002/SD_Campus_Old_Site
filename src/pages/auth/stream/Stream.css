@@ -15,7 +15,7 @@
   margin-top: 2rem;
 }
 
-.lang_wrapper > h2 {
+.lang_wrapper>h2 {
   text-align: center;
 }
 
@@ -25,6 +25,25 @@
   justify-content: center;
   gap: 2rem;
   margin-top: 2rem;
+}
+
+.cancel-modal {
+  position: absolute;
+  top: 10%;
+  right: 10%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s;
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+
+.cancel-modal:hover {
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .english,
@@ -45,7 +64,7 @@
   font-size: 1.2rem;
   font-weight: 600;
   color: var(--dimBlack);
-  border: 2px solid var(--textGray);
+  /* border: 2px solid var(--textGray); */
   cursor: pointer;
 }
 
@@ -82,11 +101,11 @@
   font-size: 0.9rem;
 }
 
-.stream_box > img {
+.stream_box>img {
   width: 4rem;
 }
 
-.stream_btn > button {
+.stream_btn>button {
   margin-top: 2rem;
   padding: 15px 50px;
   border: none;
@@ -111,6 +130,7 @@
 }
 
 @media (max-width: 500px) {
+
   .english,
   .hindi {
     height: 5rem;
@@ -118,9 +138,11 @@
     gap: 3px;
     font-size: 0.9rem;
   }
+
   .lang {
     font-size: 1.5rem;
   }
+
   .stream_box {
     width: 10rem;
     gap: 8px;
@@ -134,11 +156,11 @@
     font-size: 0.9rem;
   }
 
-  .stream_box > img {
+  .stream_box>img {
     width: 3.5rem;
   }
 
-  .stream_btn > button {
+  .stream_btn>button {
     padding: 13px 40px;
   }
 }

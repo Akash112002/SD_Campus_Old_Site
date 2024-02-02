@@ -47,7 +47,7 @@ const CheckoutPopup = ({ course, payModal }) => {
   const navigate = useNavigate()
   const handleClickOpen = () => {
     if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
-    else (navigate('/login'))
+    else (navigate(`/login?ref=${window.location.href}`))
   };
 
   const handleClose = (value) => {
@@ -55,7 +55,7 @@ const CheckoutPopup = ({ course, payModal }) => {
     setSelectedValue(value);
   };
 
-  const { getCoupons, coupon, initiatePayment } = useContext(CoursesData);
+  const { getCoupons, coupon, initiatePayment, freePurchaseCourses } = useContext(CoursesData);
 
   useEffect(() => {
     getCoupons();
@@ -89,7 +89,14 @@ const CheckoutPopup = ({ course, payModal }) => {
           Buy Now
         </button> */}
         <button onClick={() => {
-          window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+          if (course?.amount == 0) {
+            freePurchaseCourses(course?.id)
+            setTimeout(() => { navigate('/my-courses') }, 1500)
+          } else {
+
+            handleClickOpen()
+          }
+          // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
         }} className="buy_now">
           Buy Now
         </button>

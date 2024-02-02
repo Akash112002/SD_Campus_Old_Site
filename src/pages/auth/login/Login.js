@@ -16,11 +16,19 @@ import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import { HeadProvider, Title, Link, Meta } from "react-head";
+import login_logo from "../../../assets/logo_store.png";
 
 const Login = () => {
   const navigate = useNavigate();
+  var previousPageURL = document.referrer;
+  // console.log('PreviosLogin', previousPageURL)
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const ref = searchParams.get("ref");
+
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
@@ -32,7 +40,7 @@ const Login = () => {
   const [userDetails, setUserDetails] = useState({
     // email_phoneNumber: "",
     // password: "",
-    user_phone: ""
+    user_phone: "",
     // deviceName: "POCO",
     // deviceConfig: "ABC123",
     // fcmtoken: "",
@@ -44,52 +52,120 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    signup(userDetails, location?.state?.from);
+    signup(userDetails, location?.state?.from, ref);
   };
   // console.log(userDetails)
 
   return (
-    <div className="login_container">
-      <div className="login_left">
-        <img
-          src={login_bg}
-          style={{ objectFit: "cover", height: "100%", width: "100%" }}
-        />
-      </div>
-      <Toaster />
-      <div className="login_right">
-        <img src={logo} alt="logo" />
-        <Typography className="login_right_title">
-          <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
-          <br />
-          <span>SD Campus</span>
-        </Typography>
-        <div className="login_right_input_container">
-          <p>Please enter your mobile number to Login </p>
-          <FormControl variant="outlined">
-            <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
-            <OutlinedInput
-              className="input_email"
-              type="text"
-              name="user_phone"
-              onChange={(e) => handleChange(e)}
-              label="number"
-            />
-          </FormControl>
+    <div className="login_wrapper">
+      <div className="login_main_container">
+        <HeadProvider>
+          <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+          <Meta name="viewport" content="width=device-width,initial-scale=1" />
+          <Link
+            rel="apple-touch-icon"
+            href="https://www.sdcampus.com/logo.png"
+          />
+          <Link rel="manifest" href="./site.webmanifest" />
+          <Title>
+            SD Campus: India’s Most Affordable Ed-tech Platform for School and
+            Government Entrance Examinations
+          </Title>
+          <Meta
+            name="description"
+            content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+          />
+          <Meta name="robots" content="max-image-preview:large" />
+          <Link rel="canonical" href={window.location.href} />
+          <Meta property="og:locale" content="en_US" />
+          <Meta property="og:site_name" content="SD Campus -" />
+          <Meta property="og:type" content="website" />
+          <Meta
+            property="og:title"
+            content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
+    Examinations"
+          />
+          <Meta
+            property="og:description"
+            content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+          />
+          <Meta
+            property="og:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+          <Meta property="og:image:width" content="560" />
+          <Meta property="og:image:height" content="292" />
+          <Meta property="og:url" content={window.location.href} />
+          <Meta name="twitter:card" content="summary_large_image" />
+          <Meta
+            name="twitter:title"
+            content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government
+    Entrance Examinations"
+          />
+          <Meta
+            name="twitter:description"
+            content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
+          />
+          <Meta
+            name="twitter:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+        </HeadProvider>
+        <div className="login_left">
+          <img src={login_bg} alt="login_pic.png" />
         </div>
-        {/* <p className="login_forgetPassword">Forgot Password?</p> */}
-        <div className="login_right_button_cont">
-          <Button className="login_right_button" onClick={handleSubmit}>
-            Send OTP
-          </Button>
-        </div>
+        <Toaster />
+        <div className="login_right">
+          <div className="login_right_img">
+            <img src={login_logo} alt="logo.png" />
+          </div>
 
-        {/* <div className="login_right_sign_in_with">
-          <p>───── or sign in with ─────</p>
+          <Typography className="login_right_title">
+            <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
+              Welcome to
+            </span>{" "}
+            <br />
+            <span>SD Campus</span>
+          </Typography>
+          <div className="login_right_input_container">
+            <p>Please enter your mobile number to Login </p>
+            <FormControl variant="outlined" className="email_input_conatiner">
+              <InputLabel style={{ width: "20rem" }}>Phone</InputLabel>
+              <OutlinedInput
+                className="login_input_email"
+                type="number"
+                name="user_phone"
+                onChange={(e) => handleChange(e)}
+                label="number"
+              />
+            </FormControl>
+          </div>
+          {/* <p className="login_forgetPassword">Forgot Password?</p> */}
+          <div className="login_right_button_cont">
+            <Button className=" login_right_btn" onClick={handleSubmit}>
+              Send OTP
+            </Button>
+          </div>
+          <p
+            style={{ paddingTop: "10px", margin: "0px 10px 0px 10px" }}
+            className="login_bottom_text"
+          >
+            By signing up, you agree to our{" "}
+            <a
+              style={{ color: "#9603f2" }}
+              href="https://www.sdcampus.com/privacy-policy"
+            >
+              Privacy Policy
+            </a>{" "}
+            and{" "}
+            <a
+              style={{ color: "#9603f2" }}
+              href="https://www.sdcampus.com/terms-and-conditions"
+            >
+              Terms of Service
+            </a>
+          </p>
         </div>
-        <div className="login_right_google">
-          <img src={googleIcon} alt="google" />
-        </div> */}
       </div>
     </div>
   );

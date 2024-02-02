@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Stream.css";
 import police from "../../../assets/login/police.png";
 import civil from "../../../assets/login/civil.png";
@@ -8,8 +8,12 @@ import ssc from "../../../assets/login/ssc.png";
 import teacher from "../../../assets/login/teacher.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
+import { NavLink, useSearchParams } from "react-router-dom";
 
 const Stream = () => {
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const refer = searchParams.get('refer')
   const stream = [
     {
       title: "Police Exam",
@@ -36,36 +40,38 @@ const Stream = () => {
       img: railway,
     },
   ];
-  const { updateUserStream, updateUserlanguage } = useContext(CoursesData)
-  const [language, setLanguage] = useState('')
-  const [streamList, setStreamList] = useState([])
-  const handleStreammList = (data) => {
-    if (streamList?.includes(data?.title)) {
-      let newArr = streamList?.filter((item) => item !== data?.title)
-      setStreamList(newArr)
-    }
-    else {
-      setStreamList((prev) => ([...prev, data?.title]))
-    }
-  }
+  const { updateUserStream, updateUserlanguage, getAllCategory, category } = useContext(CoursesData);
+  const [language, setLanguage] = useState("");
+  const [streamList, setStreamList] = useState([]);
 
+  useEffect(() => { getAllCategory() }, [])
+
+  const handleStreammList = (data) => {
+    setStreamList(data?.name);
+    // if (streamList?.includes(data?.title)) {
+    //   let newArr = streamList?.filter((item) => item !== data?.title);
+    //   setStreamList(newArr);
+    // } else {
+    //   setStreamList(data?.title);
+    // }
+  };
 
   const handleSave = () => {
-    updateUserStream(streamList)
-    updateUserlanguage(language)
-  }
-  // console.log('STREAM', streamList)
+    updateUserStream(streamList, refer);
+    updateUserlanguage(language, refer);
+  };
+  console.log('STREAM', category)
   return (
     <>
       <div className="stream_wrapper">
         <div className="lang_wrapper">
           <h2>Choose your medium</h2>
           <div className="lang_container">
-            <div className="english" onClick={() => setLanguage('en')}>
+            <div className="english" style={{ border: language == 'en' ? '2px solid black' : '' }} onClick={() => setLanguage("en")}>
               <p className="lang">A</p>
               <p>English</p>
             </div>
-            <div className="hindi" onClick={() => setLanguage('hi')}>
+            <div className="hindi" style={{ border: language == 'hi' ? '2px solid black' : '' }} onClick={() => setLanguage("hi")}>
               <p className="lang">अ</p>
               <p>Hindi</p>
             </div>
@@ -75,19 +81,26 @@ const Stream = () => {
         <div className="select_stream">
           <h2>Select your stream</h2>
           <div className="stream_container">
-            {stream?.map((item, index) => (
-              <div className="stream_box" key={index} onClick={() => {
-                handleStreammList(item)
-              }}>
-                <img src={item.img} alt="" />
-                <p>{item.title}</p>
+            {category?.data?.map((item, index) => (
+              <div
+                className="stream_box"
+                key={index}
+                style={{ border: item?.name == streamList ? '2px solid black' : '' }}
+                onClick={() => {
+                  handleStreammList(item);
+                }}
+              >
+                <img src={item?.banner} alt="" />
+                <p>{item?.name}</p>
               </div>
             ))}
           </div>
         </div>
-        <div className="stream_btn">
-          <button onClick={() => handleSave()}>Save & Continue</button>
-        </div>
+        <NavLink to="/">
+          <div className="stream_btn">
+            <button onClick={() => handleSave()}>Save & Continue</button>
+          </div>
+        </NavLink>
       </div>
     </>
   );

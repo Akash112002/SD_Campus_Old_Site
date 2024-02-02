@@ -69,6 +69,7 @@
     rgba(150, 3, 242, 0.86),
     rgba(255, 255, 255, 0)
   );
+  cursor: pointer;
 }
 
 .educator_profile > img {

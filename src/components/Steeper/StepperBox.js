@@ -9,6 +9,8 @@ import Typography from "@mui/material/Typography";
 import ApplyCoupon from "../../pages/checkout_popup/apply_coupon/ApplyOffers";
 import Payment from "../../pages/checkout_popup/payments/Payment";
 import { CoursesData } from "../../context/courses/Courses";
+import toast, { Toaster } from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const steps = ["Apply Offers", "Payments"];
 
@@ -71,13 +73,22 @@ const StepperBox = ({ coupon, course }) => {
   const {
 
     verifyCouponResponse,
-    initiatePayment
+    initiatePayment, freePurchaseCourses
   } = useContext(CoursesData);
 
+  const navigate = useNavigate()
 
   // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
-    let amount = parseInt(course?.discount)
+
+    let amount
+    if (verifyCouponResponse) {
+      amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+    }
+    else {
+      amount = parseFloat(course?.discount)
+    }
     // console.log(course?.amount)
     // const helper =
     const dataForGenerate = {
@@ -92,9 +103,17 @@ const StepperBox = ({ coupon, course }) => {
       // addressId: "6569cc46fff983c866c97b25",
     };
 
-
+    if (amount !== 0) {
+      initiatePayment(dataForGenerate);
+    }
+    else {
+      freePurchaseCourses(course?.id)
+      setTimeout(() => {
+        navigate('/my-courses')
+      }, 1500)
+    }
     // if (addressId !== "") {
-    initiatePayment(dataForGenerate);
+
     // } else {
     // toast.error("Select Address");
     // }
@@ -102,6 +121,7 @@ const StepperBox = ({ coupon, course }) => {
   return (
     <>
       <Box sx={{ width: "100%" }}>
+        <Toaster />
         {/* <Stepper nonLinear activeStep={activeStep} className="stepper">
           {steps.map((label, index) => (
             <Step key={label} completed={completed[index]} className="steps">

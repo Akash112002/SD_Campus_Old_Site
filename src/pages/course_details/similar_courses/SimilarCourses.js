@@ -11,13 +11,13 @@ const SimilarCourses = ({ course }) => {
   const { getCourses, courses } = useContext(CoursesData);
   const navigate = useNavigate();
   const handleCategoryChange = () => {
-    getCourses(course);
+    getCourses(course, 8);
   };
   // console.log('line38', course)
 
   useEffect(() => {
     handleCategoryChange();
-    getCourses();
+    getCourses(false, 8);
   }, [course]);
   return (
     <>
@@ -66,12 +66,12 @@ const SimilarCourses = ({ course }) => {
           )} */}
         </div>
 
-        <button
+        {/* <button
           className="explore_courses"
           onClick={() => navigate("/courses")}
         >
           Explore Courses
-        </button>
+        </button> */}
       </div>
     </>
   );

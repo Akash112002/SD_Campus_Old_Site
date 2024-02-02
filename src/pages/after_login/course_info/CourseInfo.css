@@ -1,0 +1,41 @@
+.courseinfo_wrapper {
+  margin-top: 1.8rem;
+}
+
+.tab_header {
+  margin-top: 1.5rem;
+  /* background: #f5e6fe; */
+  /* padding: 1rem; */
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.tab_header > h1 {
+  background: #f5e6fe;
+  padding: 2rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  border-radius: 10px 10px 0px 0px;
+  -webkit-border-radius: 10px 10px 0px 0px;
+  -moz-border-radius: 10px 10px 0px 0px;
+  -ms-border-radius: 10px 10px 0px 0px;
+  -o-border-radius: 10px 10px 0px 0px;
+}
+
+.multiple_tab_container {
+  border-radius: 0px 0px 10px 10px !important;
+  -webkit-border-radius: 0px 0px 10px 10px !important;
+  -moz-border-radius: 0px 0px 10px 10px !important;
+  -ms-border-radius: 0px 0px 10px 10px !important;
+  -o-border-radius: 0px 0px 10px 10px !important;
+}
+
+@media (max-width: 550px) {
+  .tab_header > h1 {
+    font-size: 1.2rem;
+  }
+}

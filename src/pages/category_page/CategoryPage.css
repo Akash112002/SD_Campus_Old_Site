@@ -1,21 +1,27 @@
-.category_banner > img {
+.category_banner>img {
   width: 100%;
   margin-bottom: 1rem;
 }
 
 .category_upper_part {
   display: flex;
-  justify-content: space-between;
+  /* justify-content: space-between; */
   align-items: center;
   margin-top: 1rem;
   margin-bottom: 1rem;
+  position: relative;
 }
 
-.category_upper_part > p {
+.category_upper_part>p {
   font-weight: 500;
 }
 
-.search_sort > select {
+.search_sort {
+  /* position: absolute; */
+}
+
+
+/* .search_sort>select {
   padding: 8px 15px;
   font-weight: 500;
   outline: none;
@@ -26,19 +32,19 @@
 .search_sort option {
   font-weight: 500;
   cursor: pointer;
-}
+} */
 
 .category_upper {
   display: flex;
   justify-content: space-between;
 }
 
-.category_upper > h2 {
+.category_upper>h2 {
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
-.category_upper > div > p {
+.category_upper>div>p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;
@@ -71,14 +77,14 @@
   align-items: center;
 }
 
-.top_educators_yt_upper > a > p {
+.top_educators_yt_upper>a>p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;
   margin-top: 12px;
 }
 
-.top_educators_yt_upper > h1 {
+.top_educators_yt_upper>h1 {
   font-weight: 600;
   font-size: 1.7rem;
   margin-top: 1rem;
@@ -88,7 +94,7 @@
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  gap: 1.4rem;
   margin-bottom: 2rem;
 }
 
@@ -105,8 +111,10 @@
   width: 300px;
 }
 
-.yt_box > img {
-  width: 100%;
+.yt_box>img {
+  width: 100px;
+  height: 100px;
+  /* align-items: center; */
 }
 
 .yt_description {
@@ -115,22 +123,23 @@
   gap: 10px;
 }
 
-.yt_description > h1 {
+.yt_description>h1 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-top: 10px;
 }
 
-.yt_description > p {
+.yt_description>p {
   font-weight: 600;
 }
 
 .yt_play_btn {
   position: absolute;
   width: 4rem !important;
-  top: 30%;
+  top: 20%;
   left: 40%;
 }
+
 
 .frame_cont_category_page {
   width: 270px;
@@ -147,11 +156,11 @@
 }
 
 @media (max-width: 768px) {
-  .category_upper > h2 {
+  .category_upper>h2 {
     font-size: 1.2rem;
   }
 
-  .top_educators_yt_upper > h1 {
+  .top_educators_yt_upper>h1 {
     font-size: 1.3rem;
   }
 
@@ -167,7 +176,7 @@
 }
 
 @media (max-width: 500px) {
-  .top_educators_yt_upper > h1 {
+  .top_educators_yt_upper>h1 {
     font-size: 1.2rem;
   }
 }

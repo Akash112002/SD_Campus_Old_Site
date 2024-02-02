@@ -16,7 +16,7 @@
 .right_arrow {
   position: absolute;
   cursor: pointer;
-  font-size: 60px;
+  font-size: 40px;
 }
 
 .left_arrow,
@@ -50,7 +50,7 @@
 @media (max-width: 1000px) {
   .left_arrow,
   .right_arrow {
-    font-size: 50px;
+    font-size: 30px;
   }
 
   .left_arrow {
@@ -67,7 +67,7 @@
   .right_arrow {
     position: absolute;
     cursor: pointer;
-    font-size: 40px;
+    font-size: 30px;
   }
 
   .left_arrow {

@@ -1,0 +1,142 @@
+.center_container {
+  background: #fdffab;
+  padding: 1.5rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.center_upper,
+.center_mid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.center_upper > h1 {
+  font-weight: 600;
+}
+
+.center_keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.center_keys > p {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-weight: 500;
+  color: var(--textGray);
+}
+
+.center_mid > img {
+  width: 100%;
+}
+
+.center_mid > p {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.center_lower {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.location_box {
+  display: flex;
+  gap: 10px;
+  border: 1px solid #eee;
+  background: #fff;
+  padding: 10px;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  width: 190px;
+}
+
+.location_box_right {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.location_box_right {
+  font-weight: 500;
+}
+
+.center_address {
+  color: var(--textGray);
+  font-size: 0.8rem;
+}
+
+.know_more_btn {
+  border: none;
+  padding: 0.8rem 2.2rem;
+  height: 4rem;
+  font-weight: 500;
+  background: var(--secondaryColor);
+  color: #fff;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  width: 190px;
+}
+
+@media (max-width: 758px) {
+  .center_lower {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .location_box {
+    padding: 10px;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+    width: 170px;
+  }
+
+  .know_more_btn {
+    width: 170px;
+  }
+
+  .center_mid > p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .location_box {
+    padding: 8px;
+
+    width: 140px;
+  }
+
+  .know_more_btn {
+    width: 140px;
+  }
+
+}

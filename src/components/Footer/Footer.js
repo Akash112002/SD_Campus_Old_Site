@@ -6,7 +6,6 @@ import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
-
 import logo from "../../assets/logo_store.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
@@ -21,15 +20,24 @@ const Footer = () => {
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
-                SD Campus is Student’s First Choice Learning Platform in India.  Our expert educators bring a wealth of knowledge, ensuring personalized attention and comprehensive exam preparation for different competitive examination including TET(Teaching Eligibility Test), Defence, Police Exams, Sainik School, JNV School etc.
+                SD Campus is Student's First Choice Learning Platform in India.
+                We ensures your comprehensive exam preparation for TET(Teaching
+                Eligibility Test), Defence, Police Exams, Sainik School, JNV
+                School and other competitive examinations.
               </p>
             </div>
             <div className="call_us">
               <h3>Call us for</h3>
-              <p>Counseling: +91 7428394519</p>
-              <p>Support: +91 7428394519</p>
+              <p> Support & Counseling</p>
+              <NavLink to="tel:+917428394519">
+                <p>+91 7428394519</p>
+              </NavLink>
+              <NavLink to="mailto:info@sdempire.co.in">
+                <p>info@sdempire.co.in</p>
+              </NavLink>
+              {/* <p> <a href="tel:+917428394519">+91 7428394519</a></p> */}
+              {/* <p><a href="mailto:info@sdempire.co.in">info@sdempire.co.in</a></p> */}
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
-              <p>Email: contact@sdempire.co.in</p>
             </div>
 
             <div className="company">
@@ -37,16 +45,16 @@ const Footer = () => {
               <NavLink to="/">
                 <p>Home</p>
               </NavLink>
-              <NavLink to="/about">
+              <NavLink to="/about-us">
                 <p>About Us</p>
               </NavLink>
-              <NavLink to="/contact_us">
+              <NavLink to="/contact-us">
                 <p>Contact Us</p>
               </NavLink>
-              <NavLink to="/jobs">
+              <NavLink to="/exams">
                 <p>Exams</p>
               </NavLink>
-              <NavLink to="/carrier_with_us">
+              {/* <NavLink to="/carrier_with_us">
                 <p>Carrer with Us</p>
               </NavLink>
               <NavLink to="/our_initiative">
@@ -54,51 +62,45 @@ const Footer = () => {
               </NavLink>
               <NavLink to="/exam_info">
                 <p>Online Support</p>
-              </NavLink>
+              </NavLink> */}
             </div>
             <div className="courses">
               <h3>Products</h3>
-              <NavLink to="/bestselling_courses">
+              <NavLink to="/my-courses">
                 <p>Live Classes</p>
               </NavLink>
-              <NavLink to="/just_launched">
+              <NavLink to="https://exams.sdcampus.com/">
                 <p>Mock Tests</p>
               </NavLink>
-              <NavLink to="/ssc_bank_exams">
+              <NavLink to="https://store.sdcampus.com/c/stationeries">
                 <p>Stationery Items</p>
               </NavLink>
-              <NavLink to="/">
+              <NavLink to="https://store.sdcampus.com/book">
                 <p>Study Material</p>
               </NavLink>
             </div>
 
             <div className="other_courses">
               <h3>Latest Online Coaching</h3>
-              <NavLink to="/UPSE_perlims_exams">
-                <p>Teaching Online Coaching</p>
+              <NavLink to="/bihar-teaching-exams">
+                <p>Teaching Online</p>
               </NavLink>
-              <NavLink to="/judiciary_exam">
-                <p>Defence Online Coaching</p>
+              <NavLink to="/defence-online-coaching">
+                <p>Defence Online</p>
               </NavLink>
-              <NavLink to="/state_PSC_courses">
-                <p>Police Exam Coaching</p>
+              <NavLink to="/police-exams">
+                <p>Police Exam</p>
               </NavLink>
-              <NavLink to="">
-                <p>NVS Online Coaching</p>
-              </NavLink>
+              {/* <NavLink to="">
+                <p>NVS Online</p>
+              </NavLink> */}
             </div>
             <div className="policies">
               <h3>Policies</h3>
-              <NavLink to="/terms_&_conditions">
+              <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
               </NavLink>
-              <NavLink to="/return_refund_policy">
-                <p>Return Policy</p>
-              </NavLink>
-              <NavLink to="">
-                <p> Refund Policy </p>
-              </NavLink>
-              <NavLink to="/privacy_policy">
+              <NavLink to="/privacy-policy">
                 <p>Privacy Policy</p>
               </NavLink>
 
@@ -140,13 +142,6 @@ const Footer = () => {
                 >
                   <FaXTwitter className="twitter" />
                 </a>
-                {/* <a
-                  href="https://www.linkedin.com/in/devakashpandey/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <CgMail className="mail" />
-                </a> */}
                 <a
                   href="https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
                   target="_blank"
@@ -172,11 +167,20 @@ const Footer = () => {
             </div>
             <div className="upper_right">
               <p>INSTANT SUPPORT</p>
-              <FaWhatsappSquare className="whatsapp" />
+
               <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
-                <p style={{ cursor: "pointer" }}>Whatsapp</p>
+                <FaWhatsappSquare className="whatsapp" />
+                {/* <p style={{ cursor: "pointer" }}>Whatsapp</p> */}
               </NavLink>
             </div>
+          </div>
+          <div className="copyright">
+            <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
+            <p style={{ textAlign: "center", paddingTop: "5px" }}>
+              {" "}
+              Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt.
+              Ltd. All rights reserved.{" "}
+            </p>
           </div>
         </Wrapper>
       </footer>

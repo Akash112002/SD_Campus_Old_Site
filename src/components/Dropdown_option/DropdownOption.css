@@ -66,6 +66,12 @@
   }
 }
 
+@media (max-width: 550px) {
+  .dropdown-content {
+    width: 7rem !important;
+  }
+}
+
 @media (max-width: 420px) {
   .dropdown-button {
     font-size: 0.6rem;
