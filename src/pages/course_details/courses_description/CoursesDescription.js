@@ -134,8 +134,9 @@ const CoursesDescription = ({ course }) => {
                     onChange={handleChange}
                   />
                 </div>
+                {/* <button className="try_free_classes" onClick={sendCTA}>Try Free Classes <BsArrowRight /></button> */}
                 <p className="try_free_classes" onClick={sendCTA}>
-                  Try Free Classes <BsArrowRight />
+                  Book free Demo <BsArrowRight />
                 </p>
               </div>
             </div>

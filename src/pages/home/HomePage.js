@@ -163,11 +163,11 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      {/* <section className="results_section">
+      <section className="results_section">
         <Wrapper>
           <Result />
         </Wrapper>
-      </section> */}
+      </section>
 
       <section className="testimonials_section">
         <Wrapper>
