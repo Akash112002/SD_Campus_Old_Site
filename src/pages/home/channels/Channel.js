@@ -34,7 +34,7 @@ const Channel = () => {
 
         <div className="channel_Container" data-aos="fade-up">
           {yt_channel.map((item, index) => (
-            <div className="channel_box">
+            <div className="channel_box" key={index}>
               <img src={channel} alt="" />
               <h2>{item.title}</h2>
               <div className="subs_videos">

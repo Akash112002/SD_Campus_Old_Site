@@ -146,12 +146,12 @@
   font-weight: 600;
 }
 
-.explore_course_right > h2 {
+.explore_course_right>h2 {
   font-size: 1.3rem;
   font-weight: 600;
 }
 
-.explore_course_right > p {
+.explore_course_right>p {
   color: var(--textGray);
   border: 1px solid #eee;
   font-size: 0.9rem;
@@ -164,8 +164,10 @@
   width: 3.5rem;
 }
 
-.explore_course_left > img {
+.explore_course_left>img {
   width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
 }
 
 .explore_icon {
@@ -192,8 +194,10 @@
     padding: 1.5rem;
   }
 
-  .explore_course_left > img {
+  .explore_course_left>img {
     width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
   }
 
   .explore_left_icon,
@@ -222,8 +226,10 @@
     padding: 1rem;
   }
 
-  .explore_course_left > img {
+  .explore_course_left>img {
     width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
   }
 
   .explore_category_btn {
@@ -231,10 +237,11 @@
     font-size: 0.9rem;
   }
 
-  .explore_course_right > h2 {
+  .explore_course_right>h2 {
     font-size: 1.1rem;
   }
-  .explore_course_right > p {
+
+  .explore_course_right>p {
     font-size: 0.8rem;
 
     width: 3.5rem;

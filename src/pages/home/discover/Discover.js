@@ -22,6 +22,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   //     setCount(count - 1);
   //   }
   // };
+  console.log("Cat", category)
 
   const explore_courses = [
     {
@@ -114,14 +115,14 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
 
         <div className="explore_courses_wrapper">
           <div className="explore_course_container">
-            {explore_courses.map((item, index) => (
-              <div className="explore_course_box">
+            {category && category?.map((item, index) => (
+              <div className="explore_course_box" key={index}>
                 <div className="explore_course_left">
-                  <img src={course_pic} />
+                  <img src={item?.banner} />
                 </div>
                 <div className="explore_course_right">
-                  <h2>{item.title}</h2>
-                  <p>{item.tag}</p>
+                  <h2>{item?.name}</h2>
+                  {/* <p>{item.tag}</p> */}
                   <div className="explore_category_btn">
                     <p>Explore Category</p>
                     <FaArrowRightLong className="explore_icon" />
