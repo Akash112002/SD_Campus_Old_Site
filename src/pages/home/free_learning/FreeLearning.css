@@ -1,0 +1,43 @@
+.free_learning_wrapper {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.free_learning_wrapper > h1 {
+  text-align: center;
+  padding-top: 2rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+}
+
+.free_learning_container {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem 1rem;
+  justify-content: flex-start;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 1rem;
+  padding-bottom: 2rem;
+}
+
+.free_learning_box {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.free_learn_icon {
+  font-size: 1.4rem;
+}

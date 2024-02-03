@@ -55,7 +55,7 @@ import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
-import { FaWhatsappSquare } from "react-icons/fa";
+import Whatsapp from "./components/Whatsapp/Whatsapp";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -154,12 +154,7 @@ const App = () => {
           <Route path="*" exact={true} element={<NotFound404 />} />
         </Routes>
 
-        <div className="floating-icon">
-          <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
-            {" "}
-            <FaWhatsappSquare />
-          </NavLink>
-        </div>
+        <Whatsapp />
       </div>
     </>
   );

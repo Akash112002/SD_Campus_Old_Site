@@ -1,0 +1,57 @@
+.quality_wrapper {
+  margin-top: 2rem;
+}
+
+.quality_container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  width: 100%;
+}
+
+.quality_left {
+  width: 30%;
+}
+
+.quality_left_top {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: #fff;
+  padding: 1rem 2rem;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.quality_icon {
+  font-size: 1.2rem;
+}
+
+.quality_left > p {
+  font-weight: 500;
+  line-height: 1.5rem;
+  color: var(--textGray);
+}
+
+.quality_left > button {
+  outline: none;
+  background: var(--secondaryColor);
+  color: #fff;
+  font-weight: 600;
+  padding: 1rem 3rem;
+  margin-top: 1.5rem;
+  border: none;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  cursor: pointer;
+}

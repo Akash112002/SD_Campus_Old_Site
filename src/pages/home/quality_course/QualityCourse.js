@@ -1,0 +1,32 @@
+import React from "react";
+import "./QualityCourse.css";
+import quality from "../../../assets/quality.png";
+import { MdAutoStories } from "react-icons/md";
+import arrow from "../../../assets/arrow.png";
+
+const QualityCourse = () => {
+  return (
+    <>
+      <div className="quality_wrapper">
+        <div className="quality_container">
+          <div className="quality_left">
+            <div className="quality_left_top">
+              <MdAutoStories className="quality_icon" />
+              <p>100% Quality Courses</p>
+            </div>
+            <p>
+              Unlock your potential by signing up with SD Campus- The most
+              affordable learning solution
+            </p>
+            <button>Get Started</button>
+          </div>
+          <div className="quality_right">
+            <img src={quality} />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default QualityCourse;
