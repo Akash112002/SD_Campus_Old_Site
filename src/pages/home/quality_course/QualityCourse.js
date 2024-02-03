@@ -21,7 +21,8 @@ const QualityCourse = () => {
             <button>Get Started</button>
           </div>
           <div className="quality_right">
-            <img src={quality} />
+            <img src={arrow} alt="" className="arrow_icon" />
+            <img src={quality} className="girl_pic" />
           </div>
         </div>
       </div>

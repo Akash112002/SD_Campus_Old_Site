@@ -172,15 +172,15 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="top_educators">
-        <Wrapper>
-          <TopEducators from="Home Page" />
-        </Wrapper>
-      </section>
-
       <section className="why_sd_section">
         <Wrapper>
           <WhySD />
+        </Wrapper>
+      </section>
+
+      <section className="top_educators">
+        <Wrapper>
+          <TopEducators from="Home Page" />
         </Wrapper>
       </section>
 

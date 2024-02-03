@@ -10,6 +10,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
+  const [showAll, setShowAll] = useState(false);
 
   // console.log(count)
 
@@ -22,7 +23,7 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
   //     setCount(count - 1);
   //   }
   // };
-  console.log("Cat", category)
+  console.log("Cat", category);
 
   const explore_courses = [
     {
@@ -115,22 +116,30 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
 
         <div className="explore_courses_wrapper">
           <div className="explore_course_container">
-            {category && category?.map((item, index) => (
-              <div className="explore_course_box" key={index}>
-                <div className="explore_course_left">
-                  <img src={item?.banner} />
-                </div>
-                <div className="explore_course_right">
-                  <h2>{item?.name}</h2>
-                  {/* <p>{item.tag}</p> */}
-                  <div className="explore_category_btn">
-                    <p>Explore Category</p>
-                    <FaArrowRightLong className="explore_icon" />
+            {category &&
+              category?.map((item, index) => (
+                <div className="explore_course_box" key={index}>
+                  <div className="explore_course_left">
+                    <img src={item?.banner} />
+                  </div>
+                  <div className="explore_course_right">
+                    <h2>{item?.name}</h2>
+                    {/* <p>{item.tag}</p> */}
+                    <div className="explore_category_btn">
+                      <p>Explore Category</p>
+                      <FaArrowRightLong className="explore_icon" />
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
           </div>
+
+          {!showAll && category?.length > 6 && (
+            <div className="course_view_all_btn">
+              {" "}
+              <button onClick={() => setShowAll(true)}>View All</button>
+            </div>
+          )}
         </div>
       </div>
     </>
