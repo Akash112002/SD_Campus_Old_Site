@@ -11,7 +11,7 @@
 }
 
 .quality_left {
-  width: 30%;
+  width: 40%;
 }
 
 .quality_left_top {
@@ -34,7 +34,7 @@
   font-size: 1.2rem;
 }
 
-.quality_right > img {
+.quality_right>img {
   z-index: 120;
 }
 
@@ -51,13 +51,13 @@
   width: 40rem;
 }
 
-.quality_left > p {
+.quality_left>p {
   font-weight: 500;
   line-height: 1.5rem;
   color: var(--textGray);
 }
 
-.quality_left > button {
+.quality_left>button {
   outline: none;
   background: var(--secondaryColor);
   color: #fff;
@@ -79,7 +79,7 @@
     width: 40%;
   }
 
-  .quality_right > img {
+  .quality_right>img {
     width: 15rem;
   }
 

@@ -3,8 +3,10 @@ import "./QualityCourse.css";
 import quality from "../../../assets/quality.png";
 import { MdAutoStories } from "react-icons/md";
 import arrow from "../../../assets/arrow.png";
+import { Link, useNavigate } from "react-router-dom";
 
 const QualityCourse = () => {
+  const navigate = useNavigate();
   return (
     <>
       <div className="quality_wrapper" data-aos="fade-up">
@@ -15,10 +17,10 @@ const QualityCourse = () => {
               <p>100% Quality Courses</p>
             </div>
             <p>
-              Unlock your potential by signing up with SD Campus- The most
-              affordable learning solution
+              Unlock your potential by signing up with SD Campus <br></br>
+              The most affordable learning solution
             </p>
-            <button>Get Started</button>
+            <button onClick={() => { navigate(`/login?ref=${window.location.href}`); }}>Get Started</button>
           </div>
           <div className="quality_right">
             <img src={arrow} alt="" className="arrow_icon" />

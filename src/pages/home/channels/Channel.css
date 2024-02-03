@@ -12,9 +12,14 @@
   align-items: center;
 }
 
-.top_title {
+.top_title>h2 {
+  text-align: center;
   font-weight: 600;
-  font-size: 1.5rem;
+  font-size: 1.8rem;
+}
+
+.top_title>p {
+  text-align: center;
 }
 
 .channel_box {
@@ -46,7 +51,7 @@
   font-size: 1.5rem;
 }
 
-.channel_box > button {
+.channel_box>button {
   outline: "none";
   border: 2px solid var(--secondaryColor);
   background: #fff;
@@ -65,15 +70,26 @@
   font-size: 1.1rem;
 }
 
+.channel_box>img {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+}
+
 @media (max-width: 768px) {
   .channel_Container {
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
     gap: 1rem;
   }
 
-  .top_title {
-    font-size: 1.4rem;
+  .top_title>h2 {
+    text-align: center;
     font-weight: 600;
+    font-size: 1.4rem;
+  }
+
+  .top_title>p {
+    text-align: center;
   }
 
   .channel_box {
@@ -89,23 +105,30 @@
     flex-direction: column;
   }
 
-  .top_title {
-    font-size: 1rem;
+  .top_title>h2 {
+    text-align: center;
+    font-size: 1.5rem;
+  }
+
+  .top_title>p {
+    text-align: center;
   }
 
   .channel_box {
     padding: 1rem;
   }
 
-  .channel_box > img {
+  .channel_box>img {
     width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
   }
 
-  .channel_box > h2 {
+  .channel_box>h2 {
     font-size: 1.2rem;
   }
 
-  .subs_videos > p {
+  .subs_videos>p {
     font-size: 0.9rem;
   }
 
@@ -113,7 +136,7 @@
     font-size: 1.4rem;
   }
 
-  .channel_box > button {
+  .channel_box>button {
     padding: 0.8rem 1.5rem;
 
     font-weight: 600;
@@ -122,19 +145,26 @@
 }
 
 @media (max-width: 400px) {
-  .top_title {
-    font-size: 0.8rem;
+  .top_title>h2 {
+    text-align: center;
+    font-size: 1.5rem;
   }
 
-  .channel_box > img {
+  .top_title>p {
+    text-align: center;
+  }
+
+  .channel_box>img {
     width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
   }
 
   .channel_icon {
     font-size: 1.2rem;
   }
 
-  .channel_box > button {
+  .channel_box>button {
     padding: 0.8rem 1.2rem;
     font-size: 0.9rem;
   }

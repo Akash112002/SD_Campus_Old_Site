@@ -26,12 +26,12 @@
   color: #fff;
 }
 
-.learn_left > p {
+.learn_left>p {
   font-size: 1.2rem;
   width: 80%;
 }
 
-.learn_app > p {
+.learn_app>p {
   font-weight: 600;
   margin-bottom: 1rem;
   width: 100%;
@@ -42,25 +42,26 @@
   margin-top: 2rem;
 }
 
-.learn_app > img {
-  width: 18rem;
+.learn_app>img {
+  width: 10rem;
   cursor: pointer;
 }
 
-.learn_right > img {
+.learn_right>img {
   width: 22rem;
 }
 
 @media (max-width: 768px) {
-  .learn_right > img {
+  .learn_right>img {
     width: 18rem;
   }
 
-  .learn_app > img {
+  .learn_app>img {
     width: 15rem;
     margin-top: 1rem;
   }
-  .learn_left > p {
+
+  .learn_left>p {
     font-size: 1.1rem;
     width: 100%;
   }
@@ -71,11 +72,12 @@
     font-size: 1.2rem;
     margin-top: 1rem;
   }
+
   .learn_app {
     margin-top: 1rem;
   }
 
-  .learn_app > p {
+  .learn_app>p {
     margin-bottom: 0rem;
 
     font-size: 1.1rem;
@@ -104,15 +106,15 @@
     font-size: 1rem;
   }
 
-  .learn_app > img {
+  .learn_app>img {
     width: 13rem;
   }
 
-  .learn_left > h2 {
+  .learn_left>h2 {
     font-size: 1.3rem;
   }
 
-  .learn_left > p {
+  .learn_left>p {
     font-size: 0.9rem;
     width: 100%;
   }
