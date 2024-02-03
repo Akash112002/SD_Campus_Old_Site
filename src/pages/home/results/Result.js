@@ -18,9 +18,7 @@ const Result = () => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
-  const result_category = [
-    "KVS PRT 2023",
-  ];
+  const result_category = ["KVS PRT 2023"];
 
   const handleDivClick = (index) => {
     setSelectedDiv(index);
@@ -29,16 +27,18 @@ const Result = () => {
   return (
     <>
       <div className="result_conatiner">
-        <h1>
-          Academic Excellence : <span className="primary_color">Our Results</span>
+        <h1 data-aos="fade-up">
+          Academic Excellence :{" "}
+          <span className="primary_color">Our Results</span>
         </h1>
 
         <div className="category_conatiner">
           {result_category.map((item, index) => (
             <div key={index} className="category_item">
               <p
-                className={`selectable-p ${selectedDiv === index ? "selected-p" : ""
-                  }`}
+                className={`selectable-p ${
+                  selectedDiv === index ? "selected-p" : ""
+                }`}
                 onClick={() => handleDivClick(index)}
               >
                 {item}
@@ -47,7 +47,7 @@ const Result = () => {
           ))}
         </div>
 
-        <div className="result_pic">
+        <div className="result_pic" data-aos="fade-up">
           <Slider {...settings}>
             <div className="result_img">
               <img src={resultImg} alt="result" />{" "}

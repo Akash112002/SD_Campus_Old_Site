@@ -7,7 +7,7 @@ import arrow from "../../../assets/arrow.png";
 const QualityCourse = () => {
   return (
     <>
-      <div className="quality_wrapper">
+      <div className="quality_wrapper" data-aos="fade-up">
         <div className="quality_container">
           <div className="quality_left">
             <div className="quality_left_top">

@@ -10,8 +10,8 @@ const FreeLearning = () => {
   return (
     <>
       <div className="free_learning_wrapper">
-        <h1>Try Learning For Free</h1>
-        <div className="free_learning_container">
+        <h1 data-aos="fade-up">Try Learning For Free</h1>
+        <div className="free_learning_container" data-aos="fade-up">
           <div className="free_learning_box">
             <MdOutlineAutoStories className="free_learn_icon" />
             <p>Free Courses</p>

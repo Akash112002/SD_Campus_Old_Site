@@ -214,3 +214,29 @@
     font-size: 1.4rem;
   }
 }
+
+@media (max-width: 350px) {
+  .explore_course_box {
+    width: 300px;
+
+    padding: 1rem;
+  }
+
+  .explore_course_left > img {
+    width: 4rem;
+  }
+
+  .explore_category_btn {
+    gap: 10px;
+    font-size: 0.9rem;
+  }
+
+  .explore_course_right > h2 {
+    font-size: 1.1rem;
+  }
+  .explore_course_right > p {
+    font-size: 0.8rem;
+
+    width: 3.5rem;
+  }
+}

@@ -34,7 +34,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-weight: 00;
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -48,5 +48,12 @@
   }
   .free_learning_container {
     gap: 1rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .free_learning_box {
+    width: 270px;
+    padding: 1.2rem;
   }
 }

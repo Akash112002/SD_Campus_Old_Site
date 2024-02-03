@@ -14,7 +14,7 @@
 
 .top_title {
   font-weight: 600;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
 }
 
 .channel_box {
@@ -73,6 +73,7 @@
 
   .top_title {
     font-size: 1.4rem;
+    font-weight: 600;
   }
 
   .channel_box {
@@ -117,5 +118,28 @@
 
     font-weight: 600;
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .top_title {
+    font-size: 0.8rem;
+  }
+
+  .channel_box > img {
+    width: 5rem;
+  }
+
+  .channel_icon {
+    font-size: 1.2rem;
+  }
+
+  .channel_box > button {
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .channel_box {
+    width: 310px;
   }
 }

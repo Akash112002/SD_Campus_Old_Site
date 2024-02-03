@@ -98,3 +98,22 @@
     align-items: center;
   }
 }
+
+@media (max-width: 400px) {
+  .learn_left {
+    font-size: 1rem;
+  }
+
+  .learn_app > img {
+    width: 13rem;
+  }
+
+  .learn_left > h2 {
+    font-size: 1.3rem;
+  }
+
+  .learn_left > p {
+    font-size: 0.9rem;
+    width: 100%;
+  }
+}

@@ -27,12 +27,12 @@ const Channel = () => {
 
   return (
     <>
-      <div className="channel_wrapper">
-        <div className="top_title">
+      <div className="channel_wrapper" data-aos="fade-up">
+        <div className="top_title" data-aos="fade-up">
           <h1>SD Campus Youtube Channels</h1>
         </div>
 
-        <div className="channel_Container">
+        <div className="channel_Container" data-aos="fade-up">
           {yt_channel.map((item, index) => (
             <div className="channel_box">
               <img src={channel} alt="" />
