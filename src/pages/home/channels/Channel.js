@@ -36,12 +36,12 @@ const Channel = () => {
           {yt_channel.map((item, index) => (
             <div className="channel_box">
               <img src={channel} alt="" />
-              <h1>{item.title}</h1>
+              <h2>{item.title}</h2>
               <div className="subs_videos">
                 <p>{item.subs}</p>|<p>{item.videos}</p>
               </div>
               <button>
-                <MdOutlineTouchApp className="channel_icon"/>
+                <MdOutlineTouchApp className="channel_icon" />
                 Subscribe
               </button>
             </div>

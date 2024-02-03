@@ -34,10 +34,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  font-weight: 500;
+  font-weight: 00;
   cursor: pointer;
 }
 
 .free_learn_icon {
   font-size: 1.4rem;
+}
+
+@media (max-width: 500px) {
+  .free_learning_wrapper > h1 {
+    font-size: 1.4rem;
+  }
+  .free_learning_container {
+    gap: 1rem;
+  }
 }

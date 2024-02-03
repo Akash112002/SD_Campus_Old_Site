@@ -43,7 +43,7 @@
 }
 
 .channel_icon {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
 }
 
 .channel_box > button {
@@ -61,6 +61,61 @@
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
   color: var(--secondaryColor);
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .channel_Container {
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1rem;
+  }
+
+  .top_title {
+    font-size: 1.4rem;
+  }
+
+  .channel_box {
+    width: 350px;
+  }
+}
+
+@media (max-width: 500px) {
+  .channel_Container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .top_title {
+    font-size: 1rem;
+  }
+
+  .channel_box {
+    padding: 1rem;
+  }
+
+  .channel_box > img {
+    width: 7rem;
+  }
+
+  .channel_box > h2 {
+    font-size: 1.2rem;
+  }
+
+  .subs_videos > p {
+    font-size: 0.9rem;
+  }
+
+  .channel_icon {
+    font-size: 1.4rem;
+  }
+
+  .channel_box > button {
+    padding: 0.8rem 1.5rem;
+
+    font-weight: 600;
+    font-size: 1rem;
+  }
 }
