@@ -13,7 +13,7 @@ const Privacy_Policy = () => {
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
               <h1>Privacy Policy</h1>
-              <p>Last updated: January 04, 2023</p>
+              <p>Last updated: February 05, 2024</p>
               <p>
                 This Privacy Policy describes Our policies and procedures on the
                 collection, use and disclosure of Your information when You use
@@ -432,6 +432,26 @@ const Privacy_Policy = () => {
                 <p>
                   By using the Website and/or registering yourself at sdcampus.com you authorize us to contact you via email or phone call or sms and offer you our services, imparting product knowledge, offer promotional offers running on website & offers offered by the associated third parties, for which reasons, personally identifiable information may be collected. And irrespective of the fact if you have also registered yourself under DND or DNC or NCPR service, you still authorize us to give you a call from sdcampus.com for the above mentioned purposes till 365 days of your registration with us.</p>
               </div>
+              <div className="refund_policy">
+                <h2>Refund Policy</h2>
+                <p>At SD Campus, we want our customers to be fully satisfied with their purchases. However, we do have a no refund policy for most products and services.</p>
+
+                <p><strong>Online Batches and Other Services</strong></p>
+                <p> All online batches, coaching services, and other intangible products are non-refundable after purchase. We do not provide refunds on these services.</p>
+                <p><strong>Physical Products</strong></p>
+                <p> Physical products like books and accessories are eligible for refund or replacement only if:</p>
+                <ul>
+                  <li>The item received is damaged or defective. A replacement will be provided.</li>
+                  <li>The item is lost by the courier partner during transit. A replacement or refund will be provided.</li>
+                  <li> If you receive a wrong or damaged product, please contact our customer support team within 7 days along with order details and images. We will evaluate and provide a resolution.</li>
+                </ul>
+                <p><strong>Incorrect Purchases</strong></p>
+                <p> If you purchase a product or batch by mistake, you can request to change it to another batch or product of the same value. This change request must be made within 10 days of the original purchase.</p>
+                <p><strong>Changes/Cancellations</strong></p>
+                <p> We do not provide refunds if you change your mind or wish to cancel an order after purchase. Please review products carefully before ordering.</p>
+                <p>We hope this refund policy provides clarity to our customers. Please reach out with any other questions. We aim to resolve any issues to your satisfaction.</p>
+              </div>
+
               <div className="changes">
                 <h2>Changes to this Privacy Policy</h2>
                 <p>

@@ -1,6 +1,6 @@
 {
   "name": "sdcampus-website",
-  "version": "1.4.7",
+  "version": "1.4.8",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.1",
@@ -62,7 +62,7 @@
     "deploy": "aws s3 sync build/ s3://sdcampus.com",
     "sitemap": "babel-node ./src/sitemap-generator.js",
     "predeploy": "npm run sitemap",
-    "deploy-prod": "npm run build && npm run predeploy && npm run deploy",
+    "deploy-prod": "npm run build && npm run deploy",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
