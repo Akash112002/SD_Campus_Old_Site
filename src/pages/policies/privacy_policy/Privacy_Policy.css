@@ -18,3 +18,7 @@ h3 {
 .personal_data ul {
   margin-left: 2rem;
 }
+
+.refund_policy>ul {
+  padding: 10px;
+}
