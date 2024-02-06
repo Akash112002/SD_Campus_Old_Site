@@ -36,10 +36,21 @@
   gap: 10px;
   font-weight: 600;
   cursor: pointer;
+  height: 5rem;
 }
 
 .free_learn_icon {
   font-size: 1.4rem;
+}
+
+.icon_bg {
+  background: #f5e6fe;
+  padding: 15px;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
 }
 
 @media (max-width: 500px) {

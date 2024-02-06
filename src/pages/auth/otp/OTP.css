@@ -19,10 +19,7 @@
 }
 
 .otp_left {
-  background: linear-gradient(
-    rgba(103, 61, 230, 100),
-    rgba(226, 225, 254, 100)
-  );
+  background: var(--secondaryColor);
   width: 35%;
   display: flex;
   justify-content: center;
