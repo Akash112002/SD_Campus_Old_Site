@@ -44,7 +44,7 @@ const Explore = ({ category }) => {
                 </div>
                 <div className="explore_course_right">
                   <h2>{item?.name}</h2>
-                  <span
+                  {/* <span
                     style={{
                       border: "1px solid gray",
                       padding: "5px",
@@ -53,7 +53,7 @@ const Explore = ({ category }) => {
                     }}
                   >
                     BPSC
-                  </span>
+                  </span> */}
                   <div className="explore_category_btn">
                     <p
                       onClick={() => {
