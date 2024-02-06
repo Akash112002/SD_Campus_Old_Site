@@ -25,6 +25,7 @@ import BookCounselling from "../course_details/book_counselling/BookCounselling"
 import { Menu } from "@mui/icons-material";
 import { HeadProvider, Title, Meta } from 'react-head';
 import { ToastBar, Toaster } from "react-hot-toast";
+import ReactPlayer from "react-player";
 
 const CustomPrevArrow = (props) => {
   return (
@@ -417,7 +418,7 @@ const CategoryPage = ({ title }) => {
                     <div className="yt_box" key={index}>
                       {/* <img src={item.img} alt="ytPoster" /> */}
                       <div className="frame_cont_category_page">
-                        <iframe
+                        {/* <iframe
                           id="frame"
                           src={item?.video_url}
                           // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
@@ -425,7 +426,17 @@ const CategoryPage = ({ title }) => {
                           frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
-                        ></iframe>
+                        ></iframe> */}
+                        <ReactPlayer
+                          // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
+                          url={item?.video_url}
+                          light={true}
+                          playing
+                          width='100%'
+                          height='200px'
+                        // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
+                        />
+
                       </div>
                       <div className="yt_description">
                         <h1>

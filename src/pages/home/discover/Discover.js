@@ -54,19 +54,19 @@ const Explore = ({ category }) => {
                   >
                     BPSC
                   </span> */}
-                  <div className="explore_category_btn">
+                  <div className="explore_category_btn" onClick={() => {
+                    navigate(
+                      `/${item?.slug !== "" ? item?.slug : "category"}`,
+                      {
+                        state: {
+                          name: item?.name,
+                          id: item?.id,
+                        },
+                      }
+                    );
+                  }}>
                     <p
-                      onClick={() => {
-                        navigate(
-                          `/${item?.slug !== "" ? item?.slug : "category"}`,
-                          {
-                            state: {
-                              name: item?.name,
-                              id: item?.id,
-                            },
-                          }
-                        );
-                      }}
+
                     >
                       Explore Category
                     </p>

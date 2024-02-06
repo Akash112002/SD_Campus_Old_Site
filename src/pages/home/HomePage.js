@@ -196,15 +196,15 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="our_students_parents_love">
-        <Wrapper>
-          <Love />
-        </Wrapper>
-      </section>
-
       <section className="results_section">
         <Wrapper>
           <Result />
+        </Wrapper>
+      </section>
+
+      <section className="our_students_parents_love">
+        <Wrapper>
+          <Love />
         </Wrapper>
       </section>
 
