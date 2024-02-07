@@ -53,7 +53,7 @@ const Educators = ({ from, list }) => {
               >
                 <img src={item.profilePhoto} alt="profile" />
                 <div className="details">
-                  <p className="name">{item.FullName}</p>
+                  <p className="name">{item.name ? item?.name : item?.FullName}</p>
                   {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}

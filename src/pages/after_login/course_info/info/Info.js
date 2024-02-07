@@ -83,12 +83,12 @@ const Info = ({ data }) => {
 
         <div className="today_classes">
           <h2>Today Classes</h2>
-          <LectureVideos />
+          <LectureVideos lecturesOfBatch={data?.todayLectures ?? []} batchSlug={data?.slug}/>
         </div>
 
         <div className="info_upcoming_classes">
           <h2>Upcomming Classes</h2>
-          <LectureVideos />
+          <LectureVideos lecturesOfBatch={data?.upcomingLectures} batchSlug={data?.slug}/>
         </div>
 
         <div className="know_your_teachers">

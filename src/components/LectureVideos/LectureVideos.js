@@ -6,6 +6,8 @@ import { NavLink } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
+import moment from 'moment';
+import toast, { Toaster } from "react-hot-toast";
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
   function formatDateTime(inputDateTimeString) {
@@ -22,6 +24,26 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
     return formattedDate;
   }
 
+  const handleClick = (e , item) =>{
+    e.preventDefault();
+    // console.log(item?.starting_date);
+    let currentDate = moment(new Date()).format("DD-MM-YYYY");
+    // let currentDay = currentDate.getDate();
+    // console.log(moment(item?.starting_date , "DD-MM-YYYY HH:mm:ss").format('DD'))
+    let lectDate = moment(item?.starting_date , "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
+    // console.log( currentDay + " "+  lectDay);
+    if(moment(currentDate , "DD-MM-YYYY").isBefore(moment(lectDate , "DD-MM-YYYY")) ){
+      e.preventDefault();
+      toast.error("Lecture not Started.")
+    }else{
+      let secretKey = "SDCAMPUS"
+            let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+            const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+      window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}`
+    }
+    // currentDate = currentDate.getDate()
+  }
+
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
@@ -34,7 +56,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
+              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}>
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
                   <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
@@ -73,6 +95,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
             )
           })}
         </div>
+        {/* <Toaster /> */}
       </div>
     </>
   );
