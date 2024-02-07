@@ -22,6 +22,7 @@ import { Button, TextField } from "@mui/material";
 import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
+import LiveTabs from "./live_tabs/LiveTabs.js";
 
 const LiveLecture = ({ subjectData }) => {
   const navigate = useNavigate();
@@ -106,9 +107,8 @@ const LiveLecture = ({ subjectData }) => {
     });
   };
   useEffect(() => {
-    recieveMessage()
-
-  }, [socket])
+    recieveMessage();
+  }, [socket]);
   // console.log(socket)
   const handleChange = (e) => {
     // console.log(e.target.value)
@@ -144,9 +144,9 @@ const LiveLecture = ({ subjectData }) => {
                             type="Recorded"
                             title={lectureDetails?.lectureTitle}
                           />
-                          <h1 className="lecture_title">
+                          {/* <h1 className="lecture_title">
                             {lectureDetails?.lectureTitle}
-                          </h1>
+                          </h1> */}
                         </div>
                       )}
                     {lectureDetails?.LiveOrRecorded == "Live" && (
@@ -157,26 +157,29 @@ const LiveLecture = ({ subjectData }) => {
                         <p style={{ border: "1px solid #e7e7e7" }}></p>
                         {(lectureDetails?.material?.fileLoc ||
                           lectureDetails?.dpp?.fileLoc) && (
-                            <div className="live_dpp_pdf">
-                              {lectureDetails?.material?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.material?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                              {lectureDetails?.dpp?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.dpp?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                            </div>
-                          )}
+                          <div className="live_dpp_pdf">
+                            {lectureDetails?.material?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.material?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                            {lectureDetails?.dpp?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.dpp?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>
+                </div>
+                <div>
+                  <LiveTabs />
                 </div>
               </div>
               <div className="live_right">
@@ -201,31 +204,31 @@ const LiveLecture = ({ subjectData }) => {
                     <p style={{ border: "1px solid #e7e7e7" }}></p>
                     {(lectureDetails?.material?.fileLoc ||
                       lectureDetails?.dpp?.fileLoc) && (
-                        <div className="recorded_dpp">
-                          {lectureDetails?.material?.fileName && (
-                            <div className="dpp_notes_download">
-                              <img src={pdficon} alt="pdficon" />
-                              <span className="pdf_name">
-                                {" "}
-                                {lectureDetails?.material?.fileName}
-                              </span>
+                      <div className="recorded_dpp">
+                        {lectureDetails?.material?.fileName && (
+                          <div className="dpp_notes_download">
+                            <img src={pdficon} alt="pdficon" />
+                            <span className="pdf_name">
+                              {" "}
+                              {lectureDetails?.material?.fileName}
+                            </span>
 
-                              <img src={downloadpdf} alt="downloadpdf" />
-                            </div>
-                          )}
-                          {lectureDetails?.dpp?.fileName && (
-                            <div className="dpp_notes_download">
-                              <img src={pdficon} alt="pdficon" />
-                              <span className="pdf_name">
-                                {" "}
-                                {lectureDetails?.dpp?.fileName}
-                              </span>
+                            <img src={downloadpdf} alt="downloadpdf" />
+                          </div>
+                        )}
+                        {lectureDetails?.dpp?.fileName && (
+                          <div className="dpp_notes_download">
+                            <img src={pdficon} alt="pdficon" />
+                            <span className="pdf_name">
+                              {" "}
+                              {lectureDetails?.dpp?.fileName}
+                            </span>
 
-                              <img src={downloadpdf} alt="downloadpdf" />
-                            </div>
-                          )}
-                        </div>
-                      )}
+                            <img src={downloadpdf} alt="downloadpdf" />
+                          </div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 )}
 
@@ -247,18 +250,35 @@ const LiveLecture = ({ subjectData }) => {
                           // console.log(item)
                           // console.log
                           if (index % 2 == 0) {
-                            return <Stack key={index} direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
-                            }>
-
-                              <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;
-                              <h5 style={{ textAlign: 'start' }}>{item?.name} : </h5><br /> &nbsp;<span style={{ fontSize: '12px' }}>{item?.message}</span>
-
-                            </ Stack>
+                            return (
+                              <Stack
+                                key={index}
+                                direction="row"
+                                alignItems="center"
+                                justifyContent={name == item?.name ? "" : ""}
+                                mb={2}
+                                sx={{
+                                  width: "100%",
+                                  color: name == item?.name ? "green" : "",
+                                }}
+                              >
+                                <Avatar
+                                  src={IconIfUser}
+                                  style={{ height: "30px", width: "30px" }}
+                                />{" "}
+                                &nbsp;
+                                <h5 style={{ textAlign: "start" }}>
+                                  {item?.name} :{" "}
+                                </h5>
+                                <br /> &nbsp;
+                                <span style={{ fontSize: "12px" }}>
+                                  {item?.message}
+                                </span>
+                              </Stack>
+                            );
+                          } else {
+                            return;
                           }
-                          else {
-                            return
-                          }
-
                         })}
                       </div>
                       <p
