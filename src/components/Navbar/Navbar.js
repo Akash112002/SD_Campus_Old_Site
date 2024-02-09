@@ -12,6 +12,8 @@ import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
+import toast from "react-hot-toast";
+import Search_Popup from "../Search/Search_Popup";
 
 const Navbar = () => {
   const {
@@ -21,6 +23,8 @@ const Navbar = () => {
     setSelectedCategory,
     categoryBlogs,
     getBlogs,
+    getSearch,
+    searchResult
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -28,9 +32,14 @@ const Navbar = () => {
     // getBlogs();
   }, []);
 
+  console.log('SearchText', searchResult)
+
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const [searchText, setSearchText] = useState('')
 
   const handleExamClick = () => {
     setMenuOpen(!isMenuOpen);
@@ -42,10 +51,37 @@ const Navbar = () => {
   const handleLeave = () => {
     setMenuOpen(false);
   };
+  console.log('SearchText', searchText)
+  const handleSearchClick = () => {
+    if (searchText == '') {
+      setIsExpanded(!isExpanded);
 
-  // const handleSearchClick = () => {
-  //   setIsExpanded(!isExpanded);
-  // };
+    } else {
+      getSearch(searchText)
+    }
+
+  };
+
+  const handleSearch = (e) => {
+    const { value } = e.target;
+    setSearchText(value)
+    if (searchResult !== '') {
+      getSearch(value)
+    }
+
+
+  }
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      if (searchResult == '') {
+        toast('Enter Something')
+      } else {
+
+
+        getSearch(searchText)
+      }
+    }
+  }
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
@@ -100,9 +136,10 @@ const Navbar = () => {
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
+  // console.log('Search Result', searchResult)
   return (
     <>
+
       <nav className="navbar">
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
@@ -126,12 +163,16 @@ const Navbar = () => {
         <div className="right_section">
           <div className="search_container">
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
-              {/* <input type="text" placeholder="Search..." /> */}
+              <input type="text" placeholder="Search..." onChange={handleSearch} onClick={() => setIsOpen(!isOpen)} />
             </div>
-            {/* <div className="search-icon" onClick={handleSearchClick}>
+            <div className={`search-icon ${isExpanded ? "expanded-icon" : ""}`}
+              onClick={handleSearchClick}
+              onKeyDown={handleKeyPress}
+            >
               <SearchIcon />
-            </div> */}
+            </div>
           </div>
+
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
@@ -144,11 +185,11 @@ const Navbar = () => {
                           {item.title}
                         </NavLink>
                       </li>
-                      {/* <li>
-          <div className="mobile_search">
-            <input type="text" placeholder="Search here..." />
-          </div>
-        </li> */}
+                      <li>
+                        <div className="mobile_search">
+                          <input type="text" placeholder="Search here..." />
+                        </div>
+                      </li>
                     </>
                   ) : (
                     <li key={index}>
@@ -258,6 +299,11 @@ const Navbar = () => {
             </Popover>
           </div>
         </div>
+        {(searchResult?.data ? searchText == '' ? false : true : searchResult.length !== 0) && (
+          <div className="search_pop">
+            <Search_Popup searchResult={searchResult} />
+          </div>
+        )}
       </nav>
     </>
   );

@@ -82,23 +82,25 @@
 }
 
 .search-container {
-  /* position: relative; */
+  position: relative;
 }
 
-/* .search-box {
+.search-box {
   width: 0px;
   overflow: hidden;
   transition: width 0.3s ease;
-} */
+}
 
-/* .search-box.expanded {
-  width: 250px; 
-} */
 
-/* .search-box > input {
+.search-box.expanded {
+  width: 250px;
+}
+
+.search-box>input {
   width: 13.6rem;
   box-sizing: border-box;
   padding: 10.5px;
+
   border: 1px solid var(--secondaryColor);
   border-radius: 50px;
   outline: none;
@@ -113,18 +115,18 @@
   -moz-border-radius: 50px;
   -ms-border-radius: 50px;
   -o-border-radius: 50px;
-} */
+}
 
 .search-icon {
   position: absolute;
   top: 1.1rem;
-  right: 41rem;
+  right: 36rem;
   cursor: pointer;
   width: 42px;
   height: 42px;
   border: 1px solid var(--secondaryColor);
   border-radius: 50%;
-  -webkit-border-radius: 50%;
+  -webkit-borderradius: 50%;
   -moz-border-radius: 50%;
   -ms-border-radius: 50%;
   -o-border-radius: 50%;
@@ -150,7 +152,7 @@
   transition: all 0.3s;
 }
 
-.login_signup > a > p {
+.login_signup>a>p {
   font-size: 15px;
   color: #fff;
 }
@@ -162,7 +164,7 @@
   cursor: pointer;
 }
 
-.nav_store > span {
+.nav_store>span {
   display: inline-block;
   opacity: 0;
   animation: animateWord 2s ease-in-out infinite;
@@ -175,6 +177,18 @@
   animation: animateWord 1s ease-in-out infinite;
   -webkit-animation: animateWord 1s ease-in-out infinite;
 }
+
+.expanded-icon {
+  border: none;
+}
+
+.search_pop {
+  position: absolute;
+  top: 90%;
+  left: 29%;
+  z-index: 150;
+}
+
 
 @keyframes animateWord {
   0% {
@@ -230,7 +244,7 @@
 }
 
 @media (max-width: 768px) {
-  .login_signup > p {
+  .login_signup>p {
     font-size: 11px;
   }
 
@@ -238,7 +252,7 @@
     padding: 0.7rem 4rem;
   }
 
-  .logo > a > img {
+  .logo>a>img {
     width: 3rem;
   }
 
@@ -247,7 +261,7 @@
     height: 40px;
   }
 
-  .login_signup > a > p {
+  .login_signup>a>p {
     font-size: 13px;
   }
 
@@ -290,7 +304,7 @@
     align-items: center;
   }
 
-  .mobile_li > div {
+  .mobile_li>div {
     margin-left: 1rem;
   }
 
@@ -322,7 +336,7 @@
     align-items: center;
   }
 
-  .mobile_search > input {
+  .mobile_search>input {
     padding: 8px 20px !important;
   }
 
@@ -330,7 +344,7 @@
     display: flex;
   }
 
-  .hamburger > img {
+  .hamburger>img {
     width: 1.8rem;
   }
 }
@@ -346,11 +360,11 @@
     padding: 12px 8px;
   }
 
-  .login_signup > p {
+  .login_signup>p {
     font-size: 9px;
   }
 
-  .hamburger > img {
+  .hamburger>img {
     width: 1.6rem !important;
   }
 
