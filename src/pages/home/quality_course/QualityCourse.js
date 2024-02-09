@@ -20,7 +20,13 @@ const QualityCourse = () => {
               Unlock your potential by signing up with SD Campus <br></br>
               The most affordable learning solution
             </p>
-            <button onClick={() => { navigate(`/login?ref=${window.location.href}`); }}>Get Started</button>
+            <button
+              onClick={() => {
+                navigate(`/login?ref=${window.location.href}`);
+              }}
+            >
+              Get Started
+            </button>
           </div>
           <div className="quality_right">
             <img src={arrow} alt="" className="arrow_icon" />

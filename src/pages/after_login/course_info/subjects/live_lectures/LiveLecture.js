@@ -22,6 +22,7 @@ import { Button, TextField } from "@mui/material";
 import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
+import LiveTabs from "./live_tabs/LiveTabs.js";
 
 const LiveLecture = ({ subjectData }) => {
   const navigate = useNavigate();
@@ -106,9 +107,8 @@ const LiveLecture = ({ subjectData }) => {
     });
   };
   useEffect(() => {
-    recieveMessage()
-
-  }, [socket])
+    recieveMessage();
+  }, [socket]);
   // console.log(socket)
   const handleChange = (e) => {
     // console.log(e.target.value)
@@ -117,7 +117,7 @@ const LiveLecture = ({ subjectData }) => {
     }
   };
 
-  // console.log("Message", messagelist)
+  console.log("Message", lectureDetails)
 
   return (
     <>
@@ -144,9 +144,9 @@ const LiveLecture = ({ subjectData }) => {
                             type="Recorded"
                             title={lectureDetails?.lectureTitle}
                           />
-                          <h1 className="lecture_title">
+                          {/* <h1 className="lecture_title">
                             {lectureDetails?.lectureTitle}
-                          </h1>
+                          </h1> */}
                         </div>
                       )}
                     {lectureDetails?.LiveOrRecorded == "Live" && (
@@ -177,6 +177,9 @@ const LiveLecture = ({ subjectData }) => {
                       </div>
                     )}
                   </div>
+                </div>
+                <div>
+                  <LiveTabs />
                 </div>
               </div>
               <div className="live_right">
@@ -247,18 +250,35 @@ const LiveLecture = ({ subjectData }) => {
                           // console.log(item)
                           // console.log
                           if (index % 2 == 0) {
-                            return <Stack key={index} direction='row' alignItems="center" justifyContent={name == item?.name ? '' : ''} mb={2} sx={{ width: '100%', color: name == item?.name ? 'green' : '', }
-                            }>
-
-                              <Avatar src={IconIfUser} style={{ height: '30px', width: '30px' }} /> &nbsp;
-                              <h5 style={{ textAlign: 'start' }}>{item?.name} : </h5><br /> &nbsp;<span style={{ fontSize: '12px' }}>{item?.message}</span>
-
-                            </ Stack>
+                            return (
+                              <Stack
+                                key={index}
+                                direction="row"
+                                alignItems="center"
+                                justifyContent={name == item?.name ? "" : ""}
+                                mb={2}
+                                sx={{
+                                  width: "100%",
+                                  color: name == item?.name ? "green" : "",
+                                }}
+                              >
+                                <Avatar
+                                  src={IconIfUser}
+                                  style={{ height: "30px", width: "30px" }}
+                                />{" "}
+                                &nbsp;
+                                <h5 style={{ textAlign: "start" }}>
+                                  {item?.name} :{" "}
+                                </h5>
+                                <br /> &nbsp;
+                                <span style={{ fontSize: "12px" }}>
+                                  {item?.message}
+                                </span>
+                              </Stack>
+                            );
+                          } else {
+                            return;
                           }
-                          else {
-                            return
-                          }
-
                         })}
                       </div>
                       <p

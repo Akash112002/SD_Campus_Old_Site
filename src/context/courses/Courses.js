@@ -623,7 +623,7 @@ export const CoursesDataContext = ({ children }) => {
                 // console.log(item);
                 const newDataForItem = await axios
                     .get(
-                        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}`,
+                        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}&platform=website`,
                         config
                     );
                 // console.log(newDataForItem);
@@ -663,7 +663,7 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${categorySlug}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?platform=website&categorySlug=${categorySlug}`,
                 config
             )
             .then((res) => {
@@ -687,7 +687,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?platform=website`,
                 config
             )
             .then((res) => {

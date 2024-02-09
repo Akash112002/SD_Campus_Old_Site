@@ -12,8 +12,12 @@ import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
+<<<<<<< HEAD
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
+=======
+import Wrapper from "../Wrapper/Wrapper";
+>>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
 
 const Navbar = () => {
   const {
@@ -141,6 +145,7 @@ const Navbar = () => {
     <>
 
       <nav className="navbar">
+<<<<<<< HEAD
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             {/* <HiMenu style={{ fontSize: "35px" }} /> */}
@@ -214,51 +219,130 @@ const Navbar = () => {
             <div className="nav_store">
               <MdOutlineShoppingCartCheckout className="store_icon" />
               <span> Store</span>
+=======
+        <Wrapper>
+          <div className="left_section">
+            <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+              {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+              <img src={hamburgerMenu} alt="hamburgermenu" />
             </div>
-          </NavLink>
-
-          {!isLoggedIn && (
-            <div className="login_signup">
-              <NavLink
-                className="login_link"
-                to={`/login?ref=${window.location.href}`}
-              >
-                <p className="reg_btn">Login/SignUp</p>
+            <div className="logo">
+              <NavLink className="title" to="/">
+                <img src={logo} alt="logo"></img>
               </NavLink>
             </div>
-          )}
-          {isLoggedIn !== null && (
-            <>
-              <div
-                aria-describedby={id}
-                onClick={handleClick}
-                style={{
-                  cursor: "pointer",
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "5px",
-                }}
-              >
-                <AccountCircleIcon
-                  aria-describedby={id}
-                  variant="contained"
-                  onClick={handleClick}
-                  sx={{ fontSize: 30, cursor: "pointer" }}
-                />{" "}
-                <p style={{ fontWeight: "600" }}>
-                  {" "}
-                  {name ? name?.split(" ")[0] : "Me"}
-                </p>
+            <div className="explore_exam_btn">
+              <DropdownOption
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                category={category}
+              />
+            </div>
+          </div>
+
+          <div className="right_section">
+            <div className="search_container">
+              {/* <div className={`search-box ${isExpanded ? "expanded" : ""}`}> */}
+              {/* <div className="search-box">
+                <input type="text" placeholder="Search..." />
+              </div> */}
+              {/* <div className="search-icon" onClick={handleSearchClick}>
+                <SearchIcon />
+              </div> */}
+            </div>
+            <div className="menu_section">
+              <ul className={menuOpen ? "open" : ""}>
+                {menuOptions.map((item, index) => (
+                  <React.Fragment key={index}>
+                    {item.title === "Store" && "Search" ? (
+                      <>
+                        <li className="mobile_li">
+                          <div className="store_icon">
+                            {item?.icon ? item.icon : null}
+                          </div>
+                          <NavLink className="title" to={item.path}>
+                            {item.title}
+                          </NavLink>
+                        </li>
+                        {/* <li>
+          <div className="mobile_search">
+            <input type="text" placeholder="Search here..." />
+          </div>
+        </li> */}
+                      </>
+                    ) : (
+                      <li key={index}>
+                        <div>{item?.icon ? item.icon : null}</div>
+                        <NavLink
+                          className="title"
+                          to={item.path}
+                          target="_blank"
+                        >
+                          {item.title}
+                        </NavLink>
+                      </li>
+                    )}
+                  </React.Fragment>
+                ))}
+              </ul>
+>>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
+            </div>
+            <NavLink
+              to={
+                token
+                  ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                  : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+              }
+              target="_blank"
+            >
+              <div className="nav_store">
+                <MdOutlineShoppingCartCheckout className="store_icon" />
+                <span> Store</span>
               </div>
-              {/* <div className="login_signup" onClick={() => handleLogout()}>
+            </NavLink>
+
+            {!isLoggedIn && (
+              <div className="login_signup">
+                <NavLink
+                  className="login_link"
+                  to={`/login?ref=${window.location.href}`}
+                >
+                  <p className="reg_btn">Login/SignUp</p>
+                </NavLink>
+              </div>
+            )}
+            {isLoggedIn !== null && (
+              <>
+                <div
+                  aria-describedby={id}
+                  onClick={handleClick}
+                  style={{
+                    cursor: "pointer",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  <AccountCircleIcon
+                    aria-describedby={id}
+                    variant="contained"
+                    onClick={handleClick}
+                    sx={{ fontSize: 30, cursor: "pointer" }}
+                  />{" "}
+                  <p style={{ fontWeight: "600" }}>
+                    {" "}
+                    {name ? name?.split(" ")[0] : "Me"}
+                  </p>
+                </div>
+                {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
                   <p className="reg_btn">Logout</p>
                 </NavLink>
               </div> */}
-            </>
-          )}
+              </>
+            )}
 
-          {/* {userDetails && (
+            {/* {userDetails && (
             <>
               <AccountCircleIcon
                 aria-describedby={id}
@@ -269,41 +353,60 @@ const Navbar = () => {
             </>
           )} */}
 
-          <div>
-            <Popover
-              id={id}
-              open={open}
-              anchorEl={anchorEl}
-              onClose={handleClose}
-              anchorOrigin={{
-                vertical: "bottom",
-                horizontal: "left",
-              }}
-            >
-              {isLoggedIn !== null && (
-                <>
-                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
+            <div>
+              <Popover
+                id={id}
+                open={open}
+                anchorEl={anchorEl}
+                onClose={handleClose}
+                anchorOrigin={{
+                  vertical: "bottom",
+                  horizontal: "left",
+                }}
+              >
+                {isLoggedIn !== null && (
+                  <>
+                    {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography> */}
-                  <Typography sx={{ padding: "10px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-profile')}>
-                    My Profile
-                  </Typography>
-                  <Typography sx={{ padding: "8px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
-                    My Courses
-                  </Typography>
-                  <div className="login_signup" onClick={handleLogout}>
-                    <p style={{ color: "#fff" }}>Logout</p>
-                  </div>
-                </>
-              )}
-            </Popover>
+                    <Typography
+                      sx={{
+                        padding: "10px",
+                        fontWeight: "500",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => navigate("/my-profile")}
+                    >
+                      My Profile
+                    </Typography>
+                    <Typography
+                      sx={{
+                        padding: "8px",
+                        fontWeight: "500",
+                        cursor: "pointer",
+                      }}
+                      onClick={() => navigate("/my-courses")}
+                    >
+                      My Courses
+                    </Typography>
+                    <div className="login_signup" onClick={handleLogout}>
+                      <p style={{ color: "#fff" }}>Logout</p>
+                    </div>
+                  </>
+                )}
+              </Popover>
+            </div>
           </div>
+<<<<<<< HEAD
         </div>
         {(searchResult?.data ? searchText == '' ? false : true : searchResult.length !== 0) && (
           <div className="search_pop">
             <Search_Popup searchResult={searchResult} />
           </div>
         )}
+=======
+        </Wrapper>
+>>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
       </nav>
     </>
   );

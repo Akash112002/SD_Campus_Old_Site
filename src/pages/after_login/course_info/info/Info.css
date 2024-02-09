@@ -7,12 +7,19 @@
 .info_container {
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.accordion:not(.expanded) .accordion-content {
+  max-height: 0;
 }
 
 .info_upper {
   display: flex;
   width: 100%;
   justify-content: space-between;
+  cursor: pointer;
 }
 
 .laptop_btn > button {
@@ -69,6 +76,12 @@ ol > li {
 
 .phone_btn {
   display: none;
+}
+
+.today_classes,
+.info_upcoming_classes {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
 }
 
 @media (max-width: 550px) {

@@ -97,7 +97,7 @@ const HomePage = () => {
         />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
-        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
         <Meta
           property="og:title"
@@ -196,15 +196,15 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="our_students_parents_love">
-        <Wrapper>
-          <Love />
-        </Wrapper>
-      </section>
-
       <section className="results_section">
         <Wrapper>
           <Result />
+        </Wrapper>
+      </section>
+
+      <section className="our_students_parents_love">
+        <Wrapper>
+          <Love />
         </Wrapper>
       </section>
 
