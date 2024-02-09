@@ -4,7 +4,7 @@ import { AiOutlineSearch } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
 
 const Search_Popup = ({ searchResult }) => {
-  console.log(searchResult?.data)
+  // console.log(searchResult?.data)
   const navigate = useNavigate()
   return (
     <>
@@ -19,7 +19,7 @@ const Search_Popup = ({ searchResult }) => {
           <div className="search_popup_search_lower">
             {searchResult?.data?.map((item, index) => {
               const encoded = btoa(item?.id)
-              return <p key={index} onClick={() => navigate(`/p/${item?.category?.slug}/${item?.slug}`, {
+              return <p key={index} onClick={() => navigate(`/${item?.category?.slug}/${item?.slug}`, {
                 state: {
                   id: encoded
                 }

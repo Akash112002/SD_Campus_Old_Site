@@ -1632,7 +1632,7 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/searchCourses`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/searchCourses`,
                 {
                     params: {
                         search: query,
@@ -1647,6 +1647,7 @@ export const CoursesDataContext = ({ children }) => {
             )
             .then((res) => {
                 setSearchResult(res?.data);
+                setLoading(false)
             })
             .catch((e) => console.log(e));
     };

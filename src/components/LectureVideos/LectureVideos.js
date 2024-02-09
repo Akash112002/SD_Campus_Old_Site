@@ -8,12 +8,14 @@ import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
 import moment from 'moment';
 import toast, { Toaster } from "react-hot-toast";
+import NotFound from "../NotFound/NotFound";
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
   function formatDateTime(inputDateTimeString) {
-    console.log("Initail Date", inputDateTimeString)
-    var date = new Date(inputDateTimeString);
-    console.log("Dat", inputDateTimeString)
+    // console.log("Initail Date", inputDateTimeString)
+    // var date = new Date(inputDateTimeString);
+    var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
+    // console.log("Dat", inputDateTimeString)
     var options = {
       day: 'numeric',
       month: 'short',
@@ -22,21 +24,23 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
       hour12: true
     };
     var formattedDate = date.toLocaleString('en-US', options);
-    // console.log("Date", formattedDate)
-    return formattedDate;
+
+    // return formattedDate;
+    return date;
   }
 
   const handleClick = (e, item) => {
     e.preventDefault();
-    // console.log(item?.starting_date);
+
     let currentDate = moment(new Date()).format("DD-MM-YYYY");
     // let currentDay = currentDate.getDate();
-    // console.log(moment(item?.starting_date , "DD-MM-YYYY HH:mm:ss").format('DD'))
+    // console.log(moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A"))
+    let dateTime = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
     let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
-    // console.log( currentDay + " "+  lectDay);
+    // console.log(lectDate);
     if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
       e.preventDefault();
-      toast.error("Lecture not Started.")
+      toast.error(`Class will start at ${dateTime}`)
     } else {
       let secretKey = "SDCAMPUS"
       let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
@@ -45,12 +49,12 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
     }
     // currentDate = currentDate.getDate()
   }
-  console.log("LEc", lecturesOfBatch)
+
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
         <div className="top_educators_yt_container">
-          {lecturesOfBatch?.map((item, index) => {
+          {lecturesOfBatch?.length !== 0 ? (lecturesOfBatch?.map((item, index) => {
             //  const hash = SHA256(String(item.id));
             let secretKey = "SDCAMPUS"
             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
@@ -71,7 +75,11 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
                         <span>
                           {" "}
                           Start on{" "}
-                          <span style={{ color: "#000" }}>{formatDateTime(item?.starting_date)}</span>
+                          <span style={{ color: "#000" }}>
+
+                            {formatDateTime(item?.starting_date)}
+
+                          </span>
                         </span>
 
                       </div>
@@ -96,7 +104,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
                 </div>
               </NavLink>
             )
-          })}
+          })) : <NotFound title='Lecture' />}
         </div>
         {/* <Toaster /> */}
       </div>

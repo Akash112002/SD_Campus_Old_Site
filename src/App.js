@@ -56,6 +56,7 @@ import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
 import Whatsapp from "./components/Whatsapp/Whatsapp";
+import SearchPage from "./pages/search_page/SearchPage";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -151,6 +152,7 @@ const App = () => {
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
           <Route path="/my-purchase" element={<MyPurchase />} />
           <Route path="/center-details" element={<CenterDetail />} />
+          <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
         </Routes>
 

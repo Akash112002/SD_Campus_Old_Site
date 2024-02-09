@@ -35,7 +35,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 }}
               >
                 <PiGraduationCapLight />
-                <span>{data?.subject.toString()?.split(",")[0]}</span>
+                <span>{data?.subject ? data?.subject.toString()?.split(",")[0] : ''}</span>
               </p>
             </div>
             <div className="popup_right">

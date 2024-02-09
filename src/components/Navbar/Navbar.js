@@ -12,12 +12,9 @@ import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
-<<<<<<< HEAD
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
-=======
-import Wrapper from "../Wrapper/Wrapper";
->>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
+import Wrapper from '../Wrapper/Wrapper'
 
 const Navbar = () => {
   const {
@@ -36,7 +33,7 @@ const Navbar = () => {
     // getBlogs();
   }, []);
 
-  console.log('SearchText', searchResult)
+  // console.log('SearchText', searchResult)
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -55,7 +52,7 @@ const Navbar = () => {
   const handleLeave = () => {
     setMenuOpen(false);
   };
-  console.log('SearchText', searchText)
+
   const handleSearchClick = () => {
     if (searchText == '') {
       setIsExpanded(!isExpanded);
@@ -77,9 +74,11 @@ const Navbar = () => {
   }
   const handleKeyPress = (e) => {
     if (e.key === 'Enter') {
+      // console.log('key pressed')
       if (searchResult == '') {
         toast('Enter Something')
       } else {
+        navigate(`/search/${searchText}`)
 
 
         getSearch(searchText)
@@ -140,86 +139,16 @@ const Navbar = () => {
     localStorage.removeItem("token");
     window.location.reload();
   };
+
+
+  // const [isOpen, setIsOpen] = useState(false);
+  const [openSearchInput, setOpenSearchInput] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
   // console.log('Search Result', searchResult)
   return (
     <>
 
       <nav className="navbar">
-<<<<<<< HEAD
-        <div className="left_section">
-          <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
-            <img src={hamburgerMenu} alt="hamburgermenu" />
-          </div>
-          <div className="logo">
-            <NavLink className="title" to="/">
-              <img src={logo} alt="logo"></img>
-            </NavLink>
-          </div>
-          <div className="explore_exam_btn">
-            <DropdownOption
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-              category={category}
-            />
-          </div>
-        </div>
-
-        <div className="right_section">
-          <div className="search_container">
-            <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
-              <input type="text" placeholder="Search..." onChange={handleSearch} onClick={() => setIsOpen(!isOpen)} />
-            </div>
-            <div className={`search-icon ${isExpanded ? "expanded-icon" : ""}`}
-              onClick={handleSearchClick}
-              onKeyDown={handleKeyPress}
-            >
-              <SearchIcon />
-            </div>
-          </div>
-
-          <div className="menu_section">
-            <ul className={menuOpen ? "open" : ""}>
-              {menuOptions.map((item, index) => (
-                <React.Fragment key={index}>
-                  {item.title === "Store" && "Search" ? (
-                    <>
-                      <li className="mobile_li">
-                        <div className="store_icon">{item?.icon ? item.icon : null}</div>
-                        <NavLink className="title" to={item.path}>
-                          {item.title}
-                        </NavLink>
-                      </li>
-                      <li>
-                        <div className="mobile_search">
-                          <input type="text" placeholder="Search here..." />
-                        </div>
-                      </li>
-                    </>
-                  ) : (
-                    <li key={index}>
-                      <div>{item?.icon ? item.icon : null}</div>
-                      <NavLink className="title" to={item.path} target="_blank">
-                        {item.title}
-                      </NavLink>
-                    </li>
-                  )}
-                </React.Fragment>
-              ))}
-            </ul>
-          </div>
-          <NavLink
-            to={
-              token
-                ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-            }
-            target="_blank"
-          >
-            <div className="nav_store">
-              <MdOutlineShoppingCartCheckout className="store_icon" />
-              <span> Store</span>
-=======
         <Wrapper>
           <div className="left_section">
             <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
@@ -242,14 +171,21 @@ const Navbar = () => {
 
           <div className="right_section">
             <div className="search_container">
-              {/* <div className={`search-box ${isExpanded ? "expanded" : ""}`}> */}
-              {/* <div className="search-box">
-                <input type="text" placeholder="Search..." />
-              </div> */}
-              {/* <div className="search-icon" onClick={handleSearchClick}>
+              <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+                <input type="text" placeholder="Search..." onChange={handleSearch} onClick={() => setIsOpen(!isOpen)} onKeyDown={handleKeyPress} />
+              </div>
+              <div className={`search-icon ${isExpanded ? "expanded-icon" : ""}`}
+                onClick={() => {
+                  handleSearchClick()
+                  setIsOpen(!isOpen);
+                  setIsClicked(!isClicked);
+                }}
+
+              >
                 <SearchIcon />
-              </div> */}
+              </div>
             </div>
+
             <div className="menu_section">
               <ul className={menuOpen ? "open" : ""}>
                 {menuOptions.map((item, index) => (
@@ -257,27 +193,21 @@ const Navbar = () => {
                     {item.title === "Store" && "Search" ? (
                       <>
                         <li className="mobile_li">
-                          <div className="store_icon">
-                            {item?.icon ? item.icon : null}
-                          </div>
+                          <div className="store_icon">{item?.icon ? item.icon : null}</div>
                           <NavLink className="title" to={item.path}>
                             {item.title}
                           </NavLink>
                         </li>
-                        {/* <li>
-          <div className="mobile_search">
-            <input type="text" placeholder="Search here..." />
-          </div>
-        </li> */}
+                        <li>
+                          <div className="mobile_search">
+                            <input type="text" placeholder="Search here..." />
+                          </div>
+                        </li>
                       </>
                     ) : (
                       <li key={index}>
                         <div>{item?.icon ? item.icon : null}</div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
+                        <NavLink className="title" to={item.path} target="_blank">
                           {item.title}
                         </NavLink>
                       </li>
@@ -285,7 +215,6 @@ const Navbar = () => {
                   </React.Fragment>
                 ))}
               </ul>
->>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
             </div>
             <NavLink
               to={
@@ -369,24 +298,10 @@ const Navbar = () => {
                     {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography> */}
-                    <Typography
-                      sx={{
-                        padding: "10px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => navigate("/my-profile")}
-                    >
+                    <Typography sx={{ padding: "10px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-profile')}>
                       My Profile
                     </Typography>
-                    <Typography
-                      sx={{
-                        padding: "8px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => navigate("/my-courses")}
-                    >
+                    <Typography sx={{ padding: "8px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
                       My Courses
                     </Typography>
                     <div className="login_signup" onClick={handleLogout}>
@@ -397,17 +312,13 @@ const Navbar = () => {
               </Popover>
             </div>
           </div>
-<<<<<<< HEAD
-        </div>
-        {(searchResult?.data ? searchText == '' ? false : true : searchResult.length !== 0) && (
-          <div className="search_pop">
-            <Search_Popup searchResult={searchResult} />
-          </div>
-        )}
-=======
+          {(isOpen) && (
+            <div className="search_pop">
+              <Search_Popup searchResult={searchResult} />
+            </div>
+          )}
         </Wrapper>
->>>>>>> 0ce9726bd4f51dfda88ba244ec6d354867ad7076
-      </nav>
+      </nav >
     </>
   );
 };

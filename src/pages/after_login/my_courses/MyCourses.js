@@ -69,7 +69,7 @@ const MyCourses = () => {
                         <span>
                           Start on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item?.startingDate}
+                            {/* {item?.startingDate} */}
                           </span>{" "}
                           | End on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>
