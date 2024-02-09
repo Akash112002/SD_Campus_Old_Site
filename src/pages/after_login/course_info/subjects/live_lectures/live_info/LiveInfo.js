@@ -1,19 +1,19 @@
 import React from "react";
-import"./LiveInfo.css"
+import "./LiveInfo.css"
 
 const LiveInfo = () => {
   return (
     <>
       <div className="live_info_wrapper">
-        <div className="live_info_upper">
+        {/* <div className="live_info_upper">
           {" "}
           <h1>SSC Foundation Mastery Live Course</h1>
           <p>
             <span>By :</span> Sachin Sir
           </p>
-        </div>
+        </div> */}
 
-        <div className="live_info_lower">
+        {/* <div className="live_info_lower">
           <p>Start Date : 27 Nov 2023</p>
           <p>Duration : 3 Months</p>
           <p>Batch Details:</p>
@@ -59,7 +59,7 @@ const LiveInfo = () => {
             <li>Regular test will held in the SD Campus App</li>
             <li>Daily Practice Problem will be provided</li>
           </ol>
-        </div>
+        </div> */}
       </div>
     </>
   );

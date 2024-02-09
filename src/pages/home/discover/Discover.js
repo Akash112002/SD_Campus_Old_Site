@@ -44,16 +44,12 @@ const Explore = ({ category }) => {
                 </div>
                 <div className="explore_course_right">
                   <h2>{item?.name}</h2>
-                  {/* <span
-                    style={{
-                      border: "1px solid gray",
-                      padding: "5px",
-                      width: "3.5rem",
-                      borderRadius: "5px",
-                    }}
-                  >
-                    BPSC
-                  </span> */}
+                  {item?.tags?.length > 0 && item?.tags?.map((tag, idx) => (
+                    <p className="___cat__tags">
+                      {tag}
+                    </p>
+                  ))}
+
                   <div className="explore_category_btn" onClick={() => {
                     navigate(
                       `/${item?.slug !== "" ? item?.slug : "category"}`,

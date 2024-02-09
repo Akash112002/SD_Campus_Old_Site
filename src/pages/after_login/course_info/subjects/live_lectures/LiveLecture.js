@@ -117,7 +117,7 @@ const LiveLecture = ({ subjectData }) => {
     }
   };
 
-  // console.log("Message", messagelist)
+  console.log("Message", lectureDetails)
 
   return (
     <>
@@ -157,23 +157,23 @@ const LiveLecture = ({ subjectData }) => {
                         <p style={{ border: "1px solid #e7e7e7" }}></p>
                         {(lectureDetails?.material?.fileLoc ||
                           lectureDetails?.dpp?.fileLoc) && (
-                          <div className="live_dpp_pdf">
-                            {lectureDetails?.material?.fileName && (
-                              <div className="dpp_notes_download">
-                                <img src={pdficon} alt="pdficon" />
-                                {lectureDetails?.material?.fileName}
-                                <img src={downloadpdf} alt="downloadpdf" />
-                              </div>
-                            )}
-                            {lectureDetails?.dpp?.fileName && (
-                              <div className="dpp_notes_download">
-                                <img src={pdficon} alt="pdficon" />
-                                {lectureDetails?.dpp?.fileName}
-                                <img src={downloadpdf} alt="downloadpdf" />
-                              </div>
-                            )}
-                          </div>
-                        )}
+                            <div className="live_dpp_pdf">
+                              {lectureDetails?.material?.fileName && (
+                                <div className="dpp_notes_download">
+                                  <img src={pdficon} alt="pdficon" />
+                                  {lectureDetails?.material?.fileName}
+                                  <img src={downloadpdf} alt="downloadpdf" />
+                                </div>
+                              )}
+                              {lectureDetails?.dpp?.fileName && (
+                                <div className="dpp_notes_download">
+                                  <img src={pdficon} alt="pdficon" />
+                                  {lectureDetails?.dpp?.fileName}
+                                  <img src={downloadpdf} alt="downloadpdf" />
+                                </div>
+                              )}
+                            </div>
+                          )}
                       </div>
                     )}
                   </div>
@@ -204,31 +204,31 @@ const LiveLecture = ({ subjectData }) => {
                     <p style={{ border: "1px solid #e7e7e7" }}></p>
                     {(lectureDetails?.material?.fileLoc ||
                       lectureDetails?.dpp?.fileLoc) && (
-                      <div className="recorded_dpp">
-                        {lectureDetails?.material?.fileName && (
-                          <div className="dpp_notes_download">
-                            <img src={pdficon} alt="pdficon" />
-                            <span className="pdf_name">
-                              {" "}
-                              {lectureDetails?.material?.fileName}
-                            </span>
+                        <div className="recorded_dpp">
+                          {lectureDetails?.material?.fileName && (
+                            <div className="dpp_notes_download">
+                              <img src={pdficon} alt="pdficon" />
+                              <span className="pdf_name">
+                                {" "}
+                                {lectureDetails?.material?.fileName}
+                              </span>
 
-                            <img src={downloadpdf} alt="downloadpdf" />
-                          </div>
-                        )}
-                        {lectureDetails?.dpp?.fileName && (
-                          <div className="dpp_notes_download">
-                            <img src={pdficon} alt="pdficon" />
-                            <span className="pdf_name">
-                              {" "}
-                              {lectureDetails?.dpp?.fileName}
-                            </span>
+                              <img src={downloadpdf} alt="downloadpdf" />
+                            </div>
+                          )}
+                          {lectureDetails?.dpp?.fileName && (
+                            <div className="dpp_notes_download">
+                              <img src={pdficon} alt="pdficon" />
+                              <span className="pdf_name">
+                                {" "}
+                                {lectureDetails?.dpp?.fileName}
+                              </span>
 
-                            <img src={downloadpdf} alt="downloadpdf" />
-                          </div>
-                        )}
-                      </div>
-                    )}
+                              <img src={downloadpdf} alt="downloadpdf" />
+                            </div>
+                          )}
+                        </div>
+                      )}
                   </div>
                 )}
 

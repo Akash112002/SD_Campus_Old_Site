@@ -30,6 +30,10 @@
   color: var(--textGray) !important;
 }
 
+.___cat__tags {
+  display: flex;
+}
+
 /* 
 
 .explore_courses_container > div > .explore_box {

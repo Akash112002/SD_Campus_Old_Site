@@ -11,39 +11,41 @@ import toast, { Toaster } from "react-hot-toast";
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
   function formatDateTime(inputDateTimeString) {
+    console.log("Initail Date", inputDateTimeString)
     var date = new Date(inputDateTimeString);
-    // console.log("Dat", date)
+    console.log("Dat", inputDateTimeString)
     var options = {
       day: 'numeric',
-      month: 'long',
+      month: 'short',
       year: 'numeric',
       hour: 'numeric',
       hour12: true
     };
     var formattedDate = date.toLocaleString('en-US', options);
+    // console.log("Date", formattedDate)
     return formattedDate;
   }
 
-  const handleClick = (e , item) =>{
+  const handleClick = (e, item) => {
     e.preventDefault();
     // console.log(item?.starting_date);
     let currentDate = moment(new Date()).format("DD-MM-YYYY");
     // let currentDay = currentDate.getDate();
     // console.log(moment(item?.starting_date , "DD-MM-YYYY HH:mm:ss").format('DD'))
-    let lectDate = moment(item?.starting_date , "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
+    let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
     // console.log( currentDay + " "+  lectDay);
-    if(moment(currentDate , "DD-MM-YYYY").isBefore(moment(lectDate , "DD-MM-YYYY")) ){
+    if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
       e.preventDefault();
       toast.error("Lecture not Started.")
-    }else{
+    } else {
       let secretKey = "SDCAMPUS"
-            let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-            const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+      let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+      const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
       window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}`
     }
     // currentDate = currentDate.getDate()
   }
-
+  console.log("LEc", lecturesOfBatch)
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
@@ -65,19 +67,20 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
 
                     <div className="descrip_mid">
                       <div className="left_descrip">
-                        {/* <IoCalendarOutline />{" "}
+                        <IoCalendarOutline />{" "}
                         <span>
                           {" "}
                           Start on{" "}
-                          <span style={{ color: "#000" }}>{item.starting_date}</span>
-                        </span> */}
-                        <span>
+                          <span style={{ color: "#000" }}>{formatDateTime(item?.starting_date)}</span>
+                        </span>
+
+                      </div>
+                      <div className="right_descrip">
+                        {/* <span>
                           {" "}
                           By : {" "}
                           <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                        </span>
-                      </div>
-                      <div className="right_descrip">
+                        </span> */}
                         <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
                           <GoClock /> {item?.duration} min.
                         </span>

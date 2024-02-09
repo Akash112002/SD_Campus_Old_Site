@@ -111,7 +111,7 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-
+  console.log("efdgrvf", courses)
   return (
     <>
 
@@ -200,8 +200,8 @@ const CategoryPage = ({ title }) => {
                   className="primary_color"
                   style={{ textTransform: "capitalize" }}
                 >
-                  {courses?.data?.length !== 0
-                    ? courses?.data[0]?.category?.title
+                  {courses?.data?.batches?.length !== 0
+                    ? courses?.data?.batches[0]?.category?.title
                     : slug}
                 </span>
               </p>
@@ -228,7 +228,7 @@ const CategoryPage = ({ title }) => {
                 <h2>
                   New Courses <span className="primary_color">For You</span>
                 </h2>
-                {courses?.data?.length > 0 && (
+                {courses?.data?.batches?.length > 0 && (
                   <div
                     to="./view-all"
                     onClick={() => {
@@ -247,156 +247,10 @@ const CategoryPage = ({ title }) => {
                 )}
               </div>
 
-              {/* <div className="courses_and_materials">
-                {courses?.data?.length > 0 ? (
-                  courses?.data?.map((item, index) => (
-                    <div
-                      className="card"
-                      key={index}
-                      onClick={() =>
-                        navigate(
-                          `/${
-                            item?.category?.slug !== ""
-                              ? item?.category?.slug
-                              : "category"
-                          }/${
-                            item?.batchSlug !== ""
-                              ? item?.batchSlug
-                              : "batch-name"
-                          }`,
-                          {
-                            state: {
-                              id: item?.id,
-                            },
-                          }
-                        )
-                      }
-                    >
-                      <span>
-                        <LuRadio /> LIVE CLASS
-                      </span>
-                      <div className="poster">
-                        <img
-                          src={item.banner}
-                          alt="poster"
-                          style={{
-                            objectFit: "cover",
-                            width: "200px",
-                            height: "120px",
-                            borderRadius: "8px",
-                          }}
-                        />
-                      </div>
-                      <div className="description">
-                        <h1>
-                          {item.batchName?.slice(0, 20)}
-                          {item.batchName?.length > 20 ? "..." : ""}
-                        </h1>
-                        <p>{item.studentCount} Live Classes</p>
-                        <p>
-                          {item.language == "enhi"
-                            ? "English & Hindi"
-                            : item?.language == "en"
-                            ? "English"
-                            : "Hindi"}
-                        </p>
-                      </div>
-                    </div>
-                  ))
-                ) : (
-                  <NotFound title={"New Courses"} />
-                )}
-              </div> */}
 
               <div className="new_courses_container">
-                <Course_Exam_Box courses={filter == 'all' ? courses?.data : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
+                <Course_Exam_Box courses={filter == 'all' ? courses?.data?.batches : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
               </div>
-
-              {/* <div className="mock_test_cointainer" data-aos="fade-right">
-                <div className="category_upper">
-                  {" "}
-                  <h2>
-                    Best Mock Test{" "}
-                    <span className="primary_color">For You</span>
-                  </h2>
-                  {testSeries?.data?.length > 0 && <div
-                    onClick={() => {
-                      navigate("./view-all", {
-                        state: {
-                          data: testSeries,
-                          slug: slug,
-                          name: location?.state?.name,
-                          from: "test",
-                        },
-                      });
-                    }}
-                  >
-                    <p>View All</p>
-                  </div>}
-                </div>
-                <div className="mock_test_box_container">
-                  {" "}
-                  <Course_Exam_Box
-                    courses={testSeries}
-                    slug={slug}
-                    from="test"
-                    filter={filter}
-                    title="Mock Test"
-                  />
-                </div>
-              </div> */}
-
-              {/* <div className="best_mock_test">
-              
-                <div className="popular_exams_wrapper">
-                  <h1>
-                    Best Mock Test{" "}
-                    <span className="primary_color">For You</span>
-                  </h1>
-                  <div className="popular_exam_box">
-                    {testSeries?.data.length > 0 ? (
-                      testSeries?.data?.map((item, index) => (
-                        <div className="exam_box" key={index}>
-                          <img src={item.banner} alt="poster" />
-                          <h1>{item.name}</h1>
-                          <div className="test_count">
-                            <span style={{ fontWeight: "500" }}>
-                              {item.noOfTest}
-                            </span>{" "}
-                            |{" "}
-                            <span className="primary_color">1 Free Tests</span>
-                          </div>
-
-                          <div className="tests">
-                            <p>40 Chapter Test</p>
-                            <p>40 Sectional Test</p>
-                            <p>45 Full Test</p>
-                            <p className="more_test">+24 more tests</p>
-                          </div>
-                          <p className="language">
-                            {item.language == "enhi"
-                              ? "English & Hindi"
-                              : item?.language == "en"
-                              ? "English"
-                              : "Hindi"}
-                          </p>
-                        </div>
-                      ))
-                    ) : (
-                      <Stack
-                        direction="row"
-                        justifyContent="center"
-                        sx={{ width: "100%" }}
-                      >
-                        <NotFound title={"Mock Test"} />
-                      </Stack>
-                    )}
-                  </div>
-                  {title !== "Test Series" && (
-                    <button className="explore_exam">Explore {title}</button>
-                  )}
-                </div>
-              </div> */}
 
               <div>
                 <Testimonial />
@@ -418,15 +272,6 @@ const CategoryPage = ({ title }) => {
                     <div className="yt_box" key={index}>
                       {/* <img src={item.img} alt="ytPoster" /> */}
                       <div className="frame_cont_category_page">
-                        {/* <iframe
-                          id="frame"
-                          src={item?.video_url}
-                          // src="https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW"
-                          title="YouTube video player"
-                          frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                          allowFullScreen
-                        ></iframe> */}
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                           url={item?.video_url}
@@ -443,13 +288,6 @@ const CategoryPage = ({ title }) => {
                           {item.title?.slice(0, 55)}
                           {item.title?.length > 55 ? "..." : ""}
                         </h1>
-
-                        {/* <p>
-                          By:{" "}
-                          <span className="primary_color">
-                            {item.owner ? item?.owner : "Owner"}
-                          </span>
-                        </p> */}
                       </div>
                       {/* <img
                         src={playbtn}

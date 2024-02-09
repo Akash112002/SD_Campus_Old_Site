@@ -29,7 +29,7 @@ const ViewAll = () => {
     getCourses(slug);
     getAllTestSeries(slug);
     setTimeout(() => {
-      getBanner(courses?.data ? courses?.data[0]?.category?.id : '')
+      getBanner(courses?.data?.batches ? courses?.data?.batches[0]?.category?.id : '')
     }, 2000)
     // getBannner()
   }, []);
@@ -51,7 +51,7 @@ const ViewAll = () => {
     }
   }
   // console.log("CC", courses)
-  const mettitle = courses?.data[0]?.category.title + " : " + courses?.data[0]?.batchName
+  const mettitle = courses?.data?.batches[0]?.category.title + " : " + courses?.data?.batches[0]?.batchName
   return (
     <>
       <HeadProvider>
@@ -60,23 +60,23 @@ const ViewAll = () => {
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
         <Title>{mettitle}</Title>
-        <Meta name="description" content={courses?.data?.map((item) => item.batchName)} />
-        <Meta name="keywords" content={courses?.data?.map((item) => item.batchName)} />
+        <Meta name="description" content={courses?.data?.batches?.map((item) => item.batchName)} />
+        <Meta name="keywords" content={courses?.data?.batches?.map((item) => item.batchName)} />
         <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
         <Meta property="og:title" content={mettitle} />
-        <Meta property="og:description" content={courses?.data?.map((item) => item.batchName)} />
-        <Meta property="og:image" content={courses?.data[0]?.banner} />
+        <Meta property="og:description" content={courses?.data?.batches?.map((item) => item.batchName)} />
+        <Meta property="og:image" content={courses?.data?.batches[0]?.banner} />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
         <Meta name="twitter:title" content={mettitle} />
-        <Meta name="twitter:description" content={courses?.data?.map((item) => item.batchName)} />
-        <Meta name=" twitter:image" content={courses?.data[0]?.banner} />
+        <Meta name="twitter:description" content={courses?.data?.batches?.map((item) => item.batchName)} />
+        <Meta name=" twitter:image" content={courses?.data?.batches[0]?.banner} />
       </HeadProvider>
 
       <Navbar />
@@ -122,8 +122,8 @@ const ViewAll = () => {
                     })
                   }
                 >
-                  {courses?.data?.length !== 0
-                    ? courses?.data[0]?.category?.title
+                  {courses?.data?.batches?.length !== 0
+                    ? courses?.data?.batches[0]?.category?.title
                     : slug}
                 </span>
                 {"  "}
@@ -167,7 +167,7 @@ const ViewAll = () => {
                   }
                   slug={slug}
                 /> */}
-                <Course_Exam_Box courses={filter == 'all' ? courses?.data : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
+                <Course_Exam_Box courses={filter == 'all' ? courses?.data?.batches : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
 
                 {/* <Course_Exam_Box /> */}
                 {/* <Course_Exam_Box /> */}
