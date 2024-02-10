@@ -10,10 +10,10 @@ import { Skeleton, Stack } from "@mui/material";
 const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
   const navigate = useNavigate();
   const { freePurchaseCourses } = useContext(CoursesData);
-  // console.log('Courses', courses)
+  console.log('Courses', courses)
   return (
     <div className="quality_courses">
-      {from !== 'myCourses' ? (
+      {from !== 'search' && (from !== 'myCourses' ? (
         !loading ? (courses?.length > 0 ? (
           courses.map((item, index) => (
             (<div className="quality_course_box" key={index}>
@@ -149,8 +149,77 @@ const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
               </Stack>
             </Stack>
           })
-      )
+      ))
       }
+
+      {from == 'search' && (courses?.length !== 0 ? (
+        !loading ? (courses?.map((item, index) => (
+          <div className="quality_course_box" key={index}>
+            <img src={item?.banner[0]?.fileLoc} alt="posterImg" height={150} width={400} />
+            <div className="course_box_description">
+              <h1>{item.batch_name?.slice(0, 25)}{item.batch_name?.length > 25 ? "..." : ""}</h1>
+
+              <p>
+                <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <IoCalendarOutline />
+                  <span>
+                    Start on <span style={{ fontWeight: "600", color: "#000" }}>{item?.starting_date}</span>
+                    {from !== "test" && " | End on "}
+                    {from !== "test" && <span style={{ fontWeight: "600", color: "#000" }}>{item?.ending_date}</span>}
+                  </span>
+                </span>
+              </p>
+              <p className="course_duration">
+                <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>{item?.validity} Days</span>
+              </p>
+              <p className="price_discount">
+                {item?.realPrice === "0" ? (
+                  <p className="course_price">Free</p>
+                ) : (
+                  <p className="course_price">₹{item.discount} <span><del>₹{item?.charges}</del></span></p>
+                )}
+                <p className="course_discount">{((item?.charges - item?.discount) / item?.charges * 100).toFixed(0)}% OFF</p>
+              </p>
+            </div>
+            <div className="courses_btns">
+              <button className="explore_now" onClick={() => {
+                if (from !== "test") {
+                  if (item?.charges === '0') {
+                    freePurchaseCourses(item?.id);
+                    // toast.success("Course Purchased Successfully!");
+                    // setTimeout(() => {
+                    //   navigate('/my-courses');
+                    // }, 1500);
+                  } else {
+                    navigate(`/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id } });
+                  }
+                }
+              }}>Explore Now</button>
+              <button className="buy_now" onClick={() => {
+                if (from !== "test") {
+                  if (localStorage.getItem("isLoggedIn")) {
+                    navigate(`/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
+                  } else {
+                    navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`);
+                  }
+                }
+              }}>Buy Now</button>
+            </div>
+          </div>
+        ))
+        ) : (
+          <NotFound title={"New Courses"} />
+        )) : [1, 2, 3, 4].map(() => {
+          return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
+            <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
+            <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
+            <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
+            <Stack direction='row' spacing={1}>
+              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
+            </Stack>
+          </Stack>
+        }))}
     </div >
   );
 };

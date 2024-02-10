@@ -7,6 +7,10 @@ import Educators from "../../../../components/Educators/Educators";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { useNavigate } from "react-router-dom";
 import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import KeyboardArrowUpIcon from '@mui/icons-material/KeyboardArrowUp';
+import TopEducators from "../../../home/topEducators/TopEducators";
+import { Toaster } from "react-hot-toast";
 
 const Info = ({ data }) => {
   const [expanded, setExpanded] = useState(false);
@@ -21,9 +25,10 @@ const Info = ({ data }) => {
   }
   return (
     <>
+      <Toaster />
       <div className="info_wrapper">
         <div className={`info_container ${expanded ? "expanded" : ""}`}>
-          <div className="info_upper" onClick={toggleAccordion}>
+          <div className="info_upper" >
             <h2>Course Description</h2>
             <div className="laptop_btn">
               {" "}
@@ -36,6 +41,7 @@ const Info = ({ data }) => {
                   Download Course Planner{" "}
                 </a>
               </button>
+              {!expanded ? <KeyboardArrowDownIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} /> : <KeyboardArrowUpIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} />}
             </div>
           </div>
           {expanded && (
@@ -83,17 +89,18 @@ const Info = ({ data }) => {
 
         <div className="today_classes">
           <h2>Today Classes</h2>
-          <LectureVideos lecturesOfBatch={data?.todayLectures ?? []} batchSlug={data?.slug}/>
+          <LectureVideos lecturesOfBatch={data?.todayLectures ?? []} batchSlug={data?.slug} />
         </div>
 
         <div className="info_upcoming_classes">
           <h2>Upcomming Classes</h2>
-          <LectureVideos lecturesOfBatch={data?.upcomingLectures} batchSlug={data?.slug}/>
+          <LectureVideos lecturesOfBatch={data?.upcomingLectures} batchSlug={data?.slug} />
         </div>
 
         <div className="know_your_teachers">
           <h2>Know Your Teachers</h2>
-          <Educators list={data?.teacher} from="Course Details" />{" "}
+          <TopEducators list={data?.teacher} from="Course Details" />
+          {/* <Educators list={data?.teacher} from="Course Details" />{" "} */}
         </div>
 
         <div>

@@ -65,6 +65,7 @@ export const CoursesDataContext = ({ children }) => {
     const [freePurchaseCourse, setFreePurchaseCourse] = useState([]);
     const [myProfileData, setMyProfileData] = useState([])
     const [myPurchaseData, setMyPurchaseData] = useState([])
+    const [searchResult, setSearchResult] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -1620,6 +1621,38 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
+    const getSearch = async (query) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/searchCourses`,
+                {
+                    params: {
+                        search: query,
+                        limit: 100,
+                    },
+                    headers: {
+                        "content-type": "application/json",
+                        Authorization: `Bearer ${authToken}`,
+                    },
+                },
+                config
+            )
+            .then((res) => {
+                setSearchResult(res?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+    };
+
+
 
     let contextData = {
         getCourses: getCourses,
@@ -1677,6 +1710,8 @@ export const CoursesDataContext = ({ children }) => {
         myPurchase: myPurchase,
         updateUserProfile: updateUserProfile,
         getSiteMap: getSiteMap,
+        getSearch: getSearch,
+
         sitemapData: sitemapData,
         myProfileData: myProfileData,
         myPurchaseData: myPurchaseData,
@@ -1726,6 +1761,7 @@ export const CoursesDataContext = ({ children }) => {
         , notesOfBatch: notesOfBatch
         , paidCoursesData: paidCoursesData
         , freeCoursesData: freeCoursesData
+        , searchResult: searchResult
 
 
     };

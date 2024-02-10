@@ -12,7 +12,9 @@ import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
-import Wrapper from "../Wrapper/Wrapper";
+import toast from "react-hot-toast";
+import Search_Popup from "../Search/Search_Popup";
+import Wrapper from '../Wrapper/Wrapper'
 
 const Navbar = () => {
   const {
@@ -22,6 +24,8 @@ const Navbar = () => {
     setSelectedCategory,
     categoryBlogs,
     getBlogs,
+    getSearch,
+    searchResult
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -29,9 +33,14 @@ const Navbar = () => {
     // getBlogs();
   }, []);
 
+  // console.log('SearchText', searchResult)
+
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const [searchText, setSearchText] = useState('')
 
   const handleExamClick = () => {
     setMenuOpen(!isMenuOpen);
@@ -44,9 +53,38 @@ const Navbar = () => {
     setMenuOpen(false);
   };
 
-  // const handleSearchClick = () => {
-  //   setIsExpanded(!isExpanded);
-  // };
+  const handleSearchClick = () => {
+    if (searchText == '') {
+      setIsExpanded(!isExpanded);
+
+    } else {
+      getSearch(searchText)
+    }
+
+  };
+
+  const handleSearch = (e) => {
+    const { value } = e.target;
+    setSearchText(value)
+    if (searchResult !== '') {
+      getSearch(value)
+    }
+
+
+  }
+  const handleKeyPress = (e) => {
+    if (e.key === 'Enter') {
+      // console.log('key pressed')
+      if (searchResult == '') {
+        toast('Enter Something')
+      } else {
+        navigate(`/search/${searchText}`)
+
+
+        getSearch(searchText)
+      }
+    }
+  }
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
@@ -101,9 +139,15 @@ const Navbar = () => {
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
+
+
+  // const [isOpen, setIsOpen] = useState(false);
+  const [openSearchInput, setOpenSearchInput] = useState(false);
+  const [isClicked, setIsClicked] = useState(false);
+  // console.log('Search Result', searchResult)
   return (
     <>
+
       <nav className="navbar">
         <Wrapper>
           <div className="left_section">
@@ -127,14 +171,21 @@ const Navbar = () => {
 
           <div className="right_section">
             <div className="search_container">
-              {/* <div className={`search-box ${isExpanded ? "expanded" : ""}`}> */}
-              {/* <div className="search-box">
-                <input type="text" placeholder="Search..." />
-              </div> */}
-              {/* <div className="search-icon" onClick={handleSearchClick}>
+              <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+                <input type="text" placeholder="Search..." onChange={handleSearch} onClick={() => setIsOpen(!isOpen)} onKeyDown={handleKeyPress} />
+              </div>
+              <div className={`search-icon ${isExpanded ? "expanded-icon" : ""}`}
+                onClick={() => {
+                  handleSearchClick()
+                  setIsOpen(!isOpen);
+                  setIsClicked(!isClicked);
+                }}
+
+              >
                 <SearchIcon />
-              </div> */}
+              </div>
             </div>
+
             <div className="menu_section">
               <ul className={menuOpen ? "open" : ""}>
                 {menuOptions.map((item, index) => (
@@ -142,27 +193,21 @@ const Navbar = () => {
                     {item.title === "Store" && "Search" ? (
                       <>
                         <li className="mobile_li">
-                          <div className="store_icon">
-                            {item?.icon ? item.icon : null}
-                          </div>
+                          <div className="store_icon">{item?.icon ? item.icon : null}</div>
                           <NavLink className="title" to={item.path}>
                             {item.title}
                           </NavLink>
                         </li>
-                        {/* <li>
-          <div className="mobile_search">
-            <input type="text" placeholder="Search here..." />
-          </div>
-        </li> */}
+                        <li>
+                          <div className="mobile_search">
+                            <input type="text" placeholder="Search here..." />
+                          </div>
+                        </li>
                       </>
                     ) : (
                       <li key={index}>
                         <div>{item?.icon ? item.icon : null}</div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
+                        <NavLink className="title" to={item.path} target="_blank">
                           {item.title}
                         </NavLink>
                       </li>
@@ -253,24 +298,10 @@ const Navbar = () => {
                     {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography> */}
-                    <Typography
-                      sx={{
-                        padding: "10px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => navigate("/my-profile")}
-                    >
+                    <Typography sx={{ padding: "10px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-profile')}>
                       My Profile
                     </Typography>
-                    <Typography
-                      sx={{
-                        padding: "8px",
-                        fontWeight: "500",
-                        cursor: "pointer",
-                      }}
-                      onClick={() => navigate("/my-courses")}
-                    >
+                    <Typography sx={{ padding: "8px", fontWeight: "500", cursor: "pointer" }} onClick={() => navigate('/my-courses')}>
                       My Courses
                     </Typography>
                     <div className="login_signup" onClick={handleLogout}>
@@ -281,8 +312,13 @@ const Navbar = () => {
               </Popover>
             </div>
           </div>
+          {(isOpen) && (
+            <div className="search_pop">
+              <Search_Popup searchResult={searchResult} />
+            </div>
+          )}
         </Wrapper>
-      </nav>
+      </nav >
     </>
   );
 };
