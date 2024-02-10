@@ -10,7 +10,7 @@ import { Skeleton, Stack } from "@mui/material";
 const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
   const navigate = useNavigate();
   const { freePurchaseCourses } = useContext(CoursesData);
-  console.log('Courses', courses)
+  // console.log('Courses', courses)
   return (
     <div className="quality_courses">
       {from !== 'search' && (from !== 'myCourses' ? (

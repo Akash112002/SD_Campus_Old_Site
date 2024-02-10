@@ -111,7 +111,7 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
-  console.log("efdgrvf", courses)
+  // console.log("efdgrvf", courses)
   return (
     <>
 
@@ -120,25 +120,25 @@ const CategoryPage = ({ title }) => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
-        <Title>{courses?.data ? courses?.data[0]?.category.metaTitle : 'title'}</Title>
-        <Meta name="description" content={courses?.data[0]?.category.metaDesc} />
-        <Meta name="keywords" content={courses?.data[0]?.category.metaDesc} />
+        <Title>{courses?.data ? courses?.data?.batches[0]?.category.metaTitle : 'title'}</Title>
+        <Meta name="description" content={courses?.data?.batches[0]?.category.metaDesc} />
+        <Meta name="keywords" content={courses?.data?.batches[0]?.category.metaDesc} />
         <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <Link rel="canonical" href={`/${courses?.data[0]?.category.slug}`} />
+        <Link rel="canonical" href={`/${courses?.data?.batches[0]?.category.slug}`} />
         <link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
-        <Meta property="og:title" content={courses?.data[0]?.category.title} />
-        <Meta property="og:description" content={courses?.data[0]?.category.metaDesc} />
-        <Meta property="og:image" content={courses?.data[0]?.banner} />
+        <Meta property="og:title" content={courses?.data?.batches[0]?.category.metaTitle} />
+        <Meta property="og:description" content={courses?.data?.batches[0]?.category.metaDesc} />
+        <Meta property="og:image" content={courses?.data?.batches[0]?.banner} />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
-        <Meta name="twitter:title" content={courses?.data[0]?.category.metaTitle} />
-        <Meta name="twitter:description" content={courses?.data[0]?.category.metaDesc} />
-        <Meta name=" twitter:image" content={courses?.data[0]?.banner} />
+        <Meta name="twitter:title" content={courses?.data?.batches[0]?.category.metaTitle} />
+        <Meta name="twitter:description" content={courses?.data?.batches[0]?.category.metaDesc} />
+        <Meta name=" twitter:image" content={courses?.data?.batches[0]?.banner} />
       </HeadProvider>
 
       <Navbar />

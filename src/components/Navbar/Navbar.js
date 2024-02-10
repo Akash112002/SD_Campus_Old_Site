@@ -170,7 +170,7 @@ const Navbar = () => {
           </div>
 
           <div className="right_section">
-            <div className="search_container">
+            {/* <div className="search_container">
               <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
                 <input type="text" placeholder="Search..." onChange={handleSearch} onClick={() => setIsOpen(!isOpen)} onKeyDown={handleKeyPress} />
               </div>
@@ -184,7 +184,7 @@ const Navbar = () => {
               >
                 <SearchIcon />
               </div>
-            </div>
+            </div> */}
 
             <div className="menu_section">
               <ul className={menuOpen ? "open" : ""}>
