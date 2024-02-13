@@ -129,7 +129,14 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setCourse(res?.data);
+
+                if (res?.data?.status) {
+
+                    setCourse(res?.data);
+                }
+                else {
+                    navigate('/404')
+                }
             })
             .catch((e) => console.log(e));
     };
@@ -667,8 +674,15 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setParticularCategory(res?.data?.data);
-                setLoading(false)
+                if (res?.data?.status) {
+
+                    setParticularCategory(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
@@ -691,8 +705,15 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setAllBlogs(res?.data?.data);
-                setLoading(false)
+                if (res?.data?.status) {
+
+                    setAllBlogs(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
@@ -712,8 +733,16 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setBlogById(res?.data?.data);
-                setLoading(false)
+
+                if (res?.data?.status) {
+
+                    setBlogById(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
