@@ -103,12 +103,16 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-
-                if (from == 'CategoryPage' && res?.data?.status == false) {
+                if (res.data.status) {
+                    if (from == 'CategoryPage' && res?.data?.status == false) {
+                        navigate('/404')
+                    } else {
+                        setCourses(res?.data);
+                        setLoading(false)
+                    }
+                }
+                else {
                     navigate('/404')
-                } else {
-                    setCourses(res?.data);
-                    setLoading(false)
                 }
 
             })
