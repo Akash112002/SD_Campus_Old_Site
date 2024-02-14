@@ -30,6 +30,7 @@ import Learn from "./learn/Learn";
 import Channel from "./channels/Channel";
 import FreeLearning from "./free_learning/FreeLearning";
 // import { CoursesData } from "../../context/courses/Courses";
+import UseModal from "./cta/BatchCTA";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -171,6 +172,12 @@ const HomePage = () => {
           />
         </Wrapper>
       </section> */}
+
+      <section className="course_cta">
+        <div>
+          <UseModal></UseModal>
+        </div>
+      </section>
 
       <section className="why_sd_section">
         <Wrapper>
