@@ -22,7 +22,7 @@ const MyCourses = () => {
 
   useEffect(() => {
     if (isLoggedIn) {
-      getCourses();
+      // getCourses();
       getMyCourses()
       getBanner();
       getRecommendedCourses()
