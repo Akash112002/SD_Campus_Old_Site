@@ -13,15 +13,18 @@ import { NavLink, redirect, useNavigate } from "react-router-dom";
 import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
 
+import Banner from "../../home/banner/Banner";
 
 const MyCourses = () => {
-  const { getCourses, courses, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
+  const { getCourses, courses, getBanner,
+    banner, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
   const isLoggedIn = localStorage.getItem('isLoggedIn')
 
   useEffect(() => {
     if (isLoggedIn) {
-      getCourses();
+      // getCourses();
       getMyCourses()
+      getBanner();
       getRecommendedCourses()
     }
     else {
@@ -36,7 +39,10 @@ const MyCourses = () => {
     <>
       <Navbar />
       <div className="mycourses_wrapper">
-        <img src={poster1} alt="poster1" />
+        {/* <img src={poster1} alt="poster1" /> */}
+        {/* <section className="hero_section"> */}
+        <Banner banner={banner?.data} />
+        {/* </section> */}
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1.5rem" }}>
             <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
@@ -46,8 +52,7 @@ const MyCourses = () => {
             <div className="mycourse_container">
               {myCourses?.length > 0 ? myCourses?.map((item, index) => (
                 <div className="mycourses_box">
-                  <img src={item?.banner} alt="cover" style={{height :'150px'}}/>
-
+                  <img src={item?.banner} alt="cover" />
                   <div className="mycourse_description">
                     <h2>{item?.batchName}</h2>
                     <p>
@@ -64,7 +69,7 @@ const MyCourses = () => {
                         <span>
                           Start on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item?.startingDate}
+                            {/* {item?.startingDate} */}
                           </span>{" "}
                           | End on{" "}
                           <span style={{ fontWeight: "600", color: "#000" }}>

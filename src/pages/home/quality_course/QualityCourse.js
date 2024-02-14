@@ -1,0 +1,41 @@
+import React from "react";
+import "./QualityCourse.css";
+import quality from "../../../assets/quality.png";
+import { MdAutoStories } from "react-icons/md";
+import arrow from "../../../assets/arrow.png";
+import { Link, useNavigate } from "react-router-dom";
+
+const QualityCourse = () => {
+  const navigate = useNavigate();
+  return (
+    <>
+      <div className="quality_wrapper" data-aos="fade-up">
+        <div className="quality_container">
+          <div className="quality_left">
+            <div className="quality_left_top">
+              <MdAutoStories className="quality_icon" />
+              <p>100% Quality Courses</p>
+            </div>
+            <p>
+              Unlock your potential by signing up with SD Campus <br></br>
+              The most affordable learning solution
+            </p>
+            <button
+              onClick={() => {
+                navigate(`/login?ref=${window.location.href}`);
+              }}
+            >
+              Get Started
+            </button>
+          </div>
+          <div className="quality_right">
+            <img src={arrow} alt="" className="arrow_icon" />
+            <img src={quality} className="girl_pic" />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default QualityCourse;

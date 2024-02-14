@@ -29,11 +29,13 @@ const TopEducators = ({ from, list }) => {
   useEffect(() => {
     getAllStaff();
   }, []);
+  // console.log('list', list)
+  // console.log('stafdf', staff)
   return (
     <>
-      <div className="top_educators_wrapper" data-aos="fade-right">
+      <div className="top_educators_wrapper">
         {from == "Course Details" && (
-          <h1>
+          <h1 data-aos="fade-up">
             Learn with India’s Best{" "}
             <span className="primary_color">Educators</span>
           </h1>
@@ -45,7 +47,7 @@ const TopEducators = ({ from, list }) => {
               Learn with India’s Best{" "}
               <span className="primary_color">Educator</span>
             </h1>
-            <div className="keys">
+            <div className="keys" data-aos="fade-up">
               <p>
                 <TaskAltIcon style={{ color: "  #9603f2" }} />
                 Result Driven Faculties
@@ -78,7 +80,7 @@ const TopEducators = ({ from, list }) => {
           </div>
         </div>
         {/* <div className="educators_container"> */}
-        <div className="educators">
+        <div className="educators" data-aos="fade-up">
           {from !== "Course Details"
             ? staff?.data?.map((item, index) => (
               <div
@@ -88,7 +90,10 @@ const TopEducators = ({ from, list }) => {
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
-                onClick={() => { setstaffData(item); setShowPopup(true) }}
+                onClick={() => {
+                  setstaffData(item);
+                  setShowPopup(true);
+                }}
               >
                 <img src={item.profilePhoto} alt="profile" />
                 <div className="details">
@@ -104,32 +109,33 @@ const TopEducators = ({ from, list }) => {
               <div
                 className="educator_profile"
                 key={index}
+
                 style={{
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
-              // onClick={() => { setstaffData(item); setShowPopup(true) }}
+                onClick={() => { setstaffData(item); setShowPopup(true) }}
               >
-
                 <img
                   src={item.profilePhoto}
                   alt="profile"
                   style={{ height: "10rem" }}
                 />
                 <div className="details">
-                  <p className="name">{item.name}</p>
+                  <p className="name">{item.name ? item.name : item?.FullName}</p>
                   {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
-
                 </div>
               </div>
             ))}
         </div>
       </div>
-      {showPopup && <TeacherPopup data={staffData} setShowPopup={setShowPopup} />}
+      {showPopup && (
+        <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+      )}
     </>
   );
 };

@@ -1,25 +1,19 @@
 import React, { useState } from "react";
 import "./Discover.css";
 import "slick-carousel/slick/slick.css";
-import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
-import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import { NavLink, useNavigate } from "react-router-dom";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
 
-const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
-  const [size, setSize] = useState(0);
-  const [count, setCount] = useState(6);
+const Explore = ({ category }) => {
+  const [showAll, setShowAll] = useState(false);
 
-  // console.log(count)
-  const handleClick = (to) => {
-    if (to == "forward" && count <= category?.length) {
-      setSize(size - 200);
-      setCount(count + 1);
-    } else if (to == "backward" && count > 6) {
-      setSize(size + 200);
-      setCount(count - 1);
-    }
+  const navigate = useNavigate();
+
+  const visibleItems = showAll ? category : category?.slice(0, 6);
+
+  const toggleShowAll = () => {
+    setShowAll(!showAll);
   };
-  const navigate = useNavigate()
 
   return (
     <>
@@ -30,61 +24,67 @@ const Explore = ({ category, setSelectedCategory, setClicked, title }) => {
       >
         <div className="explore_heading_arrow_box">
           <p className="explore_heading">
-            Explore <span className="primary_color">Exams</span>
+            Explore Exam Categories <br></br>
+            <span>
+              Students are being prepared for {category?.length} exam categories
+              at SD Campus.
+            </span>
           </p>
-          <div>
-            <KeyboardArrowLeftIcon
-              fontSize="large"
-              onClick={() => handleClick("backward")}
-              className="explore_left_icon"
-            />
-
-            <KeyboardArrowRightIcon
-              fontSize="large"
-              className="explore_right_icon"
-              onClick={() => handleClick("forward")}
-            />
-          </div>
         </div>
+        <div className="explore_courses_wrapper">
+          <div className="explore_course_container">
+            {visibleItems?.map((item, index) => (
+              <div className="explore_course_box" key={index}>
+                <div className="explore_course_left">
+                  <img
+                    src={item?.banner}
+                    alt={`Course ${index}`}
+                    className="course_Img"
+                  />
+                </div>
+                <div className="explore_course_right">
+                  <h2>{item?.name}</h2>
+                  {item?.tags?.length > 0 && item?.tags?.map((tag, idx) => (
+                    <p className="___cat__tags">
+                      {tag}
+                    </p>
+                  ))}
 
-        <div>
-          <div className="explore_courses_wrapper">
-            <div className="explore_courses_container">
-              {category?.map((item, index) => (
-                <>
-                  <div
-                    onClick={() => {
-                      navigate(
-                        `/${item?.slug !== "" ? item?.slug : "category"}`,
-                        {
-                          state: {
-                            name: item?.name,
-                            id: item?.id
-                          },
-                        }
-                      );
-                    }}
-                  >
-                    <div
-                      className="explore_box"
-                      key={index}
-                      onClick={() => {
-                        setSelectedCategory(item?.name);
-                        setClicked("");
-                      }}
-                      style={{
-                        translate: `${size}px 0px`,
-                        transition: "all 1s",
-                      }}
+                  <div className="explore_category_btn" onClick={() => {
+                    navigate(
+                      `/${item?.slug !== "" ? item?.slug : "category"}`,
+                      {
+                        state: {
+                          name: item?.name,
+                          id: item?.id,
+                        },
+                      }
+                    );
+                  }}>
+                    <p
+
                     >
-                      <img src={item?.banner} alt="common" />
-                      <p>{item?.name}</p>
+                      Explore Category
+                    </p>
+                    <div className="explore_icon_container">
+                      <FaArrowRightLong className="explore_icon" />
                     </div>
                   </div>
-                </>
-              ))}
-            </div>
+                </div>
+              </div>
+            ))}
           </div>
+
+          {category?.length > 6 && (
+            <div className="course_view_all_btn">
+              <button onClick={toggleShowAll}>
+                {showAll
+                  ? "View Less"
+                  : `View All Categories (${category?.length})`}
+              </button>
+              <hr className="hr-line"></hr>
+            </div>
+          )}
         </div>
       </div>
     </>

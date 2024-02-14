@@ -25,7 +25,7 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
   <Meta name="robots" content="max-image-preview:large" />
   <Link rel="canonical" href={window.location.href} />
   <Meta property="og:locale" content="en_US" />
-  <Meta property="og:site_name" content="SD Campus -" />
+  <Meta property="og:site_name" content="SD Campus" />
   <Meta property="og:type" content="website" />
   <Meta property="og:title" content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
     Examinations" />

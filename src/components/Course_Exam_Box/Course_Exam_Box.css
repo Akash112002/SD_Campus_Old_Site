@@ -17,7 +17,7 @@
   -o-border-radius: 10px;
 }
 
-.quality_course_box > img {
+.quality_course_box>img {
   width: 100%;
   padding: 12px;
 }
@@ -29,13 +29,13 @@
   padding: 12px;
 }
 
-.course_box_description > h1 {
+.course_box_description>h1 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-top: -1rem;
 }
 
-.course_box_description > p {
+.course_box_description>p {
   display: flex;
   font-size: 0.8rem;
   color: var(--textGray);
@@ -59,7 +59,7 @@
   color: #000;
 }
 
-.course_price > span {
+.course_price>span {
   font-size: 0.8rem;
   color: var(--textGray);
 }
@@ -75,7 +75,7 @@
   justify-content: space-between;
 }
 
-.courses_btns > .explore_now {
+.courses_btns>.explore_now {
   padding: 14px 41px;
   outline: none;
   border: none;
@@ -89,8 +89,8 @@
   cursor: pointer;
 }
 
-.courses_btns > .buy_now {
-  padding: 14px 41px;
+.courses_btns>.buy_now {
+  padding: 14px 40px;
   outline: none;
   border: none;
   border-radius: 0px 0px 10px 0px;

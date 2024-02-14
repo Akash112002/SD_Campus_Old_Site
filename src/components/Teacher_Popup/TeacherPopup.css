@@ -69,9 +69,19 @@
   font-size: 1.5rem;
 }
 
-.teacher_popup_lower>h2 {
+.teacher_intro > h2 {
   border-bottom: 2px solid var(--secondaryColor);
   font-weight: 600;
+  display: inline-flex;
+  margin-bottom: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.teacher_popup_lower > h2 {
+  border-bottom: 2px solid var(--secondaryColor);
+  font-weight: 600;
+  margin-top: 1rem;
 }
 
 @media (max-width: 550px) {
@@ -84,7 +94,7 @@
     max-height: 120px;
   }
 
-  .popup_mid>h2 {
+  .popup_mid > h2 {
     font-size: 1.3rem;
   }
 
@@ -92,7 +102,7 @@
     font-size: 0.9rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.3rem;
   }
 
@@ -124,7 +134,7 @@
     max-height: 100px;
   }
 
-  .popup_mid>h2 {
+  .popup_mid > h2 {
     font-size: 1.1rem;
   }
 
@@ -132,7 +142,7 @@
     font-size: 0.7rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.1rem;
   }
 

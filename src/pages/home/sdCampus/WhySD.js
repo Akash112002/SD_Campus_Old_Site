@@ -8,8 +8,8 @@ import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOu
 const WhySD = () => {
   return (
     <>
-      <div className="why_sd_wrapper" data-aos="fade-right">
-        <div className="left_side">
+      <div className="why_sd_wrapper" data-aos="fade-up">
+        <div className="left_side" data-aos="fade-up">
           <div className="frame_cont">
             <iframe
               id="frame"
@@ -26,13 +26,15 @@ const WhySD = () => {
             <img src={phone} alt="" className="float_device phone" /> */}
           </div>
         </div>
-        <div className="right_side">
+        <div className="right_side" data-aos="fade-up">
           <div className="sd_detail">
             <h1>
               Why <span className="primary_color">SD Campus?</span>
             </h1>
             <p>
-              SD Campus Is India’s Premier Learning Platform For Students In Classes 6 To 12. We Provide Affordable Access To Education With A Commitment To Excellence.
+              SD Campus Is India’s Premier Learning Platform For Students In
+              Classes 6 To 12. We Provide Affordable Access To Education With A
+              Commitment To Excellence.
               {/* <br></br>
               <strong>We Provide</strong> */}
             </p>

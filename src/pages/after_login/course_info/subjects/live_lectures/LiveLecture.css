@@ -19,7 +19,7 @@
 }
 
 .live_left {
-  width: 70%;
+  width: 58%;
 }
 
 .left_upper {
@@ -209,7 +209,7 @@
 
 @media (max-width: 768px) {
   .livelecture_upper {
-    flex-direction: column !important;
+    flex-direction: column ;
   }
 
   .live_right,

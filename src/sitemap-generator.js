@@ -26,7 +26,7 @@ const getSiteMap = async () => {
 
     axios
         .get(
-            `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSiteMap`,
+            `https://backend-prod.sdcampus.com/api/v1/webContains/getSiteMap`,
             config
         )
         .then((res) => {
