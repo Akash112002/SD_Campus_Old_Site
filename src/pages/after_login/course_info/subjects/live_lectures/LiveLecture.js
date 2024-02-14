@@ -64,8 +64,8 @@ const LiveLecture = ({ subjectData }) => {
   const [isLiveFullScreen, setIsLiveFullScreen] = useState(false);
 
   const joinRoom = () => {
-    const roomId = batchSlug;
-
+    // const roomId = batchSlug;
+    const roomId = Id;
     socket.emit("create", roomId);
     // console.log('idr')
   };
@@ -80,7 +80,8 @@ const LiveLecture = ({ subjectData }) => {
     // console.log('MESSAGE', msgg)
     if (msg !== "") {
       setCount(count + 1);
-      const roomId = batchSlug;
+      // const roomId = batchSlug;
+      const roomId = Id;
       // console.log('line26', msgg)
       // console.log('Sending msg to backend', msgg)
       await socket.emit("send-message", msgg, name, roomId, "ICON");
@@ -241,7 +242,7 @@ const LiveLecture = ({ subjectData }) => {
                         style={{
                           overflowY: "scroll",
                           padding: "20px",
-                          height: "60vh",
+                          height: "40vh",
                           display: "flex",
                           flexDirection: "column",
                         }}
