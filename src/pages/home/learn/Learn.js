@@ -2,8 +2,10 @@ import React from "react";
 import "./Learn.css";
 import playstore from "../../../assets/playstore2.png";
 import mobile from "../../../assets/mobile.png";
+import { Navigate, useNavigate, Link } from "react-router-dom";
 
 const Learn = () => {
+  const navigate = useNavigate()
   return (
     <>
       <div className="learn_wrapper" data-aos="fade-up">
@@ -17,7 +19,9 @@ const Learn = () => {
 
             <div className="learn_app">
               <p>Download Now!</p>
-              <img src={playstore} alt="playstore" />
+              <img src={playstore} alt="playstore" onClick={() => {
+                window.location.href = "https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share"
+              }} />
             </div>
           </div>
           <div className="learn_right" data-aos="fade-up">

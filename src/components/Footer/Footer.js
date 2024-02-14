@@ -21,8 +21,7 @@ const Footer = () => {
               <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
-                We ensures your comprehensive exam preparation for TET(Teaching
-                Eligibility Test), Defence, Police Exams, Sainik School, JNV
+                We ensures your comprehensive exam preparation for Defence, Sainik School, JNV
                 School and other competitive examinations.
               </p>
             </div>

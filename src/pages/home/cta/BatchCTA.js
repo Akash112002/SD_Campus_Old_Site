@@ -44,9 +44,9 @@ export default function UseModal() {
 
     return (
         <React.Fragment>
-            <Button variant="outlined" color="neutral" onClick={() => setOpen(true)}>
+            {/* <Button variant="outlined" color="neutral" onClick={() => setOpen(true)}>
                 Open modal
-            </Button>
+            </Button> */}
             <Modal
                 aria-labelledby="modal-title"
                 aria-describedby="modal-desc"

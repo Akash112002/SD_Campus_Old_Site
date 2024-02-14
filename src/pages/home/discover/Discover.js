@@ -9,7 +9,7 @@ const Explore = ({ category }) => {
 
   const navigate = useNavigate();
 
-  const visibleItems = showAll ? category : category?.slice(0, 6);
+  const visibleItems = showAll ? category : category?.slice(0, 3);
 
   const toggleShowAll = () => {
     setShowAll(!showAll);
@@ -75,7 +75,7 @@ const Explore = ({ category }) => {
             ))}
           </div>
 
-          {category?.length > 6 && (
+          {category?.length > 3 && (
             <div className="course_view_all_btn">
               <button onClick={toggleShowAll}>
                 {showAll
