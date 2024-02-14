@@ -65,6 +65,7 @@ export const CoursesDataContext = ({ children }) => {
     const [freePurchaseCourse, setFreePurchaseCourse] = useState([]);
     const [myProfileData, setMyProfileData] = useState([])
     const [myPurchaseData, setMyPurchaseData] = useState([])
+    const [searchResult, setSearchResult] = useState([]);
 
     //selected Category
     const [selectedCategory, setSelectedCategory] = useState("");
@@ -102,12 +103,16 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-
-                if (from == 'CategoryPage' && res?.data?.status == false) {
+                if (res.data.status) {
+                    if (from == 'CategoryPage' && res?.data?.status == false) {
+                        navigate('/404')
+                    } else {
+                        setCourses(res?.data);
+                        setLoading(false)
+                    }
+                }
+                else {
                     navigate('/404')
-                } else {
-                    setCourses(res?.data);
-                    setLoading(false)
                 }
 
             })
@@ -128,7 +133,14 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setCourse(res?.data);
+
+                if (res?.data?.status) {
+
+                    setCourse(res?.data);
+                }
+                else {
+                    navigate('/404')
+                }
             })
             .catch((e) => console.log(e));
     };
@@ -622,7 +634,7 @@ export const CoursesDataContext = ({ children }) => {
                 // console.log(item);
                 const newDataForItem = await axios
                     .get(
-                        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}`,
+                        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}&platform=website`,
                         config
                     );
                 // console.log(newDataForItem);
@@ -662,12 +674,19 @@ export const CoursesDataContext = ({ children }) => {
 
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${categorySlug}`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?platform=website&categorySlug=${categorySlug}`,
                 config
             )
             .then((res) => {
-                setParticularCategory(res?.data?.data);
-                setLoading(false)
+                if (res?.data?.status) {
+
+                    setParticularCategory(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
@@ -686,12 +705,19 @@ export const CoursesDataContext = ({ children }) => {
         };
         axios
             .get(
-                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs`,
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?platform=website`,
                 config
             )
             .then((res) => {
-                setAllBlogs(res?.data?.data);
-                setLoading(false)
+                if (res?.data?.status) {
+
+                    setAllBlogs(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
@@ -711,8 +737,16 @@ export const CoursesDataContext = ({ children }) => {
                 config
             )
             .then((res) => {
-                setBlogById(res?.data?.data);
-                setLoading(false)
+
+                if (res?.data?.status) {
+
+                    setBlogById(res?.data?.data);
+                    setLoading(false)
+                }
+                else {
+                    navigate('/404')
+                }
+
             })
             .catch((e) => console.log(e));
     };
@@ -1620,6 +1654,38 @@ export const CoursesDataContext = ({ children }) => {
     };
 
 
+    const getSearch = async (query) => {
+        const token = localStorage.getItem("token");
+        const authToken = token;
+        const config = {
+            headers: {
+                "content-type": "application/json",
+                Authorization: `Bearer ${authToken}`,
+            },
+        };
+        axios
+            .get(
+                `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/searchCourses`,
+                {
+                    params: {
+                        search: query,
+                        limit: 100,
+                    },
+                    headers: {
+                        "content-type": "application/json",
+                        Authorization: `Bearer ${authToken}`,
+                    },
+                },
+                config
+            )
+            .then((res) => {
+                setSearchResult(res?.data);
+                setLoading(false)
+            })
+            .catch((e) => console.log(e));
+    };
+
+
 
     let contextData = {
         getCourses: getCourses,
@@ -1677,6 +1743,8 @@ export const CoursesDataContext = ({ children }) => {
         myPurchase: myPurchase,
         updateUserProfile: updateUserProfile,
         getSiteMap: getSiteMap,
+        getSearch: getSearch,
+
         sitemapData: sitemapData,
         myProfileData: myProfileData,
         myPurchaseData: myPurchaseData,
@@ -1726,6 +1794,7 @@ export const CoursesDataContext = ({ children }) => {
         , notesOfBatch: notesOfBatch
         , paidCoursesData: paidCoursesData
         , freeCoursesData: freeCoursesData
+        , searchResult: searchResult
 
 
     };

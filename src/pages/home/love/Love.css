@@ -22,21 +22,32 @@
 }
 
 .counts_box {
-  /* height: 120px;
-  width: 280px; */
-  /* width: 100%; */
-  background: var(--secondaryColor);
+  /*height: 120px;
+  width: 280px;
+  */ /*width: 100%;
+  */
+  background: #fff;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 12px;
-  -webkit-border-radius: 12px;
-  -moz-border-radius: 12px;
-  -ms-border-radius: 12px;
-  -o-border-radius: 12px;
-  color: #fff;
-  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  -ms-border-radius: 8px;
+  -o-border-radius: 8px;
+  color: #000;
+  padding: 1.5rem 2rem;
+  cursor: pointer;
+  transition: 0.3s all ease;
+  -webkit-transition: 0.3s all ease;
+  -moz-transition: 0.3s all ease;
+  -ms-transition: 0.3s all ease;
+  -o-transition: 0.3s all ease;
+}
+
+.counts_box:hover {
+  box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1);
 }
 
 .counts_box > h1 {
@@ -96,7 +107,7 @@
   .love_wrapper {
     margin-top: -3rem;
   }
-  
+
   .counts_container {
     /* display: grid;
     grid-template-columns: repeat(2, 1fr); */

@@ -54,7 +54,7 @@ const CourseDetails = () => {
         <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
-        <Meta property="og:site_name" content="SD Campus -" />
+        <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
         <Meta property="og:title" content={course?.data?.batchName} />
         <Meta property="og:description" content={course?.data?.batchName} />

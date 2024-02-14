@@ -1,0 +1,76 @@
+import React from "react";
+import "./FreeLearning.css";
+import { MdOutlineAutoStories } from "react-icons/md";
+import { MdOutlineCastForEducation } from "react-icons/md";
+import { RiBookMarkLine } from "react-icons/ri";
+import { MdOutlineReceiptLong } from "react-icons/md";
+import { FaArrowRightLong } from "react-icons/fa6";
+import { Link, useNavigate } from "react-router-dom";
+
+
+const FreeLearning = () => {
+  const navigate = useNavigate();
+  return (
+    <>
+      <div className="free_learning_wrapper">
+        <h1 data-aos="fade-up">Try Learning For Free</h1>
+        <div className="free_learning_container" data-aos="fade-up">
+          <div
+            className="free_learning_box"
+            onClick={() => {
+              navigate(`/login?ref=${window.location.href}`);
+            }}
+          >
+            <div className="icon_bg">
+              <MdOutlineAutoStories className="free_learn_icon" />
+            </div>
+
+            <p>Free Courses</p>
+            <FaArrowRightLong className="free_learn_icon" />
+          </div>
+          <div
+            className="free_learning_box"
+            onClick={() => {
+              navigate(`/login?ref=${window.location.href}`);
+            }}
+          >
+            <div className="icon_bg">
+              <MdOutlineCastForEducation className="free_learn_icon" />
+            </div>
+
+            <p>Free Live Classes</p>
+            <FaArrowRightLong className="free_learn_icon" />
+          </div>
+          <div
+            className="free_learning_box"
+            onClick={() => {
+              window.location.href = "https://store.sdcampus.com";
+            }}
+          >
+            <div className="icon_bg">
+              <RiBookMarkLine className="free_learn_icon" />
+            </div>
+
+            <p>Reference Books</p>
+            <FaArrowRightLong className="free_learn_icon" />
+          </div>
+          <div
+            className="free_learning_box"
+            onClick={() => {
+              navigate(`/login?ref=${window.location.href}`);
+            }}
+          >
+            <div className="icon_bg">
+              <MdOutlineReceiptLong className="free_learn_icon" />
+            </div>
+
+            <p>Free Notes</p>
+            <FaArrowRightLong className="free_learn_icon" />
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default FreeLearning;

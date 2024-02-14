@@ -1,6 +1,6 @@
 import React from "react";
 import "./TeacherPopup.css";
-import educator from "../../assets/profilepic/sanjay_sir.png";
+import ReactPlayer from "react-player";
 import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
 
@@ -13,7 +13,12 @@ const TeacherPopup = ({ data, setShowPopup }) => {
         <div className="teacher_popup ">
           <div className="teacher_popup_upper">
             <div className="popup_left">
-              <img src={data?.profilePhoto} alt="" style={{ height: "120px" }} className="faculty_pupupimg" />
+              <img
+                src={data?.profilePhoto}
+                alt=""
+                style={{ height: "120px" }}
+                className="faculty_pupupimg"
+              />
             </div>
             <div className="popup_mid">
               <h2>{data?.FullName}</h2>
@@ -30,8 +35,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 }}
               >
                 <PiGraduationCapLight />
-                <span>{data?.subject.toString()?.split(",")[0]}</span>
-
+                <span>{data?.subject ? data?.subject.toString()?.split(",")[0] : ''}</span>
               </p>
             </div>
             <div className="popup_right">
@@ -41,7 +45,18 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               />
             </div>
           </div>
+
           <div className="teacher_popup_lower">
+            {/* <div className="teacher_intro">
+              <h2>Introduction</h2>
+              <ReactPlayer
+                url="https://www.youtube.com/embed/uYFJYzqQqrA"
+                controls={false}
+                width="100%"
+                height="20vh"
+              />
+            </div> */}
+
             {/* <h2>Experience & Expertise</h2> */}
             <h2>Expertise</h2>
             <div className="lower_popup_description">

@@ -55,7 +55,8 @@ import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
-import { FaWhatsappSquare } from "react-icons/fa";
+import Whatsapp from "./components/Whatsapp/Whatsapp";
+import SearchPage from "./pages/search_page/SearchPage";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -151,15 +152,12 @@ const App = () => {
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
           <Route path="/my-purchase" element={<MyPurchase />} />
           <Route path="/center-details" element={<CenterDetail />} />
+          <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
+          <Route path="/search-page" element={<SearchPage />} />
         </Routes>
 
-        <div className="floating-icon">
-          <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
-            {" "}
-            <FaWhatsappSquare />
-          </NavLink>
-        </div>
+        <Whatsapp />
       </div>
     </>
   );

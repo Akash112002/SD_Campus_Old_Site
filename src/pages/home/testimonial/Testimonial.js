@@ -16,15 +16,15 @@ const Testimonial = () => {
 
   return (
     <>
-      <div className="testimonial_wrapper" data-aos="fade-right">
+      <div className="testimonial_wrapper" data-aos="fade-up">
         {/* <p className="primary_color testi">
           <span style={{ marginRight: "10px" }}>━━━ </span>
           TESTIMONIAL
         </p> */}
-        <h1>
+        <h1 data-aos="fade-up">
           What Our Students <span>Say?</span>
         </h1>
-        <div className="testimmonial_card_conatiner">
+        <div className="testimmonial_card_conatiner" data-aos="fade-up">
           {testimonial?.data?.map((item, index) => (
             <div key={index} className="testimonial_box_wrapper">
               <div className="testimonial_box">

@@ -1,11 +1,11 @@
-.checkout_wrapper > button {
+.checkout_wrapper>button {
   outline: none;
   border: none;
   padding: 0.6rem 6rem;
   background: var(--secondaryColor);
   color: #fff;
   font-weight: 500;
-  font-family: "segoe UI";
+  /* font-family: "segoe UI"; */
   border-radius: 5px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
@@ -46,9 +46,10 @@
 }
 
 @media (max-width: 768px) {
-  .checkout_wrapper > button {
+  .checkout_wrapper>button {
     padding: 0.6rem 5rem;
   }
+
   .popup_wrapper {
     width: 30rem;
     height: 22rem;
@@ -56,7 +57,7 @@
 }
 
 @media (max-width: 600px) {
-  .checkout_wrapper > button {
+  .checkout_wrapper>button {
     padding: 0.5rem 3rem;
     font-size: 11px;
   }
@@ -71,7 +72,7 @@
 }
 
 @media (max-width: 480px) {
-  .checkout_wrapper > button {
+  .checkout_wrapper>button {
     padding: 0.5rem 2rem;
     font-size: 12px;
   }

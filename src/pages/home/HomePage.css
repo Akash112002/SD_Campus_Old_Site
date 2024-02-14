@@ -18,9 +18,16 @@
   margin-top: 4rem;
 }
 
+.quality_courses_section {
+  background: #f5e6fe;
+  margin-top: 2rem;
+  width: 100%;
+  height: 100%;
+}
+
 .top_educators {
   background: #f4e6fe;
-  margin-top: 5rem;
+  margin-top: 2rem;
 }
 
 .why_sd_section {
@@ -65,29 +72,13 @@
   height: 100%;
 }
 
+.free_learning_section {
+  width: 100%;
+  background: #f4e6fe;
+}
+
 .learning_junction_section {
   margin-top: 4rem;
   width: 100%;
   height: 100%;
-}
-
-.floating-icon > a {
-  position: fixed;
-  bottom: 1.2rem;
-  right: 2rem;
-  font-size: 3.5rem;
-  cursor: pointer;
-  color: #55d66f;
-}
-
-@media (max-width: 550px) {
-  .top_courses {
-    margin-top: 3rem;
-  }
-
-  .floating-icon > a {
-    position: fixed;
-    bottom: 1rem;
-    right: 1.8rem;
-  }
 }

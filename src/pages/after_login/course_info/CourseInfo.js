@@ -11,6 +11,7 @@ const CourseInfo = () => {
   const location = useLocation()
   // console.log("LOCATION", location)
   const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData)
+
   const { slug } = useParams()
   useEffect(() => {
     // getMyCoursesByBatchId(location?.state?.id)

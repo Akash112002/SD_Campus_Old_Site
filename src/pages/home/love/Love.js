@@ -22,16 +22,17 @@ const Love = () => {
   ];
   return (
     <>
-      <div className="love_wrapper" data-aos="fade-right">
-        <h1>
+      <div className="love_wrapper" data-aos="fade-up">
+        <h1 data-aos="fade-up">
           Our <span className="primary_color">Students</span> And{" "}
           <span className="primary_color">Parents</span> Love Us
         </h1>
-        <div className="counts_container">
+        <div className="counts_container" data-aos="fade-up">
           {counts.map((item, index) => (
             <div className="counts_box" key={index}>
-
-              <h1><Counter number={item.numbers} /> </h1>
+              <h1>
+                <Counter number={item.numbers} />{" "}
+              </h1>
               <p>{item.sourse}</p>
             </div>
           ))}

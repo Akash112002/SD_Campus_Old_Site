@@ -6,27 +6,55 @@ import { NavLink } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
+import moment from 'moment';
+import toast, { Toaster } from "react-hot-toast";
+import NotFound from "../NotFound/NotFound";
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
   function formatDateTime(inputDateTimeString) {
-    var date = new Date(inputDateTimeString);
-    // console.log("Dat", date)
+    // console.log("Initail Date", inputDateTimeString)
+    // var date = new Date(inputDateTimeString);
+    var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
+    // console.log("Dat", inputDateTimeString)
     var options = {
       day: 'numeric',
-      month: 'long',
+      month: 'short',
       year: 'numeric',
       hour: 'numeric',
       hour12: true
     };
     var formattedDate = date.toLocaleString('en-US', options);
-    return formattedDate;
+
+    // return formattedDate;
+    return date;
+  }
+
+  const handleClick = (e, item) => {
+    e.preventDefault();
+
+    let currentDate = moment(new Date()).format("DD-MM-YYYY");
+    // let currentDay = currentDate.getDate();
+    // console.log(moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A"))
+    let dateTime = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
+    let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
+    // console.log(lectDate);
+    if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
+      e.preventDefault();
+      toast.error(`Class will start at ${dateTime}`)
+    } else {
+      let secretKey = "SDCAMPUS"
+      let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+      const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+      window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}`
+    }
+    // currentDate = currentDate.getDate()
   }
 
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
         <div className="top_educators_yt_container">
-          {lecturesOfBatch?.map((item, index) => {
+          {lecturesOfBatch?.length !== 0 ? (lecturesOfBatch?.map((item, index) => {
             //  const hash = SHA256(String(item.id));
             let secretKey = "SDCAMPUS"
             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
@@ -34,7 +62,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`}>
+              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}>
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
                   <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
@@ -43,19 +71,24 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
 
                     <div className="descrip_mid">
                       <div className="left_descrip">
-                        {/* <IoCalendarOutline />{" "}
+                        <IoCalendarOutline />{" "}
                         <span>
                           {" "}
                           Start on{" "}
-                          <span style={{ color: "#000" }}>{item.starting_date}</span>
-                        </span> */}
-                        <span>
+                          <span style={{ color: "#000" }}>
+
+                            {formatDateTime(item?.starting_date)}
+
+                          </span>
+                        </span>
+
+                      </div>
+                      <div className="right_descrip">
+                        {/* <span>
                           {" "}
                           By : {" "}
                           <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                        </span>
-                      </div>
-                      <div className="right_descrip">
+                        </span> */}
                         <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
                           <GoClock /> {item?.duration} min.
                         </span>
@@ -71,8 +104,9 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
                 </div>
               </NavLink>
             )
-          })}
+          })) : <NotFound title='Lecture' />}
         </div>
+        {/* <Toaster /> */}
       </div>
     </>
   );
