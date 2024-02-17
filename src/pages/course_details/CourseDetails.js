@@ -16,7 +16,12 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 import { Helmet } from "react-helmet-async";
-import { HeadProvider, Title, Link, Meta } from 'react-head';
+import { HeadProvider, Title, Link, Meta } from "react-head";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { MdOutlineAssignmentInd } from "react-icons/md";
+import { IoShareSocialOutline } from "react-icons/io5";
+import { MdOutlineCastForEducation } from "react-icons/md";
+import { MdOutlineDuo } from "react-icons/md";
 
 // import JSXSchema from "jsx-schema";
 
@@ -26,6 +31,23 @@ const CourseDetails = () => {
   const toggleContentVisibility = () => {
     setFullContentVisible(!fullContentVisible);
   };
+
+  const [isFixed, setIsFixed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const threshold = 350;
+
+      setIsFixed(scrollPosition > threshold);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
 
   const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
     useContext(CoursesData);
@@ -51,7 +73,10 @@ const CourseDetails = () => {
         <Title>{course?.data?.batchName}</Title>
         <Meta name="description" content={course?.data?.batchName} />
         <Meta name="keywords" content={course?.data?.batchName} />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
@@ -69,32 +94,40 @@ const CourseDetails = () => {
       </HeadProvider>
       <Helmet>
         <script type="application/ld+json">
-          {
-            JSON.stringify({
-              "@context": "http://schema.org/",
-              "@type": "Course",
-              "name": `${course?.data?.batchName}`,
-              "image": course?.data?.banner,
-              "description": course?.data?.description,
-              "url": location.href,
-              "offers": {
-                "@type": "Offer",
-                "priceCurrency": `INR`,
-                "price": course?.data?.discount,
-                "availability": `In Stock`,
-                "seller": {
-                  "@type": "Organization",
-                  "name": "SD Campus"
-                }
-              }
-            })}
+          {JSON.stringify({
+            "@context": "http://schema.org/",
+            "@type": "Course",
+            name: `${course?.data?.batchName}`,
+            image: course?.data?.banner,
+            description: course?.data?.description,
+            url: location.href,
+            offers: {
+              "@type": "Offer",
+              priceCurrency: `INR`,
+              price: course?.data?.discount,
+              availability: `In Stock`,
+              seller: {
+                "@type": "Organization",
+                name: "SD Campus",
+              },
+            },
+          })}
         </script>
       </Helmet>
       <div className="course_details_wrapper">
         <Wrapper>
-          <div className="course_details_header">
+          <div className="course_details_upper_header">
             <div className="course_details_leftside">
+              <img
+                src={course?.data?.banner}
+                alt="detailbanner"
+                style={{ objectFit: "cover", width: "100%" }}
+              />
+            </div>
+            <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
+
+              <span className="details_batch">JNV Enterance Exam</span>
               <p className="course_details_header_para">
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
@@ -106,50 +139,154 @@ const CourseDetails = () => {
                   {fullContentVisible ? "See Less" : "See More"}
                 </span>
               </p>
+            </div>
+          </div>
 
-              <div className="download_course_btn">
-                {/* <p>Course Planner</p> */}
-                {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (<button >
-                  <a style={{ display: "contents" }} href={course?.data?.planner?.fileLoc}> <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
-                    Download Course Planner </a>
-                </button>) : (<button
-                  onClick={
-                    () =>
-                      window.open(`https://wa.me/7428394519?text=${course?.data?.batchName}`)
-                  }
+          <p style={{ border: "1px solid white" }}></p>
+
+          <div
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
+          >
+            <div className="course_details_lower_left">
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <FaRegCalendarAlt className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
                 >
-                  <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
-                  Contact to Support
-                </button>)}
-
+                  <p style={{ color: "var(--textGray)" }}>Batch Starts On</p>
+                  <p>10 Feb 2024</p>
+                </div>
+              </div>
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <MdOutlineAssignmentInd className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
+                >
+                  <p style={{ color: "var(--textGray)" }}>Educators</p>
+                  <p>Juhi Mam</p>
+                </div>
               </div>
             </div>
-            <div className="course_details_rightside">
-              <img
-                src={course?.data?.banner}
-                alt="detailbanner"
-                style={{ objectFit: "cover", width: "100%" }}
-              />
+            <div className="course_details_lower_right">
+              <button>Try Free Classes</button>
+              <div className="batch_educator_container">
+                <IoShareSocialOutline
+                  className="course_detail_icon"
+                  style={{ cursor: "pointer" }}
+                />
+              </div>
             </div>
           </div>
         </Wrapper>
       </div>
-      <div className="discount_banner">
+
+      <div className="course_details_option_wrapper">
         <Wrapper>
-          <DiscountBanner course={course?.data} payModal={location?.state?.payModal} />
+          <div className="course_details_option_container">
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>Live Classes</p>
+                <MdOutlineCastForEducation className="option_box_icon" />
+              </div>
+              <div className="option_box_lower">
+                <p>
+                  Watch free online coaching classes by our best educators.{" "}
+                </p>
+              </div>
+            </div>
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>Language</p>
+                <MdOutlineDuo className="option_box_icon" />
+              </div>
+              <div className="option_box_lower">
+                <p>Hindi & English</p>
+              </div>
+            </div>
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>About</p>
+                {/* <div className="download_course_btn">
+                  {localStorage.getItem("isLoggedIn") &&
+                  course?.data?.planner?.fileLoc != "" ? (
+                    <button>
+                      <a
+                        // style={{ display: "contents" }}
+                        href={course?.data?.planner?.fileLoc}
+                      >
+                        {" "}
+                        <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
+                        Download Course Planner{" "}
+                      </a>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() =>
+                        window.open(
+                          `https://wa.me/7428394519?text=${course?.data?.batchName}`
+                        )
+                      }
+                    >
+                      <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
+                      Contact to Support
+                    </button>
+                  )}
+                </div> */}
+                <div className="download_course_btn">
+                  <button>
+                    <AiOutlineCloudDownload style={{ fontSize: "17px" }} />
+                    Download Course Planner{" "}
+                  </button>
+                </div>
+              </div>
+              <div className="option_box_lower">
+                <p>
+                  All the learning material you get when you join this batch
+                </p>
+              </div>
+            </div>
+          </div>
         </Wrapper>
       </div>
 
-      <div className="course_description">
+      {/* <div className="discount_banner">
+        <Wrapper>
+          <DiscountBanner
+            course={course?.data}
+            payModal={location?.state?.payModal}
+          />
+        </Wrapper>
+      </div> */}
+
+      {/* <div className="course_description">
         <Wrapper>
           <CoursesDescription course={course?.data} />
         </Wrapper>
-      </div>
-      {localStorage.getItem("isLoggedIn") ? (<div className="free_live_classess">
-        <Wrapper>
-          <TopEducators from="Course Details" list={course?.data?.teachers} />
-        </Wrapper>
-      </div>) : ""}
+      </div> */}
+
+      {localStorage.getItem("isLoggedIn") ? (
+        <div className="free_live_classess">
+          <Wrapper>
+            <TopEducators from="Course Details" list={course?.data?.teachers} />
+          </Wrapper>
+        </div>
+      ) : (
+        ""
+      )}
 
       <div className="free_live_classess">
         <Wrapper>
