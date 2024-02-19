@@ -37,7 +37,7 @@ const CourseDetails = () => {
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-      const threshold = 350;
+      const threshold = 400;
 
       setIsFixed(scrollPosition > threshold);
     };
@@ -49,14 +49,20 @@ const CourseDetails = () => {
     };
   }, []);
 
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
-    useContext(CoursesData);
+  const {
+    getBatchDetailsById,
+    course,
+    getLecturesByBatchId,
+    lectures,
+    setStickyNav,
+  } = useContext(CoursesData);
   const { Id, batchSlug } = useParams();
   //console.log(batchSlug)
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
     getLecturesByBatchId(batchSlug);
+    setStickyNav(false);
   }, []);
 
   // console.log(location)
@@ -64,7 +70,7 @@ const CourseDetails = () => {
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
     <>
-      <Navbar />
+      <Navbar from="courseDetails" />
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -279,7 +285,7 @@ const CourseDetails = () => {
       </div> */}
 
       {localStorage.getItem("isLoggedIn") ? (
-        <div className="free_live_classess">
+        <div className="course_details_educators">
           <Wrapper>
             <TopEducators from="Course Details" list={course?.data?.teachers} />
           </Wrapper>

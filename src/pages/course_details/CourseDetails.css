@@ -6,6 +6,11 @@
   margin-bottom: 2rem;
 }
 
+.course_details_educators {
+  background: #f2ecff;
+  margin-top: 2rem;
+}
+
 .course_details_upper_header {
   display: flex;
   padding: 35px 15px;
@@ -33,7 +38,6 @@
 
 .course_details_leftside {
   display: flex;
-  flex-direction: column;
   align-items: flex-start;
   justify-content: space-evenly;
   width: 60%;
@@ -205,7 +209,7 @@
 
 .course_header_fix {
   position: fixed;
-  top: 10%;
+  top: 0;
   left: 0;
   z-index: 1000;
   box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
@@ -220,6 +224,7 @@
   justify-content: space-around;
   padding: 2rem;
   /* height: 30vh; */
+  background: #fff;
 }
 
 @media (max-width: 1200px) {

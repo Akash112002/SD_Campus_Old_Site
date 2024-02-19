@@ -38,6 +38,11 @@
   justify-content: space-between;
 }
 
+/* .category_educators {
+  background: #f2ecff;
+  margin-top: 2rem;
+} */
+
 .category_upper > h2 {
   font-weight: 600;
   margin-bottom: 1rem;
@@ -93,7 +98,7 @@
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.4rem;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
@@ -107,7 +112,7 @@
   -o-border-radius: 10px;
   cursor: pointer;
   position: relative;
-  width: 300px;
+  width: 280px;
 }
 
 .yt_box > img {

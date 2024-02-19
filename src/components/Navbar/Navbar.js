@@ -15,7 +15,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 
-const Navbar = () => {
+const Navbar = ({ from }) => {
   const {
     getAllCategory,
     category,
@@ -25,11 +25,35 @@ const Navbar = () => {
     getBlogs,
     getSearch,
     searchResult,
+    stickyNav,
   } = useContext(CoursesData);
+
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     getAllCategory();
     // getBlogs();
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      if (scrollTop > 400) {
+        if (from == "courseDetails") {
+          setIsScrolled(true);
+        } else {
+          setIsScrolled(false);
+        }
+        // setIsScrolled(true);
+      } else {
+        setIsScrolled(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   const [menuOpen, setOpenMenu] = useState(false);
@@ -137,7 +161,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="navbar">
+      <nav className="navbar" style={{ position: !isScrolled ? "sticky" : "" }}>
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             {/* <HiMenu style={{ fontSize: "35px" }} /> */}
@@ -158,7 +182,7 @@ const Navbar = () => {
         </div>
 
         <div className="right_section">
-          <div className="search_container">
+          <div className="search_container" style={{ width: "230px" }}>
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
               <input
                 type="text"

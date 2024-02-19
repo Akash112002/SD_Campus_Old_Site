@@ -35,6 +35,23 @@ import ReactPlayer from "react-player";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import { MdOutlineFactCheck } from "react-icons/md";
 import { HiOutlineUsers } from "react-icons/hi2";
+import TopEducators from "../home/topEducators/TopEducators";
+import Modal from "@mui/material/Modal";
+import Container from "@mui/material/Container";
+import CloseIcon from "@mui/icons-material/Close";
+import iconImg from "../../assets/exams.png";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 550,
+  height: 380,
+  // backgroundColor: "#fff",
+  borderRadius: "10px",
+  boxShadow: 24,
+};
 
 const CustomPrevArrow = (props) => {
   return (
@@ -121,9 +138,43 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
+
+  const [open, setOpen] = React.useState(false);
+  const [demoLink, setDemoLink] = React.useState("");
+  const [lectTitle, setlectTitle] = React.useState("");
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
   // console.log("efdgrvf", courses)
   return (
     <>
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <div style={style} className="video_player_box">
+          <Container maxWidth="md">
+            <div
+              className="video_player_header"
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "flex-end",
+              }}
+            >
+              <span onClick={handleClose}>
+                <CloseIcon />
+              </span>
+            </div>
+
+            <div className="playerDiv">
+              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+            </div>
+          </Container>
+        </div>
+      </Modal>
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -262,15 +313,17 @@ const CategoryPage = ({ title }) => {
                         </p>
                       </div>
                     </div>
-                    <div className="option_box">
-                      <div className="option_box_upper">
-                        <p>Educators</p>
-                        <HiOutlineUsers className="option_box_icon" />
+                    <a href="#educators" >
+                      <div className="option_box">
+                        <div className="option_box_upper" style={{color:"black"}}>
+                          <p>Educators</p>
+                          <HiOutlineUsers className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>India's top educators to learn from</p>
+                        </div>
                       </div>
-                      <div className="option_box_lower">
-                        <p>India's top educators to learn from</p>
-                      </div>
-                    </div>
+                    </a>
                   </div>
                   <div className="bottom_header_upper disappear-btn-2">
                     <button>Explore Now</button>
@@ -360,6 +413,12 @@ const CategoryPage = ({ title }) => {
                 />
               </div>
 
+              <div className="category_educators" id="educators">
+                <Wrapper>
+                  <TopEducators />
+                </Wrapper>
+              </div>
+
               <div>
                 <Testimonial />
               </div>
@@ -377,9 +436,21 @@ const CategoryPage = ({ title }) => {
 
                 <div className="top_educators_yt_container">
                   {youtube?.data?.map((item, index) => (
-                    <div className="yt_box" key={index}>
-                      {/* <img src={item.img} alt="ytPoster" /> */}
-                      <div className="frame_cont_category_page">
+                    <div
+                      className="yt_box"
+                      key={index}
+                      onClick={() => {
+                        handleOpen();
+                        setlectTitle(item?.name);
+                        setDemoLink(item?.video_url);
+                      }}
+                    >
+                      <img
+                        src={iconImg}
+                        alt="ytPoster"
+                        style={{ width: "100%" }}
+                      />
+                      {/* <div className="frame_cont_category_page">
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                           url={item?.video_url}
@@ -389,7 +460,7 @@ const CategoryPage = ({ title }) => {
                           height="200px"
                           // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
                         />
-                      </div>
+                      </div> */}
                       <div className="yt_description">
                         <h1>
                           {item.title?.slice(0, 55)}

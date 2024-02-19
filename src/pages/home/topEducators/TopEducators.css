@@ -4,6 +4,7 @@
   gap: 3rem;
   align-items: flex-start;
   width: 100%;
+  /* background: #f2ecff; */
 }
 
 .top_educators_wrapper > h1 {
@@ -50,7 +51,6 @@
 }
 
 .educator_profile {
-  /* height: 260px; */
   width: 300px !important;
   display: flex;
   padding: 13px;
@@ -63,8 +63,7 @@
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
   background: #fff;
-  cursor: pointer;
-  box-shadow: 3px 5px 10px 5px rgba(0, 0, 0, 0.1);
+  box-shadow: 1px 2px 4px 3px rgba(0, 0, 0, 0.1);
 }
 
 .educator_profile > img {
@@ -138,7 +137,7 @@
   }
 
   .educators {
-    margin-top: -3rem;
+    margin-top: -1rem;
   }
 }
 

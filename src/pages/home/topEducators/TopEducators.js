@@ -43,42 +43,53 @@ const TopEducators = ({ from, list }) => {
         {from !== "Course Details" && (
           <>
             {" "}
-            <h1>
-              India's Top <span className="primary_color">Educators</span> To
-              Learn From
-            </h1>
-            <div className="keys" data-aos="fade-up">
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Result Driven Faculties
-              </p>
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Vast Experience of Teaching
-              </p>
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Magical Style of Teaching
-              </p>
+            <div>
+              <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}>
+                India's Top <span className="primary_color">Educators</span> To
+                Learn From
+              </h1>
+              <div className="explore_heading_arrow_box">
+                <div>
+                  <KeyboardArrowLeftIcon
+                    fontSize="large"
+                    onClick={() => handleClick("backward")}
+                    className="explore_left_icon"
+                  />
+
+                  <KeyboardArrowRightIcon
+                    fontSize="large"
+                    className="explore_right_icon"
+                    onClick={() => handleClick("forward")}
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              {" "}
+              <div className="keys" data-aos="fade-up">
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Result Driven Faculties
+                </p>
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Vast Experience of Teaching
+                </p>
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Magical Style of Teaching
+                </p>
+              </div>
             </div>
           </>
         )}
 
-        <div className="explore_heading_arrow_box">
-          <div>
-            <KeyboardArrowLeftIcon
-              fontSize="large"
-              onClick={() => handleClick("backward")}
-              className="explore_left_icon"
-            />
-
-            <KeyboardArrowRightIcon
-              fontSize="large"
-              className="explore_right_icon"
-              onClick={() => handleClick("forward")}
-            />
-          </div>
-        </div>
         {/* <div className="educators_container"> */}
         <div className="educators" data-aos="fade-up">
           {from !== "Course Details"
@@ -149,7 +160,6 @@ const TopEducators = ({ from, list }) => {
               ))}
         </div>
       </div>
-     
     </>
   );
 };
