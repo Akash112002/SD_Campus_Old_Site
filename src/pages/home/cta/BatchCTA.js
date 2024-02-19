@@ -18,7 +18,6 @@ export default function UseModal() {
     const [open, setOpen] = useState(false);
     const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
 
-
     useEffect(() => {
         const modalsShown = localStorage.getItem(STORAGE_KEY);
         const timer = setTimeout(() => {
@@ -28,9 +27,18 @@ export default function UseModal() {
             }
         }, 3000); // Delay of 3 seconds
 
-        return () => clearTimeout(timer);
+        // Clear STORAGE_KEY from localStorage when the component unmounts or the browser is closed
+        window.addEventListener('beforeunload', clearLocalStorage);
+
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('beforeunload', clearLocalStorage);
+        };
     }, []);
 
+    const clearLocalStorage = () => {
+        localStorage.removeItem(STORAGE_KEY);
+    };
 
     const handleClose = () => {
         setOpen(false);
