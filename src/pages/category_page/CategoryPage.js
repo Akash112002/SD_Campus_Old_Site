@@ -313,9 +313,12 @@ const CategoryPage = ({ title }) => {
                         </p>
                       </div>
                     </div>
-                    <a href="#educators" >
+                    <a href="#educators">
                       <div className="option_box">
-                        <div className="option_box_upper" style={{color:"black"}}>
+                        <div
+                          className="option_box_upper"
+                          style={{ color: "black" }}
+                        >
                           <p>Educators</p>
                           <HiOutlineUsers className="option_box_icon" />
                         </div>
@@ -333,8 +336,8 @@ const CategoryPage = ({ title }) => {
             </Wrapper>
           </div>
 
-          <Wrapper>
-            <div className="category_upper_part">
+          <div className="category_upper_part">
+            <Wrapper>
               <p>
                 <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
                   Home
@@ -372,9 +375,11 @@ const CategoryPage = ({ title }) => {
                   </MenuItem>
                 </Select>
               </div>
-            </div>
+            </Wrapper>
+          </div>
 
-            <div className="new_courses_for_you" data-aos="fade-right">
+          <div className="new_courses_for_you" data-aos="fade-right">
+            <Wrapper>
               <div className="category_upper">
                 {" "}
                 <h2>
@@ -398,59 +403,65 @@ const CategoryPage = ({ title }) => {
                   </div>
                 )}
               </div>
+            </Wrapper>
+          </div>
+          <div className="new_courses_container">
+            <Wrapper>
+              <Course_Exam_Box
+                courses={
+                  filter == "all"
+                    ? courses?.data?.batches
+                    : filter == "free"
+                    ? freeCoursesData
+                    : paidCoursesData
+                }
+                slug={slug}
+                from="course"
+              />
+            </Wrapper>
+          </div>
 
-              <div className="new_courses_container">
-                <Course_Exam_Box
-                  courses={
-                    filter == "all"
-                      ? courses?.data?.batches
-                      : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
-                  }
-                  slug={slug}
-                  from="course"
-                />
-              </div>
+          <div className="top_educators" id="educators">
+            <Wrapper>
+              <TopEducators />
+            </Wrapper>
+          </div>
 
-              <div className="category_educators" id="educators">
-                <Wrapper>
-                  <TopEducators />
-                </Wrapper>
-              </div>
+          <div>
+            <Wrapper>
+              <Testimonial />
+            </Wrapper>
+          </div>
 
-              <div>
-                <Testimonial />
-              </div>
-
-              <div className="top_educators_yt" data-aos="fade-right">
-                <div className="top_educators_yt_upper">
-                  <h1>
-                    India's top <span className="primary_color">educators</span>{" "}
-                    to learn from
-                  </h1>
-                  {/* <NavLink to="./view-all">
+          <div className="top_educators_yt" data-aos="fade-right">
+            <Wrapper>
+              <div className="top_educators_yt_upper">
+                <h1>
+                  India's top <span className="primary_color">educators</span>{" "}
+                  to learn from
+                </h1>
+                {/* <NavLink to="./view-all">
                     <p>View All</p>
                   </NavLink> */}
-                </div>
+              </div>
 
-                <div className="top_educators_yt_container">
-                  {youtube?.data?.map((item, index) => (
-                    <div
-                      className="yt_box"
-                      key={index}
-                      onClick={() => {
-                        handleOpen();
-                        setlectTitle(item?.name);
-                        setDemoLink(item?.video_url);
-                      }}
-                    >
-                      <img
-                        src={iconImg}
-                        alt="ytPoster"
-                        style={{ width: "100%" }}
-                      />
-                      {/* <div className="frame_cont_category_page">
+              <div className="top_educators_yt_container">
+                {youtube?.data?.map((item, index) => (
+                  <div
+                    className="yt_box"
+                    key={index}
+                    onClick={() => {
+                      handleOpen();
+                      setlectTitle(item?.name);
+                      setDemoLink(item?.video_url);
+                    }}
+                  >
+                    <img
+                      src={iconImg}
+                      alt="ytPoster"
+                      style={{ width: "100%" }}
+                    />
+                    {/* <div className="frame_cont_category_page">
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                           url={item?.video_url}
@@ -461,33 +472,35 @@ const CategoryPage = ({ title }) => {
                           // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
                         />
                       </div> */}
-                      <div className="yt_description">
-                        <h1>
-                          {item.title?.slice(0, 55)}
-                          {item.title?.length > 55 ? "..." : ""}
-                        </h1>
-                      </div>
-                      {/* <img
+                    <div className="yt_description">
+                      <h1>
+                        {item.title?.slice(0, 55)}
+                        {item.title?.length > 55 ? "..." : ""}
+                      </h1>
+                    </div>
+                    {/* <img
                         src={playbtn}
                         alt="playbtn"
                         className="yt_play_btn"
                       /> */}
-                    </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
+            </Wrapper>
+          </div>
 
-              <div className="book_counselling_category">
-                <Wrapper>
-                  <BookCounselling />
-                </Wrapper>
-              </div>
+          <div className="book_counselling_category">
+            <Wrapper>
+              <BookCounselling />
+            </Wrapper>
+          </div>
 
-              <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
-                <Faq />
-              </div>
-            </div>
-          </Wrapper>
+          <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
+            <Wrapper>
+              {" "}
+              <Faq />
+            </Wrapper>
+          </div>
         </div>
       )}
       <Footer />

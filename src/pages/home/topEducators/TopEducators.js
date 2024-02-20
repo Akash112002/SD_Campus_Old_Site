@@ -160,6 +160,9 @@ const TopEducators = ({ from, list }) => {
               ))}
         </div>
       </div>
+      {showPopup && (
+        <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+      )}
     </>
   );
 };
