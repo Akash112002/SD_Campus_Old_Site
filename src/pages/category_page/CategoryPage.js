@@ -289,6 +289,7 @@ const CategoryPage = ({ title }) => {
 
                 <div className="bottom_header_lower">
                   <div className="course_details_option_container">
+                    <a href="#liveclasses">
                     <div className="option_box">
                       <div className="option_box_upper">
                         <p>Live Classes</p>
@@ -301,6 +302,8 @@ const CategoryPage = ({ title }) => {
                         </p>
                       </div>
                     </div>
+                    </a>
+                    <a href="#batches">
                     <div className="option_box">
                       <div className="option_box_upper">
                         <p>Batches</p>
@@ -313,11 +316,12 @@ const CategoryPage = ({ title }) => {
                         </p>
                       </div>
                     </div>
+                    </a>
                     <a href="#educators">
                       <div className="option_box">
                         <div
                           className="option_box_upper"
-                          style={{ color: "black" }}
+                         
                         >
                           <p>Educators</p>
                           <HiOutlineUsers className="option_box_icon" />
@@ -428,18 +432,15 @@ const CategoryPage = ({ title }) => {
           </div>
 
           <div>
-            <Wrapper>
+            <Wrapper>git 
               <Testimonial />
             </Wrapper>
           </div>
 
-          <div className="top_educators_yt" data-aos="fade-right">
+          <div className="top_educators_yt" data-aos="fade-right" id="liveclasses">
             <Wrapper>
               <div className="top_educators_yt_upper">
-                <h1>
-                  India's top <span className="primary_color">educators</span>{" "}
-                  to learn from
-                </h1>
+                <h1>Free Live Classes from youtube</h1>
                 {/* <NavLink to="./view-all">
                     <p>View All</p>
                   </NavLink> */}

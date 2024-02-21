@@ -47,16 +47,16 @@ const Channel = () => {
 
         <div className="channel_Container" data-aos="fade-up">
           {yt_channel.map((item, index) => (
-            <div className="channel_box" key={index}>
+            <div className="channel_box" key={index} onClick={handleSubscribeClick(item.subLink)}>
               <img src={item.img} alt="" />
               <h2>{item.title}</h2>
-              <div className="subs_videos">
+              {/* <div className="subs_videos">
                 <p>{item.subs}</p>
               </div>
-              <button onClick={handleSubscribeClick(item.subLink)}>
+              <button >
                 <MdOutlineTouchApp className="channel_icon" />
                 Subscribe
-              </button>
+              </button> */}
             </div>
           ))}
         </div>

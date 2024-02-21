@@ -199,6 +199,10 @@
   display: none;
 }
 
+.option_box_upper {
+  color: #000;
+}
+
 @media (max-width: 768px) {
   .category_upper > h2 {
     font-size: 1.2rem;
