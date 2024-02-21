@@ -9,7 +9,7 @@ const Explore = ({ category }) => {
 
   const navigate = useNavigate();
 
-  const visibleItems = showAll ? category : category?.slice(0, 3);
+  const visibleItems = showAll ? category : category?.slice(0, 4);
 
   const toggleShowAll = () => {
     setShowAll(!showAll);
@@ -44,28 +44,26 @@ const Explore = ({ category }) => {
                 </div>
                 <div className="explore_course_right">
                   <h2>{item?.name}</h2>
-                  {item?.tags?.length > 0 && item?.tags?.map((tag, idx) => (
-                    <p className="___cat__tags">
-                      {tag}
-                    </p>
-                  ))}
+                  {item?.tags?.length > 0 &&
+                    item?.tags?.map((tag, idx) => (
+                      <p className="___cat__tags">{tag}</p>
+                    ))}
 
-                  <div className="explore_category_btn" onClick={() => {
-                    navigate(
-                      `/${item?.slug !== "" ? item?.slug : "category"}`,
-                      {
-                        state: {
-                          name: item?.name,
-                          id: item?.id,
-                        },
-                      }
-                    );
-                  }}>
-                    <p
-
-                    >
-                      Explore Category
-                    </p>
+                  <div
+                    className="explore_category_btn"
+                    onClick={() => {
+                      navigate(
+                        `/${item?.slug !== "" ? item?.slug : "category"}`,
+                        {
+                          state: {
+                            name: item?.name,
+                            id: item?.id,
+                          },
+                        }
+                      );
+                    }}
+                  >
+                    <p>Explore Category</p>
                     <div className="explore_icon_container">
                       <FaArrowRightLong className="explore_icon" />
                     </div>
@@ -75,6 +73,7 @@ const Explore = ({ category }) => {
             ))}
           </div>
 
+          {/* 
           {category?.length > 3 && (
             <div className="course_view_all_btn">
               <button onClick={toggleShowAll}>
@@ -84,7 +83,8 @@ const Explore = ({ category }) => {
               </button>
               <hr className="hr-line"></hr>
             </div>
-          )}
+          )} */}
+          
         </div>
       </div>
     </>
