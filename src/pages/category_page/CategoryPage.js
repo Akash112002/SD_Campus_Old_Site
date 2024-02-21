@@ -290,39 +290,36 @@ const CategoryPage = ({ title }) => {
                 <div className="bottom_header_lower">
                   <div className="course_details_option_container">
                     <a href="#liveclasses">
-                    <div className="option_box">
-                      <div className="option_box_upper">
-                        <p>Live Classes</p>
-                        <MdOutlineCastForEducation className="option_box_icon" />
+                      <div className="option_box">
+                        <div className="option_box_upper">
+                          <p>Live Classes</p>
+                          <MdOutlineCastForEducation className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>
+                            Watch free online coaching classes by our best
+                            educators.{" "}
+                          </p>
+                        </div>
                       </div>
-                      <div className="option_box_lower">
-                        <p>
-                          Watch free online coaching classes by our best
-                          educators.{" "}
-                        </p>
-                      </div>
-                    </div>
                     </a>
                     <a href="#batches">
-                    <div className="option_box">
-                      <div className="option_box_upper">
-                        <p>Batches</p>
-                        <MdOutlineFactCheck className="option_box_icon" />
+                      <div className="option_box">
+                        <div className="option_box_upper">
+                          <p>Batches</p>
+                          <MdOutlineFactCheck className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>
+                            Curated batches to simplify the learning journey for
+                            your goal.
+                          </p>
+                        </div>
                       </div>
-                      <div className="option_box_lower">
-                        <p>
-                          Curated batches to simplify the learning journey for
-                          your goal.
-                        </p>
-                      </div>
-                    </div>
                     </a>
                     <a href="#educators">
                       <div className="option_box">
-                        <div
-                          className="option_box_upper"
-                         
-                        >
+                        <div className="option_box_upper">
                           <p>Educators</p>
                           <HiOutlineUsers className="option_box_icon" />
                         </div>
@@ -382,7 +379,11 @@ const CategoryPage = ({ title }) => {
             </Wrapper>
           </div>
 
-          <div className="new_courses_for_you" data-aos="fade-right">
+          <div
+            className="new_courses_for_you"
+            data-aos="fade-right"
+            id="batches"
+          >
             <Wrapper>
               <div className="category_upper">
                 {" "}
@@ -432,12 +433,16 @@ const CategoryPage = ({ title }) => {
           </div>
 
           <div>
-            <Wrapper>git 
+            <Wrapper>
               <Testimonial />
             </Wrapper>
           </div>
 
-          <div className="top_educators_yt" data-aos="fade-right" id="liveclasses">
+          <div
+            className="top_educators_yt"
+            data-aos="fade-right"
+            id="liveclasses"
+          >
             <Wrapper>
               <div className="top_educators_yt_upper">
                 <h1>Free Live Classes from youtube</h1>
