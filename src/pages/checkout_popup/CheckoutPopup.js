@@ -40,15 +40,15 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-const CheckoutPopup = ({ course, payModal }) => {
-  const [open, setOpen] = React.useState(payModal ? payModal : false);
+const CheckoutPopup = ({ course, payModal, setOpen, open }) => {
+  // const [open, setOpen] = React.useState(payModal ? payModal : false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
   // console.log('line45', course)
   const navigate = useNavigate()
-  const handleClickOpen = () => {
-    if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
-    else (navigate(`/login?ref=${window.location.href}`))
-  };
+  // const handleClickOpen = () => {
+  //   if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
+  //   else (navigate(`/login?ref=${window.location.href}`))
+  // };
 
   const handleClose = (value) => {
     setOpen(false);
@@ -88,7 +88,7 @@ const CheckoutPopup = ({ course, payModal }) => {
         {/* <button onClick={handleClickOpen} className="buy_now">
           Buy Now
         </button> */}
-        <button onClick={() => {
+        {/* <button onClick={() => {
           if (course?.amount == 0) {
             freePurchaseCourses(course?.id)
             setTimeout(() => { navigate('/my-courses') }, 1500)
@@ -99,7 +99,7 @@ const CheckoutPopup = ({ course, payModal }) => {
           // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
         }} className="buy_now">
           Buy Now
-        </button>
+        </button> */}
         <SimpleDialog
           makePayment={makePayment}
           selectedValue={selectedValue}

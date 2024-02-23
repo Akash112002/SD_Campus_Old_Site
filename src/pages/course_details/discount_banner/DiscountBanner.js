@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
-const DiscountBanner = ({ course, payModal }) => {
+const DiscountBanner = ({ course, payModal, setOpen, open }) => {
   const [isFixed, setIsFixed] = useState(false);
 
   useEffect(() => {
@@ -23,10 +23,10 @@ const DiscountBanner = ({ course, payModal }) => {
   return (
     <>
       <div
-        className={`discount_wrapper ${isFixed ? "bannerfixed" : ""}`}
-        data-aos="fade-right"
+      // className={`discount_wrapper ${isFixed ? "bannerfixed" : ""}`}
+      // data-aos="fade-right"
       >
-        <div className="discount_left">
+        {/* <div className="discount_left">
           <h1>{course?.batchName}</h1>
           <h2>
             {course && course.amount > 0 ? (
@@ -44,9 +44,9 @@ const DiscountBanner = ({ course, payModal }) => {
             )}
           </h2>
 
-        </div>
+        </div> */}
         <div className="discount_right">
-          <CheckoutPopup course={course} payModal={payModal} />
+          <CheckoutPopup course={course} payModal={payModal} setOpen={setOpen} open={open} />
         </div>
       </div>
     </>

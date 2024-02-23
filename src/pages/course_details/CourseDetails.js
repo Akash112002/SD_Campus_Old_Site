@@ -13,7 +13,7 @@ import SimilarCourses from "./similar_courses/SimilarCourses";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 import { Helmet } from "react-helmet-async";
 import { HeadProvider, Title, Link, Meta } from "react-head";
@@ -53,7 +53,7 @@ const CourseDetails = () => {
     course,
     getLecturesByBatchId,
     lectures,
-    setStickyNav,
+    setStickyNav, freePurchaseCourses
   } = useContext(CoursesData);
   const { Id, batchSlug } = useParams();
   //console.log(batchSlug)
@@ -65,6 +65,14 @@ const CourseDetails = () => {
   }, []);
 
   // console.log(location)
+  const navigate = useNavigate()
+  const payModal = location?.state?.payModal
+  const [open, setOpen] = useState(payModal ? payModal : false)
+  const handleClickOpen = () => {
+    if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
+    else (navigate(`/login?ref=${window.location.href}`))
+  };
+
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
@@ -186,7 +194,16 @@ const CourseDetails = () => {
               </div>
             </div>
             <div className="course_details_lower_right">
-              <button> Enroll Now</button>
+              <button onClick={() => {
+                if (course?.amount == 0) {
+                  freePurchaseCourses(course?.id)
+                  setTimeout(() => { navigate('/my-courses') }, 1500)
+                } else {
+
+                  handleClickOpen()
+                }
+                // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+              }} > Enroll Now</button>
               <div className="batch_educator_container">
                 <IoShareSocialOutline
                   className="course_detail_icon"
@@ -267,14 +284,16 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      {/* <div className="discount_banner">
+      <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
             course={course?.data}
             payModal={location?.state?.payModal}
+            setOpen={setOpen}
+            open={open}
           />
         </Wrapper>
-      </div> */}
+      </div>
 
       <div className="course_description">
         <Wrapper>
