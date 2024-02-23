@@ -6,6 +6,7 @@ const AfterLogin = () => {
   return (
     <>
       <div className="after_login_wrapper">
+      
         <MyDrawer />
       </div>
     </>
