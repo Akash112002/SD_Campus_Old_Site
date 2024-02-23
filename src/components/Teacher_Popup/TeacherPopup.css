@@ -69,6 +69,10 @@
   font-size: 1.5rem;
 }
 
+.teacher_intro {
+  text-align: center;
+}
+
 .teacher_intro>h2 {
   border-bottom: 2px solid var(--secondaryColor);
   font-weight: 600;

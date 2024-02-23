@@ -22,7 +22,6 @@ import { MdOutlineAssignmentInd } from "react-icons/md";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import { MdOutlineDuo } from "react-icons/md";
-
 // import JSXSchema from "jsx-schema";
 
 const CourseDetails = () => {
@@ -133,7 +132,7 @@ const CourseDetails = () => {
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
 
-              <span className="details_batch">JNV Enterance Exam</span>
+              <span className="details_batch">For {course?.data?.categoryDetails?.title}</span>
               <p className="course_details_header_para">
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
@@ -151,9 +150,8 @@ const CourseDetails = () => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -168,7 +166,7 @@ const CourseDetails = () => {
                   }}
                 >
                   <p style={{ color: "var(--textGray)" }}>Batch Starts On</p>
-                  <p>10 Feb 2024</p>
+                  <p>{course?.data?.startingDate}</p>
                 </div>
               </div>
               <div className="batch_educator">
@@ -183,12 +181,12 @@ const CourseDetails = () => {
                   }}
                 >
                   <p style={{ color: "var(--textGray)" }}>Educators</p>
-                  <p>Juhi Mam</p>
+                  <p>{course?.data?.teachers[0]?.name}</p>
                 </div>
               </div>
             </div>
             <div className="course_details_lower_right">
-              <button>Try Free Classes</button>
+              <button> Enroll Now</button>
               <div className="batch_educator_container">
                 <IoShareSocialOutline
                   className="course_detail_icon"
@@ -220,15 +218,15 @@ const CourseDetails = () => {
                 <MdOutlineDuo className="option_box_icon" />
               </div>
               <div className="option_box_lower">
-                <p>Hindi & English</p>
+                <p>{course?.data?.language === "en" ? "English" : (course?.data?.language === "hi" ? "Hindi" : "English & Hindi")}</p>
               </div>
             </div>
             <div className="option_box">
               <div className="option_box_upper">
-                <p>About</p>
-                {/* <div className="download_course_btn">
+                <p>Planner</p>
+                <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -251,13 +249,13 @@ const CourseDetails = () => {
                       Contact to Support
                     </button>
                   )}
-                </div> */}
-                <div className="download_course_btn">
+                </div>
+                {/* <div className="download_course_btn">
                   <button>
                     <AiOutlineCloudDownload style={{ fontSize: "17px" }} />
                     Download Course Planner{" "}
                   </button>
-                </div>
+                </div> */}
               </div>
               <div className="option_box_lower">
                 <p>
@@ -278,13 +276,13 @@ const CourseDetails = () => {
         </Wrapper>
       </div> */}
 
-      {/* <div className="course_description">
+      <div className="course_description">
         <Wrapper>
           <CoursesDescription course={course?.data} />
         </Wrapper>
-      </div> */}
+      </div>
 
-      {localStorage.getItem("isLoggedIn") ? (
+      {/* {localStorage.getItem("isLoggedIn") ? (
         <div className="course_details_educators">
           <Wrapper>
             <TopEducators from="Course Details" list={course?.data?.teachers} />
@@ -292,7 +290,13 @@ const CourseDetails = () => {
         </div>
       ) : (
         ""
-      )}
+      )} */}
+
+      <div className="course_details_educators">
+        <Wrapper>
+          <TopEducators from="Course Details" list={course?.data?.teachers} />
+        </Wrapper>
+      </div>
 
       <div className="free_live_classess">
         <Wrapper>

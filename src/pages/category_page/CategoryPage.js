@@ -40,7 +40,6 @@ import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
-
 const style = {
   position: "absolute",
   top: "50%",
@@ -262,10 +261,10 @@ const CategoryPage = ({ title }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -283,7 +282,7 @@ const CategoryPage = ({ title }) => {
             <Wrapper>
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
-                  <h1>JNV Entrance Exam 2025 For Admission in class 6th</h1>
+                  <h1>Batches for {courses?.data?.batches[0]?.category?.title}</h1>
                   <button className="disappear-btn">Explore Now</button>
                 </div>
 
@@ -297,7 +296,7 @@ const CategoryPage = ({ title }) => {
                         </div>
                         <div className="option_box_lower">
                           <p>
-                            Watch free online coaching classes by our best
+                            Watch free online classes by our best
                             educators.{" "}
                           </p>
                         </div>
@@ -417,20 +416,24 @@ const CategoryPage = ({ title }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from="course"
               />
             </Wrapper>
           </div>
+          {courses?.data?.faculty && courses?.data?.faculty.length > 0
 
-          <div className="top_educators" id="educators">
-            <Wrapper>
-              <TopEducators />
-            </Wrapper>
-          </div>
+            && <div className="top_educators" id="educators">
+              <Wrapper>
+                <TopEducators from="Course Details" list={courses?.data?.faculty} />
+              </Wrapper>
+            </div>
+
+          }
+
 
           <div>
             <Wrapper>
@@ -463,9 +466,9 @@ const CategoryPage = ({ title }) => {
                     }}
                   >
                     <img
-                      src={iconImg}
+                      src={playbtn}
                       alt="ytPoster"
-                      style={{ width: "100%" }}
+
                     />
                     {/* <div className="frame_cont_category_page">
                         <ReactPlayer
