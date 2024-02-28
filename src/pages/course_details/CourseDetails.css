@@ -138,7 +138,7 @@
   border-radius: 50%;
 }
 
-.course_details_lower_right > button {
+.course_details_lower_right > div > button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -227,6 +227,17 @@
   background: #fff;
 }
 
+.emi_plan_section {
+  margin-top: 2rem;
+}
+
+.see_emi_option {
+  color: var(--secondaryColor);
+  border-bottom: 2px solid var(--secondaryColor);
+  cursor: pointer;
+  margin-top: 1rem;
+}
+
 @media (max-width: 1200px) {
   .course_details_leftside > h1 {
     font-size: 1.6rem;
@@ -277,6 +288,7 @@
   }
   .course_details_lower_right {
     justify-content: center;
+    margin-top: 1rem;
   }
 
   .course_details_option_container {

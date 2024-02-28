@@ -22,6 +22,7 @@ import { MdOutlineAssignmentInd } from "react-icons/md";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import { MdOutlineDuo } from "react-icons/md";
+import EMI_Plan from "./emi_plan/EMI_Plan";
 // import JSXSchema from "jsx-schema";
 
 const CourseDetails = () => {
@@ -53,7 +54,8 @@ const CourseDetails = () => {
     course,
     getLecturesByBatchId,
     lectures,
-    setStickyNav, freePurchaseCourses
+    setStickyNav,
+    freePurchaseCourses,
   } = useContext(CoursesData);
   const { Id, batchSlug } = useParams();
   //console.log(batchSlug)
@@ -65,14 +67,14 @@ const CourseDetails = () => {
   }, []);
 
   // console.log(location)
-  const navigate = useNavigate()
-  const payModal = location?.state?.payModal
-  const [open, setOpen] = useState(payModal ? payModal : false)
+  const navigate = useNavigate();
+  const payModal = location?.state?.payModal;
+  const [open, setOpen] = useState(payModal ? payModal : false);
   const handleClickOpen = () => {
-    if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
-    else (navigate(`/login?ref=${window.location.href}`))
+    if (localStorage.getItem("isLoggedIn")) {
+      setOpen(true);
+    } else navigate(`/login?ref=${window.location.href}`);
   };
-
 
   const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
   return (
@@ -140,7 +142,9 @@ const CourseDetails = () => {
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
 
-              <span className="details_batch">For {course?.data?.categoryDetails?.title}</span>
+              <span className="details_batch">
+                For {course?.data?.categoryDetails?.title}
+              </span>
               <p className="course_details_header_para">
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
@@ -158,8 +162,9 @@ const CourseDetails = () => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -194,16 +199,32 @@ const CourseDetails = () => {
               </div>
             </div>
             <div className="course_details_lower_right">
-              <button onClick={() => {
-                if (course?.amount == 0) {
-                  freePurchaseCourses(course?.id)
-                  setTimeout(() => { navigate('/my-courses') }, 1500)
-                } else {
+              <div>
+                {" "}
+                <button
+                  onClick={() => {
+                    if (course?.amount == 0) {
+                      freePurchaseCourses(course?.id);
+                      setTimeout(() => {
+                        navigate("/my-courses");
+                      }, 1500);
+                    } else {
+                      handleClickOpen();
+                    }
+                    // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                  }}
+                >
+                  {" "}
+                  Enroll Now
+                </button>
+                <a href="#see_emi_option">
+                  {" "}
+                  <p className="see_emi_option" id="see_emi_option">
+                    See EMI Options
+                  </p>
+                </a>
+              </div>
 
-                  handleClickOpen()
-                }
-                // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
-              }} > Enroll Now</button>
               <div className="batch_educator_container">
                 <IoShareSocialOutline
                   className="course_detail_icon"
@@ -235,7 +256,13 @@ const CourseDetails = () => {
                 <MdOutlineDuo className="option_box_icon" />
               </div>
               <div className="option_box_lower">
-                <p>{course?.data?.language === "en" ? "English" : (course?.data?.language === "hi" ? "Hindi" : "English & Hindi")}</p>
+                <p>
+                  {course?.data?.language === "en"
+                    ? "English"
+                    : course?.data?.language === "hi"
+                    ? "Hindi"
+                    : "English & Hindi"}
+                </p>
               </div>
             </div>
             <div className="option_box">
@@ -243,7 +270,7 @@ const CourseDetails = () => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -314,6 +341,12 @@ const CourseDetails = () => {
       <div className="course_details_educators">
         <Wrapper>
           <TopEducators from="Course Details" list={course?.data?.teachers} />
+        </Wrapper>
+      </div>
+
+      <div className="emi_plan_section">
+        <Wrapper>
+          <EMI_Plan id="see_emi_option" />
         </Wrapper>
       </div>
 
