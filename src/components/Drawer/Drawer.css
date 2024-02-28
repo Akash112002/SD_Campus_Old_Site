@@ -1,6 +1,9 @@
 .after_login_banner > img {
   width: 100%;
 }
+.after_login_banner {
+  padding: 0px 20px;
+}
 
 .after_login_lower_container {
   margin-top: 2rem;
@@ -22,4 +25,29 @@
 
 .css-1191obr-MuiPaper-root-MuiAppBar-root {
   background: #fff !important;
+}
+
+.drawer_icon {
+  font-size: 1.2rem;
+}
+
+.css-14wfnfu {
+  width: 70% !important;
+  padding: 24px 0px !important;
+}
+.css-hyum1k-MuiToolbar-root {
+  min-height: 70px !important;
+}
+
+.search-box > input {
+  color: #000;
+}
+@media (max-width: 550px) {
+  .afterlogin_search {
+    display: none;
+  }
+
+  /* .afterlogin_rightside {
+    margin-left: 1rem !important;
+  } */
 }

@@ -58,6 +58,7 @@ import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterD
 import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
 import AfterLogin from "./pages/after_login/AfterLogin";
+import Course_Details from "./pages/after_login/course_details/Course_Details";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -157,7 +158,9 @@ const App = () => {
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
 
-          <Route path="/my-learning" element={<AfterLogin />} />
+          {/* AFTER LOGIN ROUTES */}
+          <Route path="/learning" element={<AfterLogin />} />
+          <Route path="/course-details" element={<Course_Details />} />
         </Routes>
 
         <Whatsapp />

@@ -35,48 +35,22 @@ import { useNavigate, NavLink } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import DropdownOption from "../Dropdown_option/DropdownOption";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
+import { GoHome } from "react-icons/go";
+import { MdOutlineAutoStories } from "react-icons/md";
+import { PiBookBookmark } from "react-icons/pi";
+import { MdRule } from "react-icons/md";
+import { GiBookshelf } from "react-icons/gi";
+import { RiFileUserLine } from "react-icons/ri";
+import { MdOutlineVilla } from "react-icons/md";
+import { MdOutlinePayments } from "react-icons/md";
+import { MdOutlineAccountBalanceWallet } from "react-icons/md";
+import { IoReceiptOutline } from "react-icons/io5";
+import { MdOutlinePhone } from "react-icons/md";
+import { MdOutlineErrorOutline } from "react-icons/md";
+import { MdOutlinePolicy } from "react-icons/md";
+import Tooltip from "@mui/material/Tooltip";
 
 const drawerWidth = 240;
-
-// const Search = styled("div")(({ theme }) => ({
-//   position: "relative",
-//   borderRadius: theme.shape.borderRadius,
-//   backgroundColor: alpha(theme.palette.common.white, 0.15),
-//   "&:hover": {
-//     backgroundColor: alpha(theme.palette.common.white, 0.25),
-//   },
-//   marginRight: theme.spacing(2),
-//   marginLeft: 0,
-//   width: "100%",
-//   [theme.breakpoints.up("sm")]: {
-//     marginLeft: theme.spacing(3),
-//     width: "auto",
-//   },
-// }));
-
-// const SearchIconWrapper = styled("div")(({ theme }) => ({
-//   padding: theme.spacing(0, 2),
-//   height: "100%",
-//   position: "absolute",
-//   pointerEvents: "none",
-//   display: "flex",
-//   alignItems: "center",
-//   justifyContent: "center",
-// }));
-
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: "inherit",
-  "& .MuiInputBase-input": {
-    padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
-    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
-    width: "100%",
-    [theme.breakpoints.up("md")]: {
-      width: "20ch",
-    },
-  },
-}));
 
 const openedMixin = (theme) => ({
   width: drawerWidth,
@@ -104,7 +78,6 @@ const DrawerHeader = styled("div")(({ theme }) => ({
   alignItems: "center",
   justifyContent: "flex-end",
   padding: theme.spacing(0, 1),
-  // necessary for content to be below app bar
   ...theme.mixins.toolbar,
 }));
 
@@ -158,25 +131,6 @@ const MyDrawer = () => {
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 
-  const menuOptions = [
-    {
-      title: "Test Series",
-      path: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
-      icon: null,
-    },
-    {
-      title: "Store",
-      path: token
-        ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
-      icon: <MdOutlineShoppingCartCheckout size={18} />,
-    },
-    {
-      title: "Exams",
-      path: "/exams",
-    },
-  ];
-
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
 
@@ -198,7 +152,6 @@ const MyDrawer = () => {
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      // console.log('key pressed')
       if (searchResult == "") {
         toast("Enter Something");
       } else {
@@ -308,250 +261,257 @@ const MyDrawer = () => {
   );
 
   const theme = useTheme();
-  const [open, setOpen] = React.useState(false);
-
-  const handleDrawerOpen = () => {
-    setOpen(true);
-  };
-
-  const handleDrawerClose = () => {
-    setOpen(false);
-  };
+  const [open, setOpen] = React.useState(true);
 
   return (
-    <Box sx={{ display: "flex" }}>
-      <CssBaseline />
-      <AppBar open={open}>
-        <Toolbar>
-          <IconButton
-            color="secondary"
-            aria-label="open drawer"
-            onClick={handleDrawerOpen}
-            edge="start"
-            sx={{
-              marginRight: 5,
-              ...(open && { display: "none" }),
-            }}
-          >
-            <MenuIcon />
-          </IconButton>
+    <>
+      <Box sx={{ display: "flex" }}>
+        <CssBaseline />
+        <AppBar>
+          <Toolbar>
+            <IconButton
+              aria-label="open drawer"
+              onClick={() => {
+                setOpen(!open);
+              }}
+              edge="start"
+            >
+              <MenuIcon />
+            </IconButton>
 
-          <img
-            src={logo}
-            alt="logo"
-            height="45px"
-            width="45px"
-            style={{ marginRight: "1rem" }}
-          />
+            <div className="logo">
+              <NavLink className="title" to="/">
+                <img
+                  src={logo}
+                  alt="logo"
+                  style={{ marginRight: "1rem", marginLeft: "1rem" }}
+                ></img>
+              </NavLink>
+            </div>
 
-          <div style={{ marginRight: "1rem" }}>
-            {" "}
-            <DropdownOption
-              selectedCategory={selectedCategory}
-              setSelectedCategory={setSelectedCategory}
-              category={category}
-            />
-          </div>
-
-          {/* <Search color="secondary">
-            <SearchIconWrapper color="secondary">
-              <SearchIcon color="secondary" />
-            </SearchIconWrapper>
-            <StyledInputBase
-              placeholder="Search…"
-              inputProps={{ "aria-label": "search" }}
-              color="secondary"
-            />
-          </Search> */}
-
-          <div className="search_container" style={{ width: "230px" }}>
-            <div className="search-box" style={{ width: "300px" }}>
-              <input
-                type="text"
-                placeholder="Search..."
-                onChange={handleSearch}
-                onClick={() => setIsOpen(!isOpen)}
-                onKeyDown={handleKeyPress}
+            <div style={{ marginRight: "1rem" }}>
+              {" "}
+              <DropdownOption
+                selectedCategory={selectedCategory}
+                setSelectedCategory={setSelectedCategory}
+                category={category}
               />
             </div>
-          </div>
-          <Box sx={{ flexGrow: 1 }} />
-          <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            {/* <div className="menu_section">
-              <ul className={menuOpen ? "open" : ""}>
-                {menuOptions.map((item, index) => (
-                  <React.Fragment key={index}>
-                    {item.title === "Store" && "Search" ? (
-                      <>
-                        <li className="mobile_li">
-                          <div className="store_icon">
-                            {item?.icon ? item.icon : null}
-                          </div>
-                          <NavLink className="title" to={item.path}>
-                            {item.title}
-                          </NavLink>
-                        </li>
-                        <li>
-                          <div className="mobile_search">
-                            <input type="text" placeholder="Search here..." />
-                          </div>
-                        </li>
-                      </>
+
+            <div
+              className="search_container afterlogin_search"
+              style={{ width: "230px" }}
+            >
+              <div className="search-box" style={{ width: "300px" }}>
+                <input
+                  type="text"
+                  placeholder="Search..."
+                  onChange={handleSearch}
+                  onClick={() => setIsOpen(!isOpen)}
+                  onKeyDown={handleKeyPress}
+                />
+              </div>
+            </div>
+            <Box sx={{ flexGrow: 1 }} />
+            <Box sx={{ display: "flex" }} className="afterlogin_rightside">
+              <IconButton
+                size="large"
+                aria-label="show 17 new notifications"
+                color="inherit"
+              >
+                <Badge color="error">
+                  <NotificationsIcon color="secondary" />
+                </Badge>
+              </IconButton>
+              <IconButton
+                color="secondary"
+                size="large"
+                edge="end"
+                aria-label="account of current user"
+                aria-controls={menuId}
+                aria-haspopup="true"
+                onClick={handleProfileMenuOpen}
+              >
+                <AccountCircle
+                  color="secondary"
+                  style={{ marginRight: "5px" }}
+                />
+                <p
+                  style={{ fontWeight: "500", fontSize: "15px", color: "#000" }}
+                >
+                  {" "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+              </IconButton>
+            </Box>
+            <Box sx={{ display: { xs: "flex", md: "none" } }}>
+              <IconButton
+                size="large"
+                aria-label="show more"
+                aria-controls={mobileMenuId}
+                aria-haspopup="true"
+                onClick={handleMobileMenuOpen}
+                color="inherit"
+              >
+                <MoreIcon />
+              </IconButton>
+            </Box>
+          </Toolbar>
+        </AppBar>
+
+        <Drawer variant="permanent" open={open}>
+          <DrawerHeader></DrawerHeader>
+          <Divider />
+          <List>
+            {[
+              "Adhayayan",
+              "My Courses",
+              "Test Set",
+              "Exams",
+              "Store",
+              "Library",
+            ].map((text, index) => (
+              <ListItem key={text} disablePadding sx={{ display: "block" }}>
+                <ListItemButton
+                  sx={{
+                    minHeight: 48,
+                    justifyContent: open ? "initial" : "center",
+                    px: 2.5,
+                  }}
+                >
+                  <ListItemIcon
+                    sx={{
+                      minWidth: 0,
+                      mr: open ? 3 : "auto",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {index === 0 ? <GoHome className="drawer_icon" /> : ""}
+                    {index === 1 ? (
+                      <MdOutlineAutoStories className="drawer_icon" />
                     ) : (
-                      <li key={index}>
-                        <div>{item?.icon ? item.icon : null}</div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
-                          {item.title}
-                        </NavLink>
-                      </li>
+                      ""
                     )}
-                  </React.Fragment>
-                ))}
-              </ul>
-            </div> */}
-            <IconButton
-              size="large"
-              aria-label="show 17 new notifications"
-              color="inherit"
-            >
-              <Badge color="error">
-                <NotificationsIcon color="secondary" />
-              </Badge>
-            </IconButton>
-            <IconButton
-              color="secondary"
-              size="large"
-              edge="end"
-              aria-label="account of current user"
-              aria-controls={menuId}
-              aria-haspopup="true"
-              onClick={handleProfileMenuOpen}
-            >
-              <AccountCircle color="secondary" style={{ marginRight: "5px" }} />
-              <p style={{ fontWeight: "500", fontSize: "15px", color: "#000" }}>
-                {" "}
-                {name ? name?.split(" ")[0] : "Me"}
-              </p>
-            </IconButton>
-          </Box>
-          <Box sx={{ display: { xs: "flex", md: "none" } }}>
-            <IconButton
-              size="large"
-              aria-label="show more"
-              aria-controls={mobileMenuId}
-              aria-haspopup="true"
-              onClick={handleMobileMenuOpen}
-              color="inherit"
-            >
-              <MoreIcon />
-            </IconButton>
-          </Box>
-        </Toolbar>
-      </AppBar>
+                    {index === 2 ? (
+                      <PiBookBookmark className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 3 ? <MdRule className="drawer_icon" /> : ""}
+                    {index === 4 ? (
+                      <MdOutlineShoppingCartCheckout className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 5 ? <GiBookshelf className="drawer_icon" /> : ""}
+                  </ListItemIcon>
+                  <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
 
-      {/* <NavBar open={open} handleDrawerOpen={handleDrawerOpen} /> */}
-      <Drawer variant="permanent" open={open}>
-        <DrawerHeader>
-          <IconButton onClick={handleDrawerClose}>
-            {theme.direction === "rtl" ? (
-              <ChevronRightIcon />
-            ) : (
-              <ChevronLeftIcon />
-            )}
-          </IconButton>
-        </DrawerHeader>
-        <Divider />
-        <List>
-          {[
-            "Adhayayan",
-            "My Courses",
-            "Test Set",
-            "Exams",
-            "Store",
-            "Library",
-          ].map((text, index) => (
-            <ListItem key={text} disablePadding sx={{ display: "block" }}>
-              <ListItemButton
-                sx={{
-                  minHeight: 48,
-                  justifyContent: open ? "initial" : "center",
-                  px: 2.5,
-                }}
-              >
-                <ListItemIcon
+          <Divider />
+          <List>
+            {[
+              "Shishak",
+              "SD Centers",
+              "Refer Earn",
+              "Wallet",
+              "Feeds",
+              "Contact US",
+              "About US",
+              "Privacy Policy",
+            ].map((text, index) => (
+              <ListItem key={text} disablePadding sx={{ display: "block" }}>
+                <ListItemButton
                   sx={{
-                    minWidth: 0,
-                    mr: open ? 3 : "auto",
-                    justifyContent: "center",
+                    minHeight: 48,
+                    justifyContent: open ? "initial" : "center",
+                    px: 2.5,
                   }}
                 >
-                  {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-                </ListItemIcon>
-                <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
-              </ListItemButton>
-            </ListItem>
-          ))}
-        </List>
-        <Divider />
-        <List>
-          {[
-            "Shishak",
-            "SD Centers",
-            "Refer Earn",
-            "Wallet",
-            "Feeds",
-            "Contact US",
-            "About US",
-            "Privacy Policy",
-          ].map((text, index) => (
-            <ListItem key={text} disablePadding sx={{ display: "block" }}>
-              <ListItemButton
-                sx={{
-                  minHeight: 48,
-                  justifyContent: open ? "initial" : "center",
-                  px: 2.5,
-                }}
-              >
-                <ListItemIcon
-                  sx={{
-                    minWidth: 0,
-                    mr: open ? 3 : "auto",
-                    justifyContent: "center",
-                  }}
-                >
-                  {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
-                </ListItemIcon>
-                <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
-              </ListItemButton>
-            </ListItem>
-          ))}
-        </List>
-      </Drawer>
-      <Box component="main" sx={{ flexGrow: 1, p: 3 }}>
-        <DrawerHeader />
-        <div className="after_login_banner">
-          <img src={banner} alt="imgBanner" />
-        </div>
+                  <ListItemIcon
+                    sx={{
+                      minWidth: 0,
+                      mr: open ? 3 : "auto",
+                      justifyContent: "center",
+                    }}
+                  >
+                    {index === 0 ? (
+                      <RiFileUserLine className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 1 ? (
+                      <Tooltip title="Home" placement="right">
+                        <MdOutlineVilla className="drawer_icon" />
+                      </Tooltip>
+                    ) : (
+                      ""
+                    )}
+                    {index === 2 ? (
+                      <MdOutlinePayments className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 3 ? (
+                      <MdOutlineAccountBalanceWallet className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 4 ? (
+                      <IoReceiptOutline className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 5 ? (
+                      <MdOutlinePhone className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 6 ? (
+                      <MdOutlineErrorOutline className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                    {index === 7 ? (
+                      <MdOutlinePolicy className="drawer_icon" />
+                    ) : (
+                      ""
+                    )}
+                  </ListItemIcon>
+                  <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
+                </ListItemButton>
+              </ListItem>
+            ))}
+          </List>
+        </Drawer>
+        <Box component="main" sx={{ flexGrow: 1, p: 3, width: "100%" }}>
+          <DrawerHeader />
+          <div className="after_login_banner">
+            <img src={banner} alt="imgBanner" />
+          </div>
 
-        <div className="after_login_lower_container">
-          {" "}
-          <h1>Popular Courses</h1>
-          <AfterLoginTabs />
-        </div>
+          <div
+            className="after_login_lower_container"
+            style={{ padding: "20px" }}
+          >
+            {" "}
+            <h1>Popular Courses</h1>
+            <AfterLoginTabs />
+          </div>
 
-        <section className="top_educators">
-          <Wrapper>
-            <TopEducators />
-          </Wrapper>
-        </section>
+          <section className="top_educators">
+            <Wrapper>
+              <TopEducators />
+            </Wrapper>
+          </section>
+        </Box>
+        {renderMobileMenu}
+        {renderMenu}
       </Box>
-      {renderMobileMenu}
-      {renderMenu}
-    </Box>
+    </>
   );
 };
 

@@ -1,240 +1,279 @@
-import * as React from "react";
-import { styled, alpha } from "@mui/material/styles";
-import AppBar from "@mui/material/AppBar";
-import Box from "@mui/material/Box";
-import Toolbar from "@mui/material/Toolbar";
-import IconButton from "@mui/material/IconButton";
-import Typography from "@mui/material/Typography";
-import InputBase from "@mui/material/InputBase";
-import Badge from "@mui/material/Badge";
-import MenuItem from "@mui/material/MenuItem";
-import Menu from "@mui/material/Menu";
-import MenuIcon from "@mui/icons-material/Menu";
+import React, { useContext, useEffect, useState } from "react";
+import "./NavBar.css";
+import logo from "../../../assets/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
-import AccountCircle from "@mui/icons-material/AccountCircle";
-import MailIcon from "@mui/icons-material/Mail";
-import NotificationsIcon from "@mui/icons-material/Notifications";
-import MoreIcon from "@mui/icons-material/MoreVert";
+import { NavLink, useNavigate } from "react-router-dom";
+import DropdownOption from ".././../../components/Dropdown_option/DropdownOption";
+import hamburgerMenu from "../../../assets/hamburger.png";
+import { MdOutlineShoppingCartCheckout } from "react-icons/md";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import { CoursesData } from "../../../context/courses/Courses";
+import Popover from "@mui/material/Popover";
+import Typography from "@mui/material/Typography";
+import toast from "react-hot-toast";
+import Search_Popup from "../../../components/Search/Search_Popup";
+import { IoIosNotificationsOutline } from "react-icons/io";
 
-const Search = styled("div")(({ theme }) => ({
-  position: "relative",
-  borderRadius: theme.shape.borderRadius,
-  backgroundColor: alpha(theme.palette.common.white, 0.15),
-  "&:hover": {
-    backgroundColor: alpha(theme.palette.common.white, 0.25),
-  },
-  marginRight: theme.spacing(2),
-  marginLeft: 0,
-  width: "100%",
-  [theme.breakpoints.up("sm")]: {
-    marginLeft: theme.spacing(3),
-    width: "auto",
-  },
-}));
+const NavBar = () => {
+  const {
+    getAllCategory,
+    category,
+    selectedCategory,
+    setSelectedCategory,
+    categoryBlogs,
+    getBlogs,
+    getSearch,
+    searchResult,
+    stickyNav,
+  } = useContext(CoursesData);
 
-const SearchIconWrapper = styled("div")(({ theme }) => ({
-  padding: theme.spacing(0, 2),
-  height: "100%",
-  position: "absolute",
-  pointerEvents: "none",
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-}));
+  const [isScrolled, setIsScrolled] = useState(false);
 
-const StyledInputBase = styled(InputBase)(({ theme }) => ({
-  color: "inherit",
-  "& .MuiInputBase-input": {
-    padding: theme.spacing(1, 1, 1, 0),
-    // vertical padding + font size from searchIcon
-    paddingLeft: `calc(1em + ${theme.spacing(4)})`,
-    transition: theme.transitions.create("width"),
-    width: "100%",
-    [theme.breakpoints.up("md")]: {
-      width: "20ch",
-    },
-  },
-}));
+  useEffect(() => {
+    getAllCategory();
+    // getBlogs();
+  }, []);
 
-export default function NavBar({ open, handleDrawerOpen }) {
+  const [menuOpen, setOpenMenu] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  // const [isMenuOpen, setMenuOpen] = useState(false);
+  // const [openSearchInput, setOpenSearchInput] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const [isClicked, setIsClicked] = useState(false);
+
+  // const handleExamClick = () => {
+  //   setMenuOpen(!isMenuOpen);
+  // };
+
+  // const handleHover = () => {
+  //   setMenuOpen(true);
+  // };
+  // const handleLeave = () => {
+  //   setMenuOpen(false);
+  // };
+
+  const handleSearchClick = () => {
+    if (searchText == "") {
+      setIsExpanded(!isExpanded);
+    } else {
+      getSearch(searchText);
+    }
+  };
+
+  const handleSearch = (e) => {
+    const { value } = e.target;
+    setSearchText(value);
+    if (searchResult !== "") {
+      getSearch(value);
+    }
+  };
+
+  const handleKeyPress = (e) => {
+    if (e.key === "Enter") {
+      // console.log('key pressed')
+      if (searchResult == "") {
+        toast("Enter Something");
+      } else {
+        navigate(`/search/${searchText}`);
+
+        getSearch(searchText);
+      }
+    }
+  };
+
+  const token = localStorage.getItem("token");
+  // console.log('token', token)
+  const details = JSON.parse(localStorage.getItem("details"));
+  const name = details?.name;
+
+  //Popover
   const [anchorEl, setAnchorEl] = React.useState(null);
-  const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = React.useState(null);
 
-  const isMenuOpen = Boolean(anchorEl);
-  const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
-
-  const handleProfileMenuOpen = (event) => {
+  const handleClick = (event) => {
     setAnchorEl(event.currentTarget);
   };
 
-  const handleMobileMenuClose = () => {
-    setMobileMoreAnchorEl(null);
-  };
-
-  const handleMenuClose = () => {
+  const handleClose = () => {
     setAnchorEl(null);
-    handleMobileMenuClose();
   };
 
-  const handleMobileMenuOpen = (event) => {
-    setMobileMoreAnchorEl(event.currentTarget);
+  const open = Boolean(anchorEl);
+  const id = open ? "simple-popover" : undefined;
+
+  const navigate = useNavigate();
+  var previousPageURL = document.referrer;
+  // console.log("PREVIOS", previousPageURL)
+  let isLoggedIn = localStorage.getItem("isLoggedIn");
+  const userDetails = isLoggedIn
+    ? JSON.parse(localStorage.getItem("userDetails"))
+    : "";
+  // const userDetails = ''
+  const handleLogout = () => {
+    localStorage.clear();
+    localStorage.removeItem("userDetails");
+    localStorage.removeItem("isLoggedIn");
+    localStorage.removeItem("token");
+    window.location.reload();
   };
-
-  const menuId = "primary-search-account-menu";
-  const renderMenu = (
-    <Menu
-      anchorEl={anchorEl}
-      anchorOrigin={{
-        vertical: "top",
-        horizontal: "right",
-      }}
-      id={menuId}
-      keepMounted
-      transformOrigin={{
-        vertical: "top",
-        horizontal: "right",
-      }}
-      open={isMenuOpen}
-      onClose={handleMenuClose}
-    >
-      <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenuClose}>My account</MenuItem>
-    </Menu>
-  );
-
-  const mobileMenuId = "primary-search-account-menu-mobile";
-  const renderMobileMenu = (
-    <Menu
-      anchorEl={mobileMoreAnchorEl}
-      anchorOrigin={{
-        vertical: "top",
-        horizontal: "right",
-      }}
-      id={mobileMenuId}
-      keepMounted
-      transformOrigin={{
-        vertical: "top",
-        horizontal: "right",
-      }}
-      open={isMobileMenuOpen}
-      onClose={handleMobileMenuClose}
-    >
-      <MenuItem>
-        <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-          <Badge badgeContent={4} color="error">
-            <MailIcon />
-          </Badge>
-        </IconButton>
-        <p>Messages</p>
-      </MenuItem>
-      <MenuItem>
-        <IconButton
-          size="large"
-          aria-label="show 17 new notifications"
-          color="inherit"
-        >
-          <Badge badgeContent={17} color="error">
-            <NotificationsIcon />
-          </Badge>
-        </IconButton>
-        <p>Notifications</p>
-      </MenuItem>
-      <MenuItem onClick={handleProfileMenuOpen}>
-        <IconButton
-          size="large"
-          aria-label="account of current user"
-          aria-controls="primary-search-account-menu"
-          aria-haspopup="true"
-          color="inherit"
-        >
-          <AccountCircle />
-        </IconButton>
-        <p>Profile</p>
-      </MenuItem>
-    </Menu>
-  );
+  // console.log(isLoggedIn)
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar open={open}>
-        <Toolbar>
-          <IconButton
-            color="inherit"
-            aria-label="open drawer"
-            onClick={handleDrawerOpen}
-            edge="start"
-            sx={{
-              marginRight: 5,
-              ...(open && { display: "none" }),
-            }}
-          >
-            <MenuIcon />
-          </IconButton>
-          <Typography
-            variant="h6"
-            noWrap
-            component="div"
-            sx={{ display: { xs: "none", sm: "block" } }}
-          >
-            MUI
-          </Typography>
-          <Search>
-            <SearchIconWrapper>
-              <SearchIcon />
-            </SearchIconWrapper>
-            <StyledInputBase
-              placeholder="Search…"
-              inputProps={{ "aria-label": "search" }}
+    <>
+      <nav className="navbar1" style={{ position: "sticky" }}>
+        <div className="left_section">
+          <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+            <img src={hamburgerMenu} alt="hamburgermenu" />
+          </div>
+          <div className="logo">
+            <NavLink className="title" to="/">
+              <img src={logo} alt="logo"></img>
+            </NavLink>
+          </div>
+          <div className="explore_exam_btn">
+            <DropdownOption
+              selectedCategory={selectedCategory}
+              setSelectedCategory={setSelectedCategory}
+              category={category}
             />
-          </Search>
-          <Box sx={{ flexGrow: 1 }} />
-          <Box sx={{ display: { xs: "none", md: "flex" } }}>
-            <IconButton
-              size="large"
-              aria-label="show 4 new mails"
-              color="inherit"
+          </div>
+        </div>
+
+        <div className="right_section">
+          <div className="search_container" style={{ width: "230px" }}>
+            <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+              <input
+                type="text"
+                placeholder="Search..."
+                onChange={handleSearch}
+                onClick={() => setIsOpen(!isOpen)}
+                onKeyDown={handleKeyPress}
+              />
+            </div>
+            <div
+              className={`search-iconn  ${isExpanded ? "expanded-icon " : ""}`}
+              onClick={() => {
+                handleSearchClick();
+                setIsOpen(!isOpen);
+                setIsClicked(!isClicked);
+              }}
             >
-              <Badge badgeContent={4} color="error">
-                <MailIcon />
-              </Badge>
-            </IconButton>
-            <IconButton
-              size="large"
-              aria-label="show 17 new notifications"
-              color="inherit"
+              <SearchIcon />
+            </div>
+          </div>
+          <div className="menu_section">
+            <ul>
+              <li>
+                <IoIosNotificationsOutline size={23} />
+              </li>
+            </ul>
+          </div>
+
+          {!isLoggedIn && (
+            <div className="login_signup">
+              <NavLink
+                className="login_link"
+                to={`/login?ref=${window.location.href}`}
+              >
+                <p className="reg_btn">Login/SignUp</p>
+              </NavLink>
+            </div>
+          )}
+          {isLoggedIn !== null && (
+            <>
+              <div
+                aria-describedby={id}
+                onClick={handleClick}
+                style={{
+                  cursor: "pointer",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <AccountCircleIcon
+                  aria-describedby={id}
+                  variant="contained"
+                  onClick={handleClick}
+                  sx={{ fontSize: 30, cursor: "pointer" }}
+                />{" "}
+                <p style={{ fontWeight: "600" }}>
+                  {" "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+              </div>
+              {/* <div className="login_signup" onClick={() => handleLogout()}>
+                <NavLink className="login_link" >
+                  <p className="reg_btn">Logout</p>
+                </NavLink>
+              </div> */}
+            </>
+          )}
+
+          {/* {userDetails && (
+            <>
+              <AccountCircleIcon
+                aria-describedby={id}
+                variant="contained"
+                onClick={handleClick}
+                sx={{ fontSize: 30, cursor: "pointer" }}
+              />{" "}
+            </>
+          )} */}
+
+          <div>
+            <Popover
+              id={id}
+              open={open}
+              anchorEl={anchorEl}
+              onClose={handleClose}
+              anchorOrigin={{
+                vertical: "bottom",
+                horizontal: "left",
+              }}
             >
-              <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
-              </Badge>
-            </IconButton>
-            <IconButton
-              size="large"
-              edge="end"
-              aria-label="account of current user"
-              aria-controls={menuId}
-              aria-haspopup="true"
-              onClick={handleProfileMenuOpen}
-              color="inherit"
-            >
-              <AccountCircle />
-            </IconButton>
-          </Box>
-          <Box sx={{ display: { xs: "flex", md: "none" } }}>
-            <IconButton
-              size="large"
-              aria-label="show more"
-              aria-controls={mobileMenuId}
-              aria-haspopup="true"
-              onClick={handleMobileMenuOpen}
-              color="inherit"
-            >
-              <MoreIcon />
-            </IconButton>
-          </Box>
-        </Toolbar>
-      </AppBar>
-      {renderMobileMenu}
-      {renderMenu}
-    </Box>
+              {isLoggedIn !== null && (
+                <>
+                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
+                    {name ? name.split(" ")[0] : "Me"}
+                  </Typography> */}
+                  <Typography
+                    sx={{
+                      padding: "10px",
+                      fontWeight: "500",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => navigate("/my-profile")}
+                  >
+                    My Profile
+                  </Typography>
+                  <Typography
+                    sx={{
+                      padding: "8px",
+                      fontWeight: "500",
+                      cursor: "pointer",
+                    }}
+                    onClick={() => navigate("/my-courses")}
+                  >
+                    My Courses
+                  </Typography>
+                  <div className="login_signup" onClick={handleLogout}>
+                    <p style={{ color: "#fff" }}>Logout</p>
+                  </div>
+                </>
+              )}
+            </Popover>
+          </div>
+        </div>
+        {isOpen && (
+          <div className="search_popp">
+            <Search_Popup searchResult={searchResult} />
+          </div>
+        )}
+      </nav>
+    </>
   );
-}
+};
+
+export default NavBar;
