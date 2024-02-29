@@ -87,10 +87,12 @@ const StepperBox = ({ coupon, course, from }) => {
 
   const {
     verifyCouponResponse,
-    initiatePayment, freePurchaseCourses, emiInstallment
-  } = useContext(CoursesData);
+    initiatePayment, freePurchaseCourses, emiInstallment,
+    selectedPlan, totalAmountOfInstallment } = useContext(CoursesData);
 
 
+  console.log('selected Plan', selectedPlan)
+  console.log('selected Plan', totalAmountOfInstallment)
 
   const navigate = useNavigate()
 
@@ -120,11 +122,16 @@ const StepperBox = ({ coupon, course, from }) => {
     const dataForGenerate = {
       batchId: course?.id,
       totalAmount: amount?.toFixed(2),
+      isEmi: from !== 'emi' ? false : true,
+      noOfInstallments: from !== 'emi' ? '' : selectedPlan,
+      eachInstallmentAmount: from !== 'emi' ? '' : emiInstallment,
+      fullAmount: from !== 'emi' ? '' : totalAmountOfInstallment,
+      utm_campaign: '', utm_medium: '', utm_source: '',
       // totalAmount: 1.1,
       couponId: CouponId,
     };
 
-    // console.log('amount', amount)
+    // console.log('Data For Genn', dataForGenerate)
 
     if (amount !== 0) {
       initiatePayment(dataForGenerate);

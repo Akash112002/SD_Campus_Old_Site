@@ -10,11 +10,11 @@ import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 
-const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallback }) => {
+const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallback, }) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
   const navigate = useNavigate()
-  const { freePurchaseCourses, setEmiInstallment, emiInstallment, setSelectedPlan, selectedPlan } = useContext(CoursesData)
+  const { freePurchaseCourses, setEmiInstallment, emiInstallment, setSelectedPlan, selectedPlan, setTotalAmountOfInstallment } = useContext(CoursesData)
 
 
   const pick_plan = [
@@ -178,7 +178,10 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                           toast.error('Please select a plan first')
                         }
                         else {
-                          console.log('came here')
+                          let helper = selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? course?.data?.discount - 1000 : course?.data?.discount : 0
+
+                          console.log('helper', helper)
+                          setTotalAmountOfInstallment(helper)
                           setFrom('emi')
                           handleClickOpen();
                           setEmiInstallment(selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? (course?.data?.discount - 2000) / 2 : (course?.data?.discount / selectedPlan))

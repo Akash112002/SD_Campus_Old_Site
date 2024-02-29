@@ -68,6 +68,7 @@ export const CoursesDataContext = ({ children }) => {
   const [stickyNav, setStickyNav] = useState(true);
 
   const [emiInstallment, setEmiInstallment] = useState(0)
+  const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
 
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -1732,7 +1733,9 @@ export const CoursesDataContext = ({ children }) => {
     setEmiInstallment: setEmiInstallment,
     emiInstallment: emiInstallment,
     setSelectedPlan: setSelectedPlan,
-    selectedPlan: selectedPlan
+    selectedPlan: selectedPlan,
+    setTotalAmountOfInstallment: setTotalAmountOfInstallment,
+    totalAmountOfInstallment: totalAmountOfInstallment,
   };
 
   // const msg = 'hello'
