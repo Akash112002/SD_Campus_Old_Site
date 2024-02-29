@@ -99,6 +99,7 @@
   -o-border-radius: 5px;
   font-weight: bold;
   cursor: pointer;
+  color: #000 !important;
 }
 
 .details .name {

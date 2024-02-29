@@ -49,6 +49,7 @@ import { MdOutlinePhone } from "react-icons/md";
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import Tooltip from "@mui/material/Tooltip";
+import Course_Details from "../../pages/after_login/course_details/Course_Details";
 
 const drawerWidth = 240;
 
@@ -262,6 +263,7 @@ const MyDrawer = () => {
 
   const theme = useTheme();
   const [open, setOpen] = React.useState(true);
+  const [send, setSend] = React.useState(false);
 
   return (
     <>
@@ -489,25 +491,33 @@ const MyDrawer = () => {
         </Drawer>
         <Box component="main" sx={{ flexGrow: 1, p: 3, width: "100%" }}>
           <DrawerHeader />
-          <div className="after_login_banner">
-            <img src={banner} alt="imgBanner" />
-          </div>
+          {/* <div>
+          
+            <div className="after_login_banner">
+              <img src={banner} alt="imgBanner" />
+            </div>
 
-          <div
-            className="after_login_lower_container"
-            style={{ padding: "20px" }}
-          >
-            {" "}
-            <h1>Popular Courses</h1>
-            <AfterLoginTabs />
-          </div>
+            <div
+              className="after_login_lower_container"
+              style={{ padding: "20px" }}
+            >
+              {" "}
+              <h1>Popular Courses</h1>
+              <AfterLoginTabs />
+            </div>
 
-          <section className="top_educators">
-            <Wrapper>
-              <TopEducators />
-            </Wrapper>
-          </section>
+            <button>Courses_details</button>
+
+            <section className="top_educators">
+              <Wrapper>
+                <TopEducators />
+              </Wrapper>
+            </section>
+          </div> */}
+
+          <Course_Details />
         </Box>
+
         {renderMobileMenu}
         {renderMenu}
       </Box>
