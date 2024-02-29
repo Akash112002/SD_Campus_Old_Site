@@ -22,8 +22,10 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
     verifyCoupon,
     // setPrice,
     // course?.amount,
+    setEmiInstallment, emiInstallment,
     setVerifyCouponResponse
   } = useContext(CoursesData);
+  // const { freePurchaseCourses, setEmiInstallment, emiInstallment } = useContext(CoursesData)
   useEffect(() => {
     setCouponReset(false);
     setVerifyCouponResponse('')
@@ -49,6 +51,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
   const handleCouponInput = (e) => {
     setCouponCode(e.target.value);
   };
+  // console.log('emiInstall', emiInstallment)
   return (
     <>
       <Toaster />
@@ -150,7 +153,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                   </div>
 
                   <div className="subtotal_right">
-                    <p> &nbsp;₹  {course?.discount} </p>
+                    <p> &nbsp;₹  {from !== 'emi' ? course?.discount : emiInstallment.toFixed(1)} </p>
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
@@ -197,18 +200,8 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                 <p style={{ border: "1px solid #eeee" }}></p>
                 <span className="subtotal_lower">
                   <p>To Pay</p>
-                  <p>₹   {(verifyCouponResponse?.status
-                    ? verifyCouponResponse?.data?.couponType == "percentage"
-                      ? (
-                        course?.discount -
-                        (course?.discount *
-                          verifyCouponResponse?.data?.couponValue) /
-                        100
-                      ).toFixed(2)
-                      : course?.discount - verifyCouponResponse?.data?.couponValue
-                    : course?.discount) < 0
-                    ? 0
-                    : verifyCouponResponse?.status
+                  <p>₹
+                    {from !== 'emi' ? (verifyCouponResponse?.status
                       ? verifyCouponResponse?.data?.couponType == "percentage"
                         ? (
                           course?.discount -
@@ -217,7 +210,19 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                           100
                         ).toFixed(2)
                         : course?.discount - verifyCouponResponse?.data?.couponValue
-                      : course?.discount}</p>
+                      : course?.discount) < 0
+                      ? 0
+                      : verifyCouponResponse?.status
+                        ? verifyCouponResponse?.data?.couponType == "percentage"
+                          ? (
+                            course?.discount -
+                            (course?.discount *
+                              verifyCouponResponse?.data?.couponValue) /
+                            100
+                          ).toFixed(2)
+                          : course?.discount - verifyCouponResponse?.data?.couponValue
+                        : course?.discount : emiInstallment.toFixed(1)}
+                  </p>
                 </span>
               </div>
             </div>

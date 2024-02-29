@@ -87,8 +87,10 @@ const CourseDetails = () => {
     }
   };
   const [from, setFrom] = useState('')
-  console.log('Course Details', course)
-  console.log('Course Details', course?.data?.isEmi)
+  const [emiInstallment, setEmiInstallment] = useState(0)
+  // console.log('Course Details', course)
+  // console.log('Course Details', course?.data?.isEmi)
+  // console.log('EMI Installment', emiInstallment)
   return (
     <>
       <Navbar from="courseDetails" />
@@ -346,6 +348,7 @@ const CourseDetails = () => {
       <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
+            emiInstallment={emiInstallment}
             course={course?.data}
             payModal={location?.state?.payModal}
             setOpen={setOpen}
@@ -383,6 +386,7 @@ const CourseDetails = () => {
           <EMI_Plan id="see_emi_option" course={course}
             // course={course?.data}
             // payModal={location?.state?.payModal}
+            setEmiInstallment={setEmiInstallment}
             setFrom={setFrom}
             setOpen={setOpen}
             open={open}

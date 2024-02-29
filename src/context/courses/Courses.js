@@ -67,6 +67,8 @@ export const CoursesDataContext = ({ children }) => {
   const [searchResult, setSearchResult] = useState([]);
   const [stickyNav, setStickyNav] = useState(true);
 
+  const [emiInstallment, setEmiInstallment] = useState(0)
+
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -1614,6 +1616,8 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
+
+  // console.log(emiInstallment)
   let contextData = {
     getCourses: getCourses,
     getBatchDetailsById: getBatchDetailsById,
@@ -1722,6 +1726,8 @@ export const CoursesDataContext = ({ children }) => {
     searchResult: searchResult,
     setStickyNav: setStickyNav,
     stickyNav: stickyNav,
+    setEmiInstallment: setEmiInstallment,
+    emiInstallment: emiInstallment
   };
 
   // const msg = 'hello'

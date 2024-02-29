@@ -8,12 +8,13 @@ import { CoursesData } from "../../../context/courses/Courses";
 import { FaHandHoldingHeart } from "react-icons/fa";
 import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
+import toast, { Toaster } from "react-hot-toast";
 
 const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
   const navigate = useNavigate()
-  const { freePurchaseCourses } = useContext(CoursesData)
+  const { freePurchaseCourses, setEmiInstallment, emiInstallment } = useContext(CoursesData)
 
   const pick_plan = [
     {
@@ -47,6 +48,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
   console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
+      <Toaster />
       <div className="emi_plan_wrapper">
         <div className="emi_plan_container">
           <div className="emi_plan_header">
@@ -130,7 +132,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 <div className="product_amount">
                   <p style={{ color: "var(--textGray)" }}>Product Amount</p>
 
-                  <p>₹ {course?.data?.discount}</p>
+                  <p>₹ {selectedPlan !== '' ? course?.data?.discount : 0}</p>
                 </div>
                 {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
                 <div className="emi_discount">
@@ -148,27 +150,35 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 </div> */}
                 <div className="emi_total_amnt">
                   <p>Total Amount</p>
-                  <p>₹1499</p>
+                  <p>₹{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? course?.data?.discount - 1000 : course?.data?.discount : 0}</p>
                 </div>
                 <div className="emi_total_amnt">
                   <p>1st installment</p>
-                  <p>₹1499</p>
+                  <p>{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? ((course?.data?.discount - 2000) / 2).toFixed(0) : (course?.data?.discount / selectedPlan).toFixed(0) : 0}</p>
                 </div>
-                <button
-                  onClick={() => {
-                    if (course?.data?.amount == 0) {
-                      freePurchaseCourses(course?.data?.id);
-                      setTimeout(() => {
-                        navigate("/my-courses");
-                      }, 1500);
-                    } else {
-                      setFrom('emi')
-                      handleClickOpen('emi');
-                    }
-                    // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
-                  }}
-                  style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months-SSC Super Pack` : 'Select a plan...'}</button>
-
+                <div className="emi_button">
+                  <button
+                    onClick={() => {
+                      if (course?.data?.amount == 0) {
+                        // freePurchaseCourses(course?.data?.id);
+                        setTimeout(() => {
+                          navigate("/my-courses");
+                        }, 1500);
+                      } else {
+                        if (selectedPlan == '') {
+                          toast.error('Please select a plan first')
+                        }
+                        else {
+                          console.log('came here')
+                          setFrom('emi')
+                          handleClickOpen();
+                          setEmiInstallment(selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? (course?.data?.discount - 2000) / 2 : (course?.data?.discount / selectedPlan))
+                        }
+                      }
+                      // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                    }}
+                    style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months-SSC Super Pack` : 'Select a plan...'}</button>
+                </div>
                 <div className="payment_summary_footer_container">
                   {" "}
                   <div className="payment_summary_footer">

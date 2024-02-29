@@ -2,8 +2,10 @@ import React, { useState, useEffect } from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
-const DiscountBanner = ({ course, payModal, setOpen, open, from }) => {
+const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment }) => {
   const [isFixed, setIsFixed] = useState(false);
+
+  console.log('IN DISCOUNT ', emiInstallment)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,7 +48,7 @@ const DiscountBanner = ({ course, payModal, setOpen, open, from }) => {
 
         </div> */}
         <div className="discount_right">
-          <CheckoutPopup course={course} payModal={payModal} setOpen={setOpen} open={open} from={from} />
+          <CheckoutPopup course={course} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />
         </div>
       </div>
     </>

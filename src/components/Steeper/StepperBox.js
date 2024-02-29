@@ -87,7 +87,7 @@ const StepperBox = ({ coupon, course, from }) => {
 
   const {
     verifyCouponResponse,
-    initiatePayment, freePurchaseCourses
+    initiatePayment, freePurchaseCourses, emiInstallment
   } = useContext(CoursesData);
 
 
@@ -97,12 +97,20 @@ const StepperBox = ({ coupon, course, from }) => {
   const makePayment = () => {
 
     let amount
-    if (verifyCouponResponse?.status) {
-      amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+    if (from !== 'emi') {
 
+
+      if (verifyCouponResponse?.status) {
+        amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+      }
+      else {
+        amount = parseFloat(course?.discount)
+      }
     }
     else {
-      amount = parseFloat(course?.discount)
+      // console.log('came in setting emi', emiInstallment)
+      amount = emiInstallment
     }
 
 
@@ -115,6 +123,7 @@ const StepperBox = ({ coupon, course, from }) => {
       couponId: CouponId,
     };
 
+    // console.log('amount', amount)
 
     if (amount !== 0) {
       initiatePayment(dataForGenerate);
@@ -127,7 +136,7 @@ const StepperBox = ({ coupon, course, from }) => {
     }
 
   }
-  console.log('From', from)
+  // console.log('From', from)
   return (
     <>
       <Box sx={{ width: "100%" }}>
@@ -160,7 +169,7 @@ const StepperBox = ({ coupon, course, from }) => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} from={from} />}
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} from={from} emiInstallment={emiInstallment} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
