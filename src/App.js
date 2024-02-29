@@ -127,8 +127,8 @@ const App = () => {
           <Route path="/terms-and-conditions" element={<Terms_Conditions />} />
           <Route path="/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/return_refund_policy" element={<R_R_Policy />} />
-          <Route path="/exams" element={<Exams />} />
-          <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} />
+          {/* <Route path="/exams" element={<Exams />} />
+          <Route path="/exams/:categorySlug/:slug" element={<ExamsDetails />} /> */}
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />

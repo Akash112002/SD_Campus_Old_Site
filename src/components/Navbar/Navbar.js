@@ -138,7 +138,7 @@ const Navbar = ({ from }) => {
     },
     {
       title: "Exams",
-      path: "/exams",
+      path: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
   ];
 

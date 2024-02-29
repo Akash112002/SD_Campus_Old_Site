@@ -283,7 +283,7 @@ const CategoryPage = ({ title }) => {
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
                   <h1>Batches for {courses?.data?.batches[0]?.category?.title}</h1>
-                  <button className="disappear-btn">Explore Now</button>
+                  {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
 
                 <div className="bottom_header_lower">
