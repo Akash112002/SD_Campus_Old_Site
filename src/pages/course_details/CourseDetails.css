@@ -26,14 +26,33 @@
   padding: 0.7rem;
   border: 1px solid var(--secondaryColor);
   color: var(--secondaryColor);
-  font-weight: 500;
+  font-weight: 800;
   display: block;
-  font-size: 0.8rem;
+  font-size: 1rem;
   border-radius: 5px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
+}
+
+.details_batch_amount {
+  padding: 0.7rem;
+  border: 1px solid var(--secondaryColor);
+  color: green;
+  font-weight: 800;
+  display: block;
+  font-size: 1rem;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+}
+
+.details_batch_amount>del {
+  font-size: 0.8rem;
+  color: #333333;
 }
 
 .course_details_leftside {
@@ -51,7 +70,7 @@
   align-items: flex-start;
 }
 
-.course_details_leftside > img {
+.course_details_leftside>img {
   width: 100%;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -60,7 +79,7 @@
   -o-border-radius: 10px;
 }
 
-.course_details_leftside > h1 {
+.course_details_leftside>h1 {
   font-size: 1.8rem;
   font-weight: 600;
   margin-top: 0.8rem;
@@ -80,11 +99,11 @@
   gap: 4rem;
 }
 
-.download_course_btn > p {
+.download_course_btn>p {
   font-weight: 700;
 }
 
-.download_course_btn > button {
+.download_course_btn>button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -138,7 +157,7 @@
   border-radius: 50%;
 }
 
-.course_details_lower_right > div > button {
+.course_details_lower_right>div>button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -198,12 +217,12 @@
   align-items: center;
 }
 
-.option_box_upper > p {
+.option_box_upper>p {
   font-weight: 600;
   font-size: 1.2rem;
 }
 
-.option_box_lower > p {
+.option_box_lower>p {
   color: var(--textGray);
 }
 
@@ -239,7 +258,7 @@
 }
 
 @media (max-width: 1200px) {
-  .course_details_leftside > h1 {
+  .course_details_leftside>h1 {
     font-size: 1.6rem;
   }
 
@@ -258,6 +277,7 @@
 }
 
 @media (max-width: 768px) {
+
   .course_details_leftside,
   .course_details_rightside {
     width: 100%;
@@ -286,6 +306,7 @@
     flex-direction: column;
     gap: 2rem;
   }
+
   .course_details_lower_right {
     justify-content: center;
     margin-top: 1rem;
@@ -298,15 +319,18 @@
     flex-direction: column;
   }
 
-  .course_details_rightside > h1 {
+  .course_details_rightside>h1 {
     font-size: 1.4rem;
   }
+
   .details_batch {
     font-size: 0.7rem;
   }
+
   .course_details_lower_left p {
     font-size: 0.9rem;
   }
+
   .course_header_fix {
     flex-direction: column;
     padding: 1.5rem;

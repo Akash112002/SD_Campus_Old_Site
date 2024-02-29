@@ -24,7 +24,8 @@ import { MdOutlineCastForEducation } from "react-icons/md";
 import { MdOutlineDuo } from "react-icons/md";
 import EMI_Plan from "./emi_plan/EMI_Plan";
 // import JSXSchema from "jsx-schema";
-
+import ShareButton from "../../components/ShareButton/ShareButton";
+import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -142,6 +143,22 @@ const CourseDetails = () => {
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
 
+              <span className="details_batch">For {course?.data?.categoryDetails?.title}</span>
+              {(parseInt(course?.data?.discount) > 0 && parseInt(course?.data?.amount) > 0) ?
+
+                <span className="details_batch_amount">₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>  {((course?.data?.amount - course?.data?.discount) / course?.data?.amount * 100).toFixed(0)}% OFF</span>
+                : <span className="details_batch_amount">Free</span>}
+
+              <p className="course_details_header_para" >
+                {/* <span>
+                  <ul style={{ listStyleType: 'none' }}>
+                    <li>
+                      <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />   Live Classess
+                    </li>
+                  </ul>
+
+                </span> */}
+                {/* <span
               <span className="details_batch">
                 For {course?.data?.categoryDetails?.title}
               </span>
@@ -154,7 +171,7 @@ const CourseDetails = () => {
                   style={{ color: "red", fontWeight: "600", cursor: "pointer" }}
                 >
                   {fullContentVisible ? "See Less" : "See More"}
-                </span>
+                </span> */}
               </p>
             </div>
           </div>
@@ -162,9 +179,8 @@ const CourseDetails = () => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -203,8 +219,8 @@ const CourseDetails = () => {
                 {" "}
                 <button
                   onClick={() => {
-                    if (course?.amount == 0) {
-                      freePurchaseCourses(course?.id);
+                    if (course?.data?.amount == 0) {
+                      freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
                         navigate("/my-courses");
                       }, 1500);
@@ -225,12 +241,15 @@ const CourseDetails = () => {
                 </a>
               </div>
 
-              <div className="batch_educator_container">
-                <IoShareSocialOutline
+              {/* <div className="batch_educator_container">
+
+                <ShareButton url={window.location.href} title="Test">
+                  <IoShareSocialOutline
                   className="course_detail_icon"
                   style={{ cursor: "pointer" }}
-                />
-              </div>
+                  />
+                </ShareButton>
+              </div> */}
             </div>
           </div>
         </Wrapper>
@@ -260,8 +279,8 @@ const CourseDetails = () => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                    ? "Hindi"
-                    : "English & Hindi"}
+                      ? "Hindi"
+                      : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -270,7 +289,7 @@ const CourseDetails = () => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
