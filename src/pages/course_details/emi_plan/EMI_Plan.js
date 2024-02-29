@@ -3,6 +3,9 @@ import "./EMI_Plan.css";
 import { HiOutlineCurrencyRupee } from "react-icons/hi";
 import Switch from "@mui/material/Switch";
 import { MdOutlineLocalOffer } from "react-icons/md";
+import { FaHandHoldingHeart } from "react-icons/fa";
+import { MdOutlineSecurity } from "react-icons/md";
+import { MdOutlineCastForEducation } from "react-icons/md";
 
 const EMI_Plan = () => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
@@ -95,6 +98,20 @@ const EMI_Plan = () => {
                   </div>
                 ))}
               </div>
+              <div className="pick_plan_lower">
+                <p>
+                  Need mentor assistance?{" "}
+                  <span
+                    style={{
+                      color: "var(--secondaryColor)",
+                      fontWeight: "600px",
+                      cursor: "pointer",
+                    }}
+                  >
+                    Request Callback
+                  </span>
+                </p>
+              </div>
             </div>
 
             <div className="order_summary">
@@ -102,14 +119,17 @@ const EMI_Plan = () => {
               <p style={{ border: "1px solid #d9d9d9" }}></p>
               <div className="summary_lower">
                 <div className="product_amount">
-                  <p>Product Amount</p>
+                  <p style={{ color: "var(--textGray)" }}>Product Amount</p>
+
                   <p>₹ 1499</p>
                 </div>
+
                 <div className="emi_discount">
-                  <p>Discount</p>
-                  <p>- ₹200</p>
+                  <p style={{ color: "var(--textGray)" }}>Discount</p>
+                  <p style={{ color: " #1e7026" }}>- ₹200</p>
                 </div>
-                <div className="emi_coupon">
+
+                {/* <div className="emi_coupon">
                   <MdOutlineLocalOffer className="emi_coupon_icon" />
                   <input
                     type="text"
@@ -117,17 +137,43 @@ const EMI_Plan = () => {
                     placeholder="Have Coupon Code?"
                   />
                   <span className="coupon_input_select_button">Apply</span>
-                </div>
+                </div> */}
                 <div className="emi_total_amnt">
                   <p>Total Amount</p>
                   <p>₹1499</p>
                 </div>
-                <button>Buy 6 Months-SSC Super Pack</button>
 
-                <div className="payment_summary_footer">
-                  <div></div>
-                  <div></div>
-                  <div></div>
+                <div className="emi_button">
+                  {" "}
+                  <button>Buy 6 Months-SSC Super Pack</button>
+                </div>
+
+                <div className="payment_summary_footer_container">
+                  {" "}
+                  <div className="payment_summary_footer">
+                    <div
+                      style={{
+                        borderRight: "1px solid #dfdfdf",
+                        paddingRight: "10px",
+                      }}
+                    >
+                      <FaHandHoldingHeart className="summary_footer_icon" />
+                      <p>Trusted by 50K+ Students</p>
+                    </div>
+                    <div
+                      style={{
+                        borderRight: "1px solid #dfdfdf",
+                        paddingRight: "10px",
+                      }}
+                    >
+                      <MdOutlineSecurity className="summary_footer_icon" />
+                      <p>Secure Payments</p>
+                    </div>
+                    <div>
+                      <MdOutlineCastForEducation className="summary_footer_icon" />
+                      <p>Affordable Educations</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
