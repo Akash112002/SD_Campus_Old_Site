@@ -86,6 +86,15 @@ const CourseDetails = () => {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+
+  const handleClickScrollForCallback = () => {
+    const element = document.getElementById('course_desc');
+    if (element) {
+
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
   const [from, setFrom] = useState('')
   const [emiInstallment, setEmiInstallment] = useState(0)
   // console.log('Course Details', course)
@@ -358,7 +367,7 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      <div className="course_description">
+      <div className="course_description" id='course_desc'>
         <Wrapper>
           <CoursesDescription course={course?.data} />
         </Wrapper>
@@ -386,6 +395,7 @@ const CourseDetails = () => {
           <EMI_Plan id="see_emi_option" course={course}
             // course={course?.data}
             // payModal={location?.state?.payModal}
+            handleClickScrollForCallback={handleClickScrollForCallback}
             setEmiInstallment={setEmiInstallment}
             setFrom={setFrom}
             setOpen={setOpen}

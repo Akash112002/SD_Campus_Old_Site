@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./EMI_Plan.css";
 import { HiOutlineCurrencyRupee } from "react-icons/hi";
 import Switch from "@mui/material/Switch";
@@ -10,11 +10,12 @@ import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 
-const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
+const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallback }) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
   const navigate = useNavigate()
   const { freePurchaseCourses, setEmiInstallment, emiInstallment } = useContext(CoursesData)
+
 
   const pick_plan = [
     {
@@ -43,9 +44,14 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
     },
   ];
 
+  // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   const [selectedPlan, setSelectedPlan] = useState('');
-
-  console.log('Course Emi', course?.data?.emiOptions)
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  // useEffect(() => {
+  // setSelectedPlan(course?.data?.emiOptions[0])
+  // setEmiInstallment(selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? (course?.data?.discount - 2000) / 2 : (course?.data?.discount / selectedPlan))
+  // }, [])
+  // console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
       <Toaster />
@@ -57,7 +63,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
               <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
               Preparation
             </h1>
-            <div className="check_emi_plan">
+            {/* <div className="check_emi_plan">
               <div className="check_emi_left">
                 <HiOutlineCurrencyRupee className="emiplan_icon" />
                 <p>EMI Available</p>
@@ -66,7 +72,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 <p>View EMi Plans</p>
                 <Switch {...label} />
               </div>
-            </div>
+            </div> */}
           </div>
 
           <div className="emi_plan_lower">
@@ -76,7 +82,10 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
               <div className="pick_plan_container">
                 {" "}
                 {course?.data?.emiOptions?.map((item, index) => (
-                  <div className="pick_plan_box" style={{ border: selectedPlan == item ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedPlan == item ? '#E2FFEC' : '' }} key={index} onClick={() => setSelectedPlan(item)}>
+                  <div className="pick_plan_box" style={{ border: selectedIndex == index ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedIndex == index ? '#E2FFEC' : '' }} key={index} onClick={() => {
+                    setSelectedIndex(index)
+                    setSelectedPlan(item)
+                  }}>
                     <div
                       style={{
                         display: "flex",
@@ -113,6 +122,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 <p>
                   Need mentor assistance?{" "}
                   <span
+                    onClick={handleClickScrollForCallback}
                     style={{
                       color: "var(--secondaryColor)",
                       fontWeight: "600px",
@@ -137,7 +147,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
                 <div className="emi_discount">
                   <p style={{ color: "var(--textGray)" }}>Discount</p>
-                  <p style={{ color: " #1e7026" }}> {selectedPlan == 1 ? '-₹2000' : selectedPlan == 2 ? "-₹1000" : 0}</p>
+                  <p style={{ color: " green", fontWeight: '600' }}> {selectedPlan == 1 ? '-₹2000' : selectedPlan == 2 ? "-₹1000" : 0}</p>
                 </div>
                 {/* <div className="emi_coupon">
                   <MdOutlineLocalOffer className="emi_coupon_icon" />
@@ -154,7 +164,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                 </div>
                 <div className="emi_total_amnt">
                   <p>1st installment</p>
-                  <p>{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? ((course?.data?.discount - 2000) / 2).toFixed(0) : (course?.data?.discount / selectedPlan).toFixed(0) : 0}</p>
+                  <p>₹{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? ((course?.data?.discount - 2000) / 2).toFixed(0) : (course?.data?.discount / selectedPlan).toFixed(0) : 0}</p>
                 </div>
                 <div className="emi_button">
                   <button
@@ -177,7 +187,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
                       }
                       // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
                     }}
-                    style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months-SSC Super Pack` : 'Select a plan...'}</button>
+                    style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months ${course?.data?.batchName}` : 'Select a plan...'}</button>
                 </div>
                 <div className="payment_summary_footer_container">
                   {" "}

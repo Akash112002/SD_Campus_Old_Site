@@ -88,6 +88,12 @@
 .pick_plan {
   border: 1px solid #d9d9d9;
   width: 600px;
+  height: 100%;
+  display: flex;
+
+  align-items: center;
+  justify-content: space-between;
+  flex-direction: column;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -174,7 +180,7 @@
   border-bottom: 1px solid #dfdfdf;
   padding-bottom: 10px;
   font-weight: 500;
-  padding: 1.4rem;
+  padding: 0.7rem 1.4rem;
 }
 
 .discount_text {
