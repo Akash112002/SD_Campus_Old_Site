@@ -389,7 +389,7 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      <div className="emi_plan_section" id="emi" >
+      {course?.data?.isEmi && <div className="emi_plan_section" id="emi" >
         <Wrapper>
 
           <EMI_Plan id="see_emi_option" course={course}
@@ -404,7 +404,7 @@ const CourseDetails = () => {
 
           />
         </Wrapper>
-      </div>
+      </div>}
 
       <div className="free_live_classess">
         <Wrapper>

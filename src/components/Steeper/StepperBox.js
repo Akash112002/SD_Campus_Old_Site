@@ -119,8 +119,8 @@ const StepperBox = ({ coupon, course, from }) => {
 
     const dataForGenerate = {
       batchId: course?.id,
-      // totalAmount: amount?.toFixed(2),
-      totalAmount: 1.1,
+      totalAmount: amount?.toFixed(2),
+      // totalAmount: 1.1,
       couponId: CouponId,
     };
 

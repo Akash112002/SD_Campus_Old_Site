@@ -14,7 +14,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
   const navigate = useNavigate()
-  const { freePurchaseCourses, setEmiInstallment, emiInstallment } = useContext(CoursesData)
+  const { freePurchaseCourses, setEmiInstallment, emiInstallment, setSelectedPlan, selectedPlan } = useContext(CoursesData)
 
 
   const pick_plan = [
@@ -45,12 +45,11 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
   ];
 
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
-  const [selectedPlan, setSelectedPlan] = useState('');
+  // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  // useEffect(() => {
-  // setSelectedPlan(course?.data?.emiOptions[0])
-  // setEmiInstallment(selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? (course?.data?.discount - 2000) / 2 : (course?.data?.discount / selectedPlan))
-  // }, [])
+  useEffect(() => {
+
+  }, [])
   // console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
@@ -82,7 +81,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
               <div className="pick_plan_container">
                 {" "}
                 {course?.data?.emiOptions?.map((item, index) => (
-                  <div className="pick_plan_box" style={{ border: selectedIndex == index ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedIndex == index ? '#E2FFEC' : '' }} key={index} onClick={() => {
+                  <div className="pick_plan_box" style={{ border: selectedPlan == item ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedPlan == item ? '#E2FFEC' : '' }} key={index} onClick={() => {
                     setSelectedIndex(index)
                     setSelectedPlan(item)
                   }}>

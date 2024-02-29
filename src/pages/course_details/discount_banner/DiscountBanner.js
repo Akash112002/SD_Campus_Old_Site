@@ -5,7 +5,7 @@ import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment }) => {
   const [isFixed, setIsFixed] = useState(false);
 
-  console.log('IN DISCOUNT ', emiInstallment)
+  // console.log('IN DISCOUNT ', emiInstallment)
 
   useEffect(() => {
     const handleScroll = () => {

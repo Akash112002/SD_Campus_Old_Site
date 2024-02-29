@@ -112,6 +112,8 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+  const [selectedPlan, setSelectedPlan] = useState('')
   const getBatchDetailsById = async (slug) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -129,6 +131,7 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           setCourse(res?.data);
+          setSelectedPlan(res?.data?.data?.emiOptions[0])
         } else {
           navigate("/404");
         }
@@ -1727,7 +1730,9 @@ export const CoursesDataContext = ({ children }) => {
     setStickyNav: setStickyNav,
     stickyNav: stickyNav,
     setEmiInstallment: setEmiInstallment,
-    emiInstallment: emiInstallment
+    emiInstallment: emiInstallment,
+    setSelectedPlan: setSelectedPlan,
+    selectedPlan: selectedPlan
   };
 
   // const msg = 'hello'
