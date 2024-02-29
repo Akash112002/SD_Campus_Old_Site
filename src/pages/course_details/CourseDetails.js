@@ -71,13 +71,24 @@ const CourseDetails = () => {
   const navigate = useNavigate();
   const payModal = location?.state?.payModal;
   const [open, setOpen] = useState(payModal ? payModal : false);
-  const handleClickOpen = () => {
+  const handleClickOpen = (from) => {
     if (localStorage.getItem("isLoggedIn")) {
       setOpen(true);
     } else navigate(`/login?ref=${window.location.href}`);
   };
 
-  const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
+  // const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
+
+  const handleClickScroll = () => {
+    const element = document.getElementById('emi');
+    if (element) {
+
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+  const [from, setFrom] = useState('')
+  console.log('Course Details', course)
+  console.log('Course Details', course?.data?.isEmi)
   return (
     <>
       <Navbar from="courseDetails" />
@@ -219,12 +230,14 @@ const CourseDetails = () => {
                 {" "}
                 <button
                   onClick={() => {
+
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
                         navigate("/my-courses");
                       }, 1500);
                     } else {
+                      setFrom('')
                       handleClickOpen();
                     }
                     // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
@@ -233,12 +246,12 @@ const CourseDetails = () => {
                   {" "}
                   Enroll Now
                 </button>
-                <a href="#see_emi_option">
+                {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                   {" "}
                   <p className="see_emi_option" id="see_emi_option">
                     See EMI Options
                   </p>
-                </a>
+                </span>}
               </div>
 
               {/* <div className="batch_educator_container">
@@ -252,8 +265,8 @@ const CourseDetails = () => {
               </div> */}
             </div>
           </div>
-        </Wrapper>
-      </div>
+        </Wrapper >
+      </div >
 
       <div className="course_details_option_wrapper">
         <Wrapper>
@@ -337,6 +350,7 @@ const CourseDetails = () => {
             payModal={location?.state?.payModal}
             setOpen={setOpen}
             open={open}
+            from={from}
           />
         </Wrapper>
       </div>
@@ -363,9 +377,18 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      <div className="emi_plan_section">
+      <div className="emi_plan_section" id="emi" >
         <Wrapper>
-          <EMI_Plan id="see_emi_option" />
+
+          <EMI_Plan id="see_emi_option" course={course}
+            // course={course?.data}
+            // payModal={location?.state?.payModal}
+            setFrom={setFrom}
+            setOpen={setOpen}
+            open={open}
+            handleClickOpen={handleClickOpen}
+
+          />
         </Wrapper>
       </div>
 

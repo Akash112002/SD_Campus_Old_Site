@@ -13,7 +13,7 @@ import { useNavigate } from "react-router-dom";
 
 const steps = ["Apply Offers", "Payments"];
 
-const StepperBox = ({ coupon, course }) => {
+const StepperBox = ({ coupon, course, from }) => {
 
 
   const [activeStep, setActiveStep] = React.useState(0);
@@ -127,6 +127,7 @@ const StepperBox = ({ coupon, course }) => {
     }
 
   }
+  console.log('From', from)
   return (
     <>
       <Box sx={{ width: "100%" }}>
@@ -159,7 +160,7 @@ const StepperBox = ({ coupon, course }) => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} />}
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} from={from} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>

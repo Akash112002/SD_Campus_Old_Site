@@ -1,11 +1,16 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import "./EMI_Plan.css";
 import { HiOutlineCurrencyRupee } from "react-icons/hi";
 import Switch from "@mui/material/Switch";
 import { MdOutlineLocalOffer } from "react-icons/md";
+import { useNavigate } from "react-router";
+import { CoursesData } from "../../../context/courses/Courses";
 
-const EMI_Plan = () => {
+const EMI_Plan = ({ course, handleClickOpen, setFrom }) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
+
+  const navigate = useNavigate()
+  const { freePurchaseCourses } = useContext(CoursesData)
 
   const pick_plan = [
     {
@@ -33,6 +38,10 @@ const EMI_Plan = () => {
       discountedPrice: "16000",
     },
   ];
+
+  const [selectedPlan, setSelectedPlan] = useState('');
+
+  console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
       <div className="emi_plan_wrapper">
@@ -61,8 +70,8 @@ const EMI_Plan = () => {
               <p style={{ border: "1px solid #d9d9d9" }}></p>
               <div className="pick_plan_container">
                 {" "}
-                {pick_plan.map((item, index) => (
-                  <div className="pick_plan_box" key={index}>
+                {course?.data?.emiOptions?.map((item, index) => (
+                  <div className="pick_plan_box" style={{ border: selectedPlan == item ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedPlan == item ? '#E2FFEC' : '' }} key={index} onClick={() => setSelectedPlan(item)}>
                     <div
                       style={{
                         display: "flex",
@@ -72,9 +81,9 @@ const EMI_Plan = () => {
                       }}
                     >
                       {" "}
-                      <h3>{item.title}</h3>
+                      <h3>{item}{" "}Months - {course?.data?.batchName}</h3>
                       <del>
-                        <p className="emi_real_price">₹{item.realPrice}</p>
+                        <p className="emi_real_price">₹{course?.data?.discount}</p>
                       </del>
                     </div>
                     <div
@@ -86,10 +95,10 @@ const EMI_Plan = () => {
                       }}
                     >
                       {" "}
-                      <p className="discount_text">{item.discountText}</p>
+                      <p className="discount_text">Price Drop  {course?.data?.discount} {(item == 1 || item == 2) ? `+ Extra Discount of ${item == 1 ? 2000 : 1000}` : ''} </p>
                       <p className="emi_dis_price" style={{ color: "#000" }}>
                         {" "}
-                        ₹{item.discountedPrice}
+                        ₹{item == 1 ? course?.data?.discount - 2000 : item == 2 ? course?.data?.discount - 1000 : course?.data?.discount}
                       </p>
                     </div>
                   </div>
@@ -103,13 +112,18 @@ const EMI_Plan = () => {
               <div className="summary_lower">
                 <div className="product_amount">
                   <p>Product Amount</p>
-                  <p>₹ 1499</p>
+                  <p>₹ {course?.data?.discount}</p>
                 </div>
+                {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
                 <div className="emi_discount">
-                  <p>Discount</p>
-                  <p>- ₹200</p>
+                  < p > Discount</p>
+                  <p> {selectedPlan == 1 ? '-₹2000' : selectedPlan == 2 ? "-₹1000" : 0}</p>
                 </div>
-                <div className="emi_coupon">
+
+                {/* ) : '' */}
+
+                {/* : ''} */}
+                {/* <div className="emi_coupon">
                   <MdOutlineLocalOffer className="emi_coupon_icon" />
                   <input
                     type="text"
@@ -117,12 +131,29 @@ const EMI_Plan = () => {
                     placeholder="Have Coupon Code?"
                   />
                   <span className="coupon_input_select_button">Apply</span>
-                </div>
+                </div> */}
                 <div className="emi_total_amnt">
                   <p>Total Amount</p>
                   <p>₹1499</p>
                 </div>
-                <button>Buy 6 Months-SSC Super Pack</button>
+                <div className="emi_total_amnt">
+                  <p>1st installment</p>
+                  <p>₹1499</p>
+                </div>
+                <button
+                  onClick={() => {
+                    if (course?.data?.amount == 0) {
+                      freePurchaseCourses(course?.data?.id);
+                      setTimeout(() => {
+                        navigate("/my-courses");
+                      }, 1500);
+                    } else {
+                      setFrom('emi')
+                      handleClickOpen('emi');
+                    }
+                    // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                  }}
+                  style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months-SSC Super Pack` : 'Select a plan...'}</button>
 
                 <div className="payment_summary_footer">
                   <div></div>
@@ -132,8 +163,8 @@ const EMI_Plan = () => {
               </div>
             </div>
           </div>
-        </div>
-      </div>
+        </div >
+      </div >
     </>
   );
 };

@@ -6,7 +6,7 @@ import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
 // import { padding } from "@mui/system";
 
-const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
+const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }) => {
 
 
   const [couponReset, setCouponReset] = useState(true);
@@ -154,9 +154,9 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
-                <p style={{ border: "1px solid #eeee" }}></p>
+                {from !== 'emi' && < p style={{ border: "1px solid #eeee" }}></p>}
                 {/* <span className="subtotal_lower"> */}
-                <div className="coupon_applied">
+                {from !== 'emi' && <div className="coupon_applied">
                   <LocalOfferIcon
                     fontSize="small"
                     sx={{ color: "#b042f5" }}
@@ -173,7 +173,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course }) => {
                   >
                     Apply
                   </span>
-                </div>
+                </div>}
                 {verifyCouponResponse?.status && couponReset && (
                   <div className="price_lower" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', marginBottom: '5px', fontSize: '12px', paddingLeft: '5px', paddingRight: '5px' }}>
                     <p>

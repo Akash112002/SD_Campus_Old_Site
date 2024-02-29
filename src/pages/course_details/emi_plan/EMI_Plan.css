@@ -13,7 +13,7 @@
   gap: 1.5rem;
 }
 
-.emi_plan_header > h1 {
+.emi_plan_header>h1 {
   font-size: 1.8rem;
 }
 
@@ -36,7 +36,7 @@
   font-size: 1.3rem;
 }
 
-.pick_plan > h2 {
+.pick_plan>h2 {
   padding: 1.4rem;
   font-size: 1.4rem;
 }
@@ -74,6 +74,7 @@
 .check_emi_left {
   color: #1e7026;
 }
+
 .emi_plan_lower {
   width: 100%;
   display: grid;
@@ -104,7 +105,7 @@
   -o-border-radius: 10px;
 }
 
-.order_summary > h2 {
+.order_summary>h2 {
   padding: 1.4rem;
 }
 
@@ -146,7 +147,7 @@
   gap: 1.5rem;
 }
 
-.summary_lower > button {
+.summary_lower>button {
   background: var(--secondaryColor);
   color: #fff;
   width: 100%;
@@ -170,8 +171,10 @@
 }
 
 .discount_text {
-  font-size: 14px;
+  font-size: 10px;
   color: #1e7026;
+  font-weight: 600;
+  /* color  */
 }
 
 .emi_real_price {
@@ -214,7 +217,7 @@
 }
 
 @media (max-width: 500px) {
-  .emi_plan_header > h1 {
+  .emi_plan_header>h1 {
     font-size: 1.4rem;
     text-align: center;
   }
@@ -228,7 +231,7 @@
     width: 100%;
   }
 
-  .pick_plan > h2 {
+  .pick_plan>h2 {
     font-size: 1.2rem;
   }
 
