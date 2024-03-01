@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import Button from '@mui/joy/Button';
 import Modal from '@mui/joy/Modal';
 import ModalClose from '@mui/joy/ModalClose';
@@ -6,6 +6,7 @@ import Typography from '@mui/joy/Typography';
 import Sheet from '@mui/joy/Sheet';
 import cta1Image from "../../../assets/cta/uttam_batch_class_6th.png";
 import cta2Image from "../../../assets/cta/ujjwal_batch_class_9th.png";
+import { CoursesData } from '../../../context/courses/Courses';
 
 const ctas = [
     { image: cta1Image, url: 'https://www.sdcampus.com/jnv-school/jnv-class-6th-one-year-program' },
@@ -17,8 +18,10 @@ const STORAGE_KEY = 'modalsShown';
 export default function UseModal() {
     const [open, setOpen] = useState(false);
     const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
+    const { ctaBanner  } = useContext(CoursesData);
 
     useEffect(() => {
+        
         const modalsShown = localStorage.getItem(STORAGE_KEY);
         const timer = setTimeout(() => {
             if (!modalsShown) {
@@ -43,7 +46,8 @@ export default function UseModal() {
     const handleClose = () => {
         setOpen(false);
         setTimeout(() => {
-            if (currentCtaIndex < ctas.length - 1) {
+            // if (currentCtaIndex < ctas.length - 1) {
+            if (currentCtaIndex < ctaBanner.length - 1) {
                 setCurrentCtaIndex(currentCtaIndex + 1);
                 setOpen(true);
             }
@@ -76,8 +80,11 @@ export default function UseModal() {
                     <Typography id="modal-desc" textColor="text.tertiary">
                         <div id="transition-modal-description" className="modal-description">
                             {/* Display the current CTA */}
-                            <a href={ctas[currentCtaIndex].url} rel="noopener noreferrer">
+                            {/* <a href={ctas[currentCtaIndex].url} rel="noopener noreferrer">
                                 <img src={ctas[currentCtaIndex].image} style={{ width: '100%', display: 'block' }} alt={`CTA ${currentCtaIndex + 1}`} />
+                            </a> */}
+                            <a href={ctaBanner[currentCtaIndex]?.url} rel="noopener noreferrer">
+                                <img src={ctaBanner[currentCtaIndex]?.image} style={{ width: '100%', display: 'block' }} alt={`CTA ${currentCtaIndex + 1}`} />
                             </a>
                         </div>
                     </Typography>

@@ -77,7 +77,9 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
           <div className="emi_plan_lower">
             <div className="pick_plan">
               <h2>Please pick your plan</h2>
-              <p style={{ border: "1px solid #d9d9d9" }}></p>
+              <p style={{ border: "1px solid #dfdfdf"  , width: '100%'}}></p>
+              
+               
               <div className="pick_plan_container">
                 {" "}
                 {course?.data?.emiOptions?.map((item, index) => (
