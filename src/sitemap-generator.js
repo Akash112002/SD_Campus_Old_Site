@@ -831,8 +831,8 @@ async function generateSitemap(batch, category, exams) {
             "/:slug": courseCatMap,
             "/:categorySlug/:batchSlug": courseMap,
             "/:slug/view-all": courseCatMap,
-            "/exams/:categorySlug": examsCatMap,
-            "/exams/:categorySlug/:slug": examsCatPostMap
+            // "/exams/:categorySlug": examsCatMap,
+            // "/exams/:categorySlug/:slug": examsCatPostMap
         };
 
         const sitemap = new Sitemap(router);

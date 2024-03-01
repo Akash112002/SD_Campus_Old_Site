@@ -3,9 +3,9 @@
   margin-bottom: 1rem;
 }
 
-.category_upper_part {
+.category_upper_part>.contentWrapper {
   display: flex;
-  /* justify-content: space-between; */
+  justify-content: space-between;
   align-items: center;
   margin-top: 1rem;
   margin-bottom: 1rem;
@@ -19,7 +19,6 @@
 .search_sort {
   /* position: absolute; */
 }
-
 
 /* .search_sort>select {
   padding: 8px 15px;
@@ -38,6 +37,11 @@
   display: flex;
   justify-content: space-between;
 }
+
+/* .category_educators {
+  background: #f2ecff;
+  margin-top: 2rem;
+} */
 
 .category_upper>h2 {
   font-weight: 600;
@@ -94,7 +98,7 @@
   margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 1.4rem;
+  gap: 2rem;
   margin-bottom: 2rem;
 }
 
@@ -108,7 +112,7 @@
   -o-border-radius: 10px;
   cursor: pointer;
   position: relative;
-  width: 300px;
+  width: 280px;
 }
 
 .yt_box>img {
@@ -140,7 +144,6 @@
   left: 40%;
 }
 
-
 .frame_cont_category_page {
   width: 270px;
   border-radius: 10px;
@@ -153,6 +156,51 @@
 
 .book_counselling_category {
   margin-bottom: 2rem;
+}
+
+.bottom_header_wrapper {
+  background: #f2ecff;
+  padding: 2rem 0rem;
+}
+
+.bottom_header_container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.bottom_header_upper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bottom_header_upper>h1 {
+  font-size: 1.8rem;
+  width: 75%;
+}
+
+.bottom_header_upper>button {
+  padding: 10px 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #fff;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  border: 1px solid var(--primaryColor);
+  background: var(--secondaryColor);
+  cursor: pointer;
+}
+
+.disappear-btn-2 {
+  display: none;
+}
+
+.option_box_upper {
+  color: #000;
 }
 
 @media (max-width: 768px) {
@@ -173,10 +221,33 @@
     align-items: center;
     justify-content: center;
   }
+
+  .bottom_header_upper>h1 {
+    font-size: 1.8rem;
+    width: 50%;
+  }
 }
 
 @media (max-width: 500px) {
   .top_educators_yt_upper>h1 {
     font-size: 1.2rem;
+  }
+
+  .disappear-btn {
+    display: none;
+  }
+
+  .disappear-btn-2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    margin-top: 2rem;
+  }
+
+  .bottom_header_upper>h1 {
+    font-size: 1.4rem;
+    width: 100%;
+    text-align: center;
   }
 }

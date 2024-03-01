@@ -13,13 +13,19 @@ import SimilarCourses from "./similar_courses/SimilarCourses";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
-import { useLocation, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
 import { Helmet } from "react-helmet-async";
-import { HeadProvider, Title, Link, Meta } from 'react-head';
-
+import { HeadProvider, Title, Link, Meta } from "react-head";
+import { FaRegCalendarAlt } from "react-icons/fa";
+import { MdOutlineAssignmentInd } from "react-icons/md";
+import { IoShareSocialOutline } from "react-icons/io5";
+import { MdOutlineCastForEducation } from "react-icons/md";
+import { MdOutlineDuo } from "react-icons/md";
+import EMI_Plan from "./emi_plan/EMI_Plan";
 // import JSXSchema from "jsx-schema";
-
+import ShareButton from "../../components/ShareButton/ShareButton";
+import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -27,22 +33,76 @@ const CourseDetails = () => {
     setFullContentVisible(!fullContentVisible);
   };
 
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } =
-    useContext(CoursesData);
+  const [isFixed, setIsFixed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const threshold = 400;
+
+      setIsFixed(scrollPosition > threshold);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const {
+    getBatchDetailsById,
+    course,
+    getLecturesByBatchId,
+    lectures,
+    setStickyNav,
+    freePurchaseCourses,
+  } = useContext(CoursesData);
   const { Id, batchSlug } = useParams();
   //console.log(batchSlug)
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
     getLecturesByBatchId(batchSlug);
+    setStickyNav(false);
   }, []);
 
   // console.log(location)
+  const navigate = useNavigate();
+  const payModal = location?.state?.payModal;
+  const [open, setOpen] = useState(payModal ? payModal : false);
+  const handleClickOpen = (from) => {
+    if (localStorage.getItem("isLoggedIn")) {
+      setOpen(true);
+    } else navigate(`/login?ref=${window.location.href}`);
+  };
 
-  const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
+  // const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
+
+  const handleClickScroll = () => {
+    const element = document.getElementById('emi');
+    if (element) {
+
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+
+  const handleClickScrollForCallback = () => {
+    const element = document.getElementById('course_desc');
+    if (element) {
+
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+  const [from, setFrom] = useState('')
+  const [emiInstallment, setEmiInstallment] = useState(0)
+  // console.log('Course Details', course)
+  // console.log('Course Details', course?.data?.isEmi)
+  // console.log('EMI Installment', emiInstallment)
   return (
     <>
-      <Navbar />
+      <Navbar from="courseDetails" />
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -51,7 +111,10 @@ const CourseDetails = () => {
         <Title>{course?.data?.batchName}</Title>
         <Meta name="description" content={course?.data?.batchName} />
         <Meta name="keywords" content={course?.data?.batchName} />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
@@ -69,32 +132,58 @@ const CourseDetails = () => {
       </HeadProvider>
       <Helmet>
         <script type="application/ld+json">
-          {
-            JSON.stringify({
-              "@context": "http://schema.org/",
-              "@type": "Course",
-              "name": `${course?.data?.batchName}`,
-              "image": course?.data?.banner,
-              "description": course?.data?.description,
-              "url": location.href,
-              "offers": {
-                "@type": "Offer",
-                "priceCurrency": `INR`,
-                "price": course?.data?.discount,
-                "availability": `In Stock`,
-                "seller": {
-                  "@type": "Organization",
-                  "name": "SD Campus"
-                }
-              }
-            })}
+          {JSON.stringify({
+            "@context": "http://schema.org/",
+            "@type": "Course",
+            name: `${course?.data?.batchName}`,
+            image: course?.data?.banner,
+            description: course?.data?.description,
+            url: location.href,
+            offers: {
+              "@type": "Offer",
+              priceCurrency: `INR`,
+              price: course?.data?.discount,
+              availability: `In Stock`,
+              seller: {
+                "@type": "Organization",
+                name: "SD Campus",
+              },
+            },
+          })}
         </script>
       </Helmet>
       <div className="course_details_wrapper">
         <Wrapper>
-          <div className="course_details_header">
+          <div className="course_details_upper_header">
             <div className="course_details_leftside">
+              <img
+                src={course?.data?.banner}
+                alt="detailbanner"
+                style={{ objectFit: "cover", width: "100%" }}
+              />
+            </div>
+            <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
+
+              <span className="details_batch">For {course?.data?.categoryDetails?.title}</span>
+              {(parseInt(course?.data?.discount) > 0 && parseInt(course?.data?.amount) > 0) ?
+
+                <span className="details_batch_amount">₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>  {((course?.data?.amount - course?.data?.discount) / course?.data?.amount * 100).toFixed(0)}% OFF</span>
+                : <span className="details_batch_amount">Free</span>}
+
+              <p className="course_details_header_para" >
+                {/* <span>
+                  <ul style={{ listStyleType: 'none' }}>
+                    <li>
+                      <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />   Live Classess
+                    </li>
+                  </ul>
+
+                </span> */}
+                {/* <span
+              <span className="details_batch">
+                For {course?.data?.categoryDetails?.title}
+              </span>
               <p className="course_details_header_para">
                 {fullContentVisible
                   ? `${strippedString?.slice(0, 800)}`
@@ -104,52 +193,238 @@ const CourseDetails = () => {
                   style={{ color: "red", fontWeight: "600", cursor: "pointer" }}
                 >
                   {fullContentVisible ? "See Less" : "See More"}
-                </span>
+                </span> */}
               </p>
+            </div>
+          </div>
 
-              <div className="download_course_btn">
-                {/* <p>Course Planner</p> */}
-                {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (<button >
-                  <a style={{ display: "contents" }} href={course?.data?.planner?.fileLoc}> <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
-                    Download Course Planner </a>
-                </button>) : (<button
-                  onClick={
-                    () =>
-                      window.open(`https://wa.me/7428394519?text=${course?.data?.batchName}`)
-                  }
+          <p style={{ border: "1px solid white" }}></p>
+
+          <div
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
+          >
+            <div className="course_details_lower_left">
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <FaRegCalendarAlt className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
                 >
-                  <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
-                  Contact to Support
-                </button>)}
+                  <p style={{ color: "var(--textGray)" }}>Batch Starts On</p>
+                  <p>{course?.data?.startingDate}</p>
+                </div>
+              </div>
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <MdOutlineAssignmentInd className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
+                >
+                  <p style={{ color: "var(--textGray)" }}>Educators</p>
+                  <p>{course?.data?.teachers[0]?.name}</p>
+                </div>
+              </div>
+              {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
+                {" "}
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <MdOutlineAssignmentInd className="course_detail_icon" />
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "5px",
+                    }}
+                  >
+                    <p style={{ color: "var(--textGray)" }}>EMI option available</p>
+                    <p className="btn_emi_view_details" id="see_emi_option">View details</p>
+                  </div>
+                </div>
 
+              </span>} */}
+
+            </div>
+            <div className="course_details_lower_right">
+              <div>
+                {" "}
+                <button
+                  onClick={() => {
+
+                    if (course?.data?.amount == 0) {
+                      freePurchaseCourses(course?.data?.id);
+                      setTimeout(() => {
+                        navigate("/my-courses");
+                      }, 1500);
+                    } else {
+                      setFrom('')
+                      handleClickOpen();
+                    }
+                    // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                  }}
+                >
+                  {" "}
+                  Enroll Now
+                </button>
+                {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
+                  {" "}
+                  <p className="see_emi_option" id="see_emi_option">
+                    View EMI Options
+                  </p>
+                </span>}
+              </div>
+
+              {/* <div className="batch_educator_container">
+
+                <ShareButton url={window.location.href} title="Test">
+                  <IoShareSocialOutline
+                  className="course_detail_icon"
+                  style={{ cursor: "pointer" }}
+                  />
+                </ShareButton>
+              </div> */}
+            </div>
+          </div>
+        </Wrapper >
+      </div >
+
+      <div className="course_details_option_wrapper">
+        <Wrapper>
+          <div className="course_details_option_container">
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>Live Classes</p>
+                <MdOutlineCastForEducation className="option_box_icon" />
+              </div>
+              <div className="option_box_lower">
+                <p>
+                  Watch free online coaching classes by our best educators.{" "}
+                </p>
               </div>
             </div>
-            <div className="course_details_rightside">
-              <img
-                src={course?.data?.banner}
-                alt="detailbanner"
-                style={{ objectFit: "cover", width: "100%" }}
-              />
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>Language</p>
+                <MdOutlineDuo className="option_box_icon" />
+              </div>
+              <div className="option_box_lower">
+                <p>
+                  {course?.data?.language === "en"
+                    ? "English"
+                    : course?.data?.language === "hi"
+                      ? "Hindi"
+                      : "English & Hindi"}
+                </p>
+              </div>
+            </div>
+            <div className="option_box">
+              <div className="option_box_upper">
+                <p>Planner</p>
+                <div className="download_course_btn">
+                  {localStorage.getItem("isLoggedIn") &&
+                    course?.data?.planner?.fileLoc != "" ? (
+                    <button>
+                      <a
+                        // style={{ display: "contents" }}
+                        href={course?.data?.planner?.fileLoc}
+                      >
+                        {" "}
+                        <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
+                        Download Course Planner{" "}
+                      </a>
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() =>
+                        window.open(
+                          `https://wa.me/7428394519?text=${course?.data?.batchName}`
+                        )
+                      }
+                    >
+                      <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
+                      Contact to Support
+                    </button>
+                  )}
+                </div>
+                {/* <div className="download_course_btn">
+                  <button>
+                    <AiOutlineCloudDownload style={{ fontSize: "17px" }} />
+                    Download Course Planner{" "}
+                  </button>
+                </div> */}
+              </div>
+              <div className="option_box_lower">
+                <p>
+                  All the learning material you get when you join this batch
+                </p>
+              </div>
             </div>
           </div>
         </Wrapper>
       </div>
+
       <div className="discount_banner">
         <Wrapper>
-          <DiscountBanner course={course?.data} payModal={location?.state?.payModal} />
+          <DiscountBanner
+            emiInstallment={emiInstallment}
+            course={course?.data}
+            payModal={location?.state?.payModal}
+            setOpen={setOpen}
+            open={open}
+            from={from}
+          />
         </Wrapper>
       </div>
 
-      <div className="course_description">
+      <div className="course_description" id='course_desc'>
         <Wrapper>
           <CoursesDescription course={course?.data} />
         </Wrapper>
       </div>
-      {localStorage.getItem("isLoggedIn") ? (<div className="free_live_classess">
+
+      {/* {localStorage.getItem("isLoggedIn") ? (
+        <div className="course_details_educators">
+          <Wrapper>
+            <TopEducators from="Course Details" list={course?.data?.teachers} />
+          </Wrapper>
+        </div>
+      ) : (
+        ""
+      )} */}
+
+      <div className="course_details_educators">
         <Wrapper>
           <TopEducators from="Course Details" list={course?.data?.teachers} />
         </Wrapper>
-      </div>) : ""}
+      </div>
+
+      {course?.data?.isEmi && <div className="emi_plan_section" id="emi" >
+        <Wrapper>
+
+          <EMI_Plan id="see_emi_option" course={course}
+            // course={course?.data}
+            // payModal={location?.state?.payModal}
+            handleClickScrollForCallback={handleClickScrollForCallback}
+            setEmiInstallment={setEmiInstallment}
+            setFrom={setFrom}
+            setOpen={setOpen}
+            open={open}
+            handleClickOpen={handleClickOpen}
+
+          />
+        </Wrapper>
+      </div>}
 
       <div className="free_live_classess">
         <Wrapper>

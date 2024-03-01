@@ -7,9 +7,9 @@ export default (
         <Route path="/:slug" />
         <Route path="/:slug/view-all" />
         <Route path="/:categorySlug/:batchSlug" />
-        <Route path="/exams" />
+        {/* <Route path="/exams" />
         <Route path="/exams/:categorySlug" />
-        <Route path="/exams/:categorySlug/:slug" />
+        <Route path="/exams/:categorySlug/:slug" /> */}
         <Route path="/center-details" />
         <Route path="/about-us" />
         <Route path="/contact-us" />

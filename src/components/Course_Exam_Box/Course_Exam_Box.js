@@ -7,12 +7,14 @@ import { CoursesData } from "../../context/courses/Courses";
 import toast from "react-hot-toast";
 import { Skeleton, Stack } from "@mui/material";
 
-const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
+const CourseExamBox = ({ courses, slug, from, filter }) => {
   const navigate = useNavigate();
-  const { freePurchaseCourses } = useContext(CoursesData);
+  const { freePurchaseCourses,loading } = useContext(CoursesData);
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
+{loading&& 'Hello'}
+
       {from !== 'search' && (from !== 'myCourses' ? (
         !loading ? (courses?.length > 0 ? (
           courses.map((item, index) => (
@@ -115,6 +117,7 @@ const CourseExamBox = ({ courses, slug, from, filter, loading }) => {
                   if (from !== "test") {
                     if (item?.salePrice === '0') {
                       freePurchaseCourses(item?.id);
+
                       // toast.success("Course Purchased Successfully!");
                       // setTimeout(() => {
                       //   navigate('/my-courses');

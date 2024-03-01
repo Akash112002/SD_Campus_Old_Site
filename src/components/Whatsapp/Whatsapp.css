@@ -1,16 +1,18 @@
-.floating-icon > a {
+.floating-icon > a > img {
   position: fixed;
   bottom: 1.2rem;
   right: 2rem;
   font-size: 3.5rem;
   cursor: pointer;
   color: #55d66f;
+  width: 4rem;
 }
 
 @media (max-width: 550px) {
-  .floating-icon > a {
+  .floating-icon > a > img {
     position: fixed;
     bottom: 1rem;
     right: 1.8rem;
+    width: 3.5rem;
   }
 }

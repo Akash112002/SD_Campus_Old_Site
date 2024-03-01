@@ -19,17 +19,16 @@ const style = {
   left: "50%",
   transform: "translate(-50%, -50%)",
   width: 550,
-  height: 400,
-  backgroundColor: "#fff",
+  height: 380,
+  // backgroundColor: "#fff",
   borderRadius: "10px",
   boxShadow: 24,
-  p: 3,
 };
 
 const FreeLive = ({ Id }) => {
   const [open, setOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
-  const [lectTitle, setlectTitle] = React.useState("")
+  const [lectTitle, setlectTitle] = React.useState("");
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -65,7 +64,10 @@ const FreeLive = ({ Id }) => {
       </Modal>
 
       <div className="free_live_wrapper" data-aos="fade-right">
-        <h1> <span className="free">FREE</span> &nbsp; Demo Classes </h1>
+        <h1>
+          {" "}
+          <span className="free">FREE</span> &nbsp; Demo Classes{" "}
+        </h1>
         <div className="free_live">
           {lectures?.data?.batchLectures?.length > 0 ? (
             lectures?.data?.batchLectures?.map((item, index) => (
@@ -96,7 +98,14 @@ const FreeLive = ({ Id }) => {
                     </p>
                   </div>
                   <div className="live_class_right_side">
-                    <img src={item?.teachers[0]?.profilePhoto ? item?.teachers[0]?.profilePhoto : freeliveimg} alt="freeliveicon" />
+                    <img
+                      src={
+                        item?.teachers[0]?.profilePhoto
+                          ? item?.teachers[0]?.profilePhoto
+                          : freeliveimg
+                      }
+                      alt="freeliveicon"
+                    />
                   </div>
                 </div>
                 <div className="live_class_buttons">
@@ -128,7 +137,6 @@ const FreeLive = ({ Id }) => {
                   >
                     <FaCirclePlay /> Watch Demo
                   </button>
-
                 </div>
               </div>
             ))
