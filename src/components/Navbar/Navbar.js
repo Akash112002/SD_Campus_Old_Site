@@ -85,6 +85,7 @@ const Navbar = ({ from }) => {
 
   const handleSearch = (e) => {
     const { value } = e.target;
+    console.log("Value", value)
     setSearchText(value);
     if (searchResult !== "") {
       getSearch(value);
@@ -182,7 +183,7 @@ const Navbar = ({ from }) => {
         </div>
 
         <div className="right_section">
-          <div className="search_container" style={{ width: "230px" }}>
+          <div className="search_container" style={{ width: "230px", display: "none" }}>
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
               <input
                 type="text"

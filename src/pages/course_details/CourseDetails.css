@@ -55,6 +55,12 @@
   color: #333333;
 }
 
+.btn_emi_view_details {
+  color: var(--secondaryColor);
+  /* border-bottom: 2px solid var(--secondaryColor); */
+  cursor: pointer;
+}
+
 .course_details_leftside {
   display: flex;
   align-items: flex-start;
@@ -254,7 +260,7 @@
   color: var(--secondaryColor);
   border-bottom: 2px solid var(--secondaryColor);
   cursor: pointer;
-  margin-top: 1rem;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 1200px) {
