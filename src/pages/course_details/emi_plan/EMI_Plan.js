@@ -10,34 +10,27 @@ import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 
-const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallback, }) => {
+const EMI_Plan = ({
+  course,
+  handleClickOpen,
+  setFrom,
+  handleClickScrollForCallback,
+}) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
-  const navigate = useNavigate()
-  const { freePurchaseCourses, setEmiInstallment, emiInstallment, setSelectedPlan, selectedPlan, setTotalAmountOfInstallment } = useContext(CoursesData)
-
+  const navigate = useNavigate();
+  const {
+    freePurchaseCourses,
+    setEmiInstallment,
+    emiInstallment,
+    setSelectedPlan,
+    selectedPlan,
+    setTotalAmountOfInstallment,
+  } = useContext(CoursesData);
 
   const pick_plan = [
     {
       title: "12 Months - JNV Entrance Exam 2025 For Admission class 6th",
-      discountText: "Price drop ₹7143 + Extra discount ₹857",
-      realPrice: "20000",
-      discountedPrice: "16000",
-    },
-    {
-      title: "12 Months - JNV Entrance Exam 2025 For Admission class 6th",
-      discountText: "Price drop ₹7143 + Extra discount ₹857",
-      realPrice: "20000",
-      discountedPrice: "16000",
-    },
-    {
-      title: "6 Months - JNV Entrance Exam 2025 For Admission class 6th",
-      discountText: "Price drop ₹7143 + Extra discount ₹857",
-      realPrice: "20000",
-      discountedPrice: "16000",
-    },
-    {
-      title: "6 Months - JNV Entrance Exam 2025 For Admission class 6th",
       discountText: "Price drop ₹7143 + Extra discount ₹857",
       realPrice: "20000",
       discountedPrice: "16000",
@@ -47,9 +40,7 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  useEffect(() => {
-
-  }, [])
+  useEffect(() => {}, []);
   // console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
@@ -81,10 +72,21 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
               <div className="pick_plan_container">
                 {" "}
                 {course?.data?.emiOptions?.map((item, index) => (
-                  <div className="pick_plan_box" style={{ border: selectedPlan == item ? '2px solid #36CF68' : '1px solid #d9d9d9', background: selectedPlan == item ? '#E2FFEC' : '' }} key={index} onClick={() => {
-                    setSelectedIndex(index)
-                    setSelectedPlan(item)
-                  }}>
+                  <div
+                    className="pick_plan_box"
+                    style={{
+                      border:
+                        selectedPlan == item
+                          ? "2px solid #36CF68"
+                          : "1px solid #d9d9d9",
+                      background: selectedPlan == item ? "#E2FFEC" : "",
+                    }}
+                    key={index}
+                    onClick={() => {
+                      setSelectedIndex(index);
+                      setSelectedPlan(item);
+                    }}
+                  >
                     <div
                       style={{
                         display: "flex",
@@ -94,9 +96,13 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                       }}
                     >
                       {" "}
-                      <h3>{item}{" "}Months - {course?.data?.batchName}</h3>
+                      <h3>
+                        {item} Months - {course?.data?.batchName}
+                      </h3>
                       <del>
-                        <p className="emi_real_price">₹{course?.data?.discount}</p>
+                        <p className="emi_real_price">
+                          ₹{course?.data?.discount}
+                        </p>
                       </del>
                     </div>
                     <div
@@ -108,10 +114,20 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                       }}
                     >
                       {" "}
-                      <p className="discount_text">Price Drop  {course?.data?.discount} {(item == 1 || item == 2) ? `+ Extra Discount of ${item == 1 ? 2000 : 1000}` : ''} </p>
+                      <p className="discount_text">
+                        Price Drop {course?.data?.discount}{" "}
+                        {item == 1 || item == 2
+                          ? `+ Extra Discount of ${item == 1 ? 2000 : 1000}`
+                          : ""}{" "}
+                      </p>
                       <p className="emi_dis_price" style={{ color: "#000" }}>
                         {" "}
-                        ₹{item == 1 ? course?.data?.discount - 2000 : item == 2 ? course?.data?.discount - 1000 : course?.data?.discount}
+                        ₹
+                        {item == 1
+                          ? course?.data?.discount - 2000
+                          : item == 2
+                          ? course?.data?.discount - 1000
+                          : course?.data?.discount}
                       </p>
                     </div>
                   </div>
@@ -141,12 +157,19 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                 <div className="product_amount">
                   <p style={{ color: "var(--textGray)" }}>Product Amount</p>
 
-                  <p>₹ {selectedPlan !== '' ? course?.data?.discount : 0}</p>
+                  <p>₹ {selectedPlan !== "" ? course?.data?.discount : 0}</p>
                 </div>
                 {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
                 <div className="emi_discount">
                   <p style={{ color: "var(--textGray)" }}>Discount</p>
-                  <p style={{ color: " green", fontWeight: '600' }}> {selectedPlan == 1 ? '-₹2000' : selectedPlan == 2 ? "-₹1000" : 0}</p>
+                  <p style={{ color: " green", fontWeight: "600" }}>
+                    {" "}
+                    {selectedPlan == 1
+                      ? "-₹2000"
+                      : selectedPlan == 2
+                      ? "-₹1000"
+                      : 0}
+                  </p>
                 </div>
                 {/* <div className="emi_coupon">
                   <MdOutlineLocalOffer className="emi_coupon_icon" />
@@ -159,11 +182,29 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                 </div> */}
                 <div className="emi_total_amnt">
                   <p>Total Amount</p>
-                  <p>₹{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? course?.data?.discount - 1000 : course?.data?.discount : 0}</p>
+                  <p>
+                    ₹
+                    {selectedPlan !== ""
+                      ? selectedPlan == 1
+                        ? course?.data?.discount - 2000
+                        : selectedPlan == 2
+                        ? course?.data?.discount - 1000
+                        : course?.data?.discount
+                      : 0}
+                  </p>
                 </div>
                 <div className="emi_total_amnt">
                   <p>1st installment</p>
-                  <p>₹{selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? ((course?.data?.discount - 2000) / 2).toFixed(0) : (course?.data?.discount / selectedPlan).toFixed(0) : 0}</p>
+                  <p>
+                    ₹
+                    {selectedPlan !== ""
+                      ? selectedPlan == 1
+                        ? course?.data?.discount - 2000
+                        : selectedPlan == 2
+                        ? ((course?.data?.discount - 2000) / 2).toFixed(0)
+                        : (course?.data?.discount / selectedPlan).toFixed(0)
+                      : 0}
+                  </p>
                 </div>
                 <div className="emi_button">
                   <button
@@ -174,22 +215,41 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
                           navigate("/my-courses");
                         }, 1500);
                       } else {
-                        if (selectedPlan == '') {
-                          toast.error('Please select a plan first')
-                        }
-                        else {
-                          let helper = selectedPlan !== '' ? selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? course?.data?.discount - 1000 : course?.data?.discount : 0
+                        if (selectedPlan == "") {
+                          toast.error("Please select a plan first");
+                        } else {
+                          let helper =
+                            selectedPlan !== ""
+                              ? selectedPlan == 1
+                                ? course?.data?.discount - 2000
+                                : selectedPlan == 2
+                                ? course?.data?.discount - 1000
+                                : course?.data?.discount
+                              : 0;
 
-                          console.log('helper', helper)
-                          setTotalAmountOfInstallment(helper)
-                          setFrom('emi')
+                          console.log("helper", helper);
+                          setTotalAmountOfInstallment(helper);
+                          setFrom("emi");
                           handleClickOpen();
-                          setEmiInstallment(selectedPlan == 1 ? course?.data?.discount - 2000 : selectedPlan == 2 ? (course?.data?.discount - 2000) / 2 : (course?.data?.discount / selectedPlan))
+                          setEmiInstallment(
+                            selectedPlan == 1
+                              ? course?.data?.discount - 2000
+                              : selectedPlan == 2
+                              ? (course?.data?.discount - 2000) / 2
+                              : course?.data?.discount / selectedPlan
+                          );
                         }
                       }
                       // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
                     }}
-                    style={{ cursor: 'pointer' }}>{selectedPlan !== '' ? `Buy ${selectedPlan !== '' ? selectedPlan : ''} Months ${course?.data?.batchName}` : 'Select a plan...'}</button>
+                    style={{ cursor: "pointer" }}
+                  >
+                    {selectedPlan !== ""
+                      ? `Buy ${
+                          selectedPlan !== "" ? selectedPlan : ""
+                        } Months ${course?.data?.batchName}`
+                      : "Select a plan..."}
+                  </button>
                 </div>
                 <div className="payment_summary_footer_container">
                   {" "}
@@ -221,8 +281,8 @@ const EMI_Plan = ({ course, handleClickOpen, setFrom, handleClickScrollForCallba
               </div>
             </div>
           </div>
-        </div >
-      </div >
+        </div>
+      </div>
     </>
   );
 };
