@@ -47,18 +47,22 @@ const TeacherPopup = ({ data, setShowPopup }) => {
           </div>
 
           <div className="teacher_popup_lower">
-            {/* <div className="teacher_intro">
-              <h2>Introduction</h2>
-              <ReactPlayer
-                url="https://www.youtube.com/embed/uYFJYzqQqrA"
-                controls={false}
-                width="100%"
-                height="20vh"
-              />
-            </div> */}
+            {data?.demoVideo && data?.demoVideo !== "" ?
+              <div className="teacher_intro">
+                <h2>Introduction</h2>
+                <ReactPlayer
+                  url={data?.demoVideo}
+                  controls={false}
+                  width="100%"
+                  height="20vh"
+                />
+              </div>
 
-            {/* <h2>Experience & Expertise</h2> */}
-            <h2>Expertise</h2>
+              : ""}
+
+
+            <h2>Experience & Expertise</h2>
+            {/* <h2>Expertise</h2> */}
             <div className="lower_popup_description">
               {/* <p>
                 {subjects && subjects.map((subject, index) => (

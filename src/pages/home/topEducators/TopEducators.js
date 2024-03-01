@@ -36,49 +36,60 @@ const TopEducators = ({ from, list }) => {
       <div className="top_educators_wrapper">
         {from == "Course Details" && (
           <h1 data-aos="fade-up">
-            Learn with India’s Best{" "}
-            <span className="primary_color">Educators</span>
+            India's Top <span className="primary_color">Educators</span> To
+            Learn From
           </h1>
         )}
         {from !== "Course Details" && (
           <>
             {" "}
-            <h1>
-              Learn with India’s Best{" "}
-              <span className="primary_color">Educator</span>
-            </h1>
-            <div className="keys" data-aos="fade-up">
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Result Driven Faculties
-              </p>
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Vast Experience of Teaching
-              </p>
-              <p>
-                <TaskAltIcon style={{ color: "  #9603f2" }} />
-                Magical Style of Teaching
-              </p>
+            <div>
+              <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}>
+                India's Top <span className="primary_color">Educators</span> To
+                Learn From
+              </h1>
+              <div className="explore_heading_arrow_box">
+                <div>
+                  <KeyboardArrowLeftIcon
+                    fontSize="large"
+                    onClick={() => handleClick("backward")}
+                    className="explore_left_icon"
+                  />
+
+                  <KeyboardArrowRightIcon
+                    fontSize="large"
+                    className="explore_right_icon"
+                    onClick={() => handleClick("forward")}
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+              }}
+            >
+              {" "}
+              <div className="keys" data-aos="fade-up">
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Result Driven Faculties
+                </p>
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Vast Experience of Teaching
+                </p>
+                <p>
+                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  Magical Style of Teaching
+                </p>
+              </div>
             </div>
           </>
         )}
 
-        <div className="explore_heading_arrow_box">
-          <div>
-            <KeyboardArrowLeftIcon
-              fontSize="large"
-              onClick={() => handleClick("backward")}
-              className="explore_left_icon"
-            />
-
-            <KeyboardArrowRightIcon
-              fontSize="large"
-              className="explore_right_icon"
-              onClick={() => handleClick("forward")}
-            />
-          </div>
-        </div>
         {/* <div className="educators_container"> */}
         <div className="educators" data-aos="fade-up">
           {from !== "Course Details"
@@ -90,18 +101,23 @@ const TopEducators = ({ from, list }) => {
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
-                onClick={() => {
-                  setstaffData(item);
-                  setShowPopup(true);
-                }}
               >
-                <img src={item.profilePhoto} alt="profile" />
+                <img src={item?.profilePhoto} alt="profile" />
                 <div className="details">
-                  <p className="name">{item.FullName}</p>
+                  <p className="name">{item?.FullName}</p>
                   {/* <p className="std_count">10 Selections</p> */}
                   <p className="sub">
-                    {item.subject.toString().split(",")[0]}
+                    {item?.subject.toString().split(",")[0]}
                   </p>
+
+                  <button
+                    onClick={() => {
+                      setstaffData(item);
+                      setShowPopup(true);
+                    }}
+                  >
+                    View Details
+                  </button>
                 </div>
               </div>
             ))
@@ -109,25 +125,36 @@ const TopEducators = ({ from, list }) => {
               <div
                 className="educator_profile"
                 key={index}
-
                 style={{
                   translate: `${size}px 0px`,
                   transition: "all 1s",
                 }}
-                onClick={() => { setstaffData(item); setShowPopup(true) }}
               >
-                <img
-                  src={item.profilePhoto}
-                  alt="profile"
-                  style={{ height: "10rem" }}
-                />
+                <div style={{ padding: "12px 30px" }}>
+                  <img
+                    src={item?.profilePhoto}
+                    alt="profile"
+                    style={{ height: "10rem" }}
+                  />
+                </div>
+
                 <div className="details">
-                  <p className="name">{item.name ? item.name : item?.FullName}</p>
+                  <p className="name">
+                    {item?.name ? item?.name : item?.FullName}
+                  </p>
                   {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+                  <button
+                    onClick={() => {
+                      setstaffData(item);
+                      setShowPopup(true);
+                    }}
+                  >
+                    View Details
+                  </button>
                 </div>
               </div>
             ))}

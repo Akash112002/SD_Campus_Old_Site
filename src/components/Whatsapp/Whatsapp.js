@@ -2,6 +2,7 @@ import React from "react";
 import "./Whatsapp.css";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
+import wpIcon from "../../assets/wp.png";
 
 const Whatsapp = () => {
   return (
@@ -9,7 +10,7 @@ const Whatsapp = () => {
       <div className="floating-icon">
         <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
           {" "}
-          <FaWhatsappSquare />
+          <img src={wpIcon} alt="wp_icon" />
         </NavLink>
       </div>
     </>

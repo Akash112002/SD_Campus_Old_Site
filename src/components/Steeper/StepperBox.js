@@ -7,32 +7,38 @@ import StepButton from "@mui/material/StepButton";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import ApplyCoupon from "../../pages/checkout_popup/apply_coupon/ApplyOffers";
-import Payment from "../../pages/checkout_popup/payments/Payment";
-import { CoursesData } from "../../context/courses/Courses";
+import Payment from "../../pages/checkout_popup/payments/Payment"; import { CoursesData } from "../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
 const steps = ["Apply Offers", "Payments"];
 
-const StepperBox = ({ coupon, course }) => {
+const StepperBox = ({ coupon, course, from }) => {
+
+
   const [activeStep, setActiveStep] = React.useState(0);
   const [completed, setCompleted] = React.useState({});
+
 
   const totalSteps = () => {
     return steps.length;
   };
 
+
   const completedSteps = () => {
     return Object.keys(completed).length;
   };
+
 
   const isLastStep = () => {
     return activeStep === totalSteps() - 1;
   };
 
+
   const allStepsCompleted = () => {
     return completedSteps() === totalSteps();
   };
+
 
   const handleNext = () => {
     const newActiveStep =
@@ -44,64 +50,90 @@ const StepperBox = ({ coupon, course }) => {
     setActiveStep(newActiveStep);
   };
 
+
   const handleBack = () => {
     setActiveStep((prevActiveStep) => prevActiveStep - 1);
   };
+
 
   const handleStep = (step) => () => {
     setActiveStep(step);
   };
 
-  const handleComplete = () => {
 
+
+  const handleComplete = () => {
     const newCompleted = completed;
     newCompleted[activeStep] = true;
     setCompleted(newCompleted);
     handleNext();
   };
 
+
   const handleReset = () => {
     setActiveStep(0);
     setCompleted({});
   };
+
+
+
   const [selectedCoupon, setSelectedCoupon] = useState({
     name: '',
     value: '', type: ''
 
   })
 
-  const {
 
+
+  const {
     verifyCouponResponse,
-    initiatePayment, freePurchaseCourses
-  } = useContext(CoursesData);
+    initiatePayment, freePurchaseCourses, emiInstallment,
+    selectedPlan, totalAmountOfInstallment } = useContext(CoursesData);
+
+
+  // console.log('selected Plan', selectedPlan)
+  // console.log('selected Plan', totalAmountOfInstallment)
 
   const navigate = useNavigate()
 
-  // const { initiatePayment } = useContext(CoursesData)
   const makePayment = () => {
 
     let amount
-    if (verifyCouponResponse) {
-      amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+    if (from !== 'emi') {
 
+
+      if (verifyCouponResponse?.status) {
+        amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+
+      }
+      else {
+        amount = parseFloat(course?.discount)
+      }
     }
     else {
-      amount = parseFloat(course?.discount)
+      // console.log('came in setting emi', emiInstallment)
+      amount = emiInstallment
     }
-    // console.log(course?.amount)
-    // const helper =
+
+
+    let CouponId = verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null
+
+
     const dataForGenerate = {
-      // products: [{ productId: course?.id, quantity: 1 }],
       batchId: course?.id,
       totalAmount: amount?.toFixed(2),
+      isEmi: from !== 'emi' ? false : true,
+      noOfInstallments: from !== 'emi' ? '' : selectedPlan,
+      eachInstallmentAmount: from !== 'emi' ? '' : emiInstallment,
+      fullAmount: from !== 'emi' ? '' : totalAmountOfInstallment,
+      utm_campaign: '', 
+      utm_medium: '',
+      utm_source: '',
       // totalAmount: 1.1,
-      couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
-      // couponId: null,
-      // couponId: "657697aab5400554eec28060",
-      // addressId: addressId?.id,
-      // addressId: "6569cc46fff983c866c97b25",
+      couponId: CouponId,
     };
+
+    console.log('Data For Genn', dataForGenerate)
 
     if (amount !== 0) {
       initiatePayment(dataForGenerate);
@@ -112,12 +144,9 @@ const StepperBox = ({ coupon, course }) => {
         navigate('/my-courses')
       }, 1500)
     }
-    // if (addressId !== "") {
 
-    // } else {
-    // toast.error("Select Address");
-    // }
   }
+  // console.log('From', from)
   return (
     <>
       <Box sx={{ width: "100%" }}>
@@ -150,7 +179,7 @@ const StepperBox = ({ coupon, course }) => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} />}
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} from={from} emiInstallment={emiInstallment} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>

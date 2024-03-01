@@ -16,6 +16,8 @@
   --textGray: #626262;
 }
 
+html{scroll-behavior: smooth}
+
 .primary_color {
   color: var(--primaryColor);
 }

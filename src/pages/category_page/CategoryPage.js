@@ -10,7 +10,13 @@ import Faq from "../courses/asked_Ques/Faq";
 import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LuRadio } from "react-icons/lu";
-import { CircularProgress, MenuItem, Select, Stack, Typography } from "@mui/material";
+import {
+  CircularProgress,
+  MenuItem,
+  Select,
+  Stack,
+  Typography,
+} from "@mui/material";
 import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import ytposter from "../../assets/YT/poster.png";
@@ -23,9 +29,28 @@ import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
 import { Menu } from "@mui/icons-material";
-import { HeadProvider, Title, Meta } from 'react-head';
+import { HeadProvider, Title, Meta } from "react-head";
 import { ToastBar, Toaster } from "react-hot-toast";
 import ReactPlayer from "react-player";
+import { MdOutlineCastForEducation } from "react-icons/md";
+import { MdOutlineFactCheck } from "react-icons/md";
+import { HiOutlineUsers } from "react-icons/hi2";
+import TopEducators from "../home/topEducators/TopEducators";
+import Modal from "@mui/material/Modal";
+import Container from "@mui/material/Container";
+import CloseIcon from "@mui/icons-material/Close";
+import iconImg from "../../assets/exams.png";
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 550,
+  height: 380,
+  // backgroundColor: "#fff",
+  borderRadius: "10px",
+  boxShadow: 24,
+};
 
 const CustomPrevArrow = (props) => {
   return (
@@ -64,7 +89,7 @@ const CategoryPage = ({ title }) => {
     getFreeCourses,
     getPaidCourses,
     paidCoursesData,
-    freeCoursesData
+    freeCoursesData,
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -72,29 +97,30 @@ const CategoryPage = ({ title }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    if (slug) { getCourses(slug, 8, 'CategoryPage'); }
-
+    if (slug) {
+      getCourses(slug, 8, "CategoryPage");
+    }
 
     // getAllTestSeries(slug);
     getBanner(location?.state?.id);
     getallYoutube(location?.state?.id);
   }, [slug]);
-  const limit = 8
+  const limit = 8;
   const handleTypeChange = (type) => {
-    if (type == 'free') {
-      setFilter('free')
+    if (type == "free") {
+      setFilter("free");
 
-      getFreeCourses(slug, limit)
+      getFreeCourses(slug, limit);
     }
-    if (type == 'paid') {
-      setFilter('paid')
-      getPaidCourses(slug, limit)
+    if (type == "paid") {
+      setFilter("paid");
+      getPaidCourses(slug, limit);
     }
-    if (type == 'all') {
-      setFilter('all')
-      getCourses(slug, limit)
+    if (type == "all") {
+      setFilter("all");
+      getCourses(slug, limit);
     }
-  }
+  };
   // console.log("YT", youtube)
 
   // console.log("Cate", courses?.data[0])
@@ -111,34 +137,98 @@ const CategoryPage = ({ title }) => {
   };
 
   const [filter, setFilter] = useState("all");
+
+  const [open, setOpen] = React.useState(false);
+  const [demoLink, setDemoLink] = React.useState("");
+  const [lectTitle, setlectTitle] = React.useState("");
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
   // console.log("efdgrvf", courses)
   return (
     <>
+      <Modal
+        open={open}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <div style={style} className="video_player_box">
+          <Container maxWidth="md">
+            <div
+              className="video_player_header"
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "flex-end",
+              }}
+            >
+              <span onClick={handleClose}>
+                <CloseIcon />
+              </span>
+            </div>
 
+            <div className="playerDiv">
+              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+            </div>
+          </Container>
+        </div>
+      </Modal>
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
-        <Title>{courses?.data ? courses?.data?.batches[0]?.category.metaTitle : 'title'}</Title>
-        <Meta name="description" content={courses?.data?.batches[0]?.category.metaDesc} />
-        <Meta name="keywords" content={courses?.data?.batches[0]?.category.metaDesc} />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <Link rel="canonical" href={`/${courses?.data?.batches[0]?.category.slug}`} />
+        <Title>
+          {courses?.data
+            ? courses?.data?.batches[0]?.category.metaTitle
+            : "title"}
+        </Title>
+        <Meta
+          name="description"
+          content={courses?.data?.batches[0]?.category.metaDesc}
+        />
+        <Meta
+          name="keywords"
+          content={courses?.data?.batches[0]?.category.metaDesc}
+        />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <Link
+          rel="canonical"
+          href={`/${courses?.data?.batches[0]?.category.slug}`}
+        />
         <link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
-        <Meta property="og:title" content={courses?.data?.batches[0]?.category.metaTitle} />
-        <Meta property="og:description" content={courses?.data?.batches[0]?.category.metaDesc} />
+        <Meta
+          property="og:title"
+          content={courses?.data?.batches[0]?.category.metaTitle}
+        />
+        <Meta
+          property="og:description"
+          content={courses?.data?.batches[0]?.category.metaDesc}
+        />
         <Meta property="og:image" content={courses?.data?.batches[0]?.banner} />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
-        <Meta name="twitter:title" content={courses?.data?.batches[0]?.category.metaTitle} />
-        <Meta name="twitter:description" content={courses?.data?.batches[0]?.category.metaDesc} />
-        <Meta name=" twitter:image" content={courses?.data?.batches[0]?.banner} />
+        <Meta
+          name="twitter:title"
+          content={courses?.data?.batches[0]?.category.metaTitle}
+        />
+        <Meta
+          name="twitter:description"
+          content={courses?.data?.batches[0]?.category.metaDesc}
+        />
+        <Meta
+          name=" twitter:image"
+          content={courses?.data?.batches[0]?.banner}
+        />
       </HeadProvider>
 
       <Navbar />
@@ -163,7 +253,6 @@ const CategoryPage = ({ title }) => {
             <div>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
-
                   return (
                     <div className="banner" key={index}>
                       {item && (
@@ -189,8 +278,66 @@ const CategoryPage = ({ title }) => {
             </div>
           </div>
 
-          <Wrapper>
-            <div className="category_upper_part">
+          <div className="bottom_header_wrapper">
+            <Wrapper>
+              <div className="bottom_header_container">
+                <div className="bottom_header_upper ">
+                  <h1>Batches for {courses?.data?.batches[0]?.category?.title}</h1>
+                  {/* <button className="disappear-btn">Explore Now</button> */}
+                </div>
+
+                <div className="bottom_header_lower">
+                  <div className="course_details_option_container">
+                    <a href="#liveclasses">
+                      <div className="option_box">
+                        <div className="option_box_upper">
+                          <p>Live Classes</p>
+                          <MdOutlineCastForEducation className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>
+                            Watch free online classes by our best
+                            educators.{" "}
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+                    <a href="#batches">
+                      <div className="option_box">
+                        <div className="option_box_upper">
+                          <p>Batches</p>
+                          <MdOutlineFactCheck className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>
+                            Curated batches to simplify the learning journey for
+                            your goal.
+                          </p>
+                        </div>
+                      </div>
+                    </a>
+                    <a href="#educators">
+                      <div className="option_box">
+                        <div className="option_box_upper">
+                          <p>Educators</p>
+                          <HiOutlineUsers className="option_box_icon" />
+                        </div>
+                        <div className="option_box_lower">
+                          <p>India's top educators to learn from</p>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+                  <div className="bottom_header_upper disappear-btn-2">
+                    <button>Explore Now</button>
+                  </div>
+                </div>
+              </div>
+            </Wrapper>
+          </div>
+
+          <div className="category_upper_part">
+            <Wrapper>
               <p>
                 <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
                   Home
@@ -206,23 +353,37 @@ const CategoryPage = ({ title }) => {
                 </span>
               </p>
 
-              <div className="search_sort" >
+              <div className="search_sort">
                 {/* <Typography>Filter</Typography> */}
-                < Select
-                  sx={{ height: '25px', width: '100px' }}
-
-                  value={filter}
-                >
-                  <MenuItem value="all" onClick={() => handleTypeChange('all')}>All</MenuItem>
-                  <MenuItem value="free" onClick={() => {
-                    handleTypeChange('free')
-                  }}>Free Courses</MenuItem>
-                  <MenuItem value="paid" onClick={() => handleTypeChange('paid')}>Paid Courses</MenuItem>
+                <Select sx={{ height: "25px", width: "100px" }} value={filter}>
+                  <MenuItem value="all" onClick={() => handleTypeChange("all")}>
+                    All
+                  </MenuItem>
+                  <MenuItem
+                    value="free"
+                    onClick={() => {
+                      handleTypeChange("free");
+                    }}
+                  >
+                    Free Courses
+                  </MenuItem>
+                  <MenuItem
+                    value="paid"
+                    onClick={() => handleTypeChange("paid")}
+                  >
+                    Paid Courses
+                  </MenuItem>
                 </Select>
               </div>
-            </div>
+            </Wrapper>
+          </div>
 
-            <div className="new_courses_for_you" data-aos="fade-right">
+          <div
+            className="new_courses_for_you"
+            data-aos="fade-right"
+            id="batches"
+          >
+            <Wrapper>
               <div className="category_upper">
                 {" "}
                 <h2>
@@ -246,71 +407,110 @@ const CategoryPage = ({ title }) => {
                   </div>
                 )}
               </div>
+            </Wrapper>
+          </div>
+          <div className="new_courses_container">
+            <Wrapper>
+              <Course_Exam_Box
+                courses={
+                  filter == "all"
+                    ? courses?.data?.batches
+                    : filter == "free"
+                      ? freeCoursesData
+                      : paidCoursesData
+                }
+                slug={slug}
+                from="course"
+              />
+            </Wrapper>
+          </div>
+          {courses?.data?.faculty && courses?.data?.faculty.length > 0
+
+            && <div className="top_educators" id="educators">
+              <Wrapper>
+                <TopEducators from="Course Details" list={courses?.data?.faculty} />
+              </Wrapper>
+            </div>
+
+          }
 
 
-              <div className="new_courses_container">
-                <Course_Exam_Box courses={filter == 'all' ? courses?.data?.batches : filter == 'free' ? freeCoursesData : paidCoursesData} slug={slug} from="course" />
-              </div>
+          <div>
+            <Wrapper>
+              <Testimonial />
+            </Wrapper>
+          </div>
 
-              <div>
-                <Testimonial />
-              </div>
-
-              <div className="top_educators_yt" data-aos="fade-right">
-                <div className="top_educators_yt_upper">
-                  <h1>
-                    India's top <span className="primary_color">educators</span>{" "}
-                    to learn from
-                  </h1>
-                  {/* <NavLink to="./view-all">
+          <div
+            className="top_educators_yt"
+            data-aos="fade-right"
+            id="liveclasses"
+          >
+            <Wrapper>
+              <div className="top_educators_yt_upper">
+                <h1>Free Live Classes from youtube</h1>
+                {/* <NavLink to="./view-all">
                     <p>View All</p>
                   </NavLink> */}
-                </div>
+              </div>
 
-                <div className="top_educators_yt_container">
-                  {youtube?.data?.map((item, index) => (
-                    <div className="yt_box" key={index}>
-                      {/* <img src={item.img} alt="ytPoster" /> */}
-                      <div className="frame_cont_category_page">
+              <div className="top_educators_yt_container">
+                {youtube?.data?.map((item, index) => (
+                  <div
+                    className="yt_box"
+                    key={index}
+                    onClick={() => {
+                      handleOpen();
+                      setlectTitle(item?.name);
+                      setDemoLink(item?.video_url);
+                    }}
+                  >
+                    <img
+                      src={playbtn}
+                      alt="ytPoster"
+
+                    />
+                    {/* <div className="frame_cont_category_page">
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                           url={item?.video_url}
                           light={true}
                           playing
-                          width='100%'
-                          height='200px'
-                        // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
+                          width="100%"
+                          height="200px"
+                          // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
                         />
-
-                      </div>
-                      <div className="yt_description">
-                        <h1>
-                          {item.title?.slice(0, 55)}
-                          {item.title?.length > 55 ? "..." : ""}
-                        </h1>
-                      </div>
-                      {/* <img
+                      </div> */}
+                    <div className="yt_description">
+                      <h1>
+                        {item.title?.slice(0, 55)}
+                        {item.title?.length > 55 ? "..." : ""}
+                      </h1>
+                    </div>
+                    {/* <img
                         src={playbtn}
                         alt="playbtn"
                         className="yt_play_btn"
                       /> */}
-                    </div>
-                  ))}
-                </div>
+                  </div>
+                ))}
               </div>
+            </Wrapper>
+          </div>
 
-              <div className="book_counselling_category">
-                <Wrapper>
-                  <BookCounselling />
-                </Wrapper>
-              </div>
+          <div className="book_counselling_category">
+            <Wrapper>
+              <BookCounselling />
+            </Wrapper>
+          </div>
 
-              <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
-                <Faq />
-              </div>
-            </div>
-          </Wrapper >
-        </div >
+          <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
+            <Wrapper>
+              {" "}
+              <Faq />
+            </Wrapper>
+          </div>
+        </div>
       )}
       <Footer />
     </>

@@ -21,8 +21,7 @@ const Footer = () => {
               <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
-                We ensures your comprehensive exam preparation for TET(Teaching
-                Eligibility Test), Defence, Police Exams, Sainik School, JNV
+                We ensures your comprehensive exam preparation for Defence, Sainik School, JNV
                 School and other competitive examinations.
               </p>
             </div>
@@ -51,7 +50,7 @@ const Footer = () => {
               <NavLink to="/contact-us">
                 <p>Contact Us</p>
               </NavLink>
-              <NavLink to="/exams">
+              <NavLink to="https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
                 <p>Exams</p>
               </NavLink>
               {/* <NavLink to="/carrier_with_us">
@@ -69,12 +68,12 @@ const Footer = () => {
               <NavLink to="/my-courses">
                 <p>Live Classes</p>
               </NavLink>
-              <NavLink to="https://exams.sdcampus.com/">
+              <NavLink to="https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
                 <p>Mock Tests</p>
               </NavLink>
-              <NavLink to="https://store.sdcampus.com/c/stationeries">
+              {/* <NavLink to="https://store.sdcampus.com/c/stationeries">
                 <p>Stationery Items</p>
-              </NavLink>
+              </NavLink> */}
               <NavLink to="https://store.sdcampus.com/book">
                 <p>Study Material</p>
               </NavLink>
@@ -82,14 +81,14 @@ const Footer = () => {
 
             <div className="other_courses">
               <h3>Latest Online Coaching</h3>
-              <NavLink to="/bihar-teaching-exams">
+              <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
               </NavLink>
-              <NavLink to="/defence-online-coaching">
-                <p>Defence Online</p>
+              <NavLink to="/sainik-school">
+                <p>Sainik School</p>
               </NavLink>
-              <NavLink to="/police-exams">
-                <p>Police Exam</p>
+              <NavLink to="/jnv-school">
+                <p>JNV School</p>
               </NavLink>
               {/* <NavLink to="">
                 <p>NVS Online</p>
