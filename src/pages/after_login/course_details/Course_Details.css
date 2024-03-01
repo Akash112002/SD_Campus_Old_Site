@@ -1,0 +1,28 @@
+.afterlogin_course_details_wrapper {
+  width: 100%;
+  padding: 1rem;
+}
+
+.afterlogin_coursedetails_upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.afterlogin_coursedetails_left,
+.afterlogin_coursedetails_right {
+  width: 50%;
+}
+
+.afterlogin_coursedetails_left {
+  box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 12px;
+}
+
+.afterlogin_coursedetails_left > h1 {
+  padding: 1.5rem;
+}
+
+.courses_description {
+  padding: 1.5rem;
+}

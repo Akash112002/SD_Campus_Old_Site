@@ -50,6 +50,7 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import Tooltip from "@mui/material/Tooltip";
 import Course_Details from "../../pages/after_login/course_details/Course_Details";
+import Home from "../../pages/after_login/home/Home";
 
 const drawerWidth = 240;
 
@@ -491,31 +492,12 @@ const MyDrawer = () => {
         </Drawer>
         <Box component="main" sx={{ flexGrow: 1, p: 3, width: "100%" }}>
           <DrawerHeader />
-          {/* <div>
-          
-            <div className="after_login_banner">
-              <img src={banner} alt="imgBanner" />
-            </div>
 
-            <div
-              className="after_login_lower_container"
-              style={{ padding: "20px" }}
-            >
-              {" "}
-              <h1>Popular Courses</h1>
-              <AfterLoginTabs />
-            </div>
-
-            <button>Courses_details</button>
-
-            <section className="top_educators">
-              <Wrapper>
-                <TopEducators />
-              </Wrapper>
-            </section>
-          </div> */}
-
-          <Course_Details />
+          {/* <Home /> */}
+          <div>
+            {" "}
+            <Course_Details />
+          </div>
         </Box>
 
         {renderMobileMenu}
