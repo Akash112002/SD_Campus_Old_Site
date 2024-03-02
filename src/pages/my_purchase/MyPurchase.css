@@ -104,6 +104,21 @@
   -o-transition: all 0.2s ease;
 }
 
+.pay_again_btn {
+  padding: 14px 40px;
+  outline: none;
+  border: none;
+  border-radius: 0px 0px 10px 0px;
+  -webkit-border-radius: 0px 0px 10px 0px;
+  -moz-border-radius: 0px 0px 10px 0px;
+  -ms-border-radius: 0px 0px 10px 0px;
+  -o-border-radius: 0px 0px 10px 0px;
+  font-weight: 600;
+  background: var(--secondaryColor);
+  color: white;
+  cursor: pointer;
+}
+
 .purchase_batch_btn:hover {
   background: #fff;
   color: var(--primaryColor);

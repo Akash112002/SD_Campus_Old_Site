@@ -8,10 +8,11 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import { Category } from "@mui/icons-material";
+import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 
 const MyPurchase = () => {
-  const { myPurchaseData, myPurchase } = useContext(CoursesData);
+  const { myPurchaseData, myPurchase, reInitiatePayment } = useContext(CoursesData);
 
   const emi_data = [
     {
@@ -69,8 +70,49 @@ const MyPurchase = () => {
 
   // useEffect(() => { myPurchase() }, [])
 
-  const navigate = useNavigate();
+  const handleInvoice = async (e, url, id) => {
+    e.preventDefault();
+    if (url == "") {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+      // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getInVoiceUrl/${id}`,
+          config
+        )
+        .then((res) => {
+          if (res.data.status) {
+            // setInvoiceUrl(res?.data?.data)
+            window.open(res.data?.data, '_blank')
+          }
 
+        })
+        .catch((e) => console.log(e));
+
+    }
+    else {
+      window.open(url, '_blank')
+
+    }
+  }
+
+
+  const handleRepayment = (id) => {
+    // console.log();
+    console.log(id);
+    reInitiatePayment(id);
+
+  }  
+  
+  // const navigate = useNavigate();
+  // console.log("TT", myPurchaseData)
   return (
     <>
       <Navbar />
@@ -121,10 +163,11 @@ const MyPurchase = () => {
                     <p style={{ border: "1px solid #efefef" }}></p>
 
                     <div className="purchase_box_lower">
-                      <button
+                      {/* <button
                         className="purchase_download_btn"
                         onClick={() => alert("Coming Soon...")}
-                      >
+                      > */}
+                    <button className="purchase_download_btn" onClick={(e) => handleInvoice(e, item?.invoice)}>
                         <GrDownload /> Download Invoice
                       </button>
                       <button
@@ -223,11 +266,16 @@ const MyPurchase = () => {
                       )}
                     </div>
                     <div className="failed_box_lower">
-                      <p>
+                      {/* <p>
                         Note:- In case the money has been deducted from your
                         account, you will receive a refund. Don't worry, your
                         money is safe.{" "}
-                      </p>
+                      </p> */}
+                    {/* {(item.platform == 'website' && item?.courseOrderId != "") &&
+                      <button className="pay_again_btn" onClick={() => handleRepayment(item?.courseOrderId)}>
+                        Pay Again
+                      </button>
+                    } */}
                     </div>
                   </div>
                 )
