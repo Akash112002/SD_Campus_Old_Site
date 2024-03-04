@@ -9,6 +9,7 @@ import { FaHandHoldingHeart } from "react-icons/fa";
 import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
+import emiPic1 from "../../../assets/emiPic1.png";
 
 const EMI_Plan = ({
   course,
@@ -30,17 +31,30 @@ const EMI_Plan = ({
 
   const pick_plan = [
     {
-      title: "12 Months - JNV Entrance Exam 2025 For Admission class 6th",
-      discountText: "Price drop ₹7143 + Extra discount ₹857",
-      realPrice: "20000",
-      discountedPrice: "16000",
+      month: "12 Months",
+      discount: "40%",
+      emiAmount: "5000",
+      totalAmount: "24999",
+    },
+
+    {
+      month: "6 Months",
+      discount: "40%",
+      emiAmount: "5000",
+      totalAmount: "24999",
+    },
+    {
+      month: "3 Months",
+      discount: "40%",
+      emiAmount: "5000",
+      totalAmount: "24999",
     },
   ];
 
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  useEffect(() => { }, []);
+  useEffect(() => {}, []);
   // console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
@@ -50,22 +64,13 @@ const EMI_Plan = ({
           <div className="emi_plan_header">
             {" "}
             <h1>
-              <span style={{ color: "#E4174F" }}>Best Plan</span> & Pricing
+              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
+              Sainik Preparation
             </h1>
-            {/* <div className="check_emi_plan">
-              <div className="check_emi_left">
-                <HiOutlineCurrencyRupee className="emiplan_icon" />
-                <p>EMI Available</p>
-              </div>
-              <div className="check_emi_right">
-                <p>View EMi Plans</p>
-                <Switch {...label} />
-              </div>
-            </div> */}
           </div>
 
           <div className="emi_plan_lower">
-            <div className="pick_plan">
+            {/* <div className="pick_plan">
               <h2>Choose your plan</h2>
               <p style={{ border: "1px solid #dfdfdf", width: '100%' }}></p>
 
@@ -149,9 +154,18 @@ const EMI_Plan = ({
                   </span>
                 </p>
               </div>
+            </div> */}
+
+            <div className="emi_plan_lower_left">
+              <img src={emiPic1} alt="emipic" />
+              <h2>Interactive Live Classes</h2>
+              <p>
+                Live Chat with the teacher, engage in discussion and Ask’s
+                Doubts - all during a class.
+              </p>
             </div>
 
-            <div className="order_summary">
+            {/* <div className="order_summary">
               <h2>Payment Summary</h2>
               <p style={{ border: "1px solid #d9d9d9" }}></p>
               <div className="summary_lower">
@@ -160,7 +174,7 @@ const EMI_Plan = ({
 
                   <p>₹ {selectedPlan !== "" ? course?.data?.discount : 0}</p>
                 </div>
-                {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
+           
                 <div className="emi_discount">
                   <p style={{ color: "var(--textGray)" }}>Discount</p>
                   <p style={{ color: " green", fontWeight: "600" }}>
@@ -172,15 +186,7 @@ const EMI_Plan = ({
                         : "₹ 0"}
                   </p>
                 </div>
-                {/* <div className="emi_coupon">
-                  <MdOutlineLocalOffer className="emi_coupon_icon" />
-                  <input
-                    type="text"
-                    className="emi_coupon_input"
-                    placeholder="Have Coupon Code?"
-                  />
-                  <span className="coupon_input_select_button">Apply</span>
-                </div> */}
+             
                 <div className="emi_total_amnt">
                   <p>Total Amount</p>
                   <p>
@@ -211,7 +217,7 @@ const EMI_Plan = ({
                   <button
                     onClick={() => {
                       if (course?.data?.amount == 0) {
-                        // freePurchaseCourses(course?.data?.id);
+                       
                         setTimeout(() => {
                           navigate("/my-courses");
                         }, 1500);
@@ -241,7 +247,7 @@ const EMI_Plan = ({
                           );
                         }
                       }
-                      // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
+                   
                     }}
                     style={{ cursor: "pointer" }}
                   >
@@ -277,6 +283,38 @@ const EMI_Plan = ({
                       <p>Affordable Education</p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div> */}
+
+            <div className="emi_plan_lower_right">
+              <div className="check_emi_plan">
+                <div className="check_emi_left">
+                  <HiOutlineCurrencyRupee className="emiplan_icon" />
+                  <p>EMI Available</p>
+                </div>
+                <div className="check_emi_right">
+                  <p>View EMi Plans</p>
+                  <Switch {...label} />
+                </div>
+              </div>
+
+              <div className="pick_plan_wrapper">
+                <div className="pick_plan_container">
+                  {pick_plan.map((item, index) => (
+                    <div key={index} className="emi_plan_box">
+                      <div className="emi_pan_box_upper">
+                        <p className="emi_month">{item.month}</p>
+                        <p className="emi_discount">SAVE {item.discount}</p>
+                      </div>
+                      <div className="emi_pan_box_lower">
+                        <p className="emi_amount">₹{item.emiAmount}/mo</p>
+                        <p className="plan_total_amount">
+                          TOTAL ₹{item.totalAmount}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
