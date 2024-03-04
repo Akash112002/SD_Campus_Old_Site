@@ -126,7 +126,7 @@ const StepperBox = ({ coupon, course, from }) => {
       noOfInstallments: from !== 'emi' ? '' : selectedPlan,
       eachInstallmentAmount: from !== 'emi' ? '' : emiInstallment,
       fullAmount: from !== 'emi' ? '' : totalAmountOfInstallment,
-      utm_campaign: '', 
+      utm_campaign: '',
       utm_medium: '',
       utm_source: '',
       // totalAmount: 1.1,

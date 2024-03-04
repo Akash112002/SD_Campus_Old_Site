@@ -14,6 +14,8 @@ import { IoMdArrowDropdown } from "react-icons/io";
 const MyPurchase = () => {
   const { myPurchaseData, myPurchase, reInitiatePayment } = useContext(CoursesData);
 
+  const navigate = useNavigate()
+
   const emi_data = [
     {
       emi_no: "1ST-EMI",
@@ -109,8 +111,8 @@ const MyPurchase = () => {
     console.log(id);
     reInitiatePayment(id);
 
-  }  
-  
+  }
+
   // const navigate = useNavigate();
   // console.log("TT", myPurchaseData)
   return (
@@ -167,7 +169,7 @@ const MyPurchase = () => {
                         className="purchase_download_btn"
                         onClick={() => alert("Coming Soon...")}
                       > */}
-                    <button className="purchase_download_btn" onClick={(e) => handleInvoice(e, item?.invoice)}>
+                      <button className="purchase_download_btn" onClick={(e) => handleInvoice(e, item?.invoice)}>
                         <GrDownload /> Download Invoice
                       </button>
                       <button
@@ -271,7 +273,7 @@ const MyPurchase = () => {
                         account, you will receive a refund. Don't worry, your
                         money is safe.{" "}
                       </p> */}
-                    {/* {(item.platform == 'website' && item?.courseOrderId != "") &&
+                      {/* {(item.platform == 'website' && item?.courseOrderId != "") &&
                       <button className="pay_again_btn" onClick={() => handleRepayment(item?.courseOrderId)}>
                         Pay Again
                       </button>

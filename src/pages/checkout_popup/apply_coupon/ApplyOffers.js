@@ -25,6 +25,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
     setEmiInstallment, emiInstallment,
     setVerifyCouponResponse
   } = useContext(CoursesData);
+  // console.log('emi install', emiInstallment)
   // const { freePurchaseCourses, setEmiInstallment, emiInstallment } = useContext(CoursesData)
   useEffect(() => {
     setCouponReset(false);
@@ -153,7 +154,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                   </div>
 
                   <div className="subtotal_right">
-                    <p> &nbsp;₹  {from !== 'emi' ? course?.discount : emiInstallment.toFixed(1)} </p>
+                    <p> &nbsp;₹  {from !== 'emi' ? course?.discount : emiInstallment?.toFixed(1)} </p>
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
