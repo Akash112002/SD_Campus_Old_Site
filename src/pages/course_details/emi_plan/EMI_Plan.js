@@ -40,7 +40,7 @@ const EMI_Plan = ({
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  useEffect(() => {}, []);
+  useEffect(() => { }, []);
   // console.log('Course Emi', course?.data?.emiOptions)
   return (
     <>
@@ -68,12 +68,12 @@ const EMI_Plan = ({
           <div className="emi_plan_lower">
             <div className="pick_plan">
               <h2>Please pick your plan</h2>
-              <p style={{ border: "1px solid #dfdfdf"  , width: '100%'}}></p>
-              
-               
+              <p style={{ border: "1px solid #dfdfdf", width: '100%' }}></p>
+
+
               <div className="pick_plan_container">
                 {" "}
-                {course?.data?.emiOptions?.map((item, index) => (
+                {course?.data?.emiOptions?.sort((a, b) => (parseInt(a) > parseInt(b)) ? 1 : -1).map((item, index) => (
                   <div
                     className="pick_plan_box"
                     style={{
@@ -128,8 +128,8 @@ const EMI_Plan = ({
                         {item == 1
                           ? course?.data?.discount - 2000
                           : item == 2
-                          ? course?.data?.discount - 1000
-                          : course?.data?.discount}
+                            ? course?.data?.discount - 1000
+                            : course?.data?.discount}
                       </p>
                     </div>
                   </div>
@@ -169,8 +169,8 @@ const EMI_Plan = ({
                     {selectedPlan == 1
                       ? "-₹2000"
                       : selectedPlan == 2
-                      ? "-₹1000"
-                      : 0}
+                        ? "-₹1000"
+                        : 0}
                   </p>
                 </div>
                 {/* <div className="emi_coupon">
@@ -190,8 +190,8 @@ const EMI_Plan = ({
                       ? selectedPlan == 1
                         ? course?.data?.discount - 2000
                         : selectedPlan == 2
-                        ? course?.data?.discount - 1000
-                        : course?.data?.discount
+                          ? course?.data?.discount - 1000
+                          : course?.data?.discount
                       : 0}
                   </p>
                 </div>
@@ -203,8 +203,8 @@ const EMI_Plan = ({
                       ? selectedPlan == 1
                         ? course?.data?.discount - 2000
                         : selectedPlan == 2
-                        ? ((course?.data?.discount - 2000) / 2).toFixed(0)
-                        : (course?.data?.discount / selectedPlan).toFixed(0)
+                          ? ((course?.data?.discount - 2000) / 2).toFixed(0)
+                          : (course?.data?.discount / selectedPlan).toFixed(0)
                       : 0}
                   </p>
                 </div>
@@ -225,8 +225,8 @@ const EMI_Plan = ({
                               ? selectedPlan == 1
                                 ? course?.data?.discount - 2000
                                 : selectedPlan == 2
-                                ? course?.data?.discount - 1000
-                                : course?.data?.discount
+                                  ? course?.data?.discount - 1000
+                                  : course?.data?.discount
                               : 0;
 
                           console.log("helper", helper);
@@ -237,8 +237,8 @@ const EMI_Plan = ({
                             selectedPlan == 1
                               ? course?.data?.discount - 2000
                               : selectedPlan == 2
-                              ? (course?.data?.discount - 2000) / 2
-                              : course?.data?.discount / selectedPlan
+                                ? (course?.data?.discount - 2000) / 2
+                                : course?.data?.discount / selectedPlan
                           );
                         }
                       }
@@ -247,9 +247,8 @@ const EMI_Plan = ({
                     style={{ cursor: "pointer" }}
                   >
                     {selectedPlan !== ""
-                      ? `Buy ${
-                          selectedPlan !== "" ? selectedPlan : ""
-                        } Months ${course?.data?.batchName}`
+                      ? `Buy ${selectedPlan !== "" ? selectedPlan : ""
+                      } Months ${course?.data?.batchName}`
                       : "Select a plan..."}
                   </button>
                 </div>
