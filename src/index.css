@@ -31,3 +31,8 @@ html {
 a {
   text-decoration: none;
 }
+
+::-webkit-scrollbar {
+  width: 0;
+  display: none;
+}
