@@ -78,15 +78,15 @@ export const CoursesDataContext = ({ children }) => {
   const [verifyCouponResponse, setVerifyCouponResponse] = useState();
 
   // ctaBanner
-  const[ctaBanner , setCtaBanner] = useState([]);
+  const [ctaBanner, setCtaBanner] = useState([]);
 
   const navigate = useNavigate();
 
   var previousPageURL = document.refrer;
 
-  const getCTABanners = async (link,linkWith) => {
+  const getCTABanners = async (link, linkWith) => {
     setLoading(true);
-   
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -103,10 +103,10 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-            // console.log(res);
-            setCtaBanner(res?.data?.data);
-            setLoading(false);
-        } 
+          // console.log(res);
+          setCtaBanner(res?.data?.data);
+          setLoading(false);
+        }
         else {
           navigate("/404");
         }
@@ -827,7 +827,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { courseOrderId : id};
+    const data = { courseOrderId: id };
 
     axios
       .post(
@@ -1676,6 +1676,7 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
+        console.log(res?.data)
         setSearchResult(res?.data);
         setLoading(false);
       })
@@ -1685,8 +1686,8 @@ export const CoursesDataContext = ({ children }) => {
 
   // console.log(emiInstallment)
   let contextData = {
-    ctaBanner:ctaBanner,
-    getCTABanners :getCTABanners,
+    ctaBanner: ctaBanner,
+    getCTABanners: getCTABanners,
     getCourses: getCourses,
     getBatchDetailsById: getBatchDetailsById,
     getAllTestSeries: getAllTestSeries,

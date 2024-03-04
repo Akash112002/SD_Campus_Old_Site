@@ -235,6 +235,26 @@ const CourseDetails = () => {
                   <p>{course?.data?.teachers[0]?.name}</p>
                 </div>
               </div>
+              {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
+                {" "}
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <MdOutlineAssignmentInd className="course_detail_icon" />
+                  </div>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "5px",
+                    }}
+                  >
+                    <p style={{ color: "var(--textGray)" }}>EMI option available</p>
+                    <p className="btn_emi_view_details" id="see_emi_option">View details</p>
+                  </div>
+                </div>
+
+              </span>} */}
+
             </div>
             <div className="course_details_lower_right">
               <div>
@@ -260,7 +280,7 @@ const CourseDetails = () => {
                 {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                   {" "}
                   <p className="see_emi_option" id="see_emi_option">
-                    See EMI Options
+                    View EMI Options
                   </p>
                 </span>}
               </div>

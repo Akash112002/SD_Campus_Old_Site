@@ -8,7 +8,7 @@ import cta1Image from "../../../assets/cta/uttam_batch_class_6th.png";
 import cta2Image from "../../../assets/cta/ujjwal_batch_class_9th.png";
 import { CoursesData } from '../../../context/courses/Courses';
 
-const ctas = [
+const ctaBanner = [
     { image: cta1Image, url: 'https://www.sdcampus.com/jnv-school/jnv-class-6th-one-year-program' },
     { image: cta2Image, url: 'https://www.sdcampus.com/jnv-school/jnv-class-9th-one-year-program' }
 ];
@@ -18,10 +18,10 @@ const STORAGE_KEY = 'modalsShown';
 export default function UseModal() {
     const [open, setOpen] = useState(false);
     const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
-    const { ctaBanner  } = useContext(CoursesData);
+    // const { ctaBanner  } = useContext(CoursesData);
 
     useEffect(() => {
-        
+
         const modalsShown = localStorage.getItem(STORAGE_KEY);
         const timer = setTimeout(() => {
             if (!modalsShown) {

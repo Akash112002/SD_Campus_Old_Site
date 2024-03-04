@@ -3,7 +3,6 @@
   margin-top: 3rem;
 }
 
-.emi_plan_container,
 .emi_plan_header {
   width: 100%;
   display: flex;
@@ -13,7 +12,25 @@
   gap: 1.5rem;
 }
 
-.emi_plan_header>h1 {
+.pick_plan_container {
+  width: 100%;
+}
+
+.emi_plan_box {
+  width: 100%;
+  border: 1px solid #dfdfdf;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.emi_plan_header > h1 {
   font-size: 1.8rem;
 }
 
@@ -22,7 +39,6 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 35%;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   padding: 0px 1rem;
   border-radius: 7px;
@@ -36,7 +52,7 @@
   font-size: 1.3rem;
 }
 
-.pick_plan>h2 {
+.pick_plan > h2 {
   padding: 1.4rem;
   font-size: 1.4rem;
 }
@@ -86,6 +102,10 @@
   margin-top: 1rem;
 }
 
+.emi_plan_lower_left > img {
+  width: 100%;
+}
+
 .pick_plan {
   border: 1px solid #d9d9d9;
   width: 600px;
@@ -102,6 +122,7 @@
   -o-border-radius: 10px;
 }
 
+<<<<<<< HEAD
 .order_summary {
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   width: 600px;
@@ -242,85 +263,17 @@
   text-align: center;
 }
 
+=======
+>>>>>>> b9cf8481328421548dcecb4ca6f77773729cc3a6
 @media (max-width: 1024px) {
-  .emi_plan_lower {
-    grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
-    gap: 1rem;
-  }
-
-  .pick_plan,
-  .order_summary {
-    width: 470px;
-  }
 }
 
 @media (max-width: 768px) {
-  .emi_plan_lower {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .pick_plan,
-  .order_summary {
-    width: 90%;
-  }
-
-  .check_emi_plan {
-    width: 60%;
-  }
 }
 
 @media (max-width: 500px) {
-  .emi_plan_header>h1 {
+  .emi_plan_header > h1 {
     font-size: 1.4rem;
     text-align: center;
-  }
-
-  .check_emi_plan {
-    width: 90%;
-  }
-
-  .pick_plan,
-  .order_summary {
-    width: 100%;
-  }
-
-  .pick_plan>h2 {
-    font-size: 1.2rem;
-  }
-
-  .pick_plan_box h3 {
-    font-size: 0.9rem;
-  }
-
-  .discount_text {
-    font-size: 12px;
-  }
-
-  .emi_real_price {
-    font-size: 12px;
-  }
-
-  .emi_dis_price {
-    font-size: 0.8rem;
-  }
-
-  .payment_summary_footer {
-    padding: 0.7rem;
-  }
-
-  .payment_summary_footer>div {
-    gap: 7px;
-  }
-
-  .payment_summary_footer>div>p {
-    font-size: 0.7rem;
-    text-align: center;
-  }
-
-  .summary_footer_icon {
-    font-size: 1.1rem;
   }
 }
