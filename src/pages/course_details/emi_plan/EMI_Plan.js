@@ -13,6 +13,7 @@ import emiPic1 from "../../../assets/emiPic1.png";
 import emiPic2 from "../../../assets/emiPic2.png";
 import emiPic3 from "../../../assets/emiPic3.png";
 import recommPic from "../../../assets/recommended.png";
+import Slider from "react-slick";
 
 const EMI_Plan = ({
   course,
@@ -94,6 +95,17 @@ const EMI_Plan = ({
 
   // useEffect(()=>)
   // console.log('Course Emi', couponCode)
+  const settings = {
+    infinite: true,
+    autoplay: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    prevArrow: false,
+    nextArrow: false,
+  };
+
   return (
     <>
       <Toaster />
@@ -109,17 +121,23 @@ const EMI_Plan = ({
 
           <div className="emi_plan_lower">
             <div className="emi_plan_lower_left">
-              <div className="emi_left_slider">
-                <img src={emiPic1} alt="slideImg"></img>
-                <div className="emi_left_descrip">
-                  {" "}
-                  <h2>Interactive live Classes</h2>
-                  <p>
-                    Live Chat with the teacher, engage in discussion and Ask’s
-                    Doubts - all during a class
-                  </p>
-                </div>
-              </div>
+              <Slider {...settings}
+              >
+
+                {emi_slider?.map((item, index) => {
+                  return (
+                    <div className="emi_left_slider" key={index}>
+                      <img src={item?.img} alt="slideImg"></img>
+                      <div className="emi_left_descrip">
+                        {" "}
+                        <h2>{item?.title}</h2>
+                        <p>{item?.descrip} </p>
+                      </div>
+                    </div>
+                  )
+                })}
+              </Slider>
+
             </div>
 
             <div className="emi_plan_lower_right">
@@ -268,7 +286,7 @@ const EMI_Plan = ({
                         }
                       }}
                     >
-                      Enroll Now..
+                      Enroll Now
                     </button>
                   </div>
                 )}
