@@ -343,6 +343,8 @@
 
   .see_emi_option {
     font-size: 0.8rem;
+    display: block;
+    text-align: center;
   }
 }
 
