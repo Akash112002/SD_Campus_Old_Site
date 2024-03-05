@@ -25,7 +25,7 @@ const EMI_Plan = ({
   const { verifyCoupon, verifyCouponResponse, setVerifyCouponResponse } =
     useContext(CoursesData);
 
-  console.log("verifyCoiupon", verifyCouponResponse);
+  // console.log("verifyCoiupon", verifyCouponResponse);
   const navigate = useNavigate();
   const {
     freePurchaseCourses,
@@ -42,7 +42,7 @@ const EMI_Plan = ({
   const [emiSelected, setEmiSelected] = useState(false);
   const [couponApplied, setCouponApplied] = useState(false);
   const [couponCode, setCouponCode] = useState("");
-  useEffect(() => {}, []);
+  useEffect(() => { }, []);
 
   const handleVerifyCoupon = () => {
     const data = {
@@ -136,11 +136,11 @@ const EMI_Plan = ({
 
               <div className="pick_plan_wrapper">
                 <div className="pick_plan_container">
-                  <img
+                  {/* <img
                     src={recommPic}
                     alt="recommended"
                     className="recommended-img"
-                  />
+                  /> */}
                   {course?.data?.emiOptions
                     ?.sort((a, b) => (parseInt(a) > parseInt(b) ? 1 : -1))
                     .map((item, index) => (
@@ -162,6 +162,12 @@ const EMI_Plan = ({
                           setEmiSelected(true);
                         }}
                       >
+
+                        {(index == 1 ? true : false) && < img
+                          src={recommPic}
+                          alt="recommended"
+                          className="recommended-img"
+                        />}
                         <div className="emi_plan_box_left">
                           <p className="emi_month">
                             {item} Months - {course?.data?.batchName}
@@ -174,8 +180,8 @@ const EMI_Plan = ({
                             {item == 1
                               ? "SAVE ₹2000"
                               : item == 2
-                              ? "SAVE ₹1000"
-                              : ""}
+                                ? "SAVE ₹1000"
+                                : ""}
                           </p>
                         </div>
                         <div className="emi_plan_box_right">
@@ -239,11 +245,11 @@ const EMI_Plan = ({
                                 ? selectedPlan == 1
                                   ? course?.data?.discount - 2000
                                   : selectedPlan == 2
-                                  ? course?.data?.discount - 1000
-                                  : course?.data?.discount
+                                    ? course?.data?.discount - 1000
+                                    : course?.data?.discount
                                 : 0;
 
-                            console.log("helper", helper);
+                            // console.log("helper", helper);
                             setTotalAmountOfInstallment(helper);
                             setFrom("emi");
                             handleClickOpen();
@@ -253,8 +259,8 @@ const EMI_Plan = ({
                                   ? selectedPlan == 1
                                     ? course?.data?.discount - 2000
                                     : selectedPlan == 2
-                                    ? (course?.data?.discount - 1000) / 2
-                                    : course?.data?.discount / selectedPlan
+                                      ? (course?.data?.discount - 1000) / 2
+                                      : course?.data?.discount / selectedPlan
                                   : course?.data?.discount / selectedPlan
                                 : course?.data?.discount / selectedPlan
                             );
