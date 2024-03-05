@@ -313,6 +313,10 @@
   width: 100%;
 }
 
+.emi_icon {
+  font-size: 1.1rem;
+}
+
 .pick_plan {
   border: 1px solid #d9d9d9;
   width: 600px;
@@ -338,7 +342,6 @@
   text-align: center;
   padding: 1rem;
 }
-
 
 @media (max-width: 768px) {
   .recommended-img {

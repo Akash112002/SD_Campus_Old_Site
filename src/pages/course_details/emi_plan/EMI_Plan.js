@@ -14,6 +14,7 @@ import emiPic2 from "../../../assets/emiPic2.png";
 import emiPic3 from "../../../assets/emiPic3.png";
 import recommPic from "../../../assets/recommended.png";
 import Slider from "react-slick";
+import { LuBadgePercent } from "react-icons/lu";
 
 const EMI_Plan = ({
   course,
@@ -40,8 +41,8 @@ const EMI_Plan = ({
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
-  const [emiSelected, setEmiSelected] = useState(false);
-  const [couponApplied, setCouponApplied] = useState(false);
+  const [emiSelected, setEmiSelected] = useState(true);
+  const [couponApplied, setCouponApplied] = useState(true);
   const [couponCode, setCouponCode] = useState("");
   useEffect(() => {}, []);
 
@@ -117,6 +118,21 @@ const EMI_Plan = ({
               <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
               Sainik Preparation
             </h1>
+            <p
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                color: "var(--textGray)",
+              }}
+            >
+              {" "}
+              <span style={{ color: "var(--secondaryColor)" }}>
+                {" "}
+                <LuBadgePercent className="emi_icon" />
+              </span>
+              Best EMI Plan & Pricing
+            </p>
           </div>
 
           <div className="emi_plan_lower">
