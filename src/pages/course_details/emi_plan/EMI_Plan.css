@@ -14,6 +14,14 @@
 
 .pick_plan_container {
   width: 100%;
+  position: relative;
+}
+
+.recommended-img {
+  position: absolute;
+  width: 6rem;
+  bottom: 41.5%;
+  right: 5%;
 }
 
 .emi_plan_box {
@@ -22,6 +30,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 1rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -30,8 +39,28 @@
   -o-border-radius: 10px;
 }
 
-.emi_plan_header>h1 {
+.emi_plan_header > h1 {
   font-size: 1.8rem;
+}
+
+.emi_plan_box_left {
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: var(--textGray);
+  font-size: 0.9rem;
+}
+
+.emi_amount {
+  font-weight: 600;
+}
+
+.emi_plan_box_right {
+  width: 20%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
 
 .check_emi_plan {
@@ -52,7 +81,7 @@
   font-size: 1.3rem;
 }
 
-.pick_plan>h2 {
+.pick_plan > h2 {
   padding: 1.4rem;
   font-size: 1.4rem;
 }
@@ -92,21 +121,6 @@
   color: #1e7026;
 }
 
-.order_summary {
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
-  width: 600px;
-  border-radius: 10px;
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  -ms-border-radius: 10px;
-  -o-border-radius: 10px;
-  padding-bottom: 0.8rem;
-}
-
-.order_summary>h2 {
-  padding: 1.4rem;
-}
-
 .emi_coupon_icon {
   color: var(--secondaryColor);
   font-size: 1.3rem;
@@ -119,8 +133,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
+  gap: 10px;
   padding: 8px;
+  margin-right: 1rem;
 }
 
 .emi_coupon_input {
@@ -161,7 +176,7 @@
   font-size: 0.9rem;
 }
 
-.emi_button>button {
+.emi_button > button {
   background: var(--secondaryColor);
   color: #fff;
   width: 100%;
@@ -178,16 +193,15 @@
 }
 
 .product_amount,
-.emi_discount,
 .emi_total_amnt {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #dfdfdf;
+  /* border-bottom: 1px solid #dfdfdf; */
   padding-bottom: 10px;
   font-weight: 500;
-  padding: 0.7rem 1.4rem;
+  /* padding: 0.7rem 1.4rem; */
 }
 
 .discount_text {
@@ -216,7 +230,7 @@
   width: 100%;
   justify-content: space-between;
   color: var(--secondaryColor);
-  border: 1px solid #dfdfdf;
+  /* border: 1px solid #dfdfdf; */
   padding: 1rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -225,7 +239,7 @@
   -o-border-radius: 10px;
 }
 
-.payment_summary_footer>div {
+.payment_summary_footer > div {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -233,7 +247,7 @@
   align-items: center;
 }
 
-.payment_summary_footer>div>p {
+.payment_summary_footer > div > p {
   font-size: 0.9rem;
   color: var(--dimBlack);
 }
@@ -247,7 +261,6 @@
   text-align: center;
 }
 
-
 .emi_plan_lower {
   width: 100%;
   display: grid;
@@ -255,12 +268,48 @@
   gap: 1.5rem;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 1rem;
+  margin-top: 2rem;
 }
 
-.emi_plan_lower_left>img {
+.emi_left_slider > img {
   width: 100%;
 }
+
+.emi_left_descrip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  flex-direction: column;
+}
+
+.emi_left_slider {
+  width: 100%;
+}
+
+.emi_left_descrip > p {
+  color: var(--textGray);
+}
+
+.emi_month {
+  color: var(--dimBlack);
+  font-weight: 600;
+}
+
+/* .emi_plan_lower_left {
+  overflow: hidden;
+  width: 100%;
+}
+
+.emi_left_slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.slide {
+  flex: 0 0 100%;
+  width: 100%;
+} */
 
 .pick_plan {
   border: 1px solid #d9d9d9;
@@ -278,13 +327,90 @@
   -o-border-radius: 10px;
 }
 
-@media (max-width: 1024px) {}
+.plan_total_amount {
+  font-size: 14px;
+  color: var(--textGray);
+}
+.request_callback {
+  text-align: center;
+  padding: 1rem;
+}
 
-@media (max-width: 768px) {}
+@media (max-width: 1024px) {
+}
+
+@media (max-width: 768px) {
+  .recommended-img {
+    bottom: 44%;
+  }
+}
 
 @media (max-width: 500px) {
-  .emi_plan_header>h1 {
-    font-size: 1.4rem;
+  .emi_plan_lower {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .emi_plan_header > h1 {
+    font-size: 1.3rem;
     text-align: center;
+  }
+
+  .emi_left_descrip > h2 {
+    font-size: 1.1rem;
+  }
+
+  .emi_left_descrip > p {
+    font-size: 0.9rem;
+  }
+
+  .emi_left_descrip {
+    text-align: center;
+  }
+
+  .emi_plan_box {
+    width: 100%;
+    border: 1px solid #dfdfdf;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: 10px;
+    -webkit-border-radius: 10px;
+    -moz-border-radius: 10px;
+    -ms-border-radius: 10px;
+    -o-border-radius: 10px;
+  }
+
+  .emi_plan_box_left {
+    width: 70%;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .emi_plan_box_right {
+    width: 30%;
+    gap: 10px;
+    font-size: 0.8rem;
+  }
+
+  .plan_total_amount {
+    font-size: 12px;
+  }
+
+  .recommended-img {
+    bottom: 41%;
+    right: 10%;
+  }
+}
+
+@media (max-width: 400px) {
+  .recommended-img {
+    bottom: 41.4%;
   }
 }

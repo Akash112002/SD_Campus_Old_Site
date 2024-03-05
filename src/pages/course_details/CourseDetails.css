@@ -325,7 +325,7 @@
   }
 
   .course_details_rightside > h1 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
   }
 
   .details_batch {
@@ -339,6 +339,10 @@
   .course_header_fix {
     flex-direction: column;
     padding: 1.5rem;
+  }
+
+  .see_emi_option {
+    font-size: 0.8rem;
   }
 }
 
