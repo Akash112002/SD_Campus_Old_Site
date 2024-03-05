@@ -100,6 +100,8 @@ const App = () => {
     }
   }, []);
 
+  console.log('Inner Width', window.innerWidth)
+
   return (
     <>
       <div style={{ width: "100%" }}>
