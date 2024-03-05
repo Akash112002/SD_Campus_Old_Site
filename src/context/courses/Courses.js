@@ -844,6 +844,30 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+  const emiInitiatePayment = async (emiId , courseOrderId , installmentNumber , amount) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { emiId : emiId , courseOrderId: courseOrderId  , installmentNumber , amount };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/emiInitiatePayment`,
+        data,
+        config
+      )
+      .then((res) => {
+        window.location.href = res?.data?.data?.paymentUrl;
+      })
+
+      .catch((e) => console.log(e));
+  };
   //verufy coupon
   const verifyCoupon = (details) => {
     const token = localStorage.getItem("token");
@@ -1801,6 +1825,8 @@ export const CoursesDataContext = ({ children }) => {
     selectedPlan: selectedPlan,
     setTotalAmountOfInstallment: setTotalAmountOfInstallment,
     totalAmountOfInstallment: totalAmountOfInstallment,
+    reInitiatePayment: reInitiatePayment,
+    emiInitiatePayment : emiInitiatePayment
   };
 
   // const msg = 'hello'

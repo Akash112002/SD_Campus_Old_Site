@@ -7,13 +7,13 @@ import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-import { Category } from "@mui/icons-material";
+import { Category, Instagram } from "@mui/icons-material";
 import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 
 const MyPurchase = () => {
-  const { myPurchaseData, myPurchase, reInitiatePayment } = useContext(CoursesData);
-
+  const { myPurchaseData, myPurchase, reInitiatePayment , emiInitiatePayment } = useContext(CoursesData);
+  
   const emi_data = [
     {
       emi_no: "1ST-EMI",
@@ -55,9 +55,11 @@ const MyPurchase = () => {
 
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const[ courseOrderId , setcourseOrderId] = useState("");
 
-  const toggleDropdown = () => {
+  const toggleDropdown = (id) => {
     setIsDropdownOpen(!isDropdownOpen);
+    setcourseOrderId(id)
   };
 
   useEffect(() => {
@@ -70,8 +72,10 @@ const MyPurchase = () => {
 
   // useEffect(() => { myPurchase() }, [])
 
-  const handleInvoice = async (e, url, id) => {
+  const handleInvoice = async (e, url, id ) => {
     e.preventDefault();
+    // console.log(item)
+    // debugger;
     if (url == "") {
       const token = localStorage.getItem("token");
       const authToken = token;
@@ -106,12 +110,17 @@ const MyPurchase = () => {
 
   const handleRepayment = (id) => {
     // console.log();
-    console.log(id);
+    // console.log(id);
     reInitiatePayment(id);
 
   }  
+
+  const handleEmiPayment = (emiId, courseOrderId , installmentNumber , amount ) => {
+    
+    emiInitiatePayment(emiId , courseOrderId , installmentNumber , amount);
+  }
   
-  // const navigate = useNavigate();
+  const navigate = useNavigate();
   // console.log("TT", myPurchaseData)
   return (
     <>
@@ -167,7 +176,9 @@ const MyPurchase = () => {
                         className="purchase_download_btn"
                         onClick={() => alert("Coming Soon...")}
                       > */}
-                    <button className="purchase_download_btn" onClick={(e) => handleInvoice(e, item?.invoice)}>
+                    <button className="purchase_download_btn"
+                    //  onClick={(e) => handleInvoice(e, item?.invoice , item?.courseOrderId , item)}
+                     >
                         <GrDownload /> Download Invoice
                       </button>
                       <button
@@ -181,6 +192,66 @@ const MyPurchase = () => {
                         Let's Study
                       </button>
                     </div>
+                    
+                    {item?.isEmi && 
+                    <>
+                       <p style={{ border: "1px solid #efefef" }}></p>
+                       <div className="dropdown_emi">
+                      <div
+                        className="dropdown_emi_header"
+                        onClick={() => toggleDropdown(item?.courseOrderId)}
+                      >
+                        <p>Installment</p>
+                        <IoMdArrowDropdown />
+                      </div>
+
+                      {(isDropdownOpen && courseOrderId == item?.courseOrderId) && (
+                        <>
+                          {" "}
+                          <p style={{ border: "1px solid #efefef" }}></p>
+                          <div className="dropdown_emi_lower">
+                            <div className="dropdown_emi_lower_container">
+                              {item?.emiArray.map((item2, index) => (
+                                <div className="dropdown_emi_box" key={index}>
+                                  <p>{`${item2.installmentNumber} ST-EMI`}</p>
+                                  <div className="emi_payment">
+                                    <p>Due Date:</p>
+                                    <p>{item2.dueDate}</p>
+                                  </div>
+                                  <div className="emi_payment">
+                                    <p>Paid Date:</p>
+                                    <p>{item2.paidDate}</p>
+                                  </div>
+                                  <div className="emi_payment">
+                                    <p>Amount:</p>
+                                    <p>{item2.amount}</p>
+                                  </div>
+
+                                  <div className="emi_buttons">
+                                    {" "}
+                                      { item2?.paid ?  
+                                      <button className="emi_paid_button">
+                                        Paid 
+                                      </button> :  item2?.next ? 
+                                  
+                                      <button onClick={ () => handleEmiPayment(item2?.emiId , item2?.courseOrderId , item2?.installmentNumber ,  item2?.amount)} className="emi_pay_button">
+                                        Pay Now
+                                      </button> : 
+                                      <></>
+                                      // <button disabled={true} className="emi_pay_button">
+                                      //   Pay Now
+                                      // </button>
+                                      }
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        </>
+                      )}
+                    </div>
+                    </>
+                    }
                   </div>
                 ) : (
                   <div className="purchase_box" key={index}>
@@ -204,7 +275,7 @@ const MyPurchase = () => {
                         </span>
                       </div>
                     </div>
-                    <p style={{ border: "1px solid #efefef" }}></p>
+                    {/* <p style={{ border: "1px solid #efefef" }}></p>
                     <div className="dropdown_emi">
                       <div
                         className="dropdown_emi_header"
@@ -254,28 +325,19 @@ const MyPurchase = () => {
                                       </button>
                                     )}
                                   </div>
-
-                                  {/* {index === 3 && <button>Button 1</button>}
-                                  {index === 4 && <button>Button 1</button>}
-                                  {index === 5 && <button>Button 1</button>} */}
                                 </div>
                               ))}
                             </div>
                           </div>
                         </>
                       )}
-                    </div>
+                    </div> */}
                     <div className="failed_box_lower">
-                      {/* <p>
-                        Note:- In case the money has been deducted from your
-                        account, you will receive a refund. Don't worry, your
-                        money is safe.{" "}
-                      </p> */}
-                    {/* {(item.platform == 'website' && item?.courseOrderId != "") &&
+                       {(item.platform == 'website' && item?.courseOrderId != "") &&
                       <button className="pay_again_btn" onClick={() => handleRepayment(item?.courseOrderId)}>
                         Pay Again
                       </button>
-                    } */}
+                    }
                     </div>
                   </div>
                 )
