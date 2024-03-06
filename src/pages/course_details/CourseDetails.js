@@ -26,6 +26,8 @@ import EMI_Plan from "./emi_plan/EMI_Plan";
 // import JSXSchema from "jsx-schema";
 import ShareButton from "../../components/ShareButton/ShareButton";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
+import { IoLanguageSharp } from "react-icons/io5";
+
 const CourseDetails = () => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -80,23 +82,20 @@ const CourseDetails = () => {
   // const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
 
   const handleClickScroll = () => {
-    const element = document.getElementById('emi');
+    const element = document.getElementById("emi");
     if (element) {
-
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
-
 
   const handleClickScrollForCallback = () => {
-    const element = document.getElementById('course_desc');
+    const element = document.getElementById("course_desc");
     if (element) {
-
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
   };
-  const [from, setFrom] = useState('')
-  const [emiInstallment, setEmiInstallment] = useState(0)
+  const [from, setFrom] = useState("");
+  const [emiInstallment, setEmiInstallment] = useState(0);
   // console.log('Course Details', course)
   // console.log('Course Details', course?.data?.isEmi)
   // console.log('EMI Installment', emiInstallment)
@@ -165,13 +164,25 @@ const CourseDetails = () => {
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
 
-              <span className="details_batch">For {course?.data?.categoryDetails?.title}</span>
-              {(parseInt(course?.data?.discount) > 0 && parseInt(course?.data?.amount) > 0) ?
+              <span className="details_batch">
+                For {course?.data?.categoryDetails?.title}
+              </span>
+              {parseInt(course?.data?.discount) > 0 &&
+              parseInt(course?.data?.amount) > 0 ? (
+                <span className="details_batch_amount">
+                  ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
+                  {(
+                    ((course?.data?.amount - course?.data?.discount) /
+                      course?.data?.amount) *
+                    100
+                  ).toFixed(0)}
+                  % OFF
+                </span>
+              ) : (
+                <span className="details_batch_amount">Free</span>
+              )}
 
-                <span className="details_batch_amount">₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>  {((course?.data?.amount - course?.data?.discount) / course?.data?.amount * 100).toFixed(0)}% OFF</span>
-                : <span className="details_batch_amount">Free</span>}
-
-              <p className="course_details_header_para" >
+              <p className="course_details_header_para">
                 {/* <span>
                   <ul style={{ listStyleType: 'none' }}>
                     <li>
@@ -201,8 +212,9 @@ const CourseDetails = () => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -254,21 +266,19 @@ const CourseDetails = () => {
                 </div>
 
               </span>} */}
-
             </div>
             <div className="course_details_lower_right">
               <div>
                 {" "}
                 <button
                   onClick={() => {
-
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
                         navigate("/my-courses");
                       }, 1500);
                     } else {
-                      setFrom('')
+                      setFrom("");
                       handleClickOpen();
                     }
                     // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
@@ -277,12 +287,14 @@ const CourseDetails = () => {
                   {" "}
                   Enroll Now
                 </button>
-                {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
-                  {" "}
-                  <p className="see_emi_option" id="see_emi_option">
-                    View EMI Options
-                  </p>
-                </span>}
+                {course?.data?.isEmi && (
+                  <span onClick={() => handleClickScroll()}>
+                    {" "}
+                    <p className="see_emi_option" id="see_emi_option">
+                      View EMI Options
+                    </p>
+                  </span>
+                )}
               </div>
 
               {/* <div className="batch_educator_container">
@@ -296,8 +308,8 @@ const CourseDetails = () => {
               </div> */}
             </div>
           </div>
-        </Wrapper >
-      </div >
+        </Wrapper>
+      </div>
 
       <div className="course_details_option_wrapper">
         <Wrapper>
@@ -316,15 +328,15 @@ const CourseDetails = () => {
             <div className="option_box">
               <div className="option_box_upper">
                 <p>Language</p>
-                <MdOutlineDuo className="option_box_icon" />
+                <IoLanguageSharp className="option_box_icon" />
               </div>
               <div className="option_box_lower">
                 <p>
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -333,7 +345,7 @@ const CourseDetails = () => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -387,7 +399,7 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      <div className="course_description" id='course_desc'>
+      <div className="course_description" id="course_desc">
         <Wrapper>
           <CoursesDescription course={course?.data} />
         </Wrapper>
@@ -409,22 +421,24 @@ const CourseDetails = () => {
         </Wrapper>
       </div>
 
-      {course?.data?.isEmi && <div className="emi_plan_section" id="emi" >
-        <Wrapper>
-
-          <EMI_Plan id="see_emi_option" course={course}
-            // course={course?.data}
-            // payModal={location?.state?.payModal}
-            handleClickScrollForCallback={handleClickScrollForCallback}
-            setEmiInstallment={setEmiInstallment}
-            setFrom={setFrom}
-            setOpen={setOpen}
-            open={open}
-            handleClickOpen={handleClickOpen}
-
-          />
-        </Wrapper>
-      </div>}
+      {course?.data?.isEmi && (
+        <div className="emi_plan_section" id="emi">
+          <Wrapper>
+            <EMI_Plan
+              id="see_emi_option"
+              course={course}
+              // course={course?.data}
+              // payModal={location?.state?.payModal}
+              handleClickScrollForCallback={handleClickScrollForCallback}
+              setEmiInstallment={setEmiInstallment}
+              setFrom={setFrom}
+              setOpen={setOpen}
+              open={open}
+              handleClickOpen={handleClickOpen}
+            />
+          </Wrapper>
+        </div>
+      )}
 
       <div className="free_live_classess">
         <Wrapper>

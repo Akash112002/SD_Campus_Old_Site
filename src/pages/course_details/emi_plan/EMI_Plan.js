@@ -9,6 +9,12 @@ import { FaHandHoldingHeart } from "react-icons/fa";
 import { MdOutlineSecurity } from "react-icons/md";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
+import emiPic1 from "../../../assets/emiPic1.png";
+import emiPic2 from "../../../assets/emiPic2.png";
+import emiPic3 from "../../../assets/emiPic3.png";
+import recommPic from "../../../assets/recommended.png";
+import Slider from "react-slick";
+import { LuBadgePercent } from "react-icons/lu";
 
 const EMI_Plan = ({
   course,
@@ -18,6 +24,10 @@ const EMI_Plan = ({
 }) => {
   const label = { inputProps: { "aria-label": "Switch demo" } };
 
+  const { verifyCoupon, verifyCouponResponse, setVerifyCouponResponse } =
+    useContext(CoursesData);
+
+  // console.log("verifyCoiupon", verifyCouponResponse);
   const navigate = useNavigate();
   const {
     freePurchaseCourses,
@@ -28,20 +38,75 @@ const EMI_Plan = ({
     setTotalAmountOfInstallment,
   } = useContext(CoursesData);
 
-  const pick_plan = [
-    {
-      title: "12 Months - JNV Entrance Exam 2025 For Admission class 6th",
-      discountText: "Price drop ₹7143 + Extra discount ₹857",
-      realPrice: "20000",
-      discountedPrice: "16000",
-    },
-  ];
-
   // const [selectedPlan, setSelectedPlan] = useState(course?.data?.emiOptions[0]);
   // const [selectedPlan, setSelectedPlan] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [emiSelected, setEmiSelected] = useState(true);
+  const [couponApplied, setCouponApplied] = useState(true);
+  const [couponCode, setCouponCode] = useState("");
   useEffect(() => { }, []);
-  // console.log('Course Emi', course?.data?.emiOptions)
+
+  const handleVerifyCoupon = () => {
+    const data = {
+      couponCode: couponCode,
+      // link: item?.link,
+      linkWith: course?.data?.id,
+      link: "batch_emi",
+    };
+
+    if (couponCode !== "") {
+      verifyCoupon(data);
+    } else {
+      toast.error("Enter Coupon Code...");
+    }
+  };
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const emi_slider = [
+    {
+      img: emiPic1,
+      title: "Interactive Live Classes",
+      descrip:
+        "Live Chat with the teacher, engage in discussion and Ask’s Doubts - all during a class.",
+    },
+    {
+      img: emiPic2,
+      title: "Structured Courses",
+      descrip:
+        "All our courses are structured in line with your  exam syllabus to help you best prepare for it",
+    },
+    {
+      img: emiPic3,
+      title: "Live Test and Quizzes",
+      descrip:
+        "Take live Mock Tests curated in line with the exam pattern and stay on track with your preparation",
+    },
+  ];
+
+  // useEffect(() => {
+  //   // Automatically slide every 3 seconds
+  //   const interval = setInterval(() => {
+  //     const nextIndex = (currentIndex + 1) % emi_slider.length;
+  //     setCurrentIndex(nextIndex);
+  //   }, 3000);
+
+  //   return () => clearInterval(interval);
+  // }, [currentIndex, emi_slider.length]);
+
+  // useEffect(()=>)
+  // console.log('Course Emi', couponCode)
+  const settings = {
+    infinite: true,
+    autoplay: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+    prevArrow: false,
+    nextArrow: false,
+  };
+
   return (
     <>
       <Toaster />
@@ -50,235 +115,197 @@ const EMI_Plan = ({
           <div className="emi_plan_header">
             {" "}
             <h1>
-              <span style={{ color: "#E4174F" }}>Best Plan</span> & Pricing
+              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
+              Sainik Preparation
             </h1>
-            {/* <div className="check_emi_plan">
-              <div className="check_emi_left">
-                <HiOutlineCurrencyRupee className="emiplan_icon" />
-                <p>EMI Available</p>
-              </div>
-              <div className="check_emi_right">
-                <p>View EMi Plans</p>
-                <Switch {...label} />
-              </div>
-            </div> */}
+            <p
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "10px",
+                color: "var(--textGray)",
+              }}
+            >
+              {" "}
+              <span style={{ color: "var(--secondaryColor)" }}>
+                {" "}
+                <LuBadgePercent className="emi_icon" />
+              </span>
+              Best EMI Plan & Pricing
+            </p>
           </div>
 
           <div className="emi_plan_lower">
-            <div className="pick_plan">
-              <h2>Choose your plan</h2>
-              <p style={{ border: "1px solid #dfdfdf", width: '100%' }}></p>
-
-
-              <div className="pick_plan_container">
-                {" "}
-                {course?.data?.emiOptions?.map((item, index) => (
-                  <div
-                    className="pick_plan_box"
-                    style={{
-                      border:
-                        selectedPlan == item
-                          ? "2px solid #36CF68"
-                          : "1px solid #d9d9d9",
-                      background: selectedPlan == item ? "#E2FFEC" : "",
-                    }}
-                    key={index}
-                    onClick={() => {
-                      setSelectedIndex(index);
-                      setSelectedPlan(item);
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "2rem",
-                      }}
-                    >
-                      {" "}
-                      <h3>
-                        {item} Months - {course?.data?.batchName}
-                      </h3>
-                      <del>
-                        <p className="emi_real_price">
-                          ₹{course?.data?.discount}
-                        </p>
-                      </del>
-                    </div>
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        gap: "2rem",
-                      }}
-                    >
-                      {" "}
-                      <p className="discount_text">
-                        ₹{(course?.data.amount - course?.data?.discount)}{" "} OFF
-                        {item == 1 || item == 2
-                          ? `+ Extra save ₹${item == 1 ? 2000 : 1000}`
-                          : ""}{" "}
-                      </p>
-                      <p className="emi_dis_price" style={{ color: "#000" }}>
+            <div className="emi_plan_lower_left">
+              <Slider {...settings}>
+                {emi_slider?.map((item, index) => {
+                  return (
+                    <div className="emi_left_slider" key={index}>
+                      <img src={item?.img} alt="slideImg"></img>
+                      <div className="emi_left_descrip">
                         {" "}
-                        ₹
-                        {item == 1
-                          ? course?.data?.discount - 2000
-                          : item == 2
-                            ? course?.data?.discount - 1000
-                            : course?.data?.discount}
-                      </p>
+                        <h2>{item?.title}</h2>
+                        <p>{item?.descrip} </p>
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-              <div className="pick_plan_lower">
-                <p>
-                  Need help?{" "}
-                  <span
-                    onClick={handleClickScrollForCallback}
-                    style={{
-                      color: "var(--secondaryColor)",
-                      fontWeight: "600px",
-                      cursor: "pointer",
-                    }}
-                  >
-                    Request to callback
-                  </span>
-                </p>
-              </div>
+                  );
+                })}
+              </Slider>
             </div>
 
-            <div className="order_summary">
-              <h2>Payment Summary</h2>
-              <p style={{ border: "1px solid #d9d9d9" }}></p>
-              <div className="summary_lower">
-                <div className="product_amount">
-                  <p style={{ color: "var(--textGray)" }}>Batch Price</p>
+            <div className="emi_plan_lower_right">
+              <div className="pick_plan_wrapper">
+                <div className="pick_plan_container">
+                  {/* <img
+                    src={recommPic}
+                    alt="recommended"
+                    className="recommended-img"
+                  /> */}
+                  {course?.data?.emiOptions
+                    ?.sort((a, b) => (parseInt(a) > parseInt(b) ? 1 : -1))
+                    .map((item, index) => (
+                      <div
+                        key={index}
+                        className="emi_plan_box"
+                        style={{
+                          cursor: "pointer",
+                          border:
+                            selectedPlan == item
+                              ? "2px solid #36CF68"
+                              : "1px solid #d9d9d9",
+                          background: selectedPlan == item ? "#E2FFEC" : "",
+                        }}
+                        onClick={() => {
+                          setCouponApplied(false);
+                          setSelectedIndex(index);
+                          setSelectedPlan(item);
+                          setEmiSelected(true);
+                        }}
+                      >
+                        {(index == 0 ? true : false) && (
+                          <img
+                            src={recommPic}
+                            alt="recommended"
+                            className="recommended-img"
+                          />
+                        )}
+                        <div className="emi_plan_box_left">
+                          <p className="emi_month">
+                            {item} Months - {course?.data?.batchName}
+                          </p>
+                          <p
+                            className="emi_discount"
+                            style={{ color: "green" }}
+                          >
+                            {" "}
+                            {item == 1
+                              ? "Save ₹2000"
+                              : item == 2
+                                ? "Save ₹1000"
+                                : ""}
+                          </p>
+                        </div>
+                        <div className="emi_plan_box_right">
+                          <p className="emi_amount">
+                            ₹{(course?.data?.discount / item).toFixed(1)}
+                            <span
+                              style={{
+                                color: "var(--textGray)",
+                                fontWeight: "500",
+                              }}
+                            >
+                              {" "}
+                              /mo
+                            </span>
+                          </p>
+                          <p className="plan_total_amount">
+                            TOTAL ₹{course?.data?.discount}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                </div>
 
-                  <p>₹ {selectedPlan !== "" ? course?.data?.discount : 0}</p>
-                </div>
-                {/* {selectedPlan !== '' ? (selectedPlan == 1 || selectedPlan == 2) ? ( */}
-                <div className="emi_discount">
-                  <p style={{ color: "var(--textGray)" }}>Discount</p>
-                  <p style={{ color: " green", fontWeight: "600" }}>
-                    {" "}
-                    {selectedPlan == 1
-                      ? "-₹ 2000"
-                      : selectedPlan == 2
-                        ? "-₹ 1000"
-                        : "₹ 0"}
-                  </p>
-                </div>
-                {/* <div className="emi_coupon">
-                  <MdOutlineLocalOffer className="emi_coupon_icon" />
-                  <input
-                    type="text"
-                    className="emi_coupon_input"
-                    placeholder="Have Coupon Code?"
-                  />
-                  <span className="coupon_input_select_button">Apply</span>
-                </div> */}
-                <div className="emi_total_amnt">
-                  <p>Total Amount</p>
-                  <p>
-                    ₹
-                    {selectedPlan !== ""
-                      ? selectedPlan == 1
-                        ? course?.data?.discount - 2000
-                        : selectedPlan == 2
-                          ? course?.data?.discount - 1000
-                          : course?.data?.discount
-                      : 0}
-                  </p>
-                </div>
-                <div className="emi_total_amnt">
-                  <p>1st installment</p>
-                  <p>
-                    ₹
-                    {selectedPlan !== ""
-                      ? selectedPlan == 1
-                        ? course?.data?.discount - 2000
-                        : selectedPlan == 2
-                          ? ((course?.data?.discount - 2000) / 2).toFixed(1)
-                          : (course?.data?.discount / selectedPlan).toFixed(1)
-                      : 0}
-                  </p>
-                </div>
-                <div className="emi_button">
-                  <button
-                    onClick={() => {
-                      if (course?.data?.amount == 0) {
-                        // freePurchaseCourses(course?.data?.id);
-                        setTimeout(() => {
-                          navigate("/my-courses");
-                        }, 1500);
-                      } else {
-                        if (selectedPlan == "") {
-                          toast.error("Please select a plan first");
+                {emiSelected && (
+                  <div className="emi_coupon">
+                    {(selectedPlan == 1 || selectedPlan == 2) && (
+                      <>
+                        <MdOutlineLocalOffer className="emi_coupon_icon" />
+                        <input
+                          type="text"
+                          className="emi_coupon_input"
+                          placeholder="Have Coupon Code?"
+                          onChange={(e) => {
+                            setCouponCode(e.target.value);
+                          }}
+                        />
+                        <span
+                          className="coupon_input_select_button"
+                          onClick={() => {
+                            setCouponApplied(true);
+                            handleVerifyCoupon();
+                          }}
+                        >
+                          Apply
+                        </span>
+                      </>
+                    )}
+                    <button
+                      className="enroll_emi_button"
+                      onClick={() => {
+                        if (course?.data?.amount == 0) {
+                          setTimeout(() => {
+                            navigate("/my-courses");
+                          }, 1500);
                         } else {
-                          let helper =
-                            selectedPlan !== ""
-                              ? selectedPlan == 1
-                                ? course?.data?.discount - 2000
-                                : selectedPlan == 2
-                                  ? course?.data?.discount - 1000
-                                  : course?.data?.discount
-                              : 0;
+                          if (selectedPlan == "") {
+                            toast.error("Please select a plan first");
+                          } else {
+                            let helper =
+                              selectedPlan !== ""
+                                ? selectedPlan == 1
+                                  ? course?.data?.discount - 2000
+                                  : selectedPlan == 2
+                                    ? course?.data?.discount - 1000
+                                    : course?.data?.discount
+                                : 0;
 
-                          console.log("helper", helper);
-                          setTotalAmountOfInstallment(helper);
-                          setFrom("emi");
-                          handleClickOpen();
-                          setEmiInstallment(
-                            selectedPlan == 1
-                              ? course?.data?.discount - 2000
-                              : selectedPlan == 2
-                                ? (course?.data?.discount - 2000) / 2
+                            // console.log("helper", helper);
+                            setTotalAmountOfInstallment(helper);
+                            setFrom("emi");
+                            handleClickOpen();
+                            setEmiInstallment(
+                              couponApplied
+                                ? verifyCouponResponse?.status
+                                  ? selectedPlan == 1
+                                    ? course?.data?.discount - 2000
+                                    : selectedPlan == 2
+                                      ? (course?.data?.discount - 1000) / 2
+                                      : course?.data?.discount / selectedPlan
+                                  : course?.data?.discount / selectedPlan
                                 : course?.data?.discount / selectedPlan
-                          );
+                            );
+                          }
                         }
-                      }
-                      // window.open("https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en&gl=US", "_blank");
-                    }}
-                    style={{ cursor: "pointer" }}
-                  >
-                    {selectedPlan !== ""
-                      ? `Buy ${selectedPlan !== "" ? selectedPlan : ""
-                      } Months ${course?.data?.batchName}`
-                      : "Select a plan..."}
-                  </button>
-                </div>
-                <div className="payment_summary_footer_container">
-                  {" "}
-                  <div className="payment_summary_footer">
-                    <div
-                      style={{
-                        borderRight: "1px solid #dfdfdf",
-                        paddingRight: "10px",
                       }}
                     >
-                      <FaHandHoldingHeart className="summary_footer_icon" />
-                      <p>Trusted by 50K+ Students</p>
-                    </div>
-                    <div
-                      style={{
-                        borderRight: "1px solid #dfdfdf",
-                        paddingRight: "10px",
-                      }}
-                    >
-                      <MdOutlineSecurity className="summary_footer_icon" />
-                      <p>Secure Payments</p>
-                    </div>
-                    <div>
-                      <MdOutlineCastForEducation className="summary_footer_icon" />
-                      <p>Affordable Education</p>
-                    </div>
+                      Enroll Now
+                    </button>
                   </div>
-                </div>
+                )}
               </div>
+              <p className="request_callback">
+                Need mentor assistance?{" "}
+                <span
+                  style={{
+                    color: "var(--secondaryColor)",
+                    fontWeight: "600",
+                    cursor: "pointer",
+                  }}
+                >
+                  Request Callback
+                </span>
+              </p>
             </div>
           </div>
         </div>
