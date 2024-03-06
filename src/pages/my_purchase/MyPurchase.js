@@ -12,8 +12,8 @@ import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 
 const MyPurchase = () => {
-  const { myPurchaseData, myPurchase, reInitiatePayment , emiInitiatePayment } = useContext(CoursesData);
-  
+  const { myPurchaseData, myPurchase, reInitiatePayment, emiInitiatePayment } = useContext(CoursesData);
+
   const emi_data = [
     {
       emi_no: "1ST-EMI",
@@ -55,7 +55,7 @@ const MyPurchase = () => {
 
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const[ courseOrderId , setcourseOrderId] = useState("");
+  const [courseOrderId, setcourseOrderId] = useState("");
 
   const toggleDropdown = (id) => {
     setIsDropdownOpen(!isDropdownOpen);
@@ -72,7 +72,7 @@ const MyPurchase = () => {
 
   // useEffect(() => { myPurchase() }, [])
 
-  const handleInvoice = async (e, url, id ) => {
+  const handleInvoice = async (e, url, id) => {
     e.preventDefault();
     // console.log(item)
     // debugger;
@@ -113,13 +113,13 @@ const MyPurchase = () => {
     // console.log(id);
     reInitiatePayment(id);
 
-  }  
-
-  const handleEmiPayment = (emiId, courseOrderId , installmentNumber , amount ) => {
-    
-    emiInitiatePayment(emiId , courseOrderId , installmentNumber , amount);
   }
-  
+
+  const handleEmiPayment = (emiId, courseOrderId, installmentNumber, amount) => {
+
+    emiInitiatePayment(emiId, courseOrderId, installmentNumber, amount);
+  }
+
   const navigate = useNavigate();
   // console.log("TT", myPurchaseData)
   return (
@@ -172,13 +172,13 @@ const MyPurchase = () => {
                     <p style={{ border: "1px solid #efefef" }}></p>
 
                     <div className="purchase_box_lower">
-                      {/* <button
+                      <button
                         className="purchase_download_btn"
                         onClick={() => alert("Coming Soon...")}
+                      >
+                        {/* <button className="purchase_download_btn"
+                        onClick={(e) => handleInvoice(e, item?.invoice, item?.courseOrderId, item)}
                       > */}
-                    <button className="purchase_download_btn"
-                    //  onClick={(e) => handleInvoice(e, item?.invoice , item?.courseOrderId , item)}
-                     >
                         <GrDownload /> Download Invoice
                       </button>
                       <button
@@ -192,65 +192,65 @@ const MyPurchase = () => {
                         Let's Study
                       </button>
                     </div>
-                    
-                    {item?.isEmi && 
-                    <>
-                       <p style={{ border: "1px solid #efefef" }}></p>
-                       <div className="dropdown_emi">
-                      <div
-                        className="dropdown_emi_header"
-                        onClick={() => toggleDropdown(item?.courseOrderId)}
-                      >
-                        <p>Installment</p>
-                        <IoMdArrowDropdown />
-                      </div>
 
-                      {(isDropdownOpen && courseOrderId == item?.courseOrderId) && (
-                        <>
-                          {" "}
-                          <p style={{ border: "1px solid #efefef" }}></p>
-                          <div className="dropdown_emi_lower">
-                            <div className="dropdown_emi_lower_container">
-                              {item?.emiArray.map((item2, index) => (
-                                <div className="dropdown_emi_box" key={index}>
-                                  <p>{`${item2.installmentNumber} ST-EMI`}</p>
-                                  <div className="emi_payment">
-                                    <p>Due Date:</p>
-                                    <p>{item2.dueDate}</p>
-                                  </div>
-                                  <div className="emi_payment">
-                                    <p>Paid Date:</p>
-                                    <p>{item2.paidDate}</p>
-                                  </div>
-                                  <div className="emi_payment">
-                                    <p>Amount:</p>
-                                    <p>{item2.amount}</p>
-                                  </div>
-
-                                  <div className="emi_buttons">
-                                    {" "}
-                                      { item2?.paid ?  
-                                      <button className="emi_paid_button">
-                                        Paid 
-                                      </button> :  item2?.next ? 
-                                  
-                                      <button onClick={ () => handleEmiPayment(item2?.emiId , item2?.courseOrderId , item2?.installmentNumber ,  item2?.amount)} className="emi_pay_button">
-                                        Pay Now
-                                      </button> : 
-                                      <></>
-                                      // <button disabled={true} className="emi_pay_button">
-                                      //   Pay Now
-                                      // </button>
-                                      }
-                                  </div>
-                                </div>
-                              ))}
-                            </div>
+                    {item?.isEmi &&
+                      <>
+                        <p style={{ border: "1px solid #efefef" }}></p>
+                        <div className="dropdown_emi">
+                          <div
+                            className="dropdown_emi_header"
+                            onClick={() => toggleDropdown(item?.courseOrderId)}
+                          >
+                            <p>Installment</p>
+                            <IoMdArrowDropdown />
                           </div>
-                        </>
-                      )}
-                    </div>
-                    </>
+
+                          {(isDropdownOpen && courseOrderId == item?.courseOrderId) && (
+                            <>
+                              {" "}
+                              <p style={{ border: "1px solid #efefef" }}></p>
+                              <div className="dropdown_emi_lower">
+                                <div className="dropdown_emi_lower_container">
+                                  {item?.emiArray.map((item2, index) => (
+                                    <div className="dropdown_emi_box" key={index}>
+                                      <p>{`${item2.installmentNumber} ST-EMI`}</p>
+                                      <div className="emi_payment">
+                                        <p>Due Date:</p>
+                                        <p>{item2.dueDate}</p>
+                                      </div>
+                                      <div className="emi_payment">
+                                        <p>Paid Date:</p>
+                                        <p>{item2.paidDate}</p>
+                                      </div>
+                                      <div className="emi_payment">
+                                        <p>Amount:</p>
+                                        <p>{item2.amount}</p>
+                                      </div>
+
+                                      <div className="emi_buttons">
+                                        {" "}
+                                        {item2?.paid ?
+                                          <button className="emi_paid_button">
+                                            Paid
+                                          </button> : item2?.next ?
+
+                                            <button onClick={() => handleEmiPayment(item2?.emiId, item2?.courseOrderId, item2?.installmentNumber, item2?.amount)} className="emi_pay_button">
+                                              Pay Now
+                                            </button> :
+                                            <></>
+                                          // <button disabled={true} className="emi_pay_button">
+                                          //   Pay Now
+                                          // </button>
+                                        }
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </>
                     }
                   </div>
                 ) : (
@@ -333,11 +333,11 @@ const MyPurchase = () => {
                       )}
                     </div> */}
                     <div className="failed_box_lower">
-                       {(item.platform == 'website' && item?.courseOrderId != "") &&
-                      <button className="pay_again_btn" onClick={() => handleRepayment(item?.courseOrderId)}>
-                        Pay Again
-                      </button>
-                    }
+                      {(item.platform == 'website' && item?.courseOrderId != "") &&
+                        <button className="pay_again_btn" onClick={() => handleRepayment(item?.courseOrderId)}>
+                          Pay Again
+                        </button>
+                      }
                     </div>
                   </div>
                 )
