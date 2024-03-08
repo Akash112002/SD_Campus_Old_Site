@@ -115,8 +115,7 @@ const EMI_Plan = ({
           <div className="emi_plan_header">
             {" "}
             <h1>
-              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
-              Sainik Preparation
+              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your Preparation
             </h1>
             <p
               style={{
@@ -191,7 +190,7 @@ const EMI_Plan = ({
                         )}
                         <div className="emi_plan_box_left">
                           <p className="emi_month">
-                            {item} Months - {course?.data?.batchName}
+                            {item} {item == 1 ? "MONTH" : "MONTHS"}
                           </p>
                           <p
                             className="emi_discount"
@@ -199,9 +198,9 @@ const EMI_Plan = ({
                           >
                             {" "}
                             {item == 1
-                              ? "Save ₹2000"
+                              ? "Apply Coupon & Save ₹2000"
                               : item == 2
-                                ? "Save ₹1000"
+                                ? "Apply Coupon & Save ₹1000"
                                 : ""}
                           </p>
                         </div>
