@@ -99,6 +99,7 @@ const CourseDetails = () => {
   // console.log('Course Details', course)
   // console.log('Course Details', course?.data?.isEmi)
   // console.log('EMI Installment', emiInstallment)
+  // console.log("RRR", lectures?.data?.faculty)
   return (
     <>
       <Navbar from="courseDetails" />
@@ -168,7 +169,7 @@ const CourseDetails = () => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-              parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -212,9 +213,8 @@ const CourseDetails = () => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -335,8 +335,8 @@ const CourseDetails = () => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                    ? "Hindi"
-                    : "English & Hindi"}
+                      ? "Hindi"
+                      : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -345,7 +345,7 @@ const CourseDetails = () => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -414,12 +414,15 @@ const CourseDetails = () => {
       ) : (
         ""
       )} */}
-
-      <div className="course_details_educators">
-        <Wrapper>
-          <TopEducators from="Course Details" list={course?.data?.teachers} />
-        </Wrapper>
-      </div>
+      {
+        course?.data?.teachers?.length > 0 ?
+          <div className="course_details_educators">
+            <Wrapper>
+              <TopEducators from="Course Details" list={lectures?.data?.faculty} />
+            </Wrapper>
+          </div>
+          : ""
+      }
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">
@@ -439,12 +442,14 @@ const CourseDetails = () => {
           </Wrapper>
         </div>
       )}
+      {
+        lectures?.data?.batchLectures?.length > 0 ? <div className="free_live_classess">
+          <Wrapper>
+            <FreeLive Id={location?.state?.id} />
+          </Wrapper>
+        </div> : ""
+      }
 
-      <div className="free_live_classess">
-        <Wrapper>
-          <FreeLive Id={location?.state?.id} />
-        </Wrapper>
-      </div>
 
       {/* <div className="book_counselling">
         <Wrapper>

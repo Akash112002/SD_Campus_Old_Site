@@ -7,6 +7,7 @@ import { MdOutlineClose } from "react-icons/md";
 const TeacherPopup = ({ data, setShowPopup }) => {
   // console.log("Teacher Data", data)
   // const subjects = data?.subject?.toString()?.split(",");
+  const parts = data?.qualification?.split(',');
   return (
     <>
       <div className="teacher_popup_container ">
@@ -56,9 +57,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                   width="100%"
                   height="20vh"
                 />
-              </div>
-
-              : ""}
+              </div> : ""}
 
 
             <h2>Experience & Expertise</h2>
@@ -69,8 +68,14 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                   <span key={index}>{subject} <br></br></span>
                 ))}
               </p> */}
-              <p>{data?.subject} </p>
-              <p> {data?.qualification}</p>
+              {/* <p>{data?.subject} </p> */}
+              <p>
+                <ul style={{ listStyleType: 'disclosure-closed', lineHeight: 2 }}>
+                  {parts?.map((part, index) => (
+                    <li>{part.trim()}{index !== parts?.length - 1 && ' '}</li>
+                  ))}
+                </ul>
+              </p>
               {/* <p>Mock Interview Panel list & Interview Expert</p> */}
             </div>
           </div>
