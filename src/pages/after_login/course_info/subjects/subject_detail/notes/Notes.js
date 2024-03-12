@@ -122,6 +122,16 @@ const Notes = ({ subjectData }) => {
                                 fileUrl={resItem?.file?.fileLoc}
                                 plugins={[defaultLayoutPluginInstance]}
                                 onDownload={handleDownload2}
+                                defaultToolbarSlot={(toolbarSlot) => {
+                                  return (
+                                    <>
+                                      {toolbarSlot}
+                                      <style>
+                                        {`.rpv-toolbar__item--download { display: none !important; }`}
+                                      </style>
+                                    </>
+                                  );
+                                }}
                               />
                             </div>
                           </div>

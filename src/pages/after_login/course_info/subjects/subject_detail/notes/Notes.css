@@ -31,6 +31,14 @@
   /* height: 100%; */
 }
 
+.rpv-toolbar__item--download {
+  display: none !important;
+}
+
+.rpv-core__display--block-medium {
+  display: none !important;
+}
+
 .pdf_heading {
   padding: 15px 20px;
   font-weight: 500;
