@@ -78,6 +78,8 @@ const Notes = ({ subjectData }) => {
     }
   };
 
+  const handleDownload2 = () => {};
+
   return (
     <>
       <div className="notes_wrapper">
@@ -119,6 +121,7 @@ const Notes = ({ subjectData }) => {
                               <Viewer
                                 fileUrl={resItem?.file?.fileLoc}
                                 plugins={[defaultLayoutPluginInstance]}
+                                onDownload={handleDownload2}
                               />
                             </div>
                           </div>
