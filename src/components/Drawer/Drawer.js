@@ -51,6 +51,13 @@ import { MdOutlinePolicy } from "react-icons/md";
 import Tooltip from "@mui/material/Tooltip";
 import Course_Details from "../../pages/after_login/course_details/Course_Details";
 import Home from "../../pages/after_login/home/Home";
+import MyCourses from "../../pages/after_login/my_courses/MyCourses";
+import ReferEarn from "../../pages/after_login/Refer_Earn/ReferEarn";
+import Wallet from "../../pages/after_login/Wallet/Wallet";
+import Feeds from "../../pages/after_login/feed/Feeds";
+import FeedDetails from "../../pages/after_login/feed/feed_details/FeedDetails";
+import sideMenuList from "./sidebarMenus.json";
+import Shishak from "../../pages/after_login/shishak/Shishak";
 
 const drawerWidth = 240;
 
@@ -127,6 +134,7 @@ const MyDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [isClicked, setIsClicked] = useState(false);
+  const [menuData, setMenuData] = useState("Home");
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
@@ -366,20 +374,26 @@ const MyDrawer = () => {
           <DrawerHeader></DrawerHeader>
           <Divider />
           <List>
-            {[
-              "Adhayayan",
-              "My Courses",
-              "Test Set",
-              "Exams",
-              "Store",
-              "Library",
-            ].map((text, index) => (
-              <ListItem key={text} disablePadding sx={{ display: "block" }}>
+            {sideMenuList.map((text, index) => (
+              <ListItem
+                key={index}
+                disablePadding
+                sx={{
+                  display: "block",
+                  color: isClicked == index ? "var(--secondaryColor)" : "",
+                  fontWeight: "bold",
+                }}
+                onClick={() => {
+                  setMenuData(text.title);
+                  setIsClicked(index);
+                }}
+              >
                 <ListItemButton
                   sx={{
                     minHeight: 48,
                     justifyContent: open ? "initial" : "center",
                     px: 2.5,
+                    color: isClicked == index ? "var(--secondaryColor)" : "",
                   }}
                 >
                   <ListItemIcon
@@ -387,6 +401,7 @@ const MyDrawer = () => {
                       minWidth: 0,
                       mr: open ? 3 : "auto",
                       justifyContent: "center",
+                      color: isClicked == index ? "var(--secondaryColor)" : "",
                     }}
                   >
                     {index === 0 ? <GoHome className="drawer_icon" /> : ""}
@@ -407,84 +422,53 @@ const MyDrawer = () => {
                       ""
                     )}
                     {index === 5 ? <GiBookshelf className="drawer_icon" /> : ""}
-                  </ListItemIcon>
-                  <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
-                </ListItemButton>
-              </ListItem>
-            ))}
-          </List>
-
-          <Divider />
-          <List>
-            {[
-              "Shishak",
-              "SD Centers",
-              "Refer Earn",
-              "Wallet",
-              "Feeds",
-              "Contact US",
-              "About US",
-              "Privacy Policy",
-            ].map((text, index) => (
-              <ListItem key={text} disablePadding sx={{ display: "block" }}>
-                <ListItemButton
-                  sx={{
-                    minHeight: 48,
-                    justifyContent: open ? "initial" : "center",
-                    px: 2.5,
-                  }}
-                >
-                  <ListItemIcon
-                    sx={{
-                      minWidth: 0,
-                      mr: open ? 3 : "auto",
-                      justifyContent: "center",
-                    }}
-                  >
-                    {index === 0 ? (
+                    {index === 6 ? (
                       <RiFileUserLine className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 1 ? (
+                    {index === 7 ? (
                       <Tooltip title="Home" placement="right">
                         <MdOutlineVilla className="drawer_icon" />
                       </Tooltip>
                     ) : (
                       ""
                     )}
-                    {index === 2 ? (
+                    {index === 8 ? (
                       <MdOutlinePayments className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 3 ? (
+                    {index === 9 ? (
                       <MdOutlineAccountBalanceWallet className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 4 ? (
+                    {index === 10 ? (
                       <IoReceiptOutline className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 5 ? (
+                    {index === 11 ? (
                       <MdOutlinePhone className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 6 ? (
+                    {index === 12 ? (
                       <MdOutlineErrorOutline className="drawer_icon" />
                     ) : (
                       ""
                     )}
-                    {index === 7 ? (
+                    {index === 13 ? (
                       <MdOutlinePolicy className="drawer_icon" />
                     ) : (
                       ""
                     )}
                   </ListItemIcon>
-                  <ListItemText primary={text} sx={{ opacity: open ? 1 : 0 }} />
+                  <ListItemText
+                    primary={text.title}
+                    sx={{ opacity: open ? 1 : 0, fontWeight: "bold" }}
+                  />
                 </ListItemButton>
               </ListItem>
             ))}
@@ -493,11 +477,23 @@ const MyDrawer = () => {
         <Box component="main" sx={{ flexGrow: 1, p: 3, width: "100%" }}>
           <DrawerHeader />
 
-          {/* <Home /> */}
-          <div>
+          <div style={{ marginTop: "-1rem" }}>
+            {menuData === "Adhayayan" && <Home />}
+            {menuData === "My Courses" && <MyCourses />}
+            {menuData === "Refer Earn" && <ReferEarn />}
+            {menuData === "Wallet" && <Wallet />}
+            {menuData === "Feeds" && <Feeds />}
+            {menuData === "Shishak" && <Shishak />}
+          </div>
+
+          {/* <div>
             {" "}
             <Course_Details />
-          </div>
+          </div> */}
+
+          {/* <div style={{ marginTop: "-1rem" }}>
+            <FeedDetails />
+          </div> */}
         </Box>
 
         {renderMobileMenu}

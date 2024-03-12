@@ -16,28 +16,34 @@ import NotFound from "../../../components/NotFound/NotFound";
 import Banner from "../../home/banner/Banner";
 
 const MyCourses = () => {
-  const { getCourses, courses, getBanner,
-    banner, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
-  const isLoggedIn = localStorage.getItem('isLoggedIn')
+  const {
+    getCourses,
+    courses,
+    getBanner,
+    banner,
+    myCourses,
+    getMyCourses,
+    recommendedCourses,
+    getRecommendedCourses,
+  } = useContext(CoursesData);
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
 
   useEffect(() => {
     if (isLoggedIn) {
       // getCourses();
-      getMyCourses()
+      getMyCourses();
       getBanner();
-      getRecommendedCourses()
-    }
-    else {
-      navigate('/login')
+      getRecommendedCourses();
+    } else {
+      navigate("/login");
     }
   }, []);
   // console.log(myCourses)
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <>
-      <Navbar />
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
         {/* <section className="hero_section"> */}
@@ -45,50 +51,61 @@ const MyCourses = () => {
         {/* </section> */}
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1.5rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
+            <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
+              Home
+            </span>{" "}
+            {">"} <span className="primary_color">My Courses</span>
           </p>
           <div className="mycourses">
             {/* <h1>My Courses</h1> */}
             <div className="mycourse_container">
-              {myCourses?.length > 0 ? myCourses?.map((item, index) => (
-                <div className="mycourses_box">
-                  <img src={item?.banner} alt="cover" />
-                  <div className="mycourse_description">
-                    <h2>{item?.batchName}</h2>
-                    <p>
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "5px",
-                          marginTop: "10px",
-                        }}
-                      >
-                        <IoCalendarOutline />
+              {myCourses?.length > 0 ? (
+                myCourses?.map((item, index) => (
+                  <div className="mycourses_box">
+                    <img src={item?.banner} alt="cover" />
+                    <div className="mycourse_description">
+                      <h2>{item?.batchName}</h2>
+                      <p>
+                        <span
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            marginTop: "10px",
+                          }}
+                        >
+                          <IoCalendarOutline />
 
-                        <span>
-                          Start on{" "}
-                          <span style={{ fontWeight: "600", color: "#000" }}>
-                            {/* {item?.startingDate} */}
-                          </span>{" "}
-                          | End on{" "}
-                          <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item?.endingDate}
+                          <span>
+                            Start on{" "}
+                            <span style={{ fontWeight: "600", color: "#000" }}>
+                              {/* {item?.startingDate} */}
+                            </span>{" "}
+                            | End on{" "}
+                            <span style={{ fontWeight: "600", color: "#000" }}>
+                              {item?.endingDate}
+                            </span>
                           </span>
-                        </span>
-                      </span>{" "}
-                    </p>
+                        </span>{" "}
+                      </p>
+                    </div>
+                    <div
+                      onClick={() =>
+                        navigate(`/my-courses/${item?.slug}`, {
+                          state: {
+                            id: item?.batchId,
+                            slug: item?.slug,
+                          },
+                        })
+                      }
+                    >
+                      <button>Let's Study</button>
+                    </div>
                   </div>
-                  <div onClick={() => navigate(`/my-courses/${item?.slug}`, {
-                    state: {
-                      id: item?.batchId,
-                      slug: item?.slug
-                    }
-                  })}>
-                    <button>Let's Study</button>
-                  </div>
-                </div>
-              )) : <NotFound title={"Course"} />}
+                ))
+              ) : (
+                <NotFound title={"Course"} />
+              )}
             </div>
           </div>
           {/* <div className="recommended_courses">
@@ -108,7 +125,6 @@ const MyCourses = () => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
     </>
   );
 };

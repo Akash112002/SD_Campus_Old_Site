@@ -55,6 +55,8 @@ export default function AfterLoginTabs() {
           value={value}
           onChange={handleChange}
           aria-label="basic tabs example"
+          textColor="secondary"
+          indicatorColor="secondary"
         >
           <Tab label="All" {...a11yProps(0)} />
           <Tab label="Paid Courses" {...a11yProps(1)} />

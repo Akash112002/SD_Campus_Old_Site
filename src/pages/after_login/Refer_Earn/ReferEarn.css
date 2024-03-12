@@ -1,0 +1,315 @@
+.refer-earn_wrapper {
+  padding: 1.5rem;
+}
+
+.refer-earn_container {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.earn_cash {
+  background: #fdffab;
+  border-radius: 10px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  padding: 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.earn_cash > h1 {
+  font-size: 1.7rem;
+  width: 55%;
+}
+
+.share_invite {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.share_code_box {
+  background: #f2ecff;
+  height: 30vh;
+}
+
+.share_code_box,
+.invite_friends_box {
+  width: 50%;
+  border-radius: 12px;
+  -webkit-border-radius: 12px;
+  -moz-border-radius: 12px;
+  -ms-border-radius: 12px;
+  -o-border-radius: 12px;
+}
+
+.share_code_box > h2 {
+  padding: 1.2rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.3rem;
+}
+
+.share_lower {
+  width: 100%;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.share_code,
+.invite_box {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 7px 14px;
+  border-radius: 50px;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+}
+
+.invite_box {
+  padding: 10px 15px;
+}
+
+.share_code {
+  border: 2px dashed var(--secondaryColor);
+  width: 11rem;
+  justify-content: space-between;
+  color: var(--secondaryColor);
+}
+
+.invite_box {
+  background: var(--secondaryColor);
+  color: #fff;
+  cursor: pointer;
+  border: 1px solid var(--secondaryColor);
+  width: 15rem;
+}
+
+.refer_copy_icon {
+  color: var(--secondaryColor);
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.refer_wp_icon {
+  font-size: 1.5rem;
+}
+
+.share_container {
+  height: 40px;
+  width: 40px;
+  background: #fff;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.refer_share_icon {
+  font-size: 1.2rem;
+}
+
+.invite_friends_box {
+  border: 1px solid #dfdfdf;
+}
+
+.invite_friends_box > h3 {
+  padding: 10px 1rem;
+  color: var(--secondaryColor);
+  margin-bottom: 0px;
+  font-weight: 600;
+}
+
+.get_cash {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem;
+}
+
+.get_cash > img {
+  width: 4rem;
+}
+
+.get_cash_rightside {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+
+.invite_text {
+  background: var(--secondaryColor);
+  color: #fff;
+  padding: 0.8rem;
+  font-size: 0.9rem;
+}
+
+.t_c_text {
+  text-align: center;
+  padding: 0.6rem;
+}
+
+.how_it_works {
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.how_it_works > h2 {
+  padding: 1rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.how_it_works_lower {
+  padding: 1.4rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.how_it_works_lower > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--textGray);
+}
+
+.how_it_works_icon {
+  font-size: 2rem;
+}
+
+.how_it_works_lower > div > p {
+  font-size: 1.1rem;
+  width: 80%;
+}
+
+.refer_t_c {
+  background: #fdf4e4;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.refer_t_c > h2 {
+  padding: 1.2rem;
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.refer_t_c_text {
+  padding: 1.3rem;
+  color: var(--textGray);
+  width: 80%;
+}
+
+@media (max-width: 1024px) {
+  .share_code {
+    width: 100%;
+  }
+
+  .invite_box {
+    width: 100%;
+  }
+
+  .invite_box > p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .earn_cash {
+    padding: 1rem 1.5rem;
+  }
+
+  .earn_cash > h1 {
+    font-size: 1.3rem;
+    width: 60%;
+  }
+
+  .earn_cash > img {
+    width: 5rem;
+  }
+
+  .share_invite {
+    flex-direction: column;
+  }
+  .share_code_box {
+    height: 30vh;
+  }
+
+  .share_code_box,
+  .invite_friends_box {
+    width: 100%;
+  }
+
+  .share_code_box > h2 {
+    padding: 1rem;
+    font-size: 1.2rem;
+  }
+
+  .share_lower {
+    padding: 1.2rem;
+    gap: 1.2rem;
+  }
+
+  .invite_box {
+    padding: 8px 12px;
+  }
+
+  .share_code {
+    width: 9rem;
+  }
+
+  .invite_box {
+    width: 12rem;
+  }
+
+  .how_it_works > h2 {
+    font-size: 1.3rem;
+  }
+
+  .how_it_works_lower > div > p {
+    font-size: 1rem;
+    width: 90%;
+  }
+
+  .how_it_works_icon {
+    font-size: 1.6rem;
+  }
+
+  .refer_t_c > h2 {
+    padding: 1rem;
+    font-size: 1.3rem;
+  }
+
+  .refer_t_c_text {
+    padding: 1rem;
+    width: 90%;
+  }
+}
+
+@media (max-width: 500px) {
+}

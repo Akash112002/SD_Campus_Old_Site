@@ -1,0 +1,17 @@
+.shishak_wrapper {
+  padding: 1.5rem;
+}
+
+.shishak_banner > img {
+  width: 100%;
+}
+
+.shishak_container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.shishak_subs_section {
+  background: #f2ecff;
+}
