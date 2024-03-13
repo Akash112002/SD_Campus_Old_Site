@@ -78,7 +78,9 @@ const Notes = ({ subjectData }) => {
     }
   };
 
-  const handleDownload2 = () => {};
+  const [selectedPdf, setSelectedPdf] = useState(-1)
+
+  const handleDownload2 = () => { };
 
   return (
     <>
@@ -89,21 +91,21 @@ const Notes = ({ subjectData }) => {
               <div className="pdf_download_box" key={index}>
                 <p className="pdf_heading">{item.title}</p>
                 <p style={{ border: "1px solid #efefef" }}></p>
-                {item?.res?.map((resItem, index) => {
+                {item?.res?.map((resItem, index2) => {
                   return (
                     <div className="pdf_box">
                       <div className="pdf_left">
                         <img src={pdfIcon} alt="icon" />
-                        <div key={index}>
+                        <div key={index2}>
                           <p className="pdf_title">{resItem?.resource_title}</p>
                           <p className="pdf_size">{resItem?.file?.fileSize}</p>
                         </div>
                       </div>
                       <div className="pdf_right">
                         {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
-                     
 
-                        {isOpen && (
+
+                        {isOpen && selectedPdf == index && (
                           <div
                             className="modal-wrapper"
                             onClick={handleOverlayClick}
@@ -133,7 +135,10 @@ const Notes = ({ subjectData }) => {
                         )}
                         <span
                           style={{ cursor: "pointer", marginLeft: "20px" }}
-                          onClick={openModal}
+                          onClick={() => {
+                            setSelectedPdf(index)
+                            openModal()
+                          }}
                         >
                           <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
                         </span>
