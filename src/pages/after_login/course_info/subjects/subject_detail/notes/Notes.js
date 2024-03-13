@@ -101,12 +101,7 @@ const Notes = ({ subjectData }) => {
                       </div>
                       <div className="pdf_right">
                         {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
-                        {/* {open && (
-                          <Viewer
-                            fileUrl={resItem?.file?.fileLoc}
-                            plugins={[defaultLayoutPluginInstance]}
-                          />
-                        )} */}
+                     
 
                         {isOpen && (
                           <div
