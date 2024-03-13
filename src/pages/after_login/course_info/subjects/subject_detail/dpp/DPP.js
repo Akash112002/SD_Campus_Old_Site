@@ -50,7 +50,7 @@ const DPP = ({ subjectData }) => {
     navigate("/login");
   }
   console.log("dppsss", dppsOfBatch);
-  const [selectedPdf, setSelectedPdf] = useState(-1)
+  const [selectedPdf, setSelectedPdf] = useState(-1);
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
   return (
@@ -63,15 +63,17 @@ const DPP = ({ subjectData }) => {
                 <div className="dpp_download_box" key={index}>
                   <p className="dpp_heading">{item?.title}</p>
                   <p style={{ border: "1px solid #efefef" }}></p>
-                  {/* {item?.res?.map((item2, index) => { */}
 
-                  {/* // return ( */}
                   <div className="dpp_box" key={index}>
                     <div className="dpp_left">
                       <img src={pdfIcon} alt="icon" />
                       <div>
-                        <p className="dpp_title">{item?.res[0]?.resource_title}</p>
-                        <p className="dpp_size">{item?.res[0]?.file?.fileSize}</p>
+                        <p className="dpp_title">
+                          {item?.res[0]?.resource_title}
+                        </p>
+                        <p className="dpp_size">
+                          {item?.res[0]?.file?.fileSize}
+                        </p>
                       </div>
                     </div>
                     <div className="dpp_right">
@@ -88,16 +90,6 @@ const DPP = ({ subjectData }) => {
                             <Viewer
                               fileUrl={item?.res[0]?.file?.fileLoc}
                               plugins={[defaultLayoutPluginInstance]}
-                              defaultToolbarSlot={(toolbarSlot) => {
-                                return (
-                                  <>
-                                    {toolbarSlot}
-                                    <style>
-                                      {`.rpv-toolbar__item--download { display: none !important; }`}
-                                    </style>
-                                  </>
-                                );
-                              }}
                             />
                           </div>
                         </div>
@@ -105,17 +97,14 @@ const DPP = ({ subjectData }) => {
                       <span
                         style={{ cursor: "pointer", marginLeft: "20px" }}
                         onClick={() => {
-                          // console.log('Link of file', item)
-                          setSelectedPdf(index)
-                          openModal()
+                          setSelectedPdf(index);
+                          openModal();
                         }}
                       >
                         <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
                       </span>
                     </div>
                   </div>
-                  {/* // ); */}
-                  {/* // })} */}
                 </div>
               ))
             ) : (

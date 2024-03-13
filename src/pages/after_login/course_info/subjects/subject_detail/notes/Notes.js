@@ -78,9 +78,7 @@ const Notes = ({ subjectData }) => {
     }
   };
 
-  const [selectedPdf, setSelectedPdf] = useState(-1)
-
-  const handleDownload2 = () => { };
+  const [selectedPdf, setSelectedPdf] = useState(-1);
 
   return (
     <>
@@ -104,7 +102,6 @@ const Notes = ({ subjectData }) => {
                       <div className="pdf_right">
                         {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
 
-
                         {isOpen && selectedPdf == index && (
                           <div
                             className="modal-wrapper"
@@ -118,17 +115,6 @@ const Notes = ({ subjectData }) => {
                               <Viewer
                                 fileUrl={resItem?.file?.fileLoc}
                                 plugins={[defaultLayoutPluginInstance]}
-                                onDownload={handleDownload2}
-                                defaultToolbarSlot={(toolbarSlot) => {
-                                  return (
-                                    <>
-                                      {toolbarSlot}
-                                      <style>
-                                        {`.rpv-toolbar__item--download { display: none !important; }`}
-                                      </style>
-                                    </>
-                                  );
-                                }}
                               />
                             </div>
                           </div>
@@ -136,8 +122,8 @@ const Notes = ({ subjectData }) => {
                         <span
                           style={{ cursor: "pointer", marginLeft: "20px" }}
                           onClick={() => {
-                            setSelectedPdf(index)
-                            openModal()
+                            setSelectedPdf(index);
+                            openModal();
                           }}
                         >
                           <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
