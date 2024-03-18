@@ -87,10 +87,12 @@ const DPP = ({ subjectData }) => {
                               className="close-button"
                               onClick={closeModal}
                             />
-                            <Viewer
-                              fileUrl={item?.res[0]?.file?.fileLoc}
+                            {item.res[0].file.fileLoc && item.res[0].file.fileLoc !== "" ? <Viewer
+                              fileUrl={item.res[0].file.fileLoc}
                               plugins={[defaultLayoutPluginInstance]}
-                            />
+                            /> : ""
+                            }
+
                           </div>
                         </div>
                       )}

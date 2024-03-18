@@ -112,10 +112,13 @@ const Notes = ({ subjectData }) => {
                                 className="close-button"
                                 onClick={closeModal}
                               />
-                              <Viewer
+                              {resItem.file.fileLoc && resItem.file.fileLoc !== "" ? <Viewer
                                 fileUrl={resItem?.file?.fileLoc}
                                 plugins={[defaultLayoutPluginInstance]}
-                              />
+                              /> : ""
+
+                              }
+
                             </div>
                           </div>
                         )}
