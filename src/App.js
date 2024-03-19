@@ -57,6 +57,7 @@ import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
 import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
+import Campaign from "./pages/campaign/Campaign";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -100,7 +101,7 @@ const App = () => {
     }
   }, []);
 
-  console.log('Inner Width', window.innerWidth)
+  console.log("Inner Width", window.innerWidth);
 
   return (
     <>
@@ -157,6 +158,7 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
+          <Route path="/campaign" element={<Campaign />} />
         </Routes>
 
         <Whatsapp />

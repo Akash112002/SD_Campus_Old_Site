@@ -1,0 +1,24 @@
+.exampattern_class_wrapper {
+  margin-top: 3rem;
+  margin-bottom: 2rem;
+}
+
+.exampattern_class_upper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.exampattern_class_container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  background: #faf3ff;
+  padding: 3rem;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}

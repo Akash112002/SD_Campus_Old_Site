@@ -1,0 +1,48 @@
+.about_jnv_container {
+  margin-top: 4rem;
+  margin-bottom: 2rem;
+  padding: 1rem 2rem;
+  background: #faf3ff;
+  border-radius: 20px;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
+}
+
+.about_jnv_container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.about_jnv_left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.about_jnv_left > button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40%;
+  padding: 1rem;
+  border-radius: 50px;
+  -webkit-border-radius: 50px;
+  -moz-border-radius: 50px;
+  -ms-border-radius: 50px;
+  -o-border-radius: 50px;
+  outline: none;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--secondaryColor);
+  color: #fff;
+  cursor: pointer;
+}
+
+.about_jnv_left > p {
+  color: var(--textGray);
+}
