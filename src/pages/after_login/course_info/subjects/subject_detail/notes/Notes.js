@@ -4,7 +4,7 @@ import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
-import { PdfPreview } from "../../../../../../PDFViewer";
+// import { PdfPreview } from "../../../../../../PDFViewer";
 import { IoClose } from "react-icons/io5";
 
 import CloseIcon from "@mui/icons-material/Close";
@@ -21,6 +21,11 @@ import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
+import { pdfjs } from "react-pdf";
+
+
+pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
+
 
 const Notes = ({ subjectData }) => {
   const [open, setOpen] = useState(false);
