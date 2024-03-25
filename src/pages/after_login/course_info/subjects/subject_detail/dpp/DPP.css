@@ -1,5 +1,5 @@
 .dpp_wrapper {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
 }
 
 .dpp_download_container {
@@ -37,10 +37,6 @@
   display: flex;
   gap: 10px;
 }
-
-/* .dpp_left > img {
-                      width: 2.5rem;
-                    } */
 
 .dpp_right > img {
   cursor: pointer;
