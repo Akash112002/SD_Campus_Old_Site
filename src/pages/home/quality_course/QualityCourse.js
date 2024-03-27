@@ -9,7 +9,11 @@ const QualityCourse = () => {
   const navigate = useNavigate();
   return (
     <>
-      <div className="quality_wrapper" data-aos="fade-up">
+      <div
+        className="quality_wrapper"
+        data-aos="fade-up"
+        data-aos-anchor-placement="top-center"
+      >
         <div className="quality_container">
           <div className="quality_left">
             <div className="quality_left_top">
@@ -20,17 +24,20 @@ const QualityCourse = () => {
               Unlock your potential by signing up with SD Campus <br></br>
               The most affordable learning solution
             </p>
-            <button
-              onClick={() => {
-                navigate(`/login?ref=${window.location.href}`);
-              }}
-            >
-              Get Started
-            </button>
+            <div className="get_started_btn">
+              <button
+                onClick={() => {
+                  navigate(`/login?ref=${window.location.href}`);
+                }}
+                className="btn-three"
+              >
+                Get Started
+              </button>
+            </div>
           </div>
           <div className="quality_right">
             <img src={arrow} alt="" className="arrow_icon" />
-            <img src={quality} className="girl_pic" />
+            <img src={quality} className="girl_pic" data-aos="flip-left" />
           </div>
         </div>
       </div>
