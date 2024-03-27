@@ -67,6 +67,9 @@ export const CoursesDataContext = ({ children }) => {
   const [searchResult, setSearchResult] = useState([]);
   const [stickyNav, setStickyNav] = useState(true);
 
+  const [emiInstallment, setEmiInstallment] = useState(0)
+  const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
+
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -74,9 +77,43 @@ export const CoursesDataContext = ({ children }) => {
   const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
   const [verifyCouponResponse, setVerifyCouponResponse] = useState();
 
+  // ctaBanner
+  const [ctaBanner, setCtaBanner] = useState([]);
+
   const navigate = useNavigate();
 
   var previousPageURL = document.refrer;
+
+  const getCTABanners = async (link, linkWith) => {
+    setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getCTABanners?link=${link}&linkWith=${linkWith}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setCtaBanner(res?.data?.data);
+          setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
 
   const getCourses = async (stream, limit, from) => {
     setLoading(true);
@@ -110,6 +147,8 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+  const [selectedPlan, setSelectedPlan] = useState('')
   const getBatchDetailsById = async (slug) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -127,6 +166,7 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           setCourse(res?.data);
+          setSelectedPlan(res?.data?.data?.emiOptions[0])
         } else {
           navigate("/404");
         }
@@ -778,6 +818,56 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
+  const reInitiatePayment = async (id) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { courseOrderId: id };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/reInitiate_course_payment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // setInitiatePaymnetDetails(res?.data);
+        // setVerifyCouponResponse("");
+        // console.log(res?.data);
+        // console.log(res?.data?.data?.paymentUrl)
+        window.location.href = res?.data?.data?.paymentUrl;
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const emiInitiatePayment = async (emiId , courseOrderId , installmentNumber , amount) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { emiId : emiId , courseOrderId: courseOrderId  , installmentNumber , amount };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/emiInitiatePayment`,
+        data,
+        config
+      )
+      .then((res) => {
+        window.location.href = res?.data?.data?.paymentUrl;
+      })
+
+      .catch((e) => console.log(e));
+  };
   //verufy coupon
   const verifyCoupon = (details) => {
     const token = localStorage.getItem("token");
@@ -1474,6 +1564,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //free course purchase
   const freePurchaseCourses = (batchId) => {
+    setLoading(true)
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1493,6 +1584,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
           setTimeout(() => {
+            setLoading(false)
             navigate("/my-courses");
           }, 1500);
         } else {
@@ -1608,13 +1700,18 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
+        console.log(res?.data)
         setSearchResult(res?.data);
         setLoading(false);
       })
       .catch((e) => console.log(e));
   };
 
+
+  // console.log(emiInstallment)
   let contextData = {
+    ctaBanner: ctaBanner,
+    getCTABanners: getCTABanners,
     getCourses: getCourses,
     getBatchDetailsById: getBatchDetailsById,
     getAllTestSeries: getAllTestSeries,
@@ -1722,6 +1819,14 @@ export const CoursesDataContext = ({ children }) => {
     searchResult: searchResult,
     setStickyNav: setStickyNav,
     stickyNav: stickyNav,
+    setEmiInstallment: setEmiInstallment,
+    emiInstallment: emiInstallment,
+    setSelectedPlan: setSelectedPlan,
+    selectedPlan: selectedPlan,
+    setTotalAmountOfInstallment: setTotalAmountOfInstallment,
+    totalAmountOfInstallment: totalAmountOfInstallment,
+    reInitiatePayment: reInitiatePayment,
+    emiInitiatePayment : emiInitiatePayment
   };
 
   // const msg = 'hello'

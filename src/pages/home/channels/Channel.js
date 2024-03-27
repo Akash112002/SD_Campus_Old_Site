@@ -67,10 +67,11 @@ const Channel = () => {
                 <MdOutlineTouchApp className="channel_icon" />
                 Subscribe
               </button> */}
+            </button> * /}
             </div>
           ))}
-        </div>
       </div>
+    </div >
     </>
   );
 };

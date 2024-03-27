@@ -38,7 +38,7 @@ const FreeLive = ({ Id }) => {
     // getLecturesByBatchId(Id);
   }, []);
 
-  // console.log('line65', lectures)
+  //console.log('line65', lectures)
   return (
     <>
       <Modal

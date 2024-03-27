@@ -26,14 +26,39 @@
   padding: 0.7rem;
   border: 1px solid var(--secondaryColor);
   color: var(--secondaryColor);
-  font-weight: 500;
+  font-weight: 800;
   display: block;
-  font-size: 0.8rem;
+  font-size: 1rem;
   border-radius: 5px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
+}
+
+.details_batch_amount {
+  padding: 0.7rem;
+  border: 1px solid var(--secondaryColor);
+  color: green;
+  font-weight: 800;
+  display: block;
+  font-size: 1rem;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+}
+
+.details_batch_amount > del {
+  font-size: 0.8rem;
+  color: #333333;
+}
+
+.btn_emi_view_details {
+  color: var(--secondaryColor);
+  /* border-bottom: 2px solid var(--secondaryColor); */
+  cursor: pointer;
 }
 
 .course_details_leftside {
@@ -47,7 +72,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  width: 40%;
+  width: 100%;
   align-items: flex-start;
 }
 
@@ -138,7 +163,7 @@
   border-radius: 50%;
 }
 
-.course_details_lower_right > button {
+.course_details_lower_right > div > button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -222,9 +247,20 @@
   background: #faf2fe;
   display: flex;
   justify-content: space-around;
-  padding: 2rem;
+  padding: 1rem;
   /* height: 30vh; */
   background: #fff;
+}
+
+.emi_plan_section {
+  margin-top: 2rem;
+}
+
+.see_emi_option {
+  color: var(--secondaryColor);
+  border-bottom: 2px solid var(--secondaryColor);
+  cursor: pointer;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 1200px) {
@@ -275,8 +311,10 @@
     flex-direction: column;
     gap: 2rem;
   }
+
   .course_details_lower_right {
     justify-content: center;
+    margin-top: 1rem;
   }
 
   .course_details_option_container {
@@ -287,17 +325,26 @@
   }
 
   .course_details_rightside > h1 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
   }
+
   .details_batch {
     font-size: 0.7rem;
   }
+
   .course_details_lower_left p {
     font-size: 0.9rem;
   }
+
   .course_header_fix {
     flex-direction: column;
     padding: 1.5rem;
+  }
+
+  .see_emi_option {
+    font-size: 0.8rem;
+    display: block;
+    text-align: center;
   }
 }
 

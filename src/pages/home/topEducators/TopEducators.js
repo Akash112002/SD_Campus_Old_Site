@@ -15,7 +15,7 @@ const TopEducators = ({ from, list }) => {
   const [size, setSize] = useState(0);
   const [count, setCount] = useState(6);
   const [staffData, setstaffData] = useState(null);
-  // console.log(staff)
+  // console.log("StateData", staffData)
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
       setSize(size - 150);
@@ -35,19 +35,13 @@ const TopEducators = ({ from, list }) => {
     <>
       <div className="top_educators_wrapper">
         {from == "Course Details" && (
-          <h1 data-aos="fade-up">
-            India's Top <span className="primary_color">Educators</span> To
-            Learn From
-          </h1>
+          <h1 data-aos="fade-up"> India's Top <span className="primary_color">Educators</span> To Learn From</h1>
         )}
         {from !== "Course Details" && (
           <>
             {" "}
             <div>
-              <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}>
-                India's Top <span className="primary_color">Educators</span> To
-                Learn From
-              </h1>
+              <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}> India's Top <span className="primary_color">Educators</span> To Learn From </h1>
               <div className="explore_heading_arrow_box">
                 <div>
                   <KeyboardArrowLeftIcon
@@ -131,6 +125,7 @@ const TopEducators = ({ from, list }) => {
                 }}
               >
                 <div style={{ padding: "12px 30px" }}>
+                  {/* {item?.qualification} */}
                   <img
                     src={item?.profilePhoto}
                     alt="profile"
@@ -141,6 +136,9 @@ const TopEducators = ({ from, list }) => {
                 <div className="details">
                   <p className="name">
                     {item?.name ? item?.name : item?.FullName}
+                  </p>
+                  <p className="sub">
+                    {item?.subject.toString().split(",")[0]}
                   </p>
                   {/* <p className="std_count">10 Selections</p>
                 <p className="sub">

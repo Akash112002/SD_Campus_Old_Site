@@ -46,6 +46,7 @@ const HomePage = () => {
     selectedCategory,
     setSelectedCategory,
     getSiteMap,
+    getCTABanners
   } = useContext(CoursesData);
 
   const details = JSON.parse(localStorage.getItem("details"));
@@ -70,6 +71,7 @@ const HomePage = () => {
     setSelectedCategory("All");
     getAllCategory();
     getBanner();
+    getCTABanners('home' , '')
   }, []);
 
   // console.log(selectedCategory)

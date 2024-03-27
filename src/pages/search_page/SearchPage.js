@@ -7,12 +7,12 @@ import Wrapper from "../../components/Wrapper/Wrapper";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
 import { useParams } from "react-router-dom";
-
+import NotFound from "../../components/NotFound/NotFound";
 const SearchPage = () => {
   const { searchResult } = useContext(CoursesData);
   const [sortBy, setSortBy] = useState("");
 
-  console.log("SEARCH RESUKT", searchResult);
+  // console.log("SEARCH RESUKT", searchResult);
   const handleSortChange = (e) => {
     setSortBy(e.target.value);
   };
@@ -52,10 +52,11 @@ const SearchPage = () => {
                 </div>
               </div> */}
             </div>
-            <div className="search_page_lower">
+            {searchResult?.data && searchResult?.data?.length > 0 ? <div className="search_page_lower">
               <Course_Exam_Box courses={searchResult?.data} from="search" />
               {/* <CourseExamBox courses={searchResult?.data} from="search" /> */}
-            </div>
+            </div> : <NotFound title={"batch"} />}
+
           </div>
         </Wrapper>
       </div>
