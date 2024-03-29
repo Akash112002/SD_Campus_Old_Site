@@ -58,6 +58,9 @@ import Feeds from "../../pages/after_login/feed/Feeds";
 import FeedDetails from "../../pages/after_login/feed/feed_details/FeedDetails";
 import sideMenuList from "./sidebarMenus.json";
 import Shishak from "../../pages/after_login/shishak/Shishak";
+import AboutUs from "../../pages/after_login/aboutUs/AboutUs";
+import Contact from "../../pages/after_login/contact_us/Contact";
+import Privacy from "../../pages/after_login/privacy_policy/Privacy";
 
 const drawerWidth = 240;
 
@@ -484,6 +487,9 @@ const MyDrawer = () => {
             {menuData === "Wallet" && <Wallet />}
             {menuData === "Feeds" && <Feeds />}
             {menuData === "Shishak" && <Shishak />}
+            {menuData === "Contact US" && <Contact />}
+            {menuData === "About US" && <AboutUs />}
+            {menuData === "Privacy Policy" && <Privacy />}
           </div>
 
           {/* <div>

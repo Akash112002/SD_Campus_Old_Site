@@ -5,11 +5,13 @@ import batchPoster from "../../../assets/batchPoster.png";
 import { MdOutlineMapsUgc } from "react-icons/md";
 import { IoMdAlarm } from "react-icons/io";
 import { MdOutlineWorkspacePremium } from "react-icons/md";
+import mentorImg from "../../../assets/connectMentor.png";
 import step1 from "../../../assets/step1.png";
 import step2 from "../../../assets/step2.png";
 import step3 from "../../../assets/step3.png";
 import arrowIcon from "../../../assets/shishakArrow.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
+import TopEducators from "../../home/topEducators/TopEducators";
 import referCoin from "../../../assets/refercoin.png";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
@@ -18,6 +20,21 @@ import { IoShareSocialOutline } from "react-icons/io5";
 import Faq from "../../courses/asked_Ques/Faq";
 
 const Shishak = () => {
+  const mentors = [
+    {
+      img: mentorImg,
+      batchName: "अग्निवीर 2024 Army Air Force Navy",
+    },
+    {
+      img: mentorImg,
+      batchName: "अग्निवीर 2024 Army Air Force Navy",
+    },
+    {
+      img: mentorImg,
+      batchName: "अग्निवीर 2024 Army Air Force Navy",
+    },
+  ];
+
   return (
     <>
       <div className="shishak_wrapper">
@@ -30,7 +47,13 @@ const Shishak = () => {
             <div className="shishak_subs_container">
               <div className="shishak_subs_upper">
                 {" "}
-                <h1>!! Your Apna Shikshak is just one click away !!</h1>
+                <h1>
+                  !! Your{" "}
+                  <span style={{ color: "var(--secondaryColor)" }}>
+                    Apna Shikshak
+                  </span>{" "}
+                  is just one click away !!
+                </h1>
                 <p>
                   Connect live with your Shikshak mentor for a comprehensive
                   handholding experience.
@@ -39,46 +62,90 @@ const Shishak = () => {
 
               <div className="shishak_subs_lower">
                 <div className="lower_facilities">
-                  <div>
+                  <div className="shakti_facilities">
                     <div className="facility_icon_container">
                       {" "}
-                      <MdOutlineMapsUgc />
+                      <MdOutlineMapsUgc className="facility_icon" />
                     </div>
+                    <p>Ask Unlimited Doubts</p>
                   </div>
-                  <div>
+                  <div className="shakti_facilities">
                     <div className="facility_icon_container">
-                      <IoMdAlarm />
+                      <IoMdAlarm className="facility_icon" />
                     </div>
+                    <p>Get Expert Resolution in 12 Hours*</p>
                   </div>
-                  <div>
+                  <div className="shakti_facilities">
                     <div className="facility_icon_container">
                       {" "}
-                      <MdOutlineWorkspacePremium />
+                      <MdOutlineWorkspacePremium className="facility_icon" />
                     </div>
+                    <p>Find High Quality Answers to Your Doubts</p>
                   </div>
                 </div>
 
                 <button>SUBSCRIBE NOW</button>
-                <p></p>
+                <p>“Resolution in 8 working hours(Mon-Sat, 10AM-6PM)”</p>
               </div>
             </div>
           </div>
 
+          <div className="connect_mentor">
+            <h1>Batch-Wise Connect Our Mentors</h1>
+
+            <div className="connect_mentor_container">
+              {mentors.map((item, index) => (
+                <div className="batches_box" key={index}>
+                  <img src={item.img} alt="" />
+                  <p style={{ fontWeight: "600" }}>{item.batchName}</p>
+                  <p style={{ border: "1px solid #dfdfdf" }}></p>
+                  <button>Choose Mentor</button>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="how_works">
-            <div></div>
-            <img src="" alt="" className="shishak_arrow" />
-            <div></div>
-            <img src="" alt="" className="shishak_arrow" />
-            <div></div>
+            <h1>How Shikshak Works?</h1>
+            <p style={{ border: "1px solid #dfdfdf", marginTop: "10px" }}></p>
+            <div className="how_works_container">
+              <div className="step1">
+                <img src={step1} alt="" />
+                <div className="step_lower">
+                  <h2>Step - 01</h2>
+                  <p>Select the Subject on which you have doubt.</p>
+                </div>
+              </div>
+              <img src={arrowIcon} alt="" className="shishak_arrow" />
+              <div className="step2">
+                <img src={step2} alt="" />
+                <div className="step_lower">
+                  <h2>Step - 02</h2>
+                  <p>Select the Subject on which you have doubt.</p>
+                </div>
+              </div>
+              <img src={arrowIcon} alt="" className="shishak_arrow" />
+              <div className="step3">
+                <img src={step3} alt="" />
+                <div className="step_lower">
+                  <h2>Step - 03</h2>
+                  <p>Select the Subject on which you have doubt.</p>
+                </div>
+              </div>
+            </div>
           </div>
 
           <section className="top_educators">
-            <Wrapper>{/* <TopEducators /> */}</Wrapper>
+            <Wrapper>
+              <TopEducators />
+            </Wrapper>
           </section>
 
           <div className="shishak_refer_earn"></div>
 
-          <div className="shishak_faq">{/* <Faq /> */}</div>
+          <div className="shishak_faq">
+            <Faq />
+          </div>
 
           <div className="subscription_lower"></div>
         </div>
