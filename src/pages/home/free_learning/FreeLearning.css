@@ -37,20 +37,41 @@
   font-weight: 600;
   cursor: pointer;
   height: 5rem;
+  transition: 0.3s all ease;
+  -webkit-transition: 0.3s all ease;
+  -moz-transition: 0.3s all ease;
+  -ms-transition: 0.3s all ease;
+  -o-transition: 0.3s all ease;
+}
+
+.free_learning_box:hover {
+  transform: scale(1.04);
+  -webkit-transform: scale(1.04);
+  -moz-transform: scale(1.04);
+  -ms-transform: scale(1.04);
+  -o-transform: scale(1.04);
+  box-shadow: rgba(17, 17, 26, 0.1) 0px 1px 0px,
+    rgba(17, 17, 26, 0.1) 0px 5px 7px, rgba(17, 17, 26, 0.1) 0px 7px 10px;
 }
 
 .free_learn_icon {
-  font-size: 1.4rem;
+  font-size: 1.5rem;
 }
 
 .icon_bg {
   background: #f5e6fe;
+  height: 50px;
+  width: 50px;
   padding: 15px;
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
   -ms-border-radius: 50%;
   -o-border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 @media (max-width: 500px) {
