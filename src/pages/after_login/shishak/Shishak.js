@@ -12,7 +12,7 @@ import step3 from "../../../assets/step3.png";
 import arrowIcon from "../../../assets/shishakArrow.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import TopEducators from "../../home/topEducators/TopEducators";
-import referCoin from "../../../assets/refercoin.png";
+import referCoin from "../../../assets/coin1.png";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
@@ -141,7 +141,41 @@ const Shishak = () => {
             </Wrapper>
           </section>
 
-          <div className="shishak_refer_earn"></div>
+          <div className="shishak_refer_earn">
+            <div className="shishak_refer_earn_container">
+              <div className="shishak_refer_earn_upper">
+                <div className="shishak_upper_left">
+                  <div className="refer_gift_container">
+                    <GoGift className="gift_icon" />
+                    <p>REFER AND EARN</p>
+                  </div>
+                  <h2>Learn Together. Earn Together</h2>
+                  <p>
+                    Invite your Friends to join Sd Campus. You get upto 20% of
+                    the purchase amount as Paytm cashback on your friend’s
+                    purchase. Your friends get upto 10% discount on their
+                    purchase with your code
+                  </p>
+                </div>
+                <div className="shishak_upper_right">
+                  <img src={referCoin} alt="refercoin" />
+                </div>
+              </div>
+              <div className="shishak_refer_earn_lower">
+                <div className="shishak_code_copy">
+                  <p>SDV23Z</p>
+                  <MdContentCopy />
+                </div>
+                <div className="shishak_invite">
+                  <FaWhatsapp />
+                  <p>Invite Your Friends</p>
+                </div>
+                <div className="shishak_share_icon">
+                  <IoShareSocialOutline />
+                </div>
+              </div>
+            </div>
+          </div>
 
           <div className="shishak_faq">
             <Faq />
