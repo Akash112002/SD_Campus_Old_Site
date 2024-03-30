@@ -135,7 +135,9 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
+          console.log("Came in here")
           if (from == "CategoryPage" && res?.data?.status == false) {
+            console.log("Came in here y?")
             navigate("/404");
           } else {
             setCourses(res?.data);
@@ -845,7 +847,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const emiInitiatePayment = async (emiId , courseOrderId , installmentNumber , amount) => {
+  const emiInitiatePayment = async (emiId, courseOrderId, installmentNumber, amount) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -854,7 +856,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { emiId : emiId , courseOrderId: courseOrderId  , installmentNumber , amount };
+    const data = { emiId: emiId, courseOrderId: courseOrderId, installmentNumber, amount };
 
     axios
       .post(
@@ -1826,7 +1828,7 @@ export const CoursesDataContext = ({ children }) => {
     setTotalAmountOfInstallment: setTotalAmountOfInstallment,
     totalAmountOfInstallment: totalAmountOfInstallment,
     reInitiatePayment: reInitiatePayment,
-    emiInitiatePayment : emiInitiatePayment
+    emiInitiatePayment: emiInitiatePayment
   };
 
   // const msg = 'hello'

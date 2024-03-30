@@ -10,10 +10,12 @@ const AllCourses = () => {
   const { slug } = useParams();
 
   useEffect(() => {
-    if (slug) {
-      getCourses(slug, 8, "CategoryPage");
-    }
+    // if (slug) {
+    getCourses('All', 8, "");
+    // }
   }, [slug]);
+
+
 
   return (
     <>

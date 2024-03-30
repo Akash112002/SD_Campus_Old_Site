@@ -61,6 +61,7 @@ import Shishak from "../../pages/after_login/shishak/Shishak";
 import AboutUs from "../../pages/after_login/aboutUs/AboutUs";
 import Contact from "../../pages/after_login/contact_us/Contact";
 import Privacy from "../../pages/after_login/privacy_policy/Privacy";
+import toast, { Toaster } from "react-hot-toast";
 
 const drawerWidth = 240;
 
@@ -137,7 +138,7 @@ const MyDrawer = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [isClicked, setIsClicked] = useState(false);
-  const [menuData, setMenuData] = useState("Home");
+  const [menuData, setMenuData] = useState("Adhayayan");
 
   const token = localStorage.getItem("token");
   // console.log('token', token)
@@ -279,6 +280,7 @@ const MyDrawer = () => {
 
   return (
     <>
+      <Toaster />
       <Box sx={{ display: "flex" }}>
         <CssBaseline />
         <AppBar>

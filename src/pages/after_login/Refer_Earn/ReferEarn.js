@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./ReferEarn.css";
 import referImg from "../../../assets/refercoin.png";
 import { IoShareSocialOutline } from "react-icons/io5";
@@ -8,8 +8,17 @@ import { MdOutlineCampaign } from "react-icons/md";
 import { MdOutlineGroupAdd } from "react-icons/md";
 import { GiReceiveMoney } from "react-icons/gi";
 import { FaWhatsapp } from "react-icons/fa6";
+import toast from "react-hot-toast";
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import { Tooltip } from "@mui/material";
+
+import { WhatsappShareButton } from "react-share";
 
 const ReferEarn = () => {
+
+
+  const title = 'Join SD Campus through my code for exclusive offers'
+  const shareUrl = 'https://www.sdcampus.com';
   return (
     <>
       <div className="refer-earn_wrapper">
@@ -35,12 +44,29 @@ const ReferEarn = () => {
               <div className="share_lower">
                 <div className="share_code">
                   <p>SDV23Z </p>
-                  <MdContentCopy className="refer_icon refer_copy_icon" />
+                  <Tooltip title="Copy">
+                    <ContentCopyIcon className="refer_icon refer_copy_icon" onClick={() => {
+                      navigator.clipboard.writeText('SDV23Z')
+                      toast.success("Copied")
+                    }} />
+                  </Tooltip>
                 </div>
-                <div className="invite_box">
-                  <FaWhatsapp className="refer_wp_icon refer_icon" />
-                  <p>Invite Your Friends</p>
-                </div>
+                <WhatsappShareButton
+                  url={shareUrl}
+                  title={title}
+                  separator=":: "
+                  className="Demo__some-network__share-button"
+                >
+                  <div className="invite_box" >
+                    {/* <FaWhatsapp className="refer_wp_icon refer_icon" /> */}
+
+                    <FaWhatsapp className="refer_wp_icon refer_icon" />
+                    {/* <WhatsappIcon size={52} round /> */}
+
+                    <p>Invite Your Friends</p>
+                  </div>
+                </WhatsappShareButton>
+                {/* {isShare && <Share />} */}
                 <div className="share_container">
                   <IoShareSocialOutline className="refer_icon refer_share_icon" />
                 </div>
@@ -109,7 +135,7 @@ const ReferEarn = () => {
             </p>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

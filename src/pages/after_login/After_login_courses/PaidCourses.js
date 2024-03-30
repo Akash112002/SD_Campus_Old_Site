@@ -1,15 +1,24 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../../context/courses/Courses";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 
 const PaidCourses = () => {
+
+  const { getPaidCourses, paidCoursesData } = useContext(CoursesData)
+
+ 
+
+  useEffect(() => {
+    getPaidCourses('', 8)
+  }, [])
   return (
     <>
       <div>
         <div className="new_courses_container">
           <Wrapper>
             <Course_Exam_Box
+              courses={paidCoursesData}
             // courses={
             //   filter == "all"
             //     ? courses?.data?.batches
