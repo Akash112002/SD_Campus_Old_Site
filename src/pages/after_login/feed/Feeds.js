@@ -6,6 +6,7 @@ import { GrView } from "react-icons/gr";
 import { IoIosHeartEmpty } from "react-icons/io";
 import { GoCommentDiscussion } from "react-icons/go";
 import { RxAvatar } from "react-icons/rx";
+import { NavLink } from "react-router-dom";
 
 const Feeds = () => {
   const feed_posts = [
@@ -81,50 +82,54 @@ const Feeds = () => {
       <div className="feed_wrapper">
         <div className="feed_container">
           {feed_posts.map((item, index) => (
-            <div key={index} className="feed_post">
-              <div className="feed_post_upper">
-                <img src={item.icon} alt="" />
-                <div>
-                  <p className="feed_post_title">{item.title}</p>
-                  <p>{item.time}</p>
-                </div>
-              </div>
-              <div className="feed_post_mid">
-                <div className="feed_poster_img">
-                  <img src={item.poster} />
-                </div>
-                <div className="mid_lower_contents">
-                  <div className="post_view">
-                    <GrView className="feed_icon" />
-                    {item.views}
-                  </div>
-                  <div className="post_likes">
-                    <IoIosHeartEmpty className="feed_icon" />
-                    {item.likes}
-                  </div>
-                  <div className="post_comments">
-                    <GoCommentDiscussion className="feed_icon" />
-                    {item.comments}
+            <NavLink to="/feed-details">
+              <div key={index} className="feed_post">
+                <div className="feed_post_upper">
+                  <img src={item.icon} alt="" />
+                  <div>
+                    <p className="feed_post_title">{item.title}</p>
+                    <p>{item.time}</p>
                   </div>
                 </div>
-              </div>
-              <p style={{ border: "1px solid #dfdfdf" }}></p>
-              <div className="feed_post_lower">
-                <div className="avatar_container">
-                  {" "}
-                  <RxAvatar className="user_avatar" />
+                <div className="feed_post_mid">
+                  <div className="feed_poster_img">
+                    <img src={item.poster} />
+                  </div>
+                  <div className="mid_lower_contents">
+                    <div className="post_view">
+                      <GrView className="feed_icon" />
+                      {item.views}
+                    </div>
+                    <div className="post_likes">
+                      <IoIosHeartEmpty className="feed_icon" />
+                      {item.likes}
+                    </div>
+                    <div className="post_comments">
+                      <GoCommentDiscussion className="feed_icon" />
+                      {item.comments}
+                    </div>
+                  </div>
                 </div>
+                <p style={{ border: "1px solid #dfdfdf" }}></p>
+                <div className="feed_post_lower">
+                  <div className="avatar_container">
+                    {" "}
+                    <RxAvatar className="user_avatar" />
+                  </div>
 
-                <div className="user_cmnt_detail">
-                  <p className="feed_cmnt_upper">
-                    <span className="feed_username">{item.user_name}</span>{" "}
-                    &nbsp;
-                    <span className="feed_cmnt_time">{item.comment_time}</span>
-                  </p>
-                  <p className="user_cmnts">{item.user_cmnt}</p>
+                  <div className="user_cmnt_detail">
+                    <p className="feed_cmnt_upper">
+                      <span className="feed_username">{item.user_name}</span>{" "}
+                      &nbsp;
+                      <span className="feed_cmnt_time">
+                        {item.comment_time}
+                      </span>
+                    </p>
+                    <p className="user_cmnts">{item.user_cmnt}</p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </NavLink>
           ))}
         </div>
       </div>
