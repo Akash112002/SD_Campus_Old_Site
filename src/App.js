@@ -59,6 +59,7 @@ import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
 import AfterLogin from "./pages/after_login/AfterLogin";
 import Course_Details from "./pages/after_login/course_details/Course_Details";
+import FeedDetails from "./pages/after_login/feed/feed_details/FeedDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -102,7 +103,7 @@ const App = () => {
     }
   }, []);
 
-  console.log('Inner Width', window.innerWidth)
+  console.log("Inner Width", window.innerWidth);
 
   return (
     <>
@@ -163,6 +164,7 @@ const App = () => {
           {/* AFTER LOGIN ROUTES */}
           <Route path="/learning" element={<AfterLogin />} />
           <Route path="/course-details" element={<Course_Details />} />
+          <Route path="/feed-details" element={<FeedDetails />} />
         </Routes>
 
         <Whatsapp />

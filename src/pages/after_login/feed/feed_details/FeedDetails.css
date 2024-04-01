@@ -1,0 +1,36 @@
+.feed_details_wrapper {
+  width: 100%;
+}
+
+.feed_detials_container {
+  padding: 2rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.feed_detials_container > img {
+  width: 100%;
+}
+
+.user_detail_cmnt,
+.feed_post_content {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.feed_post_content {
+  color: var(--textGray);
+}
+
+.feed_post_main_cmnts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}

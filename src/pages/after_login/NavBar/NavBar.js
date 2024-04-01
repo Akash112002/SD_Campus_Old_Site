@@ -142,16 +142,16 @@ const NavBar = () => {
 
         <div className="right_section">
           <div className="search_container" style={{ width: "230px" }}>
-            <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
+            <div className="search-box">
               <input
                 type="text"
                 placeholder="Search..."
                 onChange={handleSearch}
-                onClick={() => setIsOpen(!isOpen)}
+                // onClick={() => setIsOpen(!isOpen)}
                 onKeyDown={handleKeyPress}
               />
             </div>
-            <div
+            {/* <div
               className={`search-iconn  ${isExpanded ? "expanded-icon " : ""}`}
               onClick={() => {
                 handleSearchClick();
@@ -160,7 +160,7 @@ const NavBar = () => {
               }}
             >
               <SearchIcon />
-            </div>
+            </div> */}
           </div>
           <div className="menu_section">
             <ul>

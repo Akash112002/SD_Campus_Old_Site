@@ -18,6 +18,7 @@ import { MdContentCopy } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
 import Faq from "../../courses/asked_Ques/Faq";
+import { IoPlayOutline } from "react-icons/io5";
 
 const Shishak = () => {
   const mentors = [
@@ -130,6 +131,25 @@ const Shishak = () => {
                 <div className="step_lower">
                   <h2>Step - 03</h2>
                   <p>Select the Subject on which you have doubt.</p>
+                  <p
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                      fontSize: "0.9rem",
+                      color: "var(--secondaryColor)",
+                    }}
+                  >
+                    <IoPlayOutline />
+                    <p
+                      style={{
+                        borderBottom: "1px solid black",
+                        cursor: "pointer",
+                      }}
+                    >
+                      Play Demo
+                    </p>
+                  </p>
                 </div>
               </div>
             </div>

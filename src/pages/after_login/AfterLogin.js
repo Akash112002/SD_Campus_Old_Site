@@ -26,78 +26,15 @@ import SideBar from "../../components/Sidebar/SideBar";
 const AfterLogin = () => {
   return (
     <>
-      <div className="after_login_wrapper">
-        <MyDrawer />
+      <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
+      <NavBar />
+
+      <div>
+        {" "}
+        <SideBar />
       </div>
-      {/* <NavBar /> */}
-      {/* <div className="flex">
-        <Sidebar>
-          <SidebarItem icon={<GoHome size={20} />} text="Adhayayan" active />
-          <SidebarItem
-            icon={<MdOutlineAutoStories size={20} />}
-            text="My Courses"
-          />
-          <SidebarItem icon={<PiBookBookmark size={20} />} text="Test Series" />
-          <SidebarItem icon={<MdRule size={20} />} text="Exams" />
-          <SidebarItem
-            icon={<MdOutlineShoppingCartCheckout size={20} />}
-            text="Store"
-          />
-          <SidebarItem icon={<GiBookshelf size={20} />} text="Library" />
-          <hr className="my-3" />
 
-          <SidebarItem icon={<RiFileUserLine size={20} />} text="Shishak" />
-          <SidebarItem icon={<MdOutlineVilla size={20} />} text="SD Centers" />
-          <SidebarItem
-            icon={<MdOutlinePayments size={20} />}
-            text="Refer Earn"
-          />
-          <SidebarItem
-            icon={<MdOutlineAccountBalanceWallet size={20} />}
-            text="Wallet"
-          />
-          <SidebarItem icon={<IoReceiptOutline size={20} />} text="Feeds" />
-          <SidebarItem icon={<MdOutlinePhone size={20} />} text="Contact US" />
-          <SidebarItem
-            icon={<MdOutlineErrorOutline size={20} />}
-            text="About US"
-          />
-          <SidebarItem
-            icon={<MdOutlinePolicy size={20} />}
-            text="Privacy Policy"
-          />
-        </Sidebar>
-
-        <div className="after_login_rightside">
-          <div className="after_login_banner">
-            <img src={banner} alt="imgBanner" />
-          </div>
-
-          <div
-            className="after_login_lower_container"
-            style={{ padding: "20px" }}
-          >
-            {" "}
-            <h1>Popular Courses</h1>
-            <AfterLoginTabs />
-          </div>
-
-          <section className="top_educators">
-            <Wrapper>
-              <TopEducators />
-            </Wrapper>
-          </section>
-        </div>
-      </div> */}
-      <div> {/* <SideBar /> */}</div>
-
-      {/* <div className="copyright">
-        <p style={{ textAlign: "center", paddingTop: "5px" }}>
-          {" "}
-          Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt. Ltd.
-          All rights reserved.{" "}
-        </p>
-      </div> */}
+      <div>fadf</div>
     </>
   );
 };

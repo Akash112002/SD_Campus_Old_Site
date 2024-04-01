@@ -33,3 +33,8 @@ a {
   width: 0;
   display: none;
 }
+
+li{
+  list-style: none ;
+
+}

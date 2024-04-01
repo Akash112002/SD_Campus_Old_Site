@@ -483,7 +483,7 @@ const MyDrawer = () => {
           <DrawerHeader />
 
           <div style={{ marginTop: "-1rem" }}>
-            {menuData === "Adhayayan" && <Home />}
+            {menuData === "Adhayayan" && <FeedDetails />}
             {menuData === "My Courses" && <MyCourses />}
             {menuData === "Refer Earn" && <ReferEarn />}
             {menuData === "Wallet" && <Wallet />}
@@ -491,7 +491,6 @@ const MyDrawer = () => {
             {menuData === "Shishak" && <Shishak />}
             {menuData === "Contact US" && <Contact />}
             {menuData === "About US" && <AboutUs />}
-            {menuData === "Privacy Policy" && <Privacy />}
           </div>
 
           {/* <div>
