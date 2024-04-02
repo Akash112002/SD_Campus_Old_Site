@@ -6,7 +6,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 const DropdownOption = ({
   selectedCategory,
   setSelectedCategory,
-  category,
+  category, from
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -33,10 +33,18 @@ const DropdownOption = ({
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setSelectedCategory(item?.name);
-                    navigate(
-                      `/${item?.slug !== "" ? item?.slug : "category"}`,
-                      { state: { id: item?.id, name: item?.name } }
-                    );
+                    if (from == 'after-login') {
+                      navigate(
+                        `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                        { state: { id: item?.id, name: item?.name } }
+                      );
+                    }
+                    else {
+                      navigate(
+                        `/${item?.slug !== "" ? item?.slug : "category"}`,
+                        { state: { id: item?.id, name: item?.name } }
+                      );
+                    }
                   }}
                 >
                   {item?.name}

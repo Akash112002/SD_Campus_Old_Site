@@ -1,0 +1,32 @@
+import { useContext } from "react"
+import SideBar from "../../../../components/Sidebar/SideBar"
+// import CourseDetails from "../../../course_details/CourseDetails"
+import NavBar from "../../NavBar/NavBar"
+import Course_Details from "../../course_details/Course_Details"
+import MyCourses from "../../my_courses/MyCourses"
+import { CoursesData } from "../../../../context/courses/Courses"
+
+
+const MyCoursesAfterLogin = () => {
+
+    const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+    return (
+        <>
+
+            <>
+                <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
+                <NavBar />
+
+                {/* <MyCourses from='after-login' /> */}
+                <div>
+                    {" "}
+                    <SideBar />
+                    <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}><MyCourses from='after-login' /></div>
+                </div>
+
+
+            </>
+        </>
+    )
+}
+export default MyCoursesAfterLogin

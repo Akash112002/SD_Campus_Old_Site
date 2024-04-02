@@ -6,8 +6,9 @@ import Wrapper from "../../../../../components/Wrapper/Wrapper";
 
 import SubjectTabs from "./subject_tabs/SubjectTabs";
 import { useLocation, useNavigate } from "react-router-dom";
+import SideBar from "../../../../../components/Sidebar/SideBar";
 
-const SubjectDetails = () => {
+const SubjectDetails = ({ from }) => {
 
   const location = useLocation()
   const navigate = useNavigate()
@@ -16,7 +17,8 @@ const SubjectDetails = () => {
   }
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && < Navbar />}
+      {/* <SideBar /> */}
       <div className="sub_detail_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>

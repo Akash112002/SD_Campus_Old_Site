@@ -70,6 +70,9 @@ export const CoursesDataContext = ({ children }) => {
   const [emiInstallment, setEmiInstallment] = useState(0)
   const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
 
+  //sidebar
+  const [isSidebarExpanded, setSidebarExpanded] = useState(false)
+
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
 
@@ -1828,7 +1831,9 @@ export const CoursesDataContext = ({ children }) => {
     setTotalAmountOfInstallment: setTotalAmountOfInstallment,
     totalAmountOfInstallment: totalAmountOfInstallment,
     reInitiatePayment: reInitiatePayment,
-    emiInitiatePayment: emiInitiatePayment
+    emiInitiatePayment: emiInitiatePayment,
+    setSidebarExpanded: setSidebarExpanded,
+    isSidebarExpanded: isSidebarExpanded,
   };
 
   // const msg = 'hello'

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./AfterLogin.css";
 import MyDrawer from "../../components/Drawer/Drawer";
 import Sidebar, { SidebarItem } from "../../components/Sidebar/SideBar";
@@ -22,8 +22,14 @@ import AfterLoginTabs from "./LoginTabs";
 import TopEducators from "../home/topEducators/TopEducators";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import SideBar from "../../components/Sidebar/SideBar";
+import { useNavigate } from "react-router-dom";
 
 const AfterLogin = () => {
+  const navigate = useNavigate()
+  useEffect(() => {
+
+    navigate('/learning/adhayan')
+  }, [])
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
@@ -34,7 +40,7 @@ const AfterLogin = () => {
         <SideBar />
       </div>
 
-      <div>fadf</div>
+
     </>
   );
 };

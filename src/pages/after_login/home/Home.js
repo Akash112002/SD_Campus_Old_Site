@@ -5,7 +5,7 @@ import Wrapper from "../../../components/Wrapper/Wrapper";
 import TopEducators from "../../../pages/home/topEducators/TopEducators";
 import "./Home.css";
 
-const Home = () => {
+const Home = ({ from }) => {
   return (
     <>
       <div className="after_login_home">
@@ -19,7 +19,7 @@ const Home = () => {
         >
           {" "}
           <h1>Popular Courses</h1>
-          <AfterLoginTabs />
+          <AfterLoginTabs from={from} />
         </div>
 
         <section className="top_educators">

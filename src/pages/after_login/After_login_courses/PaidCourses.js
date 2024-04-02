@@ -3,11 +3,11 @@ import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box
 import { CoursesData } from "../../../context/courses/Courses";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 
-const PaidCourses = () => {
+const PaidCourses = ({ from }) => {
 
   const { getPaidCourses, paidCoursesData } = useContext(CoursesData)
 
- 
+
 
   useEffect(() => {
     getPaidCourses('', 8)
@@ -19,6 +19,7 @@ const PaidCourses = () => {
           <Wrapper>
             <Course_Exam_Box
               courses={paidCoursesData}
+              from={from}
             // courses={
             //   filter == "all"
             //     ? courses?.data?.batches

@@ -60,6 +60,20 @@ import SearchPage from "./pages/search_page/SearchPage";
 import AfterLogin from "./pages/after_login/AfterLogin";
 import Course_Details from "./pages/after_login/course_details/Course_Details";
 import FeedDetails from "./pages/after_login/feed/feed_details/FeedDetails";
+// import Adhyayan from "./pages/after_login/pages/Adhyayan/Adhyayan";
+import CourseInfoAfterLogin from "./pages/after_login/pages/CourseInfoAfterLogin/CourseInfoAfterLogin";
+import SubjectDetailsAfterLogin from "./pages/after_login/pages/SubjectDetails/SubjectDetailsAfterLogin";
+import MyCoursesAfterLogin from "./pages/after_login/pages/MyCoursesAfterLogin/MyCoursesAfterLogin";
+import Adhayayan from "./pages/after_login/pages/Adhayan/Adhayan";
+import CourseDetailsAfterLogin from "./pages/after_login/pages/CourseDetailsAfterLogin/CourseDetailsAfterLogin";
+import Shishak from "./pages/after_login/shishak/Shishak";
+import Wallet from "./pages/after_login/Wallet/Wallet";
+import AboutUs from "./pages/after_login/aboutUs/AboutUs";
+import Refer from "./pages/home/refer/Refer";
+import ReferEarn from "./pages/after_login/Refer_Earn/ReferEarn";
+import Feeds from "./pages/after_login/feed/Feeds";
+import CategoryAfterLogin from "./pages/after_login/pages/CategoryAfterLogin/CategoryAfterLogin";
+import Contact from "./pages/after_login/contact_us/Contact";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -163,7 +177,21 @@ const App = () => {
 
           {/* AFTER LOGIN ROUTES */}
           <Route path="/learning" element={<AfterLogin />} />
-          <Route path="/course-details" element={<Course_Details />} />
+          <Route path="/learning/adhayan" element={<Adhayayan />} />
+          <Route path="/learning/shikshak" element={<Shishak />} />
+          <Route path="/learning/refer" element={<ReferEarn />} />
+          <Route path="/learning/wallet" element={<Wallet />} />
+          <Route path="/learning/about-us" element={<AboutUs />} />
+          <Route path="/learning/contact-us" element={<Contact />} />
+          <Route path="/learning/feed" element={<Feeds />} />
+          <Route path="/learning/privacy-policy" element={<Privacy_Policy />} />
+          <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
+          <Route path="/learning/:categorySlug/:batchSlug" element={<CourseDetailsAfterLogin />} />
+          <Route path="/learning/subject-details" element={<SubjectDetailsAfterLogin />} />
+          {/* <Route path="/learning/subject-details" element={<SubjectDetails />} /> */}
+          <Route path="/learning/course-details" element={<MyCoursesAfterLogin />} />
+          <Route path="/learning/my-courses/:slug" element={<CourseInfoAfterLogin />} />
+          {/* <Route path="/course-details" element={<Course_Details />} /> */}
           <Route path="/feed-details" element={<FeedDetails />} />
         </Routes>
 

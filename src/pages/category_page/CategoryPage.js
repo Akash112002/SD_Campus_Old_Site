@@ -74,7 +74,7 @@ const CustomNextArrow = (props) => {
   );
 };
 
-const CategoryPage = ({ title }) => {
+const CategoryPage = ({ title, from }) => {
   const { slug } = useParams();
   const {
     getAllTestSeries,
@@ -231,7 +231,7 @@ const CategoryPage = ({ title }) => {
         />
       </HeadProvider>
 
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <Toaster />
       {loading ? (
         <div
@@ -420,7 +420,7 @@ const CategoryPage = ({ title }) => {
                       : paidCoursesData
                 }
                 slug={slug}
-                from="course"
+                from={from == 'after-login' ? 'after-login' : "course"}
               />
             </Wrapper>
           </div>

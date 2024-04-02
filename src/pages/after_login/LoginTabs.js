@@ -41,7 +41,7 @@ function a11yProps(index) {
   };
 }
 
-export default function AfterLoginTabs() {
+export default function AfterLoginTabs({ from }) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -64,13 +64,13 @@ export default function AfterLoginTabs() {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <AllCourses />
+        <AllCourses from={from} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <PaidCourses />
+        <PaidCourses from={from} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <FreeCourses />
+        <FreeCourses from={from} />
       </CustomTabPanel>
     </Box>
   );

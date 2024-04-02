@@ -6,7 +6,7 @@ import hindi from "../../../../assets/subjects/hindi.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-const Subjects = ({ batchId, batchSlug, data }) => {
+const Subjects = ({ batchId, batchSlug, data, from }) => {
   const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
   useEffect(() => {
     getSubjectOfBatch(batchSlug)
@@ -88,15 +88,28 @@ const Subjects = ({ batchId, batchSlug, data }) => {
         <div className="subject_container">
           {subjectOfBatch?.map((item, index) => (
             <div to="/subject-details" onClick={() => {
-              navigate('/subject-details', {
-                state: {
-                  batchId: batchId,
-                  batchSlug: batchSlug,
-                  subjectId: item?.id,
-                  batchName: data?.batchName,
-                  subjectName: item?.title
-                }
-              })
+              if (from == 'after-login') {
+                navigate('/learning/subject-details', {
+                  state: {
+                    batchId: batchId,
+                    batchSlug: batchSlug,
+                    subjectId: item?.id,
+                    batchName: data?.batchName,
+                    subjectName: item?.title
+                  }
+                })
+              }
+              else {
+                navigate('/subject-details', {
+                  state: {
+                    batchId: batchId,
+                    batchSlug: batchSlug,
+                    subjectId: item?.id,
+                    batchName: data?.batchName,
+                    subjectName: item?.title
+                  }
+                })
+              }
             }}>
               <div className="subject_box" key={index}>
                 <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />

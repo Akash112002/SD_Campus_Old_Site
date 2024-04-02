@@ -9,11 +9,11 @@ import { Skeleton, Stack } from "@mui/material";
 
 const CourseExamBox = ({ courses, slug, from, filter }) => {
   const navigate = useNavigate();
-  const { freePurchaseCourses,loading } = useContext(CoursesData);
+  const { freePurchaseCourses, loading } = useContext(CoursesData);
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
-{loading&& 'Hello'}
+      {loading && 'Hello'}
 
       {from !== 'search' && (from !== 'myCourses' ? (
         !loading ? (courses?.length > 0 ? (
@@ -47,7 +47,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
               <div className="courses_btns">
                 <button className="explore_now" onClick={() => {
                   if (from !== "test") {
-                    navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
+                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
                   }
                 }}>Explore Now</button>
                 <button className="buy_now" onClick={() => {
@@ -60,7 +60,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                         //   navigate('/my-courses');
                         // }, 1500);
                       } else {
-                        navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
+                        navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                       }
                     } else {
                       navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
@@ -123,14 +123,14 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       //   navigate('/my-courses');
                       // }, 1500);
                     } else {
-                      navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
+                      navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
                     }
                   }
                 }}>Explore Now</button>
                 <button className="buy_now" onClick={() => {
                   if (from !== "test") {
                     if (localStorage.getItem("isLoggedIn")) {
-                      navigate(`/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
+                      navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                     } else {
                       navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
                     }
@@ -194,14 +194,14 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     //   navigate('/my-courses');
                     // }, 1500);
                   } else {
-                    navigate(`/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id } });
+                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id } });
                   }
                 }
               }}>Explore Now</button>
               <button className="buy_now" onClick={() => {
                 if (from !== "test") {
                   if (localStorage.getItem("isLoggedIn")) {
-                    navigate(`/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
+                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
                   } else {
                     navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`);
                   }

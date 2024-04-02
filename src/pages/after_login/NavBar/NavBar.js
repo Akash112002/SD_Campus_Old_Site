@@ -14,7 +14,7 @@ import toast from "react-hot-toast";
 import Search_Popup from "../../../components/Search/Search_Popup";
 import { IoIosNotificationsOutline } from "react-icons/io";
 
-const NavBar = () => {
+const NavBar = ({ from }) => {
   const {
     getAllCategory,
     category,
@@ -136,6 +136,7 @@ const NavBar = () => {
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
               category={category}
+              from={from}
             />
           </div>
         </div>

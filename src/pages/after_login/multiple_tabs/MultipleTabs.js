@@ -48,7 +48,7 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data }) {
+export default function MultipleTabs({ data, from }) {
   const [value, setValue] = React.useState(0);
   // console.log(data);
   const handleChange = (event, newValue) => {
@@ -84,7 +84,7 @@ export default function MultipleTabs({ data }) {
           <Info data={data} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
-          <Subjects batchId={data?.batchId} batchSlug={data?.slug} data={data} />
+          <Subjects batchId={data?.batchId} batchSlug={data?.slug} data={data} from={from} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
           <Quizzes batchId={data?.batchId} />

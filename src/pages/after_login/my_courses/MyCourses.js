@@ -14,8 +14,9 @@ import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
 
 import Banner from "../../home/banner/Banner";
+import SideBar from "../../../components/Sidebar/SideBar";
 
-const MyCourses = () => {
+const MyCourses = ({ from }) => {
   const {
     getCourses,
     courses,
@@ -47,6 +48,7 @@ const MyCourses = () => {
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
         {/* <section className="hero_section"> */}
+        {/* <SideBar /> */}
         <Banner banner={banner?.data} />
         {/* </section> */}
         <Wrapper>
@@ -90,13 +92,24 @@ const MyCourses = () => {
                       </p>
                     </div>
                     <div
-                      onClick={() =>
-                        navigate(`/my-courses/${item?.slug}`, {
-                          state: {
-                            id: item?.batchId,
-                            slug: item?.slug,
-                          },
-                        })
+                      onClick={() => {
+                        if (from == 'after-login') {
+                          navigate(`/learning/my-courses/${item?.slug}`, {
+                            state: {
+                              id: item?.batchId,
+                              slug: item?.slug,
+                            },
+                          })
+                        }
+                        else {
+                          navigate(`/my-courses/${item?.slug}`, {
+                            state: {
+                              id: item?.batchId,
+                              slug: item?.slug,
+                            },
+                          })
+                        }
+                      }
                       }
                     >
                       <button>Let's Study</button>

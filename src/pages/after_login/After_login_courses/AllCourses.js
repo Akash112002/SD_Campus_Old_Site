@@ -4,7 +4,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { useParams } from "react-router-dom";
 
-const AllCourses = () => {
+const AllCourses = ({ from }) => {
   const { getCourses, courses } = useContext(CoursesData);
 
   const { slug } = useParams();
@@ -23,7 +23,7 @@ const AllCourses = () => {
         {" "}
         <div className="new_courses_container">
           <Wrapper>
-            <Course_Exam_Box courses={courses?.data?.batches} />
+            <Course_Exam_Box courses={courses?.data?.batches} from={from} />
           </Wrapper>
         </div>
       </div>
