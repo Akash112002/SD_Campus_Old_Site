@@ -133,7 +133,7 @@ const FeedDetails = () => {
             <input type="text" placeholder="Add a comment..." />
           </div>
           <div className="cmnt_box_btn">
-            <AiOutlineSend />
+            <AiOutlineSend className="send_btn_icon" />
           </div>
         </div>
       </div>

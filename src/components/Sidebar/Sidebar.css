@@ -1,14 +1,14 @@
 .sidebar3 {
   width: 200px;
-  height: 90vh;
-  background-color: #fff;
+  height: 95vh;
   position: fixed;
+  /* background: #fff; */
   top: 25;
-  transition: left 0.3s ease;
-  -webkit-transition: left 0.3s ease;
-  -moz-transition: left 0.3s ease;
-  -ms-transition: left 0.3s ease;
-  -o-transition: left 0.3s ease;
+  transition: 0.3s ease all;
+  -webkit-transition: 0.3s ease all;
+  -moz-transition: 0.3s ease all;
+  -ms-transition: 0.3s ease all;
+  -o-transition: 0.3s ease all;
   box-shadow: 1px 2px 0px 0px rgba(0, 0, 0, 0.2);
   color: #000;
   padding: 10px;
@@ -17,6 +17,7 @@
 
 .sidebar3.open {
   left: 0;
+  transition: 0.3s ease all;
 }
 
 .toggle-btn {
@@ -26,17 +27,17 @@
   margin: 5px 30px;
 }
 
-.sidebar3>ul {
+.sidebar3 > ul {
   list-style-type: none;
   padding: 0;
   margin: 10px 0;
 }
 
-.sidebar3>ul>li {
+.sidebar3 > ul > li {
   padding: 5px 20px;
 }
 
-.sidebar3>ul>li>a {
+.sidebar3 > ul > li > a {
   color: #000;
   text-decoration: none;
   font-size: 1.2rem;
@@ -45,7 +46,6 @@
   align-items: center;
   gap: 1.3rem;
 }
-
 
 .after-login-mid {
   height: 100%;

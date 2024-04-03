@@ -1,5 +1,5 @@
 .courseinfo_wrapper {
-  margin-top: 1.8rem;
+  padding: 2rem 0px;
 }
 
 .tab_header {
@@ -14,7 +14,7 @@
   -o-border-radius: 10px;
 }
 
-.tab_header>h1 {
+.tab_header > h1 {
   background: #f5e6fe;
   padding: 2rem;
   font-size: 1.6rem;
@@ -35,7 +35,7 @@
 }
 
 @media (max-width: 550px) {
-  .tab_header>h1 {
+  .tab_header > h1 {
     font-size: 1.2rem;
   }
 }
