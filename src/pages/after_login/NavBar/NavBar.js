@@ -13,6 +13,7 @@ import Typography from "@mui/material/Typography";
 import toast from "react-hot-toast";
 import Search_Popup from "../../../components/Search/Search_Popup";
 import { IoIosNotificationsOutline } from "react-icons/io";
+import { FaBars, FaTimes } from "react-icons/fa";
 
 const NavBar = ({ from }) => {
   const {
@@ -117,10 +118,17 @@ const NavBar = ({ from }) => {
     window.location.reload();
   };
   // console.log(isLoggedIn)
+  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+  const toggleSidebar = () => {
 
+    setSidebarExpanded(!isSidebarExpanded)
+  };
   return (
     <>
       <nav className="navbar1" style={{ position: "sticky" }}>
+        <div className="sidebar-toggle-button" onClick={toggleSidebar}>
+          {isSidebarExpanded ? <FaTimes /> : <FaBars />}
+        </div>
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             {/* <HiMenu style={{ fontSize: "35px" }} /> */}

@@ -1,27 +1,40 @@
-import React from "react";
+import React, { useContext } from "react";
 import { IoIosMail } from "react-icons/io";
 import "./Contact.css";
 import wpIcon from "../../../assets/wp.png";
 
+import SideBar from "../../../components/Sidebar/SideBar";
+import NavBar from "../NavBar/NavBar";
+import { CoursesData } from "../../../context/courses/Courses";
+
+
 const Contact = () => {
+  const { isSidebarExpanded } = useContext(CoursesData);
   return (
     <>
-      <div className="contactus_wrapper">
-        <h1>Feel free to message us at</h1>
+      <NavBar from='after-login' />
+      <div>
+        {" "}
+        <SideBar />
+        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
+          <div className="contactus_wrapper">
+            <h1>Feel free to message us at</h1>
 
-        <div className="contact_box">
-          <IoIosMail className="contact_mail_icon" />
-          <h3>Mail us at </h3>
-          <p style={{ borderBottom: "1px solid black" }}>
-            {" "}
-            info@sdcampus.co.in
-          </p>
-          <h3>Phone</h3>
-          <p>+91-7428394519, +91-7428394520</p>
-          <img src={wpIcon} alt="wpicon" />
-          <h3>Whatsapp Us!</h3>
+            <div className="contact_box">
+              <IoIosMail className="contact_mail_icon" />
+              <h3>Mail us at </h3>
+              <p style={{ borderBottom: "1px solid black" }}>
+                {" "}
+                info@sdcampus.co.in
+              </p>
+              <h3>Phone</h3>
+              <p>+91-7428394519, +91-7428394520</p>
+              <img src={wpIcon} alt="wpicon" />
+              <h3>Whatsapp Us!</h3>
+            </div>
+          </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

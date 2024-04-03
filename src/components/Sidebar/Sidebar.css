@@ -9,9 +9,10 @@
   -moz-transition: left 0.3s ease;
   -ms-transition: left 0.3s ease;
   -o-transition: left 0.3s ease;
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 2px 0px 0px rgba(0, 0, 0, 0.2);
   color: #000;
   padding: 10px;
+  z-index: 1000;
 }
 
 .sidebar3.open {
