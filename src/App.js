@@ -204,7 +204,7 @@ const App = () => {
             element={<CourseInfoAfterLogin />}
           />
           {/* <Route path="/course-details" element={<Course_Details />} /> */}
-          <Route path="/feed-details" element={<FeedDetails />} />
+          <Route exact path="/learning/feed-details/:postId" element={<FeedDetails />} />
         </Routes>
 
         <Whatsapp />

@@ -23,6 +23,13 @@ import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
+
+  const navigate = useNavigate();
+
+  var previousPageURL = document.refrer;
+
+
+
   const [courses, setCourses] = useState();
   const [course, setCourse] = useState();
   const [testSeries, setTestSeries] = useState();
@@ -71,7 +78,7 @@ export const CoursesDataContext = ({ children }) => {
   const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
 
   //sidebar
-  const [isSidebarExpanded, setSidebarExpanded] = useState(false)
+  const [isSidebarExpanded, setSidebarExpanded] = useState(true)
 
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -83,9 +90,267 @@ export const CoursesDataContext = ({ children }) => {
   // ctaBanner
   const [ctaBanner, setCtaBanner] = useState([]);
 
-  const navigate = useNavigate();
+  //Feed-section
+  const [allFeed, setAllFeed] = useState([])
+  const [postData, setPostData] = useState([])
+  const [postComments, setPostComments] = useState([])
+  const [commentsLoading, setCommentsLoading] = useState(false)
 
-  var previousPageURL = document.refrer;
+
+  //Feed API
+  const getAllFeed = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getAllPosts`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setAllFeed(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const getpostById = async (postId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getPostById/${postId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+
+          setPostData(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const getCommentsByPostId = async (postId) => {
+    setCommentsLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community//getCommentsByPostId/${postId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setPostComments(res?.data?.data);
+          setCommentsLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const likeOrRemoveLike = (postId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/likeOrRemoveLike?postId=${postId}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+
+          getAllFeed()
+        }
+        if (!res?.data?.status) {
+          // console.log('coming')
+          toast.error(res?.data?.msg);
+        }
+        // if (res?.data?.msg == "jwt malformed") {
+        //   navigate("/login");
+        // } else {
+        //   toast.success("Review posted");
+        //   // getProductReviews(Id);
+        // }
+        // console.log(res)
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const replyToComments = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/replyToComments`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Added...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const addCommentToPost = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/addCommentToPost`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Added...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  const deleteComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+    console.log(data)
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/deleteComment?commentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Deleted...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteReplyComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+    console.log(data)
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/deleteReplyComment?replyCommentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Deleted...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+
 
   const getCTABanners = async (link, linkWith) => {
     setLoading(true);
@@ -1773,6 +2038,19 @@ export const CoursesDataContext = ({ children }) => {
     updateUserProfile: updateUserProfile,
     getSiteMap: getSiteMap,
     getSearch: getSearch,
+    getAllFeed: getAllFeed,
+    getpostById: getpostById,
+    likeOrRemoveLike: likeOrRemoveLike,
+    addCommentToPost: addCommentToPost,
+    deleteComment: deleteComment,
+    replyToComments: replyToComments,
+    deleteReplyComment: deleteReplyComment,
+    getCommentsByPostId: getCommentsByPostId,
+    setAllFeed: setAllFeed,
+    allFeed: allFeed,
+    postData: postData,
+    postComments: postComments,
+    commentsLoading: commentsLoading,
 
     sitemapData: sitemapData,
     myProfileData: myProfileData,
