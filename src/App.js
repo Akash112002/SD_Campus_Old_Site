@@ -176,7 +176,7 @@ const App = () => {
           <Route path="/search-page" element={<SearchPage />} />
 
           {/* AFTER LOGIN ROUTES */}
-          <Route path="/learning" element={<AfterLogin />} />
+          <Route exact path="/learning" element={<AfterLogin />} />
           <Route path="/learning/adhayan" element={<Adhayayan />} />
           <Route path="/learning/shikshak" element={<Shishak />} />
           <Route path="/learning/refer" element={<ReferEarn />} />
@@ -186,11 +186,23 @@ const App = () => {
           <Route path="/learning/feed" element={<Feeds />} />
           <Route path="/learning/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
-          <Route path="/learning/:categorySlug/:batchSlug" element={<CourseDetailsAfterLogin />} />
-          <Route path="/learning/subject-details" element={<SubjectDetailsAfterLogin />} />
+          <Route
+            path="/learning/:categorySlug/:batchSlug"
+            element={<CourseDetailsAfterLogin />}
+          />
+          <Route
+            path="/learning/subject-details"
+            element={<SubjectDetailsAfterLogin />}
+          />
           {/* <Route path="/learning/subject-details" element={<SubjectDetails />} /> */}
-          <Route path="/learning/course-details" element={<MyCoursesAfterLogin />} />
-          <Route path="/learning/my-courses/:slug" element={<CourseInfoAfterLogin />} />
+          <Route
+            path="/learning/course-details"
+            element={<MyCoursesAfterLogin />}
+          />
+          <Route
+            path="/learning/my-courses/:slug"
+            element={<CourseInfoAfterLogin />}
+          />
           {/* <Route path="/course-details" element={<Course_Details />} /> */}
           <Route path="/feed-details" element={<FeedDetails />} />
         </Routes>

@@ -6,6 +6,7 @@ import { IoIosHeartEmpty } from "react-icons/io";
 import { GoCommentDiscussion } from "react-icons/go";
 import { RxAvatar } from "react-icons/rx";
 import { BsThreeDotsVertical } from "react-icons/bs";
+import { AiOutlineSend } from "react-icons/ai";
 
 const FeedDetails = () => {
   return (
@@ -19,9 +20,9 @@ const FeedDetails = () => {
           </h1>
 
           <div className="user_detail_cmnt">
-            <div>
+            <div className="user_detail_container">
               {" "}
-              <RxAvatar />
+              <RxAvatar className="feed_detail_icon" />
               <div>
                 <p>Dinesh Kumar</p>
                 <p>5 min. ago</p>
@@ -80,15 +81,19 @@ const FeedDetails = () => {
 
               <div className="feed_post_main_cmnts">
                 {" "}
-                <RxAvatar />
-                <div>
+                <RxAvatar className="feed_detail_icon" />
+                <div className="main_cmnt_container">
                   <div className="main_cmnt_left">
-                    <p>Ajay Singh . </p> <span>5 mintues ago</span>
-                    <p>
+                    <div className="cmnt_name_container">
+                      {" "}
+                      <p>Ajay Singh . </p> <pspan>5 mintues ago</pspan>
+                    </div>
+
+                    <p className="user_main_cmnt">
                       Hi, Kindly call at 080-49232873 for purchase related
                       information so that team can help you.
                     </p>
-                    <p>1 Reply</p>
+                    <p className="cmnt_lower">1 Reply</p>
                   </div>
                   <div className="main_cmnt_right">
                     <BsThreeDotsVertical />
@@ -97,15 +102,19 @@ const FeedDetails = () => {
               </div>
 
               <div className="reply_cmnt">
-              <RxAvatar />
-                <div>
+                <RxAvatar className="feed_detail_icon" />
+                <div className="reply_cmnt_container">
                   <div className="reply_cmnt_left">
-                    <p>Ajay Singh . </p> <span>5 mintues ago</span>
-                    <p>
+                    <div className="cmnt_name_container">
+                      {" "}
+                      <p>Akash Gupta . </p> <span>5 mintues ago</span>
+                    </div>
+
+                    <p className="user_main_cmnt">
                       Hi, Kindly call at 080-49232873 for purchase related
                       information so that team can help you.
                     </p>
-                    <p>1 Reply</p>
+                    <p className="cmnt_lower">2 Likes</p>
                   </div>
                   <div className="reply_cmnt_right">
                     <BsThreeDotsVertical />
@@ -113,6 +122,18 @@ const FeedDetails = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+      <div className="lower_cmnt_box">
+        <div className="lower_cmnt_box_container">
+          <RxAvatar className="feed_detail_icon" />
+          <div className="input_box_container">
+            {" "}
+            <input type="text" placeholder="Add a comment..." />
+          </div>
+          <div className="cmnt_box_btn">
+            <AiOutlineSend />
           </div>
         </div>
       </div>
