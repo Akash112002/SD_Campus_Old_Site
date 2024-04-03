@@ -17,25 +17,53 @@
   -o-border-radius: 10px;
 }
 
-.quality_course_box>img {
+.course_box_upper {
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  padding: 12px;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.course_box_upper > h1 {
+  font-size: 1rem;
+  font-weight: 600;
+  width: 80%;
+}
+
+.quality_course_box > img {
+  width: 100%;
+  padding: 9px;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.share_box_container {
+  width: 30px;
+  height: 30px;
+  background: #f2ecff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
 }
 
 .course_box_description {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  padding: 12px;
+  padding: 10px;
 }
 
-.course_box_description>h1 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-top: -1rem;
-}
-
-.course_box_description>p {
+.course_box_description > p {
   display: flex;
   font-size: 0.8rem;
   color: var(--textGray);
@@ -56,10 +84,10 @@
 .course_price {
   font-size: 1.1rem;
   font-weight: 500;
-  color: #000;
+  color: var(--secondaryColor);
 }
 
-.course_price>span {
+.course_price > span {
   font-size: 0.8rem;
   color: var(--textGray);
 }
@@ -73,31 +101,33 @@
 .courses_btns {
   display: flex;
   justify-content: space-between;
+  padding: 10px;
+  gap: 10px;
 }
 
-.courses_btns>.explore_now {
+.courses_btns > .explore_now {
   padding: 14px 41px;
   outline: none;
   border: none;
-  border-radius: 0px 0px 0px 10px;
-  -webkit-border-radius: 0px 0px 0px 10px;
-  -moz-border-radius: 0px 0px 0px 10px;
-  -ms-border-radius: 0px 0px 0px 10px;
-  -o-border-radius: 0px 0px 0px 10px;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
   font-weight: 600;
   background: #f5e6fe;
   cursor: pointer;
 }
 
-.courses_btns>.buy_now {
+.courses_btns > .buy_now {
   padding: 14px 40px;
   outline: none;
   border: none;
-  border-radius: 0px 0px 10px 0px;
-  -webkit-border-radius: 0px 0px 10px 0px;
-  -moz-border-radius: 0px 0px 10px 0px;
-  -ms-border-radius: 0px 0px 10px 0px;
-  -o-border-radius: 0px 0px 10px 0px;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
   font-weight: 600;
   background: var(--secondaryColor);
   color: white;

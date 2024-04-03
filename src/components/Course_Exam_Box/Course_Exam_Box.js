@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import toast from "react-hot-toast";
 import { Skeleton, Stack } from "@mui/material";
+import { MdOutlineTrackChanges } from "react-icons/md";
+import { IoShareSocialOutline } from "react-icons/io5";
 
 const CourseExamBox = ({ courses, slug, from, filter }) => {
   const navigate = useNavigate();
@@ -13,217 +15,501 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
-      {loading && 'Hello'}
+      {loading && "Hello"}
 
-      {from !== 'search' && (from !== 'myCourses' ? (
-        !loading ? (courses?.length > 0 ? (
-          courses.map((item, index) => (
-            (<div className="quality_course_box" key={index}>
-              <img src={item.banner} alt="posterImg" height={150} width={400} />
-              <div className="course_box_description">
-                <h1>{item.batchName?.slice(0, 25)}{item.batchName?.length > 25 ? "..." : ""}</h1>
-                <p>
-                  <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                    <IoCalendarOutline />
-                    <span>
-                      Start on <span style={{ fontWeight: "600", color: "#000" }}>{item?.startingDate}</span>
-                      {from !== "test" && " | End on "}
-                      {from !== "test" && <span style={{ fontWeight: "600", color: "#000" }}>{item?.endingDate}</span>}
+      {from !== "search" &&
+        (from !== "myCourses" ? (
+          !loading ? (
+            courses?.length > 0 ? (
+              courses.map((item, index) => (
+                <div className="quality_course_box" key={index}>
+                  <div className="course_box_upper">
+                    <h1>
+                      {item.batchName?.slice(0, 28)}
+                      {item.batchName?.length > 28 ? ".." : ""}
+                    </h1>
+
+                    <div className="share_box_container">
+                      <IoShareSocialOutline />
+                    </div>
+                  </div>
+                  <img
+                    src={item.banner}
+                    alt="posterImg"
+                    height={150}
+                    width={400}
+                  />
+                  <div className="course_box_description">
+                    <p
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "10px",
+                      }}
+                    >
+                      <MdOutlineTrackChanges /> Targeted Batch for CDS
+                    </p>
+                    <p>
+                      <span
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "5px",
+                        }}
+                      >
+                        <IoCalendarOutline />
+                        <span>
+                          Start on{" "}
+                          <span style={{ fontWeight: "600", color: "#000" }}>
+                            {item?.startingDate}
+                          </span>
+                          {from !== "test" && " | End on "}
+                          {from !== "test" && (
+                            <span style={{ fontWeight: "600", color: "#000" }}>
+                              {item?.endingDate}
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </p>
+
+                    <p className="price_discount">
+                      {item?.realPrice === "0" ? (
+                        <p className="course_price">Free</p>
+                      ) : (
+                        <p className="course_price">
+                          ₹{item.salePrice}{" "}
+                          <span>
+                            <del>₹{item?.realPrice}</del>
+                          </span>
+                        </p>
+                      )}
+                      <p className="course_discount">
+                        {(
+                          ((item?.realPrice - item?.salePrice) /
+                            item?.realPrice) *
+                          100
+                        ).toFixed(0) > 0
+                          ? (
+                              ((item?.realPrice - item?.salePrice) /
+                                item?.realPrice) *
+                              100
+                            ).toFixed(0) + "% OFF"
+                          : "Free"}
+                      </p>
+                    </p>
+                  </div>
+                  <p style={{ border: "1px solid #dfdfdf" }}></p>
+                  <div className="courses_btns">
+                    <button
+                      className="explore_now"
+                      onClick={() => {
+                        if (from !== "test") {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.batchSlug || "batch-name"}`,
+                            { state: { id: item?.id } }
+                          );
+                        }
+                      }}
+                    >
+                      Explore
+                    </button>
+                    <button
+                      className="buy_now"
+                      onClick={() => {
+                        if (from !== "test") {
+                          if (localStorage.getItem("isLoggedIn")) {
+                            if (item?.salePrice === "0") {
+                              freePurchaseCourses(item?.id);
+                              // toast.success("Course Purchased Successfully!");
+                              // setTimeout(() => {
+                              //   navigate('/my-courses');
+                              // }, 1500);
+                            } else {
+                              navigate(
+                                `${from == "after-login" ? "/learning" : ""}/${
+                                  item?.category?.slug || "category"
+                                }/${item?.batchSlug || "batch-name"}`,
+                                { state: { id: item?.id, payModal: true } }
+                              );
+                            }
+                          } else {
+                            navigate(
+                              `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                            );
+                          }
+                        }
+                      }}
+                    >
+                      Buy Now
+                    </button>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <NotFound title={"Course"} />
+            )
+          ) : (
+            [1, 2, 3, 4].map(() => {
+              return (
+                <Stack direction="column">
+                  <Skeleton variant="rounded" width={210} height={200} />
+                  <Skeleton
+                    variant="text"
+                    height={30}
+                    width={170}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={20}
+                    width={140}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={10}
+                    width={110}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Stack direction="row" spacing={1}>
+                    <Skeleton
+                      variant="text"
+                      height={60}
+                      width={100}
+                      sx={{ fontSize: "1rem" }}
+                    />
+                    <Skeleton
+                      variant="text"
+                      height={60}
+                      width={100}
+                      sx={{ fontSize: "1rem" }}
+                    />
+                  </Stack>
+                </Stack>
+              );
+            })
+          )
+        ) : from === "myCourses" && courses?.length !== 0 ? (
+          !loading ? (
+            courses.map((item, index) => (
+              <div className="quality_course_box" key={index}>
+                <img
+                  src={item.banner}
+                  alt="posterImg"
+                  height={150}
+                  width={400}
+                />
+                <div className="course_box_description">
+                  <h1>
+                    {item.batchName?.slice(0, 25)}
+                    {item.batchName?.length > 25 ? "..." : ""}
+                  </h1>
+                  <p>
+                    <span
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
+                      <IoCalendarOutline />
+                      <span>
+                        Start on{" "}
+                        <span style={{ fontWeight: "600", color: "#000" }}>
+                          {item?.startingDate}
+                        </span>
+                        {from !== "test" && " | End on "}
+                        {from !== "test" && (
+                          <span style={{ fontWeight: "600", color: "#000" }}>
+                            {item?.endingDate}
+                          </span>
+                        )}
+                      </span>
                     </span>
-                  </span>
-                </p>
-                <p className="course_duration">
-                  <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>{item.duration} Days</span>
-                </p>
-                <p className="price_discount">
-                  {item?.realPrice === "0" ? (
-                    <p className="course_price">Free</p>
-                  ) : (
-                    <p className="course_price">₹{item.salePrice} <span><del>₹{item?.realPrice}</del></span></p>
-                  )}
-                  <p className="course_discount">{((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0) > 0 ? ((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0) + "% OFF" : "Free"}</p>
-                </p>
-              </div>
-              <div className="courses_btns">
-                <button className="explore_now" onClick={() => {
-                  if (from !== "test") {
-                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
-                  }
-                }}>Explore Now</button>
-                <button className="buy_now" onClick={() => {
-                  if (from !== "test") {
-                    if (localStorage.getItem("isLoggedIn")) {
-                      if (item?.salePrice === '0') {
-                        freePurchaseCourses(item?.id);
-                        // toast.success("Course Purchased Successfully!");
-                        // setTimeout(() => {
-                        //   navigate('/my-courses');
-                        // }, 1500);
-                      } else {
-                        navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
+                  </p>
+                  <p className="course_duration">
+                    <IoTimer /> Duration :{" "}
+                    <span style={{ fontWeight: "600", color: "#000" }}>
+                      {item.duration} Days
+                    </span>
+                  </p>
+                  <p className="price_discount">
+                    {item?.realPrice === "0" ? (
+                      <p className="course_price">Free</p>
+                    ) : (
+                      <p className="course_price">
+                        ₹{item.realPrice}{" "}
+                        <span>
+                          <del>₹{item?.salePrice}</del>
+                        </span>
+                      </p>
+                    )}
+                    <p className="course_discount">
+                      {(
+                        ((item?.realPrice - item?.salePrice) /
+                          item?.realPrice) *
+                        100
+                      ).toFixed(0)}
+                      % OFF
+                    </p>
+                  </p>
+                </div>
+                <div className="courses_btns">
+                  <button
+                    className="explore_now"
+                    onClick={() => {
+                      if (from !== "test") {
+                        if (item?.salePrice === "0") {
+                          freePurchaseCourses(item?.id);
+
+                          // toast.success("Course Purchased Successfully!");
+                          // setTimeout(() => {
+                          //   navigate('/my-courses');
+                          // }, 1500);
+                        } else {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.batchSlug || "batch-name"}`,
+                            { state: { id: item?.id } }
+                          );
+                        }
                       }
-                    } else {
-                      navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
-                    }
-                  }
-                }}>Buy Now</button>
+                    }}
+                  >
+                    Explore
+                  </button>
+                  <button
+                    className="buy_now"
+                    onClick={() => {
+                      if (from !== "test") {
+                        if (localStorage.getItem("isLoggedIn")) {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.batchSlug || "batch-name"}`,
+                            { state: { id: item?.id, payModal: true } }
+                          );
+                        } else {
+                          navigate(
+                            `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                          );
+                        }
+                      }
+                    }}
+                  >
+                    Buy Now
+                  </button>
+                </div>
               </div>
-            </div>)
-          ))
-        ) : (
-          <NotFound title={"Course"} />
-        )) : [1, 2, 3, 4].map(() => {
-          return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
-            <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
-            <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
-            <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
-            <Stack direction='row' spacing={1}>
-              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-            </Stack>
-          </Stack>
-        })
-      ) : (
-        from === 'myCourses' && courses?.length !== 0 ? (
-          !loading ? (courses.map((item, index) => (
-            <div className="quality_course_box" key={index}>
-              <img src={item.banner} alt="posterImg" height={150} width={400} />
-              <div className="course_box_description">
-                <h1>{item.batchName?.slice(0, 25)}{item.batchName?.length > 25 ? "..." : ""}</h1>
-                <p>
-                  <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                    <IoCalendarOutline />
-                    <span>
-                      Start on <span style={{ fontWeight: "600", color: "#000" }}>{item?.startingDate}</span>
-                      {from !== "test" && " | End on "}
-                      {from !== "test" && <span style={{ fontWeight: "600", color: "#000" }}>{item?.endingDate}</span>}
-                    </span>
-                  </span>
-                </p>
-                <p className="course_duration">
-                  <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>{item.duration} Days</span>
-                </p>
-                <p className="price_discount">
-                  {item?.realPrice === "0" ? (
-                    <p className="course_price">Free</p>
-                  ) : (
-                    <p className="course_price">₹{item.realPrice} <span><del>₹{item?.salePrice}</del></span></p>
-                  )}
-                  <p className="course_discount">{((item?.realPrice - item?.salePrice) / item?.realPrice * 100).toFixed(0)}% OFF</p>
-                </p>
-              </div>
-              <div className="courses_btns">
-                <button className="explore_now" onClick={() => {
-                  if (from !== "test") {
-                    if (item?.salePrice === '0') {
-                      freePurchaseCourses(item?.id);
-
-                      // toast.success("Course Purchased Successfully!");
-                      // setTimeout(() => {
-                      //   navigate('/my-courses');
-                      // }, 1500);
-                    } else {
-                      navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id } });
-                    }
-                  }
-                }}>Explore Now</button>
-                <button className="buy_now" onClick={() => {
-                  if (from !== "test") {
-                    if (localStorage.getItem("isLoggedIn")) {
-                      navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
-                    } else {
-                      navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`);
-                    }
-                  }
-                }}>Buy Now</button>
-              </div>
-            </div>
-          ))
+            ))
           ) : (
             <NotFound title={"New Courses"} />
-          )) : [1, 2, 3, 4].map(() => {
-            return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
-              <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
-              <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
-              <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
-              <Stack direction='row' spacing={1}>
-                <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-                <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-              </Stack>
-            </Stack>
-          })
-      ))
-      }
-
-      {from == 'search' && (courses?.length !== 0 ? (
-        !loading ? (courses?.map((item, index) => (
-          <div className="quality_course_box" key={index}>
-            <img src={item?.banner[0]?.fileLoc} alt="posterImg" height={150} width={400} />
-            <div className="course_box_description">
-              <h1>{item.batch_name?.slice(0, 25)}{item.batch_name?.length > 25 ? "..." : ""}</h1>
-
-              <p>
-                <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                  <IoCalendarOutline />
-                  <span>
-                    Start on <span style={{ fontWeight: "600", color: "#000" }}>{item?.starting_date}</span>
-                    {from !== "test" && " | End on "}
-                    {from !== "test" && <span style={{ fontWeight: "600", color: "#000" }}>{item?.ending_date}</span>}
-                  </span>
-                </span>
-              </p>
-              <p className="course_duration">
-                <IoTimer /> Duration : <span style={{ fontWeight: "600", color: "#000" }}>{item?.validity} Days</span>
-              </p>
-              <p className="price_discount">
-                {item?.realPrice === "0" ? (
-                  <p className="course_price">Free</p>
-                ) : (
-                  <p className="course_price">₹{item.discount} <span><del>₹{item?.charges}</del></span></p>
-                )}
-                <p className="course_discount">{((item?.charges - item?.discount) / item?.charges * 100).toFixed(0)}% OFF</p>
-              </p>
-            </div>
-            <div className="courses_btns">
-              <button className="explore_now" onClick={() => {
-                if (from !== "test") {
-                  if (item?.charges === '0') {
-                    freePurchaseCourses(item?.id);
-                    // toast.success("Course Purchased Successfully!");
-                    // setTimeout(() => {
-                    //   navigate('/my-courses');
-                    // }, 1500);
-                  } else {
-                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id } });
-                  }
-                }
-              }}>Explore Now</button>
-              <button className="buy_now" onClick={() => {
-                if (from !== "test") {
-                  if (localStorage.getItem("isLoggedIn")) {
-                    navigate(`${from == 'after-login' ? '/learning' : ''}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`, { state: { id: item?.id, payModal: true } });
-                  } else {
-                    navigate(`/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`);
-                  }
-                }
-              }}>Buy Now</button>
-            </div>
-          </div>
-        ))
+          )
         ) : (
-          <NotFound title={"New Courses"} />
-        )) : [1, 2, 3, 4].map(() => {
-          return < Stack direction='column'><Skeleton variant="rounded" width={210} height={200} />
-            <Skeleton variant="text" height={30} width={170} sx={{ fontSize: '1rem' }} />
-            <Skeleton variant="text" height={20} width={140} sx={{ fontSize: '1rem' }} />
-            <Skeleton variant="text" height={10} width={110} sx={{ fontSize: '1rem' }} />
-            <Stack direction='row' spacing={1}>
-              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-              <Skeleton variant="text" height={60} width={100} sx={{ fontSize: '1rem' }} />
-            </Stack>
-          </Stack>
-        }))}
-    </div >
+          [1, 2, 3, 4].map(() => {
+            return (
+              <Stack direction="column">
+                <Skeleton variant="rounded" width={210} height={200} />
+                <Skeleton
+                  variant="text"
+                  height={30}
+                  width={170}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Skeleton
+                  variant="text"
+                  height={20}
+                  width={140}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Skeleton
+                  variant="text"
+                  height={10}
+                  width={110}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Stack direction="row" spacing={1}>
+                  <Skeleton
+                    variant="text"
+                    height={60}
+                    width={100}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={60}
+                    width={100}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                </Stack>
+              </Stack>
+            );
+          })
+        ))}
+
+      {from == "search" &&
+        (courses?.length !== 0 ? (
+          !loading ? (
+            courses?.map((item, index) => (
+              <div className="quality_course_box" key={index}>
+                <img
+                  src={item?.banner[0]?.fileLoc}
+                  alt="posterImg"
+                  height={150}
+                  width={400}
+                />
+                <div className="course_box_description">
+                  <h1>
+                    {item.batch_name?.slice(0, 25)}
+                    {item.batch_name?.length > 25 ? "..." : ""}
+                  </h1>
+
+                  <p>
+                    <span
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
+                      <IoCalendarOutline />
+                      <span>
+                        Start on{" "}
+                        <span style={{ fontWeight: "600", color: "#000" }}>
+                          {item?.starting_date}
+                        </span>
+                        {from !== "test" && " | End on "}
+                        {from !== "test" && (
+                          <span style={{ fontWeight: "600", color: "#000" }}>
+                            {item?.ending_date}
+                          </span>
+                        )}
+                      </span>
+                    </span>
+                  </p>
+                  <p className="course_duration">
+                    <IoTimer /> Duration :{" "}
+                    <span style={{ fontWeight: "600", color: "#000" }}>
+                      {item?.validity} Days
+                    </span>
+                  </p>
+                  <p className="price_discount">
+                    {item?.realPrice === "0" ? (
+                      <p className="course_price">Free</p>
+                    ) : (
+                      <p className="course_price">
+                        ₹{item.discount}{" "}
+                        <span>
+                          <del>₹{item?.charges}</del>
+                        </span>
+                      </p>
+                    )}
+                    <p className="course_discount">
+                      {(
+                        ((item?.charges - item?.discount) / item?.charges) *
+                        100
+                      ).toFixed(0)}
+                      % OFF
+                    </p>
+                  </p>
+                </div>
+                <div className="courses_btns">
+                  <button
+                    className="explore_now"
+                    onClick={() => {
+                      if (from !== "test") {
+                        if (item?.charges === "0") {
+                          freePurchaseCourses(item?.id);
+                          // toast.success("Course Purchased Successfully!");
+                          // setTimeout(() => {
+                          //   navigate('/my-courses');
+                          // }, 1500);
+                        } else {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.slug || "batch-name"}`,
+                            { state: { id: item?.id } }
+                          );
+                        }
+                      }
+                    }}
+                  >
+                    Explore Now
+                  </button>
+                  <button
+                    className="buy_now"
+                    onClick={() => {
+                      if (from !== "test") {
+                        if (localStorage.getItem("isLoggedIn")) {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.slug || "batch-name"}`,
+                            { state: { id: item?.id, payModal: true } }
+                          );
+                        } else {
+                          navigate(
+                            `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
+                          );
+                        }
+                      }
+                    }}
+                  >
+                    Buy Now
+                  </button>
+                </div>
+              </div>
+            ))
+          ) : (
+            <NotFound title={"New Courses"} />
+          )
+        ) : (
+          [1, 2, 3, 4].map(() => {
+            return (
+              <Stack direction="column">
+                <Skeleton variant="rounded" width={210} height={200} />
+                <Skeleton
+                  variant="text"
+                  height={30}
+                  width={170}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Skeleton
+                  variant="text"
+                  height={20}
+                  width={140}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Skeleton
+                  variant="text"
+                  height={10}
+                  width={110}
+                  sx={{ fontSize: "1rem" }}
+                />
+                <Stack direction="row" spacing={1}>
+                  <Skeleton
+                    variant="text"
+                    height={60}
+                    width={100}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={60}
+                    width={100}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                </Stack>
+              </Stack>
+            );
+          })
+        ))}
+    </div>
   );
 };
 
