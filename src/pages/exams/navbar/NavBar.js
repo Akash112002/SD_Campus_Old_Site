@@ -97,6 +97,7 @@ const NavBar = () => {
           {/* <div className="exams_search">
             <SearchIcon />
           </div> */}
+          
 
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
