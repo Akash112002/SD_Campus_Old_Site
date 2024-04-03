@@ -20,13 +20,13 @@ import { CoursesData } from "../../context/courses/Courses";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
-    setSidebarExpanded(!isSidebarExpanded)
+    setSidebarExpanded(!isSidebarExpanded);
   };
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <>
       <div
@@ -39,82 +39,134 @@ const SideBar = () => {
 
         {isSidebarExpanded && (
           <ul>
-            <li onClick={() => { navigate('/learning/adhayan') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/adhayan");
+              }}
+            >
+              <Link>
                 {" "}
                 <GoHome className="drawer_icon" /> Adhayayan
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/course-details') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/course-details");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" /> My Courses
               </Link>
             </li>
-            <li onClick={() => { window.open("https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp") }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open(
+                  "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+                );
+              }}
+            >
+              <Link>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
                 Test Series
               </Link>
             </li>
-            <li onClick={() => { window.open('https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp') }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open(
+                  "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+                );
+              }}
+            >
+              <Link>
                 {" "}
                 <MdRule className="drawer_icon" />
                 Exams
               </Link>
             </li>
-            <li onClick={() => { window.open('https://store.sdcampus.com/') }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open("https://store.sdcampus.com/");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
                 Store
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/library') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/library");
+              }}
+            >
+              <Link>
                 {" "}
                 <RiFileUserLine className="drawer_icon" />
                 Library
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/shikshak') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/shikshak");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
                 Shishak
-              </Link >
+              </Link>
             </li>
-            <li onClick={() => { navigate('/learning/refer') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/refer");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
                 Refer Earn
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/wallet') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/wallet");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
                 Wallet
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/feed') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/feed");
+              }}
+            >
+              <Link>
                 <IoReceiptOutline className="drawer_icon" />
                 Feeds
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/contact-us') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/contact-us");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
                 Contact US
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/about-us') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/about-us");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
                 About US
@@ -124,80 +176,125 @@ const SideBar = () => {
         )}
         {!isSidebarExpanded && (
           <ul>
-            <li onClick={() => { navigate('/learning/adhayan') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/adhayan");
+              }}
+            >
+              <Link>
                 {" "}
                 <GoHome className="drawer_icon" />
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/course-details') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/course-details");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" />
               </Link>
             </li>
-            <li onClick={() => { window.open("https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp") }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open(
+                  "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+                );
+              }}
+            >
+              <Link>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { window.open('https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp') }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open(
+                  "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+                );
+              }}
+            >
+              <Link>
                 {" "}
                 <MdRule className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { window.open('https://store.sdcampus.com/') }}>
-              <Link >
+            <li
+              onClick={() => {
+                window.open("https://store.sdcampus.com/");
+              }}
+            >
+              <Link>
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/library') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/library");
+              }}
+            >
+              <Link>
                 <RiFileUserLine className="drawer_icon" />
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/shikshak') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/shikshak");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/refer') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/refer");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/wallet') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/wallet");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/feed') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/feed");
+              }}
+            >
+              <Link>
                 <IoReceiptOutline className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/contact-us') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/contact-us");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
-
               </Link>
             </li>
-            <li onClick={() => { navigate('/learning/about-us') }}>
-              <Link >
+            <li
+              onClick={() => {
+                navigate("/learning/about-us");
+              }}
+            >
+              <Link>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
-
               </Link>
             </li>
           </ul>
