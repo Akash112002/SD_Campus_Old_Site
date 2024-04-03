@@ -15,16 +15,19 @@ import { IoReceiptOutline } from "react-icons/io5";
 import { MdOutlinePhone } from "react-icons/md";
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
+  const { index } = useParams()
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
   };
+
+  console.log('Index', index)
 
   const navigate = useNavigate();
   return (
@@ -40,21 +43,22 @@ const SideBar = () => {
         {isSidebarExpanded && (
           <ul>
             <li
+              // style={{ color: index == 0 ? '#b042f5' : '#000' }}
               onClick={() => {
-                navigate("/learning/adhayan");
+                navigate("/learning/adhayan/0");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 0 ? '#b042f5' : '#000' }}>
                 {" "}
                 <GoHome className="drawer_icon" /> Adhayayan
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/course-details");
+                navigate("/learning/course-details/1");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 1 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" /> My Courses
               </Link>
@@ -98,10 +102,10 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/library");
+                navigate("/learning/library/5");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 5 ? '#b042f5' : '#000' }}>
                 {" "}
                 <RiFileUserLine className="drawer_icon" />
                 Library
@@ -109,10 +113,10 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/shikshak");
+                navigate("/learning/shikshak/6");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 6 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
                 Shishak
@@ -120,10 +124,10 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/refer");
+                navigate("/learning/refer/7");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 7 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
                 Refer Earn
@@ -131,10 +135,10 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/wallet");
+                navigate("/learning/wallet/8");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 8 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
                 Wallet
@@ -142,20 +146,20 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/feed");
+                navigate("/learning/feed/9");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 9 ? '#b042f5' : '#000' }}>
                 <IoReceiptOutline className="drawer_icon" />
                 Feeds
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/contact-us");
+                navigate("/learning/contact-us/10");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 10 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
                 Contact US
@@ -163,10 +167,10 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/about-us");
+                navigate("/learning/about-us/11");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 11 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
                 About US
@@ -178,20 +182,20 @@ const SideBar = () => {
           <ul>
             <li
               onClick={() => {
-                navigate("/learning/adhayan");
+                navigate("/learning/adhayan/0");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 1 ? '#b042f5' : '#000' }}>
                 {" "}
                 <GoHome className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/course-details");
+                navigate("/learning/course-details/1");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 2 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" />
               </Link>
@@ -203,7 +207,7 @@ const SideBar = () => {
                 );
               }}
             >
-              <Link>
+              <Link style={{ color: index == 3 ? '#b042f5' : '#000' }}>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
               </Link>
@@ -215,7 +219,7 @@ const SideBar = () => {
                 );
               }}
             >
-              <Link>
+              <Link style={{ color: index == 4 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdRule className="drawer_icon" />
               </Link>
@@ -231,68 +235,68 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/library");
+                navigate("/learning/library/5");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 5 ? '#b042f5' : '#000' }}>
                 <RiFileUserLine className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/shikshak");
+                navigate("/learning/shikshak/6");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 6 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/refer");
+                navigate("/learning/refer/7");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 7 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/wallet");
+                navigate("/learning/wallet/8");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 8 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/feed");
+                navigate("/learning/feed/9");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 9 ? '#b042f5' : '#000' }}>
                 <IoReceiptOutline className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/contact-us");
+                navigate("/learning/contact-us/10");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 10 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
               </Link>
             </li>
             <li
               onClick={() => {
-                navigate("/learning/about-us");
+                navigate("/learning/about-us/11");
               }}
             >
-              <Link>
+              <Link style={{ color: index == 11 ? '#b042f5' : '#000' }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
               </Link>

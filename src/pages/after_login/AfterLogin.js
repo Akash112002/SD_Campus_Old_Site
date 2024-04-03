@@ -28,7 +28,7 @@ const AfterLogin = () => {
   const navigate = useNavigate()
   useEffect(() => {
 
-    navigate('/learning/adhayan')
+    navigate('/learning/adhayan/0')
   }, [])
   return (
     <>

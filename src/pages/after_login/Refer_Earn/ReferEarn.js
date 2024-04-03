@@ -20,8 +20,8 @@ import NavBar from "../NavBar/NavBar";
 const ReferEarn = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
 
-  const title = 'Join SD Campus through my code for exclusive offers'
-  const shareUrl = 'https://www.sdcampus.com';
+  const title = "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 "
+  const shareUrl = 'https://sdcampus.onelink.me/rnhk/SDCampusApp';
   return (
     <> <NavBar />
       <Toaster />
@@ -62,7 +62,7 @@ const ReferEarn = () => {
                     <WhatsappShareButton
                       url={shareUrl}
                       title={title}
-                      separator=":: "
+                      separator="Download Now : "
                       className="Demo__some-network__share-button"
                     >
                       <div className="invite_box" >
