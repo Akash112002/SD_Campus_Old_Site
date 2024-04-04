@@ -1238,7 +1238,7 @@ export const CoursesDataContext = ({ children }) => {
                 state: {
                   otp: res?.data?.msg,
                   phone: details?.user_phone,
-                  from: "signup",
+                  from: "login",
                 },
               });
             }, 2000);

@@ -39,7 +39,8 @@ const Navbar = ({ from }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       if (scrollTop > 400) {
-        if (from == "courseDetails") {
+        if (from == "courseDetails"
+        ) {
           setIsScrolled(true);
         } else {
           setIsScrolled(false);

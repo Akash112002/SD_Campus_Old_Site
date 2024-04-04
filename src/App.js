@@ -74,6 +74,8 @@ import ReferEarn from "./pages/after_login/Refer_Earn/ReferEarn";
 import Feeds from "./pages/after_login/feed/Feeds";
 import CategoryAfterLogin from "./pages/after_login/pages/CategoryAfterLogin/CategoryAfterLogin";
 import Contact from "./pages/after_login/contact_us/Contact";
+import toast from "react-hot-toast";
+import { jwtDecode } from "jwt-decode";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -116,8 +118,23 @@ const App = () => {
       setRedirectUrl(redirectPath);
     }
   }, []);
+  if (localStorage.getItem('token')) {
+    let token = localStorage.getItem('token');
+    let decodedToken = jwtDecode(token ? token : '');
+    // console.log("Decoded Token", decodedToken);
+    let currentDate = new Date();
 
-  console.log("Inner Width", window.innerWidth);
+    // JWT exp is in seconds
+    if (decodedToken.exp * 1000 < currentDate.getTime()) {
+      // console.log("Token expired.");
+      toast.success('Session Expired..')
+      localStorage.clear()
+
+    } else {
+      console.log("Valid token");
+      // result = true;
+    }
+  }
 
   return (
     <>
