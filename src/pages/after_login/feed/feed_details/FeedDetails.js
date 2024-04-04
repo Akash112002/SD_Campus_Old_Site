@@ -382,47 +382,48 @@ const FeedDetails = () => {
                     </div>
                   )}
                 </div>
-                <div className="lower_cmnt_box">
-                  <div className="lower_cmnt_box_container">
-                    {replyTo?.name !== "" && (
-                      <div className="to-box">
-                        {replyTo?.name}{" "}
-                        <Cancel
-                          onClick={() => {
-                            setReplyTo({
-                              post: true,
-                              comment: false,
-                              replyComment: false,
-                              name: "",
-                            });
-                          }}
-                          style={{ fontSize: "10px" }}
-                        />
-                      </div>
-                    )}
-                    <Avatar src={profile?.profilePhoto} />
-               
-                    <div className="input_box_container">
-                      {" "}
-                      <input
-                        id="input-field"
-                        type="text"
-                        placeholder="Add a comment..."
-                        value={comment}
-                        onChange={handleChange}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter") handlerFuntion();
+
+              </div>
+              <div className="lower_cmnt_box">
+                <div className="lower_cmnt_box_container">
+                  {replyTo?.name !== "" && (
+                    <div className="to-box">
+                      {replyTo?.name}{" "}
+                      <Cancel
+                        onClick={() => {
+                          setReplyTo({
+                            post: true,
+                            comment: false,
+                            replyComment: false,
+                            name: "",
+                          });
                         }}
+                        style={{ fontSize: "10px" }}
                       />
                     </div>
-                    <div className="cmnt_box_btn" onClick={postComment}>
-                      <AiOutlineSend />
-                    </div>
+                  )}
+                  <Avatar src={profile?.profilePhoto} />
+
+                  <div className="input_box_container">
+                    {" "}
+                    <input
+                      id="input-field"
+                      type="text"
+                      placeholder="Add a comment..."
+                      value={comment}
+                      onChange={handleChange}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") handlerFuntion();
+                      }}
+                    />
+                  </div>
+                  <div className="cmnt_box_btn" onClick={postComment}>
+                    <AiOutlineSend />
                   </div>
                 </div>
               </div>
             </div>
-        
+
           </div>
         ) : (
           <div

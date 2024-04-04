@@ -1,5 +1,7 @@
 .feed_details_wrapper {
-  width: 100%;
+  /* width: 100%; */
+  position: relative;
+
 }
 
 .feed_detials_container {
@@ -16,7 +18,11 @@
   position: relative;
 }
 
-.feed_detials_container > img {
+/* .feed_detials_container>img {
+  width: 100%;
+} */
+
+.feed_details_upper_post>img {
   width: 100%;
 }
 
@@ -75,11 +81,11 @@
   gap: 5px;
 }
 
-.cmnt_name_container > p {
+.cmnt_name_container>p {
   font-weight: 600;
 }
 
-.cmnt_name_container > span {
+.cmnt_name_container>span {
   color: var(--textGray);
 }
 
@@ -117,7 +123,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
+  /* justify-content: center; */
   gap: 1rem;
   padding: 1.4rem;
   background: #fff;
@@ -134,15 +140,15 @@
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;
   -o-border-radius: 20px;
-  /* width: 600px; */
-  width: 100%;
+  width: 60%;
+  /* width: 100%; */
 }
 
-.input_box_container > input {
+.input_box_container>input {
   outline: none;
   border: none;
   padding: 15px;
-  width: 100%;
+  /* width: 100%; */
   background: #f1f1f1;
   border-radius: 20px;
   -webkit-border-radius: 20px;
@@ -189,14 +195,14 @@
   /* left: 10px; */
 }
 
-.edit-update > span {
+.edit-update>span {
   font-size: 15px;
   color: gray;
   padding: 5px 5px;
   /* border-radius: 10px; */
 }
 
-.edit-update > span:hover {
+.edit-update>span:hover {
   background-color: lightgray;
 }
 
