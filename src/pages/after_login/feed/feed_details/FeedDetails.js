@@ -14,6 +14,7 @@ import SideBar from "../../../../components/Sidebar/SideBar";
 import { useParams } from "react-router-dom";
 import { Avatar, CircularProgress } from "@mui/material";
 import { Cancel } from "@material-ui/icons";
+import Wrapper from "../../../../components/Wrapper/Wrapper";
 
 const FeedDetails = () => {
   //user profile
@@ -129,261 +130,264 @@ const FeedDetails = () => {
             style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
           >
             <div className="feed_details_wrapper">
-              <div className="feed_detials_container">
-                <div className="feed_details_upper_post">
-                  {" "}
-                  <img src={postData?.featuredImage} alt="" />
-                  <h1>{postData?.title} </h1>
-                </div>
-
-                <div className="user_detail_cmnt">
-                  <div className="user_detail_container">
+              <Wrapper>
+                <div className="feed_detials_container">
+                  <div className="feed_details_upper_post">
                     {" "}
-                    <Avatar src={postData?.author?.profileIcon} />
+                    <img src={postData?.featuredImage} alt="" />
+                    <h1>{postData?.title} </h1>
+                  </div>
+
+                  <div className="user_detail_cmnt">
+                    <div className="user_detail_container">
+                      {" "}
+                      <Avatar src={postData?.author?.profileIcon} />
+                      <div>
+                        <p>{postData?.author?.name}</p>
+                        <p>{postData?.createdAt}</p>
+                      </div>
+                    </div>
+
+                    <div className="feed_post_content">
+                      <p>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: postData?.description,
+                          }}
+                        />
+                      </p>
+                    </div>
+
                     <div>
-                      <p>{postData?.author?.name}</p>
-                      <p>{postData?.createdAt}</p>
-                    </div>
-                  </div>
+                      <p style={{ border: "1px solid #dfdfdf" }}></p>
 
-                  <div className="feed_post_content">
-                    <p>
-                      <div
-                        dangerouslySetInnerHTML={{
-                          __html: postData?.description,
-                        }}
-                      />
-                    </p>
-                  </div>
+                      <div className="mid_lower_contents">
+                        <div className="post_view">
+                          <GrView className="feed_icon" />
+                          {postData?.viewsCount}
+                        </div>
+                        <div
+                          className="post_likes"
+                          onClick={() => {
+                            likeOrRemoveLike(postData?.id);
+                            setIsLiked(true);
+                            getpostById(postId);
+                            if (!postData?.isLiked) {
+                              toast.success("Liked the post");
+                            } else {
+                              toast.success("Like removed");
+                            }
+                          }}
+                        >
+                          {postData?.isLiked ? (
+                            <IoIosHeart
+                              style={{ color: "red" }}
+                              className="feed_icon"
+                            />
+                          ) : (
+                            <IoIosHeartEmpty className="feed_icon" />
+                          )}
+                          {postData?.likeCounts}
+                        </div>
+                        <div className="post_comments">
+                          <GoCommentDiscussion className="feed_icon" />
+                          {postComments?.comments?.count}
+                        </div>
+                      </div>
 
-                  <div>
-                    <p style={{ border: "1px solid #dfdfdf" }}></p>
-
-                    <div className="mid_lower_contents">
-                      <div className="post_view">
-                        <GrView className="feed_icon" />
-                        {postData?.viewsCount}
-                      </div>
-                      <div
-                        className="post_likes"
-                        onClick={() => {
-                          likeOrRemoveLike(postData?.id);
-                          setIsLiked(true);
-                          getpostById(postId);
-                          if (!postData?.isLiked) {
-                            toast.success("Liked the post");
-                          } else {
-                            toast.success("Like removed");
-                          }
-                        }}
-                      >
-                        {postData?.isLiked ? (
-                          <IoIosHeart
-                            style={{ color: "red" }}
-                            className="feed_icon"
-                          />
-                        ) : (
-                          <IoIosHeartEmpty className="feed_icon" />
-                        )}
-                        {postData?.likeCounts}
-                      </div>
-                      <div className="post_comments">
-                        <GoCommentDiscussion className="feed_icon" />
-                        {postComments?.comments?.count}
-                      </div>
+                      <p style={{ border: "1px solid #dfdfdf" }}></p>
                     </div>
 
-                    <p style={{ border: "1px solid #dfdfdf" }}></p>
-                  </div>
+                    {!commentsLoading ? (
+                      <div className="feed_post_cmnt">
+                        <p>Comments {postComments?.comments?.count}</p>
 
-                  {!commentsLoading ? (
-                    <div className="feed_post_cmnt">
-                      <p>Comments {postComments?.comments?.count}</p>
-
-                      {postComments?.comments?.commentList?.length > 0 ? (
-                        postComments?.comments?.commentList?.map(
-                          (item, index) => {
-                            return (
-                              <>
-                                <div className="feed_post_main_cmnts">
-                                  {" "}
-                                  {/* <RxAvatar className="feed_detail_icon" /> */}
-                                  <Avatar src={item?.user?.profileIcon} />
-                                  <div className="main_cmnt_container">
-                                    <div className="main_cmnt_left">
-                                      <div className="cmnt_name_container">
-                                        {" "}
-                                        <p
-                                          style={{
-                                            color: item?.myComment
-                                              ? "green"
-                                              : "",
-                                          }}
-                                        >
-                                          {item?.user?.name} .{" "}
-                                        </p>{" "}
-                                        <pspan>{item?.createdAt}</pspan>
-                                      </div>
-
-                                      <p className="user_main_cmnt">
-                                        {item?.cmntsMsg}
-                                      </p>
-                                      <p
-                                        className="cmnt_lower"
-                                        onClick={() => {
-                                          document
-                                            .getElementById("input-field")
-                                            .focus();
-                                          setCommentIdForReply(item?.id);
-                                          setReplyTo({
-                                            post: false,
-                                            comment: true,
-                                            replyComment: false,
-                                            name: item?.user?.name,
-                                          });
-                                        }}
-                                      >
-                                        {item?.replies?.length} Reply
-                                      </p>
-                                    </div>
-                                    <div
-                                      className="main_cmnt_right"
-                                      onClick={() => setCommentId(item?.id)}
-                                    >
-                                      {item?.myComment && (
-                                        <BsThreeDotsVertical
-                                          onClick={() => setIsOpen(!isOpen)}
-                                        />
-                                      )}
-                                      {isOpen && commentId == item?.id && (
-                                        <div className="edit-update">
-                                          <span
+                        {postComments?.comments?.commentList?.length > 0 ? (
+                          postComments?.comments?.commentList?.map(
+                            (item, index) => {
+                              return (
+                                <>
+                                  <div className="feed_post_main_cmnts">
+                                    {" "}
+                                    {/* <RxAvatar className="feed_detail_icon" /> */}
+                                    <Avatar src={item?.user?.profileIcon} />
+                                    <div className="main_cmnt_container">
+                                      <div className="main_cmnt_left">
+                                        <div className="cmnt_name_container">
+                                          {" "}
+                                          <p
                                             style={{
-                                              borderBottom:
-                                                "1px solid lightgray",
+                                              color: item?.myComment
+                                                ? "green"
+                                                : "",
                                             }}
                                           >
-                                            Edit
-                                          </span>
-                                          <span
-                                            style={{ color: "red" }}
-                                            onClick={() =>
-                                              deleteComment({
-                                                postId: postData?.id,
-                                                commentId: item?.id,
-                                              })
-                                            }
-                                          >
-                                            Delete
-                                          </span>
+                                            {item?.user?.name} .{" "}
+                                          </p>{" "}
+                                          <pspan>{item?.createdAt}</pspan>
                                         </div>
-                                      )}
-                                    </div>
-                                  </div>
-                                </div>
 
-                                {item?.replies?.length > 0 &&
-                                  item?.replies?.map((replyItem, index) => {
-                                    return (
-                                      <>
-                                        <div className="reply_cmnt">
-                                          {/* <RxAvatar className="feed_detail_icon" /> */}
-                                          <Avatar
-                                            src={replyItem?.user?.profileIcon}
+                                        <p className="user_main_cmnt">
+                                          {item?.cmntsMsg}
+                                        </p>
+                                        <p
+                                          className="cmnt_lower"
+                                          onClick={() => {
+                                            document
+                                              .getElementById("input-field")
+                                              .focus();
+                                            setCommentIdForReply(item?.id);
+                                            setReplyTo({
+                                              post: false,
+                                              comment: true,
+                                              replyComment: false,
+                                              name: item?.user?.name,
+                                            });
+                                          }}
+                                        >
+                                          {item?.replies?.length} Reply
+                                        </p>
+                                      </div>
+                                      <div
+                                        className="main_cmnt_right"
+                                        onClick={() => setCommentId(item?.id)}
+                                      >
+                                        {item?.myComment && (
+                                          <BsThreeDotsVertical
+                                            onClick={() => setIsOpen(!isOpen)}
                                           />
-                                          <div className="reply_cmnt_container">
-                                            <div className="reply_cmnt_left">
-                                              <div className="cmnt_name_container">
-                                                {" "}
-                                                <p
-                                                  style={{
-                                                    color: item?.myComment
-                                                      ? "green"
-                                                      : "",
-                                                  }}
-                                                >
-                                                  {replyItem?.user?.name} .{" "}
-                                                </p>{" "}
-                                                <span>
-                                                  {replyItem?.createdAt}
-                                                </span>
-                                              </div>
-
-                                              <p className="user_main_cmnt">
-                                                {replyItem?.cmntsMsg}
-                                              </p>
-                                              <p className="cmnt_lower">
-                                                {replyItem?.likesCount} Likes
-                                              </p>
-                                            </div>
-                                            <div
-                                              className="reply_cmnt_right"
+                                        )}
+                                        {isOpen && commentId == item?.id && (
+                                          <div className="edit-update">
+                                            <span
+                                              style={{
+                                                borderBottom:
+                                                  "1px solid lightgray",
+                                              }}
+                                            >
+                                              Edit
+                                            </span>
+                                            <span
+                                              style={{ color: "red" }}
                                               onClick={() =>
-                                                setCommentId(replyItem?.id)
+                                                deleteComment({
+                                                  postId: postData?.id,
+                                                  commentId: item?.id,
+                                                })
                                               }
                                             >
-                                              {replyItem?.myComment && (
-                                                <BsThreeDotsVertical
-                                                  onClick={() =>
-                                                    setIsOpen(!isOpen)
-                                                  }
-                                                />
-                                              )}
-                                              {isOpen &&
-                                                commentId == replyItem?.id && (
-                                                  <div className="edit-update">
-                                                    <span
-                                                      style={{
-                                                        borderBottom:
-                                                          "1px solid lightgray",
-                                                      }}
-                                                    >
-                                                      Edit
-                                                    </span>
-                                                    <span
-                                                      style={{ color: "red" }}
-                                                      onClick={() =>
-                                                        deleteReplyComment({
-                                                          postId: postData?.id,
-                                                          commentId:
-                                                            replyItem?.id,
-                                                        })
-                                                      }
-                                                    >
-                                                      Delete
-                                                    </span>
-                                                  </div>
+                                              Delete
+                                            </span>
+                                          </div>
+                                        )}
+                                      </div>
+                                    </div>
+                                  </div>
+
+                                  {item?.replies?.length > 0 &&
+                                    item?.replies?.map((replyItem, index) => {
+                                      return (
+                                        <>
+                                          <div className="reply_cmnt">
+                                            {/* <RxAvatar className="feed_detail_icon" /> */}
+                                            <Avatar
+                                              src={replyItem?.user?.profileIcon}
+                                            />
+                                            <div className="reply_cmnt_container">
+                                              <div className="reply_cmnt_left">
+                                                <div className="cmnt_name_container">
+                                                  {" "}
+                                                  <p
+                                                    style={{
+                                                      color: item?.myComment
+                                                        ? "green"
+                                                        : "",
+                                                    }}
+                                                  >
+                                                    {replyItem?.user?.name} .{" "}
+                                                  </p>{" "}
+                                                  <span>
+                                                    {replyItem?.createdAt}
+                                                  </span>
+                                                </div>
+
+                                                <p className="user_main_cmnt">
+                                                  {replyItem?.cmntsMsg}
+                                                </p>
+                                                <p className="cmnt_lower">
+                                                  {replyItem?.likesCount} Likes
+                                                </p>
+                                              </div>
+                                              <div
+                                                className="reply_cmnt_right"
+                                                onClick={() =>
+                                                  setCommentId(replyItem?.id)
+                                                }
+                                              >
+                                                {replyItem?.myComment && (
+                                                  <BsThreeDotsVertical
+                                                    onClick={() =>
+                                                      setIsOpen(!isOpen)
+                                                    }
+                                                  />
                                                 )}
+                                                {isOpen &&
+                                                  commentId ==
+                                                    replyItem?.id && (
+                                                    <div className="edit-update">
+                                                      <span
+                                                        style={{
+                                                          borderBottom:
+                                                            "1px solid lightgray",
+                                                        }}
+                                                      >
+                                                        Edit
+                                                      </span>
+                                                      <span
+                                                        style={{ color: "red" }}
+                                                        onClick={() =>
+                                                          deleteReplyComment({
+                                                            postId:
+                                                              postData?.id,
+                                                            commentId:
+                                                              replyItem?.id,
+                                                          })
+                                                        }
+                                                      >
+                                                        Delete
+                                                      </span>
+                                                    </div>
+                                                  )}
+                                              </div>
                                             </div>
                                           </div>
-                                        </div>
-                                      </>
-                                    );
-                                  })}
-                              </>
-                            );
-                          }
-                        )
-                      ) : (
-                        <>No Comments</>
-                      )}
-                    </div>
-                  ) : (
-                    <div
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        height: "50vh",
-                      }}
-                    >
-                      {" "}
-                      <CircularProgress />
-                    </div>
-                  )}
+                                        </>
+                                      );
+                                    })}
+                                </>
+                              );
+                            }
+                          )
+                        ) : (
+                          <>No Comments</>
+                        )}
+                      </div>
+                    ) : (
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          height: "50vh",
+                        }}
+                      >
+                        {" "}
+                        <CircularProgress />
+                      </div>
+                    )}
+                  </div>
                 </div>
-
-              </div>
+              </Wrapper>
               <div className="lower_cmnt_box">
                 <div className="lower_cmnt_box_container">
                   {replyTo?.name !== "" && (
@@ -423,7 +427,6 @@ const FeedDetails = () => {
                 </div>
               </div>
             </div>
-
           </div>
         ) : (
           <div
