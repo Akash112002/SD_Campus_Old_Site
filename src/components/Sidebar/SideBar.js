@@ -21,13 +21,13 @@ import { CoursesData } from "../../context/courses/Courses";
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
-  const { index } = useParams()
+  const { index } = useParams();
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
   };
 
-  console.log('Index', index)
+  console.log("Index", index);
 
   const navigate = useNavigate();
   return (
@@ -48,9 +48,9 @@ const SideBar = () => {
                 navigate("/learning/adhayan/0");
               }}
             >
-              <Link style={{ color: index == 0 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
                 {" "}
-                <GoHome className="drawer_icon" /> Adhayayan
+                <GoHome className="drawer_icon" /> Learning
               </Link>
             </li>
             <li
@@ -58,7 +58,7 @@ const SideBar = () => {
                 navigate("/learning/course-details/1");
               }}
             >
-              <Link style={{ color: index == 1 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" /> My Courses
               </Link>
@@ -105,7 +105,7 @@ const SideBar = () => {
                 navigate("/learning/library/5");
               }}
             >
-              <Link style={{ color: index == 5 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
                 {" "}
                 <RiFileUserLine className="drawer_icon" />
                 Library
@@ -116,7 +116,7 @@ const SideBar = () => {
                 navigate("/learning/shikshak/6");
               }}
             >
-              <Link style={{ color: index == 6 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
                 Shishak
@@ -127,7 +127,7 @@ const SideBar = () => {
                 navigate("/learning/refer/7");
               }}
             >
-              <Link style={{ color: index == 7 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
                 Refer Earn
@@ -138,7 +138,7 @@ const SideBar = () => {
                 navigate("/learning/wallet/8");
               }}
             >
-              <Link style={{ color: index == 8 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
                 Wallet
@@ -149,7 +149,7 @@ const SideBar = () => {
                 navigate("/learning/feed/9");
               }}
             >
-              <Link style={{ color: index == 9 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
                 <IoReceiptOutline className="drawer_icon" />
                 Feeds
               </Link>
@@ -159,7 +159,7 @@ const SideBar = () => {
                 navigate("/learning/contact-us/10");
               }}
             >
-              <Link style={{ color: index == 10 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
                 Contact US
@@ -170,7 +170,7 @@ const SideBar = () => {
                 navigate("/learning/about-us/11");
               }}
             >
-              <Link style={{ color: index == 11 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
                 About US
@@ -185,7 +185,7 @@ const SideBar = () => {
                 navigate("/learning/adhayan/0");
               }}
             >
-              <Link style={{ color: index == 1 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
                 {" "}
                 <GoHome className="drawer_icon" />
               </Link>
@@ -195,7 +195,7 @@ const SideBar = () => {
                 navigate("/learning/course-details/1");
               }}
             >
-              <Link style={{ color: index == 2 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 2 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" />
               </Link>
@@ -207,7 +207,7 @@ const SideBar = () => {
                 );
               }}
             >
-              <Link style={{ color: index == 3 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 3 ? "#b042f5" : "#000" }}>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
               </Link>
@@ -219,7 +219,7 @@ const SideBar = () => {
                 );
               }}
             >
-              <Link style={{ color: index == 4 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 4 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdRule className="drawer_icon" />
               </Link>
@@ -238,7 +238,7 @@ const SideBar = () => {
                 navigate("/learning/library/5");
               }}
             >
-              <Link style={{ color: index == 5 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
                 <RiFileUserLine className="drawer_icon" />
               </Link>
             </li>
@@ -247,7 +247,7 @@ const SideBar = () => {
                 navigate("/learning/shikshak/6");
               }}
             >
-              <Link style={{ color: index == 6 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
               </Link>
@@ -257,7 +257,7 @@ const SideBar = () => {
                 navigate("/learning/refer/7");
               }}
             >
-              <Link style={{ color: index == 7 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
               </Link>
@@ -267,7 +267,7 @@ const SideBar = () => {
                 navigate("/learning/wallet/8");
               }}
             >
-              <Link style={{ color: index == 8 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
               </Link>
@@ -277,7 +277,7 @@ const SideBar = () => {
                 navigate("/learning/feed/9");
               }}
             >
-              <Link style={{ color: index == 9 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
                 <IoReceiptOutline className="drawer_icon" />
               </Link>
             </li>
@@ -286,7 +286,7 @@ const SideBar = () => {
                 navigate("/learning/contact-us/10");
               }}
             >
-              <Link style={{ color: index == 10 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
               </Link>
@@ -296,7 +296,7 @@ const SideBar = () => {
                 navigate("/learning/about-us/11");
               }}
             >
-              <Link style={{ color: index == 11 ? '#b042f5' : '#000' }}>
+              <Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
               </Link>

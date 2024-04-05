@@ -76,6 +76,7 @@ import CategoryAfterLogin from "./pages/after_login/pages/CategoryAfterLogin/Cat
 import Contact from "./pages/after_login/contact_us/Contact";
 import toast from "react-hot-toast";
 import { jwtDecode } from "jwt-decode";
+// import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -118,18 +119,17 @@ const App = () => {
       setRedirectUrl(redirectPath);
     }
   }, []);
-  if (localStorage.getItem('token')) {
-    let token = localStorage.getItem('token');
-    let decodedToken = jwtDecode(token ? token : '');
+  if (localStorage.getItem("token")) {
+    let token = localStorage.getItem("token");
+    let decodedToken = jwtDecode(token ? token : "");
     // console.log("Decoded Token", decodedToken);
     let currentDate = new Date();
 
     // JWT exp is in seconds
     if (decodedToken.exp * 1000 < currentDate.getTime()) {
       // console.log("Token expired.");
-      toast.success('Session Expired..')
-      localStorage.clear()
-
+      toast.success("Session Expired..");
+      localStorage.clear();
     } else {
       console.log("Valid token");
       // result = true;
@@ -201,7 +201,10 @@ const App = () => {
           <Route path="/learning/about-us/:index" element={<AboutUs />} />
           <Route path="/learning/contact-us/:index" element={<Contact />} />
           <Route path="/learning/feed/:index" element={<Feeds />} />
-          <Route path="/learning/privacy-policy/:index" element={<Privacy_Policy />} />
+          <Route
+            path="/learning/privacy-policy/:index"
+            element={<Privacy_Policy />}
+          />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
           <Route
             path="/learning/:categorySlug/:batchSlug"
@@ -221,7 +224,13 @@ const App = () => {
             element={<CourseInfoAfterLogin />}
           />
           {/* <Route path="/course-details" element={<Course_Details />} /> */}
-          <Route exact path="/learning/feed-details/:postId" element={<FeedDetails />} />
+          <Route
+            exact
+            path="/learning/feed-details/:postId"
+            element={<FeedDetails />}
+          />
+
+          <Route path="/course_details" element={<CourseDetails />} />
         </Routes>
 
         <Whatsapp />

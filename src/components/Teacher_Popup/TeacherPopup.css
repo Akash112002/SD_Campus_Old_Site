@@ -79,7 +79,7 @@
   text-align: center;
 }
 
-.teacher_intro>h2 {
+.teacher_intro > h2 {
   border-bottom: 2px solid var(--secondaryColor);
   font-weight: 600;
   display: inline-flex;
@@ -88,7 +88,7 @@
   align-items: center;
 }
 
-.teacher_popup_lower>h2 {
+.teacher_popup_lower > h2 {
   border-bottom: 2px solid var(--secondaryColor);
   font-weight: 600;
   margin-top: 1rem;
@@ -97,14 +97,14 @@
 @media (max-width: 550px) {
   .teacher_popup {
     width: 85%;
-    height: auto;
+    height: 70%;
   }
 
   .faculty_pupupimg {
     max-height: 120px;
   }
 
-  .popup_mid>h2 {
+  .popup_mid > h2 {
     font-size: 1.3rem;
   }
 
@@ -112,7 +112,7 @@
     font-size: 0.9rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.3rem;
   }
 
@@ -122,10 +122,6 @@
 }
 
 @media (max-width: 380px) {
-  .teacher_popup {
-    height: auto;
-  }
-
   .popup_close_icon {
     font-size: 1.2rem;
   }
@@ -136,15 +132,11 @@
 }
 
 @media (max-width: 330px) {
-  .teacher_popup {
-    height: auto;
-  }
-
   .faculty_pupupimg {
     max-height: 100px;
   }
 
-  .popup_mid>h2 {
+  .popup_mid > h2 {
     font-size: 1.1rem;
   }
 
@@ -152,7 +144,7 @@
     font-size: 0.7rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.1rem;
   }
 

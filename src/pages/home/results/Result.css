@@ -52,19 +52,6 @@
   -o-transition: 0.3s all ease;
 }
 
-.result_img > img:hover {
-  /*transform: scale(1.05);
-  -webkit-transform: scale(1.05);
-  -moz-transform: scale(1.05);
-  -ms-transform: scale(1.05);
-  -o-transform: scale(1.05);
-  */border-radius: 100px 20px 100px 20px;
-  -webkit-border-radius: 100px 20px 100px 20px;
-  -moz-border-radius: 100px 20px 100px 20px;
-  -ms-border-radius: 100px 20px 100px 20px;
-  -o-border-radius: 100px 20px 100px 20px;
-}
-
 .category_item > p {
   border: 1px solid #86a1ae;
   padding: 8px 15px;
