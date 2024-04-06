@@ -71,7 +71,7 @@ const HomePage = () => {
     setSelectedCategory("All");
     getAllCategory();
     getBanner();
-    getCTABanners('home' , '')
+    getCTABanners('home', '')
   }, []);
 
   // console.log(selectedCategory)
@@ -175,11 +175,11 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="course_cta">
+      {/* <section className="course_cta">
         <div>
           <UseModal></UseModal>
         </div>
-      </section>
+      </section> */}
 
       <section className="why_sd_section">
         <Wrapper>
