@@ -44,10 +44,12 @@ const Explore = ({ category }) => {
                 </div>
                 <div className="explore_course_right">
                   <h2>{item?.name}</h2>
-                  {item?.tags?.length > 0 &&
-                    item?.tags?.map((tag, idx) => (
-                      <p className="___cat__tags">{tag}</p>
-                    ))}
+                  <div className="__category_tag">
+                    {item?.tags?.length > 0 &&
+                      item?.tags?.map((tag, idx) => (
+                        <p className="___cat__tags">{tag}</p>
+                      ))}
+                  </div>
 
                   <div
                     className="explore_category_btn"
@@ -84,7 +86,7 @@ const Explore = ({ category }) => {
               <hr className="hr-line"></hr>
             </div>
           )} */}
-          
+
         </div>
       </div>
     </>
