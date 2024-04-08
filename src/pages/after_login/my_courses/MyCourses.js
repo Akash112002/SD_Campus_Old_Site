@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from "react";
 import "./MyCourses.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import AfterLoginTabs from "../../../pages/after_login/LoginTabs";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import coursePic from "../../../assets/exams.png";
 import { IoCalendarOutline } from "react-icons/io5";
@@ -49,18 +50,18 @@ const MyCourses = ({ from }) => {
         {/* <img src={poster1} alt="poster1" /> */}
         {/* <section className="hero_section"> */}
         {/* <SideBar /> */}
-        <Banner banner={banner?.data} />
+        {/* <Banner banner={banner?.data} /> */}
         {/* </section> */}
         <Wrapper>
-          <p style={{ fontWeight: "500", marginTop: "1.5rem" }}>
-            <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
-              Home
-            </span>{" "}
-            {">"} <span className="primary_color">My Courses</span>
-          </p>
           <div className="mycourses">
-            {/* <h1>My Courses</h1> */}
-            <div className="mycourse_container">
+            <div
+              className="after_login_lower_container"
+              style={{ padding: "10px" }}
+            >
+              {" "}
+              <AfterLoginTabs from={from} />
+            </div>
+            {/* <div className="mycourse_container">
               {myCourses?.length > 0 ? (
                 myCourses?.map((item, index) => (
                   <div className="mycourses_box">
@@ -81,7 +82,7 @@ const MyCourses = ({ from }) => {
                           <span>
                             Start on{" "}
                             <span style={{ fontWeight: "600", color: "#000" }}>
-                              {/* {item?.startingDate} */}
+                            
                             </span>{" "}
                             | End on{" "}
                             <span style={{ fontWeight: "600", color: "#000" }}>
@@ -119,7 +120,7 @@ const MyCourses = ({ from }) => {
               ) : (
                 <NotFound title={"Course"} />
               )}
-            </div>
+            </div> */}
           </div>
           {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>

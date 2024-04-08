@@ -4,7 +4,7 @@ import "./CourseDetails.css";
 const CourseDetails = () => {
   return (
     <>
-      <div></div>
+      <div>COURSE DETAILS PAGE</div>
     </>
   );
 };

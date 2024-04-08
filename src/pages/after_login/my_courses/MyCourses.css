@@ -3,14 +3,15 @@
 }
 
 .mycourses {
-  margin-top: 1.5rem;
+  /* margin-top: 1.5rem; */
+  padding: 1rem;
 }
 
-.mycourses_wrapper>img {
+.mycourses_wrapper > img {
   width: 100%;
 }
 
-.mycourses>h1 {
+.mycourses > h1 {
   font-size: 1.5rem;
   font-weight: 600;
 }
@@ -47,18 +48,18 @@
   /* height:300px; */
 }
 
-.mycourses_box>img {
+.mycourses_box > img {
   width: 100%;
   object-fit: cover;
   padding: 5px;
   border-radius: 10px;
 }
 
-.mycourse_description>h2 {
+.mycourse_description > h2 {
   font-size: 1.1rem;
 }
 
-.mycourses_box>div>button {
+.mycourses_box > div > button {
   outline: none;
   border: none;
   background: var(--secondaryColor);
@@ -79,7 +80,7 @@
   margin-top: 2rem;
 }
 
-.mycourse_description>p {
+.mycourse_description > p {
   display: flex;
   font-size: 12px;
   color: var(--textGray);
@@ -88,4 +89,5 @@
   margin-top: 5px;
 }
 
-@media (max-width: 768px) {}
+@media (max-width: 768px) {
+}
