@@ -1,4 +1,4 @@
-import { useContext } from "react"
+import { useContext, useEffect } from "react"
 import SideBar from "../../../../components/Sidebar/SideBar"
 // import CourseDetails from "../../../course_details/CourseDetails"
 import NavBar from "../../NavBar/NavBar"
@@ -11,19 +11,28 @@ import Home from "../../home/Home"
 
 const Adhayayan = () => {
 
-    const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+    const { setSidebarExpanded, isSidebarExpanded, getTodayClasses, todayClasses } = useContext(CoursesData)
+
+    useEffect(() => {
+
+        //Today Classes
+        getTodayClasses()
+    }, [])
+
+    console.log('Today Classes', todayClasses)
+
     return (
         <>
 
             <>
                 <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-                <NavBar />
+                <NavBar from='after-login' />
 
                 {/* <MyCourses from='after-login' /> */}
                 <div>
                     {" "}
                     <SideBar />
-                    <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}><Home from='after-login' /></div>
+                    <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}><Home todayClasses={todayClasses} from='after-login' /></div>
                 </div>
 
 

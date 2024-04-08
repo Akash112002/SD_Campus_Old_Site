@@ -1,7 +1,8 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { NavLink, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
 
 const DropdownOption = ({
   selectedCategory,
@@ -14,6 +15,11 @@ const DropdownOption = ({
     setIsOpen(!isOpen);
   };
 
+  const { setDropDownCategory } = useContext(CoursesData)
+  useEffect(() => {
+    setDropDownCategory('')
+    setSelectedCategory('')
+  }, [])
   const navigate = useNavigate();
   return (
     <>
@@ -34,10 +40,11 @@ const DropdownOption = ({
                   onClick={() => {
                     setSelectedCategory(item?.name);
                     if (from == 'after-login') {
-                      navigate(
-                        `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
-                        { state: { id: item?.id, name: item?.name } }
-                      );
+                      setDropDownCategory(item?.slug)
+                      // navigate(
+                      //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                      //   { state: { id: item?.id, name: item?.name } }
+                      // );
                     }
                     else {
                       navigate(

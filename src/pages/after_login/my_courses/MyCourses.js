@@ -27,12 +27,17 @@ const MyCourses = ({ from }) => {
     getMyCourses,
     recommendedCourses,
     getRecommendedCourses,
+
   } = useContext(CoursesData);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+
+  // console.log('recommended COurses', recommendedCourses)
 
   useEffect(() => {
     if (isLoggedIn) {
       // getCourses();
+
       getMyCourses();
       getBanner();
       getRecommendedCourses();
@@ -46,12 +51,13 @@ const MyCourses = ({ from }) => {
 
   return (
     <>
+      {from !== 'after-login' && <Navbar />}
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
-        {/* <section className="hero_section"> */}
-        {/* <SideBar /> */}
-        {/* <Banner banner={banner?.data} /> */}
-        {/* </section> */}
+        {from !== 'after-login' && < section className="hero_section">
+          {from == 'after-login' && <SideBar />}
+          <Banner banner={banner?.data} />
+        </section>}
         <Wrapper>
           <div className="mycourses">
             <div
@@ -59,9 +65,9 @@ const MyCourses = ({ from }) => {
               style={{ padding: "10px" }}
             >
               {" "}
-              <AfterLoginTabs from={from} />
+              {from == 'after-login' && < AfterLoginTabs from={from} />}
             </div>
-            {/* <div className="mycourse_container">
+            {from !== 'after-login' && <div className="mycourse_container">
               {myCourses?.length > 0 ? (
                 myCourses?.map((item, index) => (
                   <div className="mycourses_box">
@@ -82,7 +88,7 @@ const MyCourses = ({ from }) => {
                           <span>
                             Start on{" "}
                             <span style={{ fontWeight: "600", color: "#000" }}>
-                            
+
                             </span>{" "}
                             | End on{" "}
                             <span style={{ fontWeight: "600", color: "#000" }}>
@@ -120,9 +126,9 @@ const MyCourses = ({ from }) => {
               ) : (
                 <NotFound title={"Course"} />
               )}
-            </div> */}
+            </div>}
           </div>
-          {/* <div className="recommended_courses">
+          <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}
               <h2>Recommended courses for You</h2>
@@ -132,13 +138,13 @@ const MyCourses = ({ from }) => {
             </div>
 
             <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
-          </div> */}
+          </div>
 
           <div className="youtube_free_courses">
             <VideoBox yt_title="Free Learning" view="View All" />
           </div>
         </Wrapper>
-      </div>
+      </div >
     </>
   );
 };

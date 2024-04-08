@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Home.css";
 import banner from "../../../assets/after-login-banner.png";
 import AfterLoginTabs from "../../../pages/after_login/LoginTabs";
@@ -8,7 +8,7 @@ import { IoMdTime } from "react-icons/io";
 import CourseExamBox from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaWhatsappSquare } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
 import referCoin from "../../../assets/coin1.png";
 import channel from "../../../assets/channel.png";
@@ -20,12 +20,20 @@ import twitter from "../../../assets/socials/twitter.png";
 import { MdOutlineRingVolume } from "react-icons/md";
 import support from "../../../assets/support.png";
 import { NavLink } from "react-router-dom";
-
-const Home = ({ from }) => {
+import toast, { Toaster } from "react-hot-toast";
+import { Tooltip } from "@mui/material";
+import { WhatsappShareButton } from "react-share";
+import { CoursesData } from "../../../context/courses/Courses";
+import { NavigateBefore } from "@mui/icons-material";
+import { useNavigate } from "react-router-dom";
+import { useParams } from "react-router-dom";
+const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
 
+  const { dropdownCategory, getCourses, courses, setSelectedCategory, setDropDownCategory } = useContext(CoursesData)
+
   const handleSubscribeClick = (subscribeLink) => () => {
-    console.log(subscribeLink);
+    // console.log(subscribeLink);
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);
@@ -74,9 +82,20 @@ const Home = ({ from }) => {
         "https://www.youtube.com/channel/UCJV4EWNn-3pY2j64E_t2ezA?sub_confirmation=1",
     },
   ];
+  const title = "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 "
+  const shareUrl = 'https://sdcampus.onelink.me/rnhk/SDCampusApp';
 
+
+  const referralCode = JSON.parse(localStorage?.getItem('details'))
+
+  const navigate = useNavigate()
+  useEffect(() => {
+    getCourses(dropdownCategory, 4, "CategoryPage");
+
+  }, [dropdownCategory])
   return (
     <>
+      <Toaster />
       <div className="after_login_home">
         <div className="after_login_banner">
           <img src={banner} alt="imgBanner" />
@@ -103,16 +122,16 @@ const Home = ({ from }) => {
             <p style={{ border: "1px solid #dfdfdf" }}></p>
 
             <div className="today_classes_container">
-              {today_classes.map((item, index) => (
-                <div className="today_class_box">
+              {todayClasses?.map((item, index) => (
+                <div className="today_class_box" key={index}>
                   <div>
-                    <img src={item.img} alt="img" />
+                    <img src={item.banner} style={{ width: '150px', height: '100%' }} alt="img" />
                   </div>
                   <div className="class_descrip">
-                    <h2>{item.title}</h2>
+                    <h2>{item.lecture_title}</h2>
                     <p>
                       <IoMdTime className="class_timimg_icon" />
-                      {item.time}
+                      {item.starting_date?.split(' ')[1]} to {item?.ending_date?.split(' ')[1]}
                     </p>
                   </div>
                 </div>
@@ -123,14 +142,14 @@ const Home = ({ from }) => {
 
         <div className="offering_courses_wrapper">
           <div>
-            <h1>Offering Courses for UP Police </h1>
-            <NavLink to="view_more">
-              <p>View More</p>
-            </NavLink>
+            <h1>Offering Courses  {dropdownCategory !== '' ? courses?.data?.batches ? `for ${courses?.data?.batches?.[0]?.category?.title}` : '' : ''} </h1>
+            <div >
+              <p onClick={() => navigate(`/learning/adhayan/${dropdownCategory == '' ? courses?.data?.batches?.[0]?.category?.slug : dropdownCategory}/view-more/0`)}>View More</p>
+            </div>
           </div>
 
           <div>
-            <CourseExamBox />
+            <CourseExamBox from='after-login' courses={courses?.data?.batches} />
           </div>
         </div>
 
@@ -165,19 +184,28 @@ const Home = ({ from }) => {
             </div>
             <div className="shishak_refer_earn_lower home_refer_earn">
               <div className="home_code_copy">
-                <p>SDV23Z</p>
-                <MdContentCopy />
+                <p>{referralCode?.myReferralCode}</p>
+                <Tooltip title="Copy">
+                  <MdContentCopy onClick={() => {
+                    navigator.clipboard.writeText(referralCode?.myReferralCode)
+                    toast.success("Copied")
+                  }} />
+                </Tooltip>
               </div>
-              <div className="home_invite">
-                <FaWhatsapp />
-                <p>Invite Your Friends</p>
-              </div>
+              <WhatsappShareButton url={shareUrl}
+                title={title}
+                separator="Download Now : "
+                className="Demo__some-network__share-button" ><div className="home_invite">
+                  <FaWhatsapp className="refer_wp_icon refer_icon" />
+                  <p>Invite Your Friends</p>
+                </div>
+              </WhatsappShareButton>
               <div className="home_share_icon">
                 <IoShareSocialOutline />
               </div>
             </div>
           </div>
-        </div>
+        </div >
 
         <div className="after_login_channel">
           <div className="chanel_top_title" data-aos="fade-up">
@@ -230,7 +258,7 @@ const Home = ({ from }) => {
             </div>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

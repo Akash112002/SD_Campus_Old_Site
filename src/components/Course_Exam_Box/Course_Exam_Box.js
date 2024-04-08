@@ -15,13 +15,13 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
-      {loading && "Hello"}
+      {loading}
 
       {from !== "search" &&
         (from !== "myCourses" ? (
           !loading ? (
             courses?.length > 0 ? (
-              courses.map((item, index) => (
+              courses?.map((item, index) => (
                 <div className="quality_course_box" key={index}>
                   <div className="course_box_upper">
                     <h1>
@@ -91,10 +91,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           100
                         ).toFixed(0) > 0
                           ? (
-                              ((item?.realPrice - item?.salePrice) /
-                                item?.realPrice) *
-                              100
-                            ).toFixed(0) + "% OFF"
+                            ((item?.realPrice - item?.salePrice) /
+                              item?.realPrice) *
+                            100
+                          ).toFixed(0) + "% OFF"
                           : "Free"}
                       </p>
                     </p>
@@ -106,8 +106,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       onClick={() => {
                         if (from !== "test") {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -129,8 +128,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                               // }, 1500);
                             } else {
                               navigate(
-                                `${from == "after-login" ? "/learning" : ""}/${
-                                  item?.category?.slug || "category"
+                                `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                                 }/${item?.batchSlug || "batch-name"}`,
                                 { state: { id: item?.id, payModal: true } }
                               );
@@ -194,7 +192,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
           )
         ) : from === "myCourses" && courses?.length !== 0 ? (
           !loading ? (
-            courses.map((item, index) => (
+            courses?.map((item, index) => (
               <div className="quality_course_box" key={index}>
                 <img
                   src={item.banner}
@@ -271,8 +269,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -288,8 +285,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
@@ -430,8 +426,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -447,8 +442,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );

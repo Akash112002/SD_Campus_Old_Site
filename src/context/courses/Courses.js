@@ -96,6 +96,43 @@ export const CoursesDataContext = ({ children }) => {
   const [postComments, setPostComments] = useState([])
   const [commentsLoading, setCommentsLoading] = useState(false)
 
+  //Today-Classes
+  const [todayClasses, setTodayClasses] = useState([])
+
+  //Dropdown-category
+  const [dropdownCategory, setDropDownCategory] = useState('')
+
+  //Today Classes
+  const getTodayClasses = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getTodayClasses`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setTodayClasses(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
 
   //Feed API
   const getAllFeed = async () => {
@@ -2046,6 +2083,9 @@ export const CoursesDataContext = ({ children }) => {
     replyToComments: replyToComments,
     deleteReplyComment: deleteReplyComment,
     getCommentsByPostId: getCommentsByPostId,
+    getTodayClasses: getTodayClasses,
+    todayClasses: todayClasses,
+
     setAllFeed: setAllFeed,
     allFeed: allFeed,
     postData: postData,
@@ -2112,9 +2152,10 @@ export const CoursesDataContext = ({ children }) => {
     emiInitiatePayment: emiInitiatePayment,
     setSidebarExpanded: setSidebarExpanded,
     isSidebarExpanded: isSidebarExpanded,
+    setDropDownCategory: setDropDownCategory,
+    dropdownCategory: dropdownCategory,
   };
 
-  // const msg = 'hello'
   return (
     <CoursesData.Provider value={contextData}>{children}</CoursesData.Provider>
   );

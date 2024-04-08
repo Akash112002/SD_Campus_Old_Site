@@ -34,7 +34,17 @@ const Explore = ({ category }) => {
         <div className="explore_courses_wrapper">
           <div className="explore_course_container">
             {visibleItems?.map((item, index) => (
-              <div className="explore_course_box" key={index}>
+              <div className="explore_course_box" key={index} onClick={() => {
+                navigate(
+                  `/${item?.slug !== "" ? item?.slug : "category"}`,
+                  {
+                    state: {
+                      name: item?.name,
+                      id: item?.id,
+                    },
+                  }
+                );
+              }}>
                 <div className="explore_course_left">
                   <img
                     src={item?.banner}
@@ -53,17 +63,7 @@ const Explore = ({ category }) => {
 
                   <div
                     className="explore_category_btn"
-                    onClick={() => {
-                      navigate(
-                        `/${item?.slug !== "" ? item?.slug : "category"}`,
-                        {
-                          state: {
-                            name: item?.name,
-                            id: item?.id,
-                          },
-                        }
-                      );
-                    }}
+
                   >
                     <p>Explore Category</p>
                     <div className="explore_icon_container">

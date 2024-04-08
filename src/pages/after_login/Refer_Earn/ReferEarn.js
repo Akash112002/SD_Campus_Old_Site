@@ -22,6 +22,7 @@ const ReferEarn = () => {
 
   const title = "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 "
   const shareUrl = 'https://sdcampus.onelink.me/rnhk/SDCampusApp';
+  const referralCode = JSON.parse(localStorage?.getItem('details'))
   return (
     <> <NavBar />
       <Toaster />
@@ -51,10 +52,10 @@ const ReferEarn = () => {
                   <p style={{ border: "1px solid white" }}></p>
                   <div className="share_lower">
                     <div className="share_code">
-                      <p>SDV23Z </p>
+                      <p>{referralCode?.myReferralCode} </p>
                       <Tooltip title="Copy">
                         <ContentCopyIcon className="refer_icon refer_copy_icon" onClick={() => {
-                          navigator.clipboard.writeText('SDV23Z')
+                          navigator.clipboard.writeText(referralCode?.myReferralCode)
                           toast.success("Copied")
                         }} />
                       </Tooltip>

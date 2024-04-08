@@ -71,7 +71,7 @@ const LiveLecture = ({ subjectData }) => {
   };
   useEffect(() => {
     joinRoom();
-    // console.log('Hello')s
+
   }, []);
   const [newMessageScroll, setNewMessageScroll] = useState(0);
   const [count, setCount] = useState(0);

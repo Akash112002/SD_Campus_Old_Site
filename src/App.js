@@ -76,6 +76,7 @@ import CategoryAfterLogin from "./pages/after_login/pages/CategoryAfterLogin/Cat
 import Contact from "./pages/after_login/contact_us/Contact";
 import toast from "react-hot-toast";
 import { jwtDecode } from "jwt-decode";
+import ViewMore from "./pages/after_login/home/category_view_more/ViewMore";
 // import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
@@ -195,6 +196,7 @@ const App = () => {
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
           <Route path="/learning/adhayan/:index" element={<Adhayayan />} />
+          <Route path="/learning/adhayan/:slug/view-more/:index" element={<ViewMore />} />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
