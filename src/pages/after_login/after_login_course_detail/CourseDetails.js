@@ -17,6 +17,9 @@ import TopEducators from "../../home/topEducators/TopEducators";
 import Faq from "../../courses/asked_Ques/Faq";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import banner from "../../../assets/poster1.png";
+import { IoCalendarOutline, IoTimer } from "react-icons/io5";
+import { MdOutlineTrackChanges } from "react-icons/md";
 
 const CourseDetails = () => {
 
@@ -57,106 +60,98 @@ const CourseDetails = () => {
 
           <div className="course_details_info">
             <h2>Info</h2>
-            <div
+            <p className="info_description"><div
               dangerouslySetInnerHTML={{ __html: course?.data?.description }}
             />
+            </p>
             <div className="course_details_data">
               <div className="batch_start">
-                <IoMdCalendar />
+                <IoMdCalendar className="course_info_icon" />
                 <p>
                   <p>Batch Start on</p>
                   <p>{course?.data?.startingDate}</p>
                 </p>
               </div>
               <div className="course_duration">
-                <IoMdTime />
+                <IoMdTime className="course_info_icon" />
                 <p>
                   <p>Duration</p>
                   <p>{course?.data?.duration} months</p>
                 </p>
               </div>
               <div className="recorded_classes">
-                <MdOutlineSubscriptions />
+                <MdOutlineSubscriptions className="course_info_icon" />
                 <p>
                   <p>Recorded Classes</p>
                   <p>80</p>
                 </p>
               </div>
-              <a src={course?.data?.planner?.fileLoc}><div className="course_download">
-                <MdOutlineDownloadForOffline />
+              <div className="course_download">
+                <MdOutlineDownloadForOffline className="course_info_icon" />
                 <p>
                   <p>Download</p>
                   <p>Schedule</p>
                 </p>
               </div>
-              </a>
-            </div>
+            </a>
           </div>
+        </div>
 
-          <div className="course_details_demo_videos">
-            <h2>Free Demo Videos</h2>
+        <div className="course_details_demo_videos">
+          <h2>Free Demo Videos</h2>
 
-            <div className="free_demo_videos">
-              {lectures?.data?.batchLectures?.length > 0 && lectures?.data?.batchLectures?.map((item, index) => {
-                return (<>
-                  <div>
-                    <div className="freedemo_left">
-                      <img src={playIcon} alt="playicon" />
-                      <p>{course?.data?.batchName}</p>
-                      <p>By: {item?.teachers[0]?.FullName}</p>
-                    </div>
-                    <div className="freedemo_right">
-                      <img src={item?.teachers[0]?.profilePhoto} alt="mam" />
-                    </div>
-                  </div>
-                </>)
-              })}
-              {/* {course?.data?.demoVideo?.length > 0 && course?.data?.demoVideo?.map((item, index) => {
-                return (<>
-                  <div>
-                    <div className="freedemo_left">
-                      <img src={playIcon} alt="playicon" />
-                      <p>SHAKTI Batch for Sainik School</p>
-                      <p>By: Niharika Mam</p>
-                    </div>
-                    <div className="freedemo_right">
-                      <img src={mamImg} alt="mam" />
-                    </div>
-                  </div>
-                </>)
-              })} */}
-
+          <div className="free_demo_videos">
+            <div>
+              <div className="freedemo_left">
+                <img src={playIcon} alt="playicon" />
+                <p>SHAKTI Batch for Sainik School</p>
+                <p>By: Niharika Mam</p>
+              </div>
+              <div className="freedemo_right">
+                <img src={mamImg} alt="mam" />
+              </div>
             </div>
-          </div>
-
-          <div className="course_details_study">
-            <h2>Study</h2>
-
-            <div className="study_container">
-              <div className="study_box">
-                <FaRegAddressCard className="study_box_icon" />
-                <p>Classes</p>
+            <div>
+              <div className="freedemo_left">
+                <img src={playIcon} alt="playicon" />
+                <p>SHAKTI Batch for Sainik School</p>
+                <p>By: Niharika Mam</p>
               </div>
-              <div className="study_box">
-                <MdOutlineRule className="study_box_icon" />
-                <p>Tests & Quiz</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineCampaign className="study_box_icon" />
-                <p>Tests & Quiz</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineNoteAlt className="study_box_icon" />
-                <p>Notes</p>
-              </div>
-              <div className="study_box">
-                <FaRegNoteSticky className="study_box_icon" />
-                <p>DPP’s</p>
+              <div className="freedemo_right">
+                <img src={mamImg} alt="mam" />
               </div>
             </div>
           </div>
+        </div>
 
-          {/* <div className="course_details_educators">
+        <div className="course_details_study">
+          <h2>Study</h2>
+
+          <div className="study_container">
+            <div className="study_box">
+              <FaRegAddressCard className="study_box_icon" />
+              <p>Classes</p>
+            </div>
+            <div className="study_box">
+              <MdOutlineRule className="study_box_icon" />
+              <p>Tests & Quiz</p>
+            </div>
+            <div className="study_box">
+              <MdOutlineCampaign className="study_box_icon" />
+              <p>Tests & Quiz</p>
+            </div>
+            <div className="study_box">
+              <MdOutlineNoteAlt className="study_box_icon" />
+              <p>Notes</p>
+            </div>
+            <div className="study_box">
+              <FaRegNoteSticky className="study_box_icon" />
+              <p>DPP’s</p>
+            </div>
+          </div>
+        </div>
+
+        {/* <div className="course_details_educators">
             <h2>Educators</h2>
             <section className="top_educators">
               <Wrapper>
@@ -165,15 +160,63 @@ const CourseDetails = () => {
             </section>
           </div> */}
 
-          <div className="course_details_faq">
-            <Faq />
-          </div>
-        </div>
-
-        <div className="course_details_right_course">
-          <div></div>
+        <div className="course_details_faq">
+          <Faq />
         </div>
       </div>
+
+      <div className="course_details_right_course">
+        <div className="quality_course_box">
+          <img src={banner} alt="posterImg" height={150} width={400} />
+          <div className="course_box_description">
+            <h1>
+              {/* {item.batchName?.slice(0, 25)}
+                  {item.batchName?.length > 25 ? "..." : ""} */}
+            </h1>
+            <p style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              <MdOutlineTrackChanges />
+              <p>Targeted Batch for CDS</p>
+            </p>
+            <p>
+              <span
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                }}
+              >
+                <IoCalendarOutline />
+                <span>
+                  Start on{" "}
+                  <span style={{ fontWeight: "600", color: "#000" }}>
+                    START DATE
+                  </span>
+                  <span style={{ fontWeight: "600", color: "#000" }}>
+                    END DATE
+                  </span>
+                </span>
+              </span>
+            </p>
+
+            <p className="price_discount">
+              <p className="course_price">Free</p>
+
+              <p className="course_price">
+                ₹REAL PRICE
+                <span>
+                  <del>PRICE</del>
+                </span>
+              </p>
+
+              <p className="course_discount"></p>
+            </p>
+          </div>
+          <div className="courses_buy_button">
+            <button className="buy_now">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    </div >
     </>
   );
 };

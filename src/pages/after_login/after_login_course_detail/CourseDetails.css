@@ -2,6 +2,10 @@
   padding: 2rem 3rem;
 }
 
+.after_login_course_details_container {
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
 .course_details_upperside {
   display: flex;
   flex-direction: column;
@@ -52,17 +56,131 @@
   flex-direction: column;
   gap: 1rem;
   margin-top: 2rem;
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+}
+
+.info_description {
+  font-size: 1.1rem;
+  line-height: 2rem;
+  color: var(--textGray);
 }
 
 .course_details_data {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 1rem;
+  width: 100%;
+  justify-content: center;
 }
 
 .course_details_data > div {
+  width: 1005;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 10px;
+  background: #f2ecff;
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  padding: 1rem;
+}
+
+.course_info_icon {
+  font-size: 1.5rem;
+}
+
+.free_demo_videos {
+  background: #f2ecff;
+  margin-top: 2rem;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.free_demo_videos_container {
+  background: #373737;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  padding: 1rem;
+}
+
+.course_details_demo_videos {
+  margin-top: 2rem;
+}
+
+.course_details_demo_videos > h2 {
+  text-align: center;
+}
+
+.freedemo_left {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.freedemo_left > img {
+  width: 4rem;
+}
+
+.course_details_study {
+  margin-top: 2rem;
+}
+
+.course_details_study > h2 {
+  text-align: center;
+}
+
+.study_container {
+  margin-top: 2rem;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.study_box {
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 130px;
+  height: 110px;
+}
+
+.study_box > p {
+  font-size: 1.1rem;
+}
+
+.study_box_icon {
+  font-size: 2.1rem;
+}
+
+.course_details_faq {
+  padding: 1rem;
+}
+
+.after_login_course_details_wrapper {
+  display: flex;
+  gap: 2rem;
 }
