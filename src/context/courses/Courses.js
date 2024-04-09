@@ -440,9 +440,9 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          console.log("Came in here")
+          // console.log("Came in here")
           if (from == "CategoryPage" && res?.data?.status == false) {
-            console.log("Came in here y?")
+            // console.log("Came in here y?")
             navigate("/404");
           } else {
             setCourses(res?.data);

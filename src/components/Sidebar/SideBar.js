@@ -27,7 +27,6 @@ const SideBar = () => {
     setSidebarExpanded(!isSidebarExpanded);
   };
 
-  console.log("Index", index);
 
   const navigate = useNavigate();
   return (

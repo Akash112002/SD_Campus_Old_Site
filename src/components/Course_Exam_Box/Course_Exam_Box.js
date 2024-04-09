@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./Course_Exam_Box.css";
 import { IoCalendarOutline, IoMdStarOutline, IoTimer } from "react-icons/io5";
 import NotFound from "../NotFound/NotFound";
@@ -8,16 +8,31 @@ import toast from "react-hot-toast";
 import { Skeleton, Stack } from "@mui/material";
 import { MdOutlineTrackChanges } from "react-icons/md";
 import { IoShareSocialOutline } from "react-icons/io5";
+import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import CancelIcon from '@mui/icons-material/Cancel';
 
 const CourseExamBox = ({ courses, slug, from, filter }) => {
   const navigate = useNavigate();
   const { freePurchaseCourses, loading } = useContext(CoursesData);
+  const [showShareModal, setShowShareModal] = useState(false)
+  const [showShareModalLink, setShowShareModalLink] = useState('')
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
+      {showShareModal && < div className="share_modal">
+        <CancelIcon className="share_modal_cancel" onClick={() => {
+          setShowShareModal(false)
+        }} />
+        <div className="text_share_modal">{showShareModalLink}</div>
+        <ContentCopyIcon className="refer_icon refer_copy_icon" onClick={() => {
+          navigator.clipboard.writeText(showShareModalLink)
+          toast.success("Copied")
+        }} />
+      </div>}
       {loading}
 
-      {from !== "search" &&
+      {
+        from !== "search" &&
         (from !== "myCourses" ? (
           !loading ? (
             courses?.length > 0 ? (
@@ -30,7 +45,11 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     </h1>
 
                     <div className="share_box_container">
-                      <IoShareSocialOutline />
+                      <IoShareSocialOutline onClick={() => {
+                        setShowShareModal(true)
+                        setShowShareModalLink(`http:localhost:3001${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                          }/${item?.batchSlug || "batch-name"}`)
+                      }} />
                     </div>
                   </div>
                   <img
@@ -345,9 +364,11 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
               </Stack>
             );
           })
-        ))}
+        ))
+      }
 
-      {from == "search" &&
+      {
+        from == "search" &&
         (courses?.length !== 0 ? (
           !loading ? (
             courses?.map((item, index) => (
@@ -502,8 +523,9 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
               </Stack>
             );
           })
-        ))}
-    </div>
+        ))
+      }
+    </div >
   );
 };
 

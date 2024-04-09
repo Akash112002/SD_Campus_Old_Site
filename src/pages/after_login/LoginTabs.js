@@ -58,18 +58,18 @@ export default function AfterLoginTabs({ from }) {
           textColor="secondary"
           indicatorColor="secondary"
         >
-          <Tab label="All" {...a11yProps(0)} />
-          <Tab label="Paid Courses" {...a11yProps(1)} />
-          <Tab label="Free Courses" {...a11yProps(2)} />
+          {/* <Tab label="All" {...a11yProps(0)} /> */}
+          <Tab label="Paid Courses" {...a11yProps(0)} />
+          <Tab label="Free Courses" {...a11yProps(1)} />
         </Tabs>
       </Box>
-      <CustomTabPanel value={value} index={0}>
+      {/* <CustomTabPanel value={value} index={0}>
         <AllCourses from={from} />
-      </CustomTabPanel>
-      <CustomTabPanel value={value} index={1}>
+      </CustomTabPanel> */}
+      <CustomTabPanel value={value} index={0}>
         <PaidCourses from={from} />
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={2}>
+      <CustomTabPanel value={value} index={1}>
         <FreeCourses from={from} />
       </CustomTabPanel>
     </Box>
