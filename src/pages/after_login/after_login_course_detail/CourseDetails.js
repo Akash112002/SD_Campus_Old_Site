@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./CourseDetails.css";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { IoMdCalendar } from "react-icons/io";
@@ -15,15 +15,34 @@ import { FaRegNoteSticky } from "react-icons/fa6";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import TopEducators from "../../home/topEducators/TopEducators";
 import Faq from "../../courses/asked_Ques/Faq";
+import { CoursesData } from "../../../context/courses/Courses";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 
 const CourseDetails = () => {
+
+
+  const { batchSlug } = useParams()
+  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } = useContext(CoursesData)
+
+
+  useEffect(() => {
+    //batch-details
+    getBatchDetailsById(batchSlug);
+    getLecturesByBatchId(batchSlug);
+    // getLecturesByBatchId(batchSlug);
+    // setStickyNav(false);
+  }, []);
+
+  console.log("batch Details", course)
+  console.log("batch Details lectures", lectures)
+
   return (
     <>
       <div className="after_login_course_details_wrapper">
         <div className="after_login_course_details_container">
           <div className="course_details_upperside">
             <div className="course_details_title">
-              <h1>SHAKTI Batch for Sainik School</h1>
+              <h1>{course?.data?.batchName}</h1>
               <div className="cd_share_icon">
                 <IoShareSocialOutline />
               </div>
@@ -38,37 +57,22 @@ const CourseDetails = () => {
 
           <div className="course_details_info">
             <h2>Info</h2>
-            <p>
-              The best faculties in India will cover the full syllabus of each
-              subject General Awareness Reasoning Ability The best faculties in
-              India will cover the full syllabus of each subject General
-              Awareness Reasoning Ability The best faculties in India will cover
-              the full syllabus of each subject General Awareness Reasoning
-              Ability The best faculties in India will cover the full syllabus
-              of each subject General Awareness Reasoning Ability The best
-              faculties in India will cover the full syllabus of each subject
-              General Awareness Reasoning Ability The best faculties in India
-              will cover the full syllabus of each subject General Awareness
-              Reasoning Ability The best faculties in India will cover the full
-              syllabus of each subject General Awareness Reasoning Ability The
-              best faculties in India will cover the full syllabus of each
-              subject General Awareness Reasoning Ability The best faculties in
-              India will cover the full syllabus of each subject General
-              Awareness Reasoning Ability See More
-            </p>
+            <div
+              dangerouslySetInnerHTML={{ __html: course?.data?.description }}
+            />
             <div className="course_details_data">
               <div className="batch_start">
                 <IoMdCalendar />
                 <p>
                   <p>Batch Start on</p>
-                  <p>20 Sep 2023</p>
+                  <p>{course?.data?.startingDate}</p>
                 </p>
               </div>
               <div className="course_duration">
                 <IoMdTime />
                 <p>
                   <p>Duration</p>
-                  <p>6 Months</p>
+                  <p>{course?.data?.duration} months</p>
                 </p>
               </div>
               <div className="recorded_classes">
@@ -78,13 +82,14 @@ const CourseDetails = () => {
                   <p>80</p>
                 </p>
               </div>
-              <div className="course_download">
+              <a src={course?.data?.planner?.fileLoc}><div className="course_download">
                 <MdOutlineDownloadForOffline />
                 <p>
                   <p>Download</p>
                   <p>Schedule</p>
                 </p>
               </div>
+              </a>
             </div>
           </div>
 
@@ -92,26 +97,35 @@ const CourseDetails = () => {
             <h2>Free Demo Videos</h2>
 
             <div className="free_demo_videos">
-              <div>
-                <div className="freedemo_left">
-                  <img src={playIcon} alt="playicon" />
-                  <p>SHAKTI Batch for Sainik School</p>
-                  <p>By: Niharika Mam</p>
-                </div>
-                <div className="freedemo_right">
-                  <img src={mamImg} alt="mam" />
-                </div>
-              </div>
-              <div>
-                <div className="freedemo_left">
-                  <img src={playIcon} alt="playicon" />
-                  <p>SHAKTI Batch for Sainik School</p>
-                  <p>By: Niharika Mam</p>
-                </div>
-                <div className="freedemo_right">
-                  <img src={mamImg} alt="mam" />
-                </div>
-              </div>
+              {lectures?.data?.batchLectures?.length > 0 && lectures?.data?.batchLectures?.map((item, index) => {
+                return (<>
+                  <div>
+                    <div className="freedemo_left">
+                      <img src={playIcon} alt="playicon" />
+                      <p>{course?.data?.batchName}</p>
+                      <p>By: {item?.teachers[0]?.FullName}</p>
+                    </div>
+                    <div className="freedemo_right">
+                      <img src={item?.teachers[0]?.profilePhoto} alt="mam" />
+                    </div>
+                  </div>
+                </>)
+              })}
+              {/* {course?.data?.demoVideo?.length > 0 && course?.data?.demoVideo?.map((item, index) => {
+                return (<>
+                  <div>
+                    <div className="freedemo_left">
+                      <img src={playIcon} alt="playicon" />
+                      <p>SHAKTI Batch for Sainik School</p>
+                      <p>By: Niharika Mam</p>
+                    </div>
+                    <div className="freedemo_right">
+                      <img src={mamImg} alt="mam" />
+                    </div>
+                  </div>
+                </>)
+              })} */}
+
             </div>
           </div>
 

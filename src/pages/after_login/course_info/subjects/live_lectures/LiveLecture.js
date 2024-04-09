@@ -118,7 +118,7 @@ const LiveLecture = ({ subjectData, from }) => {
     }
   };
 
-  console.log("Message", lectureDetails)
+  // console.log("Message", lectureDetails)
 
   return (
     <>
