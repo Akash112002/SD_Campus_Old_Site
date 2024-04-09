@@ -46,7 +46,7 @@ function a11yProps(index) {
   };
 }
 
-export default function SubjectTabs({ subjectData }) {
+export default function SubjectTabs({ subjectData, from }) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -78,7 +78,7 @@ export default function SubjectTabs({ subjectData }) {
 
       <div>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <LectureVideos subjectData={subjectData} />
+          <LectureVideos from={from} subjectData={subjectData} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Notes subjectData={subjectData} />

@@ -77,6 +77,7 @@ import Contact from "./pages/after_login/contact_us/Contact";
 import toast from "react-hot-toast";
 import { jwtDecode } from "jwt-decode";
 import ViewMore from "./pages/after_login/home/category_view_more/ViewMore";
+import LiveLectureAfterLogin from "./pages/after_login/pages/LiveLectureAfterLogin/LiveLectureAfterLogin";
 // import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
@@ -230,6 +231,10 @@ const App = () => {
             exact
             path="/learning/feed-details/:postId"
             element={<FeedDetails />}
+          />
+          <Route
+            path="/learning/live-lecture/:batchSlug/:hashId/:index"
+            element={<LiveLectureAfterLogin />}
           />
 
           <Route path="/course_details" element={<CourseDetails />} />

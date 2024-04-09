@@ -30,7 +30,7 @@ const SubjectDetails = ({ from }) => {
             <div className="tab_header">
               <h1>{location?.state?.subjectName}</h1>
               <div className="multiple_tab_container">
-                <SubjectTabs subjectData={location?.state} />
+                <SubjectTabs from={from} subjectData={location?.state} />
               </div>
             </div>
           </div>

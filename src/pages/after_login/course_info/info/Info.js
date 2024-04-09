@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Info.css";
 import { MdOutlineFileDownload } from "react-icons/md";
 import infoPoster from "../../../../assets/courseInfoposter.png";
@@ -12,10 +12,18 @@ import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import TopEducators from "../../../home/topEducators/TopEducators";
 import { Toaster } from "react-hot-toast";
 import TodayClasses from "../../home/today_classes/TodayClasses";
+import UpcomingClasses from "../../home/upcoming_classes/UpcomingClasses";
 import { UpcomingOutlined } from "@mui/icons-material";
+import { CoursesData } from "../../../../context/courses/Courses";
 
 const Info = ({ data }) => {
   const [expanded, setExpanded] = useState(false);
+  const { todayClasses, getTodayClasses } = useContext(CoursesData)
+
+  useEffect(() => {
+
+    getTodayClasses()
+  }, [])
 
   const toggleAccordion = () => {
     setExpanded(!expanded);
@@ -90,11 +98,11 @@ const Info = ({ data }) => {
 
         <div>
           {" "}
-          <TodayClasses />
+          <TodayClasses todayClasses={data?.todayLectures} />
         </div>
 
         <div>
-          <UpcomingOutlined />
+          <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
         </div>
       </div>
     </>

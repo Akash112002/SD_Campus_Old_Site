@@ -12,7 +12,7 @@ import { IoShareSocialOutline } from "react-icons/io5";
 const CourseInfo = ({ from }) => {
   const location = useLocation();
   // console.log("LOCATION", location)
-  const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData);
+  const { getMyCoursesByBatchId, myCourseByBatchId, todayClasses, getTodayClasses } = useContext(CoursesData);
 
   const { slug } = useParams();
   useEffect(() => {
@@ -42,7 +42,7 @@ const CourseInfo = ({ from }) => {
             <div className="tab_header_upper">
               {" "}
               <h1> {myCourseByBatchId?.batchName}</h1>
-              <IoShareSocialOutline  className="tab_header_share_icon"/>
+              <IoShareSocialOutline className="tab_header_share_icon" />
             </div>
 
             <div className="multiple_tab_container">
