@@ -38,7 +38,7 @@ const CourseDetails = () => {
 
           <div className="course_details_info">
             <h2>Info</h2>
-            <p>
+            <p className="info_description">
               The best faculties in India will cover the full syllabus of each
               subject General Awareness Reasoning Ability The best faculties in
               India will cover the full syllabus of each subject General
@@ -58,28 +58,28 @@ const CourseDetails = () => {
             </p>
             <div className="course_details_data">
               <div className="batch_start">
-                <IoMdCalendar />
+                <IoMdCalendar className="course_info_icon" />
                 <p>
                   <p>Batch Start on</p>
                   <p>20 Sep 2023</p>
                 </p>
               </div>
               <div className="course_duration">
-                <IoMdTime />
+                <IoMdTime className="course_info_icon" />
                 <p>
                   <p>Duration</p>
                   <p>6 Months</p>
                 </p>
               </div>
               <div className="recorded_classes">
-                <MdOutlineSubscriptions />
+                <MdOutlineSubscriptions className="course_info_icon" />
                 <p>
                   <p>Recorded Classes</p>
                   <p>80</p>
                 </p>
               </div>
               <div className="course_download">
-                <MdOutlineDownloadForOffline />
+                <MdOutlineDownloadForOffline className="course_info_icon" />
                 <p>
                   <p>Download</p>
                   <p>Schedule</p>
@@ -92,7 +92,7 @@ const CourseDetails = () => {
             <h2>Free Demo Videos</h2>
 
             <div className="free_demo_videos">
-              <div>
+              <div className="free_demo_videos_container">
                 <div className="freedemo_left">
                   <img src={playIcon} alt="playicon" />
                   <p>SHAKTI Batch for Sainik School</p>
@@ -102,7 +102,17 @@ const CourseDetails = () => {
                   <img src={mamImg} alt="mam" />
                 </div>
               </div>
-              <div>
+              <div className="free_demo_videos_container">
+                <div className="freedemo_left">
+                  <img src={playIcon} alt="playicon" />
+                  <p>SHAKTI Batch for Sainik School</p>
+                  <p>By: Niharika Mam</p>
+                </div>
+                <div className="freedemo_right">
+                  <img src={mamImg} alt="mam" />
+                </div>
+              </div>
+              <div className="free_demo_videos_container">
                 <div className="freedemo_left">
                   <img src={playIcon} alt="playicon" />
                   <p>SHAKTI Batch for Sainik School</p>
