@@ -1,0 +1,40 @@
+import React from "react";
+import "./TodayClasses.css";
+import { IoMdTime } from "react-icons/io";
+
+const TodayClasses = ({ todayClasses }) => {
+  return (
+    <>
+      <div className="today_classes_wrapper">
+        <div className="today_classes">
+          <h1>Today’s Classes</h1>
+          <p style={{ border: "1px solid #dfdfdf" }}></p>
+
+          <div className="today_classes_container">
+            {todayClasses?.map((item, index) => (
+              <div className="today_class_box" key={index}>
+                <div>
+                  <img
+                    src={item.banner}
+                    style={{ width: "150px", height: "100%" }}
+                    alt="img"
+                  />
+                </div>
+                <div className="class_descrip">
+                  <h2>{item.lecture_title}</h2>
+                  <p>
+                    <IoMdTime className="class_timimg_icon" />
+                    {item.starting_date?.split(" ")[1]} to{" "}
+                    {item?.ending_date?.split(" ")[1]}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
+
+export default TodayClasses;

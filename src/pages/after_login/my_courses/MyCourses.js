@@ -128,7 +128,9 @@ const MyCourses = ({ from }) => {
               )}
             </div>}
           </div>
-          <div className="recommended_courses">
+
+          
+          {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}
               <h2>Recommended courses for You</h2>
@@ -138,7 +140,7 @@ const MyCourses = ({ from }) => {
             </div>
 
             <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
-          </div>
+          </div> */}
 
           <div className="youtube_free_courses">
             <VideoBox yt_title="Free Learning" view="View All" />
