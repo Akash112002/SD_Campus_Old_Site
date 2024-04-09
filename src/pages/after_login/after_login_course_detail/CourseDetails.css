@@ -132,3 +132,50 @@
 .freedemo_left > img {
   width: 4rem;
 }
+
+.course_details_study {
+  margin-top: 2rem;
+}
+
+.course_details_study > h2 {
+  text-align: center;
+}
+
+.study_container {
+  margin-top: 2rem;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.study_box {
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 130px;
+  height: 110px;
+}
+
+.study_box > p {
+  font-size: 1.1rem;
+}
+
+.study_box_icon {
+  font-size: 2.1rem;
+}
+
+.course_details_faq {
+  padding: 1rem;
+}
