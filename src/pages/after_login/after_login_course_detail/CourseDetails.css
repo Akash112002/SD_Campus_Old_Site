@@ -32,7 +32,7 @@
   gap: 2rem;
 }
 
-.course_details_tabs > P {
+.course_details_tabs>P {
   cursor: pointer;
 }
 
@@ -73,7 +73,7 @@
   justify-content: center;
 }
 
-.course_details_data > div {
+.course_details_data>div {
   width: 1005;
   display: flex;
   align-items: center;
@@ -118,7 +118,7 @@
   margin-top: 2rem;
 }
 
-.course_details_demo_videos > h2 {
+.course_details_demo_videos>h2 {
   text-align: center;
 }
 
@@ -129,7 +129,7 @@
   gap: 1rem;
 }
 
-.freedemo_left > img {
+.freedemo_left>img {
   width: 4rem;
 }
 
@@ -137,7 +137,7 @@
   margin-top: 2rem;
 }
 
-.course_details_study > h2 {
+.course_details_study>h2 {
   text-align: center;
 }
 
@@ -152,6 +152,7 @@
 }
 
 .study_box {
+  cursor: pointer;
   border: 1px solid #dfdfdf;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -168,7 +169,7 @@
   height: 110px;
 }
 
-.study_box > p {
+.study_box>p {
   font-size: 1.1rem;
 }
 

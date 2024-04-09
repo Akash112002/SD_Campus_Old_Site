@@ -25,41 +25,43 @@ const MyCoursesAfterLogin = () => {
                     {" "}
                     <SideBar />
                     <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
-                        {loading ? [1, 2, 3, 4].map(() => {
+                        {loading ? [1].map(() => {
                             return (
-                                <Stack direction="column">
-                                    <Skeleton variant="rounded" width={210} height={200} />
-                                    <Skeleton
-                                        variant="text"
-                                        height={30}
-                                        width={170}
-                                        sx={{ fontSize: "1rem" }}
-                                    />
-                                    <Skeleton
-                                        variant="text"
-                                        height={20}
-                                        width={140}
-                                        sx={{ fontSize: "1rem" }}
-                                    />
-                                    <Skeleton
-                                        variant="text"
-                                        height={10}
-                                        width={110}
-                                        sx={{ fontSize: "1rem" }}
-                                    />
-                                    <Stack direction="row" spacing={1}>
+                                <Stack direction="row" sx={{ width: '100%', paddingLeft: '20px' }}>
+                                    <Stack direction="column">
+                                        <Skeleton variant="rounded" width={210} height={200} />
                                         <Skeleton
                                             variant="text"
-                                            height={60}
-                                            width={100}
+                                            height={30}
+                                            width={170}
                                             sx={{ fontSize: "1rem" }}
                                         />
                                         <Skeleton
                                             variant="text"
-                                            height={60}
-                                            width={100}
+                                            height={20}
+                                            width={140}
                                             sx={{ fontSize: "1rem" }}
                                         />
+                                        <Skeleton
+                                            variant="text"
+                                            height={10}
+                                            width={110}
+                                            sx={{ fontSize: "1rem" }}
+                                        />
+                                        <Stack direction="row" spacing={1}>
+                                            <Skeleton
+                                                variant="text"
+                                                height={60}
+                                                width={100}
+                                                sx={{ fontSize: "1rem" }}
+                                            />
+                                            <Skeleton
+                                                variant="text"
+                                                height={60}
+                                                width={100}
+                                                sx={{ fontSize: "1rem" }}
+                                            />
+                                        </Stack>
                                     </Stack>
                                 </Stack>
                             );

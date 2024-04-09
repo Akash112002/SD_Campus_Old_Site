@@ -22,7 +22,20 @@ const SubjectDetails = ({ from }) => {
       <div className="sub_detail_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>My Courses</span> {">"} <span style={{ cursor: 'pointer' }} onClick={() => navigate(`/my-courses/${location?.state?.batchSlug}`)}>{location?.state?.batchName} </span>{">"}{" "}
+            <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning') }
+              else {
+                navigate('/')
+              }
+            }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning/course-details/0') }
+              else {
+                navigate('/my-courses')
+              }
+            }}>My Courses</span> {">"} <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate(`/learning/my-courses/${location?.state?.batchSlug}`) }
+              else { navigate(`/my-courses/${location?.state?.batchSlug}`) }
+            }}>{location?.state?.batchName} </span>{">"}{" "}
             <span className="primary_color">{location?.state?.subjectName}</span>
           </p>
 
@@ -35,7 +48,7 @@ const SubjectDetails = ({ from }) => {
             </div>
           </div>
         </Wrapper>
-      </div>
+      </div >
 
       <Footer />
     </>

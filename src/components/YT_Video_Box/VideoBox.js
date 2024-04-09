@@ -18,13 +18,13 @@ const VideoBox = ({ yt_title, view }) => {
         <div className="top_educators_yt_upper">
           <h1>{yt_title}</h1>
           <NavLink to="./view-all">
-            <p>{view}</p>
+            {/* <p>{view}</p> */}
           </NavLink>
         </div>
 
         <div className="top_educators_yt_container">
           {youtube?.data?.map((item, index) => (
-            <div className="yt_box" key={index}>
+            <div className="yt_box" style={{ width: '280px' }} key={index}>
               {/* <img src={ytposter} alt="ytPoster" /> */}
               <div className="frame_cont_category_page">
                 <ReactPlayer
@@ -54,8 +54,8 @@ const VideoBox = ({ yt_title, view }) => {
                   allowfullscreen
                 ></iframe> */}
               </div>
-              <div className="yt_description">
-                <h1>{item.title}</h1>
+              <div className="yt_description" >
+                <h1 style={{ wordBreak: 'break-all' }}>{item.title}</h1>
 
                 <p style={{ fontWeight: "500" }}>
                   By: <span className="primary_color">{item.owner}</span>
