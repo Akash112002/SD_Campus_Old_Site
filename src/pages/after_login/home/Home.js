@@ -25,7 +25,7 @@ import { Tooltip } from "@mui/material";
 import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-import notfoundimg from "../../../assets/notfound.png";
+
 
 import TodayClasses from "./today_classes/TodayClasses";
 
@@ -140,7 +140,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div> */}
-        <TodayClasses />
+        <TodayClasses todayClasses={todayClasses} />
 
         <div className="offering_courses_wrapper">
           <div>
