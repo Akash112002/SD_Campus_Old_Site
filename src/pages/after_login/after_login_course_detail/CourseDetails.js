@@ -1,10 +1,165 @@
 import React from "react";
 import "./CourseDetails.css";
+import { IoShareSocialOutline } from "react-icons/io5";
+import { IoMdCalendar } from "react-icons/io";
+import { IoMdTime } from "react-icons/io";
+import { MdOutlineSubscriptions } from "react-icons/md";
+import { MdOutlineDownloadForOffline } from "react-icons/md";
+import playIcon from "../../../assets/playicon.png";
+import mamImg from "../../../assets/mam.png";
+import { FaRegAddressCard } from "react-icons/fa";
+import { MdOutlineRule } from "react-icons/md";
+import { MdOutlineCampaign } from "react-icons/md";
+import { MdOutlineNoteAlt } from "react-icons/md";
+import { FaRegNoteSticky } from "react-icons/fa6";
+import Wrapper from "../../../components/Wrapper/Wrapper";
+import TopEducators from "../../home/topEducators/TopEducators";
+import Faq from "../../courses/asked_Ques/Faq";
 
 const CourseDetails = () => {
   return (
     <>
-      <div>COURSE DETAILS PAGE</div>
+      <div className="after_login_course_details_wrapper">
+        <div className="after_login_course_details_container">
+          <div className="course_details_upperside">
+            <div className="course_details_title">
+              <h1>SHAKTI Batch for Sainik School</h1>
+              <div className="cd_share_icon">
+                <IoShareSocialOutline />
+              </div>
+            </div>
+            <div className="course_details_tabs">
+              <p>Info</p>
+              <p>Study</p>
+              <p>Educators</p>
+              <p>FAQ</p>
+            </div>
+          </div>
+
+          <div className="course_details_info">
+            <h2>Info</h2>
+            <p>
+              The best faculties in India will cover the full syllabus of each
+              subject General Awareness Reasoning Ability The best faculties in
+              India will cover the full syllabus of each subject General
+              Awareness Reasoning Ability The best faculties in India will cover
+              the full syllabus of each subject General Awareness Reasoning
+              Ability The best faculties in India will cover the full syllabus
+              of each subject General Awareness Reasoning Ability The best
+              faculties in India will cover the full syllabus of each subject
+              General Awareness Reasoning Ability The best faculties in India
+              will cover the full syllabus of each subject General Awareness
+              Reasoning Ability The best faculties in India will cover the full
+              syllabus of each subject General Awareness Reasoning Ability The
+              best faculties in India will cover the full syllabus of each
+              subject General Awareness Reasoning Ability The best faculties in
+              India will cover the full syllabus of each subject General
+              Awareness Reasoning Ability See More
+            </p>
+            <div className="course_details_data">
+              <div className="batch_start">
+                <IoMdCalendar />
+                <p>
+                  <p>Batch Start on</p>
+                  <p>20 Sep 2023</p>
+                </p>
+              </div>
+              <div className="course_duration">
+                <IoMdTime />
+                <p>
+                  <p>Duration</p>
+                  <p>6 Months</p>
+                </p>
+              </div>
+              <div className="recorded_classes">
+                <MdOutlineSubscriptions />
+                <p>
+                  <p>Recorded Classes</p>
+                  <p>80</p>
+                </p>
+              </div>
+              <div className="course_download">
+                <MdOutlineDownloadForOffline />
+                <p>
+                  <p>Download</p>
+                  <p>Schedule</p>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="course_details_demo_videos">
+            <h2>Free Demo Videos</h2>
+
+            <div className="free_demo_videos">
+              <div>
+                <div className="freedemo_left">
+                  <img src={playIcon} alt="playicon" />
+                  <p>SHAKTI Batch for Sainik School</p>
+                  <p>By: Niharika Mam</p>
+                </div>
+                <div className="freedemo_right">
+                  <img src={mamImg} alt="mam" />
+                </div>
+              </div>
+              <div>
+                <div className="freedemo_left">
+                  <img src={playIcon} alt="playicon" />
+                  <p>SHAKTI Batch for Sainik School</p>
+                  <p>By: Niharika Mam</p>
+                </div>
+                <div className="freedemo_right">
+                  <img src={mamImg} alt="mam" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="course_details_study">
+            <h2>Study</h2>
+
+            <div className="study_container">
+              <div className="study_box">
+                <FaRegAddressCard className="study_box_icon" />
+                <p>Classes</p>
+              </div>
+              <div className="study_box">
+                <MdOutlineRule className="study_box_icon" />
+                <p>Tests & Quiz</p>
+              </div>
+              <div className="study_box">
+                <MdOutlineCampaign className="study_box_icon" />
+                <p>Tests & Quiz</p>
+              </div>
+              <div className="study_box">
+                <MdOutlineNoteAlt className="study_box_icon" />
+                <p>Notes</p>
+              </div>
+              <div className="study_box">
+                <FaRegNoteSticky className="study_box_icon" />
+                <p>DPP’s</p>
+              </div>
+            </div>
+          </div>
+
+          {/* <div className="course_details_educators">
+            <h2>Educators</h2>
+            <section className="top_educators">
+              <Wrapper>
+                <TopEducators from="Home Page" />
+              </Wrapper>
+            </section>
+          </div> */}
+
+          <div className="course_details_faq">
+            <Faq />
+          </div>
+        </div>
+
+        <div className="course_details_right_course">
+          <div></div>
+        </div>
+      </div>
     </>
   );
 };

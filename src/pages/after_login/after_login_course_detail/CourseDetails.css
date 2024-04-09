@@ -1,0 +1,68 @@
+.after_login_course_details_wrapper {
+  padding: 2rem 3rem;
+}
+
+.course_details_upperside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.course_details_title {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.course_details_tabs {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.course_details_tabs > P {
+  cursor: pointer;
+}
+
+.cd_share_icon {
+  background: #f2ecff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.course_details_info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
+.course_details_data {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.course_details_data > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
