@@ -15,6 +15,9 @@ import { FaRegNoteSticky } from "react-icons/fa6";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import TopEducators from "../../home/topEducators/TopEducators";
 import Faq from "../../courses/asked_Ques/Faq";
+import banner from "../../../assets/poster1.png";
+import { IoCalendarOutline, IoTimer } from "react-icons/io5";
+import { MdOutlineTrackChanges } from "react-icons/md";
 
 const CourseDetails = () => {
   return (
@@ -167,7 +170,55 @@ const CourseDetails = () => {
         </div>
 
         <div className="course_details_right_course">
-          <div></div>
+          <div className="quality_course_box">
+            <img src={banner} alt="posterImg" height={150} width={400} />
+            <div className="course_box_description">
+              <h1>
+                {/* {item.batchName?.slice(0, 25)}
+                  {item.batchName?.length > 25 ? "..." : ""} */}
+              </h1>
+              <p style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                <MdOutlineTrackChanges />
+                <p>Targeted Batch for CDS</p>
+              </p>
+              <p>
+                <span
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                  }}
+                >
+                  <IoCalendarOutline />
+                  <span>
+                    Start on{" "}
+                    <span style={{ fontWeight: "600", color: "#000" }}>
+                      START DATE
+                    </span>
+                    <span style={{ fontWeight: "600", color: "#000" }}>
+                      END DATE
+                    </span>
+                  </span>
+                </span>
+              </p>
+
+              <p className="price_discount">
+                <p className="course_price">Free</p>
+
+                <p className="course_price">
+                  ₹REAL PRICE
+                  <span>
+                    <del>PRICE</del>
+                  </span>
+                </p>
+
+                <p className="course_discount"></p>
+              </p>
+            </div>
+            <div className="courses_buy_button">
+              <button className="buy_now">Buy Now</button>
+            </div>
+          </div>
         </div>
       </div>
     </>

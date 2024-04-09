@@ -179,3 +179,8 @@
 .course_details_faq {
   padding: 1rem;
 }
+
+.after_login_course_details_wrapper {
+  display: flex;
+  gap: 2rem;
+}
