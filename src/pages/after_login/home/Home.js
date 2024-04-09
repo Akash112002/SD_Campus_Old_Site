@@ -27,10 +27,18 @@ import { CoursesData } from "../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import notfoundimg from "../../../assets/notfound.png";
 
+import TodayClasses from "./today_classes/TodayClasses";
+
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
 
-  const { dropdownCategory, getCourses, courses, setSelectedCategory, setDropDownCategory } = useContext(CoursesData)
+  const {
+    dropdownCategory,
+    getCourses,
+    courses,
+    setSelectedCategory,
+    setDropDownCategory,
+  } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
     // console.log(subscribeLink);
@@ -64,17 +72,16 @@ const Home = ({ from, todayClasses }) => {
         "https://www.youtube.com/channel/UCJV4EWNn-3pY2j64E_t2ezA?sub_confirmation=1",
     },
   ];
-  const title = "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 "
-  const shareUrl = 'https://sdcampus.onelink.me/rnhk/SDCampusApp';
+  const title =
+    "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";
+  const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
 
+  const referralCode = JSON.parse(localStorage?.getItem("details"));
 
-  const referralCode = JSON.parse(localStorage?.getItem('details'))
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
-
-  }, [dropdownCategory])
+  }, [dropdownCategory]);
   return (
     <>
       <Toaster />
@@ -98,7 +105,7 @@ const Home = ({ from, todayClasses }) => {
           </Wrapper>
         </section> */}
 
-        <div className="today_classes_wrapper">
+        {/* <div className="today_classes_wrapper">
           <div className="today_classes">
             <h1>Today’s Classes</h1>
             <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -107,13 +114,18 @@ const Home = ({ from, todayClasses }) => {
               {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
                 <div className="today_class_box" key={index}>
                   <div>
-                    <img src={item.banner} style={{ width: '150px', height: '100%' }} alt="img" />
+                    <img
+                      src={item.banner}
+                      style={{ width: "150px", height: "100%" }}
+                      alt="img"
+                    />
                   </div>
                   <div className="class_descrip">
                     <h2>{item.lecture_title}</h2>
                     <p>
                       <IoMdTime className="class_timimg_icon" />
-                      {item.starting_date?.split(' ')[1]} to {item?.ending_date?.split(' ')[1]}
+                      {item.starting_date?.split(" ")[1]} to{" "}
+                      {item?.ending_date?.split(" ")[1]}
                     </p>
                   </div>
                 </div>
@@ -127,18 +139,41 @@ const Home = ({ from, todayClasses }) => {
               </div>}
             </div>
           </div>
-        </div>
+        </div> */}
+        <TodayClasses />
 
         <div className="offering_courses_wrapper">
           <div>
-            <h1>Offering Courses  {dropdownCategory !== '' ? courses?.data?.batches ? `for ${courses?.data?.batches?.[0]?.category?.title}` : '' : ''} </h1>
-            <div >
-              <p onClick={() => navigate(`/learning/adhayan/${dropdownCategory == '' ? courses?.data?.batches?.[0]?.category?.slug : dropdownCategory}/view-more/0`)}>View More</p>
+            <h1>
+              Offering Courses{" "}
+              {dropdownCategory !== ""
+                ? courses?.data?.batches
+                  ? `for ${courses?.data?.batches?.[0]?.category?.title}`
+                  : ""
+                : ""}{" "}
+            </h1>
+            <div>
+              <p
+                className="after_login_view_more"
+                onClick={() =>
+                  navigate(
+                    `/learning/adhayan/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
+                    }/view-more/0`
+                  )
+                }
+              >
+                View More
+              </p>
             </div>
           </div>
 
-          <div>
-            <CourseExamBox from='after-login' courses={courses?.data?.batches} />
+          <div style={{ marginTop: "1rem" }}>
+            <CourseExamBox
+              from="after-login"
+              courses={courses?.data?.batches}
+            />
           </div>
         </div>
 
@@ -175,16 +210,23 @@ const Home = ({ from, todayClasses }) => {
               <div className="home_code_copy">
                 <p>{referralCode?.myReferralCode}</p>
                 <Tooltip title="Copy">
-                  <MdContentCopy onClick={() => {
-                    navigator.clipboard.writeText(referralCode?.myReferralCode)
-                    toast.success("Copied")
-                  }} />
+                  <MdContentCopy
+                    onClick={() => {
+                      navigator.clipboard.writeText(
+                        referralCode?.myReferralCode
+                      );
+                      toast.success("Copied");
+                    }}
+                  />
                 </Tooltip>
               </div>
-              <WhatsappShareButton url={shareUrl}
+              <WhatsappShareButton
+                url={shareUrl}
                 title={title}
                 separator="Download Now : "
-                className="Demo__some-network__share-button" ><div className="home_invite">
+                className="Demo__some-network__share-button"
+              >
+                <div className="home_invite">
                   <FaWhatsapp className="refer_wp_icon refer_icon" />
                   <p>Invite Your Friends</p>
                 </div>
@@ -194,7 +236,7 @@ const Home = ({ from, todayClasses }) => {
               </div>
             </div>
           </div>
-        </div >
+        </div>
 
         <div className="after_login_channel">
           <div className="chanel_top_title" data-aos="fade-up">
@@ -249,7 +291,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

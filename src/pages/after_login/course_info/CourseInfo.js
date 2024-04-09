@@ -7,40 +7,44 @@ import MultipleTabs from "../multiple_tabs/MultipleTabs";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 import SideBar from "../../../components/Sidebar/SideBar";
+import { IoShareSocialOutline } from "react-icons/io5";
 
 const CourseInfo = ({ from }) => {
-  const location = useLocation()
+  const location = useLocation();
   // console.log("LOCATION", location)
-  const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData)
+  const { getMyCoursesByBatchId, myCourseByBatchId } = useContext(CoursesData);
 
-  const { slug } = useParams()
+  const { slug } = useParams();
   useEffect(() => {
     // getMyCoursesByBatchId(location?.state?.id)
-    getMyCoursesByBatchId(slug)
-  }, [])
+    getMyCoursesByBatchId(slug);
+  }, []);
 
-
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   return (
     <>
-      {from !== 'after-login' && <Navbar />}
+      {from !== "after-login" && <Navbar />}
       {/* {from == 'after-login' && <SideBar />} */}
       <Wrapper>
         <div className="courseinfo_wrapper">
           <p style={{ fontWeight: "500" }}>
-
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>   {">"} My    <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>Courses</span>   {">"}{" "}
-            <span className="primary_color">
+            {/* <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>   {">"} My    <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>Courses</span>   {">"}{" "} */}
+            {/* <span className="primary_color">
               {myCourseByBatchId?.batchName}
-              {/* SSC Foundation Mastery Live Course */}
-            </span>
+             
+            </span> */}
           </p>
 
           <div className="tab_header">
-            <h1> {myCourseByBatchId?.batchName}</h1>
+            <div className="tab_header_upper">
+              {" "}
+              <h1> {myCourseByBatchId?.batchName}</h1>
+              <IoShareSocialOutline  className="tab_header_share_icon"/>
+            </div>
+
             <div className="multiple_tab_container">
               <MultipleTabs data={myCourseByBatchId} from={from} />
             </div>

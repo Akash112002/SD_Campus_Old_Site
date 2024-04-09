@@ -12,9 +12,9 @@ import Announcements from "../course_info/announcements/Announcements";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   const { children, value, index, ...other } = props;
 
@@ -57,8 +57,8 @@ export default function MultipleTabs({ data, from }) {
 
   return (
     <>
-      <div>
-        <Box sx={{ bgcolor: "#f5e6fe", width: "100%" }}>
+      <div style={{ boxShadow: " 1px 2px 10px 1px rgba(0, 0, 0, 0.1)" }}>
+        <Box sx={{ width: "100%" }}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
               value={value}
@@ -84,7 +84,12 @@ export default function MultipleTabs({ data, from }) {
           <Info data={data} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
-          <Subjects batchId={data?.batchId} batchSlug={data?.slug} data={data} from={from} />
+          <Subjects
+            batchId={data?.batchId}
+            batchSlug={data?.slug}
+            data={data}
+            from={from}
+          />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
           <Quizzes batchId={data?.batchId} />
