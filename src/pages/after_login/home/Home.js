@@ -24,9 +24,9 @@ import toast, { Toaster } from "react-hot-toast";
 import { Tooltip } from "@mui/material";
 import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
-import { NavigateBefore } from "@mui/icons-material";
 import { useNavigate } from "react-router-dom";
-import { useParams } from "react-router-dom";
+import notfoundimg from "../../../assets/notfound.png";
+
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
 
@@ -40,24 +40,6 @@ const Home = ({ from, todayClasses }) => {
     }
     window.open(subscribeLink, "_blank");
   };
-
-  const today_classes = [
-    {
-      img: todayClasses,
-      title: "SHAKTI Batch for Sainik School",
-      time: "9:00 AM to 12:00 PM  ",
-    },
-    {
-      img: todayClasses,
-      title: "SHAKTI Batch for Sainik School",
-      time: "9:00 AM to 12:00 PM  ",
-    },
-    {
-      img: todayClasses,
-      title: "SHAKTI Batch for Sainik School",
-      time: "9:00 AM to 12:00 PM  ",
-    },
-  ];
 
   const yt_channel = [
     {
@@ -122,7 +104,7 @@ const Home = ({ from, todayClasses }) => {
             <p style={{ border: "1px solid #dfdfdf" }}></p>
 
             <div className="today_classes_container">
-              {todayClasses?.map((item, index) => (
+              {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
                 <div className="today_class_box" key={index}>
                   <div>
                     <img src={item.banner} style={{ width: '150px', height: '100%' }} alt="img" />
@@ -135,7 +117,14 @@ const Home = ({ from, todayClasses }) => {
                     </p>
                   </div>
                 </div>
-              ))}
+              )) : <div className="today_class_box" >
+                <div>
+                  <img src={notfoundimg} style={{ width: '100px', height: '50%' }} alt="img" />
+                </div>
+                <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
+                  No Classes Scheduled for today
+                </div>
+              </div>}
             </div>
           </div>
         </div>
@@ -232,10 +221,12 @@ const Home = ({ from, todayClasses }) => {
           <div className="need_our_help">
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
-              <button className="call_button">
-                <MdOutlineRingVolume className="help_icon" /> Call +91
-                7428394520
-              </button>
+              <NavLink to="tel:+917428394519">
+                <button className="call_button">
+                  <MdOutlineRingVolume className="help_icon" /> Call +91
+                  7428394520
+                </button>
+              </NavLink>
               <button className="wp_button">
                 {" "}
                 <FaWhatsapp className="help_icon" />
