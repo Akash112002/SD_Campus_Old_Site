@@ -111,7 +111,7 @@ const CourseDetails = () => {
                   <img src={mamImg} alt="mam" />
                 </div>
               </div>
-              <div>
+              <div className="free_demo_videos_container">
                 <div className="freedemo_left">
                   <img src={playIcon} alt="playicon" />
                   <p>SHAKTI Batch for Sainik School</p>
@@ -121,6 +121,16 @@ const CourseDetails = () => {
                   <img src={mamImg} alt="mam" />
                 </div>
               </div>
+              <div className="free_demo_videos_container">
+                <div className="freedemo_left">
+                  <img src={playIcon} alt="playicon" />
+                  <p>SHAKTI Batch for Sainik School</p>
+                  <p>By: Niharika Mam</p>
+                </div>
+                <div className="freedemo_right">
+                  <img src={mamImg} alt="mam" />
+                </div>
+              </div> */}
             </div>
           </div>
 
