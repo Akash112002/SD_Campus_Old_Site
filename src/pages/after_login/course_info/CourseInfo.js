@@ -46,7 +46,7 @@ const CourseInfo = ({ from }) => {
             </div>
 
             <div className="multiple_tab_container">
-              <MultipleTabs data={myCourseByBatchId} from={from} />
+              <MultipleTabs data={myCourseByBatchId} from={from} slug={slug} />
             </div>
           </div>
         </div>

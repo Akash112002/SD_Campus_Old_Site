@@ -337,7 +337,7 @@ const LiveLecture = ({ subjectData, from }) => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

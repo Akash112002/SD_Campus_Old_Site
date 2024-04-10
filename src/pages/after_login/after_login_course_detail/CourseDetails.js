@@ -37,6 +37,8 @@ const CourseDetails = () => {
   }, []);
 
 
+  const navigate = useNavigate()
+
   const [activeSection, setActiveSection] = useState('info')
   const handleClickScroll = () => {
     const element = document.getElementById("emi");
@@ -44,6 +46,7 @@ const CourseDetails = () => {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
   return (
     <>
       <div className="after_login_course_details_wrapper">
@@ -236,7 +239,9 @@ const CourseDetails = () => {
               </p>
             </div>
             <div className="courses_buy_button">
-              <button className="buy_now">Buy Now</button>
+              <button className="buy_now" onClick={() => {
+                navigate(`/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}/checkout`)
+              }}>Buy Now</button>
             </div>
           </div>
         </div>

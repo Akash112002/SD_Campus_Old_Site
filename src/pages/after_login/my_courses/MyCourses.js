@@ -45,7 +45,7 @@ const MyCourses = ({ from }) => {
       navigate("/login");
     }
   }, []);
-  // console.log(myCourses)
+  console.log('Bnaner', banner)
 
   const navigate = useNavigate();
 
@@ -129,7 +129,7 @@ const MyCourses = ({ from }) => {
             </div>}
           </div>
 
-          
+
           {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}

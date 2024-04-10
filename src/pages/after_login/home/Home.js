@@ -28,6 +28,7 @@ import { useNavigate } from "react-router-dom";
 
 
 import TodayClasses from "./today_classes/TodayClasses";
+import Banner from "../../home/banner/Banner";
 
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
@@ -38,6 +39,8 @@ const Home = ({ from, todayClasses }) => {
     courses,
     setSelectedCategory,
     setDropDownCategory,
+    banner,
+    getBanner
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -81,13 +84,15 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
+    getBanner()
   }, [dropdownCategory]);
   return (
     <>
       <Toaster />
       <div className="after_login_home">
+
         <div className="after_login_banner">
-          <img src={banner} alt="imgBanner" />
+          <Banner banner={banner?.data} />
         </div>
 
         {/* <div

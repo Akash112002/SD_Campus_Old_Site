@@ -48,7 +48,7 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data, from }) {
+export default function MultipleTabs({ data, from, slug }) {
   const [value, setValue] = React.useState(0);
   // console.log(data);
   const handleChange = (event, newValue) => {
