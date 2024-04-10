@@ -101,4 +101,26 @@
   background: var(--secondaryColor);
   color: #fff;
   border-radius: 6px;
+  cursor: pointer;
 }
+
+.checkout_coupon_input{
+  background: #f2ecff;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+.checkout_coupon_input > input{
+  outline:none;
+  width: 100%;
+  border:none;
+  background: #f2ecff;
+}
+
+.checkout_coupon_input >p{
+  font-size: 0.9rem;
+  color:var(--secondaryColor);
+  cursor:pointer;
+}
+
+
