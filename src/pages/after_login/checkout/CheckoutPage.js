@@ -6,7 +6,7 @@ const CheckoutPage = () => {
   const payment_summary = [
     {
       amount: "1,999",
-      discount: "-200",
+      discount: "200",
       payable_amount: "1,790",
     },
   ];
@@ -35,7 +35,7 @@ const CheckoutPage = () => {
             {payment_summary.map((item, index) => (
               <div className="checkout_payment_box" key={index}>
                 <h2>Payment Summary</h2>
-                <p></p>
+                <p style={{ border: "1px solid #dfdfdf" }}></p>
                 <div className="checkout_payment_lower">
                   <div className="checkout_product_amount">
                     <p>Product Amount</p>
@@ -51,12 +51,12 @@ const CheckoutPage = () => {
                     <p>Apply</p>
                   </div>
 
-                  <p></p>
+                  <p style={{ border: "1px solid #dfdfdf" }}></p>
                   <div className="payable_amount">
                     <p>Payable Amount</p>
                     <p>₹ {item.payable_amount}</p>
                   </div>
-                  <button>Proceed To Buy</button>
+                  <button className="checkout_btn">Proceed To Buy</button>
 
                   <div className="checkout_lower"></div>
                 </div>
