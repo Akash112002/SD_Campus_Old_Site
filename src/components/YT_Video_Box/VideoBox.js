@@ -57,9 +57,9 @@ const VideoBox = ({ yt_title, view }) => {
               <div className="yt_description" >
                 <h1 style={{ wordBreak: 'break-all' }}>{item.title}</h1>
 
-                <p style={{ fontWeight: "500" }}>
+                {/* <p style={{ fontWeight: "500" }}>
                   By: <span className="primary_color">{item.owner}</span>
-                </p>
+                </p> */}
               </div>
             </div>
           ))}

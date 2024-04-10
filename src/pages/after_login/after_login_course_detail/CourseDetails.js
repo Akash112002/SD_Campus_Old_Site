@@ -25,11 +25,11 @@ import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 
 
-const CourseDetails = ({from, list}) => {
+const CourseDetails = ({ from, list }) => {
 
- 
+
   const { batchSlug } = useParams()
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures,staff, getAllStaff } = useContext(CoursesData)
+  const { getBatchDetailsById, course, getLecturesByBatchId, lectures, staff, getAllStaff } = useContext(CoursesData)
   const [showPopup, setShowPopup] = useState(false);
   const [size, setSize] = useState(0);
 
@@ -40,6 +40,7 @@ const CourseDetails = ({from, list}) => {
     //batch-details
     getBatchDetailsById(batchSlug);
     getLecturesByBatchId(batchSlug);
+    getAllStaff()
     // getLecturesByBatchId(batchSlug);
     // setStickyNav(false);
 
@@ -67,6 +68,8 @@ const CourseDetails = ({from, list}) => {
     }
   };
 
+
+
   return (
     <>
       <div className="after_login_course_details_wrapper">
@@ -74,9 +77,9 @@ const CourseDetails = ({from, list}) => {
           <div className="course_details_upperside">
             <div className="course_details_title">
               <h1>{course?.data?.batchName}</h1>
-              <div className="cd_share_icon">
+              {/* <div className="cd_share_icon">
                 <IoShareSocialOutline />
-              </div>
+              </div> */}
             </div>
             <div className="course_details_tabs">
               <p style={{ borderBottom: activeSection == 'info' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '50px', textAlign: 'center' }} onClick={() => {
@@ -93,7 +96,7 @@ const CourseDetails = ({from, list}) => {
                   setActiveSection('study')
                 }
               }}>Study</p>
-              <p style={{ borderBottom: activeSection == 'educators' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '50px', textAlign: 'center' }} onClick={() => {
+              <p style={{ borderBottom: activeSection == 'educators' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '100px', textAlign: 'center' }} onClick={() => {
                 const element = document.getElementById("educators-course-details");
                 if (element) {
                   element.scrollIntoView({ behavior: "smooth" });
@@ -111,7 +114,7 @@ const CourseDetails = ({from, list}) => {
           </div>
 
           <div className="course_details_info" id='info-course-details'>
-            <h2 style={{borderBottom:"3px solid var(--secondaryColor)"}}>Info</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>Info</h2>
             <p className="info_description"><div
               dangerouslySetInnerHTML={{ __html: course?.data?.description }}
             />
@@ -119,33 +122,33 @@ const CourseDetails = ({from, list}) => {
             <div className="course_details_data">
               <div className="batch_start">
                 <div className="info_icon_container"> <IoMdCalendar className="course_info_icon" /></div>
-               
-                <p  className="course_para">
-                  <p style={{color:"var(--textGray)"}}>Batch Start on</p>
+
+                <p className="course_para">
+                  <p style={{ color: "var(--textGray)" }}>Batch Start on</p>
                   <p>{course?.data?.startingDate}</p>
                 </p>
               </div>
               <div className="course_duration">
-              <div className="info_icon_container"> <IoMdTime className="course_info_icon" /></div>
-               
+                <div className="info_icon_container"> <IoMdTime className="course_info_icon" /></div>
+
                 <p className="course_para">
-                  <p style={{color:"var(--textGray)"}}>Duration</p>
+                  <p style={{ color: "var(--textGray)" }}>Duration</p>
                   <p>{course?.data?.duration ? course?.data?.duration : 8} days</p>
                 </p>
               </div>
               <div className="recorded_classes">
-              <div className="info_icon_container"> <MdOutlineSubscriptions className="course_info_icon" /></div>
-               
+                <div className="info_icon_container"> <MdOutlineSubscriptions className="course_info_icon" /></div>
+
                 <p className="course_para">
-                  <p style={{color:"var(--textGray)"}}>Recorded Classes</p>
+                  <p style={{ color: "var(--textGray)" }}>Recorded Classes</p>
                   <p>80</p>
                 </p>
               </div>
               <div className="course_download">
-              <div className="info_icon_container"> <MdOutlineDownloadForOffline className="course_info_icon" /></div>
-               
+                <div className="info_icon_container"> <MdOutlineDownloadForOffline className="course_info_icon" /></div>
+
                 <p className="course_para">
-                  <p style={{color:"var(--textGray)"}}>Download</p>
+                  <p style={{ color: "var(--textGray)" }}>Download</p>
                   <p>Schedule</p>
                 </p>
               </div>
@@ -154,7 +157,7 @@ const CourseDetails = ({from, list}) => {
           </div>
 
           <div className="course_details_demo_videos">
-            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Free Demo Videos</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Free Demo Videos</h2>
 
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
@@ -175,7 +178,7 @@ const CourseDetails = ({from, list}) => {
           </div>
 
           <div className="course_details_study" id='study-course-details'>
-            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Study</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Study</h2>
 
             <div className="study_container">
               <div className="study_box">
@@ -201,8 +204,8 @@ const CourseDetails = ({from, list}) => {
             </div>
           </div>
 
-          <div className="course_details_educators">
-            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Educators</h2>
+          <div id='educators-course-details' className="course_details_educators" style={{ background: 'white' }}>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Educators</h2>
 
 
             {/* <div className="explore_heading_arrow_box">
@@ -221,9 +224,8 @@ const CourseDetails = ({from, list}) => {
                 </div>
               </div> */}
 
-            <div className="educators" data-aos="fade-up">
-          {from !== "Course Details"
-            ? staff?.data?.map((item, index) => (
+            <div className="educators" style={{ background: 'white' }} data-aos="fade-up">
+              {course?.data?.teachers?.map((item, index) => (
                 <div
                   className="educator_profile"
                   key={index}
@@ -234,7 +236,7 @@ const CourseDetails = ({from, list}) => {
                 >
                   <img src={item?.profilePhoto} alt="profile" />
                   <div className="details">
-                    <p className="name">{item?.FullName}</p>
+                    <p className="name">{item?.name}</p>
                     {/* <p className="std_count">10 Selections</p> */}
                     <p className="sub">
                       {item?.subject.toString().split(",")[0]}
@@ -251,48 +253,8 @@ const CourseDetails = ({from, list}) => {
                   </div>
                 </div>
               ))
-            : list?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <div style={{ padding: "12px 30px" }}>
-                    {/* {item?.qualification} */}
-                    <img
-                      src={item?.profilePhoto}
-                      alt="profile"
-                      style={{ height: "10rem" }}
-                    />
-                  </div>
-
-                  <div className="details">
-                    <p className="name">
-                      {item?.name ? item?.name : item?.FullName}
-                    </p>
-                    <p className="sub">
-                      {item?.subject.toString().split(",")[0]}
-                    </p>
-                    {/* <p className="std_count">10 Selections</p>
-                <p className="sub">
-                  {item.subject.toString().slice(0, 29)}{" "}
-                  {item.subject.toString()?.length > 30 ? "..." : ""}
-                </p> */}
-                    <button
-                      onClick={() => {
-                        setstaffData(item);
-                        setShowPopup(true);
-                      }}
-                    >
-                      View Details
-                    </button>
-                  </div>
-                </div>
-              ))}
-        </div>
+              }
+            </div>
           </div>
 
           <div className="course_details_faq" id='faq-course-details'>
@@ -356,8 +318,8 @@ const CourseDetails = ({from, list}) => {
         </div>
 
         {showPopup && (
-        <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
-      )}
+          <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+        )}
       </div >
     </>
   );
