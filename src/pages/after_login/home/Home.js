@@ -28,6 +28,7 @@ import { useNavigate } from "react-router-dom";
 
 
 import TodayClasses from "./today_classes/TodayClasses";
+import Banner from "../../home/banner/Banner";
 
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
@@ -38,6 +39,8 @@ const Home = ({ from, todayClasses }) => {
     courses,
     setSelectedCategory,
     setDropDownCategory,
+    banner,
+    getBanner
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -81,13 +84,15 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
+    getBanner()
   }, [dropdownCategory]);
   return (
     <>
       <Toaster />
       <div className="after_login_home">
+
         <div className="after_login_banner">
-          <img src={banner} alt="imgBanner" />
+          <Banner banner={banner?.data} />
         </div>
 
         {/* <div
@@ -269,11 +274,13 @@ const Home = ({ from, todayClasses }) => {
                   7428394520
                 </button>
               </NavLink>
-              <button className="wp_button">
+
+              <button className="wp_button" onClick={() => window.open('https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0')}>
                 {" "}
                 <FaWhatsapp className="help_icon" />
                 Chat on WhatsApp
               </button>
+
             </div>
             <div className="need_help_right_side">
               <img src={support} alt="support" />
@@ -283,15 +290,25 @@ const Home = ({ from, todayClasses }) => {
             <h2>Join US On</h2>
             <p style={{ border: "1px solid #dfdfdf" }}></p>
             <div className="social_media">
-              <img src={facebook} alt="" />
-              <img src={instagram} alt="" />
-              <img src={linkedin} alt="" />
-              <img src={telegram} alt="" />
-              <img src={twitter} alt="" />
+              <img src={facebook} alt="" onClick={() => {
+                window.open('https://www.facebook.com/sdcampus1?mibextid=b06tZ0')
+              }} />
+              <img src={instagram} alt="" onClick={() => {
+                window.open('https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D')
+              }} />
+              <img src={linkedin} alt="" onClick={() => {
+                window.open('https://www.linkedin.com/company/sd-campus/')
+              }} />
+              <img src={telegram} alt="" onClick={() => {
+                window.open('')
+              }} />
+              <img src={twitter} alt="" onClick={() => {
+                window.open('https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09')
+              }} />
             </div>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

@@ -10,7 +10,7 @@ import moment from 'moment';
 import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
 
-const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
+const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   function formatDateTime(inputDateTimeString) {
     // console.log("Initail Date", inputDateTimeString)
     // var date = new Date(inputDateTimeString);
@@ -45,11 +45,13 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
       let secretKey = "SDCAMPUS"
       let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
       const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-      window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}`
+      if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
+      else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
     }
     // currentDate = currentDate.getDate()
   }
 
+  console.log(from == 'after-login')
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">
@@ -62,7 +64,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={`/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}>
+              <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}>
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
                   <img src={playbtn} alt="playbtn" className="play_btn_lecture" />

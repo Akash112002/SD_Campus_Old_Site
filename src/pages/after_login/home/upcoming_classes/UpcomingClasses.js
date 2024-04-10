@@ -1,19 +1,23 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./UpcomingClasses.css";
 import { IoMdTime } from "react-icons/io";
 import { CiCalendarDate } from "react-icons/ci";
+import { CoursesData } from "../../../../context/courses/Courses";
+import notfoundimg from "../../../../assets/notfound.png";
 
-const UpcomingClasses = () => {
+
+const UpcomingClasses = ({ upcomingClasses }) => {
+  // const { todayClasses } = useContext(CoursesData)
   return (
     <>
-      <div className="upcoming_classes_wrapper">
-        <div className="upcoming_classes">
-          <h1>Upcoming Classes Classes</h1>
+      <div className="today_classes_wrapper">
+        <div className="today_classes">
+          <h1>Upcoming Classes</h1>
           <p style={{ border: "1px solid #dfdfdf" }}></p>
 
-          <div className="upcoming_classes_container">
-            {/* {upcomingClasses?.map((item, index) => (
-              <div className="upcoming_class_box" key={index}>
+          <div className="today_classes_container">
+            {upcomingClasses?.length > 0 ? upcomingClasses?.map((item, index) => (
+              <div className="today_class_box" key={index}>
                 <div>
                   <img
                     src={item.banner}
@@ -22,19 +26,22 @@ const UpcomingClasses = () => {
                   />
                 </div>
                 <div className="class_descrip">
-                  <h2>{item.lecture_title}</h2>
+                  <h2>{item.lecture_title ? item?.lecture_title : item?.lectureTitle}</h2>
                   <p>
                     <IoMdTime className="class_timimg_icon" />
                     {item.starting_date?.split(" ")[1]} to{" "}
                     {item?.ending_date?.split(" ")[1]}
                   </p>
-                  <p>
-                    <CiCalendarDate />
-                    08-10-2022
-                  </p>
                 </div>
               </div>
-            ))} */}
+            )) : <div className="today_class_box" >
+              <div>
+                <img src={notfoundimg} style={{ width: '100px', height: '50%' }} alt="img" />
+              </div>
+              <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
+                No Upcoming classes
+              </div>
+            </div>}
           </div>
         </div>
       </div>

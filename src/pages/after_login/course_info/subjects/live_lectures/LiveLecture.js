@@ -24,7 +24,7 @@ import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
 import LiveTabs from "./live_tabs/LiveTabs.js";
 
-const LiveLecture = ({ subjectData }) => {
+const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
@@ -118,11 +118,11 @@ const LiveLecture = ({ subjectData }) => {
     }
   };
 
-  console.log("Message", lectureDetails)
+  // console.log("Message", lectureDetails)
 
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && < Navbar />}
       <div className="livelecture_wrapper">
         <Wrapper>
           <div className="livelecture_container">
@@ -337,7 +337,7 @@ const LiveLecture = ({ subjectData }) => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

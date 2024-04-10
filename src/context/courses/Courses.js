@@ -46,6 +46,7 @@ export const CoursesDataContext = ({ children }) => {
   const [lectures, setLectures] = useState();
   const [banner, setBanner] = useState();
   const [loading, setLoading] = useState(false);
+  // const [loadingForMyCourse, setLoadingForMyCourse] = useState(false);
   // const [blog, setBlog] = useState();
   // const [blogData, setBlogData] = useState();
   const [categoryBlogs, setCategoryBlogs] = useState([]);
@@ -1570,6 +1571,7 @@ export const CoursesDataContext = ({ children }) => {
   // My Courses
   const getMyCourses = async () => {
     setLoading(true);
+    // setLoadingForMyCourse(true);
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1590,6 +1592,7 @@ export const CoursesDataContext = ({ children }) => {
 
         setMyCourses(res?.data?.data);
         setLoading(false);
+        // setLoadingForMyCourse(false);
       })
       .catch((e) => console.log(e));
   };
@@ -2129,6 +2132,7 @@ export const CoursesDataContext = ({ children }) => {
     blogById: blogById,
     blogFeaturedMedia: blogFeaturedMedia,
     loading: loading,
+    // loadingForMyCourse: loadingForMyCourse,
     selectedCategory: selectedCategory,
     allBlogs: allBlogs,
     myCourses: myCourses,

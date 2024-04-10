@@ -13,7 +13,11 @@ const TodayClasses = ({ todayClasses }) => {
 
           <div className="today_classes_container">
             {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
-              <div className="today_class_box" key={index}>
+              <div className="today_class_box" key={index} onClick={() => {
+                if (item?.lectureType == 'TWOWAY') {
+                  window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+                }
+              }}>
                 <div>
                   <img
                     src={item.banner}
@@ -22,7 +26,7 @@ const TodayClasses = ({ todayClasses }) => {
                   />
                 </div>
                 <div className="class_descrip">
-                  <h2>{item.lecture_title}</h2>
+                  <h2>{item.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
                   <p>
                     <IoMdTime className="class_timimg_icon" />
                     {item.starting_date?.split(" ")[1]} to{" "}
