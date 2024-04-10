@@ -142,7 +142,7 @@ const CheckoutPage = () => {
                         <p>Payable Amount</p>
                         <p>₹ {item.payable_amount}</p>
                       </div>
-                      <button className="checkout_btn">Proceed To Buy</button>
+                      <button className="checkout_btn" onClick={() => makePayment()}>Proceed To Buy</button>
 
                       <div className="checkout_lower"></div>
                     </div>
