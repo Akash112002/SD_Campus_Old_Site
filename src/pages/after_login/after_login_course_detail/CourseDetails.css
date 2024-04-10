@@ -42,6 +42,14 @@
   align-items: center;
 }
 
+.course_details_title > h1{
+  font-size: 1.5rem;
+  font-weight: 600;
+  width: 85%;
+  white-space: pre-wrap;
+  overflow: hidden;
+}
+
 .course_details_tabs {
   display: flex;
   align-items: center;
