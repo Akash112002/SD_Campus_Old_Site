@@ -19,7 +19,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
   // console.log('Courses', courses)
   return (
     <div className="quality_courses">
-      {showShareModal && < div className="share_modal">
+
+     {showShareModal && 
+   
+      < div className="share_modal">
         <CancelIcon className="share_modal_cancel" onClick={() => {
           setShowShareModal(false)
         }} />
@@ -28,7 +31,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
           navigator.clipboard.writeText(showShareModalLink)
           toast.success("Copied")
         }} />
-      </div>}
+      </div>
+     
+      }
+     
       {loading}
 
       {

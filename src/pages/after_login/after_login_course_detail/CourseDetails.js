@@ -20,13 +20,21 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import banner from "../../../assets/poster1.png";
 import { IoCalendarOutline, IoTimer } from "react-icons/io5";
 import { MdOutlineTrackChanges } from "react-icons/md";
+import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
+import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
+import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 
-const CourseDetails = () => {
 
+const CourseDetails = ({from, list}) => {
 
+ 
   const { batchSlug } = useParams()
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures } = useContext(CoursesData)
+  const { getBatchDetailsById, course, getLecturesByBatchId, lectures,staff, getAllStaff } = useContext(CoursesData)
+  const [showPopup, setShowPopup] = useState(false);
+  const [size, setSize] = useState(0);
 
+  const [count, setCount] = useState(6);
+  const [staffData, setstaffData] = useState(null);
 
   useEffect(() => {
     //batch-details
@@ -34,8 +42,20 @@ const CourseDetails = () => {
     getLecturesByBatchId(batchSlug);
     // getLecturesByBatchId(batchSlug);
     // setStickyNav(false);
+
+
   }, []);
 
+
+  const handleClick = (to) => {
+    if (to == "forward" && count <= staff?.data?.length) {
+      setSize(size - 150);
+      setCount(count + 1);
+    } else if (to == "backward" && count > 6) {
+      setSize(size + 150);
+      setCount(count - 1);
+    }
+  };
 
   const navigate = useNavigate()
 
@@ -91,37 +111,41 @@ const CourseDetails = () => {
           </div>
 
           <div className="course_details_info" id='info-course-details'>
-            <h2>Info</h2>
+            <h2 style={{borderBottom:"3px solid var(--secondaryColor)"}}>Info</h2>
             <p className="info_description"><div
               dangerouslySetInnerHTML={{ __html: course?.data?.description }}
             />
             </p>
             <div className="course_details_data">
               <div className="batch_start">
-                <IoMdCalendar className="course_info_icon" />
-                <p>
-                  <p>Batch Start on</p>
+                <div className="info_icon_container"> <IoMdCalendar className="course_info_icon" /></div>
+               
+                <p  className="course_para">
+                  <p style={{color:"var(--textGray)"}}>Batch Start on</p>
                   <p>{course?.data?.startingDate}</p>
                 </p>
               </div>
               <div className="course_duration">
-                <IoMdTime className="course_info_icon" />
-                <p>
-                  <p>Duration</p>
+              <div className="info_icon_container"> <IoMdTime className="course_info_icon" /></div>
+               
+                <p className="course_para">
+                  <p style={{color:"var(--textGray)"}}>Duration</p>
                   <p>{course?.data?.duration ? course?.data?.duration : 8} days</p>
                 </p>
               </div>
               <div className="recorded_classes">
-                <MdOutlineSubscriptions className="course_info_icon" />
-                <p>
-                  <p>Recorded Classes</p>
+              <div className="info_icon_container"> <MdOutlineSubscriptions className="course_info_icon" /></div>
+               
+                <p className="course_para">
+                  <p style={{color:"var(--textGray)"}}>Recorded Classes</p>
                   <p>80</p>
                 </p>
               </div>
               <div className="course_download">
-                <MdOutlineDownloadForOffline className="course_info_icon" />
-                <p>
-                  <p>Download</p>
+              <div className="info_icon_container"> <MdOutlineDownloadForOffline className="course_info_icon" /></div>
+               
+                <p className="course_para">
+                  <p style={{color:"var(--textGray)"}}>Download</p>
                   <p>Schedule</p>
                 </p>
               </div>
@@ -130,7 +154,7 @@ const CourseDetails = () => {
           </div>
 
           <div className="course_details_demo_videos">
-            <h2>Free Demo Videos</h2>
+            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Free Demo Videos</h2>
 
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
@@ -151,7 +175,7 @@ const CourseDetails = () => {
           </div>
 
           <div className="course_details_study" id='study-course-details'>
-            <h2>Study</h2>
+            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Study</h2>
 
             <div className="study_container">
               <div className="study_box">
@@ -177,14 +201,99 @@ const CourseDetails = () => {
             </div>
           </div>
 
-          {/* <div className="course_details_educators">
-            <h2>Educators</h2>
-            <section className="top_educators">
-              <Wrapper>
-                <TopEducators from="Home Page" />
-              </Wrapper>
-            </section>
-          </div> */}
+          <div className="course_details_educators">
+            <h2 style={{borderBottom:"3px solid var(--secondaryColor)", display:"table" , textAlign:"center", margin:"0 auto"}}>Educators</h2>
+
+
+            {/* <div className="explore_heading_arrow_box">
+                <div>
+                  <KeyboardArrowLeftIcon
+                    fontSize="large"
+                    onClick={() => handleClick("backward")}
+                    className="explore_left_icon"
+                  />
+
+                  <KeyboardArrowRightIcon
+                    fontSize="large"
+                    className="explore_right_icon"
+                    onClick={() => handleClick("forward")}
+                  />
+                </div>
+              </div> */}
+
+            <div className="educators" data-aos="fade-up">
+          {from !== "Course Details"
+            ? staff?.data?.map((item, index) => (
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 0.5s",
+                  }}
+                >
+                  <img src={item?.profilePhoto} alt="profile" />
+                  <div className="details">
+                    <p className="name">{item?.FullName}</p>
+                    {/* <p className="std_count">10 Selections</p> */}
+                    <p className="sub">
+                      {item?.subject.toString().split(",")[0]}
+                    </p>
+
+                    <button
+                      onClick={() => {
+                        setstaffData(item);
+                        setShowPopup(true);
+                      }}
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </div>
+              ))
+            : list?.map((item, index) => (
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 1s",
+                  }}
+                >
+                  <div style={{ padding: "12px 30px" }}>
+                    {/* {item?.qualification} */}
+                    <img
+                      src={item?.profilePhoto}
+                      alt="profile"
+                      style={{ height: "10rem" }}
+                    />
+                  </div>
+
+                  <div className="details">
+                    <p className="name">
+                      {item?.name ? item?.name : item?.FullName}
+                    </p>
+                    <p className="sub">
+                      {item?.subject.toString().split(",")[0]}
+                    </p>
+                    {/* <p className="std_count">10 Selections</p>
+                <p className="sub">
+                  {item.subject.toString().slice(0, 29)}{" "}
+                  {item.subject.toString()?.length > 30 ? "..." : ""}
+                </p> */}
+                    <button
+                      onClick={() => {
+                        setstaffData(item);
+                        setShowPopup(true);
+                      }}
+                    >
+                      View Details
+                    </button>
+                  </div>
+                </div>
+              ))}
+        </div>
+          </div>
 
           <div className="course_details_faq" id='faq-course-details'>
             <Faq />
@@ -245,6 +354,10 @@ const CourseDetails = () => {
             </div>
           </div>
         </div>
+
+        {showPopup && (
+        <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+      )}
       </div >
     </>
   );

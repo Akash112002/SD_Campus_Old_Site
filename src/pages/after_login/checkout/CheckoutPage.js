@@ -140,10 +140,10 @@ const CheckoutPage = () => {
               <span style={{ cursor: 'pointer' }} onClick={() => {
                 navigate('/learning')
 
-              }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
+              }}>Home</span> {">"}  <span style={{ color: "var(--textGray)", cursor: "pointer" }} onClick={() => {
                 navigate(`/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}`)
 
-              }}>Course Details</span> {">"} <span style={{ cursor: 'pointer' }}
+              }}>Course Details</span> {">"} <span style={{ color: "var(--secondaryColor)", cursor: 'pointer' }}
               >Checkout </span>
             </p>
 
@@ -167,8 +167,8 @@ const CheckoutPage = () => {
                     <div className="checkout_payment_lower">
                       <div className="checkout_product_amount">
                         <p>Product Amount</p>
-                        <p>₹ {course?.data?.discount}</p>
-                      </div>
+                        <p style={{ color: "#000" }}>₹ {course?.data?.discount}</p>
+                      </div >
                       {verifyCouponResponse?.status && couponReset && (
                         <div className="price_lower" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', marginBottom: '5px', fontSize: '12px', paddingLeft: '5px', paddingRight: '5px' }}>
                           <p>
@@ -231,13 +231,13 @@ const CheckoutPage = () => {
                       <button className="checkout_btn" onClick={() => makePayment()}>Proceed To Buy</button>
 
                       <div className="checkout_lower"></div>
-                    </div>
-                  </div>
+                    </div >
+                  </div >
                 ))}
-              </div>
-            </div>
-          </div></div>
-        </div>
+              </div >
+            </div >
+          </div ></div >
+        </div >
 
 
       </>
