@@ -228,12 +228,12 @@ const CourseDetails = () => {
               <p className="price_discount">
                 {!course?.data?.paid && < p className="course_price">Free</p>}
 
-                <p className="course_price">
+                {course?.data?.paid && <p className="course_price">
                   ₹{course?.data?.discount}
                   <span>
                     <del>  ₹{course?.data?.amount}</del>
                   </span>
-                </p>
+                </p>}
 
                 <p className="course_discount"></p>
               </p>

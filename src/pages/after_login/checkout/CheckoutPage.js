@@ -7,6 +7,7 @@ import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
+import CancelIcon from '@mui/icons-material/Cancel';
 
 const CheckoutPage = () => {
   const payment_summary = [
@@ -23,7 +24,7 @@ const CheckoutPage = () => {
   const {
     verifyCouponResponse,
     initiatePayment, freePurchaseCourses, emiInstallment,
-    selectedPlan, totalAmountOfInstallment, getBatchDetailsById, course, verifyCoupon } = useContext(CoursesData);
+    selectedPlan, totalAmountOfInstallment, getBatchDetailsById, course, verifyCoupon, setVerifyCouponResponse } = useContext(CoursesData);
 
   const navigate = useNavigate()
 
@@ -81,7 +82,7 @@ const CheckoutPage = () => {
       initiatePayment(dataForGenerate);
     }
     else {
-      freePurchaseCourses(course?.id)
+      freePurchaseCourses(course?.data?.id)
       setTimeout(() => {
         navigate('/my-courses')
       }, 1500)
@@ -118,33 +119,45 @@ const CheckoutPage = () => {
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
 
+  console.log('Course=>', course?.data)
   return (
     <>
       <>
         <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
         <NavBar />
+        <Toaster />
 
         {/* <MyCourses from='after-login' /> */}
         <div>
           {" "}
           <SideBar />
           <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>   <div className="checkout_wrapper">
-            <p>
+            {/* <p>
               {" "}
               Home {">"} Course Details {">"} Checkout
+            </p> */}
+            <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
+              <span style={{ cursor: 'pointer' }} onClick={() => {
+                navigate('/learning')
+
+              }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
+                navigate(`/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}`)
+
+              }}>Course Details</span> {">"} <span style={{ cursor: 'pointer' }}
+              >Checkout </span>
             </p>
 
             <div className="checkout_container">
               <div className="checkout_left">
                 <div className="checkout_left_upper">
-                  <h1>Sainik Entrance Exam 2025 For Admission class 6th</h1>
-                  <p>1,999</p>
+                  <h1>{course?.data?.batchName}</h1>
+                  <p>₹ {course?.data?.discount}</p>
                 </div>
 
-                <div className="checkbox_container">
+                {/* <div className="checkbox_container">
                   <input type="checkbox" />
                   <p>Apply Coins 30 Coins.</p>
-                </div>
+                </div> */}
               </div>
               <div className="checkout_payment">
                 {payment_summary.map((item, index) => (
@@ -154,22 +167,66 @@ const CheckoutPage = () => {
                     <div className="checkout_payment_lower">
                       <div className="checkout_product_amount">
                         <p>Product Amount</p>
-                        <p>₹ {item.amount}</p>
+                        <p>₹ {course?.data?.discount}</p>
                       </div>
-                      <div className="checkout_product_discount">
+                      {verifyCouponResponse?.status && couponReset && (
+                        <div className="price_lower" style={{ display: 'flex', justifyContent: 'space-between', marginTop: '5px', marginBottom: '5px', fontSize: '12px', paddingLeft: '5px', paddingRight: '5px' }}>
+                          <p>
+                            EXTRA{" "}
+                            {verifyCouponResponse?.data?.couponType == "percentage"
+                              ? `${verifyCouponResponse?.data?.couponValue}%`
+                              : `₹${verifyCouponResponse?.data?.couponValue}`}{" "}
+                            OFF APPLIED
+                          </p>
+                          <p style={{ color: "green " }}>
+                            - ₹{" "}
+                            {verifyCouponResponse?.data?.couponType == "percentage"
+                              ? (course?.discount *
+                                verifyCouponResponse?.data?.couponValue) /
+                              100
+                              : verifyCouponResponse?.data?.couponValue}
+                          </p>
+                        </div>
+                      )}
+                      {/* <div className="checkout_product_discount">
                         <p>Discount</p>
-                        <p>-₹ {item.discount}</p>
-                      </div>
+                        <p>-₹ {course?.data?.amount}</p>
+                      </div> */}
                       <div className="checkout_coupon_input">
                         <CiShoppingTag />
-                        <input type="text" placeholder="Have Coupon Code?" onChange={handleCouponInput} />
-                        <p onClick={handleVerifyCouponCode}>Apply</p>
+                        <input type="text" value={couponCode} placeholder="Have Coupon Code?" onChange={handleCouponInput} />
+                        {(verifyCouponResponse ? verifyCouponResponse?.status : verifyCouponResponse || couponReset) && <p onClick={handleVerifyCouponCode}>Apply</p>}
+                        {(verifyCouponResponse ? verifyCouponResponse?.status : verifyCouponResponse || !couponReset) && < CancelIcon style={{ cursor: 'pointer' }} onClick={() => {
+                          setCouponReset(true);
+                          setVerifyCouponResponse('')
+                          setCouponCode('')
+                        }} />}
                       </div>
 
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="payable_amount">
                         <p>Payable Amount</p>
-                        <p>₹ {item.payable_amount}</p>
+                        <p>₹ {(verifyCouponResponse?.status
+                          ? verifyCouponResponse?.data?.couponType == "percentage"
+                            ? (
+                              course?.data?.discount -
+                              (course?.data?.discount *
+                                verifyCouponResponse?.data?.couponValue) /
+                              100
+                            ).toFixed(2)
+                            : course?.data?.discount - verifyCouponResponse?.data?.couponValue
+                          : course?.data?.discount) < 0
+                          ? 0
+                          : verifyCouponResponse?.status
+                            ? verifyCouponResponse?.data?.couponType == "percentage"
+                              ? (
+                                course?.data?.discount -
+                                (course?.data?.discount *
+                                  verifyCouponResponse?.data?.couponValue) /
+                                100
+                              ).toFixed(2)
+                              : course?.data?.discount - verifyCouponResponse?.data?.couponValue
+                            : course?.data?.discount}</p>
                       </div>
                       <button className="checkout_btn" onClick={() => makePayment()}>Proceed To Buy</button>
 
