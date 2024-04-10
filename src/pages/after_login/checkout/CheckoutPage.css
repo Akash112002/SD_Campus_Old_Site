@@ -97,4 +97,8 @@
 .checkout_btn {
   border: none;
   outline: none;
+  padding: 1rem;
+  background: var(--secondaryColor);
+  color: #fff;
+  border-radius: 6px;
 }
