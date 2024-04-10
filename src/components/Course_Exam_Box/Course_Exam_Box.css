@@ -171,7 +171,7 @@
 
 .share_modal {
   position: absolute;
-  height: 300px;
+  height: 220px;
   width: 500px;
   border: 1px solid lightgray;
   border-radius:20px;
@@ -182,6 +182,7 @@
   left: 30%;
   top: 10%;
   background-color: white;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   
 }
 
@@ -199,9 +200,10 @@
 
 .share_modal_cancel {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: 15px;
+  right: 15px;
   cursor: pointer;
+  font-size: 0.8rem;
 }
 
 .quality_courses {
