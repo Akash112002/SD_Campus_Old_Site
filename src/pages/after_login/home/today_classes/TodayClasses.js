@@ -1,7 +1,7 @@
 import React from "react";
 import "./TodayClasses.css";
 import { IoMdTime } from "react-icons/io";
-import notfoundimg from "../../../../assets/notfound.png";
+import notfoundimg from "../../../../assets/noclassicon.png";
 
 const TodayClasses = ({ todayClasses }) => {
   return (
@@ -34,9 +34,9 @@ const TodayClasses = ({ todayClasses }) => {
                   </p>
                 </div>
               </div>
-            )) : <div className="today_class_box" >
+            )) : <div className="today_class_box" style={{display:"flex", flexDirection:"column" , gap:"5px", background:"#fff"}}>
               <div>
-                <img src={notfoundimg} style={{ width: '100px', height: '50%' }} alt="img" />
+                <img src={notfoundimg} style={{ width: '80px', height: '50%' }} alt="img" />
               </div>
               <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
                 No Classes Scheduled for today

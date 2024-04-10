@@ -174,7 +174,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
 
-          <div style={{ marginTop: "1rem" }}>
+          <div>
             <CourseExamBox
               from="after-login"
               courses={courses?.data?.batches}

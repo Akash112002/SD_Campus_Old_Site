@@ -31,6 +31,7 @@
   place-items: center;
   justify-content: center;
   align-items: center;
+  margin-bottom: 3rem;
 }
 
 .today_class_box {
@@ -66,11 +67,17 @@
   font-size: 1.3rem;
 }
 
+.offering_courses_wrapper{
+  margin-top: 2rem;
+}
+
+
 .offering_courses_wrapper > div {
   display: flex;
   width: 100%;
   justify-content: space-between;
   align-items: center;
+ 
 }
 
 .offering_courses_wrapper > div > h1 {
