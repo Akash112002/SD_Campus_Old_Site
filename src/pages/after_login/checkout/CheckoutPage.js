@@ -102,7 +102,7 @@ const CheckoutPage = () => {
           <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>   <div className="checkout_wrapper">
             <p>
               {" "}
-              Home {">"} Course Details {">"} Checkout
+              <span style={{cursor:"pointer"}}>Home</span> {">"} <span style={{color:"var(--textGray)",cursor:"pointer"}}>Course Details</span>{">"} <span style={{color:"var(--secondaryColor)",cursor:"pointer"}}>Checkout</span>
             </p>
 
             <div className="checkout_container">
@@ -125,11 +125,11 @@ const CheckoutPage = () => {
                     <div className="checkout_payment_lower">
                       <div className="checkout_product_amount">
                         <p>Product Amount</p>
-                        <p>₹ {item.amount}</p>
+                        <p style={{color:"#000"}}>₹ {item.amount}</p>
                       </div>
                       <div className="checkout_product_discount">
                         <p>Discount</p>
-                        <p>-₹ {item.discount}</p>
+                        <p style={{color:"#1E7026"}}>-₹ {item.discount}</p>
                       </div>
                       <div className="checkout_coupon_input">
                         <CiShoppingTag />

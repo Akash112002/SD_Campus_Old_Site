@@ -17,16 +17,20 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+
 }
 
 .today_classes_container {
-
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
+  /* display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(370px, 1fr)); */
   gap: 1rem;
   padding: 15px;
+  display: flex;
+  flex-wrap: wrap;
   place-items: center;
+  justify-content: center;
+  align-items: center;
 }
 
 .today_class_box {
