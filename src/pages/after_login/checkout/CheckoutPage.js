@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import "./CheckoutPage.css";
 import { CiShoppingTag } from "react-icons/ci";
 import { useContext } from "react"
@@ -6,6 +6,7 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import toast, { Toaster } from "react-hot-toast";
 
 const CheckoutPage = () => {
   const payment_summary = [
@@ -22,7 +23,7 @@ const CheckoutPage = () => {
   const {
     verifyCouponResponse,
     initiatePayment, freePurchaseCourses, emiInstallment,
-    selectedPlan, totalAmountOfInstallment, getBatchDetailsById, course } = useContext(CoursesData);
+    selectedPlan, totalAmountOfInstallment, getBatchDetailsById, course, verifyCoupon } = useContext(CoursesData);
 
   const navigate = useNavigate()
 
@@ -87,6 +88,34 @@ const CheckoutPage = () => {
     }
 
   }
+
+
+  //coupon
+
+  const [couponReset, setCouponReset] = useState(true);
+  const handleVerifyCouponCode = () => {
+    console.log('Came', couponCode)
+    let helper = [];
+    setCouponReset(true);
+    const data = {
+      couponCode: couponCode,
+      // link: item?.link,
+      linkWith: course?.data?.id,
+      link: "batch",
+    };
+    if (couponCode !== "") {
+      console.log('here')
+      verifyCoupon(data);
+
+    } else {
+      toast.error("Enter Valid Coupon");
+    }
+  };
+  const [couponCode, setCouponCode] = useState("");
+  const handleCouponInput = (e) => {
+    setCouponCode(e.target.value);
+  };
+
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
 
   return (
@@ -133,8 +162,8 @@ const CheckoutPage = () => {
                       </div>
                       <div className="checkout_coupon_input">
                         <CiShoppingTag />
-                        <input type="text" placeholder="Have Coupon Code?" />
-                        <p>Apply</p>
+                        <input type="text" placeholder="Have Coupon Code?" onChange={handleCouponInput} />
+                        <p onClick={handleVerifyCouponCode}>Apply</p>
                       </div>
 
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
