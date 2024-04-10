@@ -92,7 +92,7 @@ const Home = ({ from, todayClasses }) => {
       <div className="after_login_home">
 
         <div className="after_login_banner">
-          <Banner banner={banner?.data} />
+          <Banner from='after-login' banner={banner?.data} />
         </div>
 
         {/* <div

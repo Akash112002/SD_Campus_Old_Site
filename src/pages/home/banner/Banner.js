@@ -5,8 +5,8 @@ import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
-
-const Banner = ({ banner }) => {
+import { useNavigate } from "react-router-dom";
+const Banner = ({ banner, from }) => {
   const settings = {
     infinite: true,
     autoplay: true,
@@ -17,6 +17,7 @@ const Banner = ({ banner }) => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
+  const navigate = useNavigate()
 
   // console.log('banner', banner)
   return (
@@ -27,7 +28,28 @@ const Banner = ({ banner }) => {
             return (
               <div className="banner" key={index}>
                 {item && (
-                  <a
+                  <p
+                    onClick={() => {
+                      if (from == 'after-login') {
+                        navigate(`/learning/${item.link === "batch"
+                          ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                          : item.link === "category"
+                            ? `${item.categoryDetails?.slug}`
+                            : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
+                          }`)
+                      } else {
+                        navigate(`/${item.link === "batch"
+                          ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                          : item.link === "category"
+                            ? `${item.categoryDetails?.slug}`
+                            : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
+                          }`)
+                      }
+                    }}
                     href={
                       item.link === "batch"
                         ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
@@ -40,7 +62,7 @@ const Banner = ({ banner }) => {
                     target={item.link === "link" ? "_blank" : "_self"}
                   >
                     <img src={item.url} alt={item.title} />
-                  </a>
+                  </p>
                 )}
               </div>
 
