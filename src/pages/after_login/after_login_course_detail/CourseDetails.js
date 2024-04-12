@@ -114,7 +114,7 @@ const CourseDetails = ({ from, list }) => {
           </div>
 
           <div className="course_details_info" id='info-course-details'>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>Info</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>Batch Info</h2>
             <p className="info_description"><div
               dangerouslySetInnerHTML={{ __html: course?.data?.description }}
             />
@@ -124,7 +124,7 @@ const CourseDetails = ({ from, list }) => {
                 <div className="info_icon_container"> <IoMdCalendar className="course_info_icon" /></div>
 
                 <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Batch Start on</p>
+                  <p style={{ color: "var(--textGray)" }}>Start on</p>
                   <p>{course?.data?.startingDate}</p>
                 </p>
               </div>
@@ -133,14 +133,14 @@ const CourseDetails = ({ from, list }) => {
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Duration</p>
-                  <p>{course?.data?.duration ? course?.data?.duration : 8} days</p>
+                  <p>{course?.data?.validity} Months</p>
                 </p>
               </div>
               <div className="recorded_classes">
                 <div className="info_icon_container"> <MdOutlineSubscriptions className="course_info_icon" /></div>
 
                 <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Recorded Classes</p>
+                  <p style={{ color: "var(--textGray)" }}>Lectures</p>
                   <p>80</p>
                 </p>
               </div>
@@ -148,8 +148,8 @@ const CourseDetails = ({ from, list }) => {
                 <div className="info_icon_container"> <MdOutlineDownloadForOffline className="course_info_icon" /></div>
 
                 <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Download</p>
-                  <p>Schedule</p>
+                  <p style={{ color: "var(--textGray)" }}>Planner</p>
+                  <p>Download</p>
                 </p>
               </div>
 
@@ -178,7 +178,7 @@ const CourseDetails = ({ from, list }) => {
           </div>
 
           <div className="course_details_study" id='study-course-details'>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Study</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Study Materials</h2>
 
             <div className="study_container">
               <div className="study_box">
@@ -187,11 +187,7 @@ const CourseDetails = ({ from, list }) => {
               </div>
               <div className="study_box">
                 <MdOutlineRule className="study_box_icon" />
-                <p>Tests & Quiz</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineCampaign className="study_box_icon" />
-                <p>Tests & Quiz</p>
+                <p>Tests</p>
               </div>
               <div className="study_box">
                 <MdOutlineNoteAlt className="study_box_icon" />
@@ -201,11 +197,15 @@ const CourseDetails = ({ from, list }) => {
                 <FaRegNoteSticky className="study_box_icon" />
                 <p>DPP’s</p>
               </div>
+              <div className="study_box">
+                <MdOutlineCampaign className="study_box_icon" />
+                <p>Announcements</p>
+              </div>
             </div>
           </div>
 
           <div id='educators-course-details' className="course_details_educators" style={{ background: 'white' }}>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Educators</h2>
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Top Educators</h2>
 
 
             {/* <div className="explore_heading_arrow_box">

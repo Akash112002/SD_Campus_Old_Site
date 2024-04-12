@@ -68,12 +68,30 @@ const Home = ({ from, todayClasses }) => {
         "https://www.youtube.com/channel/UCXi36lfrMGc3oH-OFC_1EtA?sub_confirmation=1",
     },
     {
-      img: "https://yt3.googleusercontent.com/em43c-kGltQpG6yTkAVsSX1LPry_Hd1bPA9_SqtVS61IUMUjhkmRObLzOERIVAOw5gp4yxhiEMQ=s176-c-k-c0x00ffffff-no-rj",
-      title: "SD Defence",
+      img: "https://yt3.googleusercontent.com/fRyVlJbo2Hf5SS1qcMQxjyW6ur0j8JCnJuyE7F27OJdTC_EUMmE9a36iPeUnvTWxggAZK9e8sA=s176-c-k-c0x00ffffff-no-rj-mo",
+      title: "SD Store",
       subs: "5K+ Subscribers",
       subLink:
         "https://www.youtube.com/channel/UCJV4EWNn-3pY2j64E_t2ezA?sub_confirmation=1",
     },
+    {
+      img: "https://yt3.googleusercontent.com/XCpTneh6aOlmNgGnQ8yE6Vm5Jecw6Wxpk4MSr1qjCRfjBwmH3r-Usy1wLSwQpV2fzU86tNamIA=s176-c-k-c0x00ffffff-no-rj-mo",
+      title: "SD Sainik School",
+      subs: "",
+      subLink: ""
+    },
+    {
+      img: "https://yt3.googleusercontent.com/kVMPgnqJwGSs3-uHg7-vYaBY6DzjX_kHAs49kDY8sfistL49vizgOzX2MC0UiWlz4ylRRR_jgAw=s176-c-k-c0x00ffffff-no-rj-mo",
+      title: "SD JNV School",
+      subs: "",
+      subLink: ""
+    },
+    {
+      img: "https://yt3.googleusercontent.com/tte7JH5Z1klaALh-mH1I1phMIUqDBoVMW6DIaZDaG1uaqkAd8at0wni3FtZXgCeBd7mDc8V_PZY=s176-c-k-c0x00ffffff-no-rj-mo",
+      title: "SD Study Abroad",
+      subs: "",
+      subLink: ""
+    }
   ];
   const title =
     "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";

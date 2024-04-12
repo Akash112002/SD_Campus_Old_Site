@@ -20,21 +20,21 @@ const TodayClasses = ({ todayClasses }) => {
               }}>
                 <div>
                   <img
-                    src={item.banner}
+                    src={item?.banner}
                     style={{ width: "150px", height: "100%" }}
                     alt="img"
                   />
                 </div>
                 <div className="class_descrip">
-                  <h2>{item.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
+                  <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
                   <p>
                     <IoMdTime className="class_timimg_icon" />
-                    {item.starting_date?.split(" ")[1]} to{" "}
+                    {item?.starting_date?.split(" ")[1]} to{" "}
                     {item?.ending_date?.split(" ")[1]}
                   </p>
                 </div>
               </div>
-            )) : <div className="today_class_box" style={{display:"flex", flexDirection:"column" , gap:"5px", background:"#fff"}}>
+            )) : <div className="today_class_box" style={{ display: "flex", flexDirection: "column", gap: "5px", background: "#fff" }}>
               <div>
                 <img src={notfoundimg} style={{ width: '80px', height: '50%' }} alt="img" />
               </div>

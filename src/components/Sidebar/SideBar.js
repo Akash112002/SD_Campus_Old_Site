@@ -3,6 +3,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import "./Sidebar.css";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import { GoHome } from "react-icons/go";
+import { GoLinkExternal } from "react-icons/go"
 import { MdOutlineAutoStories } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
 import { MdRule } from "react-icons/md";
@@ -49,7 +50,7 @@ const SideBar = () => {
             >
               <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
                 {" "}
-                <GoHome className="drawer_icon" /> Learning
+                <GoHome className="drawer_icon" /> Home
               </Link>
             </li>
             <li
@@ -72,7 +73,7 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
-                Test Series
+                Test Series <GoLinkExternal className="drawer_icon" />
               </Link>
             </li>
             <li
@@ -85,7 +86,7 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <MdRule className="drawer_icon" />
-                Exams
+                Exams <GoLinkExternal className="drawer_icon" />
               </Link>
             </li>
             <li
@@ -96,7 +97,7 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
-                Store
+                Store <GoLinkExternal className="drawer_icon" />
               </Link>
             </li>
             <li
