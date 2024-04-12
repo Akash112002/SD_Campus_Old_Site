@@ -24,7 +24,7 @@ const VideoBox = ({ yt_title, view }) => {
 
         <div className="top_educators_yt_container">
           {youtube?.data?.map((item, index) => (
-            <div className="yt_box" style={{ width: '280px' }} key={index}>
+            <div className="yt_box"  key={index}>
               {/* <img src={ytposter} alt="ytPoster" /> */}
               <div className="frame_cont_category_page">
                 <ReactPlayer

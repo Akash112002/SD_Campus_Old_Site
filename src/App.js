@@ -242,7 +242,10 @@ const App = () => {
           />
 
           <Route path="/course_details" element={<CourseDetails />} />
-          <Route path="/learning/:categorySlug/:batchSlug/checkout" element={<CheckoutPage />} />
+          <Route
+            path="/learning/:categorySlug/:batchSlug/checkout"
+            element={<CheckoutPage />}
+          />
         </Routes>
 
         <Whatsapp />
