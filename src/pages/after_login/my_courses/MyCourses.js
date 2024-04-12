@@ -27,10 +27,8 @@ const MyCourses = ({ from }) => {
     getMyCourses,
     recommendedCourses,
     getRecommendedCourses,
-
   } = useContext(CoursesData);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
-
 
   // console.log('recommended COurses', recommendedCourses)
 
@@ -45,19 +43,21 @@ const MyCourses = ({ from }) => {
       navigate("/login");
     }
   }, []);
-  console.log('Bnaner', banner)
+  console.log("Bnaner", banner);
 
   const navigate = useNavigate();
 
   return (
     <>
-      {from !== 'after-login' && <Navbar />}
+      {from !== "after-login" && <Navbar />}
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
-        {from !== 'after-login' && < section className="hero_section">
-          {from == 'after-login' && <SideBar />}
-          <Banner banner={banner?.data} />
-        </section>}
+        {from !== "after-login" && (
+          <section className="hero_section">
+            {from == "after-login" && <SideBar />}
+            <Banner banner={banner?.data} />
+          </section>
+        )}
         <Wrapper>
           <div className="mycourses">
             <div
@@ -65,70 +65,75 @@ const MyCourses = ({ from }) => {
               style={{ padding: "10px" }}
             >
               {" "}
-              {from == 'after-login' && < AfterLoginTabs from={from} />}
+              {from == "after-login" && <AfterLoginTabs from={from} />}
             </div>
-            {from !== 'after-login' && <div className="mycourse_container">
-              {myCourses?.length > 0 ? (
-                myCourses?.map((item, index) => (
-                  <div className="mycourses_box">
-                    <img src={item?.banner} alt="cover" />
-                    <div className="mycourse_description">
-                      <h2>{item?.batchName}</h2>
-                      <p>
-                        <span
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            gap: "5px",
-                            marginTop: "10px",
-                          }}
-                        >
-                          <IoCalendarOutline />
+            {from !== "after-login" && (
+              <div className="mycourse_container">
+                {myCourses?.length > 0 ? (
+                  myCourses?.map((item, index) => (
+                    <div className="mycourses_box" key={index}>
+                      <img src={item?.banner} alt="cover" />
+                      <div className="mycourse_description">
+                        <h2>
+                          {item.batchName?.slice(0, 10)}
+                          {item.batchName?.length > 10 ? ".." : ""}
+                        </h2>
 
-                          <span>
-                            Start on{" "}
-                            <span style={{ fontWeight: "600", color: "#000" }}>
+                        <p>
+                          <span
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "5px",
+                              marginTop: "10px",
+                            }}
+                          >
+                            <IoCalendarOutline />
 
-                            </span>{" "}
-                            | End on{" "}
-                            <span style={{ fontWeight: "600", color: "#000" }}>
-                              {item?.endingDate}
+                            <span>
+                              Start on{" "}
+                              <span
+                                style={{ fontWeight: "600", color: "#000" }}
+                              ></span>{" "}
+                              | End on{" "}
+                              <span
+                                style={{ fontWeight: "600", color: "#000" }}
+                              >
+                                {item?.endingDate}
+                              </span>
                             </span>
-                          </span>
-                        </span>{" "}
-                      </p>
+                          </span>{" "}
+                        </p>
+                      </div>
+                      <div
+                        onClick={() => {
+                          if (from == "after-login") {
+                            navigate(`/learning/my-courses/${item?.slug}`, {
+                              state: {
+                                id: item?.batchId,
+                                slug: item?.slug,
+                              },
+                            });
+                          } else {
+                            navigate(`/my-courses/${item?.slug}`, {
+                              state: {
+                                id: item?.batchId,
+                                slug: item?.slug,
+                              },
+                            });
+                          }
+                        }}
+                      >
+                        <button>Let's Study</button>
+                      </div>
                     </div>
-                    <div
-                      onClick={() => {
-                        if (from == 'after-login') {
-                          navigate(`/learning/my-courses/${item?.slug}`, {
-                            state: {
-                              id: item?.batchId,
-                              slug: item?.slug,
-                            },
-                          })
-                        }
-                        else {
-                          navigate(`/my-courses/${item?.slug}`, {
-                            state: {
-                              id: item?.batchId,
-                              slug: item?.slug,
-                            },
-                          })
-                        }
-                      }
-                      }
-                    >
-                      <button>Let's Study</button>
-                    </div>
-                  </div>
-                ))
-              ) : (
-                <NotFound title={"Course"} />
-              )}
-            </div>}
+                  ))
+                ) : (
+                  <NotFound title={"Course"} />
+                )}
+              </div>
+            )}
           </div>
-
 
           {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
@@ -146,7 +151,7 @@ const MyCourses = ({ from }) => {
             <VideoBox yt_title="Free Learning" view="View All" />
           </div>
         </Wrapper>
-      </div >
+      </div>
     </>
   );
 };
