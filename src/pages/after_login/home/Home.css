@@ -3,7 +3,7 @@
   background: #f2ecff;
 }
 
-.today_classes > h1 {
+.today_classes>h1 {
   font-weight: 600;
   font-size: 1.5rem;
   padding: 15px;
@@ -49,12 +49,12 @@
   cursor: pointer;
 }
 
-.class_descrip > h2 {
+.class_descrip>h2 {
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.class_descrip > p {
+.class_descrip>p {
   font-size: 0.8rem;
   color: var(--textGray);
   display: flex;
@@ -67,24 +67,24 @@
   font-size: 1.3rem;
 }
 
-.offering_courses_wrapper{
+.offering_courses_wrapper {
   margin-top: 2rem;
 }
 
 
-.offering_courses_wrapper > div {
+.offering_courses_wrapper>div {
   display: flex;
   width: 100%;
   justify-content: space-between;
   align-items: center;
- 
+
 }
 
-.offering_courses_wrapper > div > h1 {
+.offering_courses_wrapper>div>h1 {
   font-size: 1.5rem;
 }
 
-.offering_courses_wrapper > div > p {
+.offering_courses_wrapper>div>p {
   color: var(--secondaryColor);
   font-weight: 500;
   cursor: pointer;
@@ -171,7 +171,7 @@
   cursor: pointer;
 }
 
-.after_login_channel_box > img {
+.after_login_channel_box>img {
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
@@ -180,7 +180,7 @@
   width: 5rem;
 }
 
-.after_login_channel_box > h2 {
+.after_login_channel_box>h2 {
   font-size: 1.2rem;
 }
 
@@ -220,7 +220,7 @@
   gap: 1rem;
 }
 
-.need_help_left_side > p {
+.need_help_left_side>p {
   font-weight: 500;
   font-size: 1.1rem;
 }
@@ -262,20 +262,21 @@
   -o-border-radius: 10px;
 }
 
-.join_us > h2 {
+.join_us>h2 {
   padding: 15px;
 }
 
 .social_media {
   padding: 1rem;
   display: flex;
-  justify-content: space-around;
-  gap: 10px;
+  /* justify-content: space-around; */
+  gap: 2rem;
   align-items: center;
 }
 
-.social_media > img {
+.social_media>img {
   cursor: pointer;
+  width: 3rem;
 }
 
 .help_icon {

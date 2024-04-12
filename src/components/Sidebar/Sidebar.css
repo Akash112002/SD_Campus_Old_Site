@@ -36,6 +36,14 @@
 .sidebar3>ul>li {
   padding: 5px 20px;
   color: black;
+ 
+}
+
+.sidebar3 > .sidebar-icons > li{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px ;
 }
 
 .sidebar3>ul>li>a {

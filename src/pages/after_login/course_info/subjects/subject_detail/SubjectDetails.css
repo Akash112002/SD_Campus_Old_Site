@@ -1,5 +1,5 @@
 .sub_detail_wrapper {
-  margin-top: 1.5rem;
+  padding: 1.5rem 0rem;
 }
 
 .sub_detail_upper {
@@ -15,8 +15,18 @@
   -o-border-radius: 5px;
 }
 
+.sub_detail_container{
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+
+}
+
 .sub_detail_upper > h1 {
   font-weight: 600;
+}
+
+.tab_header > h1{
+  margin-bottom: 15px;
 }
 
 .lower_videos {

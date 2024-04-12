@@ -3,7 +3,7 @@ import "./UpcomingClasses.css";
 import { IoMdTime } from "react-icons/io";
 import { CiCalendarDate } from "react-icons/ci";
 import { CoursesData } from "../../../../context/courses/Courses";
-import notfoundimg from "../../../../assets/notfound.png";
+import notfoundimg from "../../../../assets/noclassicon.png";
 
 
 const UpcomingClasses = ({ upcomingClasses }) => {
@@ -34,14 +34,14 @@ const UpcomingClasses = ({ upcomingClasses }) => {
                   </p>
                 </div>
               </div>
-            )) : <div className="today_class_box" >
-              <div>
-                <img src={notfoundimg} style={{ width: '100px', height: '50%' }} alt="img" />
-              </div>
-              <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
-                No Upcoming classes
-              </div>
-            </div>}
+            )) : <div className="today_class_box" style={{display:"flex", flexDirection:"column" , gap:"5px", background:"#fff"}}>
+            <div>
+              <img src={notfoundimg} style={{ width: '80px', height: '50%' }} alt="img" />
+            </div>
+            <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
+              No Upcoming Classes
+            </div>
+          </div>}
           </div>
         </div>
       </div>
