@@ -57,7 +57,7 @@ const Banner = ({ banner, from }) => {
                           ? `${item.categoryDetails?.slug}`
                           : item.link === "link"
                             ? `${item.linkWith}`
-                            : "#"
+                            : ""
                     }
                     target={item.link === "link" ? "_blank" : "_self"}
                   >
