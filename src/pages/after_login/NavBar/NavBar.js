@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./NavBar.css";
-import logo from "../../../assets/logo.png";
+import logo from "../../../assets/logo_store.png";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
 import DropdownOption from ".././../../components/Dropdown_option/DropdownOption";
@@ -135,7 +135,7 @@ const NavBar = ({ from }) => {
             <img src={hamburgerMenu} alt="hamburgermenu" />
           </div>
           <div className="logo">
-            <NavLink className="title" to="/">
+            <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
             </NavLink>
           </div>

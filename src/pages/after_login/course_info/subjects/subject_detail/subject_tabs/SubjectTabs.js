@@ -57,7 +57,7 @@ export default function SubjectTabs({ subjectData, from }) {
   return (
     <>
       <div>
-        <Box sx={{ bgcolor: "#f5e6fe", width: "100%" }}>
+        <Box sx={{  width: "100%" }}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
               value={value}
