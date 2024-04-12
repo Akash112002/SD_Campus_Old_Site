@@ -113,6 +113,7 @@
   cursor: pointer;
   position: relative;
   width: 300px;
+  background: #fff;
 }
 
 .yt_box > img {
