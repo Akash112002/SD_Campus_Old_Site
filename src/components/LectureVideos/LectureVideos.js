@@ -51,7 +51,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     // currentDate = currentDate.getDate()
   }
 
-  console.log(from == 'after-login')
+  // console.log(from == 'after-login')
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">

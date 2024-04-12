@@ -11,7 +11,7 @@ import { Category, Instagram } from "@mui/icons-material";
 import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 
-const MyPurchase = () => {
+const MyPurchase = ({ from }) => {
   const { myPurchaseData, myPurchase, reInitiatePayment, emiInitiatePayment } = useContext(CoursesData);
 
   const emi_data = [
@@ -124,17 +124,27 @@ const MyPurchase = () => {
   // console.log("TT", myPurchaseData)
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <div className="mypurchase_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500" }}>
-            <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
+            <span style={{ cursor: "pointer" }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning') }
+              else {
+                navigate('/')
+              }
+            }}>
               Home
             </span>{" "}
             {">"}{" "}
             <span
               style={{ cursor: "pointer" }}
-              onClick={() => navigate("/my-profile")}
+              onClick={() => {
+                if (from == 'after-login') { navigate('/learning/my-profile') }
+                else {
+                  navigate('/my-profile')
+                }
+              }}
             >
               My Profile
             </span>{" "}
@@ -346,7 +356,7 @@ const MyPurchase = () => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

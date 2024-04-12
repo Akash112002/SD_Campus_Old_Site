@@ -258,7 +258,7 @@ const CourseDetails = ({ from, list }) => {
           </div>
 
           <div className="course_details_faq" id='faq-course-details'>
-            <Faq />
+            <Faq data={course?.data?.faqs} staticData={false} />
           </div>
         </div>
 
@@ -306,7 +306,9 @@ const CourseDetails = ({ from, list }) => {
                   </span>
                 </p>}
 
-                <p className="course_discount"></p>
+                {course?.data?.paid && <p className="course_discount">
+                  {((course?.data?.amount - course?.data?.discount) / course?.data?.amount) * 100}% Off
+                </p>}
               </p>
             </div>
             <div className="courses_buy_button">

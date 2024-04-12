@@ -36,7 +36,7 @@ const style = {
   borderRadius: '20px',
   p: 4,
 };
-const MyProfile = () => {
+const MyProfile = ({ from }) => {
   const { myProfile, myProfileData } = useContext(CoursesData)
   const [open, setOpen] = useState(false)
   const handleOpen = () => { setOpen(true) }
@@ -70,7 +70,7 @@ const MyProfile = () => {
 
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <Toaster />
       <Modal
         open={open}
@@ -90,7 +90,13 @@ const MyProfile = () => {
       <div className="my_profile_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>{">"} <span className="primary_color">My Profile</span>
+            <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning') }
+              else {
+                navigate('/')
+              }
+            }
+            }>Home</span>{">"} <span className="primary_color">My Profile</span>
           </p>
           <div className="my_profile_container">
             <div className="profile_upper">
@@ -134,7 +140,12 @@ const MyProfile = () => {
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
-              <div className="lower_profile_box" onClick={() => navigate('/my-courses')}>
+              <div className="lower_profile_box" onClick={() => {
+                if (from == 'after-login') { navigate("/learning/course-details/1") }
+                else {
+                  navigate("/my-courses")
+                }
+              }}>
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "1rem" }}
                 >
@@ -151,7 +162,12 @@ const MyProfile = () => {
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
-              <div className="lower_profile_box" onClick={() => navigate('/my-purchase')}>
+              <div className="lower_profile_box" onClick={() => {
+                if (from == 'after-login') { navigate("/learning/my-purchase") }
+                else {
+                  navigate("/my-purchase")
+                }
+              }}>
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "1rem" }}
                 >
@@ -186,7 +202,7 @@ const MyProfile = () => {
         </Wrapper>
       </div>
 
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

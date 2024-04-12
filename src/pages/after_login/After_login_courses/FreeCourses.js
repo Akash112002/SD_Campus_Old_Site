@@ -22,7 +22,7 @@ const FreeCourses = ({ from }) => {
 
   console.log('MyCOurses', myCourses)
   let freeMycourses = myCourses?.filter(item => !item?.isPaid)
-  // console.log('Helper=>', freeMycourses)
+  console.log('Helper=>', freeMycourses)
   return (
     <>
       <div>

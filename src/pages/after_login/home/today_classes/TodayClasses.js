@@ -2,8 +2,41 @@ import React from "react";
 import "./TodayClasses.css";
 import { IoMdTime } from "react-icons/io";
 import notfoundimg from "../../../../assets/noclassicon.png";
+import toast from "react-hot-toast";
+import { useNavigate } from 'react-router-dom';
+import CryptoJS from "crypto-js";
+
+let dayjs = require("dayjs");
+var isBetween = require('dayjs/plugin/isBetween')
+dayjs.extend(isBetween)
+
 
 const TodayClasses = ({ todayClasses }) => {
+
+
+  //today class redirect
+  const navigate = useNavigate()
+  const handleTodayClass = (item) => {
+    const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
+
+    if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
+      console.log('Class check', 'coming')
+      if (item?.lecture_type == 'TWOWAY') {
+        window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+      }
+      if (item?.lecture_type == 'YT') {
+        let secretKey = "SDCAMPUS"
+        let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+        const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+        navigate(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
+      }
+
+    } else if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBefore(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'))) {
+      toast.error(`Lecture is scheduled for ${item?.starting_date}`)
+    } else {
+      toast.error('Time exceeded..')
+    }
+  }
   return (
     <>
       <div className="today_classes_wrapper">
@@ -14,9 +47,8 @@ const TodayClasses = ({ todayClasses }) => {
           <div className="today_classes_container">
             {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
               <div className="today_class_box" key={index} onClick={() => {
-                if (item?.lectureType == 'TWOWAY') {
-                  window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
-                }
+                handleTodayClass(item)
+
               }}>
                 <div>
                   <img

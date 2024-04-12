@@ -28,6 +28,8 @@ const NavBar = ({ from }) => {
     stickyNav,
   } = useContext(CoursesData);
 
+  console.log('From=>', from)
+
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -253,7 +255,12 @@ const NavBar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-profile")}
+                    onClick={() => {
+                      if (from == 'after-login') { navigate("/learning/my-profile") }
+                      else {
+                        navigate("/my-profile")
+                      }
+                    }}
                   >
                     My Profile
                   </Typography>
@@ -263,7 +270,12 @@ const NavBar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-courses")}
+                    onClick={() => {
+                      if (from == 'after-login') { navigate("/learning/course-details/1") }
+                      else {
+                        navigate("/my-courses")
+                      }
+                    }}
                   >
                     My Courses
                   </Typography>

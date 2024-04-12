@@ -128,7 +128,8 @@ export const CoursesDataContext = ({ children }) => {
           // setLoading(false);
         }
         else {
-          navigate("/404");
+          // toast.error('No Classes')
+          // navigate("/404");
         }
       })
       .catch((e) => console.log(e));

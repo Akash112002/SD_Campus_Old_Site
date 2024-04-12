@@ -79,6 +79,8 @@ import { jwtDecode } from "jwt-decode";
 import ViewMore from "./pages/after_login/home/category_view_more/ViewMore";
 import LiveLectureAfterLogin from "./pages/after_login/pages/LiveLectureAfterLogin/LiveLectureAfterLogin";
 import CheckoutPage from "./pages/after_login/checkout/CheckoutPage";
+import MyProfileAfterLogin from "./pages/after_login/pages/MyProfileAfterLogin/MyProfileAfterLogin";
+import MyPurchaseAfterLogin from "./pages/after_login/pages/MyPurchaseAfterLogin/MyPurchaseAfterLogin";
 // import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
@@ -242,6 +244,8 @@ const App = () => {
           />
 
           <Route path="/course_details" element={<CourseDetails />} />
+          <Route path="/learning/my-profile" element={<MyProfileAfterLogin />} />
+          <Route path="/learning/my-purchase" element={<MyPurchaseAfterLogin />} />
           <Route path="/learning/:categorySlug/:batchSlug/checkout" element={<CheckoutPage />} />
         </Routes>
 
