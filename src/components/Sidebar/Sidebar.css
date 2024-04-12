@@ -34,9 +34,11 @@
 }
 
 .sidebar3>ul>li {
-  padding: 5px 20px;
+  padding: 6px 25px;
   color: black;
- 
+display: flex;
+align-items: center;
+  transition: all 0.5s ease-in-out;
 }
 
 .sidebar3 > .sidebar-icons > li{
@@ -56,7 +58,27 @@
   gap: 1.3rem;
 }
 
+.sidebar3>ul>li>a>span {
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .after-login-mid {
   height: 100%;
   margin-left: 100px;
+}
+
+.fade-in-text {
+  opacity: 0;                  
+  transition: opacity 1s ease; 
+}
+
+.fade-in-text.show {
+  opacity: 1;                 
+}
+
+.drawer_icon {
+  font-size: 1.4rem;
 }

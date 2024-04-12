@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
 import "./Sidebar.css";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
@@ -24,12 +24,18 @@ import Tooltip from '@mui/material/Tooltip';
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const { index } = useParams();
   const toggleSidebar = () => {
     setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
   };
+
+  useEffect(() => {
+  
+    setIsVisible(true);
+  }, []);
 
 
   const navigate = useNavigate();
@@ -53,7 +59,7 @@ const SideBar = () => {
             >
               <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
                 {" "}
-                <GoHome className="drawer_icon" /> <Tooltip title="Learning" placement="right-end">Learning</Tooltip>
+                <GoHome className="drawer_icon" /> <Tooltip title="Home" placement="right-end">Home</Tooltip>
               </Link>
             </li>
             <li
@@ -76,9 +82,14 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
+<<<<<<< HEAD
                 <Tooltip title="Add" placement="right-end">Test Series</Tooltip>
 
                 <OpenInNewIcon />
+=======
+                <Tooltip title="Test Series" placement="right-end">Test Series <GoLinkExternal/></Tooltip>
+                
+>>>>>>> 67c44f6134ebaf5c6788ea4b864a8a2c81454477
               </Link>
 
             </li>
@@ -92,8 +103,12 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <MdRule className="drawer_icon" />
+<<<<<<< HEAD
                 <Tooltip title="Exams" placement="right-end">Exams</Tooltip>
                 <OpenInNewIcon />
+=======
+                <Tooltip title="Exams" placement="right-end">Exams <GoLinkExternal/></Tooltip> 
+>>>>>>> 67c44f6134ebaf5c6788ea4b864a8a2c81454477
               </Link>
             </li>
             <li
@@ -104,8 +119,12 @@ const SideBar = () => {
               <Link >
                 {" "}
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
+<<<<<<< HEAD
                 <Tooltip title="Store" placement="right-end">Store</Tooltip>
                 <OpenInNewIcon />
+=======
+                <Tooltip title="Store" placement="right-end">Store <GoLinkExternal/></Tooltip>
+>>>>>>> 67c44f6134ebaf5c6788ea4b864a8a2c81454477
               </Link>
             </li>
             <li
@@ -193,7 +212,11 @@ const SideBar = () => {
                 navigate("/learning/adhayan/0");
               }}
             >
+<<<<<<< HEAD
               <Tooltip title="Learning" placement="right-end">  <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
+=======
+               <Tooltip title="Home" placement="right-end">  <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
+>>>>>>> 67c44f6134ebaf5c6788ea4b864a8a2c81454477
                 {" "}
                 <GoHome className="drawer_icon" />
 

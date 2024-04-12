@@ -1,4 +1,4 @@
-.after_login_banner > img {
+/* .after_login_banner > img {
   width: 100%;
 }
 .after_login_banner {
@@ -23,9 +23,7 @@
   background: #fff !important;
 }
 
-.drawer_icon {
-  font-size: 1.2rem;
-}
+
 
 .css-14wfnfu {
   width: 70% !important;
@@ -43,7 +41,5 @@
     display: none;
   }
 
-  /* .afterlogin_rightside {
-    margin-left: 1rem !important;
-  } */
-}
+  
+} */

@@ -112,7 +112,8 @@
   -o-border-radius: 10px;
   cursor: pointer;
   position: relative;
-  /* width: 280px; */
+  width: 300px;
+  background: #fff;
 }
 
 .yt_box > img {

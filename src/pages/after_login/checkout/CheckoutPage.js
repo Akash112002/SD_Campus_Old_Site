@@ -131,7 +131,7 @@ const CheckoutPage = () => {
         <div>
           {" "}
           <SideBar />
-          <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>   <div className="checkout_wrapper">
+          <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>   <div className="checkout_wrapper2">
             {/* <p>
               {" "}
               Home {">"} Course Details {">"} Checkout
