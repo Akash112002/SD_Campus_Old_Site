@@ -50,7 +50,7 @@ const SubjectDetails = ({ from }) => {
         </Wrapper>
       </div >
 
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

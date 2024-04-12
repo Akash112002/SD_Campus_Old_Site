@@ -17,6 +17,7 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,6 +74,7 @@ const SideBar = () => {
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
                 Test Series
+                <OpenInNewIcon />
               </Link>
             </li>
             <li
@@ -86,6 +88,7 @@ const SideBar = () => {
                 {" "}
                 <MdRule className="drawer_icon" />
                 Exams
+                <OpenInNewIcon />
               </Link>
             </li>
             <li
@@ -93,10 +96,11 @@ const SideBar = () => {
                 window.open("https://store.sdcampus.com/");
               }}
             >
-              <Link>
+              <Link >
                 {" "}
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
                 Store
+                <OpenInNewIcon />
               </Link>
             </li>
             <li
@@ -104,7 +108,7 @@ const SideBar = () => {
                 navigate("/learning/library/5");
               }}
             >
-              <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
+              <Link style={{ color: index == 5 ? "#b042f5" : "#000" }} >
                 {" "}
                 <RiFileUserLine className="drawer_icon" />
                 Library
@@ -302,7 +306,7 @@ const SideBar = () => {
             </li>
           </ul>
         )}
-      </div>
+      </div >
     </>
   );
 };

@@ -51,7 +51,7 @@ const CourseInfo = ({ from }) => {
           </div>
         </div>
       </Wrapper>
-      <Footer />
+      {from !== "after-login" && <Footer />}
     </>
   );
 };
