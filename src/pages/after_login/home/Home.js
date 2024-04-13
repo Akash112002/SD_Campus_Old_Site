@@ -202,9 +202,7 @@ const Home = ({ from, todayClasses }) => {
 
         <div className="shishak_refer_earn">
           <div
-            className="shishak_refer_earn_container"
-            style={{ borderRadius: "10px" }}
-          >
+            className="shishak_refer_earn_container" >
             <div
               className="shishak_refer_earn_upper"
               style={{ background: "#fff" }}
@@ -219,10 +217,7 @@ const Home = ({ from, todayClasses }) => {
                 </div>
                 <h2>Learn Together. Earn Together</h2>
                 <p>
-                  Invite your Friends to join Sd Campus. You get upto 20% of the
-                  purchase amount as Paytm cashback on your friend’s purchase.
-                  Your friends get upto 10% discount on their purchase with your
-                  code
+                  Share app to your friends to learn and crack the exam For every successful referral win up to 21 INR & your friend will get 51 INR.
                 </p>
               </div>
               <div className="shishak_upper_right">

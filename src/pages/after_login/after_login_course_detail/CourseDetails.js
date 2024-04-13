@@ -69,7 +69,6 @@ const CourseDetails = ({ from, list }) => {
   };
 
 
-
   return (
     <>
       <div className="after_login_course_details_wrapper">
@@ -258,7 +257,7 @@ const CourseDetails = ({ from, list }) => {
           </div>
 
           <div className="course_details_faq" id='faq-course-details'>
-            <Faq />
+            <Faq data={course?.data?.faqs} />
           </div>
         </div>
 
