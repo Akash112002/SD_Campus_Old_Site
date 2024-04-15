@@ -31,14 +31,14 @@ const ExploreProgram = () => {
       <div className="explore_program">
         <h1>
           Explore By{" "}
-          <span style={{ color: "var(--secondaryColor)" }}>Program’s</span>
+          <span style={{ color: "rgba(228, 110, 48, 1)" }}>Program’s</span>
         </h1>
         <div className="explore_program_container">
           <div className="explore_program_left">
             <div className="explore_left_box">
               <div className="explore_heading">
                 <h1>1 Year Program</h1>
-                <h2>—— 2025 ——</h2>
+                <h2>⎯ 2025 ⎯</h2>
               </div>
               <div className="explore_features_container">
                 {program1.map((item, index) => (
@@ -56,7 +56,7 @@ const ExploreProgram = () => {
             <div className="explore_right_box">
               <div className="explore_heading">
                 <h1>2 Year Program</h1>
-                <h2>—— 2025 ——</h2>
+                <h2>⎯ 2025 ⎯</h2>
               </div>
               <div className="explore_features_container">
                 {program2.map((item, index) => (

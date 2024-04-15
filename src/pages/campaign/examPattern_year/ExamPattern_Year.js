@@ -26,22 +26,22 @@ const ExamPattern_Year = () => {
             <div>
               <MdDone />
               <p>
-                <span style={{ fontWeight: "600" }}>Mode of Examination :  </span>
-                   Pen-and-paper-based entrance exam
+                <span>Mode of Examination : </span>
+                Pen-and-paper-based entrance exam
               </p>
             </div>
             <div>
               <MdDone />
               <p>
-                <span style={{ fontWeight: "600" }}>Type of Questions : </span>
-                    All questions will be of multiple-choice or objective type
+                <span>Type of Questions : </span>
+                All questions will be of multiple-choice or objective type
               </p>
             </div>
             <div>
               <MdDone />
               <p>
-                <span style={{ fontWeight: "600" }}>Negative Marking :  </span>
-                    There will be no negative marking for unanswered questions or
+                <span>Negative Marking : </span>
+                There will be no negative marking for unanswered questions or
                 incorrect responses.
               </p>
             </div>

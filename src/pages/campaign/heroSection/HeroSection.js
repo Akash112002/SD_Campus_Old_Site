@@ -8,17 +8,14 @@ const HeroSection = () => {
       <div className="hero_section">
         <div className="hero_section_left">
           <h1>India's No. 1</h1>
-          <p>Jawahar Navodaya Vidyalaya School Entrance Exam Coaching</p>
-          <p
-            style={{
-              display: "inline-flex",
-              width: "70%",
-            }}
-          >
-            For Class 6th & 9th Admission
+          <p style={{ color: "rgba(72, 101, 129, 1)" }}>
+            Jawahar Navodaya Vidyalaya School Entrance Exam Coaching
           </p>
+          <p className="border_text">For Class 6th & 9th Admission</p>
 
-          <button>One & Two Year Program</button>
+          <button style={{ borderRadius: "50px" }}>
+            One & Two Year Program
+          </button>
         </div>
         <div className="hero_section_right">
           <img src={heroImg} alt="heroimg" />
