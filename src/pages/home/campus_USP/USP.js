@@ -10,10 +10,10 @@ import circleline from "../../../assets/circleline.png";
 
 const USP = () => {
   const usp_keys = [
-    "Expert faculties & Mentor.",
+    "Learn With Expert Faculties & Mentors",
     "High Quality Study Material",
-    "2-way Communication Modal",
-    "one to one Mentorship",
+    "Two Way Communication Modal",
+    "One-on-One Student Mentorship Program",
   ];
 
   return (
@@ -21,8 +21,8 @@ const USP = () => {
       <div className="usp_wrapper">
         <div className="usp_left_side">
           <h2>
-            SD Campus{" "}
-            <span style={{ color: "var(--secondaryColor)" }}>USP</span>
+            SD Campus {" "}
+            <span style={{ color: "var(--secondaryColor)" }}>Key Features</span>
           </h2>
           <div className="usp-keys-container">
             {usp_keys.map((item, index) => (
@@ -40,14 +40,14 @@ const USP = () => {
           <img src={circleline} alt="circlepng" className="circle_line" />
           <div className="circle_container">
             <h2>100%</h2>
-            <p>Focus on Student overall growth</p>
+            <p>Focus on student overall growth</p>
           </div>
 
           <div className="usp_right_keys">
             {" "}
             <p className="expertmentor">
               <HiOutlineUsers className="usp_right_icon" />
-              Expert faculties & Mentor.
+              Learn With Expert Faculties & Mentors
             </p>
             <p className="study_material">
               <IoLibraryOutline className="usp_right_icon" />
@@ -55,11 +55,11 @@ const USP = () => {
             </p>
             <p className="twoway">
               <SlScreenSmartphone className="usp_right_icon" />
-              2-way Communication Modal
+              Two Way Communication Modal
             </p>
             <p className="onetoone">
               <HiOutlineUserGroup className="usp_right_icon" />
-              One to one Mentorship
+              One-on-One Student Mentorship Program
             </p>
           </div>
         </div>

@@ -11,7 +11,8 @@
   flex-direction: column;
   gap: 2.5rem;
 }
-.usp_left_side > h2 {
+
+.usp_left_side>h2 {
   font-size: 1.8rem;
 }
 
@@ -28,9 +29,11 @@
   align-items: center;
   gap: 10px;
   cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
-.usp_left_side > button {
+.usp_left_side>button {
   padding: 10px;
   outline: none;
   border: none;
@@ -69,15 +72,15 @@
   color: #fff;
 }
 
-.circle_container > p {
+.circle_container>p {
   width: 80%;
 }
 
-.circle_container > h2 {
+.circle_container>h2 {
   font-size: 3.1rem;
 }
 
-.usp_right_keys > p {
+.usp_right_keys>p {
   position: absolute;
   display: flex;
   align-items: center;
@@ -183,7 +186,7 @@
 }
 
 @media (max-width: 500px) {
-  .usp_left_side > h2 {
+  .usp_left_side>h2 {
     font-size: 1.5rem;
     text-align: center;
   }
@@ -242,15 +245,15 @@
     font-size: 1.3rem;
   }
 
-  .circle_container > p {
+  .circle_container>p {
     width: 100%;
   }
 
-  .circle_container > h2 {
+  .circle_container>h2 {
     font-size: 3rem;
   }
 
-  .usp_right_keys > p {
+  .usp_right_keys>p {
     padding: 12px 20px;
     font-size: 0.8rem;
   }
@@ -264,7 +267,8 @@
   .usp-keys-container {
     gap: 1rem;
   }
-  .usp_left_side > h2 {
+
+  .usp_left_side>h2 {
     font-size: 1.4rem;
   }
 
@@ -322,21 +326,21 @@
     font-size: 1.3rem;
   }
 
-  .circle_container > p {
+  .circle_container>p {
     width: 100%;
     font-size: 0.9rem;
   }
 
-  .circle_container > h2 {
+  .circle_container>h2 {
     font-size: 2rem;
   }
 
-  .usp_right_keys > p {
+  .usp_right_keys>p {
     padding: 10px 15px;
     font-size: 0.7rem;
   }
 
-  .usp_left_side > button {
+  .usp_left_side>button {
     width: 80%;
     margin: 0 auto;
     font-size: 0.8rem;
