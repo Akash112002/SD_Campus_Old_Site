@@ -21,13 +21,18 @@ const USP = () => {
       <div className="usp_wrapper">
         <div className="usp_left_side">
           <h2>
-            SD Campus {" "}
-            <span style={{ color: "var(--secondaryColor)" }}>Key Features</span>
+            SD Campus{" "}
+            <span style={{ color: "var(--secondaryColor)" }}>
+              {" "}
+              Key Features
+            </span>
           </h2>
           <div className="usp-keys-container">
             {usp_keys.map((item, index) => (
               <div className="usp_keys">
-                <FiArrowRightCircle />
+                <FiArrowRightCircle
+                  style={{ color: "var(--secondaryColor )" }}
+                />
                 <p key={index}>{item}</p>
               </div>
             ))}
