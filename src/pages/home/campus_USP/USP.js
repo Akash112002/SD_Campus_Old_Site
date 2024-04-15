@@ -7,8 +7,11 @@ import { HiOutlineUsers } from "react-icons/hi2";
 import { SlScreenSmartphone } from "react-icons/sl";
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import circleline from "../../../assets/circleline.png";
+import { Link, useNavigate } from "react-router-dom";
+
 
 const USP = () => {
+  const navigate = useNavigate();
   const usp_keys = [
     "Learn With Expert Faculties & Mentors",
     "High Quality Study Material",
@@ -37,7 +40,9 @@ const USP = () => {
               </div>
             ))}
           </div>
-          <button>
+          <button onClick={() => {
+            navigate(`/school-entrance-exams`);
+          }}>
             LEARN MORE <MdOutlineArrowRightAlt className="usp_icon" />
           </button>
         </div>
