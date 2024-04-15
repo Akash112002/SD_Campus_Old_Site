@@ -1,10 +1,10 @@
-footer {
+.footer_camp {
   background: rgba(10, 75, 122, 0.04);
   padding: 1rem;
   width: 100%;
 }
 
-.descrip > p {
+.descrip2 > p {
   font-size: 15px;
   color: rgba(72, 101, 129, 1);
   line-height: 25px;
@@ -16,6 +16,7 @@ footer {
   align-items: center;
   justify-content: space-around;
   margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
 .upper_left,
@@ -46,7 +47,7 @@ footer {
 
 .upper_right .whatsapp {
   font-size: 25px !important;
-  color: #55d66f;
+  color: #fff;
   cursor: pointer;
 }
 
@@ -78,15 +79,16 @@ footer {
   gap: 2rem;
 }
 
-.footer_down .descrip {
+.footer_down .descrip2 {
   display: flex;
   flex-direction: column;
   /* align-items: center; */
   gap: 1rem;
 }
 
-.descrip > img {
-  width: 10rem;
+.descrip2 > img {
+  width: 13rem;
+  margin-top: -1.5rem;
 }
 
 .call_us,
@@ -118,6 +120,19 @@ footer {
   font-weight: 500;
 }
 
+.upper_right > a > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 1.5rem;
+  background: rgba(64, 196, 81, 1);
+  border-radius: 5px;
+  outline: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+
 @media (max-width: 940px) {
   .upper_left > p {
     font-weight: 600;
@@ -133,7 +148,7 @@ footer {
 
   .upper_right .whatsapp {
     font-size: 22px !important;
-    color: #55d66f;
+    color: #fff;
   }
 
   .socials {
@@ -169,7 +184,7 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .descrip > img {
+  .descrip2 > img {
     width: 10rem;
   }
 
@@ -189,7 +204,7 @@ footer {
     font-size: 14px;
   }
 
-  .descrip > p {
+  .descrip2 > p {
     font-size: 15px;
   }
 }

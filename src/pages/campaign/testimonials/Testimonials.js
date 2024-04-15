@@ -14,6 +14,20 @@ const Testimonials = () => {
       rank: "AIR 30",
       state: "Uttar Pardesh",
     },
+    {
+      descrip:
+        "SD Campus has been a game-changer for me! The affordability combined with top-notch education is unmatched. The faculty is  outstanding, providing personalized attention that has truly enhanced my learning experience. I’m confident that SD Campus is paving the way for  my success in the upcoming board exams. Choosing SD Campus for my child & education was one of the best   decisions we made. ",
+      name: "Anuj Rai",
+      rank: "AIR 30",
+      state: "Uttar Pardesh",
+    },
+    {
+      descrip:
+        "SD Campus has been a game-changer for me! The affordability combined with top-notch education is unmatched. The faculty is  outstanding, providing personalized attention that has truly enhanced my learning experience. I’m confident that SD Campus is paving the way for  my success in the upcoming board exams. Choosing SD Campus for my child & education was one of the best   decisions we made. ",
+      name: "Anuj Rai",
+      rank: "AIR 30",
+      state: "Uttar Pardesh",
+    },
   ];
 
   return (
@@ -41,7 +55,7 @@ const Testimonials = () => {
                   <p>
                     {item.rank} | {item.state}
                   </p>
-                  <div>
+                  {/* <div>
                     <img
                       src={iconupper}
                       alt="iconupper"
@@ -52,7 +66,7 @@ const Testimonials = () => {
                       alt="iconlower"
                       className="icon_lower"
                     />
-                  </div>
+                  </div> */}
                 </div>
               </div>
             </div>

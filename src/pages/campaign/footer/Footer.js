@@ -4,18 +4,20 @@ import Wrapper from "../../../components/Wrapper/Wrapper";
 import { FaXTwitter } from "react-icons/fa6";
 import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
-import { FaWhatsappSquare } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa6";
+
 import { FaFacebookF } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
+import logo from "../../../assets/logo2.png";
 
 const Footer = () => {
   return (
     <>
-      <footer>
+      <footer className="footer_camp">
         <Wrapper>
           <div className="footer_down">
-            <div className="descrip">
-              <img src="" alt="logo" />
+            <div className="descrip2">
+              <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
                 We ensures your comprehensive exam preparation for Defence,
@@ -92,18 +94,6 @@ const Footer = () => {
                 <p>Privacy Policy</p>
               </NavLink>
 
-              <NavLink
-                to="https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share"
-                target="_blank"
-              >
-                <img
-                  src=""
-                  alt="playstore"
-                  width="100px"
-                  style={{ cursor: "pointer" }}
-                />
-              </NavLink>
-
               {/* <img
                 src={appstore}
                 alt="appstore"
@@ -154,11 +144,12 @@ const Footer = () => {
               </div>
             </div>
             <div className="upper_right">
-              <p>INSTANT SUPPORT</p>
-
               <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
-                <FaWhatsappSquare className="whatsapp" />
-                {/* <p style={{ cursor: "pointer" }}>Whatsapp</p> */}
+                <button>
+                  {" "}
+                  <FaWhatsapp className="whatsapp" />
+                  Instant Support
+                </button>
               </NavLink>
             </div>
           </div>
