@@ -21,7 +21,7 @@
   gap: 1rem;
 }
 
-.register_demo_left > img {
+.register_demo_left>img {
   border-radius: 20px;
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
@@ -29,7 +29,7 @@
   -o-border-radius: 20px;
 }
 
-.register_demo_left > button {
+.register_demo_left>button {
   border: none;
   outline: none;
   padding: 0.7rem;
@@ -60,7 +60,7 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container > input {
+.register_right_input_container>input {
   outline: none;
   border: 1px solid #dfdfdf;
   padding: 10px;
@@ -71,7 +71,7 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container > div > input {
+.select-input {
   outline: none;
   border: 1px solid #dfdfdf;
   padding: 10px;
@@ -82,13 +82,24 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container > h3 {
+.register_right_input_container>div>input {
+  outline: none;
+  border: 1px solid #dfdfdf;
+  padding: 10px;
+  border-radius: 10px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+}
+
+.register_right_input_container>h3 {
   text-align: center;
   color: rgba(10, 75, 122, 1);
   font-size: 1.1rem;
 }
 
-.register_right_input_container > button {
+.register_right_input_container>button {
   border: none;
   outline: none;
   padding: 0.7rem;
@@ -108,10 +119,12 @@
   .register_demo {
     flex-direction: column;
   }
-  .register_right_input_container > div {
+
+  .register_right_input_container>div {
     display: flex;
   }
-  .register_right_input_container > div > input {
+
+  .register_right_input_container>div>input {
     width: 50%;
   }
 }
@@ -131,7 +144,7 @@
     padding: 1rem;
   }
 
-  .register_right_input_container > h3 {
+  .register_right_input_container>h3 {
     font-size: 0.9rem;
   }
 }

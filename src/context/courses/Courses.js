@@ -577,6 +577,7 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
+
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/createCTA`,
@@ -584,7 +585,12 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        toast.success(res?.data?.msg);
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+        }
+        else {
+          toast.error(res?.data?.msg)
+        }
         // setBanner(res?.data);
         // alert(res?.data?.msg)
       })
@@ -845,7 +851,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const emiInitiatePayment = async (emiId , courseOrderId , installmentNumber , amount) => {
+  const emiInitiatePayment = async (emiId, courseOrderId, installmentNumber, amount) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -854,7 +860,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { emiId : emiId , courseOrderId: courseOrderId  , installmentNumber , amount };
+    const data = { emiId: emiId, courseOrderId: courseOrderId, installmentNumber, amount };
 
     axios
       .post(
@@ -1826,7 +1832,7 @@ export const CoursesDataContext = ({ children }) => {
     setTotalAmountOfInstallment: setTotalAmountOfInstallment,
     totalAmountOfInstallment: totalAmountOfInstallment,
     reInitiatePayment: reInitiatePayment,
-    emiInitiatePayment : emiInitiatePayment
+    emiInitiatePayment: emiInitiatePayment
   };
 
   // const msg = 'hello'

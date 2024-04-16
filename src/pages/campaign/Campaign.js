@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useState } from "react";
 import "./Campaign.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Wrapper from "../../components/Wrapper/Wrapper";
@@ -15,6 +15,7 @@ import Stars from "./jnv_stars/Stars";
 import Testimonials from "./testimonials/Testimonials";
 
 const Campaign = () => {
+
   return (
     <>
       <Navbar />
