@@ -19,17 +19,19 @@ const Whatsapp = () => {
           <div className="popup">
             <div className="wp-popup-container">
               <div className="wp_popup_left">
-                <h2>Have any question about the courses purchase</h2>
-                <p>our expert can answer all your questions.</p>
+                <h2>Have any question about purchase?</h2>
+                <p>Talk to our expert can answer all your questions.</p>
               </div>
               <div className="wp_popup_right">
                 <img src={wpSupport} alt="wp" />
               </div>
             </div>
 
-            <button>Chat On Whatsapp</button>
+            <button onClick={() => {
+              window.open("https://api.whatsapp.com/send/?phone=7428186291&text=Hi&type=phone_number&app_absent=0");
+            }}>Chat On Whatsapp</button>
             <p className="call-on-wp">
-              Or Call us <MdOutlineRingVolume /> +91 7428394520
+              Or Call us <MdOutlineRingVolume /> <a href="tel:+917428186291"> +91 7428186291</a>
             </p>
             <div className="floating-icon">
               <img onClick={togglePopup} src={closeIcon} alt="wp_icon" />

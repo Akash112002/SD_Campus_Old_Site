@@ -69,7 +69,6 @@ const CourseDetails = ({ from, list }) => {
   };
 
 
-
   return (
     <>
       <div className="after_login_course_details_wrapper">
