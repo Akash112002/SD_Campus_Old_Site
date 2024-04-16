@@ -13,7 +13,7 @@ const Privacy_Policy = () => {
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
               <h1>Privacy Policy</h1>
-              <p>Last updated: February 05, 2024</p>
+              <p>Last updated: April 16, 2024</p>
               <p>
                 This Privacy Policy describes Our policies and procedures on the
                 collection, use and disclosure of Your information when You use
@@ -112,6 +112,7 @@ const Privacy_Policy = () => {
                     <li>Service Address</li>
                     <li>Other information about the service address which You give Us</li>
                     <li>Information about your device</li>
+                    <li>Your IP address</li>
                     <li>Network information</li>
                     <li>User uploaded photo</li>
                     <li>Demographic information such as postcode, preferences and interests</li>
