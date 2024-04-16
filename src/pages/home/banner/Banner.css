@@ -20,18 +20,14 @@
 
 .banner a>img {
   position: relative;
-<<<<<<< HEAD
-
-=======
   width: 100%;
-  
+
 }
 
-.banner >p> img{
+.banner>p>img {
   border-radius: 10px;
   width: 100%;
   cursor: pointer;
->>>>>>> 67c44f6134ebaf5c6788ea4b864a8a2c81454477
 }
 
 .left_arrow,

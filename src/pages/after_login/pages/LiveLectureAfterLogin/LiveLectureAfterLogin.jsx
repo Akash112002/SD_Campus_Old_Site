@@ -18,7 +18,7 @@ const LiveLectureAfterLogin = () => {
 
             <>
                 <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-                <NavBar />
+                <NavBar from='after-login' />
 
                 {/* <MyCourses from='after-login' /> */}
                 <div>
