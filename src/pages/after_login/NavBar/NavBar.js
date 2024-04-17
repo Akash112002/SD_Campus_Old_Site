@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useState, useRef } from "react";
 import "./NavBar.css";
 import logo from "../../../assets/logo_store.png";
 import SearchIcon from "@mui/icons-material/Search";
@@ -14,6 +14,9 @@ import toast from "react-hot-toast";
 import Search_Popup from "../../../components/Search/Search_Popup";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { FaBars, FaTimes } from "react-icons/fa";
+import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
+import Badge from "@mui/material/Badge";
+import Stack from "@mui/material/Stack";
 
 const NavBar = ({ from }) => {
   const {
@@ -44,6 +47,31 @@ const NavBar = ({ from }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [isClicked, setIsClicked] = useState(false);
+
+  const [isVisible, setIsVisible] = useState(false);
+  const popupRef = useRef(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (popupRef.current && !popupRef.current.contains(event.target)) {
+        setIsVisible(false);
+      }
+    };
+
+    document.body.addEventListener("click", handleClickOutside);
+
+    return () => {
+      document.body.removeEventListener("click", handleClickOutside);
+    };
+  }, []);
+
+  const toggleVisibility = () => {
+    setIsVisible(!isVisible);
+  };
+
+  const handleClickOutside = () => {
+    setIsVisible(false);
+  };
 
   // const handleExamClick = () => {
   //   setMenuOpen(!isMenuOpen);
@@ -120,10 +148,9 @@ const NavBar = ({ from }) => {
     window.location.reload();
   };
   // console.log(isLoggedIn)
-  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
-
-    setSidebarExpanded(!isSidebarExpanded)
+    setSidebarExpanded(!isSidebarExpanded);
   };
   return (
     <>
@@ -173,12 +200,40 @@ const NavBar = ({ from }) => {
               <SearchIcon />
             </div> */}
           </div>
-          <div className="menu_section">
-            <ul>
-              <li>
-                <IoIosNotificationsOutline size={23} />
-              </li>
-            </ul>
+
+          <div className="notification-dropdown-container">
+            <div className="menu_section" onClick={toggleVisibility}>
+              <ul>
+                <li>
+                  {/* <IoIosNotificationsOutline size={23} className="noti_icon" /> */}
+                  <Stack spacing={2} direction="row">
+                    <Badge badgeContent={4} color="secondary">
+                      <NotificationsNoneIcon
+                        color="action"
+                        className="noti_icon"
+                        style={{ fontSize: "1.8rem" }}
+                      />
+                    </Badge>
+                  </Stack>
+                </li>
+              </ul>
+            </div>
+            {isVisible && (
+              <div
+                className="notification-dropdown"
+                onClick={handleClickOutside}
+                // ref={popupRef}
+              >
+                <ul>
+                  <li>
+                    <span>Vishal</span> like a post
+                  </li>
+                  <li>Notification 2</li>
+                  <li>Notification 3</li>
+                  <li>Notification 4</li>
+                </ul>
+              </div>
+            )}
           </div>
 
           {!isLoggedIn && (
