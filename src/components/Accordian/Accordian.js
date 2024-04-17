@@ -5,7 +5,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import "./Accordian.css";
 
-const Accordian = ({ data, staticData }data) => {
+const Accordian = ({ data, staticData }) => {
   const ques_and_ans = [
     {
       question: "What courses do you offer?",
