@@ -1,0 +1,16 @@
+.video-container {
+    padding: 20px 10px;
+}
+
+#localVideo {
+    border-radius: 10px;
+    min-width: 50%;
+    /* min-height: 100%; */
+    object-fit: fill;
+}
+
+.video {
+    /* width: 400px !important; */
+    height: 80vh;
+    width: 100% !important;
+}
