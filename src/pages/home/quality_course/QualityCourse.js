@@ -1,6 +1,6 @@
 import React from "react";
 import "./QualityCourse.css";
-import quality from "../../../assets/quality.png";
+import quality from "../../../assets/learner_img.png";
 import { MdAutoStories } from "react-icons/md";
 import arrow from "../../../assets/arrow.png";
 import { Link, useNavigate } from "react-router-dom";
