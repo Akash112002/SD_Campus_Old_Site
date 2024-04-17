@@ -209,11 +209,9 @@
   }
 }
 
-@media (max-width: 400px) {
-  .footer_down {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
+@media (max-width: 350px) {
+  .upper_part {
+    margin-top: 2rem;
   }
 }
 

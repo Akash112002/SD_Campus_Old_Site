@@ -102,7 +102,7 @@ const Footer = () => {
               /> */}
             </div>
           </div>
-          <div className="upper_part" style={{ marginTop: "5px" }}>
+          <div className="upper_part">
             <div className="upper_left">
               <p>FOLLOW US</p>
               <div className="socials">

@@ -195,12 +195,6 @@ footer {
 }
 
 @media (max-width: 400px) {
-  .footer_down {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-  }
-
   /* .footer {
     display: flex;
     flex-direction: column;
