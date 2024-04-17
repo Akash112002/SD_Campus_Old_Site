@@ -7,6 +7,7 @@ const DropdownOption = ({
   selectedCategory,
   setSelectedCategory,
   category,
+  campaign,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -18,8 +19,17 @@ const DropdownOption = ({
   return (
     <>
       <div className="dropdown">
-        <button onClick={toggleDropdown} className="dropdown-button">
-          {(selectedCategory != "" && selectedCategory !== 'All') ? selectedCategory : "All Courses"}{" "}
+        <button
+          onClick={toggleDropdown}
+          className="dropdown-button"
+          style={{
+            color: campaign ? "rgba(10, 75, 122, 1)" : "",
+            borderColor: campaign ? "rgba(10, 75, 122, 1)" : "",
+          }}
+        >
+          {selectedCategory != "" && selectedCategory !== "All"
+            ? selectedCategory
+            : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
         </button>
         {isOpen && (

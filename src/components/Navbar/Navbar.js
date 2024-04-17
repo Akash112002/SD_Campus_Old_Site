@@ -15,7 +15,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 
-const Navbar = ({ from }) => {
+const Navbar = ({ from, campaign }) => {
   const {
     getAllCategory,
     category,
@@ -85,7 +85,7 @@ const Navbar = ({ from }) => {
 
   const handleSearch = (e) => {
     const { value } = e.target;
-    console.log("Value", value)
+    console.log("Value", value);
     setSearchText(value);
     if (searchResult !== "") {
       getSearch(value);
@@ -178,12 +178,67 @@ const Navbar = ({ from }) => {
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
               category={category}
+              campaign={campaign}
             />
           </div>
         </div>
 
+        {campaign ? (
+          <div className="mid_section">
+            {" "}
+            <div className="menu_section">
+              <ul className={menuOpen ? "open" : ""}>
+                {menuOptions.map((item, index) => (
+                  <React.Fragment key={index}>
+                    {item.title === "Store" && "Search" ? (
+                      <>
+                        <li className="mobile_li">
+                          <div
+                            className="store_icon"
+                            style={{ color: "rgba(10, 75, 122, 1)" }}
+                          >
+                            {item?.icon ? item.icon : null}
+                          </div>
+                          <NavLink
+                            className="title"
+                            to={item.path}
+                            style={{ color: "rgba(10, 75, 122, 1)" }}
+                          >
+                            {item.title}
+                          </NavLink>
+                        </li>
+                        <li>
+                          <div className="mobile_search">
+                            <input type="text" placeholder="Search here..." />
+                          </div>
+                        </li>
+                      </>
+                    ) : (
+                      <li key={index}>
+                        <div>{item?.icon ? item.icon : null}</div>
+                        <NavLink
+                          className="title"
+                          to={item.path}
+                          target="_blank"
+                        >
+                          {item.title}
+                        </NavLink>
+                      </li>
+                    )}
+                  </React.Fragment>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          ""
+        )}
+
         <div className="right_section">
-          <div className="search_container" style={{ width: "230px", display: "none" }}>
+          <div
+            className="search_container"
+            style={{ width: "230px", display: "none" }}
+          >
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
               <input
                 type="text"
@@ -204,38 +259,46 @@ const Navbar = ({ from }) => {
               <SearchIcon />
             </div>
           </div>
-          <div className="menu_section">
-            <ul className={menuOpen ? "open" : ""}>
-              {menuOptions.map((item, index) => (
-                <React.Fragment key={index}>
-                  {item.title === "Store" && "Search" ? (
-                    <>
-                      <li className="mobile_li">
-                        <div className="store_icon">
-                          {item?.icon ? item.icon : null}
-                        </div>
-                        <NavLink className="title" to={item.path}>
+
+          {!campaign && (
+            <div className="menu_section">
+              <ul className={menuOpen ? "open" : ""}>
+                {menuOptions.map((item, index) => (
+                  <React.Fragment key={index}>
+                    {item.title === "Store" && "Search" ? (
+                      <>
+                        <li className="mobile_li">
+                          <div className="store_icon">
+                            {item?.icon ? item.icon : null}
+                          </div>
+                          <NavLink className="title" to={item.path}>
+                            {item.title}
+                          </NavLink>
+                        </li>
+                        <li>
+                          <div className="mobile_search">
+                            <input type="text" placeholder="Search here..." />
+                          </div>
+                        </li>
+                      </>
+                    ) : (
+                      <li key={index}>
+                        <div>{item?.icon ? item.icon : null}</div>
+                        <NavLink
+                          className="title"
+                          to={item.path}
+                          target="_blank"
+                        >
                           {item.title}
                         </NavLink>
                       </li>
-                      <li>
-                        <div className="mobile_search">
-                          <input type="text" placeholder="Search here..." />
-                        </div>
-                      </li>
-                    </>
-                  ) : (
-                    <li key={index}>
-                      <div>{item?.icon ? item.icon : null}</div>
-                      <NavLink className="title" to={item.path} target="_blank">
-                        {item.title}
-                      </NavLink>
-                    </li>
-                  )}
-                </React.Fragment>
-              ))}
-            </ul>
-          </div>
+                    )}
+                  </React.Fragment>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <NavLink
             to={
               token
@@ -245,8 +308,13 @@ const Navbar = ({ from }) => {
             target="_blank"
           >
             <div className="nav_store">
-              <MdOutlineShoppingCartCheckout className="store_icon" />
-              <span> Store</span>
+              <MdOutlineShoppingCartCheckout
+                className={campaign ? "camp_store_icon" : "store_icon "}
+              />
+              <span className={campaign ? "camp_store_icon" : "store_icon "}>
+                {" "}
+                Store
+              </span>
             </div>
           </NavLink>
 

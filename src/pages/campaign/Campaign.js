@@ -15,10 +15,9 @@ import Stars from "./jnv_stars/Stars";
 import Testimonials from "./testimonials/Testimonials";
 
 const Campaign = () => {
-
   return (
     <>
-      <Navbar />
+      <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <Wrapper>
           <div>
