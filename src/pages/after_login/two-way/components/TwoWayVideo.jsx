@@ -1,4 +1,5 @@
 //imports
+import MyVideo from './MyVideo/MyVideo'
 import './TwoWayVideo.css'
 
 const TwoWayVideo = ({ isProduceStart }) => {
@@ -21,7 +22,7 @@ const TwoWayVideo = ({ isProduceStart }) => {
             </div>
 
             <div style={{ width: !isProduceStart ? '0px' : '100%', height: !isProduceStart ? '0px' : '100%', overflow: 'hidden' }}>
-                <video id='myVideo' autoPlay controls></video>
+                <MyVideo />
             </div>
         </>
     )

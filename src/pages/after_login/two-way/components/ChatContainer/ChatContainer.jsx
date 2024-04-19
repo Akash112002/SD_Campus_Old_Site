@@ -4,8 +4,9 @@ import './ChatContainer.css'
 import SendIcon from '@mui/icons-material/Send';
 import toast, { Toaster } from 'react-hot-toast';
 import { Typography } from '@mui/material';
+import { Leaderboard } from '@mui/icons-material';
 
-const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, userId, msgList, sendMessage, tabs, setTabs }) => {
+const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo, lectureId, socket, roomName, batch, name, userId, msgList, sendMessage, tabs, setTabs }) => {
 
 
     //msg
@@ -23,7 +24,7 @@ const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, 
 
         if (msg?.toString()?.trim() !== '') {
             toast.success(msg)
-            let info = { name: name, msg: msg, roomNameOfUser: roomName, batch: batch, userId: userId, to: '', imageUrl: '', id: socket.id, roomName }
+            let info = { name: name, msg: msg, roomNameOfUser: roomName, batch: batch, to: roomName, imageUrl: '', id: socket.id, roomName: nameOfRoom }
             sendMessage(info)
             setMsg('')
         }
@@ -34,20 +35,22 @@ const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, 
 
     //getting Doubts
     useEffect(() => {
-        socket.emit('getDoubts', {
-            lectureId: lectureId,
-            token: localStorage.getItem('token')
-        }, (data) => {
-            console.log(data)
-        })
-        socket.on('response-admin-to-user', (data) => {
-            console.log('data', data)
-            if (data?.status) {
-                handleVideo()
-            }
-            else { toast.error('Request Declined') }
-        })
-    }, [])
+        if (doubtsEnabled) {
+            socket.emit('getDoubts', {
+                lectureId: lectureId,
+                token: localStorage.getItem('token')
+            }, (data) => {
+                console.log(data)
+            })
+            socket.on('response-admin-to-user', (data) => {
+                console.log('data', data)
+                if (data?.status) {
+                    handleVideo()
+                }
+                else { toast.error('Request Declined') }
+            })
+        }
+    }, [doubtsEnabled])
 
 
 
@@ -72,17 +75,27 @@ const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, 
         })
     }
     const [pollId, setPollId] = useState('')
+    console.log('Is Lecture Id', lectureId)
     const handlePollResponse = () => {
 
         socket.emit('postResponse', {
 
-            lectureId: "65face7272faec4d0365f078",
-            options: 'a',
+            lectureId: lectureId,
+            options: ['A'],
             token: localStorage.getItem('token'),
             duration: 10,
             pollId: pollId
         }, (data) => {
             console.log('doubt data', data)
+            socket.emit('getPollLeaderBoardForUser', {
+                lectureId: lectureId,
+                pollId: pollId,
+                token: localStorage.getItem('token'),
+
+            }, (Leaderboard) => {
+                console.log('LeaderBoard=>', Leaderboard)
+            }
+            )
         })
     }
 
@@ -120,7 +133,7 @@ const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, 
                             },
                             poll: false
                         })
-                    }}>Chat</span>
+                    }}>Chat ({participantList?.length})</span>
                     <span onClick={() => {
                         setTabs({
                             chat: false, doubt: {
@@ -197,7 +210,9 @@ const ChatContainer = ({ handleVideo, lectureId, socket, roomName, batch, name, 
                             <button onClick={() => handleVideoDoubt()}>Ask Video Doubt</button>
                         </div>}
                     </div>}
-                    {tabs?.poll && 'Poll'}
+                    {tabs?.poll && <div>
+                        <button onClick={() => handlePollResponse()}>Answer Poll</button>
+                    </div>}
                 </div>
                 <div className='chat-end'>
                     <div className="input-box">

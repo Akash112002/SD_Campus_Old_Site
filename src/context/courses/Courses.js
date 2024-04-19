@@ -2019,8 +2019,13 @@ export const CoursesDataContext = ({ children }) => {
   };
 
 
+
+  //twoway
+  const [tranportState, setTranportState] = useState('')
   // console.log(emiInstallment)
   let contextData = {
+    setTranportState: setTranportState,
+    tranportState: tranportState,
     ctaBanner: ctaBanner,
     getCTABanners: getCTABanners,
     getCourses: getCourses,

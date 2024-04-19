@@ -2,11 +2,12 @@
 //components
 import { io } from "socket.io-client";
 import TwoWayVideo from "./components/TwoWayVideo"
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Device } from 'mediasoup-client';
 import toast, { Toaster } from "react-hot-toast";
 import './TwoWay.css'
 import ChatContainer from "./components/ChatContainer/ChatContainer";
+import { CoursesData } from "../../../context/courses/Courses";
 
 
 let dayjs = require("dayjs");
@@ -20,6 +21,8 @@ console.log('Socket==>', socket)
 
 
 const TwoWay = () => {
+
+    const { setTranportState, tranportState } = useContext(CoursesData)
 
     //device
     const [devicee, setDevicee] = useState()
@@ -42,7 +45,7 @@ const TwoWay = () => {
     const [isStreamStarted, setStreamStarted] = useState(false)
     const [rtpCapabilitiesState, setRtpCapablitiesState] = useState(false)
     const [videoProducerState, setVideoProducerState] = useState()
-    const [producerTransportState, setProducerState] = useState()
+    const [producerTransportState, setProducerState] = useState('')
 
     //self produce
     const [isProduceStart, setIsProduceStart] = useState(false)
@@ -170,6 +173,7 @@ const TwoWay = () => {
         // getLocalStream()
     }, [])
     const getLocalStream = () => {
+        console.log('CAME HERE IN GET LOCAL')
         navigator.mediaDevices.getUserMedia({
             audio: true,
             video: {
@@ -192,6 +196,8 @@ const TwoWay = () => {
         myVideo.srcObject = stream
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
+        console.log('AUDIO PARAMS IN GET LOCAL', stream)
+        console.log('AUDIO PARAMS IN GET LOCAL', audioParams)
         videoParams = { track: stream.getVideoTracks()[0], ...videoParams };
         // createDevice()
         createSendTransport()
@@ -221,7 +227,11 @@ const TwoWay = () => {
                 rtpCapabilities = data.rtpCapabilities
                 setRtpCapablitiesState(data.rtpCapabilities)
                 createDevice()
-                socket.emit('doubt-session-information', lectureDetails?._id, (status) => {
+                socket.emit('doubt-session-information', { lectureId: lectureDetails?._id }, (status) => {
+                    setDoubtEnabled(status?.doubtsEnabled)
+                    if (status?.doubtsEnabled) {
+                        toast.success('Doubts enabled...')
+                    }
                     console.log('doubt status session', status)
                 })
             })
@@ -299,7 +309,9 @@ const TwoWay = () => {
 
                 console.log('DEVICEEE', device)
                 producerTransport = device.createSendTransport(params)
-                setProducerState(producerTransport)
+                // setProducerState(producerTransport)
+                setTranportState(producerTransport)
+
 
 
                 // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
@@ -339,7 +351,7 @@ const TwoWay = () => {
                             callback({ id })
 
 
-                            // producerTransport.produce(videoParams);
+                            // tranportState.produce(videoParams);
                             // if producers exist, then join room
                             // console.log('pproducer,exist', producersExist)
                             if (producersExist) {
@@ -349,6 +361,7 @@ const TwoWay = () => {
                                 // setOnlyProducer(true)
                             }
                         })
+
                     } catch (error) {
                         errback(error)
                     }
@@ -372,10 +385,16 @@ const TwoWay = () => {
         // https://mediasoup.org/documentation/v3/mediasoup-client/api/#transport-produce
         // this action will trigger the 'connect' and 'produce' events above
 
+        if (audioParams?.track?.readyState == 'ended') {
+            // getLocalStream()
+        }
+
         audioProducer = await producerTransport.produce(audioParams);
         // console.log('Video Params', videoParams)
         videoProducer = await producerTransport.produce(videoParams);
 
+
+        socket.emit('audio-pause', { id: socket.id })
         setVideoProducerState(videoProducer)
 
         // console.log('Video Producer=>', videoProducer)
@@ -485,7 +504,7 @@ const TwoWay = () => {
 
         )
     }
-    console.log('rtpcapa', rtpCapabilitiesState)
+
     const connectRecvTransport = async (consumerTransport, remoteProducerId, serverConsumerTransportId) => {
 
         // for consumer, we need to tell the server first
@@ -647,7 +666,7 @@ const TwoWay = () => {
             consumerTransports = consumerTransports.filter(transportData => transportData.producerId !== remoteProducerId)
 
             // remove the video div element
-            videoContainer.removeChild(document.getElementById(`td-${remoteProducerId}`))
+            videoContainer?.removeChild(document.getElementById(`td-${remoteProducerId}`))
 
         } else {
             // setOnlyProducer(true)
@@ -664,26 +683,29 @@ const TwoWay = () => {
     const [isVideo, setIsVideo] = useState(false)
 
     const handleVideo = async () => {
-        // if (producerTransport?.isClosed()) {
+        // if (tranportState?.isClosed()) {
         setIsVideo(!isVideo)
         setIsProduceStart(true)
         getLocalStream()
 
+
         // createSendTransport()
 
-        // producerTransport.produce(videoParams)
+        // tranportState.produce(videoParams)
         // }
     }
 
 
     //stop produce
+    console.log('Transport==>Before==>', tranportState)
     const stopProduce = async () => {
 
+        console.log('Transport==>==>', tranportState)
         // await videoProducerState.close()
-        await producerTransportState.close()
+        await tranportState?.close()
         setIsProduceStart(false)
     }
-
+    console.log('Transport==>After==>', producerTransportState)
 
     //Recieving message
     const [msgList, setMsgList] = useState([])
@@ -700,7 +722,7 @@ const TwoWay = () => {
 
 
         socket.emit('send-message', info, (data) => {
-            // console.log('MSGGG=>', data)
+            console.log('MSGGG=>', data)
         })
 
     }
@@ -722,12 +744,80 @@ const TwoWay = () => {
 
     }, [])
 
+
+    //Participants
+    const [participantList, setParticipantList] = useState([])
+    useEffect(() => {
+        socket.on('participants', (data) => {
+
+            setParticipantList(data)
+            console.log('Participants', data)
+
+
+
+
+
+        })
+    }, [])
+
+
+
+    // console.log('line764  above function', producerTransportState)
+    //admin access
+    // let transporttt = producerTransportState
+    const handlingVideoFromAdmin = async (data) => {
+        if (data?.for == 'video') {
+            if (data?.status) {
+                // console.log('prod==;;;', producerTransportState)
+                // await producerTransportState.produce(videoProducerState)
+                document.getElementById("produce-video").click()
+                // handleVideo()
+
+
+            }
+            else if (!data?.status) {
+                console.log('came', data)
+                document.getElementById("stop-produce").click()
+                // stopProduce()
+                // console.log('line764', producerTransportState)
+                // if (producerTransportState == '' || producerTransportState == undefined) {
+                //     console.log('Not Producing')
+                // } else {
+
+                // }
+
+                // producerTransportState?.close()
+            }
+        }
+        else if (data?.for == 'audio') {
+            // if (!data?.status) {
+            socket.emit('audio-pause', { id: socket.id })
+            // } else {
+            //     socket.emit('audio-resume', { id: socket.id })
+            // }
+        }
+    }
+
+    useEffect(() => {
+        socket.on('permission-admin-to-user', (data) => {
+            console.log('admin access', data)
+            if (data?.status) {
+                handlingVideoFromAdmin(data)
+            }
+            else if (!data?.status) {
+                if (data?.for == 'video') {
+                    document.getElementById("stop-produce").click();
+                }
+            }
+        })
+    }, [])
+
     return (
         <>
             <Toaster />
             {!isStreamStarted && <div className="host-yet-joined"><h3>Class Is About To Start Please Wait ....</h3></div>}
             < TwoWayVideo isProduceStart={isProduceStart} />
-            <ChatContainer handleVideo={handleVideo} lectureId={lectureDetails?._id} tabs={tabs} setTabs={setTabs} msgList={msgList} sendMessage={sendMessage} socket={socket} name={name} roomName={lectureDetails.roomDetails?.id ?? ""} batch='batch' userId={userId} />
+            <ChatContainer doubtsEnabled={doubtsEnabled} nameOfRoom={lectureDetails?.roomDetails?.roomName} participantList={participantList} handleVideo={handleVideo} lectureId={lectureDetails?._id} tabs={tabs} setTabs={setTabs} msgList={msgList} sendMessage={sendMessage} socket={socket} name={name} roomName={lectureDetails.roomDetails?.id ?? ""} batch='batch' userId={userId} />
 
 
             {/* demo */}
@@ -745,15 +835,15 @@ const TwoWay = () => {
                         <button onClick={() => socket.disconnect()}>Leave</button>
                     </li>)
                 })}
-                <button onClick={() => {
+                <button id='produce-video' onClick={() => {
                     handleVideo()
 
                 }}>Produce Video</button>
-                <button onClick={() => {
+                <button id='stop-produce' onClick={() => {
                     stopProduce()
 
                 }}>Stop Produce</button>
-                <button onClick={() => { setIsVideo(!isMic) }}>Produce Mic</button>
+                {/* <button onClick={() => { setIsVideo(!isMic) }}>Produce Mic</button> */}
 
             </ul >
 
