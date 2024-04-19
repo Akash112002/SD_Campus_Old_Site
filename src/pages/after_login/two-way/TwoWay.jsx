@@ -4,7 +4,9 @@ import { io } from "socket.io-client";
 import TwoWayVideo from "./components/TwoWayVideo"
 import { useEffect, useState } from "react";
 import { Device } from 'mediasoup-client';
-import toast from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
+import './TwoWay.css'
+import ChatContainer from "./components/ChatContainer/ChatContainer";
 
 
 let dayjs = require("dayjs");
@@ -12,10 +14,38 @@ let dayjs = require("dayjs");
 
 //Socket Connection with mediasoup
 const socket = io.connect('http://localhost:3003/mediasoup', { transports: ['websocket'] });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+// const socket = io.connect('https://two-way.sdcampus.com/mediasoup', { transports: ['websocket'] });
 console.log('Socket==>', socket)
 
 
 const TwoWay = () => {
+
+    //device
+    const [devicee, setDevicee] = useState()
+
+    //chat tabs
+    const [tabs, setTabs] = useState({
+        chat: true, doubt: {
+            text: false,
+            video: false
+        },
+        poll: false
+    })
+
+
+    //user data
+    const name = JSON.parse(localStorage.getItem('details'))?.name
+    const userId = JSON.parse(localStorage.getItem('details')).id
+    console.log('USERID', userId)
+
+    const [isStreamStarted, setStreamStarted] = useState(false)
+    const [rtpCapabilitiesState, setRtpCapablitiesState] = useState(false)
+    const [videoProducerState, setVideoProducerState] = useState()
+    const [producerTransportState, setProducerState] = useState()
+
+    //self produce
+    const [isProduceStart, setIsProduceStart] = useState(false)
 
 
     //params
@@ -83,7 +113,15 @@ const TwoWay = () => {
     let audioParams;
     let videoParams = { params };
     let localVideo
+    let myVideo
     let streamOfUser;
+    let producerTransport
+    let consumerTransports = []
+    let consumingTransports = [];
+    let audioProducer
+    let videoProducer
+    let videoContainer
+
 
 
 
@@ -91,6 +129,7 @@ const TwoWay = () => {
 
     //getting lecture/room details
     const [allLecture, setAllLecture] = useState([])
+    const [lectureDetails, setLectureDetails] = useState([])
     const getLeture = async () => {
 
         const token = localStorage.getItem('token')
@@ -113,7 +152,7 @@ const TwoWay = () => {
         } else {
             toast.error('No Lectures for Today')
         }
-        console.log('Response=>', responseJson)
+
     }
     useEffect(() => {
         getLeture()
@@ -126,7 +165,8 @@ const TwoWay = () => {
 
 
         })
-        joinRoom()
+
+        // joinRoom()
         // getLocalStream()
     }, [])
     const getLocalStream = () => {
@@ -147,43 +187,62 @@ const TwoWay = () => {
     const streamSuccess = (stream) => {
 
         streamOfUser = stream
-        localVideo = document.getElementById('localVideo').srcObject = stream
+        myVideo = document.getElementById('myVideo').srcObject = stream
 
-        localVideo.srcObject = stream
+        myVideo.srcObject = stream
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
         videoParams = { track: stream.getVideoTracks()[0], ...videoParams };
-
+        // createDevice()
+        createSendTransport()
         // joinRoom()
+
     }
 
     const joinRoom = () => {
 
 
-        // socket.emit('joinRoom', { roomName: roomsFromPanel, lectures: lectureFromPanel, lectureTitle: lectureFromPanel[0]?.lectureTitle, batch: batchNames, mentor: mentor, role: 'Admin', name: name, isAdmin: true, adminId: socket.id }, (data) => {
-        //     rtpCapabilities = data.rtpCapabilities
-
-        //     createDevice()
-        // })
+        socket.emit('joinRoom',
+            {
+                roomName: [
+                    lectureDetails.roomDetails?.id ?? ""
+                ],
+                name: JSON.parse(localStorage.getItem('details'))?.name,
+                isAdmin: false,
+                // adminId: socket.id
+                roomId: lectureDetails?.roomDetails?.id ?? "",
+                userId: JSON.parse(localStorage.getItem('details'))?.id,
+                mentor: 'mentor',
+                batch: 'batch',
+                lectureId: lectureDetails._id,
+                role: "user",
+            }
+            , (data) => {
+                rtpCapabilities = data.rtpCapabilities
+                setRtpCapablitiesState(data.rtpCapabilities)
+                createDevice()
+                socket.emit('doubt-session-information', lectureDetails?._id, (status) => {
+                    console.log('doubt status session', status)
+                })
+            })
 
     }
 
-    const createDevice = async () => {
+    async function createDevice() {
         try {
 
 
 
             device = new Device();
 
-            // https://mediasoup.org/documentation/v3/mediasoup-client/api/#device-load
-            // Loads the device with RTP capabilities of the Router (server side)
+            setDevicee(device)
             await device.load({
-                // see getRtpCapabilities() below
                 routerRtpCapabilities: rtpCapabilities
             })
 
 
-            // once the device loads, create transport
+            getProducers()
+            // getLocalStream()
             // createSendTransport()
 
         } catch (error) {
@@ -192,28 +251,511 @@ const TwoWay = () => {
                 console.warn('browser not supported')
         }
     }
+    // const createDevice = async () => {
+    //     try {
+
+
+
+    //         device = Device();
+    //         await device.load({
+    //             routerRtpCapabilities: rtpCapabilities
+    //         })
+
+    //         console.log('DEVICE CREATED', device)
+    //         // createSendTransport()
+
+    //     } catch (error) {
+    //         console.log(error)
+    //         if (error.name === 'UnsupportedError')
+    //             console.warn('browser not supported')
+    //     }
+    // }
+
+
+    const createSendTransport = async () => {
+        // createDevice()
+        let capa
+        socket.emit('getRtpCapabilities', {}, async (data) => {
+            console.log("RTP", data?.rtpa)
+            device = new Device();
+            await device.load({
+                // see getRtpCapabilities() below
+                routerRtpCapabilities: data?.rtpa
+            })
+            socket.emit('createWebRtcTransport', { consumer: false }, async ({ params }) => {
+                // The server sends back params needed 
+                // to create Send Transport on the client side
+                console.log('Calll in web rtc')
+                if (params.error) {
+                    console.log(params.error)
+                    return
+                }
+
+
+
+                // creates a new WebRTC Transport to send media
+                // based on the server's producer transport params
+                // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
+
+                console.log('DEVICEEE', device)
+                producerTransport = device.createSendTransport(params)
+                setProducerState(producerTransport)
+
+
+                // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
+                // this event is raised when a first call to transport.produce() is made
+                // see connectSendTransport() below
+                producerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+                    try {
+
+                        socket.emit('transport-connect', {
+                            dtlsParameters
+                        })
+
+
+                        // Tell the transport that parameters were transmitted.
+                        callback()
+
+                    } catch (error) {
+                        errback(error)
+                    }
+                })
+
+                producerTransport.on('produce', async (parameters, callback, errback) => {
+
+                    try {
+                        // tell the server to create a Producer
+                        // with the following parameters and produce
+                        // and expect back a server side producer id
+                        // see server's socket.on('transport-produce', ...)
+
+                        await socket.emit('transport-produce', {
+                            kind: parameters.kind,
+                            rtpParameters: parameters.rtpParameters,
+                            appData: parameters.appData,
+                        }, ({ id, producersExist }) => {
+                            // Tell the transport that parameters were transmitted and provide it with the
+                            // server side producer's id.
+                            callback({ id })
+
+
+                            // producerTransport.produce(videoParams);
+                            // if producers exist, then join room
+                            // console.log('pproducer,exist', producersExist)
+                            if (producersExist) {
+                                // setOnlyProducer(false)
+                                // getProducers()
+                            } else {
+                                // setOnlyProducer(true)
+                            }
+                        })
+                    } catch (error) {
+                        errback(error)
+                    }
+                })
+
+                connectSendTransport()
+            })
+
+        })
+        console.log('RTPA', device)
+
+        // see server's socket.on('createWebRtcTransport', sender?, ...)
+        // this is a call from Producer, so sender = true
+
+
+    }
+
+    const connectSendTransport = async () => {
+        // we now call produce() to instruct the producer transport
+        // to send media to the Router
+        // https://mediasoup.org/documentation/v3/mediasoup-client/api/#transport-produce
+        // this action will trigger the 'connect' and 'produce' events above
+
+        audioProducer = await producerTransport.produce(audioParams);
+        // console.log('Video Params', videoParams)
+        videoProducer = await producerTransport.produce(videoParams);
+
+        setVideoProducerState(videoProducer)
+
+        // console.log('Video Producer=>', videoProducer)
+        // setVideoProducerId(videoProducer.id)
+        // setAudioProducerId(audioProducer.id)
+        // console.log('Produced VideoPro', videoProducer)
+        audioProducer.on('trackended', () => {
+            console.log('audio track ended')
+
+            // close audio track
+        })
+
+        audioProducer.on('transportclose', () => {
+            console.log('audio transport ended')
+
+            // close audio track
+        })
+
+
+        videoProducer.observer.on("pause", () => {
+            console.log('front end paused')
+
+        })
+        videoProducer.on('trackended', () => {
+            console.log('video track ended')
+
+            // close video track
+        })
+
+        videoProducer.on('transportclose', () => {
+            console.log('video transport ended')
+
+            // close video track
+        })
+        videoProducer.on('paused', () => {
+            console.log('PAUSEDDD')
+        })
+    }
+
+
+    const getProducers = () => {
+        socket.emit('getProducers', '', producerIds => {
+            console.log('producerIds', producerIds)
+            // for each of the producer create a consumer
+            // producerIds.forEach(id => signalNewConsumerTransport(id))
+            if (producerIds)
+                producerIds.forEach(id => {
+                    if (id?.isAdmin) {
+                        setStreamStarted(true)
+                        signalNewConsumerTransport(id.producer)
+                    }
+                })
+        })
+    }
+    const signalNewConsumerTransport = async (remoteProducerId) => {
+        // console.log('signaling')
+        //check if we are already consuming the remoteProducerId
+        // console.log('remoteProducerId', remoteProducerId)
+        if (consumingTransports.includes(remoteProducerId)) return;
+        consumingTransports.push(remoteProducerId);
+
+        await socket.emit('createWebRtcTransport', { consumer: true }, ({ params }) => {
+            // The server sends back params needed 
+            // to create Send Transport on the client side
+            // console.log('DEVICE', device.sctpCapabilities)
+            if (params.error) {
+                console.log(params.error)
+                return
+            }
+            // console.log(`PARAMS... ${params}`)
+
+            let consumerTransport
+            if (device) {
+                try {
+                    consumerTransport = device.createRecvTransport(params)
+                } catch (error) {
+                    // exceptions: 
+                    // {InvalidStateError} if not loaded
+                    // {TypeError} if wrong arguments.
+                    console.log(error)
+                    return
+                }
+
+                consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+                    try {
+                        // Signal local DTLS parameters to the server side transport
+                        // see server's socket.on('transport-recv-connect', ...)
+                        await socket.emit('transport-recv-connect', {
+                            dtlsParameters,
+                            serverConsumerTransportId: params.id,
+                        })
+                        // setOnlyProducer(false)
+                        // Tell the transport that parameters were transmitted.
+                        callback()
+                    } catch (error) {
+                        // setOnlyProducer(true)
+                        // Tell the transport that something was wrong
+                        errback(error)
+                    }
+                })
+
+                connectRecvTransport(consumerTransport, remoteProducerId, params.id)
+            } else {
+                console.log('device not ready')
+            }
+        }
+
+        )
+    }
+    console.log('rtpcapa', rtpCapabilitiesState)
+    const connectRecvTransport = async (consumerTransport, remoteProducerId, serverConsumerTransportId) => {
+
+        // for consumer, we need to tell the server first
+        // to create a consumer based on the rtpCapabilities and consume
+        // if the router can consume, it will send back a set of params as below
+        // console.log('Remote Producer Id', remoteProducerId)
+        // const data = { producerId: remoteProducerId }
+        // console.log('line327', data)
+        await socket.emit('consume', {
+            rtpCapabilities: device.rtpCapabilities,
+            remoteProducerId,
+            // remoteProducerId: {
+            //     ...data
+            // },
+            serverConsumerTransportId,
+        }, async ({ params }) => {
+            if (params.error) {
+                console.log('Cannot Consume')
+                return
+            }
+
+            // then consume with the local consumer transport
+            // which creates a consumer
+
+            const consumer = await consumerTransport.consume({
+                id: params.id,
+                producerId: params.producerId,
+                kind: params.kind,
+                rtpParameters: params.rtpParameters
+            })
+            consumer.on('producerpause', () => {
+                console.log('front end paused')
+            })
+            consumer.observer.on("pause", () => {
+                console.log('front end paused')
+
+            })
+
+            consumerTransports = [
+                ...consumerTransports,
+                {
+                    consumerTransport,
+                    serverConsumerTransportId: params.id,
+                    producerId: remoteProducerId,
+                    consumer,
+                },
+            ]
+
+
+            // console.log('remodte producer id', remoteProducerId)
+            // console.log('consumer producer id', consumer)
+            // create a new div element for the new consumer media
+            videoContainer = document.getElementById('videoContainer')
+            const newElem = document.createElement('div')
+            newElem.style.position = 'relative'
+            const host = document.createElement('h5')
+            const pip = document.createElement('button')
+            // const username = document.createElement('h5')
+
+            newElem.setAttribute('id', `td-${remoteProducerId}`)
+
+
+            // setRemoteProucerId(remoteProducerId)
+            if (params.kind == 'audio') {
+                //append to the audio container
+                newElem.innerHTML = '<audio id="' + remoteProducerId + '" autoplay></audio>'
+            } else {
+                //append to the video container
+                newElem.setAttribute('class', 'remoteVideo')
+                // newElem.addEventListener('click', handleClick(remoteProducerId))
+                if (params.isAdmin) {
+                    newElem.innerHTML = '<video id = "' + remoteProducerId + '" autoplay class="video" ></video>'
+                    host.innerText = 'Host'
+                    // host.innerText = params.name
+                    host.style.position = 'absolute'
+                    host.style.color = '#ffffff8f'
+                    host.style.top = '10px'
+                    host.style.right = '30px'
+                    host.style.background = '#80808073'
+                    // host.style.padding = '2px 5px'
+                    host.style.borderRadius = '5px'
+
+                    pip.innerText = 'Pip'
+                    pip.style.position = 'absolute'
+                    pip.style.top = '10px'
+                    pip.style.right = '10px'
+                    pip.style.cursor = 'pointer'
+                    pip.style.border = 'none'
+                    pip.style.background = 'lightgray'
+                    pip.style.borderRadius = '5px'
+                    pip.style.fontSize = '15px'
+
+                    // newElem.appendChild(host)
+                    // newElem.appendChild(pip)
+                }
+                else {
+                    newElem.innerHTML = '<video id = "' + remoteProducerId + '" autoplay class="video" ></video>'
+                    host.innerText = params.name
+                    host.style.position = 'absolute'
+                    host.style.color = '#ffffff8f'
+                    host.style.top = '10px'
+                    host.style.right = '30px'
+                    host.style.background = '#80808073'
+                    // host.style.padding = '2px 5px'
+                    host.style.borderRadius = '5px'
+                    pip.innerText = 'Pip'
+                    pip.style.position = 'absolute'
+                    pip.style.top = '10px'
+                    pip.style.right = '10px'
+                    pip.style.cursor = 'pointer'
+                    pip.style.border = 'none'
+                    pip.style.background = 'lightgray'
+                    pip.style.borderRadius = '5px'
+                    pip.style.fontSize = '15px'
+
+                    // newElem.appendChild(host)
+                    // newElem.appendChild(pip)
+                }
+            }
+
+            videoContainer.appendChild(newElem)
+            // videoContainer.appendChild(host)
+
+
+            // destructure and retrieve the video track from the producer
+            // console.log('Producer consuner', consumer)
+
+            const { track } = consumer
+
+
+            // console.log('producer Track', track)
+            // pip.addEventListener('click', () => { handleClick(remoteProducerId) })
+            document.getElementById(remoteProducerId).srcObject = new MediaStream([track])
+            socket.emit('consumer-resume', { serverConsumerId: params.serverConsumerId })
+        })
+    }
+
+
+    // server informs the client of a new producer just joined
+    socket.on('new-producer', ({ producerId, socketId, name, isAdmin }) => {
+        console.log('new-producer', producerId, socketId, name, isAdmin)
+        if (isAdmin) {
+            setStreamStarted(true)
+            signalNewConsumerTransport(producerId)
+        }
+    })
+
+
+    //Producer-closed
+    socket.on('producer-closed', ({ remoteProducerId }) => {
+        setStreamStarted(false)
+        if (consumerTransports.length !== 0) {
+            const producerToClose = consumerTransports.find(transportData => transportData.producerId === remoteProducerId)
+            producerToClose.consumerTransport.close()
+            producerToClose.consumer.close()
+            // setOnlyProducer(false)
+
+            // remove the consumer transport from the list
+            consumerTransports = consumerTransports.filter(transportData => transportData.producerId !== remoteProducerId)
+
+            // remove the video div element
+            videoContainer.removeChild(document.getElementById(`td-${remoteProducerId}`))
+
+        } else {
+            // setOnlyProducer(true)
+            console.log('no consmers to close')
+        }
+    })
     const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
 
 
-    console.log('Today Date=>', curr_date)
+    console.log('Lecture Details=>', lectureDetails)
+
+    //device states
+    const [isMic, setIsMic] = useState(false)
+    const [isVideo, setIsVideo] = useState(false)
+
+    const handleVideo = async () => {
+        // if (producerTransport?.isClosed()) {
+        setIsVideo(!isVideo)
+        setIsProduceStart(true)
+        getLocalStream()
+
+        // createSendTransport()
+
+        // producerTransport.produce(videoParams)
+        // }
+    }
+
+
+    //stop produce
+    const stopProduce = async () => {
+
+        // await videoProducerState.close()
+        await producerTransportState.close()
+        setIsProduceStart(false)
+    }
+
+
+    //Recieving message
+    const [msgList, setMsgList] = useState([])
+    useEffect(() => {
+        socket.on('recieve-message', (data) => {
+            console.log(data)
+            setMsgList((prev) => [...prev, data])
+        })
+    }, [])
+
+
+    //sending message
+    const sendMessage = (info) => {
+
+
+        socket.emit('send-message', info, (data) => {
+            // console.log('MSGGG=>', data)
+        })
+
+    }
+
+
+    //doubt acknowledgement
+    const [doubtsEnabled, setDoubtEnabled] = useState(false)
+    useEffect(() => {
+        socket.on('informationAboutDoubtsStatus', (data) => {
+            console.log('doubt status', data)
+            setDoubtEnabled(data?.status)
+            if (data?.status) {
+                toast.success("Doubts Enabled, You Can Ask Your Doubts...")
+            }
+            else {
+                toast.error('Doubts disabled till next doubt session')
+            }
+        })
+
+    }, [])
 
     return (
         <>
-            <TwoWayVideo />
-
+            <Toaster />
+            {!isStreamStarted && <div className="host-yet-joined"><h3>Class Is About To Start Please Wait ....</h3></div>}
+            < TwoWayVideo isProduceStart={isProduceStart} />
+            <ChatContainer handleVideo={handleVideo} lectureId={lectureDetails?._id} tabs={tabs} setTabs={setTabs} msgList={msgList} sendMessage={sendMessage} socket={socket} name={name} roomName={lectureDetails.roomDetails?.id ?? ""} batch='batch' userId={userId} />
 
 
             {/* demo */}
-            <ul>
+            < ul >
 
                 {allLecture?.data?.length > 0 && allLecture?.data?.filter(i => curr_date?.split(' ')[0] == i?.starting_date?.split(' ')[0])?.map((item, index) => {
-                    return (<li>
+                    return (<li key={index}>
                         {item?.lecture_title}
-                        <button onClick={() => console.log('Details', item)}>Start</button>
+                        <button onClick={() => {
+                            setLectureDetails(item)
+                            console.log(item)
+                        }}>set</button>
+                        <button onClick={() => joinRoom()}>Start</button>
+                        <button onClick={() => getProducers()}>getProducers</button>
+                        <button onClick={() => socket.disconnect()}>Leave</button>
                     </li>)
                 })}
+                <button onClick={() => {
+                    handleVideo()
 
-            </ul>
+                }}>Produce Video</button>
+                <button onClick={() => {
+                    stopProduce()
+
+                }}>Stop Produce</button>
+                <button onClick={() => { setIsVideo(!isMic) }}>Produce Mic</button>
+
+            </ul >
 
         </>
     )
