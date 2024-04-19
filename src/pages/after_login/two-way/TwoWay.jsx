@@ -1,24 +1,24 @@
-
 //components
 import { io } from "socket.io-client";
 import TwoWayVideo from "./components/TwoWayVideo"
 import { useContext, useEffect, useState } from "react";
 import { Device } from 'mediasoup-client';
 import toast, { Toaster } from "react-hot-toast";
-import './TwoWay.css'
+import "./TwoWay.css";
 import ChatContainer from "./components/ChatContainer/ChatContainer";
 import { CoursesData } from "../../../context/courses/Courses";
-
+import Wrapper from "../../../components/Wrapper/Wrapper.js";
+import { FaArrowLeft } from "react-icons/fa6";
 
 let dayjs = require("dayjs");
 
-
 //Socket Connection with mediasoup
-const socket = io.connect('http://localhost:3003/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("http://localhost:3003/mediasoup", {
+    transports: ["websocket"],
+});
 // const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
 // const socket = io.connect('https://two-way.sdcampus.com/mediasoup', { transports: ['websocket'] });
-console.log('Socket==>', socket)
-
+console.log("Socket==>", socket);
 
 const TwoWay = () => {
 
@@ -29,13 +29,13 @@ const TwoWay = () => {
 
     //chat tabs
     const [tabs, setTabs] = useState({
-        chat: true, doubt: {
+        chat: true,
+        doubt: {
             text: false,
-            video: false
+            video: false,
         },
-        poll: false
-    })
-
+        poll: false,
+    });
 
     //user data
     const name = JSON.parse(localStorage.getItem('details'))?.name
@@ -48,96 +48,82 @@ const TwoWay = () => {
     const [producerTransportState, setProducerState] = useState('')
 
     //self produce
-    const [isProduceStart, setIsProduceStart] = useState(false)
-
+    const [isProduceStart, setIsProduceStart] = useState(false);
 
     //params
     let params = {
         kind: "video",
-        rtpParameters:
-        {
+        rtpParameters: {
             mid: "1",
-            codecs:
-                [
-                    {
-                        mimeType: "video/VP8",
-                        payloadType: 101,
-                        clockRate: 90000,
-                        rtcpFeedback:
-                            [
-                                { type: "nack" },
-                                { type: "nack", parameter: "pli" },
-                                { type: "ccm", parameter: "fir" },
-                                { type: "goog-remb" }
-                            ]
-                    },
-                    {
-                        mimeType: "video/rtx",
-                        payloadType: 102,
-                        clockRate: 90000,
-                        parameters: { apt: 101 }
-                    }
-                ],
-            headerExtensions:
-                [
-                    {
-                        id: 2,
-                        uri: "urn:ietf:params:rtp-hdrext:sdes:mid"
-                    },
-                    {
-                        id: 3,
-                        uri: "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id"
-                    },
-                    {
-                        id: 5,
-                        uri: "urn:3gpp:video-orientation"
-                    },
-                    {
-                        id: 6,
-                        uri: "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time"
-                    }
-                ],
-            encodings:
-                [
-                    { rid: "r0", active: true, maxBitrate: 100000 },
-                    { rid: "r1", active: true, maxBitrate: 300000 },
-                    { rid: "r2", active: true, maxBitrate: 900000 }
-                ],
-            rtcp:
-            {
-                cname: "Zjhd656aqfoo"
-            }
-        }
-    }
+            codecs: [
+                {
+                    mimeType: "video/VP8",
+                    payloadType: 101,
+                    clockRate: 90000,
+                    rtcpFeedback: [
+                        { type: "nack" },
+                        { type: "nack", parameter: "pli" },
+                        { type: "ccm", parameter: "fir" },
+                        { type: "goog-remb" },
+                    ],
+                },
+                {
+                    mimeType: "video/rtx",
+                    payloadType: 102,
+                    clockRate: 90000,
+                    parameters: { apt: 101 },
+                },
+            ],
+            headerExtensions: [
+                {
+                    id: 2,
+                    uri: "urn:ietf:params:rtp-hdrext:sdes:mid",
+                },
+                {
+                    id: 3,
+                    uri: "urn:ietf:params:rtp-hdrext:sdes:rtp-stream-id",
+                },
+                {
+                    id: 5,
+                    uri: "urn:3gpp:video-orientation",
+                },
+                {
+                    id: 6,
+                    uri: "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time",
+                },
+            ],
+            encodings: [
+                { rid: "r0", active: true, maxBitrate: 100000 },
+                { rid: "r1", active: true, maxBitrate: 300000 },
+                { rid: "r2", active: true, maxBitrate: 900000 },
+            ],
+            rtcp: {
+                cname: "Zjhd656aqfoo",
+            },
+        },
+    };
 
     //variables
-    let rtpCapabilities
-    let device
+    let rtpCapabilities;
+    let device;
     let audioParams;
     let videoParams = { params };
-    let localVideo
-    let myVideo
+    let localVideo;
+    let myVideo;
     let streamOfUser;
-    let producerTransport
-    let consumerTransports = []
+    let producerTransport;
+    let consumerTransports = [];
     let consumingTransports = [];
-    let audioProducer
-    let videoProducer
-    let videoContainer
-
-
-
-
-
+    let audioProducer;
+    let videoProducer;
+    let videoContainer;
 
     //getting lecture/room details
-    const [allLecture, setAllLecture] = useState([])
-    const [lectureDetails, setLectureDetails] = useState([])
+    const [allLecture, setAllLecture] = useState([]);
+    const [lectureDetails, setLectureDetails] = useState([]);
     const getLeture = async () => {
-
-        const token = localStorage.getItem('token')
+        const token = localStorage.getItem("token");
         const fullResponse = await fetch(
-
             `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLecturesOfSubject?subjectId=6516a654955b5c9f71c99365&batchId=655afa65b3cfc50b49d035cc`,
 
             {
@@ -150,24 +136,18 @@ const TwoWay = () => {
         );
         const responseJson = await fullResponse.json();
         if (responseJson.status) {
-
-            setAllLecture(responseJson)
+            setAllLecture(responseJson);
         } else {
-            toast.error('No Lectures for Today')
+            toast.error("No Lectures for Today");
         }
-
-    }
+    };
     useEffect(() => {
-        getLeture()
-    }, [])
-
+        getLeture();
+    }, []);
 
     //getting local stream
     useEffect(() => {
-        socket.on('connection-success', ({ socketId }) => {
-
-
-        })
+        socket.on("connection-success", ({ socketId }) => { });
 
         // joinRoom()
         // getLocalStream()
@@ -190,10 +170,7 @@ const TwoWay = () => {
     }
     const streamSuccess = (stream) => {
 
-        streamOfUser = stream
-        myVideo = document.getElementById('myVideo').srcObject = stream
-
-        myVideo.srcObject = stream
+        myVideo.srcObject = stream;
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
         console.log('AUDIO PARAMS IN GET LOCAL', stream)
@@ -240,31 +217,24 @@ const TwoWay = () => {
 
     async function createDevice() {
         try {
-
-
-
             device = new Device();
 
-            setDevicee(device)
+            setDevicee(device);
             await device.load({
-                routerRtpCapabilities: rtpCapabilities
-            })
+                routerRtpCapabilities: rtpCapabilities,
+            });
 
-
-            getProducers()
+            getProducers();
             // getLocalStream()
             // createSendTransport()
-
         } catch (error) {
-            console.log(error)
-            if (error.name === 'UnsupportedError')
-                console.warn('browser not supported')
+            console.log(error);
+            if (error.name === "UnsupportedError")
+                console.warn("browser not supported");
         }
     }
     // const createDevice = async () => {
     //     try {
-
-
 
     //         device = Device();
     //         await device.load({
@@ -281,103 +251,103 @@ const TwoWay = () => {
     //     }
     // }
 
-
     const createSendTransport = async () => {
         // createDevice()
-        let capa
-        socket.emit('getRtpCapabilities', {}, async (data) => {
-            console.log("RTP", data?.rtpa)
+        let capa;
+        socket.emit("getRtpCapabilities", {}, async (data) => {
+            console.log("RTP", data?.rtpa);
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
-                routerRtpCapabilities: data?.rtpa
-            })
-            socket.emit('createWebRtcTransport', { consumer: false }, async ({ params }) => {
-                // The server sends back params needed 
-                // to create Send Transport on the client side
-                console.log('Calll in web rtc')
-                if (params.error) {
-                    console.log(params.error)
-                    return
-                }
-
-
-
-                // creates a new WebRTC Transport to send media
-                // based on the server's producer transport params
-                // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
-
-                console.log('DEVICEEE', device)
-                producerTransport = device.createSendTransport(params)
-                // setProducerState(producerTransport)
-                setTranportState(producerTransport)
-
-
-
-                // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
-                // this event is raised when a first call to transport.produce() is made
-                // see connectSendTransport() below
-                producerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
-                    try {
-
-                        socket.emit('transport-connect', {
-                            dtlsParameters
-                        })
-
-
-                        // Tell the transport that parameters were transmitted.
-                        callback()
-
-                    } catch (error) {
-                        errback(error)
+                routerRtpCapabilities: data?.rtpa,
+            });
+            socket.emit(
+                "createWebRtcTransport",
+                { consumer: false },
+                async ({ params }) => {
+                    // The server sends back params needed
+                    // to create Send Transport on the client side
+                    console.log("Calll in web rtc");
+                    if (params.error) {
+                        console.log(params.error);
+                        return;
                     }
-                })
 
-                producerTransport.on('produce', async (parameters, callback, errback) => {
+                    // creates a new WebRTC Transport to send media
+                    // based on the server's producer transport params
+                    // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
 
-                    try {
-                        // tell the server to create a Producer
-                        // with the following parameters and produce
-                        // and expect back a server side producer id
-                        // see server's socket.on('transport-produce', ...)
-
-                        await socket.emit('transport-produce', {
-                            kind: parameters.kind,
-                            rtpParameters: parameters.rtpParameters,
-                            appData: parameters.appData,
-                        }, ({ id, producersExist }) => {
-                            // Tell the transport that parameters were transmitted and provide it with the
-                            // server side producer's id.
-                            callback({ id })
+                    console.log('DEVICEEE', device)
+                    producerTransport = device.createSendTransport(params)
+                    // setProducerState(producerTransport)
+                    setTranportState(producerTransport)
 
 
-                            // tranportState.produce(videoParams);
-                            // if producers exist, then join room
-                            // console.log('pproducer,exist', producersExist)
-                            if (producersExist) {
-                                // setOnlyProducer(false)
-                                // getProducers()
-                            } else {
-                                // setOnlyProducer(true)
+
+                    // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
+                    // this event is raised when a first call to transport.produce() is made
+                    // see connectSendTransport() below
+                    producerTransport.on(
+                        "connect",
+                        async ({ dtlsParameters }, callback, errback) => {
+                            try {
+                                socket.emit("transport-connect", {
+                                    dtlsParameters,
+                                });
+
+                                // Tell the transport that parameters were transmitted.
+                                callback();
+                            } catch (error) {
+                                errback(error);
+                            }
+                        }
+                    );
+
+                    producerTransport.on(
+                        "produce",
+                        async (parameters, callback, errback) => {
+                            try {
+                                // tell the server to create a Producer
+                                // with the following parameters and produce
+                                // and expect back a server side producer id
+                                // see server's socket.on('transport-produce', ...)
+
+                                await socket.emit(
+                                    "transport-produce",
+                                    {
+                                        kind: parameters.kind,
+                                        rtpParameters: parameters.rtpParameters,
+                                        appData: parameters.appData,
+                                    },
+                                    ({ id, producersExist }) => {
+                                        // Tell the transport that parameters were transmitted and provide it with the
+                                        // server side producer's id.
+                                        callback({ id });
+
+                                        // producerTransport.produce(videoParams);
+                                        // if producers exist, then join room
+                                        // console.log('pproducer,exist', producersExist)
+                                        if (producersExist) {
+                                            // setOnlyProducer(false)
+                                            // getProducers()
+                                        } else {
+                                            // setOnlyProducer(true)
+                                        }
+                                    })
+                            } catch (error) {
+                                errback(error)
                             }
                         })
 
-                    } catch (error) {
-                        errback(error)
-                    }
+                    connectSendTransport()
                 })
-
-                connectSendTransport()
-            })
 
         })
         console.log('RTPA', device)
 
         // see server's socket.on('createWebRtcTransport', sender?, ...)
         // this is a call from Producer, so sender = true
-
-
-    }
+    };
 
     const connectSendTransport = async () => {
         // we now call produce() to instruct the producer transport
@@ -401,54 +371,51 @@ const TwoWay = () => {
         // setVideoProducerId(videoProducer.id)
         // setAudioProducerId(audioProducer.id)
         // console.log('Produced VideoPro', videoProducer)
-        audioProducer.on('trackended', () => {
-            console.log('audio track ended')
+        audioProducer.on("trackended", () => {
+            console.log("audio track ended");
 
             // close audio track
-        })
+        });
 
-        audioProducer.on('transportclose', () => {
-            console.log('audio transport ended')
+        audioProducer.on("transportclose", () => {
+            console.log("audio transport ended");
 
             // close audio track
-        })
-
+        });
 
         videoProducer.observer.on("pause", () => {
-            console.log('front end paused')
-
-        })
-        videoProducer.on('trackended', () => {
-            console.log('video track ended')
-
-            // close video track
-        })
-
-        videoProducer.on('transportclose', () => {
-            console.log('video transport ended')
+            console.log("front end paused");
+        });
+        videoProducer.on("trackended", () => {
+            console.log("video track ended");
 
             // close video track
-        })
-        videoProducer.on('paused', () => {
-            console.log('PAUSEDDD')
-        })
-    }
+        });
 
+        videoProducer.on("transportclose", () => {
+            console.log("video transport ended");
+
+            // close video track
+        });
+        videoProducer.on("paused", () => {
+            console.log("PAUSEDDD");
+        });
+    };
 
     const getProducers = () => {
-        socket.emit('getProducers', '', producerIds => {
-            console.log('producerIds', producerIds)
+        socket.emit("getProducers", "", (producerIds) => {
+            console.log("producerIds", producerIds);
             // for each of the producer create a consumer
             // producerIds.forEach(id => signalNewConsumerTransport(id))
             if (producerIds)
-                producerIds.forEach(id => {
+                producerIds.forEach((id) => {
                     if (id?.isAdmin) {
-                        setStreamStarted(true)
-                        signalNewConsumerTransport(id.producer)
+                        setStreamStarted(true);
+                        signalNewConsumerTransport(id.producer);
                     }
-                })
-        })
-    }
+                });
+        });
+    };
     const signalNewConsumerTransport = async (remoteProducerId) => {
         // console.log('signaling')
         //check if we are already consuming the remoteProducerId
@@ -456,51 +423,54 @@ const TwoWay = () => {
         if (consumingTransports.includes(remoteProducerId)) return;
         consumingTransports.push(remoteProducerId);
 
-        await socket.emit('createWebRtcTransport', { consumer: true }, ({ params }) => {
-            // The server sends back params needed 
-            // to create Send Transport on the client side
-            // console.log('DEVICE', device.sctpCapabilities)
-            if (params.error) {
-                console.log(params.error)
-                return
-            }
-            // console.log(`PARAMS... ${params}`)
-
-            let consumerTransport
-            if (device) {
-                try {
-                    consumerTransport = device.createRecvTransport(params)
-                } catch (error) {
-                    // exceptions: 
-                    // {InvalidStateError} if not loaded
-                    // {TypeError} if wrong arguments.
-                    console.log(error)
-                    return
+        await socket.emit(
+            "createWebRtcTransport",
+            { consumer: true },
+            ({ params }) => {
+                // The server sends back params needed
+                // to create Send Transport on the client side
+                // console.log('DEVICE', device.sctpCapabilities)
+                if (params.error) {
+                    console.log(params.error);
+                    return;
                 }
+                // console.log(`PARAMS... ${params}`)
 
-                consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+                let consumerTransport;
+                if (device) {
                     try {
-                        // Signal local DTLS parameters to the server side transport
-                        // see server's socket.on('transport-recv-connect', ...)
-                        await socket.emit('transport-recv-connect', {
-                            dtlsParameters,
-                            serverConsumerTransportId: params.id,
-                        })
-                        // setOnlyProducer(false)
-                        // Tell the transport that parameters were transmitted.
-                        callback()
+                        consumerTransport = device.createRecvTransport(params);
                     } catch (error) {
-                        // setOnlyProducer(true)
-                        // Tell the transport that something was wrong
-                        errback(error)
+                        // exceptions:
+                        // {InvalidStateError} if not loaded
+                        // {TypeError} if wrong arguments.
+                        console.log(error);
+                        return;
                     }
-                })
 
-                connectRecvTransport(consumerTransport, remoteProducerId, params.id)
-            } else {
-                console.log('device not ready')
+                    consumerTransport.on('connect', async ({ dtlsParameters }, callback, errback) => {
+                        try {
+                            // Signal local DTLS parameters to the server side transport
+                            // see server's socket.on('transport-recv-connect', ...)
+                            await socket.emit('transport-recv-connect', {
+                                dtlsParameters,
+                                serverConsumerTransportId: params.id,
+                            })
+                            // setOnlyProducer(false)
+                            // Tell the transport that parameters were transmitted.
+                            callback()
+                        } catch (error) {
+                            // setOnlyProducer(true)
+                            // Tell the transport that something was wrong
+                            errback(error)
+                        }
+                    })
+
+                    connectRecvTransport(consumerTransport, remoteProducerId, params.id)
+                } else {
+                    console.log('device not ready')
+                }
             }
-        }
 
         )
     }
@@ -533,15 +503,14 @@ const TwoWay = () => {
                 id: params.id,
                 producerId: params.producerId,
                 kind: params.kind,
-                rtpParameters: params.rtpParameters
-            })
-            consumer.on('producerpause', () => {
-                console.log('front end paused')
-            })
+                rtpParameters: params.rtpParameters,
+            });
+            consumer.on("producerpause", () => {
+                console.log("front end paused");
+            });
             consumer.observer.on("pause", () => {
-                console.log('front end paused')
-
-            })
+                console.log("front end paused");
+            });
 
             consumerTransports = [
                 ...consumerTransports,
@@ -551,119 +520,128 @@ const TwoWay = () => {
                     producerId: remoteProducerId,
                     consumer,
                 },
-            ]
-
+            ];
 
             // console.log('remodte producer id', remoteProducerId)
             // console.log('consumer producer id', consumer)
             // create a new div element for the new consumer media
-            videoContainer = document.getElementById('videoContainer')
-            const newElem = document.createElement('div')
-            newElem.style.position = 'relative'
-            const host = document.createElement('h5')
-            const pip = document.createElement('button')
+            videoContainer = document.getElementById("videoContainer");
+            const newElem = document.createElement("div");
+            newElem.style.position = "relative";
+            const host = document.createElement("h5");
+            const pip = document.createElement("button");
             // const username = document.createElement('h5')
 
-            newElem.setAttribute('id', `td-${remoteProducerId}`)
-
+            newElem.setAttribute("id", `td-${remoteProducerId}`);
 
             // setRemoteProucerId(remoteProducerId)
-            if (params.kind == 'audio') {
+            if (params.kind == "audio") {
                 //append to the audio container
-                newElem.innerHTML = '<audio id="' + remoteProducerId + '" autoplay></audio>'
+                newElem.innerHTML =
+                    '<audio id="' + remoteProducerId + '" autoplay></audio>';
             } else {
                 //append to the video container
-                newElem.setAttribute('class', 'remoteVideo')
+                newElem.setAttribute("class", "remoteVideo");
                 // newElem.addEventListener('click', handleClick(remoteProducerId))
                 if (params.isAdmin) {
-                    newElem.innerHTML = '<video id = "' + remoteProducerId + '" autoplay class="video" ></video>'
-                    host.innerText = 'Host'
+                    newElem.innerHTML =
+                        '<video id = "' +
+                        remoteProducerId +
+                        '" autoplay class="video" ></video>';
+                    host.innerText = "Host";
                     // host.innerText = params.name
-                    host.style.position = 'absolute'
-                    host.style.color = '#ffffff8f'
-                    host.style.top = '10px'
-                    host.style.right = '30px'
-                    host.style.background = '#80808073'
+                    host.style.position = "absolute";
+                    host.style.color = "#ffffff8f";
+                    host.style.top = "10px";
+                    host.style.right = "30px";
+                    host.style.background = "#80808073";
                     // host.style.padding = '2px 5px'
-                    host.style.borderRadius = '5px'
+                    host.style.borderRadius = "5px";
 
-                    pip.innerText = 'Pip'
-                    pip.style.position = 'absolute'
-                    pip.style.top = '10px'
-                    pip.style.right = '10px'
-                    pip.style.cursor = 'pointer'
-                    pip.style.border = 'none'
-                    pip.style.background = 'lightgray'
-                    pip.style.borderRadius = '5px'
-                    pip.style.fontSize = '15px'
+                    pip.innerText = "Pip";
+                    pip.style.position = "absolute";
+                    pip.style.top = "10px";
+                    pip.style.right = "10px";
+                    pip.style.cursor = "pointer";
+                    pip.style.border = "none";
+                    pip.style.background = "lightgray";
+                    pip.style.borderRadius = "5px";
+                    pip.style.fontSize = "15px";
 
                     // newElem.appendChild(host)
                     // newElem.appendChild(pip)
-                }
-                else {
-                    newElem.innerHTML = '<video id = "' + remoteProducerId + '" autoplay class="video" ></video>'
-                    host.innerText = params.name
-                    host.style.position = 'absolute'
-                    host.style.color = '#ffffff8f'
-                    host.style.top = '10px'
-                    host.style.right = '30px'
-                    host.style.background = '#80808073'
+                } else {
+                    newElem.innerHTML =
+                        '<video id = "' +
+                        remoteProducerId +
+                        '" autoplay class="video" ></video>';
+                    host.innerText = params.name;
+                    host.style.position = "absolute";
+                    host.style.color = "#ffffff8f";
+                    host.style.top = "10px";
+                    host.style.right = "30px";
+                    host.style.background = "#80808073";
                     // host.style.padding = '2px 5px'
-                    host.style.borderRadius = '5px'
-                    pip.innerText = 'Pip'
-                    pip.style.position = 'absolute'
-                    pip.style.top = '10px'
-                    pip.style.right = '10px'
-                    pip.style.cursor = 'pointer'
-                    pip.style.border = 'none'
-                    pip.style.background = 'lightgray'
-                    pip.style.borderRadius = '5px'
-                    pip.style.fontSize = '15px'
+                    host.style.borderRadius = "5px";
+                    pip.innerText = "Pip";
+                    pip.style.position = "absolute";
+                    pip.style.top = "10px";
+                    pip.style.right = "10px";
+                    pip.style.cursor = "pointer";
+                    pip.style.border = "none";
+                    pip.style.background = "lightgray";
+                    pip.style.borderRadius = "5px";
+                    pip.style.fontSize = "15px";
 
                     // newElem.appendChild(host)
                     // newElem.appendChild(pip)
                 }
             }
 
-            videoContainer.appendChild(newElem)
+            videoContainer.appendChild(newElem);
             // videoContainer.appendChild(host)
-
 
             // destructure and retrieve the video track from the producer
             // console.log('Producer consuner', consumer)
 
-            const { track } = consumer
-
+            const { track } = consumer;
 
             // console.log('producer Track', track)
             // pip.addEventListener('click', () => { handleClick(remoteProducerId) })
-            document.getElementById(remoteProducerId).srcObject = new MediaStream([track])
-            socket.emit('consumer-resume', { serverConsumerId: params.serverConsumerId })
-        })
-    }
-
+            document.getElementById(remoteProducerId).srcObject = new MediaStream([
+                track,
+            ]);
+            socket.emit("consumer-resume", {
+                serverConsumerId: params.serverConsumerId,
+            });
+        }
+        );
+    };
 
     // server informs the client of a new producer just joined
-    socket.on('new-producer', ({ producerId, socketId, name, isAdmin }) => {
-        console.log('new-producer', producerId, socketId, name, isAdmin)
+    socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
+        console.log("new-producer", producerId, socketId, name, isAdmin);
         if (isAdmin) {
-            setStreamStarted(true)
-            signalNewConsumerTransport(producerId)
+            setStreamStarted(true);
+            signalNewConsumerTransport(producerId);
         }
-    })
-
+    });
 
     //Producer-closed
-    socket.on('producer-closed', ({ remoteProducerId }) => {
-        setStreamStarted(false)
+    socket.on("producer-closed", ({ remoteProducerId }) => {
+        setStreamStarted(false);
         if (consumerTransports.length !== 0) {
-            const producerToClose = consumerTransports.find(transportData => transportData.producerId === remoteProducerId)
-            producerToClose.consumerTransport.close()
-            producerToClose.consumer.close()
+            const producerToClose = consumerTransports.find(
+                (transportData) => transportData.producerId === remoteProducerId
+            );
+            producerToClose.consumerTransport.close();
+            producerToClose.consumer.close();
             // setOnlyProducer(false)
 
             // remove the consumer transport from the list
-            consumerTransports = consumerTransports.filter(transportData => transportData.producerId !== remoteProducerId)
+            consumerTransports = consumerTransports.filter(
+                (transportData) => transportData.producerId !== remoteProducerId
+            );
 
             // remove the video div element
             videoContainer?.removeChild(document.getElementById(`td-${remoteProducerId}`))
@@ -675,12 +653,11 @@ const TwoWay = () => {
     })
     const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
 
-
-    console.log('Lecture Details=>', lectureDetails)
+    console.log("Lecture Details=>", lectureDetails);
 
     //device states
-    const [isMic, setIsMic] = useState(false)
-    const [isVideo, setIsVideo] = useState(false)
+    const [isMic, setIsMic] = useState(false);
+    const [isVideo, setIsVideo] = useState(false);
 
     const handleVideo = async () => {
         // if (tranportState?.isClosed()) {
@@ -708,14 +685,13 @@ const TwoWay = () => {
     console.log('Transport==>After==>', producerTransportState)
 
     //Recieving message
-    const [msgList, setMsgList] = useState([])
+    const [msgList, setMsgList] = useState([]);
     useEffect(() => {
-        socket.on('recieve-message', (data) => {
-            console.log(data)
-            setMsgList((prev) => [...prev, data])
-        })
-    }, [])
-
+        socket.on("recieve-message", (data) => {
+            console.log(data);
+            setMsgList((prev) => [...prev, data]);
+        });
+    }, []);
 
     //sending message
     const sendMessage = (info) => {
@@ -729,20 +705,18 @@ const TwoWay = () => {
 
 
     //doubt acknowledgement
-    const [doubtsEnabled, setDoubtEnabled] = useState(false)
+    const [doubtsEnabled, setDoubtEnabled] = useState(false);
     useEffect(() => {
-        socket.on('informationAboutDoubtsStatus', (data) => {
-            console.log('doubt status', data)
-            setDoubtEnabled(data?.status)
+        socket.on("informationAboutDoubtsStatus", (data) => {
+            console.log("doubt status", data);
+            setDoubtEnabled(data?.status);
             if (data?.status) {
-                toast.success("Doubts Enabled, You Can Ask Your Doubts...")
+                toast.success("Doubts Enabled, You Can Ask Your Doubts...");
+            } else {
+                toast.error("Doubts disabled till next doubt session");
             }
-            else {
-                toast.error('Doubts disabled till next doubt session')
-            }
-        })
-
-    }, [])
+        });
+    }, []);
 
 
     //Participants
@@ -815,10 +789,50 @@ const TwoWay = () => {
     return (
         <>
             <Toaster />
-            {!isStreamStarted && <div className="host-yet-joined"><h3>Class Is About To Start Please Wait ....</h3></div>}
-            < TwoWayVideo isProduceStart={isProduceStart} />
-            <ChatContainer doubtsEnabled={doubtsEnabled} nameOfRoom={lectureDetails?.roomDetails?.roomName} participantList={participantList} handleVideo={handleVideo} lectureId={lectureDetails?._id} tabs={tabs} setTabs={setTabs} msgList={msgList} sendMessage={sendMessage} socket={socket} name={name} roomName={lectureDetails.roomDetails?.id ?? ""} batch='batch' userId={userId} />
 
+            <div className="two-way-nav">
+                <Wrapper>
+                    <p className="nav-content">
+                        <FaArrowLeft className="two-way-icon" />
+                        SSC Foundation Mastery Live Course
+                    </p>
+                </Wrapper>
+            </div>
+            <Wrapper>
+                <div className="two-way-container">
+                    <div className="two-way-left-container">
+                        {!isStreamStarted ? (
+                            <div className="video-left-container">
+                                <div className="host-yet-joined">
+                                    <h3>Class Is About To Start Please Wait ....</h3>
+                                </div>
+                            </div>
+                        ) : (
+                            <div className="two-way-left">
+                                <TwoWayVideo isProduceStart={isProduceStart} />
+                            </div>
+                        )}
+
+                        <div>akashhh</div>
+                    </div>
+                    <div className="chat-box-wrapper">
+                        {" "}
+                        <ChatContainer
+                            doubtsEnabled={doubtsEnabled} nameOfRoom={lectureDetails?.roomDetails?.roomName} participantList={participantList} handleVideo={handleVideo}
+                            lectureId={lectureDetails?._id}
+                            tabs={tabs}
+                            setTabs={setTabs}
+                            msgList={msgList}
+                            sendMessage={sendMessage}
+                            socket={socket}
+                            name={name}
+                            roomName={lectureDetails.roomDetails?.id ?? ""}
+                            batch="batch"
+                            userId={userId}
+                        />
+                    </div>
+                </div>
+            </Wrapper>
 
             {/* demo */}
             < ul >
@@ -843,7 +857,7 @@ const TwoWay = () => {
                     stopProduce()
 
                 }}>Stop Produce</button>
-                {/* <button onClick={() => { setIsVideo(!isMic) }}>Produce Mic</button> */}
+                <button onClick={() => { setIsVideo(!isMic) }}>Produce Mic</button>
 
             </ul >
 
@@ -851,4 +865,4 @@ const TwoWay = () => {
     )
 }
 
-export default TwoWay
+export default TwoWay;
