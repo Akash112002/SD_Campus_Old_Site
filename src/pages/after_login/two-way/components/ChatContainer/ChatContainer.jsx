@@ -221,39 +221,152 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
 
 
                                         </div>)
-                                })) : 'Enter Something')}
-                        {(tabs?.doubt?.text || tabs?.doubt?.video) && <div>
-                            <button onClick={() => {
-                                setTabs({
-                                    chat: false, doubt: {
-                                        text: true,
-                                        video: false
-                                    },
-                                    poll: false
-                                })
-                            }}>Text</button>
-                            <button onClick={() => {
-                                setTabs({
-                                    chat: false, doubt: {
-                                        text: false,
-                                        video: true
-                                    },
-                                    poll: false
-                                })
-                            }}>Video</button>
+                                })) : (
+                                <div className="empty-chat">
+                                    <img src={emptychatimg} alt="emptychat" />
+                                    <div className="empty-chat-descrip">
+                                        <h3>Start a conversation</h3>
+                                        <p>
+                                            There are no messages here yet. Start a conversation by
+                                            sending a message.
+                                        </p>
+                                    </div>
+                                </div>
+                            ))}
+                        {(tabs?.doubt?.text || tabs?.doubt?.video) && <div className="ask-doubt-container">
+                            <div className="doubt-btn-container">
+                                <button
+                                    onClick={() => {
+                                        setTabs({
+                                            chat: false,
+                                            doubt: {
+                                                text: false,
+                                                video: true,
+                                            },
+                                            poll: false,
+                                        });
+                                    }}
+                                    className="video-btn"
+                                >
+                                    Video
+                                </button>
+                                <button
+                                    onClick={() => {
+                                        setTabs({
+                                            chat: false,
+                                            doubt: {
+                                                text: true,
+                                                video: false,
+                                            },
+                                            poll: false,
+                                        });
+                                    }}
+                                    className="text-btn"
+                                >
+                                    Text
+                                </button>
+                            </div>
 
-                            {tabs?.doubt?.text && <div>
-                                <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button>
-                            </div>}
+                            {tabs?.doubt?.text && <>
+                                <div>
+                                    <div className="ask-doubt-textpart">
+                                        <div className="textpart-box">
+                                            <div className="textpart-upper">
+                                                <p>
+                                                    Lorem Ipsum is simply dummy text of the printing
+                                                    andtypesetting industry?{" "}
+                                                </p>
+                                            </div>
+                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                            <div className="textpart-mid">
+                                                <p>
+                                                    Lorem Ipsum is simply dummy text of the printing and
+                                                    typesetting industry?{" "}
+                                                </p>
+                                            </div>
+                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                            <div className="textpart-lower">
+                                                <div>
+                                                    <IoMdTime />
+                                                    05:09
+                                                </div>
+                                                <div>
+                                                    <FaCheckCircle className="resolve-icon" />
+                                                    Resolved
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div className="textpart-box">
+                                            <div className="textpart-upper">
+                                                <p>
+                                                    Lorem Ipsum is simply dummy text of the printing
+                                                    andtypesetting industry?{" "}
+                                                </p>
+                                            </div>
+                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                            <div className="textpart-mid"></div>
+                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                            <div className="textpart-lower">
+                                                <div>
+                                                    <IoMdTime />
+                                                    05:09
+                                                </div>
+                                                <div>
+                                                    <FaCheckCircle className="cancel-icon" />
+                                                    Not Resolved
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button onClick={() => handleTextDoubt()}>
+                                        Ask Text Doubt
+                                    </button>
+                                </div>
+                                {/* <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button> */}
+                            </>}
                             {tabs?.doubt?.video && <div>
-
-                                <button onClick={() => handleVideoDoubt()}>Ask Video Doubt</button>
+                                <div className="ask-doubt-videopart">
+                                    <img src={videopart} alt="videopart" />
+                                    <p>
+                                        Please few minutes wait host to provide access to
+                                        real-time Communication.
+                                    </p>
+                                </div>
+                                <button onClick={() => handleVideoDoubt()}>
+                                    Ask Video Doubt
+                                </button>
                             </div>}
                         </div>}
-                        {tabs?.poll && 'Poll'}
+                        {/* {tabs?.poll && 'Poll'} */}
+                        {tabs?.poll && (
+                            <div className="pole-container">
+                                <div style={{ width: 150, height: 150 }}>
+                                    <CircularProgressbar value={10} maxValue={20} text="10 sec" />
+                                </div>
+
+                                <div className="poll-options">
+                                    <div className="poll-opt-box">
+                                        <input type="radio" />
+                                        <p>1</p>
+                                    </div>
+                                    <div className="poll-opt-box">
+                                        <input type="radio" />
+                                        <p>2</p>
+                                    </div>
+                                    <div className="poll-opt-box">
+                                        <input type="radio" />
+                                        <p>3</p>
+                                    </div>
+                                    <div className="poll-opt-box">
+                                        <input type="radio" />
+                                        <p>4</p>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
                     </div>
 
-                    {tabs?.doubt?.text && (
+                    {/* {tabs?.doubt?.text && (
                         <div>
                             <div className="ask-doubt-textpart">
                                 <div className="textpart-box">
@@ -322,35 +435,10 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
                                 Ask Video Doubt
                             </button>
                         </div>
-                    )}
+                    )} */}
                 </div>
 
-                {tabs?.poll && (
-                    <div className="pole-container">
-                        <div style={{ width: 150, height: 150 }}>
-                            <CircularProgressbar value={10} maxValue={20} text="10 sec" />
-                        </div>
 
-                        <div className="poll-options">
-                            <div className="poll-opt-box">
-                                <input type="radio" />
-                                <p>1</p>
-                            </div>
-                            <div className="poll-opt-box">
-                                <input type="radio" />
-                                <p>2</p>
-                            </div>
-                            <div className="poll-opt-box">
-                                <input type="radio" />
-                                <p>3</p>
-                            </div>
-                            <div className="poll-opt-box">
-                                <input type="radio" />
-                                <p>4</p>
-                            </div>
-                        </div>
-                    </div>
-                )}
             </div>
             <div className="chat-end">
                 <div className="input-box">
