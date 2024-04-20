@@ -1,6 +1,6 @@
 .chat-container {
   width: 100%;
-  height: 60vh;
+  height: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,13 +19,14 @@
 }
 
 .chat-top {
-  height: 10%;
+  height: 12%;
   background: rgba(242, 236, 255, 1);
   font-size: 25px;
   display: flex;
   color: var(--dimBlack);
   justify-content: space-around;
   align-items: center;
+  border-radius: 10px 10px 0px 0px;
 }
 
 .chat-top > span {
@@ -39,6 +40,7 @@
   justify-content: center;
   font-size: 1.1rem;
   gap: 5px;
+  color: var(--textGray);
 }
 
 .chat-top > span:hover {
@@ -50,7 +52,7 @@
 }
 
 .chat-mid {
-  height: 80% !important;
+  height: 70% !important;
   padding: 10px 20px;
   display: flex;
   flex-direction: column;
@@ -60,7 +62,7 @@
 
 .chat-end {
   height: 10% !important;
-  padding: 20px 20px;
+  padding: 10px 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -70,12 +72,14 @@
   width: 90%;
   height: 40px;
   border: 1px solid lightgray;
-  border-radius: 10px;
+  border-radius: 6px;
   display: flex;
   padding: 0 10px;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  margin-bottom: 2rem;
+  margin-top: 5rem;
 }
 
 .input-box > input {
@@ -227,6 +231,7 @@
   gap: 1rem;
   align-items: center;
   justify-content: center;
+  margin-top: 2rem;
 }
 
 .poll-options {
@@ -247,11 +252,28 @@
   align-items: center;
   padding: 12px;
   justify-content: space-between;
-  border-radius: 8px;
+  border-radius: 5px;
   cursor: pointer;
+  font-size: 0.9rem;
 }
 
 .emoji-icon {
   font-size: 1.3rem;
   cursor: pointer;
+}
+
+.pole-result {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pole {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: space-around;
+  gap: 1rem;
 }
