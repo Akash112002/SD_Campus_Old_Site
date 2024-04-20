@@ -1,0 +1,14 @@
+.twoway-info-container {
+  padding: 1rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.info-lower {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--textGray);
+}
