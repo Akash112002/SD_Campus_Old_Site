@@ -13,11 +13,11 @@ import { FaArrowLeft } from "react-icons/fa6";
 let dayjs = require("dayjs");
 
 //Socket Connection with mediasoup
-const socket = io.connect("http://localhost:3003/mediasoup", {
-    transports: ["websocket"],
-});
+// const socket = io.connect("http://localhost:3003/mediasoup", {
+//     transports: ["websocket"],
+// });
 // const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-// const socket = io.connect('https://two-way.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect('https://two-way.sdcampus.com/mediasoup', { transports: ['websocket'] });
 console.log("Socket==>", socket);
 
 const TwoWay = () => {
@@ -169,7 +169,7 @@ const TwoWay = () => {
             })
     }
     const streamSuccess = (stream) => {
-
+        let myVideo = document.getElementById('myVideo')
         myVideo.srcObject = stream;
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
@@ -780,6 +780,7 @@ const TwoWay = () => {
             }
             else if (!data?.status) {
                 if (data?.for == 'video') {
+                    console.log('Here')
                     document.getElementById("stop-produce").click();
                 }
             }

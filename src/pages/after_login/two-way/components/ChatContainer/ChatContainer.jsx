@@ -48,14 +48,21 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
     }
 
     //getting Doubts
+
+    const getDoubts = () => {
+        socket.emit('getDoubts', {
+            lectureId: lectureId,
+            token: localStorage.getItem('token')
+        }, (data) => {
+            setDoubts(data)
+            console.log(data)
+        })
+    }
+
+    const [doubts, setDoubts] = useState([])
     useEffect(() => {
         if (doubtsEnabled) {
-            socket.emit('getDoubts', {
-                lectureId: lectureId,
-                token: localStorage.getItem('token')
-            }, (data) => {
-                console.log(data)
-            })
+            getDoubts()
             socket.on('response-admin-to-user', (data) => {
                 console.log('data', data)
                 if (data?.status) {
@@ -67,6 +74,7 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
     }, [doubtsEnabled])
 
 
+    console.log('doubts', doubts)
 
     const handleVideoDoubt = () => {
 
@@ -78,24 +86,31 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
         })
     }
     const handleTextDoubt = () => {
-
-        socket.emit('postDoubt', {
-            title: "DOUBT",
-            lectureId: lectureId,
-            time: 10,
-            token: localStorage.getItem('token')
-        }, (data) => {
-            console.log('doubt data', data)
-        })
+        if (doubtText !== '') {
+            socket.emit('postDoubt', {
+                title: doubtText,
+                lectureId: lectureId,
+                time: 10,
+                token: localStorage.getItem('token')
+            }, (data) => {
+                console.log('doubt data', data)
+                getDoubts()
+                setDoubtText('')
+            })
+        }
+        else {
+            toast.error('Enter Something...')
+        }
     }
     const [pollId, setPollId] = useState('')
+    const [leaderBoard, setLeaderBoard] = useState([])
     console.log('Is Lecture Id', lectureId)
     const handlePollResponse = () => {
 
         socket.emit('postResponse', {
 
             lectureId: lectureId,
-            options: ['A'],
+            options: pollOptions,
             token: localStorage.getItem('token'),
             duration: 10,
             pollId: pollId
@@ -108,19 +123,22 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
 
             }, (Leaderboard) => {
                 console.log('LeaderBoard=>', Leaderboard)
+                setLeaderBoard(Leaderboard)
             }
             )
         })
     }
 
 
+    const [pollData, setPollData] = useState([])
     useEffect(() => {
         socket.on("doubt-added", () => {
             toast.success("Added");
         });
         socket.on("doubt-solved", (data) => {
             toast.success("solved");
-            console.log("solved Doubt");
+            console.log("solved Doubt", data);
+            getDoubts()
         });
         socket.on("student-submission-started", () => {
             toast.success("poll Started");
@@ -133,13 +151,27 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
                 (data) => {
                     console.log("Data of poll", data);
                     setPollId(data?.data?.pollId);
+                    setPollData(data?.data)
                 }
             );
         });
     }, []);
     // console.log('MSG LIST', msgList)
-    console.log("Tabs", tabs);
+    console.log("Tabs", pollData);
 
+    //doubt text
+    const [doubtText, setDoubtText] = useState('')
+    const handleDoubtText = (e) => {
+
+        setDoubtText(e.target.value)
+
+    }
+
+
+
+
+    //pollOptions
+    const [pollOptions, setPollOptions] = useState([])
     return (
         <>
             <Toaster />
@@ -269,55 +301,38 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
 
                             {tabs?.doubt?.text && <>
                                 <div>
-                                    <div className="ask-doubt-textpart">
-                                        <div className="textpart-box">
-                                            <div className="textpart-upper">
-                                                <p>
-                                                    Lorem Ipsum is simply dummy text of the printing
-                                                    andtypesetting industry?{" "}
-                                                </p>
-                                            </div>
-                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
-                                            <div className="textpart-mid">
-                                                <p>
-                                                    Lorem Ipsum is simply dummy text of the printing and
-                                                    typesetting industry?{" "}
-                                                </p>
-                                            </div>
-                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
-                                            <div className="textpart-lower">
-                                                <div>
-                                                    <IoMdTime />
-                                                    05:09
+
+                                    {doubts?.data?.length > 0 ? doubts?.data?.map((item, index) => {
+                                        return (<>
+                                            <div className="ask-doubt-textpart">
+                                                <div className="textpart-box">
+                                                    <div className="textpart-upper">
+                                                        <p>
+                                                            {item?.title}{" "}
+                                                        </p>
+                                                    </div>
+                                                    <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                                    <div className="textpart-mid">
+                                                        <p>
+                                                            {item?.isResolved ? item?.answer : 'Yet to be resolved'}{" "}
+                                                        </p>
+                                                    </div>
+                                                    <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                                    <div className="textpart-lower">
+                                                        {item?.isResolved && < div >
+                                                            <IoMdTime />
+                                                            {item?.resolveTime}sec
+                                                        </div>}
+                                                        <div>
+                                                            {item?.isResolved && <FaCheckCircle className="resolve-icon" />}
+                                                            {item?.isResolved ? '  Resolved' : 'Not Resolved'}
+                                                        </div>
+                                                    </div>
                                                 </div>
-                                                <div>
-                                                    <FaCheckCircle className="resolve-icon" />
-                                                    Resolved
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div className="textpart-box">
-                                            <div className="textpart-upper">
-                                                <p>
-                                                    Lorem Ipsum is simply dummy text of the printing
-                                                    andtypesetting industry?{" "}
-                                                </p>
-                                            </div>
-                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
-                                            <div className="textpart-mid"></div>
-                                            <p style={{ border: "1px solid #dfdfdf" }}></p>
-                                            <div className="textpart-lower">
-                                                <div>
-                                                    <IoMdTime />
-                                                    05:09
-                                                </div>
-                                                <div>
-                                                    <FaCheckCircle className="cancel-icon" />
-                                                    Not Resolved
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+
+                                            </div ></>)
+                                    }) : 'NO Doubts yet'}
+                                    <input type='text' value={doubtText} onChange={handleDoubtText} />
                                     <button onClick={() => handleTextDoubt()}>
                                         Ask Text Doubt
                                     </button>
@@ -341,26 +356,23 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
                         {tabs?.poll && (
                             <div className="pole-container">
                                 <div style={{ width: 150, height: 150 }}>
-                                    <CircularProgressbar value={10} maxValue={20} text="10 sec" />
+                                    <CircularProgressbar value={10} maxValue={pollData?.duration} text="10 sec" />
                                 </div>
 
                                 <div className="poll-options">
-                                    <div className="poll-opt-box">
-                                        <input type="radio" />
-                                        <p>1</p>
-                                    </div>
-                                    <div className="poll-opt-box">
-                                        <input type="radio" />
-                                        <p>2</p>
-                                    </div>
-                                    <div className="poll-opt-box">
-                                        <input type="radio" />
-                                        <p>3</p>
-                                    </div>
-                                    <div className="poll-opt-box">
-                                        <input type="radio" />
-                                        <p>4</p>
-                                    </div>
+                                    {pollData?.options?.map((item, index) => {
+                                        return (<>
+                                            <div className="poll-opt-box" key={index}>
+                                                <input type="radio" onChange={() => setPollOptions([item])} />
+                                                <p>{item}</p>
+                                            </div>
+                                        </>)
+                                    })}
+                                    <button onClick={() => {
+                                        handlePollResponse()
+                                    }}>Submit Poll</button>
+
+
                                 </div>
                             </div>
                         )}
@@ -439,8 +451,8 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
                 </div>
 
 
-            </div>
-            <div className="chat-end">
+            </div >
+            {tabs?.chat && <div className="chat-end">
                 <div className="input-box">
                     <input
                         type="text"
@@ -455,6 +467,7 @@ const ChatContainer = ({ doubtsEnabled, nameOfRoom, participantList, handleVideo
                     <SendIcon onClick={handleSend} className="chat-end-icon" />
                 </div>
             </div>
+            }
 
         </>
     );
