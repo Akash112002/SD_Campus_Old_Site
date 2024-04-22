@@ -8,7 +8,7 @@ const Lectures = ({ subjectData, from }) => {
   console.log('subjectData', subjectData)
   const { lecturesOfBatch, getLecturesOfSubject } = useContext(CoursesData);
   useEffect(() => {
-    getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);
+    getLecturesOfSubject(subjectData?.batchId, subjectData?.subjectId);
   }, []);
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
