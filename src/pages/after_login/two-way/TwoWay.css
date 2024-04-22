@@ -7,7 +7,7 @@
   justify-content: center;
   color: aquamarine;
   padding: 20px 10px;
-  border-radius: 10px;
+  border-radius: 10px 10px 0px 0px;
 }
 
 .two-way-icon {
@@ -58,8 +58,8 @@
 
 .tabs_main {
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  margin-top: -1rem;
 }
-
 
 .start-class {
   height: 500px;
@@ -73,4 +73,55 @@
   align-items: center;
   justify-content: center;
   flex-direction: column;
+}
+
+@media (max-width: 768px) {
+  .two-way-container {
+    flex-direction: column;
+    margin-top: 1rem;
+    padding: 10px;
+  }
+
+  .two-way-left-container,
+  .chat-box-wrapper {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .two-way-container {
+    margin-top: 0;
+    padding: 0px;
+  }
+
+  .host-yet-joined {
+    height: 35vh;
+    border-radius: 0px;
+  }
+
+  .two-way-nav {
+    padding: 1.5rem 2rem;
+    box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-content {
+    font-size: 0.9rem;
+  }
+
+  .two-way-icon {
+    font-size: 1rem;
+  }
+  .host-yet-joined > h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .nav-content {
+    font-size: 0.8rem;
+  }
+
+  .two-way-icon {
+    font-size: 0.9rem;
+  }
 }

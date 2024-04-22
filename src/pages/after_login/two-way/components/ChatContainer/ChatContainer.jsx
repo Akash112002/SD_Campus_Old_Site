@@ -66,65 +66,70 @@ const ChatContainer = ({
     }
   };
 
-
   //getting Doubts
 
   const getDoubts = () => {
-    socket.emit('getDoubts', {
-      lectureId: lectureId,
-      token: localStorage.getItem('token')
-    }, (data) => {
-      setDoubts(data)
-      console.log(data)
-    })
-  }
+    socket.emit(
+      "getDoubts",
+      {
+        lectureId: lectureId,
+        token: localStorage.getItem("token"),
+      },
+      (data) => {
+        setDoubts(data);
+        console.log(data);
+      }
+    );
+  };
 
-  const [doubts, setDoubts] = useState([])
+  const [doubts, setDoubts] = useState([]);
   useEffect(() => {
     if (doubtsEnabled) {
-      getDoubts()
-      socket.on('response-admin-to-user', (data) => {
-        console.log('data', data)
+      getDoubts();
+      socket.on("response-admin-to-user", (data) => {
+        console.log("data", data);
         if (data?.status) {
-          handleVideo()
+          handleVideo();
+        } else {
+          toast.error("Request Declined");
         }
-        else { toast.error('Request Declined') }
-      })
+      });
     }
-  }, [doubtsEnabled])
+  }, [doubtsEnabled]);
 
-
-  console.log('doubts', doubts)
+  console.log("doubts", doubts);
 
   const handleVideoDoubt = () => {
-
-    socket.emit('permission-user-to-admin', {
+    socket.emit("permission-user-to-admin", {
       userId: socket.id,
       name: name,
-      for: 'video',
-      status: true
-    })
-  }
+      for: "video",
+      status: true,
+    });
+  };
   const handleTextDoubt = () => {
-    if (doubtText !== '') {
-      socket.emit('postDoubt', {
-        title: doubtText,
-        lectureId: lectureId,
-        time: 10,
-        token: localStorage.getItem('token')
-      }, (data) => {
-        console.log('doubt data', data)
-        getDoubts()
-        setDoubtText('')
-      })
+    if (doubtText !== "") {
+      socket.emit(
+        "postDoubt",
+        {
+          title: doubtText,
+          lectureId: lectureId,
+          time: 10,
+          token: localStorage.getItem("token"),
+        },
+        (data) => {
+          console.log("doubt data", data);
+          getDoubts();
+          setDoubtText("");
+        }
+      );
+    } else {
+      toast.error("Enter Something...");
     }
-    else {
-      toast.error('Enter Something...')
-    }
-  }
+  };
   // const [pollId, setPollId] = useState('')
-  const [leaderBoard, setLeaderBoard] = useState([])
-  console.log('Is Lecture Id', lectureId)
+  const [leaderBoard, setLeaderBoard] = useState([]);
+  console.log("Is Lecture Id", lectureId);
   // const handlePollResponse = () => {
   // }
   //getting Doubts
@@ -181,23 +186,27 @@ const ChatContainer = ({
       {
         lectureId: lectureId,
         options: pollOptions,
-        token: localStorage.getItem('token'),
+        token: localStorage.getItem("token"),
         duration: 10,
-        pollId: pollId
-      }, (data) => {
-        console.log('doubt data', data)
-        socket.emit('getPollLeaderBoardForUser', {
-          lectureId: lectureId,
-          pollId: pollId,
-          token: localStorage.getItem('token'),
-
-        }, (Leaderboard) => {
-          console.log('LeaderBoard=>', Leaderboard)
-          setLeaderBoard(Leaderboard)
-        }
-        )
-      })
-  }
+        pollId: pollId,
+      },
+      (data) => {
+        console.log("doubt data", data);
+        socket.emit(
+          "getPollLeaderBoardForUser",
+          {
+            lectureId: lectureId,
+            pollId: pollId,
+            token: localStorage.getItem("token"),
+          },
+          (Leaderboard) => {
+            console.log("LeaderBoard=>", Leaderboard);
+            setLeaderBoard(Leaderboard);
+          }
+        );
+      }
+    );
+  };
 
   useEffect(() => {
     // socket.on("doubt-added", () => {
@@ -225,10 +234,7 @@ const ChatContainer = ({
   // console.log('MSG LIST', msgList)
   console.log("Tabs", tabs);
 
-
-
-
-  const [pollData, setPollData] = useState([])
+  const [pollData, setPollData] = useState([]);
   useEffect(() => {
     socket.on("doubt-added", () => {
       toast.success("Added");
@@ -236,7 +242,7 @@ const ChatContainer = ({
     socket.on("doubt-solved", (data) => {
       toast.success("solved");
       console.log("solved Doubt", data);
-      getDoubts()
+      getDoubts();
     });
     socket.on("student-submission-started", () => {
       toast.success("poll Started");
@@ -249,8 +255,8 @@ const ChatContainer = ({
         (data) => {
           console.log("Data of poll", data);
           setPollId(data?.data?.pollId);
-          setPollData(data?.data)
-          setTimeLeft(data?.data?.duration)
+          setPollData(data?.data);
+          setTimeLeft(data?.data?.duration);
         }
       );
     });
@@ -259,37 +265,30 @@ const ChatContainer = ({
   console.log("Tabs", pollData);
 
   //doubt text
-  const [doubtText, setDoubtText] = useState('')
+  const [doubtText, setDoubtText] = useState("");
   const handleDoubtText = (e) => {
-
-    setDoubtText(e.target.value)
-
-  }
-
-
+    setDoubtText(e.target.value);
+  };
 
   //pollTimer
   //timer
   const [timeLeft, setTimeLeft] = useState(-1);
 
-
-
   useEffect(() => {
     if (timeLeft === 0) {
       console.log("TIME LEFT IS 0");
-      setTimeLeft('Finished')
+      setTimeLeft("Finished");
     }
 
     // exit early when we reach 0
     if (timeLeft == -1) {
-      setTimeLeft('Not Started')
-      return
-    };
+      setTimeLeft("Not Started");
+      return;
+    }
 
     // save intervalId to clear the interval when the
     // component re-renders
     const intervalId = setInterval(() => {
-
       setTimeLeft(timeLeft - 1);
     }, 1000);
 
@@ -299,10 +298,10 @@ const ChatContainer = ({
     // when we update it
   }, [timeLeft]);
 
-  console.log('TimeLeft', timeLeft)
+  console.log("TimeLeft", timeLeft);
 
   //pollOptions
-  const [pollOptions, setPollOptions] = useState([])
+  const [pollOptions, setPollOptions] = useState([]);
   return (
     <>
       <Toaster />
@@ -322,7 +321,7 @@ const ChatContainer = ({
                 });
               }}
             >
-              <MdChatBubbleOutline />
+              <MdChatBubbleOutline className="chat-upper-icon" />
               Chat
             </span>
             <span
@@ -337,7 +336,7 @@ const ChatContainer = ({
                 });
               }}
             >
-              <MdOutlineLiveHelp />
+              <MdOutlineLiveHelp className="chat-upper-icon" />
               Doubt
             </span>
             <span
@@ -352,7 +351,7 @@ const ChatContainer = ({
                 });
               }}
             >
-              <MdOutlineAlignVerticalBottom />
+              <MdOutlineAlignVerticalBottom className="chat-upper-icon" />
               Poll
             </span>
           </div>
@@ -360,7 +359,6 @@ const ChatContainer = ({
             {tabs?.chat &&
               (msgList?.length > 0 ? (
                 msgList?.map((item, index) => {
-
                   return (
                     <div
                       className="msg-reply-container"
@@ -378,13 +376,17 @@ const ChatContainer = ({
                         {/* <span className="from-to-box" style={{}} > {
                                     `${item?.name?.slice(0, 10)}...`} 
                                     from <span style={{ color: '#b042f5' }}>{item?.batchName ? item?.batchName : 'All'}</span> to <span style={{ color: '#b042f5' }}>{item?.to !== '' ? item?.to : 'hi'}</span></span> */}
-                        <span className="from-to-box" style={{}} >{item?.name}</span>
-                        <span className='msg-box' style={{}}>{item?.msg}</span>
+                        <span className="from-to-box" style={{}}>
+                          {item?.name}
+                        </span>
+                        <span className="msg-box" style={{}}>
+                          {item?.msg}
+                        </span>
                       </Typography>
-
-
-                    </div>)
-                })) : (
+                    </div>
+                  );
+                })
+              ) : (
                 <div className="empty-chat">
                   <img src={emptychatimg} alt="emptychat" />
                   <div className="empty-chat-descrip">
@@ -396,132 +398,182 @@ const ChatContainer = ({
                   </div>
                 </div>
               ))}
-            {(tabs?.doubt?.text || tabs?.doubt?.video) && <div className="ask-doubt-container">
-              <div className="doubt-btn-container">
-                <button
-                  onClick={() => {
-                    setTabs({
-                      chat: false,
-                      doubt: {
-                        text: false,
-                        video: true,
-                      },
-                      poll: false,
-                    });
-                  }}
-                  className="video-btn"
-                >
-                  Video
-                </button>
-                <button
-                  onClick={() => {
-                    setTabs({
-                      chat: false,
-                      doubt: {
-                        text: true,
-                        video: false,
-                      },
-                      poll: false,
-                    });
-                  }}
-                  className="text-btn"
-                >
-                  Text
-                </button>
+            {(tabs?.doubt?.text || tabs?.doubt?.video) && (
+              <div className="ask-doubt-container">
+                <div className="doubt-btn-container">
+                  <button
+                    onClick={() => {
+                      setTabs({
+                        chat: false,
+                        doubt: {
+                          text: false,
+                          video: true,
+                        },
+                        poll: false,
+                      });
+                    }}
+                    className="video-btn"
+                  >
+                    Video
+                  </button>
+                  <button
+                    onClick={() => {
+                      setTabs({
+                        chat: false,
+                        doubt: {
+                          text: true,
+                          video: false,
+                        },
+                        poll: false,
+                      });
+                    }}
+                    className="text-btn"
+                  >
+                    Text
+                  </button>
+                </div>
               </div>
-            </div>
+            )}
 
-            }
-
-            {tabs?.doubt?.text && <>
-              <div>
-
-                {doubts?.data?.length > 0 ? doubts?.data?.map((item, index) => {
-                  return (<>
-                    <div className="ask-doubt-textpart">
-                      <div className="textpart-box">
-                        <div className="textpart-upper">
-                          <p>
-                            {item?.title}{" "}
-                          </p>
-                        </div>
-                        <p style={{ border: "1px solid #dfdfdf" }}></p>
-                        <div className="textpart-mid">
-                          <p>
-                            {item?.isResolved ? item?.answer : 'Yet to be resolved'}{" "}
-                          </p>
-                        </div>
-                        <p style={{ border: "1px solid #dfdfdf" }}></p>
-                        <div className="textpart-lower">
-                          {item?.isResolved && < div >
-                            <IoMdTime />
-                            {item?.resolveTime}sec
-                          </div>}
-                          <div>
-                            {item?.isResolved && <FaCheckCircle className="resolve-icon" />}
-                            {item?.isResolved ? '  Resolved' : 'Not Resolved'}
+            {tabs?.doubt?.text && (
+              <>
+                <div>
+                  {doubts?.data?.length > 0 ? (
+                    doubts?.data?.map((item, index) => {
+                      return (
+                        <>
+                          <div className="ask-doubt-textpart">
+                            <div className="textpart-box">
+                              <div className="textpart-upper">
+                                <p>{item?.title} </p>
+                              </div>
+                              <p style={{ border: "1px solid #dfdfdf" }}></p>
+                              <div className="textpart-mid">
+                                <p>
+                                  {item?.isResolved
+                                    ? item?.answer
+                                    : "Yet to be resolved"}{" "}
+                                </p>
+                              </div>
+                              <p style={{ border: "1px solid #dfdfdf" }}></p>
+                              <div className="textpart-lower">
+                                {item?.isResolved && (
+                                  <div>
+                                    <IoMdTime />
+                                    {item?.resolveTime}sec
+                                  </div>
+                                )}
+                                <div>
+                                  {item?.isResolved && (
+                                    <FaCheckCircle className="resolve-icon" />
+                                  )}
+                                  {item?.isResolved
+                                    ? "  Resolved"
+                                    : "Not Resolved"}
+                                </div>
+                              </div>
+                            </div>
                           </div>
-                        </div>
-                      </div>
-
-                    </div ></>)
-                }) : <div className="ask-doubt-videopart">
-                  <img src={nodoubt} alt="videopart" />
+                        </>
+                      );
+                    })
+                  ) : (
+                    <div className="ask-doubt-videopart">
+                      <img src={nodoubt} alt="videopart" />
+                      <p>
+                        Please few minutes wait host to provide access to
+                        real-time Communication.
+                      </p>
+                    </div>
+                  )}
+                  <div className="doubt-input-box">
+                    {" "}
+                    <input
+                      placeholder="Enter Your Doubt.."
+                      className="ask-text-doubt"
+                      type="text"
+                      value={doubtText}
+                      onChange={handleDoubtText}
+                    />
+                    <button
+                      className="ask-doubt-button"
+                      onClick={() => handleTextDoubt()}
+                    >
+                      Ask Text Doubt
+                    </button>
+                  </div>
+                </div>
+                {/* <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button> */}
+              </>
+            )}
+            {tabs?.doubt?.video && (
+              <div>
+                <div className="ask-doubt-videopart">
+                  <img src={videopart} alt="videopart" />
                   <p>
-                    Please few minutes wait host to provide access to
-                    real-time Communication.
+                    Please few minutes wait host to provide access to real-time
+                    Communication.
                   </p>
-                </div>}
-                <div className="input-box"> <input placeholder="Enter Your Doubt.." className="ask-text-doubt" type='text' value={doubtText} onChange={handleDoubtText} />
-                  <button className="ask-doubt-button" onClick={() => handleTextDoubt()}>
-                    Ask Text Doubt
-                  </button></div>
-
+                </div>
+                <div className="video-doubt-button">
+                  <button
+                    className="ask-doubt-button"
+                    style={{ height: "40px", padding: "10px" }}
+                    onClick={() => handleVideoDoubt()}
+                  >
+                    Ask Video Doubt
+                  </button>
+                </div>
               </div>
-              {/* <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button> */}
-            </>}
-            {tabs?.doubt?.video && <div>
-              <div className="ask-doubt-videopart">
-                <img src={videopart} alt="videopart" />
-                <p>
-                  Please few minutes wait host to provide access to
-                  real-time Communication.
-                </p>
-              </div>
-              <div className="video-doubt-button" >
-                <button className="ask-doubt-button" style={{ height: '40px', padding: '10px' }} onClick={() => handleVideoDoubt()}>
-                  Ask Video Doubt
-                </button>
-              </div>
-            </div>
-            }
+            )}
 
             {/* {tabs?.poll && 'Poll'} */}
-            {tabs?.poll && (
-              !leaderBoard?.length > 0 ? (
+            {tabs?.poll &&
+              (!leaderBoard?.length > 0 ? (
                 <div className="pole-container">
                   <div style={{ width: 150, height: 150 }}>
-                    <CircularProgressbar value={timeLeft} maxValue={pollData?.duration} text={timeLeft == -1 ? 'Not Started...' : timeLeft == NaN ? 'Not Started' : timeLeft} />
+                    <CircularProgressbar
+                      value={timeLeft}
+                      maxValue={pollData?.duration}
+                      text={
+                        timeLeft == -1
+                          ? "Not Started..."
+                          : timeLeft == NaN
+                          ? "Not Started"
+                          : timeLeft
+                      }
+                    />
                   </div>
 
                   <div className="poll-options">
                     {pollData?.options?.map((item, index) => {
-                      return (<>
-                        <div className="poll-opt-box" key={index}>
-                          <input type="radio" onChange={() => setPollOptions([item])} />
-                          <p>{item}</p>
-                        </div>
-                      </>)
+                      return (
+                        <>
+                          <div className="poll-opt-box" key={index}>
+                            <input
+                              type="radio"
+                              onChange={() => setPollOptions([item])}
+                            />
+                            <p>{item}</p>
+                          </div>
+                        </>
+                      );
                     })}
                     <div className="video-doubt-button">
-                      <button className='ask-doubt-button' style={{ height: '40px', padding: '10px' }} onClick={() => {
-                        handlePollResponse()
-                      }}>Submit Poll</button>
+                      <button
+                        className="submit-pole-btn"
+                        style={{ height: "40px", padding: "10px" }}
+                        onClick={() => {
+                          handlePollResponse();
+                        }}
+                      >
+                        Submit Poll
+                      </button>
                     </div>
-
-
                   </div>
-                </div>) : (<div className="pole-result">
+                </div>
+              ) : (
+                <div className="pole-result">
                   <div className="pole">
                     {" "}
                     <div style={{ width: 130, height: 130 }}>
@@ -558,9 +610,8 @@ const ChatContainer = ({
                   <div className="pole-result-wrapper">
                     <div className="pole-result-container"></div>
                   </div>
-                </div>)
-            )}
-
+                </div>
+              ))}
 
             {/* {(tabs?.doubt?.text || tabs?.doubt?.video) && (
               <div className="ask-doubt-container">
@@ -598,7 +649,6 @@ const ChatContainer = ({
                 </div>
               </div>
             )} */}
-
 
             {/* {tabs?.doubt?.video && (
               <div>
@@ -813,27 +863,26 @@ const ChatContainer = ({
                         </div>
                     )} */}
             {/* // </div > */}
-
-
-          </div >
-          {tabs?.chat && <div className="chat-end">
-            <div className="input-box">
-              <input
-                type="text"
-                placeholder="Enter Something..."
-                value={msg}
-                onChange={handleChange}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter") handleSend();
-                }}
-              />
-              <MdOutlineEmojiEmotions className="emoji-icon" />
-              <SendIcon onClick={handleSend} className="chat-end-icon" />
-            </div>
           </div>
-          }
-        </div >
-      </div >
+          {tabs?.chat && (
+            <div className="chat-end">
+              <div className="input-box">
+                <input
+                  type="text"
+                  placeholder="Enter Something..."
+                  value={msg}
+                  onChange={handleChange}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") handleSend();
+                  }}
+                />
+                <MdOutlineEmojiEmotions className="emoji-icon" />
+                <SendIcon onClick={handleSend} className="chat-end-icon" />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </>
   );
 };

@@ -245,10 +245,20 @@ const App = () => {
           />
 
           <Route path="/course_details" element={<CourseDetails />} />
-          <Route path="/learning/my-profile" element={<MyProfileAfterLogin />} />
-          <Route path="/learning/my-purchase" element={<MyPurchaseAfterLogin />} />
-          <Route path="/learning/:categorySlug/:batchSlug/checkout" element={<CheckoutPage />} />
-          <Route path="/two-way/:lectureId/:batchSlug" element={<TwoWay />} />
+          <Route
+            path="/learning/my-profile"
+            element={<MyProfileAfterLogin />}
+          />
+          <Route
+            path="/learning/my-purchase"
+            element={<MyPurchaseAfterLogin />}
+          />
+          <Route
+            path="/learning/:categorySlug/:batchSlug/checkout"
+            element={<CheckoutPage />}
+          />
+          {/* <Route path="/two-way/:lectureId/:batchSlug" element={<TwoWay />} /> */}
+          <Route path="/two-way" element={<TwoWay />} />
         </Routes>
 
         <Whatsapp />

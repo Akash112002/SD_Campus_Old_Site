@@ -12,3 +12,13 @@
   gap: 8px;
   color: var(--textGray);
 }
+
+@media (max-width: 500px) {
+  .info-upper > h1 {
+    font-size: 1.3rem;
+  }
+
+  .info-lower {
+    font-size: 0.9rem;
+  }
+}

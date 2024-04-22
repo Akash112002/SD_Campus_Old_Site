@@ -21,3 +21,9 @@
   gap: 2rem;
   padding: 1.5rem 1rem;
 }
+
+@media (max-width: 500px) {
+  .twoway_resourses_pdf {
+    flex-direction: column;
+  }
+}
