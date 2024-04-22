@@ -1,5 +1,15 @@
 #myVideo {
-    max-width: 400px;
-    max-height: 400px;
+    max-width: 500px;
+    max-height: 500px;
     border-radius: 10px;
+
+}
+
+.my-video-parent {
+    position: fixed;
+    right: 5%;
+    bottom: 10%;
+    position: absolute;
+    right: 5%;
+    bottom: 10%;
 }

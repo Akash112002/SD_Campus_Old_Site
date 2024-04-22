@@ -22,7 +22,7 @@ const TwoWayVideo = ({ isProduceStart }) => {
             </div>
 
             <div style={{ width: !isProduceStart ? '0px' : '100%', height: !isProduceStart ? '0px' : '100%', overflow: 'hidden' }}>
-                <MyVideo />
+                <MyVideo isProduceStart={isProduceStart} />
             </div>
         </>
     )

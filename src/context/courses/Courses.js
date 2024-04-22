@@ -1735,7 +1735,7 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchSlug=${batchSlug}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLecturesOfSubject?subjectId=${subjectId}&batchId=${batchSlug}`,
         config
       )
       .then((res) => {
@@ -1772,7 +1772,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const getLectureById = async (id, slug) => {
+  const getLectureById = async (id, slug, from = '') => {
     setLoading(true);
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -1793,6 +1793,14 @@ export const CoursesDataContext = ({ children }) => {
         // setBlog(res?.data?.data);
 
         setLectureDetails(res?.data?.data);
+        if (from == 'two-way') {
+          console.log('came herer')
+          setTimeout(() => {
+            // console.log('res', document.getElementById('start-consume'))
+            // document.getElementById('start-consume').click()
+          }, 2000)
+
+        }
         setLoading(false);
       })
       .catch((e) => console.log(e));

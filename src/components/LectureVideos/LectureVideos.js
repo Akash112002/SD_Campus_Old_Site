@@ -2,7 +2,7 @@ import React from "react";
 import "./LectureVideos.css";
 import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
 import CryptoJS from 'crypto-js';
@@ -11,6 +11,7 @@ import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
 
 const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
+  const navigate = useNavigate()
   function formatDateTime(inputDateTimeString) {
     // console.log("Initail Date", inputDateTimeString)
     // var date = new Date(inputDateTimeString);
@@ -29,6 +30,8 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     return date;
   }
 
+  console.log('Lectire', lecturesOfBatch)
+
   const handleClick = (e, item) => {
     e.preventDefault();
 
@@ -45,8 +48,14 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
       let secretKey = "SDCAMPUS"
       let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
       const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-      if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
-      else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
+      navigate(`/two-way/${item?._id}/${batchSlug}`, {
+        state: {
+          lectureDetails: item
+        }
+      })
+      // window.location.href = `/two-way/${item?._id}/${batchSlug}`
+      // if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
+      // else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
     }
     // currentDate = currentDate.getDate()
   }
@@ -64,12 +73,13 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}>
+              <NavLink key={index} to={`/two-way/${lecturesOfBatch?._id}/${batchSlug}`} onClick={(e) => handleClick(e, item)}>
+                {/* // <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}> */}
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
                   <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
                   <div className="yt_description">
-                    <h1 style={{ color: "#000" }}>{item.lectureTitle}</h1>
+                    <h1 style={{ color: "#000" }}>{item.lectureTitle ? item?.lectureTitle : item?.lecture_title}</h1>
 
                     <div className="descrip_mid">
                       <div className="left_descrip">
