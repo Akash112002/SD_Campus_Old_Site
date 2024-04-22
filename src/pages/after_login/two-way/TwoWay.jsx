@@ -26,13 +26,14 @@ const TwoWay = () => {
 
 
     const location = useLocation()
-    let lectureDetails = location?.state?.lectureDetails
+    // let lectureDetails = location?.state?.lectureDetails
 
     const { lectureId, batchSlug } = useParams()
 
-    const { setTranportState, tranportState, getLectureById, } = useContext(CoursesData);
+    const { setTranportState, tranportState, getLectureById, lectureDetails } = useContext(CoursesData);
 
     //device
+    console.log('Lecture details using new endpi=oint', lectureDetails)
     const [devicee, setDevicee] = useState();
 
     //chat tabs
@@ -48,7 +49,7 @@ const TwoWay = () => {
     //user data
     const name = JSON.parse(localStorage.getItem("details"))?.name;
     const userId = JSON.parse(localStorage.getItem("details")).id;
-    console.log("USERID", userId);
+    // console.log("USERID", userId);
 
     const [isStreamStarted, setStreamStarted] = useState(false);
     const [rtpCapabilitiesState, setRtpCapablitiesState] = useState(false);
@@ -162,12 +163,12 @@ const TwoWay = () => {
     //getting local stream
     useEffect(() => {
         socket.on("connection-success", ({ socketId }) => { });
-
+        getLectureById(lectureId, batchSlug)
         // joinRoom()
         // getLocalStream()
     }, [])
     const getLocalStream = () => {
-        console.log('CAME HERE IN GET LOCAL')
+        // console.log('CAME HERE IN GET LOCAL')
         navigator.mediaDevices.getUserMedia({
             audio: true,
             video: {
@@ -178,8 +179,8 @@ const TwoWay = () => {
         })
             .then(streamSuccess)
             .catch(error => {
-                console.log('stream error   ')
-                console.log(error.message)
+                // console.log('stream error   ')
+                // console.log(error.message)
             })
     }
     const streamSuccess = (stream) => {
@@ -187,8 +188,8 @@ const TwoWay = () => {
         myVideo.srcObject = stream;
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
-        console.log("AUDIO PARAMS IN GET LOCAL", stream);
-        console.log("AUDIO PARAMS IN GET LOCAL", audioParams);
+        // console.log("AUDIO PARAMS IN GET LOCAL", stream);
+        // console.log("AUDIO PARAMS IN GET LOCAL", audioParams);
         videoParams = { track: stream.getVideoTracks()[0], ...videoParams };
         // createDevice()
         createSendTransport();
@@ -199,7 +200,7 @@ const TwoWay = () => {
         socket.emit(
             "joinRoom",
             {
-                roomName: [lectureDetails.roomDetails?.id ?? ""],
+                roomName: [lectureDetails?.roomDetails?.id ?? ""],
                 name: JSON.parse(localStorage.getItem("details"))?.name,
                 isAdmin: false,
                 // adminId: socket.id
@@ -222,7 +223,7 @@ const TwoWay = () => {
                         if (status?.doubtsEnabled) {
                             toast.success("Doubts enabled...");
                         }
-                        console.log("doubt status session", status);
+                        // console.log("doubt status session", status);
                     }
                 );
             }
@@ -269,7 +270,7 @@ const TwoWay = () => {
         // createDevice()
         let capa;
         socket.emit("getRtpCapabilities", {}, async (data) => {
-            console.log("RTP", data?.rtpa);
+            // console.log("RTP", data?.rtpa);
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
@@ -281,7 +282,7 @@ const TwoWay = () => {
                 async ({ params }) => {
                     // The server sends back params needed
                     // to create Send Transport on the client side
-                    console.log("Calll in web rtc");
+                    // console.log("Calll in web rtc");
                     if (params.error) {
                         console.log(params.error);
                         return;
@@ -291,7 +292,7 @@ const TwoWay = () => {
                     // based on the server's producer transport params
                     // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
 
-                    console.log("DEVICEEE", device);
+                    // console.log("DEVICEEE", device);
                     producerTransport = device.createSendTransport(params);
                     // setProducerState(producerTransport)
                     setTranportState(producerTransport);
@@ -357,7 +358,7 @@ const TwoWay = () => {
                 }
             );
         });
-        console.log("RTPA", device);
+        // console.log("RTPA", device);
 
         // see server's socket.on('createWebRtcTransport', sender?, ...)
         // this is a call from Producer, so sender = true
@@ -641,7 +642,7 @@ const TwoWay = () => {
 
     // server informs the client of a new producer just joined
     socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
-        console.log("new-producer", producerId, socketId, name, isAdmin);
+        // console.log("new-producer", producerId, socketId, name, isAdmin);
         if (isAdmin) {
             setStreamStarted(true);
             signalNewConsumerTransport(producerId);
@@ -676,7 +677,7 @@ const TwoWay = () => {
     });
     const curr_date = dayjs().format("DD-MM-YYYY HH:mm:ss");
 
-    console.log("Lecture Details=>", lectureDetails);
+    // console.log("Lecture Details=>", lectureDetails);
 
     //device states
     const [isMic, setIsMic] = useState(false);
@@ -695,20 +696,20 @@ const TwoWay = () => {
     };
 
     //stop produce
-    console.log("Transport==>Before==>", tranportState);
+    // console.log("Transport==>Before==>", tranportState);
     const stopProduce = async () => {
-        console.log("Transport==>==>", tranportState);
+        // console.log("Transport==>==>", tranportState);
         // await videoProducerState.close()
         await tranportState?.close();
         setIsProduceStart(false);
     };
-    console.log("Transport==>After==>", producerTransportState);
+    // console.log("Transport==>After==>", producerTransportState);
 
     //Recieving message
     const [msgList, setMsgList] = useState([]);
     useEffect(() => {
         socket.on("recieve-message", (data) => {
-            console.log(data);
+            // console.log(data);
             setMsgList((prev) => [...prev, data]);
         });
     }, []);
@@ -716,7 +717,7 @@ const TwoWay = () => {
     //sending message
     const sendMessage = (info) => {
         socket.emit("send-message", info, (data) => {
-            console.log("MSGGG=>", data);
+            // console.log("MSGGG=>", data);
         });
     };
 
@@ -724,7 +725,7 @@ const TwoWay = () => {
     const [doubtsEnabled, setDoubtEnabled] = useState(false);
     useEffect(() => {
         socket.on("informationAboutDoubtsStatus", (data) => {
-            console.log("doubt status", data);
+            // console.log("doubt status", data);
             setDoubtEnabled(data?.status);
             if (data?.status) {
                 toast.success("Doubts Enabled, You Can Ask Your Doubts...");
@@ -739,7 +740,7 @@ const TwoWay = () => {
     useEffect(() => {
         socket.on("participants", (data) => {
             setParticipantList(data);
-            console.log("Participants", data);
+            // console.log("Participants", data);
         });
     }, []);
 
@@ -754,7 +755,7 @@ const TwoWay = () => {
                 document.getElementById("produce-video").click();
                 // handleVideo()
             } else if (!data?.status) {
-                console.log("came", data);
+                // console.log("came", data);
                 document.getElementById("stop-produce").click();
                 // stopProduce()
                 // console.log('line764', producerTransportState)
@@ -777,13 +778,13 @@ const TwoWay = () => {
 
     useEffect(() => {
         socket.on('permission-admin-to-user', (data) => {
-            console.log('admin access', data)
+            // console.log('admin access', data)
             if (data?.status) {
                 handlingVideoFromAdmin(data)
             }
             else if (!data?.status) {
                 if (data?.for == 'video') {
-                    console.log('Here')
+                    // console.log('Here')
                     document.getElementById("stop-produce").click();
                 }
             }
@@ -791,21 +792,25 @@ const TwoWay = () => {
     }, [])
     const [startClassModal, setStartClassModal] = useState(true)
     const navigate = useNavigate()
-    console.log('lecture details via api', lectureDetails)
+    // console.log('lecture details via api', lectureDetails)
     return (
         <>
             <Toaster />
 
-            {startClassModal && < div className="start-class">
-                <p>{lectureDetails?.lecture_title}</p>
-                <div className="start-class-inner-div">  <button onClick={() => {
-                    joinRoom()
-                    setStartClassModal(false)
-                }}>Start Class</button>
-                    <button onClick={() => { navigate(-1) }}>Go Back</button>
-                </div>
+            {startClassModal &&
+                <div className="modal-parent-div">
+                    < div className="start-class">
+                        <p>{lectureDetails?.lecture_title ? lectureDetails?.lecture_title : lectureDetails?.lectureTitle}</p>
+                        <div className="start-class-inner-div">  <button onClick={() => {
+                            joinRoom()
+                            setStartClassModal(false)
+                        }}>Start Class</button>
+                            <button onClick={() => { navigate(-1) }}>Go Back</button>
+                        </div>
 
-            </div >}
+                    </div >
+                </div >
+            }
 
             <div className="two-way-nav">
                 <p className="nav-content">
@@ -846,7 +851,7 @@ const TwoWay = () => {
                         sendMessage={sendMessage}
                         socket={socket}
                         name={name}
-                        roomName={lectureDetails.roomDetails?.id ?? ""}
+                        roomName={lectureDetails?.roomDetails?.id ?? ""}
                         batch="batch"
                         userId={userId}
                     />

@@ -1794,7 +1794,7 @@ export const CoursesDataContext = ({ children }) => {
 
         setLectureDetails(res?.data?.data);
         if (from == 'two-way') {
-          console.log('came herer')
+          // console.log('came herer')
           setTimeout(() => {
             // console.log('res', document.getElementById('start-consume'))
             // document.getElementById('start-consume').click()

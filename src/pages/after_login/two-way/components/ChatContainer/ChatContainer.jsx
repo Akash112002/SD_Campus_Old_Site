@@ -94,7 +94,7 @@ const ChatContainer = ({
   }, [doubtsEnabled])
 
 
-  console.log('doubts', doubts)
+
 
   const handleVideoDoubt = () => {
 
@@ -176,6 +176,8 @@ const ChatContainer = ({
   const [pollId, setPollId] = useState("");
   console.log("Is Lecture Id", lectureId);
   const handlePollResponse = () => {
+
+    console.log('Polll', pollId, pollOptions, lectureId)
     socket.emit(
       "postResponse",
       {
@@ -186,42 +188,10 @@ const ChatContainer = ({
         pollId: pollId
       }, (data) => {
         console.log('doubt data', data)
-        socket.emit('getPollLeaderBoardForUser', {
-          lectureId: lectureId,
-          pollId: pollId,
-          token: localStorage.getItem('token'),
 
-        }, (Leaderboard) => {
-          console.log('LeaderBoard=>', Leaderboard)
-          setLeaderBoard(Leaderboard)
-        }
-        )
       })
   }
 
-  useEffect(() => {
-    // socket.on("doubt-added", () => {
-    //   toast.success("Added");
-    // });
-    // socket.on("doubt-solved", (data) => {
-    //   toast.success("solved");
-    //   console.log("solved Doubt");
-    // });
-    // socket.on("student-submission-started", () => {
-    //   toast.success("poll Started");
-    //   socket.emit(
-    //     "getPoll",
-    //     {
-    //       lectureId: "65face7272faec4d0365f078",
-    //       token: localStorage.getItem("token"),
-    //     },
-    //     (data) => {
-    //       console.log("Data of poll", data);
-    //       setPollId(data?.data?.pollId);
-    //     }
-    //   );
-    // });
-  }, []);
   // console.log('MSG LIST', msgList)
   console.log("Tabs", tabs);
 
@@ -243,7 +213,7 @@ const ChatContainer = ({
       socket.emit(
         "getPoll",
         {
-          lectureId: "65face7272faec4d0365f078",
+          lectureId: lectureId,
           token: localStorage.getItem("token"),
         },
         (data) => {
@@ -299,7 +269,42 @@ const ChatContainer = ({
     // when we update it
   }, [timeLeft]);
 
-  console.log('TimeLeft', timeLeft)
+
+  useEffect(() => {
+    if (timeLeft == 0) {
+      socket.emit('getPollLeaderBoardForUser', {
+        lectureId: lectureId,
+        pollId: pollId,
+        token: localStorage.getItem('token'),
+
+      }, (Leaderboard) => {
+        console.log('LeaderBoard=>', Leaderboard)
+        setLeaderBoard(Leaderboard)
+      }
+      )
+    }
+    // socket.on("doubt-added", () => {
+    //   toast.success("Added");
+    // });
+    // socket.on("doubt-solved", (data) => {
+    //   toast.success("solved");
+    //   console.log("solved Doubt");
+    // });
+    // socket.on("student-submission-started", () => {
+    //   toast.success("poll Started");
+    //   socket.emit(
+    //     "getPoll",
+    //     {
+    //       lectureId: "65face7272faec4d0365f078",
+    //       token: localStorage.getItem("token"),
+    //     },
+    //     (data) => {
+    //       console.log("Data of poll", data);
+    //       setPollId(data?.data?.pollId);
+    //     }
+    //   );
+    // });
+  }, [timeLeft]);
 
   //pollOptions
   const [pollOptions, setPollOptions] = useState([])
@@ -498,7 +503,7 @@ const ChatContainer = ({
 
             {/* {tabs?.poll && 'Poll'} */}
             {tabs?.poll && (
-              !leaderBoard?.length > 0 ? (
+              !leaderBoard?.status ? (
                 <div className="pole-container">
                   <div style={{ width: 150, height: 150 }}>
                     <CircularProgressbar value={timeLeft} maxValue={pollData?.duration} text={timeLeft == -1 ? 'Not Started...' : timeLeft == NaN ? 'Not Started' : timeLeft} />
