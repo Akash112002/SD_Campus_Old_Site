@@ -2,12 +2,12 @@
 import MyVideo from './MyVideo/MyVideo'
 import './TwoWayVideo.css'
 
-const TwoWayVideo = ({ isProduceStart }) => {
+const TwoWayVideo = ({ isProduceStart, onDoubleClickHandler }) => {
 
 
-    const onDoubleClickHandler = () => {
-        console.log('Coming')
-    }
+    // const onDoubleClickHandler = () => {
+    //     console.log('Coming')
+    // }
 
     console.log('IsVideo', isProduceStart)
     return (

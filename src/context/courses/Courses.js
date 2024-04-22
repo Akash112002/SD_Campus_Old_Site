@@ -1735,7 +1735,7 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getLecturesOfSubject?subjectId=${subjectId}&batchId=${batchSlug}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchSlug=${batchSlug}`,
         config
       )
       .then((res) => {

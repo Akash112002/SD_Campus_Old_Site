@@ -47,6 +47,7 @@ const MyVideo = ({ isProduceStart }) => {
             <div className='my-video-parent' style={{ display: !isProduceStart ? 'none' : '' }}>
                 <button onClick={() => { handleClick('myVideo') }}>Pip</button>
                 <button onClick={() => { handleClosePip('myVideo') }}>Exit</button>
+                <button onClick={() => { document?.getElementById('stop-produce')?.click() }}>Stop Produce</button>
                 <video id='myVideo' autoPlay ></video>
             </div>
         </Draggable>

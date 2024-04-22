@@ -46,9 +46,10 @@ function a11yProps(index) {
   };
 }
 
-export default function TwowayTabs() {
+export default function TwowayTabs({ data }) {
   const [value, setValue] = React.useState(0);
 
+  console.log('in two way tabs', data)
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -87,16 +88,16 @@ export default function TwowayTabs() {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <Info />
+        <Info data={data} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <Resourses />
+        <Resourses data={data} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <Rating />
+        <Rating data={data} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <Report />
+        <Report data={data} />
       </CustomTabPanel>
     </Box>
   );

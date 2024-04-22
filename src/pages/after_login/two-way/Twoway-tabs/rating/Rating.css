@@ -109,6 +109,10 @@
     height: 5rem;
     font-size: 0.8rem;
   }
+
+  .modal_down {
+    width: 100%;
+  }
 }
 
 @media (max-width: 380px) {

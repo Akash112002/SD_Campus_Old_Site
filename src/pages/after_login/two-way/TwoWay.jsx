@@ -19,10 +19,53 @@ let dayjs = require("dayjs");
 //     transports: ["websocket"],
 // });
 // const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-const socket = io.connect('https://two-way.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+    transports: ["websocket"],
+});
 console.log("Socket==>", socket);
 
 const TwoWay = () => {
+
+
+    //FullScreen
+    //Full Screen (f11)
+    const onDoubleClickHandler = () => {
+        console.log('Came')
+        var elem = document.getElementById("root");
+        if (!document.fullscreenElement) { openFullscreen() }
+        else {
+            // console.log('Ide')
+            closeFullscreen()
+        }
+    }
+
+
+
+    /* When the openFullscreen() function is executed, open the video in fullscreen.
+    Note that we must include prefixes for different browsers, as they don't support the requestFullscreen method yet */
+    function openFullscreen() {
+        var elem = document.getElementById("root");
+        var doc = window.document;
+        var elem = doc.documentElement;
+
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) { /* Safari */
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { /* IE11 */
+            elem.msRequestFullscreen();
+        }
+    }
+
+    function closeFullscreen() {
+        if (document.exitFullscreen) {
+            document.exitFullscreen();
+        } else if (document.webkitExitFullscreen) { /* Safari */
+            document.webkitExitFullscreen();
+        } else if (document.msExitFullscreen) { /* IE11 */
+            document.msExitFullscreen();
+        }
+    }
 
 
     const location = useLocation()
@@ -58,6 +101,21 @@ const TwoWay = () => {
 
     //self produce
     const [isProduceStart, setIsProduceStart] = useState(false);
+
+    const [width, setWidth] = useState(window.innerWidth);
+
+    // calc width
+    useEffect(() => {
+        const handleResize = () => {
+            setWidth(window.innerWidth);
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () => {
+            window.removeEventListener("resize", handleResize);
+        };
+    }, []);
 
     //params
     let params = {
@@ -129,7 +187,7 @@ const TwoWay = () => {
 
     //getting lecture/room details
     const [allLecture, setAllLecture] = useState([]);
-    console.log('lectureDetails', lectureDetails)
+    console.log("lectureDetails", lectureDetails);
     // const [lectureDetails, setLectureDetails] = useState([]);
     const getLeture = async () => {
         const token = localStorage.getItem("token");
@@ -152,7 +210,7 @@ const TwoWay = () => {
         }
     };
     useEffect(() => {
-        getLectureById(lectureId, batchSlug, 'two-way')
+        getLectureById(lectureId, batchSlug, "two-way");
 
         getLeture();
     }, []);
@@ -168,7 +226,7 @@ const TwoWay = () => {
         // getLocalStream()
     }, [])
     const getLocalStream = () => {
-        // console.log('CAME HERE IN GET LOCAL')
+        console.log('CAME HERE IN GET LOCAL')
         navigator.mediaDevices.getUserMedia({
             audio: true,
             video: {
@@ -271,6 +329,7 @@ const TwoWay = () => {
         let capa;
         socket.emit("getRtpCapabilities", {}, async (data) => {
             // console.log("RTP", data?.rtpa);
+            console.log('co=ame here tooooo')
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
@@ -297,6 +356,7 @@ const TwoWay = () => {
                     // setProducerState(producerTransport)
                     setTranportState(producerTransport);
 
+                    console.log('Line 359', producerTransport)
                     // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
                     // this event is raised when a first call to transport.produce() is made
                     // see connectSendTransport() below
@@ -374,9 +434,11 @@ const TwoWay = () => {
             // getLocalStream()
         }
 
+        console.log('line437', producerTransport)
         audioProducer = await producerTransport.produce(audioParams);
         // console.log('Video Params', videoParams)
         videoProducer = await producerTransport.produce(videoParams);
+
 
         socket.emit("audio-pause", { id: socket.id });
         setVideoProducerState(videoProducer);
@@ -652,7 +714,7 @@ const TwoWay = () => {
     //Producer-closed
     socket.on("producer-closed", ({ remoteProducerId }) => {
         setStreamStarted(false);
-        console.log('producerClosed')
+        console.log("producerClosed");
         if (consumerTransports.length !== 0) {
             const producerToClose = consumerTransports.find(
                 (transportData) => transportData.producerId === remoteProducerId
@@ -792,7 +854,7 @@ const TwoWay = () => {
     }, [])
     const [startClassModal, setStartClassModal] = useState(true)
     const navigate = useNavigate()
-    // console.log('lecture details via api', lectureDetails)
+    console.log('lecture details via api', lectureDetails?._id)
     return (
         <>
             <Toaster />
@@ -815,11 +877,11 @@ const TwoWay = () => {
             <div className="two-way-nav">
                 <p className="nav-content">
                     <FaArrowLeft className="two-way-icon" />
-                    SSC Foundation Mastery Live Course
+                    {lectureDetails?.lectureTitle}
                 </p>
             </div>
 
-            <div className="two-way-container">
+            <div className="two-way-container" onDoubleClick={onDoubleClickHandler}>
                 <div className="two-way-left-container">
                     {!isStreamStarted ? (
                         <div className="video-left-container">
@@ -828,39 +890,91 @@ const TwoWay = () => {
                             </div>
                         </div>
                     ) : (
-                        <div className="two-way-left">
-                            <TwoWayVideo isProduceStart={isProduceStart} />
+                        <div className="two-way-left" >
+                            <TwoWayVideo isProduceStart={isProduceStart} onDoubleClickHandler={onDoubleClickHandler} />
                         </div>
                     )}
 
-                    <div className="twoway-tabs-wrapper">
-                        <TwowayTabs />
+                    {width <= 768 && (
+                        <div className="chat-box-wrapper">
+                            {" "}
+                            <ChatContainer
+                                doubtsEnabled={doubtsEnabled}
+                                nameOfRoom={lectureDetails?.roomDetails?.roomName}
+                                participantList={participantList}
+                                handleVideo={handleVideo}
+                                lectureId={lectureId}
+                                tabs={tabs}
+                                setTabs={setTabs}
+                                msgList={msgList}
+                                sendMessage={sendMessage}
+                                socket={socket}
+                                name={name}
+                                roomName={lectureDetails?.roomDetails?.id ?? ""}
+                                batch="batch"
+                                userId={userId}
+                            />
+                        </div>
+                    )}
+
+                    {width > 768 && (
+                        <div className="twoway-tabs-wrapper">
+                            <TwowayTabs data={lectureDetails} />
+                        </div>
+                    )}
+                </div>
+
+                {width > 768 && (
+                    <div className="chat-box-wrapper">
+                        {" "}
+                        <ChatContainer
+                            doubtsEnabled={doubtsEnabled}
+                            nameOfRoom={lectureDetails?.roomDetails?.roomName}
+                            participantList={participantList}
+                            handleVideo={handleVideo}
+                            lectureId={lectureId}
+                            tabs={tabs}
+                            setTabs={setTabs}
+                            msgList={msgList}
+                            sendMessage={sendMessage}
+                            socket={socket}
+                            name={name}
+                            roomName={lectureDetails?.roomDetails?.id ?? ""}
+                            batch="batch"
+                            userId={userId}
+                        />
                     </div>
-                </div>
-                <div className="chat-box-wrapper">
-                    {" "}
-                    <ChatContainer
-                        doubtsEnabled={doubtsEnabled}
-                        nameOfRoom={lectureDetails?.roomDetails?.roomName}
-                        participantList={participantList}
-                        handleVideo={handleVideo}
-                        lectureId={lectureDetails?._id}
-                        tabs={tabs}
-                        setTabs={setTabs}
-                        msgList={msgList}
-                        sendMessage={sendMessage}
-                        socket={socket}
-                        name={name}
-                        roomName={lectureDetails?.roomDetails?.id ?? ""}
-                        batch="batch"
-                        userId={userId}
-                    />
-                </div>
+                )}
+
+                {width <= 768 && (
+                    <div className="twoway-tabs-wrapper">
+                        <TwowayTabs data={lectureDetails} />
+                    </div>
+                )}
+                {/* <div className="chat-box-wrapper">
+          {" "}
+          <ChatContainer
+            doubtsEnabled={doubtsEnabled}
+            nameOfRoom={lectureDetails?.roomDetails?.roomName}
+            participantList={participantList}
+            handleVideo={handleVideo}
+            lectureId={lectureDetails?._id}
+            tabs={tabs}
+            setTabs={setTabs}
+            msgList={msgList}
+            sendMessage={sendMessage}
+            socket={socket}
+            name={name}
+            roomName={lectureDetails?.roomDetails?.id ?? ""}
+            batch="batch"
+            userId={userId}
+          />
+        </div> */}
             </div>
 
             {/* demo */}
             <ul>
-                {allLecture?.data?.length > 0 &&
+                {/* {allLecture?.data?.length > 0 &&
                     allLecture?.data
                         ?.filter(
                             (i) => curr_date?.split(" ")[0] == i?.starting_date?.split(" ")[0]
@@ -872,19 +986,21 @@ const TwoWay = () => {
                                     <button
                                         onClick={() => {
                                             // setLectureDetails(item);
-                                            console.log('Lecture Details after clicking', item);
+                                            console.log("Lecture Details after clicking", item);
                                         }}
                                     >
                                         set
                                     </button>
-                                    <button id='start-consume' onClick={() => joinRoom()}>Start</button>
+                                    <button id="start-consume" onClick={() => joinRoom()}>
+                                        Start
+                                    </button>
                                     <button onClick={() => getProducers()}>getProducers</button>
                                     <button onClick={() => socket.disconnect()}>Leave</button>
                                 </li>
                             );
-                        })}
+                        })} */}
                 <button
-                    style={{ display: 'none' }}
+                    style={{ display: "none" }}
                     id="produce-video"
                     onClick={() => {
                         handleVideo();
@@ -893,7 +1009,7 @@ const TwoWay = () => {
                     Produce Video
                 </button>
                 <button
-                    style={{ display: 'none' }}
+                    // style={{ display: "none" }}
                     id="stop-produce"
                     onClick={() => {
                         stopProduce();
@@ -902,8 +1018,7 @@ const TwoWay = () => {
                     Stop Produce
                 </button>
                 <button
-
-                    style={{ display: 'none' }}
+                    style={{ display: "none" }}
                     onClick={() => {
                         setIsVideo(!isMic);
                     }}
