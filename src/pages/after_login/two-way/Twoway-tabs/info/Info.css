@@ -6,6 +6,10 @@
   gap: 1.5rem;
 }
 
+.info-upper > h1 {
+  font-size: 1.7rem;
+}
+
 .info-lower {
   display: flex;
   flex-direction: column;

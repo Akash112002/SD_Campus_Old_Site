@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./TwowayTabs.css";
 import PropTypes from "prop-types";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -12,6 +13,8 @@ import Info from "./info/Info";
 import Resourses from "./resourses/Resourses";
 import Rating from "./rating/Rating";
 import Report from "./report/Report";
+import { useScrollTrigger } from "@mui/material";
+import ReviewModal from "../../../../components/Review_Modal/ReviewModal";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -48,8 +51,9 @@ function a11yProps(index) {
 
 export default function TwowayTabs({ data }) {
   const [value, setValue] = React.useState(0);
+  const [modalOpen, setModalOpen] = React.useState(false);
 
-  console.log('in two way tabs', data)
+  console.log("in two way tabs", data);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -79,6 +83,7 @@ export default function TwowayTabs({ data }) {
             icon={<FaRegStar className="tab_icon" />}
             label="Rating"
             {...a11yProps(2)}
+            onClick={() => setModalOpen(true)}
           />
           <Tab
             icon={<IoWarningOutline className="tab_icon" />}
@@ -94,7 +99,8 @@ export default function TwowayTabs({ data }) {
         <Resourses data={data} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <Rating data={data} />
+        {/* <Rating data={data} */}
+        <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
         <Report data={data} />
