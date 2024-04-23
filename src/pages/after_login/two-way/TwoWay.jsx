@@ -440,7 +440,7 @@ const TwoWay = () => {
         videoProducer = await producerTransport.produce(videoParams);
 
 
-        socket.emit("audio-pause", { id: socket.id });
+        // socket.emit("audio-pause", { id: socket.id });
         setVideoProducerState(videoProducer);
 
         // console.log('Video Producer=>', videoProducer)
@@ -814,6 +814,7 @@ const TwoWay = () => {
             if (data?.status) {
                 // console.log('prod==;;;', producerTransportState)
                 // await producerTransportState.produce(videoProducerState)
+                console.log('came here')
                 document.getElementById("produce-video").click();
                 // handleVideo()
             } else if (!data?.status) {
@@ -831,7 +832,7 @@ const TwoWay = () => {
             }
         } else if (data?.for == "audio") {
             // if (!data?.status) {
-            socket.emit("audio-pause", { id: socket.id });
+            // socket.emit("audio-pause", { id: socket.id });
             // } else {
             //     socket.emit('audio-resume', { id: socket.id })
             // }
@@ -840,7 +841,7 @@ const TwoWay = () => {
 
     useEffect(() => {
         socket.on('permission-admin-to-user', (data) => {
-            // console.log('admin access', data)
+            console.log('admin access', data)
             if (data?.status) {
                 handlingVideoFromAdmin(data)
             }

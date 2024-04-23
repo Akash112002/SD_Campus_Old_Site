@@ -45,17 +45,25 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
       e.preventDefault();
       toast.error(`Class will start at ${dateTime}`)
     } else {
-      let secretKey = "SDCAMPUS"
-      let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-      const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-      navigate(`/two-way/${item?._id}/${batchSlug}`, {
-        state: {
-          lectureDetails: item
-        }
-      })
-      // window.location.href = `/two-way/${item?._id}/${batchSlug}`
-      // if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
-      // else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
+
+      if (item?.lecture_type == 'TWOWAY') {
+        navigate(`/two-way/${item?._id}/${batchSlug}`, {
+          state: {
+            lectureDetails: item
+          }
+        })
+      }
+      else {
+
+
+        let secretKey = "SDCAMPUS"
+        let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+        const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+
+        window.location.href = `/two-way/${item?._id}/${batchSlug}`
+        if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
+        else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
+      }
     }
     // currentDate = currentDate.getDate()
   }

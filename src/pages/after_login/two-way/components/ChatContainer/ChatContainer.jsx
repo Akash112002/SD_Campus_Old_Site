@@ -136,28 +136,28 @@ const ChatContainer = ({
   // const handlePollResponse = () => {
   // }
   //getting Doubts
-  useEffect(() => {
-    if (doubtsEnabled) {
-      socket.emit(
-        "getDoubts",
-        {
-          lectureId: lectureId,
-          token: localStorage.getItem("token"),
-        },
-        (data) => {
-          console.log(data);
-        }
-      );
-      socket.on("response-admin-to-user", (data) => {
-        console.log("data", data);
-        if (data?.status) {
-          handleVideo();
-        } else {
-          toast.error("Request Declined");
-        }
-      });
-    }
-  }, [doubtsEnabled]);
+  // useEffect(() => {
+  //   if (doubtsEnabled) {
+  //     socket.emit(
+  //       "getDoubts",
+  //       {
+  //         lectureId: lectureId,
+  //         token: localStorage.getItem("token"),
+  //       },
+  //       (data) => {
+  //         console.log(data);
+  //       }
+  //     );
+  //     socket.on("response-admin-to-user", (data) => {
+  //       console.log("data", data);
+  //       if (data?.status) {
+  //         handleVideo();
+  //       } else {
+  //         toast.error("Request Declined");
+  //       }
+  //     });
+  //   }
+  // }, [doubtsEnabled]);
 
   // const handleVideoDoubt = () => {
   //   socket.emit("permission-user-to-admin", {
