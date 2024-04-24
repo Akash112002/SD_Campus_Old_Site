@@ -52,7 +52,7 @@ const MyVideo = ({ isProduceStart }) => {
                 {!isPipOn ? <button className='pip-my-video' onClick={() => { handleClick('myVideo') }} ><PictureInPictureIcon style={{ color: 'white' }} /></button> :
                     <button className='pip-exit-my-video' onClick={() => { handleClosePip('myVideo') }} ><PictureInPictureAltIcon style={{ color: 'white' }} /></button>}
                 <button className='stop-my-video' onClick={() => { document?.getElementById('stop-produce')?.click() }}><CloseIcon style={{ color: 'white' }} /></button>
-                <button className='drag' onClick={() => { document?.getElementById('stop-produce')?.click() }}><DragHandleIcon style={{ color: 'white' }} /></button>
+                <button className='drag' ><DragHandleIcon className='drag-icon' style={{ color: 'white' }} /></button>
                 <video id='myVideo' autoPlay ></video>
             </div>
         </Draggable >

@@ -15,13 +15,13 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 let dayjs = require("dayjs");
 
 //Socket Connection with mediasoup
-const socket = io.connect("http://localhost:3003/mediasoup", {
-    transports: ["websocket"],
-});
-// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-// const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+// const socket = io.connect("http://localhost:3003/mediasoup", {
 //     transports: ["websocket"],
 // });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+    transports: ["websocket"],
+});
 console.log("Socket==>", socket);
 
 const TwoWay = () => {
@@ -726,7 +726,7 @@ const TwoWay = () => {
 
     // server informs the client of a new producer just joined
     socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
-        // console.log("new-producer", producerId, socketId, name, isAdmin);
+        console.log("new-producer", producerId, socketId, name, isAdmin);
         if (isAdmin) {
             setStreamStarted(true);
             signalNewConsumerTransport(producerId);

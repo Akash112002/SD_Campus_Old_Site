@@ -310,6 +310,9 @@ const ChatContainer = ({
   //pollOptions
   const [pollOptions, setPollOptions] = useState([]);
 
+  console.log('poll Options', pollOptions)
+  console.log('poll data', pollData)
+
   return (
     <>
       <Toaster />
@@ -477,7 +480,7 @@ const ChatContainer = ({
 
             {tabs?.doubt?.text && (
               <>
-                <div>
+                <div style={{ height: '70%', overflowY: 'scroll' }}>
                   {doubtsEnabled ? (
                     doubts?.data?.length > 0 ? (
                       doubts?.data?.map((item, index) => {
@@ -567,7 +570,7 @@ const ChatContainer = ({
 
             {/* {tabs?.poll && 'Poll'} */}
             {tabs?.poll &&
-              (pollFinished ? (
+              (!pollFinished ? (
                 pollData != "" ? (
                   <div className="pole-container">
                     <div style={{ width: 150, height: 150 }}>
@@ -578,37 +581,45 @@ const ChatContainer = ({
                           timeLeft == -1
                             ? "Not Started..."
                             : timeLeft == NaN
-                            ? "Not Started"
-                            : timeLeft
+                              ? "Not Started"
+                              : timeLeft
                         }
                       />
                     </div>
 
                     <div className="poll-options">
+
                       {pollData?.options?.map((item, index) => {
                         return (
                           <>
                             <div className="poll-opt-box" key={index}>
                               <input
                                 type="radio"
-                                onChange={() => setPollOptions([item])}
+                                name={pollData?.pollType == 'single' ? 'correctOptions' : `correctOptions-${index}`}
+                                onChange={() => {
+                                  if (pollData?.pollType == 'single') { setPollOptions([item]) }
+                                  else {
+                                    setPollOptions(prev => { return [...prev, item] })
+                                  }
+                                }}
                               />
                               <p>{item}</p>
                             </div>
                           </>
                         );
                       })}
-                      <div className="video-doubt-button">
-                        <button
-                          className="submit-pole-btn"
-                          style={{ height: "40px", padding: "10px" }}
-                          onClick={() => {
-                            handlePollResponse();
-                          }}
-                        >
-                          Submit Poll
-                        </button>
-                      </div>
+
+                    </div>
+                    <div className="video-doubt-button">
+                      <button
+                        className="submit-pole-btn"
+                        style={{ height: "40px", padding: "10px" }}
+                        onClick={() => {
+                          handlePollResponse();
+                        }}
+                      >
+                        Submit Poll
+                      </button>
                     </div>
                   </div>
                 ) : (
@@ -627,117 +638,110 @@ const ChatContainer = ({
 
 
                     return (<> */}
-                      {/* {leaderBoard?.data?.optionsPercentage?.A && ( */}
+
                       <div className="pole-circularbar">
-                        {true && (
+                        {leaderBoard?.data?.optionsPercentage?.A && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
-                              value={`${
-                                leaderBoard?.data?.optionsPercentage?.A * 100
-                              }`}
+                              color='green'
+                              value={`${leaderBoard?.data?.optionsPercentage?.A * 100
+                                }`}
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.A * 100
-                              }% (A)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.A * 100
+                                }% (A)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.B && ( */}
-                        {true && (
+                        {leaderBoard?.data?.optionsPercentage?.B && (
+                          // {true && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.B * 100
                               }
                               maxValue={20}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.B * 100
-                              }% (B)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.B * 100
+                                }% (B)`}
                             />
                           </div>
                         )}
                         {/* <br></br> */}
-                        {/* {leaderBoard?.data?.optionsPercentage?.C && ( */}
-                        {false && (
+                        {leaderBoard?.data?.optionsPercentage?.C && (
+                          // {false && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.C * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.C * 100
-                              }% (C)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.C * 100
+                                }% (C)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.D && ( */}
-                        {true && (
+                        {leaderBoard?.data?.optionsPercentage?.D && (
+                          // {true && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.D * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.D * 100
-                              }% (D)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.D * 100
+                                }% (D)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.E && ( */}
-                        {true && (
+                        {leaderBoard?.data?.optionsPercentage?.E && (
+                          // {true && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.E * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.E * 100
-                              }% (E)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.E * 100
+                                }% (E)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.F && ( */}
-                        {false && (
+                        {leaderBoard?.data?.optionsPercentage?.F && (
+                          // {false && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.F * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.F * 100
-                              }% (F)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.F * 100
+                                }% (F)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.G && ( */}
-                        {false && (
+                        {leaderBoard?.data?.optionsPercentage?.G && (
+                          // {false && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
+
                               value={
                                 leaderBoard?.data?.optionsPercentage?.G * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.G * 100
-                              }% (G)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.G * 100
+                                }% (G)`}
                             />
                           </div>
                         )}
-                        {/* {leaderBoard?.data?.optionsPercentage?.H && ( */}
-                        {false && (
+                        {leaderBoard?.data?.optionsPercentage?.H && (
+                          // {false && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
                               value={
                                 leaderBoard?.data?.optionsPercentage?.H * 100
                               }
                               maxValue={100}
-                              text={`${
-                                leaderBoard?.data?.optionsPercentage?.H * 100
-                              }% (H)`}
+                              text={`${leaderBoard?.data?.optionsPercentage?.H * 100
+                                }% (H)`}
                             />
                           </div>
                         )}
@@ -755,21 +759,7 @@ const ChatContainer = ({
                         <th>Rank</th>
                         <th>Name</th>
                         <th>Duration</th>
-                        <tr>
-                          <td>1</td>
-                          <td>Name</td>
-                          <td>20</td>
-                        </tr>
-                        <tr>
-                          <td>1</td>
-                          <td>Name</td>
-                          <td>20</td>
-                        </tr>
-                        <tr>
-                          <td>1</td>
-                          <td>Name</td>
-                          <td>20</td>
-                        </tr>
+
 
                         {leaderBoard?.data?.leaderBoard?.map((item, index) => {
                           return (

@@ -30,7 +30,7 @@
 .pip-exit-my-video {
     position: absolute;
     top: 10px;
-    right: 10%;
+    right: 15%;
     cursor: pointer;
     z-index: 1000;
     background: transparent;
@@ -42,7 +42,7 @@
 .stop-my-video {
     position: absolute;
     top: 10px;
-    right: 5%;
+    right: 8%;
     z-index: 1000;
     background: transparent;
     border: none;
@@ -63,6 +63,6 @@
     cursor: pointer;
 }
 
-.drag:hover {
+.drag-icon:hover {
     color: red;
 }
