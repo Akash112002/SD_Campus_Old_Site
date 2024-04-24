@@ -15,13 +15,13 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 let dayjs = require("dayjs");
 
 //Socket Connection with mediasoup
-// const socket = io.connect("http://localhost:3003/mediasoup", {
-//     transports: ["websocket"],
-// });
-// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+const socket = io.connect("http://localhost:3003/mediasoup", {
     transports: ["websocket"],
 });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+// const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+//     transports: ["websocket"],
+// });
 console.log("Socket==>", socket);
 
 const TwoWay = () => {
@@ -751,9 +751,11 @@ const TwoWay = () => {
             );
 
             // remove the video div element
-            videoContainer?.removeChild(
-                document.getElementById(`td-${remoteProducerId}`)
-            );
+            if (document?.getElementById(`td-${remoteProducerId}`)) {
+                videoContainer?.removeChild(
+                    document?.getElementById(`td-${remoteProducerId}`)
+                );
+            }
         } else {
             // setOnlyProducer(true)
             console.log("no consmers to close");
@@ -865,7 +867,7 @@ const TwoWay = () => {
 
     useEffect(() => {
         socket.on('permission-admin-to-user', (data) => {
-            // console.log('admin access', data)
+            console.log('admin access', data)
             if (data?.status) {
                 handlingVideoFromAdmin(data)
             }

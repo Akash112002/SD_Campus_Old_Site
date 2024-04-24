@@ -8,7 +8,7 @@ import Textarea from "@mui/joy/Textarea";
 const Rating = () => {
   return (
     <>
-      <div className="rating_wrapper">
+      {/* <div className="rating_wrapper">
         <div className="rating_box">
           <div className="rating-container">
             {" "}
@@ -33,7 +33,7 @@ const Rating = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </>
   );
 };

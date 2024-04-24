@@ -1,11 +1,10 @@
 //imports
 import { useEffect, useState } from "react";
 import "./ChatContainer.css";
-import SendIcon from "@mui/icons-material/Send";
 import toast, { Toaster } from "react-hot-toast";
 import { Avatar, Typography } from "@mui/material";
 import { Leaderboard } from "@mui/icons-material";
-
+import { LuSendHorizonal } from "react-icons/lu";
 import { MdChatBubbleOutline } from "react-icons/md";
 import { MdOutlineLiveHelp } from "react-icons/md";
 import { MdOutlineAlignVerticalBottom } from "react-icons/md";
@@ -39,7 +38,6 @@ const ChatContainer = ({
   //msg
   const [msg, setMsg] = useState("");
   const [pollFinished, setPollFinished] = useState(false);
-
 
   //handleChange
   const handleChange = (e) => {
@@ -98,9 +96,6 @@ const ChatContainer = ({
       });
     }
   }, [doubtsEnabled]);
-
-
-
 
   const handleVideoDoubt = () => {
     socket.emit("permission-user-to-admin", {
@@ -204,7 +199,7 @@ const ChatContainer = ({
   // console.log('MSG LIST', msgList)
   // console.log("Tabs", tabs);
 
-  const [pollData, setPollData] = useState('');
+  const [pollData, setPollData] = useState("");
   useEffect(() => {
     socket.on("doubt-added", () => {
       toast.success("Added");
@@ -269,8 +264,7 @@ const ChatContainer = ({
     // when we update it
   }, [timeLeft]);
 
-
-  const [leaderBoardArray, setLeaderBoardArray] = useState([])
+  const [leaderBoardArray, setLeaderBoardArray] = useState([]);
   useEffect(() => {
     if (timeLeft == 0) {
       socket.emit('getPollLeaderBoardForUser', {
@@ -332,7 +326,11 @@ const ChatContainer = ({
                   poll: false,
                 });
               }}
-              style={{ backgroundColor: tabs?.chat ? '#b042f527' : '' }}
+              style={{
+                backgroundColor: tabs?.chat ? "#b042f527" : "",
+                borderRadius: "10px 10px 0px 0px",
+                color: tabs?.chat ? "var(--secondaryColor)" : "",
+              }}
             >
               <MdChatBubbleOutline className="chat-upper-icon" />
               Chat
@@ -348,7 +346,15 @@ const ChatContainer = ({
                   poll: false,
                 });
               }}
-              style={{ backgroundColor: (tabs?.doubt?.text || tabs?.doubt?.video) ? '#b042f527' : '' }}
+              style={{
+                backgroundColor:
+                  tabs?.doubt?.text || tabs?.doubt?.video ? "#b042f527" : "",
+                borderRadius: "10px 10px 0px 0px",
+                color:
+                  tabs?.doubt?.text || tabs?.doubt?.video
+                    ? "var(--secondaryColor)"
+                    : "",
+              }}
             >
               <MdOutlineLiveHelp className="chat-upper-icon" />
               Doubt
@@ -364,7 +370,11 @@ const ChatContainer = ({
                   poll: true,
                 });
               }}
-              style={{ backgroundColor: tabs?.poll ? '#b042f527' : '' }}
+              style={{
+                backgroundColor: tabs?.poll ? "#b042f527" : "",
+                borderRadius: "10px 10px 0px 0px",
+                color: tabs?.poll ? "var(--secondaryColor)" : "",
+              }}
             >
               <MdOutlineAlignVerticalBottom className="chat-upper-icon" />
               Poll
@@ -388,14 +398,19 @@ const ChatContainer = ({
                         }}
                         className="usermessage"
                       >
-
                         {/* <span className="from-to-box" style={{}} > {
                                     `${item?.name?.slice(0, 10)}...`} 
                                     from <span style={{ color: '#b042f5' }}>{item?.batchName ? item?.batchName : 'All'}</span> to <span style={{ color: '#b042f5' }}>{item?.to !== '' ? item?.to : 'hi'}</span></span> */}
                         <span className="from-to-box" style={{}}>
-                          <Avatar fontSize='10px' sx={{ width: 24, height: 24 }} /> {item?.name}
+                          <Avatar
+                            sx={{ width: 30, height: 30, fontSize: "20rem" }}
+                          />{" "}
+                          <span className="chat-user-name">
+                            {" "}
+                            {item?.name} :
+                          </span>
                         </span>
-                        <span className="msg-box" style={{}}>
+                        <span className="msg-content" style={{}}>
                           {item?.msg}
                         </span>
                       </Typography>
@@ -429,7 +444,9 @@ const ChatContainer = ({
                       });
                     }}
                     className="video-btn"
-                    style={{ background: tabs?.doubt?.video ? '#b042f527' : '' }}
+                    style={{
+                      background: tabs?.doubt?.video ? "#b042f527" : "",
+                    }}
                   >
                     Video
                   </button>
@@ -444,7 +461,10 @@ const ChatContainer = ({
                         poll: false,
                       });
                     }}
-                    style={{ background: tabs?.doubt?.text ? '#b042f527' : '' }}
+                    style={{
+                      background: tabs?.doubt?.text ? "#b042f527" : "",
+                      borderRadius: "10px 10px 0px 0px",
+                    }}
                     className="text-btn"
                   >
                     Text
@@ -512,8 +532,6 @@ const ChatContainer = ({
                   </div>}
                 </div>
 
-
-
                 {/* <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button> */}
               </>
             )}
@@ -540,55 +558,57 @@ const ChatContainer = ({
             )}
 
             {/* {tabs?.poll && 'Poll'} */}
-            {tabs?.poll && (
-              !pollFinished ? (
-                pollData != '' ? (<div className="pole-container">
-                  <div style={{ width: 150, height: 150 }}>
-                    <CircularProgressbar
-                      value={timeLeft}
-                      maxValue={pollData?.duration}
-                      text={
-                        timeLeft == -1
-                          ? "Not Started..."
-                          : timeLeft == NaN
-                            ? "Not Started"
-                            : timeLeft
-                      }
-                    />
-                  </div>
+            {tabs?.poll &&
+              (pollFinished ? (
+                pollData != "" ? (
+                  <div className="pole-container">
+                    <div style={{ width: 150, height: 150 }}>
+                      <CircularProgressbar
+                        value={timeLeft}
+                        maxValue={pollData?.duration}
+                        text={
+                          timeLeft == -1
+                            ? "Not Started..."
+                            : timeLeft == NaN
+                              ? "Not Started"
+                              : timeLeft
+                        }
+                      />
+                    </div>
 
-                  <div className="poll-options">
-                    {pollData?.options?.map((item, index) => {
-                      return (
-                        <>
-                          <div className="poll-opt-box" key={index}>
-                            <input
-                              type="radio"
-                              onChange={() => setPollOptions([item])}
-                            />
-                            <p>{item}</p>
-                          </div>
-                        </>
-                      );
-                    })}
-                    <div className="video-doubt-button">
-                      <button
-                        className="submit-pole-btn"
-                        style={{ height: "40px", padding: "10px" }}
-                        onClick={() => {
-                          handlePollResponse();
-                        }}
-                      >
-                        Submit Poll
-                      </button>
+                    <div className="poll-options">
+                      {pollData?.options?.map((item, index) => {
+                        return (
+                          <>
+                            <div className="poll-opt-box" key={index}>
+                              <input
+                                type="radio"
+                                onChange={() => setPollOptions([item])}
+                              />
+                              <p>{item}</p>
+                            </div>
+                          </>
+                        );
+                      })}
+                      <div className="video-doubt-button">
+                        <button
+                          className="submit-pole-btn"
+                          style={{ height: "40px", padding: "10px" }}
+                          onClick={() => {
+                            handlePollResponse();
+                          }}
+                        >
+                          Submit Poll
+                        </button>
+                      </div>
                     </div>
                   </div>
-                </div>) : (<div className="ask-doubt-videopart">
-                  <img src={nopole} alt="videopart" />
-                  <p>
-                    Poll Not Started Yet
-                  </p>
-                </div>)
+                ) : (
+                  <div className="no-pole-part">
+                    <img src={nopole} alt="videopart" />
+                    <p>There are no polls in the live class yet.</p>
+                  </div>
+                )
               ) : (
                 <div className="pole-result">
                   <div className="pole">
@@ -597,49 +617,132 @@ const ChatContainer = ({
 
 
                       return (<> */}
-                    <div style={{ width: 130, height: 130, overflowY: 'scroll' }} >
-                      {leaderBoard?.data?.optionsPercentage?.A && <CircularProgressbar
-                        value={`${(leaderBoard?.data?.optionsPercentage?.A) * 100}`}
+
+                    {/* {leaderBoard?.data?.optionsPercentage?.A && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={`${leaderBoard?.data?.optionsPercentage?.A * 100
+                          }`}
                         maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.A * 100}% (A)`}
-                      />}
-                      {leaderBoard?.data?.optionsPercentage?.B && <CircularProgressbar
-                        value={(leaderBoard?.data?.optionsPercentage?.B) * 100}
-                        maxValue={20}
-                        text={`${(leaderBoard?.data?.optionsPercentage?.B) * 100}% (B)`}
-                      />}
-                      {leaderBoard?.data?.optionsPercentage?.C && <CircularProgressbar
-                        value={(leaderBoard?.data?.optionsPercentage?.C) * 100}
-                        maxValue={100}
-                        text={`${(leaderBoard?.data?.optionsPercentage?.C) * 100}% (C)`}
-                      />}
-                      {leaderBoard?.data?.optionsPercentage?.D && <CircularProgressbar
-                        value={(leaderBoard?.data?.optionsPercentage?.D) * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.D * 100}% (D)`}
-                      />}
+                        text={`${leaderBoard?.data?.optionsPercentage?.A * 100
+                          }% (A)`}
+                      />
                     </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.B && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.B * 100}
+                        maxValue={20}
+                        text={`${leaderBoard?.data?.optionsPercentage?.B * 100
+                          }% (B)`}
+                      />
+                    </div>
+                    )}
+                    {/* <br></br> */}
+                    {/* {leaderBoard?.data?.optionsPercentage?.C && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.C * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.C * 100
+                          }% (C)`}
+                      />
+                    </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.D && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.D * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.D * 100
+                          }% (D)`}
+                      />
+                    </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.E && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.E * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.E * 100
+                          }% (E)`}
+                      />
+                    </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.F && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.F * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.F * 100
+                          }% (F)`}
+                      />
+                    </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.G && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.G * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.G * 100
+                          }% (G)`}
+                      />
+                    </div>
+                    )}
+                    {/* {leaderBoard?.data?.optionsPercentage?.H && ( */}
+                    {true && (<div
+                      style={{ width: 110, height: 110, }}
+                    >
+                      <CircularProgressbar
+                        value={leaderBoard?.data?.optionsPercentage?.H * 100}
+                        maxValue={100}
+                        text={`${leaderBoard?.data?.optionsPercentage?.H * 100
+                          }% (H)`}
+                      />
+                    </div>
+                    )}
+
                     {/* </>)
                     })} */}
-
-
                   </div>
                   <p style={{ fontWeight: "600" }}>View Leader Dashboard</p>
 
                   <div className="pole-result-wrapper">
                     <div className="pole-result-container">
-                      <table>
+                      <table >
                         <th>Rank</th>
                         <th>Name</th>
                         <th>Duration</th>
+                        <tr>
+                          <td>1</td>
+                          <td>Name</td>
+                          <td>20</td>
+                        </tr>
                         {leaderBoard?.data?.leaderBoard?.map((item, index) => {
-                          return (<>
-                            <tr>
-                              <td>{item?.rank}</td>
-                              <td>{item?.name}</td>
-                              <td>{item?.duration}</td>
-                            </tr>
-                          </>)
+                          return (
+                            <>
+                              <tr>
+                                <td>{item?.rank}</td>
+                                <td>{item?.name}</td>
+                                <td>{item?.duration}</td>
+                              </tr>
+                            </>
+                          );
                         })}
                       </table>
                     </div>
@@ -788,28 +891,28 @@ const ChatContainer = ({
                 //   <div className="pole-result">
                 //     <div className="pole">
                 //       {" "}
-                //       <div style={{ width: 130, height: 130 }}>
+                //       <div style={{ width: 100, height: 100 }}>
                 //         <CircularProgressbar
                 //           value={10}
                 //           maxValue={20}
                 //           text="10 sec"
                 //         />
                 //       </div>
-                //       <div style={{ width: 130, height: 130 }}>
+                //       <div style={{ width: 100, height: 100 }}>
                 //         <CircularProgressbar
                 //           value={10}
                 //           maxValue={20}
                 //           text="10 sec"
                 //         />
                 //       </div>
-                //       <div style={{ width: 130, height: 130 }}>
+                //       <div style={{ width: 100, height: 100 }}>
                 //         <CircularProgressbar
                 //           value={10}
                 //           maxValue={20}
                 //           text="10 sec"
                 //         />
                 //       </div>
-                //       <div style={{ width: 130, height: 130 }}>
+                //       <div style={{ width: 100, height: 100 }}>
                 //         <CircularProgressbar
                 //           value={10}
                 //           maxValue={20}
@@ -930,13 +1033,19 @@ const ChatContainer = ({
                     if (e.key === "Enter") handleSend();
                   }}
                 />
-                <MdOutlineEmojiEmotions className="emoji-icon" />
-                <SendIcon onClick={handleSend} className="chat-end-icon" />
+                <div className="inputbox-icon">
+                  {" "}
+                  <MdOutlineEmojiEmotions className="emoji-icon" />
+                  <LuSendHorizonal
+                    onClick={handleSend}
+                    className="chat-end-icon"
+                  />
+                </div>
               </div>
             </div>
           )}
         </div>
-      </div >
+      </div>
     </>
   );
 };
