@@ -31,8 +31,8 @@ const MyVideo = ({ isProduceStart }) => {
 
         // if (!videoRef.current) return;
 
-        console.log('VideoRef', document.current)
-        console.log('VideoRef', document.pictureInPictureElement)
+        // console.log('VideoRef', document.current)
+        // console.log('VideoRef', document.pictureInPictureElement)
         try {
 
             await document.exitPictureInPicture();

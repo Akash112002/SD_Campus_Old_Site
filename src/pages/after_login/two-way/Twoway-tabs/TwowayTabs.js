@@ -49,7 +49,7 @@ function a11yProps(index) {
 export default function TwowayTabs({ data }) {
   const [value, setValue] = React.useState(0);
 
-  console.log('in two way tabs', data)
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };

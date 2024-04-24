@@ -50,7 +50,7 @@ const ChatContainer = ({
   //sending msg
   const handleSend = () => {
     if (msg?.toString()?.trim() !== "") {
-      toast.success(msg);
+      // toast.success(msg);
       let info = {
         name: name,
         msg: msg,
@@ -79,7 +79,7 @@ const ChatContainer = ({
       },
       (data) => {
         setDoubts(data);
-        console.log(data);
+        // console.log(data);
       }
     );
   };
@@ -89,7 +89,7 @@ const ChatContainer = ({
     if (doubtsEnabled) {
       getDoubts();
       socket.on("response-admin-to-user", (data) => {
-        console.log("data", data);
+        // console.log("data", data);
         if (data?.status) {
           handleVideo();
         } else {
@@ -121,7 +121,7 @@ const ChatContainer = ({
           token: localStorage.getItem("token"),
         },
         (data) => {
-          console.log("doubt data", data);
+          // console.log("doubt data", data);
           getDoubts();
           setDoubtText("");
         }
@@ -132,7 +132,7 @@ const ChatContainer = ({
   };
   // const [pollId, setPollId] = useState('')
   const [leaderBoard, setLeaderBoard] = useState([]);
-  console.log("Is Lecture Id", lectureId);
+  // console.log("Is Lecture Id", lectureId);
   // const handlePollResponse = () => {
   // }
   //getting Doubts
@@ -182,10 +182,10 @@ const ChatContainer = ({
   //   );
   // };
   const [pollId, setPollId] = useState("");
-  console.log("Is Lecture Id", lectureId);
+  // console.log("Is Lecture Id", lectureId);
   const handlePollResponse = () => {
 
-    console.log('Polll', pollId, pollOptions, lectureId)
+    // console.log('Polll', pollId, pollOptions, lectureId)
     socket.emit(
       "postResponse",
       {
@@ -195,14 +195,14 @@ const ChatContainer = ({
         duration: 10,
         pollId: pollId
       }, (data) => {
-        console.log('doubt data', data)
+        // console.log('doubt data', data)
         toast.success('Response Submitted')
 
       })
   }
 
   // console.log('MSG LIST', msgList)
-  console.log("Tabs", tabs);
+  // console.log("Tabs", tabs);
 
   const [pollData, setPollData] = useState('');
   useEffect(() => {
@@ -211,7 +211,7 @@ const ChatContainer = ({
     });
     socket.on("doubt-solved", (data) => {
       toast.success("solved");
-      console.log("solved Doubt", data);
+      // console.log("solved Doubt", data);
       getDoubts();
     });
     socket.on("student-submission-started", () => {
@@ -223,7 +223,7 @@ const ChatContainer = ({
           token: localStorage.getItem("token"),
         },
         (data) => {
-          console.log("Data of poll", data);
+          // console.log("Data of poll", data);
           setPollFinished(false)
           setPollId(data?.data?.pollId);
           setPollData(data?.data);
@@ -233,7 +233,7 @@ const ChatContainer = ({
     });
   }, []);
   // console.log('MSG LIST', msgList)
-  console.log("Tabs", pollData);
+  // console.log("Tabs", pollData);
 
   //doubt text
   const [doubtText, setDoubtText] = useState("");
@@ -247,7 +247,7 @@ const ChatContainer = ({
 
   useEffect(() => {
     if (timeLeft === 0) {
-      console.log("TIME LEFT IS 0");
+      // console.log("TIME LEFT IS 0");
       setTimeLeft("Finished");
     }
 
@@ -279,7 +279,7 @@ const ChatContainer = ({
         token: localStorage.getItem('token'),
 
       }, (Leaderboard) => {
-        console.log('LeaderBoard=>', Leaderboard)
+        // console.log('LeaderBoard=>', Leaderboard)
         setPollFinished(true)
         setLeaderBoard(Leaderboard)
         // var optionResult = Object.keys(leaderBoard?.optionsPercentage).map((key) => [key, leaderBoard?.optionsPercentage[key]])
@@ -310,7 +310,7 @@ const ChatContainer = ({
     // });
   }, [timeLeft]);
 
-  console.log('leaderBoard araaay', pollData)
+  // console.log('leaderBoard araaay', pollData)
   //pollOptions
   const [pollOptions, setPollOptions] = useState([]);
 
@@ -456,7 +456,7 @@ const ChatContainer = ({
             {tabs?.doubt?.text && (
               <>
                 <div>
-                  {doubts?.data?.length > 0 ? (
+                  {doubtsEnabled ? (doubts?.data?.length > 0 ? (
                     doubts?.data?.map((item, index) => {
                       return (
                         <>
@@ -498,12 +498,18 @@ const ChatContainer = ({
                   ) : (
                     <div className="ask-doubt-videopart">
                       <img src={nodoubt} alt="videopart" />
-                      <p>
+                      {/* <p>
                         Please few minutes wait host to provide access to
                         real-time Communication.
-                      </p>
+                      </p> */}
                     </div>
-                  )}
+                  )) : <div className="ask-doubt-videopart">
+                    <img src={nodoubt} alt="videopart" />
+                    <p>
+                      Please few minutes wait host to provide access to
+                      real-time Communication.
+                    </p>
+                  </div>}
                 </div>
 
 
@@ -521,7 +527,7 @@ const ChatContainer = ({
                   </p>
                 </div>
 
-                <div className="video-doubt-button">
+                {doubtsEnabled && <div className="video-doubt-button">
                   <button
                     className="ask-doubt-button"
                     style={{ height: "40px", padding: "10px" }}
@@ -529,7 +535,7 @@ const ChatContainer = ({
                   >
                     Ask Video Doubt
                   </button>
-                </div>
+                </div>}
               </div>
             )}
 
@@ -892,7 +898,7 @@ const ChatContainer = ({
                     )} */}
             {/* // </div > */}
           </div>
-          {tabs?.doubt?.text && (
+          {tabs?.doubt?.text && doubtsEnabled && (
             <div className="chat-end">
               <div className="doubt-input-box">
                 {" "}

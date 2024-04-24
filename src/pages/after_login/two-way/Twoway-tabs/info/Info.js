@@ -2,7 +2,7 @@ import React from "react";
 import "./Info.css";
 
 const Info = (data) => {
-  console.log('In info data', data)
+
   return (
     <>
       <div className="twoway-info-container">

@@ -76,7 +76,7 @@ const TwoWay = () => {
     const { setTranportState, tranportState, getLectureById, lectureDetails } = useContext(CoursesData);
 
     //device
-    console.log('Lecture details using new endpi=oint', lectureDetails)
+
     const [devicee, setDevicee] = useState();
 
     //chat tabs
@@ -184,10 +184,12 @@ const TwoWay = () => {
     let audioProducer;
     let videoProducer;
     let videoContainer;
+    let consumerTransport;
 
     //getting lecture/room details
+    const [consumerTransportState, setConsumerTranportState] = useState();
     const [allLecture, setAllLecture] = useState([]);
-    console.log("lectureDetails", lectureDetails);
+    // console.log("lectureDetails", lectureDetails);
     // const [lectureDetails, setLectureDetails] = useState([]);
     const getLeture = async () => {
         const token = localStorage.getItem("token");
@@ -486,6 +488,7 @@ const TwoWay = () => {
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
+                        console.log('cominggggggggggg')
                         setStreamStarted(true);
                         signalNewConsumerTransport(id.producer);
                     }
@@ -493,7 +496,7 @@ const TwoWay = () => {
         });
     };
     const signalNewConsumerTransport = async (remoteProducerId) => {
-        // console.log('signaling')
+        console.log('signaling')
         //check if we are already consuming the remoteProducerId
         // console.log('remoteProducerId', remoteProducerId)
         if (consumingTransports.includes(remoteProducerId)) return;
@@ -512,46 +515,61 @@ const TwoWay = () => {
                 }
                 // console.log(`PARAMS... ${params}`)
 
-                let consumerTransport;
-                if (device) {
-                    try {
-                        consumerTransport = device.createRecvTransport(params);
-                    } catch (error) {
-                        // exceptions:
-                        // {InvalidStateError} if not loaded
-                        // {TypeError} if wrong arguments.
-                        console.log(error);
-                        return;
-                    }
+                // consumerTransport
+                socket.emit("getRtpCapabilities", {}, async (data) => {
+                    // console.log("RTP", data?.rtpa);
+                    console.log('co=ame here tooooo')
+                    device = new Device();
+                    await device.load({
+                        // see getRtpCapabilities() below
+                        routerRtpCapabilities: data?.rtpa,
+                    });
 
-                    consumerTransport.on(
-                        "connect",
-                        async ({ dtlsParameters }, callback, errback) => {
-                            try {
-                                // Signal local DTLS parameters to the server side transport
-                                // see server's socket.on('transport-recv-connect', ...)
-                                await socket.emit("transport-recv-connect", {
-                                    dtlsParameters,
-                                    serverConsumerTransportId: params.id,
-                                });
-                                // setOnlyProducer(false)
-                                // Tell the transport that parameters were transmitted.
-                                callback();
-                            } catch (error) {
-                                // setOnlyProducer(true)
-                                // Tell the transport that something was wrong
-                                errback(error);
-                            }
+                    if (device) {
+                        try {
+                            console.log('camoinh in 521')
+                            consumerTransport = device.createRecvTransport(params);
+                            setConsumerTranportState(consumerTransport)
+                            console.log('Consumer transport =. inside function', consumerTransport)
+                        } catch (error) {
+                            // exceptions:
+                            // {InvalidStateError} if not loaded
+                            // {TypeError} if wrong arguments.
+                            console.log(error);
+                            return;
                         }
-                    );
 
-                    connectRecvTransport(consumerTransport, remoteProducerId, params.id);
-                } else {
-                    console.log("device not ready");
-                }
+                        consumerTransport.on(
+                            "connect",
+                            async ({ dtlsParameters }, callback, errback) => {
+                                try {
+                                    // Signal local DTLS parameters to the server side transport
+                                    // see server's socket.on('transport-recv-connect', ...)
+                                    await socket.emit("transport-recv-connect", {
+                                        dtlsParameters,
+                                        serverConsumerTransportId: params.id,
+                                    });
+                                    // setOnlyProducer(false)
+                                    // Tell the transport that parameters were transmitted.
+                                    callback();
+                                } catch (error) {
+                                    // setOnlyProducer(true)
+                                    // Tell the transport that something was wrong
+                                    errback(error);
+                                }
+                            }
+                        );
+
+                        connectRecvTransport(consumerTransport, remoteProducerId, params.id);
+                    } else {
+                        console.log("device not ready");
+                    }
+                })
             }
         );
     };
+
+    console.log('Consumer Transport', consumerTransportState)
 
     const connectRecvTransport = async (
         consumerTransport,
@@ -564,6 +582,7 @@ const TwoWay = () => {
         // console.log('Remote Producer Id', remoteProducerId)
         // const data = { producerId: remoteProducerId }
         // console.log('line327', data)
+
         await socket.emit(
             "consume",
             {
@@ -583,6 +602,8 @@ const TwoWay = () => {
                 // then consume with the local consumer transport
                 // which creates a consumer
 
+                console.log('In Connect Recv', consumerTransport)
+                console.log('In Connect Recv=>>', consumerTransportState)
                 const consumer = await consumerTransport.consume({
                     id: params.id,
                     producerId: params.producerId,
@@ -695,6 +716,7 @@ const TwoWay = () => {
                 document.getElementById(remoteProducerId).srcObject = new MediaStream([
                     track,
                 ]);
+                console.log(document?.getElementById(`td-${remoteProducerId}`))
                 socket.emit("consumer-resume", {
                     serverConsumerId: params.serverConsumerId,
                 });
@@ -714,7 +736,7 @@ const TwoWay = () => {
     //Producer-closed
     socket.on("producer-closed", ({ remoteProducerId }) => {
         setStreamStarted(false);
-        console.log("producerClosed");
+        // console.log("producerClosed");
         if (consumerTransports.length !== 0) {
             const producerToClose = consumerTransports.find(
                 (transportData) => transportData.producerId === remoteProducerId
@@ -764,6 +786,7 @@ const TwoWay = () => {
         // await videoProducerState.close()
         await tranportState?.close();
         setIsProduceStart(false);
+        document?.getElementById('get-producer')?.click()
     };
     // console.log("Transport==>After==>", producerTransportState);
 
@@ -787,13 +810,14 @@ const TwoWay = () => {
     const [doubtsEnabled, setDoubtEnabled] = useState(false);
     useEffect(() => {
         socket.on("informationAboutDoubtsStatus", (data) => {
-            // console.log("doubt status", data);
+            console.log("doubt status", data);
             setDoubtEnabled(data?.status);
             if (data?.status) {
                 toast.success("Doubts Enabled, You Can Ask Your Doubts...");
-            } else {
-                toast.error("Doubts disabled till next doubt session");
             }
+            //  else {
+            //     toast.error("Doubts disabled till next doubt session");
+            // }
         });
     }, []);
 
@@ -814,7 +838,7 @@ const TwoWay = () => {
             if (data?.status) {
                 // console.log('prod==;;;', producerTransportState)
                 // await producerTransportState.produce(videoProducerState)
-                console.log('came here')
+                // console.log('came here')
                 document.getElementById("produce-video").click();
                 // handleVideo()
             } else if (!data?.status) {
@@ -841,7 +865,7 @@ const TwoWay = () => {
 
     useEffect(() => {
         socket.on('permission-admin-to-user', (data) => {
-            console.log('admin access', data)
+            // console.log('admin access', data)
             if (data?.status) {
                 handlingVideoFromAdmin(data)
             }
@@ -855,7 +879,7 @@ const TwoWay = () => {
     }, [])
     const [startClassModal, setStartClassModal] = useState(true)
     const navigate = useNavigate()
-    console.log('lecture details via api', lectureDetails?._id)
+    // console.log('lecture details via api', lectureDetails?._id)
     return (
         <>
             <Toaster />
@@ -995,11 +1019,12 @@ const TwoWay = () => {
                                     <button id="start-consume" onClick={() => joinRoom()}>
                                         Start
                                     </button>
-                                    <button onClick={() => getProducers()}>getProducers</button>
+                                   
                                     <button onClick={() => socket.disconnect()}>Leave</button>
                                 </li>
                             );
                         })} */}
+                <button id='get-producer' onClick={() => getProducers()}>getProducers</button>
                 <button
                     style={{ display: "none" }}
                     id="produce-video"
