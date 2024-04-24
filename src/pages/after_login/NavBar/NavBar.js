@@ -29,16 +29,21 @@ const NavBar = ({ from }) => {
     getSearch,
     searchResult,
     stickyNav,
+    notifications, getNotification, updateIsRead
   } = useContext(CoursesData);
-
-  console.log('From=>', from)
 
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     getAllCategory();
+    getNotification()
     // getBlogs();
   }, []);
+
+  //reading notification
+  const handleNotificationRead = (id) => {
+    updateIsRead(id)
+  }
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -67,6 +72,7 @@ const NavBar = ({ from }) => {
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
+    getNotification()
   };
 
   const handleClickOutside = () => {
@@ -152,6 +158,8 @@ const NavBar = ({ from }) => {
   const toggleSidebar = () => {
     setSidebarExpanded(!isSidebarExpanded);
   };
+
+  console.log('Notifications', notifications)
   return (
     <>
       <nav className="navbar1" style={{ position: "sticky" }}>
@@ -207,7 +215,7 @@ const NavBar = ({ from }) => {
                 <li>
                   {/* <IoIosNotificationsOutline size={23} className="noti_icon" /> */}
                   <Stack spacing={2} direction="row">
-                    <Badge badgeContent={4} color="secondary">
+                    <Badge badgeContent={notifications?.filter(i => !i?.isRead)?.length} color="secondary">
                       <NotificationsNoneIcon
                         color="action"
                         className="noti_icon"
@@ -222,15 +230,25 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-                // ref={popupRef}
+              // ref={popupRef}
               >
                 <ul>
-                  <li>
-                    <span>Vishal</span> like a post
-                  </li>
-                  <li>Notification 2</li>
-                  <li>Notification 3</li>
-                  <li>Notification 4</li>
+                  {notifications?.length > 0 ? notifications?.map((item, index) => {
+                    return (<>
+                      <li key={index} style={{ backgroundColor: item?.isRead ? '' : 'lightgray' }} onClick={() => {
+                        handleNotificationRead(item?.id)
+                      }}>
+                        <span style={{ fontWeight: 700, marginBottom: '10px', display: 'block' }}>{item?.title} ({item?.createdAt})</span>
+
+                        <span> -{item?.message}
+                        </span>
+                      </li>
+                    </>)
+                  }) : <li>
+                    <span>NO</span> notifications
+                  </li>}
+
+
                 </ul>
               </div>
             )}

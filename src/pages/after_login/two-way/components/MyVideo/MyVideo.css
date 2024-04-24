@@ -12,4 +12,57 @@
     /* position: absolute; */
     right: 5%;
     bottom: 10%;
+    z-index: 999;
+
+}
+
+.pip-my-video {
+    position: absolute;
+    top: 10px;
+    right: 15%;
+    cursor: pointer;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    outline: none
+}
+
+.pip-exit-my-video {
+    position: absolute;
+    top: 10px;
+    right: 10%;
+    cursor: pointer;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    outline: none;
+
+}
+
+.stop-my-video {
+    position: absolute;
+    top: 10px;
+    right: 5%;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+
+
+}
+
+.drag {
+    position: absolute;
+    top: 10px;
+    right: 1%;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+.drag:hover {
+    color: red;
 }

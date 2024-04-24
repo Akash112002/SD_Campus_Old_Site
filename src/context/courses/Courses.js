@@ -103,6 +103,76 @@ export const CoursesDataContext = ({ children }) => {
   //Dropdown-category
   const [dropdownCategory, setDropDownCategory] = useState('')
 
+  //notifications
+  const [notifications, setNotifications] = useState()
+
+  //notification
+  const getNotification = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/Notification/getNotifications`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setNotifications(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const updateIsRead = (id) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/Notification/updateIsRead/${id}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          getNotification()
+          // console.log('coming', res?.data)
+          // getAllFeed()
+        }
+        if (!res?.data?.status) {
+          console.log('coming', res?.data)
+          toast.error(res?.data?.msg);
+        }
+
+      })
+      .catch((e) => console.log(e));
+  };
+
+
   //Today Classes
   const getTodayClasses = async () => {
     // setLoading(true);
@@ -2172,6 +2242,11 @@ export const CoursesDataContext = ({ children }) => {
     isSidebarExpanded: isSidebarExpanded,
     setDropDownCategory: setDropDownCategory,
     dropdownCategory: dropdownCategory,
+    updateIsRead: updateIsRead,
+    getNotification: getNotification,
+    notifications: notifications,
+
+
   };
 
   return (

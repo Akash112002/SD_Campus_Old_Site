@@ -22,7 +22,8 @@ const TodayClasses = ({ todayClasses }) => {
     if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
       console.log('Class check', 'coming')
       if (item?.lecture_type == 'TWOWAY') {
-        window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+        window.location.href = `/two-way/${item?._id}/${item?.batchDetails?.batchSlug}`
+        // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
       if (item?.lecture_type == 'YT') {
         let secretKey = "SDCAMPUS"
