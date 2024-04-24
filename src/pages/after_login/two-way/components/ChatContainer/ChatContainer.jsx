@@ -179,7 +179,6 @@ const ChatContainer = ({
   const [pollId, setPollId] = useState("");
   // console.log("Is Lecture Id", lectureId);
   const handlePollResponse = () => {
-
     // console.log('Polll', pollId, pollOptions, lectureId)
     socket.emit(
       "postResponse",
@@ -188,13 +187,14 @@ const ChatContainer = ({
         options: pollOptions,
         token: localStorage.getItem("token"),
         duration: 10,
-        pollId: pollId
-      }, (data) => {
+        pollId: pollId,
+      },
+      (data) => {
         // console.log('doubt data', data)
-        toast.success('Response Submitted')
-
-      })
-  }
+        toast.success("Response Submitted");
+      }
+    );
+  };
 
   // console.log('MSG LIST', msgList)
   // console.log("Tabs", tabs);
@@ -219,7 +219,7 @@ const ChatContainer = ({
         },
         (data) => {
           // console.log("Data of poll", data);
-          setPollFinished(false)
+          setPollFinished(false);
           setPollId(data?.data?.pollId);
           setPollData(data?.data);
           setTimeLeft(data?.data?.duration);
@@ -267,19 +267,21 @@ const ChatContainer = ({
   const [leaderBoardArray, setLeaderBoardArray] = useState([]);
   useEffect(() => {
     if (timeLeft == 0) {
-      socket.emit('getPollLeaderBoardForUser', {
-        lectureId: lectureId,
-        pollId: pollId,
-        token: localStorage.getItem('token'),
-
-      }, (Leaderboard) => {
-        // console.log('LeaderBoard=>', Leaderboard)
-        setPollFinished(true)
-        setLeaderBoard(Leaderboard)
-        // var optionResult = Object.keys(leaderBoard?.optionsPercentage).map((key) => [key, leaderBoard?.optionsPercentage[key]])
-        // setLeaderBoardArray(optionResult)
-      }
-      )
+      socket.emit(
+        "getPollLeaderBoardForUser",
+        {
+          lectureId: lectureId,
+          pollId: pollId,
+          token: localStorage.getItem("token"),
+        },
+        (Leaderboard) => {
+          // console.log('LeaderBoard=>', Leaderboard)
+          setPollFinished(true);
+          setLeaderBoard(Leaderboard);
+          // var optionResult = Object.keys(leaderBoard?.optionsPercentage).map((key) => [key, leaderBoard?.optionsPercentage[key]])
+          // setLeaderBoardArray(optionResult)
+        }
+      );
     }
     // socket.on("doubt-added", () => {
     //   toast.success("Added");
@@ -476,60 +478,64 @@ const ChatContainer = ({
             {tabs?.doubt?.text && (
               <>
                 <div>
-                  {doubtsEnabled ? (doubts?.data?.length > 0 ? (
-                    doubts?.data?.map((item, index) => {
-                      return (
-                        <>
-                          <div className="ask-doubt-textpart">
-                            <div className="textpart-box">
-                              <div className="textpart-upper">
-                                <p>{item?.title} </p>
-                              </div>
-                              <p style={{ border: "1px solid #dfdfdf" }}></p>
-                              <div className="textpart-mid">
-                                <p>
-                                  {item?.isResolved
-                                    ? item?.answer
-                                    : "Yet to be resolved"}{" "}
-                                </p>
-                              </div>
-                              <p style={{ border: "1px solid #dfdfdf" }}></p>
-                              <div className="textpart-lower">
-                                {item?.isResolved && (
-                                  <div>
-                                    <IoMdTime />
-                                    {item?.resolveTime}sec
-                                  </div>
-                                )}
-                                <div>
+                  {doubtsEnabled ? (
+                    doubts?.data?.length > 0 ? (
+                      doubts?.data?.map((item, index) => {
+                        return (
+                          <>
+                            <div className="ask-doubt-textpart">
+                              <div className="textpart-box">
+                                <div className="textpart-upper">
+                                  <p>{item?.title} </p>
+                                </div>
+                                <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                <div className="textpart-mid">
+                                  <p>
+                                    {item?.isResolved
+                                      ? item?.answer
+                                      : "Yet to be resolved"}{" "}
+                                  </p>
+                                </div>
+                                <p style={{ border: "1px solid #dfdfdf" }}></p>
+                                <div className="textpart-lower">
                                   {item?.isResolved && (
-                                    <FaCheckCircle className="resolve-icon" />
+                                    <div>
+                                      <IoMdTime />
+                                      {item?.resolveTime}sec
+                                    </div>
                                   )}
-                                  {item?.isResolved
-                                    ? "  Resolved"
-                                    : "Not Resolved"}
+                                  <div>
+                                    {item?.isResolved && (
+                                      <FaCheckCircle className="resolve-icon" />
+                                    )}
+                                    {item?.isResolved
+                                      ? "  Resolved"
+                                      : "Not Resolved"}
+                                  </div>
                                 </div>
                               </div>
                             </div>
-                          </div>
-                        </>
-                      );
-                    })
-                  ) : (
-                    <div className="ask-doubt-videopart">
-                      <img src={nodoubt} alt="videopart" />
-                      {/* <p>
+                          </>
+                        );
+                      })
+                    ) : (
+                      <div className="ask-doubt-videopart">
+                        <img src={nodoubt} alt="videopart" />
+                        {/* <p>
                         Please few minutes wait host to provide access to
                         real-time Communication.
                       </p> */}
+                      </div>
+                    )
+                  ) : (
+                    <div className="ask-doubt-videopart">
+                      <img src={nodoubt} alt="videopart" />
+                      <p>
+                        Please few minutes wait host to provide access to
+                        real-time Communication.
+                      </p>
                     </div>
-                  )) : <div className="ask-doubt-videopart">
-                    <img src={nodoubt} alt="videopart" />
-                    <p>
-                      Please few minutes wait host to provide access to
-                      real-time Communication.
-                    </p>
-                  </div>}
+                  )}
                 </div>
 
                 {/* <button onClick={() => handleTextDoubt()}>Ask Text Doubt</button> */}
@@ -545,15 +551,17 @@ const ChatContainer = ({
                   </p>
                 </div>
 
-                {doubtsEnabled && <div className="video-doubt-button">
-                  <button
-                    className="ask-doubt-button"
-                    style={{ height: "40px", padding: "10px" }}
-                    onClick={() => handleVideoDoubt()}
-                  >
-                    Ask Video Doubt
-                  </button>
-                </div>}
+                {doubtsEnabled && (
+                  <div className="video-doubt-button">
+                    <button
+                      className="ask-doubt-button"
+                      style={{ height: "40px", padding: "10px" }}
+                      onClick={() => handleVideoDoubt()}
+                    >
+                      Ask Video Doubt
+                    </button>
+                  </div>
+                )}
               </div>
             )}
 
@@ -570,8 +578,8 @@ const ChatContainer = ({
                           timeLeft == -1
                             ? "Not Started..."
                             : timeLeft == NaN
-                              ? "Not Started"
-                              : timeLeft
+                            ? "Not Started"
+                            : timeLeft
                         }
                       />
                     </div>
@@ -610,121 +618,140 @@ const ChatContainer = ({
                   </div>
                 )
               ) : (
-                <div className="pole-result">
-                  <div className="pole">
-                    {" "}
-                    {/* {leaderBoardArray?.map((item, index) => {
+                <>
+                  {" "}
+                  <div className="pole-result">
+                    <div className="pole">
+                      {" "}
+                      {/* {leaderBoardArray?.map((item, index) => {
 
 
-                      return (<> */}
-
-                    {/* {leaderBoard?.data?.optionsPercentage?.A && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={`${leaderBoard?.data?.optionsPercentage?.A * 100
-                          }`}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.A * 100
-                          }% (A)`}
-                      />
+                    return (<> */}
+                      {/* {leaderBoard?.data?.optionsPercentage?.A && ( */}
+                      <div className="pole-circularbar">
+                        {true && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={`${
+                                leaderBoard?.data?.optionsPercentage?.A * 100
+                              }`}
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.A * 100
+                              }% (A)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.B && ( */}
+                        {true && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.B * 100
+                              }
+                              maxValue={20}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.B * 100
+                              }% (B)`}
+                            />
+                          </div>
+                        )}
+                        {/* <br></br> */}
+                        {/* {leaderBoard?.data?.optionsPercentage?.C && ( */}
+                        {false && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.C * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.C * 100
+                              }% (C)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.D && ( */}
+                        {true && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.D * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.D * 100
+                              }% (D)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.E && ( */}
+                        {true && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.E * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.E * 100
+                              }% (E)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.F && ( */}
+                        {false && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.F * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.F * 100
+                              }% (F)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.G && ( */}
+                        {false && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.G * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.G * 100
+                              }% (G)`}
+                            />
+                          </div>
+                        )}
+                        {/* {leaderBoard?.data?.optionsPercentage?.H && ( */}
+                        {false && (
+                          <div style={{ width: 110, height: 110 }}>
+                            <CircularProgressbar
+                              value={
+                                leaderBoard?.data?.optionsPercentage?.H * 100
+                              }
+                              maxValue={100}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.H * 100
+                              }% (H)`}
+                            />
+                          </div>
+                        )}
+                      </div>
+                      {/* </>)
+                  })} */}
                     </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.B && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.B * 100}
-                        maxValue={20}
-                        text={`${leaderBoard?.data?.optionsPercentage?.B * 100
-                          }% (B)`}
-                      />
-                    </div>
-                    )}
-                    {/* <br></br> */}
-                    {/* {leaderBoard?.data?.optionsPercentage?.C && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.C * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.C * 100
-                          }% (C)`}
-                      />
-                    </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.D && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.D * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.D * 100
-                          }% (D)`}
-                      />
-                    </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.E && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.E * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.E * 100
-                          }% (E)`}
-                      />
-                    </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.F && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.F * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.F * 100
-                          }% (F)`}
-                      />
-                    </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.G && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.G * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.G * 100
-                          }% (G)`}
-                      />
-                    </div>
-                    )}
-                    {/* {leaderBoard?.data?.optionsPercentage?.H && ( */}
-                    {true && (<div
-                      style={{ width: 110, height: 110, }}
-                    >
-                      <CircularProgressbar
-                        value={leaderBoard?.data?.optionsPercentage?.H * 100}
-                        maxValue={100}
-                        text={`${leaderBoard?.data?.optionsPercentage?.H * 100
-                          }% (H)`}
-                      />
-                    </div>
-                    )}
-
-                    {/* </>)
-                    })} */}
+                    <p style={{ fontWeight: "600", marginTop: "1rem" }}>
+                      View Leader Dashboard
+                    </p>
                   </div>
-                  <p style={{ fontWeight: "600" }}>View Leader Dashboard</p>
-
                   <div className="pole-result-wrapper">
                     <div className="pole-result-container">
-                      <table >
+                      <table>
                         <th>Rank</th>
                         <th>Name</th>
                         <th>Duration</th>
@@ -733,6 +760,17 @@ const ChatContainer = ({
                           <td>Name</td>
                           <td>20</td>
                         </tr>
+                        <tr>
+                          <td>1</td>
+                          <td>Name</td>
+                          <td>20</td>
+                        </tr>
+                        <tr>
+                          <td>1</td>
+                          <td>Name</td>
+                          <td>20</td>
+                        </tr>
+
                         {leaderBoard?.data?.leaderBoard?.map((item, index) => {
                           return (
                             <>
@@ -747,7 +785,7 @@ const ChatContainer = ({
                       </table>
                     </div>
                   </div>
-                </div>
+                </>
               ))}
 
             {/* {(tabs?.doubt?.text || tabs?.doubt?.video) && (
