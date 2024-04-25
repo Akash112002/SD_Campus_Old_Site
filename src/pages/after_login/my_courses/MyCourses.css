@@ -1,5 +1,4 @@
 .mycourses_wrapper {
-  margin-bottom: 4rem;
   background: #f2ecff;
 }
 
@@ -32,7 +31,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 100%;
 }

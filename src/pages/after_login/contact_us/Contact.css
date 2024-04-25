@@ -1,11 +1,10 @@
 .contactus_wrapper {
-  padding: 2rem;
   display: flex;
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  height: 70vh;
-
+  height: 91vh;
+  background: #f5e6fe;
 }
 
 .contactus_wrapper > h1 {
@@ -17,7 +16,7 @@
   border: 1px solid #dfdfdf;
   margin-top: 2rem;
   padding: 1rem;
-  border-radius: 10px;
+  border-radius: 20px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
@@ -28,6 +27,7 @@
   align-items: center;
   justify-content: center;
   width: 400px;
+  background: #fff;
 }
 
 .contact_box > h3 {

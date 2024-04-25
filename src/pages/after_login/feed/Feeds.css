@@ -1,5 +1,6 @@
 .feed_wrapper {
   padding: 2rem;
+  background: #f5e6fe;
 }
 
 .feed_container {
@@ -22,12 +23,12 @@
   display: flex;
   flex-direction: column;
   gap: 5px;
+  background: #fff;
   /* cursor: pointer; */
 }
 
-.feed_post_upper>img {
+.feed_post_upper > img {
   width: 3rem;
-
 }
 
 .feed_post_upper {
@@ -43,7 +44,7 @@
   padding: 0.8rem;
 }
 
-.feed_poster_img>img {
+.feed_poster_img > img {
   width: 100%;
   cursor: pointer;
 }
@@ -72,7 +73,7 @@
   font-size: 1.3rem !important;
 }
 
-.feed_post_upper>div>p {
+.feed_post_upper > div > p {
   color: var(--textGray);
   font-size: 0.9rem;
 }

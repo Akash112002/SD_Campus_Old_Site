@@ -9,7 +9,7 @@ import { MdOutlineGroupAdd } from "react-icons/md";
 import { GiReceiveMoney } from "react-icons/gi";
 import { FaWhatsapp } from "react-icons/fa6";
 import toast, { Toaster } from "react-hot-toast";
-import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import { Tooltip } from "@mui/material";
 
 import { WhatsappShareButton } from "react-share";
@@ -18,30 +18,40 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 
 const ReferEarn = () => {
-  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
 
-  const title = "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 "
-  const shareUrl = 'https://sdcampus.onelink.me/rnhk/SDCampusApp';
-  const referralCode = JSON.parse(localStorage?.getItem('details'))
+  const title =
+    "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";
+  const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
+  const referralCode = JSON.parse(localStorage?.getItem("details"));
   return (
-    <> <NavBar />
+    <>
+      {" "}
+      <NavBar />
       <Toaster />
       <div>
         {" "}
         <SideBar />
-        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
+        <div
+          className="after-login-mid"
+          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+        >
           <div className="refer-earn_wrapper">
             <div className="refer-earn_container">
               <div className="earn_cash">
                 <h1>
                   <span style={{ fontWeight: "600" }}>Earn Cash</span> upto{" "}
                   <span
-                    style={{ color: "var(--secondaryColor)", fontWeight: "600" }}
+                    style={{
+                      color: "var(--secondaryColor)",
+                      fontWeight: "600",
+                    }}
                   >
                     ₹10000
                   </span>{" "}
                   in your bank account for{" "}
-                  <span style={{ fontWeight: "600" }}>Every Friend</span> you refer
+                  <span style={{ fontWeight: "600" }}>Every Friend</span> you
+                  refer
                 </h1>
                 <img src={referImg} alt="referCoin" />
               </div>
@@ -54,10 +64,15 @@ const ReferEarn = () => {
                     <div className="share_code">
                       <p>{referralCode?.myReferralCode} </p>
                       <Tooltip title="Copy">
-                        <ContentCopyIcon className="refer_icon refer_copy_icon" onClick={() => {
-                          navigator.clipboard.writeText(referralCode?.myReferralCode)
-                          toast.success("Copied")
-                        }} />
+                        <ContentCopyIcon
+                          className="refer_icon refer_copy_icon"
+                          onClick={() => {
+                            navigator.clipboard.writeText(
+                              referralCode?.myReferralCode
+                            );
+                            toast.success("Copied");
+                          }}
+                        />
                       </Tooltip>
                     </div>
                     <WhatsappShareButton
@@ -66,7 +81,7 @@ const ReferEarn = () => {
                       separator="Download Now : "
                       className="Demo__some-network__share-button"
                     >
-                      <div className="invite_box" >
+                      <div className="invite_box">
                         {/* <FaWhatsapp className="refer_wp_icon refer_icon" /> */}
 
                         <FaWhatsapp className="refer_wp_icon refer_icon" />
@@ -88,7 +103,8 @@ const ReferEarn = () => {
                     <img src={inviteFriendLogo} alt="" />
                     <div className="get_cash_rightside">
                       <p>
-                        <span style={{ fontWeight: "600" }}>Get ₹1000</span> Cash
+                        <span style={{ fontWeight: "600" }}>Get ₹1000</span>{" "}
+                        Cash
                       </p>
                       <p>
                         If your friend purchases{" "}
@@ -104,7 +120,8 @@ const ReferEarn = () => {
                     </div>
                   </div>
                   <p className="invite_text">
-                    Your friends gets ₹1000 Cashback on First Offline/Online Batch
+                    Your friends gets ₹1000 Cashback on First Offline/Online
+                    Batch
                   </p>
                   <p className="t_c_text">Terms & Conditions</p>
                 </div>
@@ -126,9 +143,9 @@ const ReferEarn = () => {
                   <div>
                     <GiReceiveMoney className="how_it_works_icon" />
                     <p>
-                      When your friend makes a purchase, you get ₹1000 cashback form
-                      SD Campus. Your friends to get discount on any purchase Form
-                      SD Campus.
+                      When your friend makes a purchase, you get ₹1000 cashback
+                      form SD Campus. Your friends to get discount on any
+                      purchase Form SD Campus.
                     </p>
                   </div>
                 </div>
@@ -136,7 +153,7 @@ const ReferEarn = () => {
 
               <div className="refer_t_c">
                 <h2>Term and Conditions</h2>
-                <p style={{ border: "1px solid #65635f" }}></p>
+                <p style={{ border: "1px solid #dfdfdf" }}></p>
                 <p className="refer_t_c_text">
                   Cashback will be credited to your registered mobile number +
                   91xxxxxxxxxx . You may change your number to get cashback in
@@ -144,9 +161,9 @@ const ReferEarn = () => {
                 </p>
               </div>
             </div>
-          </div >
-        </div >
-      </div >
+          </div>
+        </div>
+      </div>
     </>
   );
 };

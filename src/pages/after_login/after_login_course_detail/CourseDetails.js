@@ -24,12 +24,16 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 
-
 const CourseDetails = ({ from, list }) => {
-
-
-  const { batchSlug } = useParams()
-  const { getBatchDetailsById, course, getLecturesByBatchId, lectures, staff, getAllStaff } = useContext(CoursesData)
+  const { batchSlug } = useParams();
+  const {
+    getBatchDetailsById,
+    course,
+    getLecturesByBatchId,
+    lectures,
+    staff,
+    getAllStaff,
+  } = useContext(CoursesData);
   const [showPopup, setShowPopup] = useState(false);
   const [size, setSize] = useState(0);
 
@@ -40,13 +44,10 @@ const CourseDetails = ({ from, list }) => {
     //batch-details
     getBatchDetailsById(batchSlug);
     getLecturesByBatchId(batchSlug);
-    getAllStaff()
+    getAllStaff();
     // getLecturesByBatchId(batchSlug);
     // setStickyNav(false);
-
-
   }, []);
-
 
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
@@ -58,16 +59,15 @@ const CourseDetails = ({ from, list }) => {
     }
   };
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [activeSection, setActiveSection] = useState('info')
+  const [activeSection, setActiveSection] = useState("info");
   const handleClickScroll = () => {
     const element = document.getElementById("emi");
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
-
 
   return (
     <>
@@ -81,46 +81,106 @@ const CourseDetails = ({ from, list }) => {
               </div> */}
             </div>
             <div className="course_details_tabs">
-              <p style={{ borderBottom: activeSection == 'info' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '50px', textAlign: 'center' }} onClick={() => {
-                const element = document.getElementById("info-course-details");
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                  setActiveSection('info')
-                }
-              }}>Info</p>
-              <p style={{ borderBottom: activeSection == 'study' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '50px', textAlign: 'center' }} onClick={() => {
-                const element = document.getElementById("study-course-details");
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                  setActiveSection('study')
-                }
-              }}>Study</p>
-              <p style={{ borderBottom: activeSection == 'educators' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '100px', textAlign: 'center' }} onClick={() => {
-                const element = document.getElementById("educators-course-details");
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                  setActiveSection('educators')
-                }
-              }}>Educators</p>
-              <p style={{ borderBottom: activeSection == 'faq' ? '5px solid #b042f5' : '', borderRadius: '5px', width: '50px', textAlign: 'center' }} onClick={() => {
-                const element = document.getElementById("faq-course-details");
-                if (element) {
-                  element.scrollIntoView({ behavior: "smooth" });
-                  setActiveSection('faq')
-                }
-              }}>FAQ</p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "info" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "50px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById(
+                    "info-course-details"
+                  );
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("info");
+                  }
+                }}
+              >
+                Info
+              </p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "study" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "50px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById(
+                    "study-course-details"
+                  );
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("study");
+                  }
+                }}
+              >
+                Study
+              </p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "educators" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "100px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById(
+                    "educators-course-details"
+                  );
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("educators");
+                  }
+                }}
+              >
+                Educators
+              </p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "faq" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "50px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById("faq-course-details");
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("faq");
+                  }
+                }}
+              >
+                FAQ
+              </p>
             </div>
           </div>
 
-          <div className="course_details_info" id='info-course-details'>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>Batch Info</h2>
-            <p className="info_description"><div
-              dangerouslySetInnerHTML={{ __html: course?.data?.description }}
-            />
+          <div className="course_details_info" id="info-course-details">
+            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>
+              Batch Info
+            </h2>
+            <p className="info_description">
+              <div
+                dangerouslySetInnerHTML={{ __html: course?.data?.description }}
+              />
             </p>
             <div className="course_details_data">
               <div className="batch_start">
-                <div className="info_icon_container"> <IoMdCalendar className="course_info_icon" /></div>
+                <div className="info_icon_container">
+                  {" "}
+                  <IoMdCalendar className="course_info_icon" />
+                </div>
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Start on</p>
@@ -128,7 +188,10 @@ const CourseDetails = ({ from, list }) => {
                 </p>
               </div>
               <div className="course_duration">
-                <div className="info_icon_container"> <IoMdTime className="course_info_icon" /></div>
+                <div className="info_icon_container">
+                  {" "}
+                  <IoMdTime className="course_info_icon" />
+                </div>
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Duration</p>
@@ -136,7 +199,10 @@ const CourseDetails = ({ from, list }) => {
                 </p>
               </div>
               <div className="recorded_classes">
-                <div className="info_icon_container"> <MdOutlineSubscriptions className="course_info_icon" /></div>
+                <div className="info_icon_container">
+                  {" "}
+                  <MdOutlineSubscriptions className="course_info_icon" />
+                </div>
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Lectures</p>
@@ -144,40 +210,71 @@ const CourseDetails = ({ from, list }) => {
                 </p>
               </div>
               <div className="course_download">
-                <div className="info_icon_container"> <MdOutlineDownloadForOffline className="course_info_icon" /></div>
+                <div className="info_icon_container">
+                  {" "}
+                  <MdOutlineDownloadForOffline className="course_info_icon" />
+                </div>
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Planner</p>
                   <p>Download</p>
                 </p>
               </div>
-
             </div>
           </div>
 
           <div className="course_details_demo_videos">
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Free Demo Videos</h2>
+            <h2
+              style={{
+                borderBottom: "3px solid var(--secondaryColor)",
+                display: "table",
+                textAlign: "center",
+                margin: "0 auto",
+              }}
+            >
+              Free Demo Videos
+            </h2>
 
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
-                return (<div className="free_demo_videos_container" key={index}>
-                  <div className="freedemo_left">
-                    <img src={playIcon} onClick={() => { window.open(item?.demoVideo) }} style={{ cursor: 'pointer' }} alt="playicon" />
-                    <p>{course?.data?.batchName}</p>
-                    <p>By: {item?.name}</p>
+                return (
+                  <div className="free_demo_videos_container" key={index}>
+                    <div className="freedemo_left">
+                      <img
+                        src={playIcon}
+                        onClick={() => {
+                          window.open(item?.demoVideo);
+                        }}
+                        style={{ cursor: "pointer" }}
+                        alt="playicon"
+                      />
+                      <p>{course?.data?.batchName}</p>
+                      <p>By: {item?.name}</p>
+                    </div>
+                    <div className="freedemo_right">
+                      <img
+                        style={{ height: "200px" }}
+                        src={item?.profilePhoto}
+                        alt="mam"
+                      />
+                    </div>
                   </div>
-                  <div className="freedemo_right">
-                    <img style={{ height: '200px' }} src={item?.profilePhoto} alt="mam" />
-                  </div>
-                </div>)
+                );
               })}
-
-
             </div>
           </div>
 
-          <div className="course_details_study" id='study-course-details'>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Study Materials</h2>
+          <div className="course_details_study" id="study-course-details">
+            <h2
+              style={{
+                borderBottom: "3px solid var(--secondaryColor)",
+                display: "table",
+                textAlign: "center",
+                margin: "0 auto",
+              }}
+            >
+              Study Materials
+            </h2>
 
             <div className="study_container">
               <div className="study_box">
@@ -203,9 +300,21 @@ const CourseDetails = ({ from, list }) => {
             </div>
           </div>
 
-          <div id='educators-course-details' className="course_details_educators" style={{ background: 'white' }}>
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)", display: "table", textAlign: "center", margin: "0 auto" }}>Top Educators</h2>
-
+          <div
+            id="educators-course-details"
+            className="course_details_educators"
+            style={{ background: "white" }}
+          >
+            <h2
+              style={{
+                borderBottom: "3px solid var(--secondaryColor)",
+                display: "table",
+                textAlign: "center",
+                margin: "0 auto",
+              }}
+            >
+              Top Educators
+            </h2>
 
             {/* <div className="explore_heading_arrow_box">
                 <div>
@@ -223,7 +332,11 @@ const CourseDetails = ({ from, list }) => {
                 </div>
               </div> */}
 
-            <div className="educators" style={{ background: 'white' }} data-aos="fade-up">
+            <div
+              className="educators"
+              style={{ background: "white" }}
+              data-aos="fade-up"
+            >
               {course?.data?.teachers?.map((item, index) => (
                 <div
                   className="educator_profile"
@@ -251,19 +364,23 @@ const CourseDetails = ({ from, list }) => {
                     </button>
                   </div>
                 </div>
-              ))
-              }
+              ))}
             </div>
           </div>
 
-          <div className="course_details_faq" id='faq-course-details'>
+          <div className="course_details_faq" id="faq-course-details">
             <Faq data={course?.data?.faqs} staticData={false} />
           </div>
         </div>
 
         <div className="course_details_right_course">
           <div className="quality_course_box">
-            <img src={course?.data?.banner} alt="posterImg" height={150} width={400} />
+            <img
+              src={course?.data?.banner}
+              alt="posterImg"
+              height={150}
+              width={400}
+            />
             <div className="course_box_description">
               <h1>
                 {/* {item.batchName?.slice(0, 25)}
@@ -285,9 +402,8 @@ const CourseDetails = ({ from, list }) => {
                   <span>
                     Start on{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      {course?.data?.startingDate}{' '}
+                      {course?.data?.startingDate}{" "}
                     </span>
-
                     {/* <span style={{ fontWeight: "600", color: "#000" }}> */}
                     {/* {course?.data?.endingDate} */}
                     {/* </span> */}
@@ -296,24 +412,38 @@ const CourseDetails = ({ from, list }) => {
               </p>
 
               <p className="price_discount">
-                {!course?.data?.paid && < p className="course_price">Free</p>}
+                {!course?.data?.paid && <p className="course_price">Free</p>}
 
-                {course?.data?.paid && <p className="course_price">
-                  ₹{course?.data?.discount}
-                  <span>
-                    <del>  ₹{course?.data?.amount}</del>
-                  </span>
-                </p>}
+                {course?.data?.paid && (
+                  <p className="course_price">
+                    ₹{course?.data?.discount}
+                    <span>
+                      <del> ₹{course?.data?.amount}</del>
+                    </span>
+                  </p>
+                )}
 
-                {course?.data?.paid && <p className="course_discount">
-                  {((course?.data?.amount - course?.data?.discount) / course?.data?.amount) * 100}% Off
-                </p>}
+                {course?.data?.paid && (
+                  <p className="course_discount">
+                    {((course?.data?.amount - course?.data?.discount) /
+                      course?.data?.amount) *
+                      100}
+                    % Off
+                  </p>
+                )}
               </p>
             </div>
             <div className="courses_buy_button">
-              <button className="buy_now" onClick={() => {
-                navigate(`/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}/checkout`)
-              }}>Buy Now</button>
+              <button
+                className="buy_now"
+                onClick={() => {
+                  navigate(
+                    `/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}/checkout`
+                  );
+                }}
+              >
+                Buy Now
+              </button>
             </div>
           </div>
         </div>
@@ -321,7 +451,7 @@ const CourseDetails = ({ from, list }) => {
         {showPopup && (
           <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
         )}
-      </div >
+      </div>
     </>
   );
 };

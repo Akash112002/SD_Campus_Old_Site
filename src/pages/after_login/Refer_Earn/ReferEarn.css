@@ -1,5 +1,6 @@
 .refer-earn_wrapper {
   padding: 1.5rem;
+  background: #f5e6fe;
 }
 
 .refer-earn_container {
@@ -9,7 +10,7 @@
 }
 
 .earn_cash {
-  background: #fdffab;
+  background: #fff;
   border-radius: 10px;
   -webkit-border-radius: 12px;
   -moz-border-radius: 10px;
@@ -35,7 +36,7 @@
 
 .share_code_box {
   background: #f2ecff;
-  height: 30vh;
+  height: 25vh;
 }
 
 .share_code_box,
@@ -46,6 +47,7 @@
   -moz-border-radius: 12px;
   -ms-border-radius: 12px;
   -o-border-radius: 12px;
+  background: #ffff;
 }
 
 .share_code_box > h2 {
@@ -159,6 +161,7 @@
   color: #fff;
   padding: 0.8rem;
   font-size: 0.9rem;
+  text-align: center;
 }
 
 .t_c_text {
@@ -173,6 +176,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  background: #fff;
 }
 
 .how_it_works > h2 {
@@ -205,7 +209,8 @@
 }
 
 .refer_t_c {
-  background: #fdf4e4;
+  background: #fff;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -255,9 +260,6 @@
 
   .share_invite {
     flex-direction: column;
-  }
-  .share_code_box {
-    height: 30vh;
   }
 
   .share_code_box,

@@ -12,9 +12,9 @@ import { useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   return (
     <div
@@ -57,8 +57,17 @@ export default function SubjectTabs({ subjectData, from }) {
   return (
     <>
       <div>
-        <Box sx={{  width: "100%" }}>
-          <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+        <Box sx={{ width: "100%" }}>
+          <Box
+            sx={{
+              borderBottom: 1,
+              borderColor: "divider",
+              bgcolor: "#fff",
+              borderRadius: "0px 0px 10px 10px",
+              boxShadow: "1px 2px 10px 1px rgba(0, 0, 0, 0.1)",
+              marginTop: "-14px",
+            }}
+          >
             <Tabs
               value={value}
               onChange={handleChange}

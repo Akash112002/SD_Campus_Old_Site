@@ -1,5 +1,6 @@
 .sub_detail_wrapper {
   padding: 1.5rem 0rem;
+  background: #f5e6fe;
 }
 
 .sub_detail_upper {
@@ -15,18 +16,21 @@
   -o-border-radius: 5px;
 }
 
-.sub_detail_container{
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+.sub_detail_container {
   padding: 1rem;
-
+  border-radius: 10px;
 }
 
 .sub_detail_upper > h1 {
   font-weight: 600;
 }
 
-.tab_header > h1{
+.tab_header > h1 {
   margin-bottom: 15px;
+  background: #fff;
+  padding: 2rem;
+  border-radius: 10px 10px 0px 0px;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
 }
 
 .lower_videos {

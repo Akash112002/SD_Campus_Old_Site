@@ -1,5 +1,6 @@
 .wallet_wrapper {
   padding: 1.5rem;
+  background: #f5e6fe;
 }
 
 .modal-wrapper {
@@ -20,17 +21,13 @@
   background-color: white;
   padding: 20px;
   border-radius: 8px;
-  -webkit-border-radius: ;
-  -moz-border-radius: ;
-  -ms-border-radius: ;
-  -o-border-radius: ;
 }
 .close-button:hover {
   color: red;
 }
 
 .wallet_balance {
-  background: #fdffab;
+  background: #ffff;
   border-radius: 10px;
   -webkit-border-radius: 12px;
   -moz-border-radius: 10px;
@@ -49,7 +46,7 @@
 .wallet_left {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 1.5rem;
 }
 
 .wallet_left > h1 {
@@ -88,7 +85,7 @@
 }
 
 .help_friends {
-  background: #f2ecff;
+  background: #fff;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -160,6 +157,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  background: #fff;
 }
 
 .transaction_left {
@@ -198,5 +196,4 @@
 }
 
 @media (max-width: 768px) {
-  
 }

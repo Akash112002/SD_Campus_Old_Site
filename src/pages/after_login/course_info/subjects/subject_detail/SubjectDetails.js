@@ -9,19 +9,18 @@ import { useLocation, useNavigate } from "react-router-dom";
 import SideBar from "../../../../../components/Sidebar/SideBar";
 
 const SubjectDetails = ({ from }) => {
-
-  const location = useLocation()
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const location = useLocation();
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   return (
     <>
-      {from !== 'after-login' && < Navbar />}
+      {from !== "after-login" && <Navbar />}
       {/* <SideBar /> */}
       <div className="sub_detail_wrapper">
         <Wrapper>
-          <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
+          {/* <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
             <span style={{ cursor: 'pointer' }} onClick={() => {
               if (from == 'after-login') { navigate('/learning') }
               else {
@@ -37,7 +36,7 @@ const SubjectDetails = ({ from }) => {
               else { navigate(`/my-courses/${location?.state?.batchSlug}`) }
             }}>{location?.state?.batchName} </span>{">"}{" "}
             <span className="primary_color">{location?.state?.subjectName}</span>
-          </p>
+          </p> */}
 
           <div className="sub_detail_container">
             <div className="tab_header">
@@ -48,9 +47,9 @@ const SubjectDetails = ({ from }) => {
             </div>
           </div>
         </Wrapper>
-      </div >
+      </div>
 
-      {from !== 'after-login' && <Footer />}
+      {from !== "after-login" && <Footer />}
     </>
   );
 };

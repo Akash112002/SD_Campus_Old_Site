@@ -26,7 +26,6 @@ import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 
-
 import TodayClasses from "./today_classes/TodayClasses";
 import Banner from "../../home/banner/Banner";
 
@@ -40,7 +39,7 @@ const Home = ({ from, todayClasses }) => {
     setSelectedCategory,
     setDropDownCategory,
     banner,
-    getBanner
+    getBanner,
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -78,20 +77,20 @@ const Home = ({ from, todayClasses }) => {
       img: "https://yt3.googleusercontent.com/XCpTneh6aOlmNgGnQ8yE6Vm5Jecw6Wxpk4MSr1qjCRfjBwmH3r-Usy1wLSwQpV2fzU86tNamIA=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD Sainik School",
       subs: "",
-      subLink: ""
+      subLink: "",
     },
     {
       img: "https://yt3.googleusercontent.com/kVMPgnqJwGSs3-uHg7-vYaBY6DzjX_kHAs49kDY8sfistL49vizgOzX2MC0UiWlz4ylRRR_jgAw=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD JNV School",
       subs: "",
-      subLink: ""
+      subLink: "",
     },
     {
       img: "https://yt3.googleusercontent.com/tte7JH5Z1klaALh-mH1I1phMIUqDBoVMW6DIaZDaG1uaqkAd8at0wni3FtZXgCeBd7mDc8V_PZY=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD Study Abroad",
       subs: "",
-      subLink: ""
-    }
+      subLink: "",
+    },
   ];
   const title =
     "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";
@@ -102,15 +101,14 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
-    getBanner()
+    getBanner();
   }, [dropdownCategory]);
   return (
     <>
       <Toaster />
       <div className="after_login_home">
-
         <div className="after_login_banner">
-          <Banner from='after-login' banner={banner?.data} />
+          <Banner from="after-login" banner={banner?.data} />
         </div>
 
         {/* <div
@@ -180,9 +178,10 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/adhayan/${dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
+                    `/learning/adhayan/${
+                      dropdownCategory == ""
+                        ? courses?.data?.batches?.[0]?.category?.slug
+                        : dropdownCategory
                     }/view-more/0`
                   )
                 }
@@ -201,8 +200,7 @@ const Home = ({ from, todayClasses }) => {
         </div>
 
         <div className="shishak_refer_earn">
-          <div
-            className="shishak_refer_earn_container" >
+          <div className="shishak_refer_earn_container">
             <div
               className="shishak_refer_earn_upper"
               style={{ background: "#fff" }}
@@ -217,7 +215,9 @@ const Home = ({ from, todayClasses }) => {
                 </div>
                 <h2>Learn Together. Earn Together</h2>
                 <p>
-                  Share app to your friends to learn and crack the exam For every successful referral win up to 21 INR & your friend will get 51 INR.
+                  Share app to your friends to learn and crack the exam For
+                  every successful referral win up to 21 INR & your friend will
+                  get 51 INR.
                 </p>
               </div>
               <div className="shishak_upper_right">
@@ -256,7 +256,7 @@ const Home = ({ from, todayClasses }) => {
           </div>
         </div>
 
-        <div className="after_login_channel">
+        <div className="after_login_channel" data-aos="fade-up">
           <div className="chanel_top_title" data-aos="fade-up">
             <h2>SD Campus YouTube Channels</h2>
           </div>
@@ -278,7 +278,7 @@ const Home = ({ from, todayClasses }) => {
         </div>
 
         <div className="learning_bottom_section">
-          <div className="need_our_help">
+          <div className="need_our_help" data-aos="fade-up">
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
               <NavLink to="tel:+917428394519">
@@ -288,40 +288,72 @@ const Home = ({ from, todayClasses }) => {
                 </button>
               </NavLink>
 
-              <button className="wp_button" onClick={() => window.open('https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0')}>
+              <button
+                className="wp_button"
+                onClick={() =>
+                  window.open(
+                    "https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0"
+                  )
+                }
+              >
                 {" "}
                 <FaWhatsapp className="help_icon" />
                 Chat on WhatsApp
               </button>
-
             </div>
             <div className="need_help_right_side">
               <img src={support} alt="support" />
             </div>
           </div>
-          <div className="join_us">
-            <h2>Join US On</h2>
+          <div className="join_us" data-aos="fade-up">
+            <h2>Join Us On</h2>
             <p style={{ border: "1px solid #dfdfdf" }}></p>
             <div className="social_media">
-              <img src={facebook} alt="" onClick={() => {
-                window.open('https://www.facebook.com/sdcampus1?mibextid=b06tZ0')
-              }} />
-              <img src={instagram} alt="" onClick={() => {
-                window.open('https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D')
-              }} />
-              <img src={linkedin} alt="" onClick={() => {
-                window.open('https://www.linkedin.com/company/sd-campus/')
-              }} />
-              <img src={telegram} alt="" onClick={() => {
-                window.open('')
-              }} />
-              <img src={twitter} alt="" onClick={() => {
-                window.open('https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09')
-              }} />
+              <img
+                src={facebook}
+                alt=""
+                onClick={() => {
+                  window.open(
+                    "https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
+                  );
+                }}
+              />
+              <img
+                src={instagram}
+                alt=""
+                onClick={() => {
+                  window.open(
+                    "https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
+                  );
+                }}
+              />
+              <img
+                src={linkedin}
+                alt=""
+                onClick={() => {
+                  window.open("https://www.linkedin.com/company/sd-campus/");
+                }}
+              />
+              <img
+                src={telegram}
+                alt=""
+                onClick={() => {
+                  window.open("");
+                }}
+              />
+              <img
+                src={twitter}
+                alt=""
+                onClick={() => {
+                  window.open(
+                    "https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
+                  );
+                }}
+              />
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

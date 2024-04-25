@@ -3,7 +3,7 @@
   background: #f2ecff;
 }
 
-.today_classes>h1 {
+.today_classes > h1 {
   font-weight: 600;
   font-size: 1.5rem;
   padding: 15px;
@@ -17,7 +17,6 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-
 }
 
 .today_classes_container {
@@ -31,7 +30,7 @@
   place-items: center;
   justify-content: center;
   align-items: center;
-  margin-bottom: 3rem;
+  margin-bottom: 2rem;
 }
 
 .today_class_box {
@@ -49,12 +48,12 @@
   cursor: pointer;
 }
 
-.class_descrip>h2 {
+.class_descrip > h2 {
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.class_descrip>p {
+.class_descrip > p {
   font-size: 0.8rem;
   color: var(--textGray);
   display: flex;
@@ -67,24 +66,18 @@
   font-size: 1.3rem;
 }
 
-.offering_courses_wrapper {
-  margin-top: 2rem;
-}
-
-
-.offering_courses_wrapper>div {
+.offering_courses_wrapper > div {
   display: flex;
   width: 100%;
   justify-content: space-between;
   align-items: center;
-
 }
 
-.offering_courses_wrapper>div>h1 {
+.offering_courses_wrapper > div > h1 {
   font-size: 1.5rem;
 }
 
-.offering_courses_wrapper>div>p {
+.offering_courses_wrapper > div > p {
   color: var(--secondaryColor);
   font-weight: 500;
   cursor: pointer;
@@ -150,13 +143,13 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 1rem;
+  gap: 20px 10px;
   place-items: center;
 }
 
 .after_login_channel_box {
   width: 250px;
-  padding: 10px;
+  padding: 20px;
   background: #f2ecff;
   display: flex;
   flex-direction: column;
@@ -171,7 +164,7 @@
   cursor: pointer;
 }
 
-.after_login_channel_box>img {
+.after_login_channel_box > img {
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
@@ -180,7 +173,7 @@
   width: 5rem;
 }
 
-.after_login_channel_box>h2 {
+.after_login_channel_box > h2 {
   font-size: 1.2rem;
 }
 
@@ -220,7 +213,7 @@
   gap: 1rem;
 }
 
-.need_help_left_side>p {
+.need_help_left_side > p {
   font-weight: 500;
   font-size: 1.1rem;
 }
@@ -260,10 +253,13 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  height: 20vh;
 }
 
-.join_us>h2 {
+.join_us > h2 {
   padding: 15px;
+  font-weight: 500;
+  font-size: 1.4rem;
 }
 
 .social_media {
@@ -274,7 +270,7 @@
   align-items: center;
 }
 
-.social_media>img {
+.social_media > img {
   cursor: pointer;
   width: 3rem;
 }
@@ -283,15 +279,15 @@
   font-size: 1.2rem;
 }
 
-@media (max-width:1024px) {
-  .learning_bottom_section{
+@media (max-width: 1024px) {
+  .learning_bottom_section {
     display: flex;
     flex-direction: column;
-    gap:1rem;
+    gap: 1rem;
   }
 
   .need_our_help,
-.join_us {
-  width: 100%;
-}
+  .join_us {
+    width: 100%;
+  }
 }
