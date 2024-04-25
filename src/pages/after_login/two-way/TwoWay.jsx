@@ -930,7 +930,9 @@ const TwoWay = () => {
                 </div >
             }
 
-            <div className="two-way-nav">
+            <div className="two-way-nav" onClick={() => {
+                navigate(-1)
+            }}>
                 <p className="nav-content">
                     <FaArrowLeft className="two-way-icon" />
                     {lectureDetails?.lectureTitle}
@@ -1055,7 +1057,7 @@ const TwoWay = () => {
                                 </li>
                             );
                         })} */}
-                <button id='get-producer' onClick={() => getProducers()}>getProducers</button>
+                <button style={{ display: "none" }} id='get-producer' onClick={() => getProducers()}>getProducers</button>
                 <button
                     style={{ display: "none" }}
                     id="produce-video"
@@ -1066,7 +1068,7 @@ const TwoWay = () => {
                     Produce Video
                 </button>
                 <button
-                    // style={{ display: "none" }}
+                    style={{ display: "none" }}
                     id="stop-produce"
                     onClick={() => {
                         stopProduce();
