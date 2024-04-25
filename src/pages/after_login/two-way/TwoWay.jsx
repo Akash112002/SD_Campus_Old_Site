@@ -11,6 +11,7 @@ import Wrapper from "../../../components/Wrapper/Wrapper.js";
 import { FaArrowLeft } from "react-icons/fa6";
 import TwowayTabs from "./Twoway-tabs/TwowayTabs.js";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { CircularProgress } from "@mui/material";
 
 let dayjs = require("dayjs");
 
@@ -73,7 +74,7 @@ const TwoWay = () => {
 
     const { lectureId, batchSlug } = useParams()
 
-    const { setTranportState, tranportState, getLectureById, lectureDetails } = useContext(CoursesData);
+    const { setTranportState, tranportState, getLectureById, lectureDetails, setLoadingForTwoWay, loadingForTwoWay } = useContext(CoursesData);
 
     //device
 
@@ -257,6 +258,18 @@ const TwoWay = () => {
     };
 
     const joinRoom = () => {
+        console.log('ONJECT', {
+            roomName: [lectureDetails?.roomDetails?.id ?? ""],
+            name: JSON.parse(localStorage.getItem("details"))?.name,
+            isAdmin: false,
+            // adminId: socket.id
+            roomId: lectureDetails?.roomDetails?.id ?? "",
+            userId: JSON.parse(localStorage.getItem("details"))?.id,
+            mentor: "mentor",
+            batch: "batch",
+            lectureId: lectureDetails._id,
+            role: "user",
+        })
         socket.emit(
             "joinRoom",
             {
@@ -337,6 +350,7 @@ const TwoWay = () => {
                 // see getRtpCapabilities() below
                 routerRtpCapabilities: data?.rtpa,
             });
+            console.log('Device in send', device)
             socket.emit(
                 "createWebRtcTransport",
                 { consumer: false },
@@ -525,44 +539,46 @@ const TwoWay = () => {
                         routerRtpCapabilities: data?.rtpa,
                     });
 
-                    if (device) {
-                        try {
-                            console.log('camoinh in 521')
-                            consumerTransport = device.createRecvTransport(params);
-                            setConsumerTranportState(consumerTransport)
-                            console.log('Consumer transport =. inside function', consumerTransport)
-                        } catch (error) {
-                            // exceptions:
-                            // {InvalidStateError} if not loaded
-                            // {TypeError} if wrong arguments.
-                            console.log(error);
-                            return;
-                        }
-
-                        consumerTransport.on(
-                            "connect",
-                            async ({ dtlsParameters }, callback, errback) => {
-                                try {
-                                    // Signal local DTLS parameters to the server side transport
-                                    // see server's socket.on('transport-recv-connect', ...)
-                                    await socket.emit("transport-recv-connect", {
-                                        dtlsParameters,
-                                        serverConsumerTransportId: params.id,
-                                    });
-                                    // setOnlyProducer(false)
-                                    // Tell the transport that parameters were transmitted.
-                                    callback();
-                                } catch (error) {
-                                    // setOnlyProducer(true)
-                                    // Tell the transport that something was wrong
-                                    errback(error);
-                                }
+                    if (device?.loaded) {
+                        if (device) {
+                            try {
+                                console.log('camoinh in 521')
+                                consumerTransport = device.createRecvTransport(params);
+                                setConsumerTranportState(consumerTransport)
+                                console.log('Consumer transport =. inside function', consumerTransport)
+                            } catch (error) {
+                                // exceptions:
+                                // {InvalidStateError} if not loaded
+                                // {TypeError} if wrong arguments.
+                                console.log(error);
+                                return;
                             }
-                        );
 
-                        connectRecvTransport(consumerTransport, remoteProducerId, params.id);
-                    } else {
-                        console.log("device not ready");
+                            consumerTransport.on(
+                                "connect",
+                                async ({ dtlsParameters }, callback, errback) => {
+                                    try {
+                                        // Signal local DTLS parameters to the server side transport
+                                        // see server's socket.on('transport-recv-connect', ...)
+                                        await socket.emit("transport-recv-connect", {
+                                            dtlsParameters,
+                                            serverConsumerTransportId: params.id,
+                                        });
+                                        // setOnlyProducer(false)
+                                        // Tell the transport that parameters were transmitted.
+                                        callback();
+                                    } catch (error) {
+                                        // setOnlyProducer(true)
+                                        // Tell the transport that something was wrong
+                                        errback(error);
+                                    }
+                                }
+                            );
+
+                            connectRecvTransport(consumerTransport, remoteProducerId, params.id);
+                        } else {
+                            console.log("device not ready");
+                        }
                     }
                 })
             }
@@ -703,7 +719,7 @@ const TwoWay = () => {
                     }
                 }
 
-                videoContainer.appendChild(newElem);
+                videoContainer?.appendChild(newElem);
                 // videoContainer.appendChild(host)
 
                 // destructure and retrieve the video track from the producer
@@ -711,7 +727,7 @@ const TwoWay = () => {
 
                 const { track } = consumer;
 
-                // console.log('producer Track', track)
+                console.log('producer Track', track)
                 // pip.addEventListener('click', () => { handleClick(remoteProducerId) })
                 document.getElementById(remoteProducerId).srcObject = new MediaStream([
                     track,
@@ -881,20 +897,33 @@ const TwoWay = () => {
     }, [])
     const [startClassModal, setStartClassModal] = useState(true)
     const navigate = useNavigate()
+    useEffect(() => {
+        if (!loadingForTwoWay) {
+            console.log('||- Data Loaded -||')
+            // document?.getElementById('join-button').click()
+        }
+        console.log('||- Data Not Loaded -||')
+    }, [loadingForTwoWay])
     // console.log('lecture details via api', lectureDetails?._id)
     return (
         <>
             <Toaster />
-
+            {/* <button id='join-button' onClick={() => {
+                joinRoom()
+                // setStartClassModal(false)
+            }}>Start</button> <p>{lectureDetails?.lecture_title ? lectureDetails?.lecture_title : lectureDetails?.lectureTitle}</p> */}
+            {/* {loadingForTwoWay && <CircularProgress />} */}
             {startClassModal &&
                 <div className="modal-parent-div">
                     < div className="start-class">
-                        <p>{lectureDetails?.lecture_title ? lectureDetails?.lecture_title : lectureDetails?.lectureTitle}</p>
-                        <div className="start-class-inner-div">  <button onClick={() => {
-                            joinRoom()
-                            setStartClassModal(false)
-                        }}>Start Class</button>
-                            <button onClick={() => { navigate(-1) }}>Go Back</button>
+                        <p></p>
+                        <div className="start-class-inner-div">
+                            {loadingForTwoWay && <CircularProgress />}
+                            <button disabled={loadingForTwoWay} style={{ backgroundColor: loadingForTwoWay ? 'gray' : '' }} onClick={() => {
+                                joinRoom()
+                                setStartClassModal(false)
+                            }}>{loadingForTwoWay ? 'Wait' : 'Join Class'}</button>
+                            {/* <button onClick={() => { navigate(-1) }}>Go Back</button> */}
                         </div>
 
                     </div >

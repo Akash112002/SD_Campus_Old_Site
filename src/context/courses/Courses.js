@@ -1842,8 +1842,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [loadingForTwoWay, setLoadingForTwoWay] = useState(true)
   const getLectureById = async (id, slug, from = '') => {
-    setLoading(true);
+    setLoadingForTwoWay(true);
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1865,13 +1866,16 @@ export const CoursesDataContext = ({ children }) => {
         setLectureDetails(res?.data?.data);
         if (from == 'two-way') {
           // console.log('came herer')
+          // document.getElementById('join-button').click()
           setTimeout(() => {
+            setLoadingForTwoWay(false);
             // console.log('res', document.getElementById('start-consume'))
-            // document.getElementById('start-consume').click()
-          }, 2000)
+            // document.getElementById('join-button').click()
+
+          }, 1000)
 
         }
-        setLoading(false);
+
       })
       .catch((e) => console.log(e));
   };
@@ -2245,6 +2249,8 @@ export const CoursesDataContext = ({ children }) => {
     updateIsRead: updateIsRead,
     getNotification: getNotification,
     notifications: notifications,
+    setLoadingForTwoWay: setLoadingForTwoWay,
+    loadingForTwoWay: loadingForTwoWay,
 
 
   };

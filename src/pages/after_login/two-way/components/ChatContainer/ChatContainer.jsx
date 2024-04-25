@@ -89,7 +89,8 @@ const ChatContainer = ({
       socket.on("response-admin-to-user", (data) => {
         // console.log("data", data);
         if (data?.status) {
-          handleVideo();
+          document.getElementById("produce-video").click();
+          // handleVideo();
         } else {
           toast.error("Request Declined");
         }
@@ -98,6 +99,7 @@ const ChatContainer = ({
   }, [doubtsEnabled]);
 
   const handleVideoDoubt = () => {
+    toast.success('Video request raised, Wait for host to respond...')
     socket.emit("permission-user-to-admin", {
       userId: socket.id,
       name: name,
