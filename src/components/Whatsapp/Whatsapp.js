@@ -19,8 +19,8 @@ const Whatsapp = () => {
           <div className="popup">
             <div className="wp-popup-container">
               <div className="wp_popup_left">
-                <h2>Have any question about purchase?</h2>
-                <p>Talk to our expert can answer all your questions.</p>
+                <h2>Talk to Us!</h2>
+                <p>Confused?? Give a Call and Talk to Our Counsellor</p>
               </div>
               <div className="wp_popup_right">
                 <img src={wpSupport} alt="wp" />

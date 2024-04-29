@@ -251,7 +251,7 @@ const Shishak = () => {
                   </div>
                   <div className="shishak_refer_earn_lower home_refer_earn">
                     <div className="home_code_copy">
-                      <p>{referralCode?.myReferralCode}</p>
+                      <p>{referralCode?.myReferralCode}Copy</p>
                       <Tooltip title="Copy">
                         <MdContentCopy
                           onClick={() => {
