@@ -218,10 +218,10 @@ const NavBar = ({ from }) => {
                   {/* <IoIosNotificationsOutline size={23} className="noti_icon" /> */}
                   <Stack spacing={2} direction="row">
                     <Badge
-                      // badgeContent={
-                      //   notifications?.filter((i) => !i?.isRead)?.length
-                      // }
-                      badgeContent="4"
+                      badgeContent={
+                        notifications?.filter((i) => !i?.isRead)?.length
+                      }
+                      // badgeContent="4"
                       color="secondary"
                     >
                       <NotificationsNoneIcon

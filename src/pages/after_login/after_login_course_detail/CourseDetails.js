@@ -24,6 +24,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 import ReactPlayer from "react-player";
+import CloseIcon from '@mui/icons-material/Close';
 
 const CourseDetails = ({ from, list }) => {
   const { batchSlug } = useParams();
@@ -41,16 +42,6 @@ const CourseDetails = ({ from, list }) => {
   const [count, setCount] = useState(6);
   const [staffData, setstaffData] = useState(null);
 
-  const [isOpen, setIsOpen] = useState(false);
-
-  const openModal = () => {
-    setIsOpen(true);
-  };
-
-  const closeModal = () => {
-    setIsOpen(false);
-  };
-
   useEffect(() => {
     //batch-details
     getBatchDetailsById(batchSlug);
@@ -59,6 +50,7 @@ const CourseDetails = ({ from, list }) => {
     // getLecturesByBatchId(batchSlug);
     // setStickyNav(false);
   }, []);
+  console.log('Course details', course)
 
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
@@ -79,6 +71,9 @@ const CourseDetails = ({ from, list }) => {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  const [showDemoVideo, setShowDemoVideo] = useState(false)
+  const [demoVideo, setDemoVideo] = useState('')
 
   return (
     <>
@@ -246,19 +241,30 @@ const CourseDetails = ({ from, list }) => {
               Free Demo Videos
             </h2>
 
+            {showDemoVideo && <div className="demo-video-modal">
+              <CloseIcon className="demo-video-close-icon" onClick={() => {
+                setShowDemoVideo(false)
+              }} />
+              <ReactPlayer
+                url={demoVideo}
+                controls={false}
+                width="100%"
+                height="50vh"
+              />
+
+            </div>}
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
                 return (
-                  <div
-                    className="free_demo_videos_container"
-                    key={index}
-                    onClick={openModal}
-                  >
+                  <div className="free_demo_videos_container" key={index} onClick={() => {
+                    setDemoVideo(item?.demoVideo)
+                    setShowDemoVideo(true)
+                  }}>
                     <div className="freedemo_left">
                       <img
                         src={playIcon}
                         onClick={() => {
-                          window.open(item?.demoVideo);
+                          // window.open(item?.demoVideo);
                         }}
                         style={{ cursor: "pointer" }}
                         alt="playicon"
@@ -273,27 +279,10 @@ const CourseDetails = ({ from, list }) => {
                         alt="mam"
                       />
                     </div>
-                    <ReactPlayer
-                      url={item?.demoVideo}
-                      controls={false}
-                      width="100%"
-                      height="20vh"
-                    />
+
                   </div>
                 );
               })}
-
-              {isOpen && (
-                <div className="modal-overlay">
-                  <div className="modal-content">
-                    <span className="close-icon" onClick={closeModal}>
-                      X
-                    </span>
-                    <h2>This is the Modal</h2>
-                    <p>Modal content goes here...</p>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
@@ -409,7 +398,7 @@ const CourseDetails = ({ from, list }) => {
         <div className="course_details_right_course">
           <div className="quality_course_box">
             <div className="course_box_upper">
-              <h1>course name here</h1>
+              <h1>{course?.data?.batchName}</h1>
 
               <div className="share_box_container">
                 <IoShareSocialOutline />
@@ -428,7 +417,7 @@ const CourseDetails = ({ from, list }) => {
               </h1>
               <p style={{ display: "flex", alignItems: "center", gap: "5px" }}>
                 <MdOutlineTrackChanges />
-                <p>Targeted Batch for CDS</p>
+                <p>Targeted Batch for {course?.data?.categoryDetails?.title}</p>
               </p>
               <p>
                 <span
@@ -443,12 +432,15 @@ const CourseDetails = ({ from, list }) => {
                     Start on{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
                       {course?.data?.startingDate}{" "}
+                      ||
                     </span>
-                    {/* <span style={{ fontWeight: "600", color: "#000" }}> */}
-                    {/* {course?.data?.endingDate} */}
-                    {/* </span> */}
+                    {" "}   End on
+                    <span style={{ fontWeight: "600", color: "#000" }}>
+                      {" "}  {course?.data?.endingDate}
+                    </span>
                   </span>
                 </span>
+
               </p>
 
               <p className="price_discount">
@@ -465,9 +457,9 @@ const CourseDetails = ({ from, list }) => {
 
                 {course?.data?.paid && (
                   <p className="course_discount">
-                    {((course?.data?.amount - course?.data?.discount) /
+                    {(((course?.data?.amount - course?.data?.discount) /
                       course?.data?.amount) *
-                      100}
+                      100).toFixed(0)}
                     % Off
                   </p>
                 )}
