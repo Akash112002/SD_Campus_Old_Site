@@ -178,8 +178,9 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
+
           <Route path="/quiz-description" element={<QuizDescription />} />
-          <Route path="/quiz-page" element={<QuizPage />} />
+          <Route path="/quiz-page/:quizId" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />
           <Route
@@ -200,9 +201,9 @@ const App = () => {
 
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
-          <Route path="/learning/adhayan/:index" element={<Adhayayan />} />
+          <Route path="/learning/home/:index" element={<Adhayayan />} />
           <Route
-            path="/learning/adhayan/:slug/view-more/:index"
+            path="/learning/home/:slug/view-more/:index"
             element={<ViewMore />}
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
@@ -226,11 +227,11 @@ const App = () => {
           />
           {/* <Route path="/learning/subject-details" element={<SubjectDetails />} /> */}
           <Route
-            path="/learning/course-details/:index"
+            path="/learning/my-courses/:index"
             element={<MyCoursesAfterLogin />}
           />
           <Route
-            path="/learning/my-courses/:slug"
+            path="/learning/my-courses/c/:slug"
             element={<CourseInfoAfterLogin />}
           />
           {/* <Route path="/course-details" element={<Course_Details />} /> */}

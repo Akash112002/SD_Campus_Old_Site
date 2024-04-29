@@ -54,7 +54,7 @@ const SideBar = () => {
             <li
               // style={{ color: index == 0 ? '#b042f5' : '#000' }}
               onClick={() => {
-                navigate("/learning/adhayan/0");
+                navigate("/learning/home/0");
               }}
             >
               <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
@@ -64,7 +64,7 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/course-details/1");
+                navigate("/learning/my-courses/1");
               }}
             >
               <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
@@ -193,10 +193,10 @@ const SideBar = () => {
           <ul className="sidebar-icons">
             <li
               onClick={() => {
-                navigate("/learning/adhayan/0");
+                navigate("/learning/home/0");
               }}
             >
-              <Tooltip title="Home" placement="right-end">  <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Home" placement="right-end">  <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
                 {" "}
                 <GoHome className="drawer_icon" />
 
@@ -205,11 +205,11 @@ const SideBar = () => {
             </li>
             <li
               onClick={() => {
-                navigate("/learning/course-details/1");
+                navigate("/learning/my-courses/1");
               }}
             >
 
-              <Tooltip title="My Courses" placement="right-end"><Link style={{ color: index == 2 ? "#b042f5" : "#000" }}>
+              <Tooltip title="My Courses" placement="right-end"><Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAutoStories className="drawer_icon" />
               </Link></Tooltip>
@@ -223,7 +223,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Test Series" placement="right-end"> <Link style={{ color: index == 3 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Test Series" placement="right-end"> <Link style={{ color: index == 2 ? "#b042f5" : "#000" }}>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
               </Link></Tooltip>
@@ -237,7 +237,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Exams" placement="right-end"> <Link style={{ color: index == 4 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Exams" placement="right-end"> <Link style={{ color: index == 3 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdRule className="drawer_icon" />
               </Link></Tooltip>
@@ -260,7 +260,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Library" placement="right-end"> <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Library" placement="right-end"> <Link style={{ color: index == 4 ? "#b042f5" : "#000" }}>
                 <RiFileUserLine className="drawer_icon" />
               </Link></Tooltip>
 
@@ -271,7 +271,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Shishak" placement="right-end"> <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Shishak" placement="right-end"> <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineVilla className="drawer_icon" />
               </Link></Tooltip>
@@ -283,7 +283,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Refer & Earn" placement="right-end"> <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Refer & Earn" placement="right-end"> <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
               </Link></Tooltip>
@@ -295,7 +295,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Wallet" placement="right-end"> <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Wallet" placement="right-end"> <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
               </Link></Tooltip>
@@ -308,7 +308,7 @@ const SideBar = () => {
             >
 
 
-              <Tooltip title="Feeds" placement="right-end"><Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Feeds" placement="right-end"><Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
                 <IoReceiptOutline className="drawer_icon" />
               </Link></Tooltip>
 
@@ -319,7 +319,7 @@ const SideBar = () => {
               }}
             >
 
-              <Tooltip title="Contact us" placement="right-end"> <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Contact us" placement="right-end"> <Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
               </Link></Tooltip>
@@ -330,7 +330,7 @@ const SideBar = () => {
                 navigate("/learning/about-us/11");
               }}
             >
-              <Tooltip title="About us" placement="right-end"><Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
+              <Tooltip title="About us" placement="right-end"><Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
               </Link></Tooltip>

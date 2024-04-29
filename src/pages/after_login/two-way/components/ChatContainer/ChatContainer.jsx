@@ -129,55 +129,7 @@ const ChatContainer = ({
   };
   // const [pollId, setPollId] = useState('')
   const [leaderBoard, setLeaderBoard] = useState([]);
-  // console.log("Is Lecture Id", lectureId);
-  // const handlePollResponse = () => {
-  // }
-  //getting Doubts
-  // useEffect(() => {
-  //   if (doubtsEnabled) {
-  //     socket.emit(
-  //       "getDoubts",
-  //       {
-  //         lectureId: lectureId,
-  //         token: localStorage.getItem("token"),
-  //       },
-  //       (data) => {
-  //         console.log(data);
-  //       }
-  //     );
-  //     socket.on("response-admin-to-user", (data) => {
-  //       console.log("data", data);
-  //       if (data?.status) {
-  //         handleVideo();
-  //       } else {
-  //         toast.error("Request Declined");
-  //       }
-  //     });
-  //   }
-  // }, [doubtsEnabled]);
 
-  // const handleVideoDoubt = () => {
-  //   socket.emit("permission-user-to-admin", {
-  //     userId: socket.id,
-  //     name: name,
-  //     for: "video",
-  //     status: true,
-  //   });
-  // };
-  // const handleTextDoubt = () => {
-  //   socket.emit(
-  //     "postDoubt",
-  //     {
-  //       title: "DOUBT",
-  //       lectureId: lectureId,
-  //       time: 10,
-  //       token: localStorage.getItem("token"),
-  //     },
-  //     (data) => {
-  //       console.log("doubt data", data);
-  //     }
-  //   );
-  // };
   const [pollId, setPollId] = useState("");
   // console.log("Is Lecture Id", lectureId);
   const handlePollResponse = () => {
@@ -312,9 +264,15 @@ const ChatContainer = ({
   //pollOptions
   const [pollOptions, setPollOptions] = useState([]);
 
-  console.log('poll Options', pollOptions)
-  console.log('poll data', pollData)
+  //chat automatic scroll to top
 
+  useEffect(() => {
+    var elem = document.getElementById('chat-container');
+    if (elem) { elem.scrollTop = elem.scrollHeight; }
+    else {
+
+    }
+  }, [msgList])
   return (
     <>
       <Toaster />
@@ -387,12 +345,13 @@ const ChatContainer = ({
               Poll
             </span>
           </div>
-          <div className="chat-mid">
+          <div className="chat-mid" id="chat-container">
             {tabs?.chat &&
               (msgList?.length > 0 ? (
                 msgList?.map((item, index) => {
                   return (
                     <div
+
                       className="msg-reply-container"
                       style={{ display: "flex" }}
                     >
@@ -482,7 +441,7 @@ const ChatContainer = ({
 
             {tabs?.doubt?.text && (
               <>
-                <div style={{ height: '70%', overflowY: 'scroll' }}>
+                <div style={{ height: '75%', overflowY: 'scroll' }}>
                   {doubtsEnabled ? (
                     doubts?.data?.length > 0 ? (
                       doubts?.data?.map((item, index) => {

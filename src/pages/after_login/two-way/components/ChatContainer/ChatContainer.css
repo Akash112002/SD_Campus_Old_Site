@@ -53,7 +53,7 @@
 }
 
 .chat-mid {
-  height: 85% !important;
+  height: 75% !important;
   padding: 10px 20px;
   display: flex;
   flex-direction: column;
@@ -80,7 +80,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: -8rem;
+  /* margin-top: -8rem; */
   background-color: white;
 }
 
@@ -92,7 +92,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-top: -7rem;
+  /* margin-top: -7rem; */
   background: rgba(242, 236, 255, 1);
 }
 
@@ -191,6 +191,8 @@
 
 .msg-content {
   color: var(--textGray);
+  /* width: 100%; */
+  word-break: break-all;
 }
 
 /* .msg-box {

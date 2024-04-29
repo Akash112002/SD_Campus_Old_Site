@@ -106,6 +106,41 @@ export const CoursesDataContext = ({ children }) => {
   //notifications
   const [notifications, setNotifications] = useState()
 
+
+  //quiz
+  const [particularQuizDetails, setParticularQuizDetails] = useState()
+  //quiz
+  const getQuizById = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webConatins/getQuizById/${quizId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setParticularQuizDetails(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
   //notification
   const getNotification = async () => {
     // setLoading(true);
@@ -2251,6 +2286,9 @@ export const CoursesDataContext = ({ children }) => {
     notifications: notifications,
     setLoadingForTwoWay: setLoadingForTwoWay,
     loadingForTwoWay: loadingForTwoWay,
+    setParticularQuizDetails: setParticularQuizDetails,
+    particularQuizDetails: particularQuizDetails,
+    getQuizById: getQuizById,
 
 
   };

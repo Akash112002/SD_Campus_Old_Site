@@ -178,10 +178,9 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/adhayan/${
-                      dropdownCategory == ""
-                        ? courses?.data?.batches?.[0]?.category?.slug
-                        : dropdownCategory
+                    `/learning/home/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
                     }/view-more/0`
                   )
                 }

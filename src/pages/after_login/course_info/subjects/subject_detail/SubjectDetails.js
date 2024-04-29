@@ -27,7 +27,7 @@ const SubjectDetails = ({ from }) => {
                 navigate('/')
               }
             }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
-              if (from == 'after-login') { navigate('/learning/course-details/0') }
+              if (from == 'after-login') { navigate('/learning/my-courses/0') }
               else {
                 navigate('/my-courses')
               }

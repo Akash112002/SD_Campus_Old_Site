@@ -19,7 +19,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
   const { freePurchaseCourses, loading } = useContext(CoursesData);
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
-  // console.log('Courses', courses)
+
+
   return (
     <div className="quality_courses">
       {showShareModal && (
@@ -79,10 +80,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                         onClick={() => {
                           setShowShareModal(true);
                           setShowShareModalLink(
-                            `http:localhost:3001${
-                              from == "after-login" ? "/learning" : ""
-                            }/${item?.category?.slug || "category"}/${
-                              item?.batchSlug || "batch-name"
+                            `${window.location.host}${from == "after-login" ? '' : ""
+                            }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
                             }`
                           );
                         }}
@@ -147,10 +146,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           100
                         ).toFixed(0) > 0
                           ? (
-                              ((item?.realPrice - item?.salePrice) /
-                                item?.realPrice) *
-                              100
-                            ).toFixed(0) + "% OFF"
+                            ((item?.realPrice - item?.salePrice) /
+                              item?.realPrice) *
+                            100
+                          ).toFixed(0) + "% OFF"
                           : "Free"}
                       </p>
                     </p>
@@ -162,8 +161,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       onClick={() => {
                         if (from !== "test") {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -185,8 +183,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                               // }, 1500);
                             } else {
                               navigate(
-                                `${from == "after-login" ? "/learning" : ""}/${
-                                  item?.category?.slug || "category"
+                                `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                                 }/${item?.batchSlug || "batch-name"}`,
                                 { state: { id: item?.id, payModal: true } }
                               );
@@ -327,8 +324,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -344,8 +340,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
@@ -486,8 +481,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -503,8 +497,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );

@@ -84,7 +84,7 @@ const CheckoutPage = () => {
     else {
       freePurchaseCourses(course?.data?.id)
       setTimeout(() => {
-        navigate('/learning/course-details/1')
+        navigate('/learning/my-courses/1')
       }, 1500)
     }
 

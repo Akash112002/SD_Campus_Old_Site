@@ -141,7 +141,7 @@ const MyProfile = ({ from }) => {
                 </div>
               </div>
               <div className="lower_profile_box" onClick={() => {
-                if (from == 'after-login') { navigate("/learning/course-details/1") }
+                if (from == 'after-login') { navigate("/learning/my-courses/1") }
                 else {
                   navigate("/my-courses")
                 }

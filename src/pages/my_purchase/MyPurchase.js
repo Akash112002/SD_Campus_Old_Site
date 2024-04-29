@@ -142,7 +142,8 @@ const MyPurchase = ({ from }) => {
               onClick={() => {
                 if (from == 'after-login') { navigate('/learning/my-profile') }
                 else {
-                  navigate('/my-profile')
+                  // navigate('/my-profile')
+                  navigate('/learning/my-profile')
                 }
               }}
             >

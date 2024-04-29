@@ -224,8 +224,10 @@ const MyDrawer = () => {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      <MenuItem onClick={() => navigate("/my-profile")}>My Profile</MenuItem>
-      <MenuItem onClick={() => navigate("/my-courses")}>My Courses</MenuItem>
+      <MenuItem onClick={() => navigate("/learning/my-profile")}>My Profile</MenuItem>
+      {/* <MenuItem onClick={() => navigate("/my-profile")}>My Profile</MenuItem> */}
+      <MenuItem onClick={() => navigate("/learning/my-courses/1")}>My Courses</MenuItem>
+      {/* <MenuItem onClick={() => navigate("/my-courses")}>My Courses</MenuItem> */}
       <MenuItem onClick={handleMenuClose}>Logout</MenuItem>
     </Menu>
   );

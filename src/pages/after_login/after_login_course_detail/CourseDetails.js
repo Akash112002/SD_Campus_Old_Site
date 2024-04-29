@@ -23,6 +23,7 @@ import { MdOutlineTrackChanges } from "react-icons/md";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
+import ReactPlayer from "react-player";
 
 const CourseDetails = ({ from, list }) => {
   const { batchSlug } = useParams();
@@ -258,6 +259,12 @@ const CourseDetails = ({ from, list }) => {
                         alt="mam"
                       />
                     </div>
+                    <ReactPlayer
+                      url={item?.demoVideo}
+                      controls={false}
+                      width="100%"
+                      height="20vh"
+                    />
                   </div>
                 );
               })}

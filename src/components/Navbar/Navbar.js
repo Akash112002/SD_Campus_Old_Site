@@ -325,7 +325,7 @@ const Navbar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-profile")}
+                    onClick={() => navigate("/learning/my-profile")}
                   >
                     My Profile
                   </Typography>
@@ -335,7 +335,7 @@ const Navbar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-courses")}
+                    onClick={() => navigate("/learning/my-courses/1")}
                   >
                     My Courses
                   </Typography>
