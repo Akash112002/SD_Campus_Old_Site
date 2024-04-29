@@ -22,6 +22,7 @@ import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import Tooltip from "@mui/material/Tooltip";
 import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
+import { TbArrowLeftBar } from "react-icons/tb";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +30,7 @@ const SideBar = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const { index } = useParams();
   const toggleSidebar = () => {
-    console.log('Coming', isSidebarExpanded)
+    console.log("Coming", isSidebarExpanded);
     // setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
   };
@@ -207,12 +208,13 @@ const SideBar = () => {
                 </Tooltip>
               </Link>
             </li>
-            <li >
-              <LuArrowLeftFromLine onClick={() => toggleSidebar()} className="right-icon" />
+            <li className="shrink-arrow">
+              <LuArrowLeftFromLine
+                onClick={() => toggleSidebar()}
+                className="left-icon"
+              />
             </li>
-            <li>
-              {/* <LuArrowLeftFromLine className="left-icon" /> */}
-            </li>
+            <li>{/* <LuArrowLeftFromLine className="left-icon" /> */}</li>
           </ul>
         )}
         {!isSidebarExpanded && (
@@ -372,8 +374,11 @@ const SideBar = () => {
               </Tooltip>
             </li>
 
-            <li >
-              <LuArrowRightFromLine onClick={() => toggleSidebar()} className="right-icon" />
+            <li>
+              <LuArrowRightFromLine
+                onClick={() => toggleSidebar()}
+                className="right-icon"
+              />
             </li>
           </ul>
         )}

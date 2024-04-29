@@ -9,6 +9,10 @@
   margin-top: 2rem;
 }
 
+.my_profile_wrapper {
+  padding: 1rem 0;
+}
+
 .profile_upload {
   position: relative;
 }
@@ -18,7 +22,7 @@
   text-align: center;
 }
 
-.profile_upper>h3 {
+.profile_upper > h3 {
   margin-top: 1rem;
   font-size: 1.5rem;
 }
