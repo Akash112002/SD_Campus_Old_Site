@@ -19,7 +19,6 @@ const Adhayayan = () => {
         getTodayClasses()
     }, [])
 
-    // console.log('Today Classes', todayClasses)
 
     return (
         <>

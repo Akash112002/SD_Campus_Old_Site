@@ -8,7 +8,6 @@ import { useNavigate } from "react-router-dom";
 import { Stack } from "@mui/material";
 
 const ExamsBox = ({ blog, title, category, slug, from }) => {
-  //console.log('BLOGS', blog);
   const navigate = useNavigate();
 
 

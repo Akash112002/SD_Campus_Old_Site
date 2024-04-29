@@ -4,7 +4,6 @@ import { AiOutlineSearch } from "react-icons/ai";
 import { useNavigate } from "react-router-dom";
 
 const Search_Popup = ({ searchResult }) => {
-  // console.log(searchResult?.data)
   const navigate = useNavigate()
   return (
     <>

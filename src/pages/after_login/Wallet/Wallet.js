@@ -19,7 +19,6 @@ const Wallet = () => {
   useEffect(() => {
     getRefaralTxn()
   }, [])
-  console.log('walletDetails', walletDetails)
 
 
   const [isOpen, setIsOpen] = useState(false);

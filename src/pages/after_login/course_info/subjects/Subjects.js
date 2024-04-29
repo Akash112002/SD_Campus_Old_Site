@@ -68,7 +68,6 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
       chapters: "16 Chapters",
     },
   ];
-  // console.log(subjectOfBatch)
   const navigate = useNavigate()
   if (!localStorage.getItem('isLoggedIn')) {
     navigate('/login')

@@ -30,7 +30,6 @@ const SideBar = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const { index } = useParams();
   const toggleSidebar = () => {
-    console.log("Coming", isSidebarExpanded);
     // setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
   };

@@ -5,7 +5,6 @@ import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
 
 const TeacherPopup = ({ data, setShowPopup }) => {
-  // console.log("Teacher Data", data)
   // const subjects = data?.subject?.toString()?.split(",");
   const parts = data?.qualification?.split(',');
   return (

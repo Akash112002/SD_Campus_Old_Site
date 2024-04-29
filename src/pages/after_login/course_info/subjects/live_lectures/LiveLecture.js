@@ -37,7 +37,6 @@ const LiveLecture = ({ subjectData, from }) => {
     secretKey
   );
   const Id = bytes.toString(CryptoJS.enc.Utf8);
-  // console.log(hashId, batchSlug);
   const {
     lectureDetails,
     getLectureById,
@@ -67,7 +66,6 @@ const LiveLecture = ({ subjectData, from }) => {
     // const roomId = batchSlug;
     const roomId = Id;
     socket.emit("create", roomId);
-    // console.log('idr')
   };
   useEffect(() => {
     joinRoom();
@@ -77,13 +75,10 @@ const LiveLecture = ({ subjectData, from }) => {
   const [count, setCount] = useState(0);
 
   const sendMessage = async (msgg) => {
-    // console.log('MESSAGE', msgg)
     if (msg !== "") {
       setCount(count + 1);
       // const roomId = batchSlug;
       const roomId = Id;
-      // console.log('line26', msgg)
-      // console.log('Sending msg to backend', msgg)
       await socket.emit("send-message", msgg, name, roomId, "ICON");
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
@@ -91,7 +86,6 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
   const arrivalMessage = (message, name, userIconUrl) => {
-    // console.log('COMING', message, name)
     setMessageList((prev) => [
       ...prev,
       { message: message, name: name, icon: userIconUrl },
@@ -100,26 +94,19 @@ const LiveLecture = ({ subjectData, from }) => {
 
   const recieveMessage = () => {
     socket.on("receive-message", (message, name, userIconUrl) => {
-      // console.log('line32', message)
       arrivalMessage(message, name, userIconUrl);
       setNameOfUser(name);
       setIconIfUser(userIconUrl);
-      // console.log(message)
     });
   };
   useEffect(() => {
     recieveMessage();
   }, [socket]);
-  // console.log(socket)
   const handleChange = (e) => {
-    // console.log(e.target.value)
     if (e.target.value !== "") {
       setMsg(e.target.value);
     }
   };
-
-  // console.log("Message", lectureDetails)
-
   return (
     <>
       {from !== 'after-login' && < Navbar />}
@@ -248,8 +235,6 @@ const LiveLecture = ({ subjectData, from }) => {
                         }}
                       >
                         {messagelist?.map((item, index) => {
-                          // console.log(item)
-                          // console.log
                           if (index % 2 == 0) {
                             return (
                               <Stack

@@ -16,8 +16,8 @@ const MyVideo = ({ isProduceStart }) => {
 
         // if (!videoRef.current) return;
 
-        console.log('VideoRef', document)
-        console.log('VideoRef', document.pictureInPictureElement)
+        // console.log('VideoRef', document)
+        // console.log('VideoRef', document.pictureInPictureElement)
         try {
 
             if (document.current !== document.pictureInPictureElement) {

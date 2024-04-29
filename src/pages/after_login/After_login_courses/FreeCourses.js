@@ -15,12 +15,9 @@ const FreeCourses = ({ from }) => {
   useEffect(() => {
     getFreeCourses("", 8);
     getMyCourses();
-    console.log("Hello");
   }, []);
 
-  console.log('MyCOurses', myCourses)
   let freeMycourses = myCourses?.filter(item => !item?.isPaid)
-  console.log('Helper=>', freeMycourses)
   return (
     <>
       <div>

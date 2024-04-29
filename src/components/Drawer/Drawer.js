@@ -141,7 +141,6 @@ const MyDrawer = () => {
   const [menuData, setMenuData] = useState("Adhayayan");
 
   const token = localStorage.getItem("token");
-  // console.log('token', token)
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 

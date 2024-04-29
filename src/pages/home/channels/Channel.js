@@ -7,7 +7,7 @@ const Channel = () => {
   const [subscribed, setSubscribed] = useState(false);
 
   const handleSubscribeClick = (subscribeLink) => () => {
-    console.log(subscribeLink);
+    // console.log(subscribeLink);
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);

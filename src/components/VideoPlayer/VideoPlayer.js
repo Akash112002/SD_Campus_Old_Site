@@ -217,7 +217,6 @@ function VideoPlayer({ link, type, title }) {
   };
 
   const handleSeekChange = (e, newValue) => {
-    console.log({ newValue });
     setState({ ...state, played: parseFloat(newValue / 100) });
   };
 
@@ -226,9 +225,7 @@ function VideoPlayer({ link, type, title }) {
   };
 
   const handleSeekMouseUp = (e, newValue) => {
-    console.log({ value: e.target });
     setState({ ...state, seeking: false });
-    // console.log(sliderRef.current.value)
     playerRef.current.seekTo(newValue / 100, "fraction");
   };
 
@@ -240,7 +237,6 @@ function VideoPlayer({ link, type, title }) {
     setState({ ...state, seeking: false, volume: parseFloat(newValue / 100) });
   };
   const handleVolumeChange = (e, newValue) => {
-    // console.log(newValue);
     setState({
       ...state,
       volume: parseFloat(newValue / 100),
@@ -253,7 +249,6 @@ function VideoPlayer({ link, type, title }) {
   };
 
   const handleMouseMove = () => {
-    // console.log("mousemove");
     controlsRef.current.style.visibility = "visible";
     count = 0;
   };

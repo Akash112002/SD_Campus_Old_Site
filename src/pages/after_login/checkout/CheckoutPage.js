@@ -38,7 +38,6 @@ const CheckoutPage = () => {
   }, [])
 
 
-  console.log('DISCOUNT=>', course)
   const makePayment = () => {
 
     let amount
@@ -54,7 +53,6 @@ const CheckoutPage = () => {
       }
     }
     else {
-      // console.log('came in setting emi', emiInstallment)
       amount = emiInstallment
     }
 
@@ -76,7 +74,6 @@ const CheckoutPage = () => {
       couponId: CouponId,
     };
 
-    console.log('Data For Genn', dataForGenerate)
 
     if (amount !== 0) {
       initiatePayment(dataForGenerate);
@@ -95,7 +92,6 @@ const CheckoutPage = () => {
 
   const [couponReset, setCouponReset] = useState(true);
   const handleVerifyCouponCode = () => {
-    console.log('Came', couponCode)
     let helper = [];
     setCouponReset(true);
     const data = {
@@ -105,7 +101,6 @@ const CheckoutPage = () => {
       link: "batch",
     };
     if (couponCode !== "") {
-      console.log('here')
       verifyCoupon(data);
 
     } else {
@@ -118,8 +113,6 @@ const CheckoutPage = () => {
   };
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
-
-  console.log('Course=>', course?.data)
   return (
     <>
       <>

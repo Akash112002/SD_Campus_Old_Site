@@ -11,7 +11,6 @@ import { IoShareSocialOutline } from "react-icons/io5";
 
 const CourseInfo = ({ from }) => {
   const location = useLocation();
-  // console.log("LOCATION", location)
   const { getMyCoursesByBatchId, myCourseByBatchId, todayClasses, getTodayClasses } = useContext(CoursesData);
 
   const { slug } = useParams();

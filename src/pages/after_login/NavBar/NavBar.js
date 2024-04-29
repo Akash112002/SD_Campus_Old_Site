@@ -110,7 +110,6 @@ const NavBar = ({ from }) => {
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      // console.log('key pressed')
       if (searchResult == "") {
         toast("Enter Something");
       } else {
@@ -122,7 +121,6 @@ const NavBar = ({ from }) => {
   };
 
   const token = localStorage.getItem("token");
-  // console.log('token', token)
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 
@@ -142,7 +140,6 @@ const NavBar = ({ from }) => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -155,13 +152,11 @@ const NavBar = ({ from }) => {
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
     setSidebarExpanded(!isSidebarExpanded);
   };
 
-  // console.log("Notifications", notifications);
   return (
     <>
       <nav className="navbar1" style={{ position: "sticky" }}>

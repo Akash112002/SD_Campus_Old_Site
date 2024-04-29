@@ -28,7 +28,7 @@ const Contact = () => {
                 info@sdcampus.co.in
               </p>
               <h3>Phone</h3>
-              <p>+91-7428394519, +91-7428394520</p>
+              <p>+91-7428394519, +91-7428186291</p>
               <img src={wpIcon} alt="wpicon" />
               <h3>Whatsapp Us!</h3>
             </div>

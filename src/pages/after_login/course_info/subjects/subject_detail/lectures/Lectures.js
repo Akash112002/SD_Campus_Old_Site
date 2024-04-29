@@ -5,7 +5,6 @@ import { CoursesData } from "../../../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 
 const Lectures = ({ subjectData, from }) => {
-  console.log('subjectData', subjectData)
   const { lecturesOfBatch, getLecturesOfSubject } = useContext(CoursesData);
   useEffect(() => {
     getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);

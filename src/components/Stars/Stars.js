@@ -4,9 +4,7 @@ import ReactStars from "react-stars";
 const Stars = ({ setReviewData, reviewData }) => {
   const ratingChanged = (newRating) => {
     setReviewData((prev) => ({ ...prev, rating: newRating }));
-    //console.log(newRating);
   };
-  // console.log(reviewData)
   return (
     <>
       <div style={{ marginTop: "-10px" }}>

@@ -13,13 +13,10 @@ const PaidCourses = ({ from }) => {
   useEffect(() => {
     // getPaidCourses("", 8);
     getMyCourses();
-    // console.log('Hello')
   }, []);
 
   const navigate = useNavigate();
-  // console.log('MyCOurses', myCourses)
   let paidMycourses = myCourses?.filter((item) => item?.isPaid);
-  console.log("Helper=>", paidMycourses);
   return (
     <>
       <div>
@@ -65,7 +62,6 @@ const PaidCourses = ({ from }) => {
                       <div
                         onClick={() => {
                           if (from == "after-login") {
-                            console.log('item', item)
                             navigate(`/learning/my-courses/c/${item?.slug}`, {
                               state: {
                                 id: item?.batchId,

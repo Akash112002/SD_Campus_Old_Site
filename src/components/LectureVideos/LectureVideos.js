@@ -13,10 +13,8 @@ import NotFound from "../NotFound/NotFound";
 const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   const navigate = useNavigate()
   function formatDateTime(inputDateTimeString) {
-    console.log('Batch Slug', batchSlug)
     // var date = new Date(inputDateTimeString);
     var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
-    // console.log("Dat", inputDateTimeString)
     var options = {
       day: 'numeric',
       month: 'short',
@@ -36,11 +34,8 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     e.preventDefault();
 
     let currentDate = moment(new Date()).format("DD-MM-YYYY");
-    // let currentDay = currentDate.getDate();
-    // console.log(moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A"))
     let dateTime = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
     let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
-    // console.log(lectDate);
     if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
       e.preventDefault();
       toast.error(`Class will start at ${dateTime}`)
@@ -68,7 +63,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     // currentDate = currentDate.getDate()
   }
 
-  // console.log(from == 'after-login')
   return (
     <>
       <div className="top_educators_yt" data-aos="fade-right">

@@ -32,7 +32,6 @@ const DropdownOption = ({
           <div className="dropdown-content">
             {/* <NavLink to="/railway">Railway </NavLink> */}
             {category?.data?.map((item, index) => {
-              console.log('item of category', item)
               return (
                 <div
                   key={index}

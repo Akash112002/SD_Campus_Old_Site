@@ -33,7 +33,6 @@ const Quizzes = ({ batchId }) => {
   useEffect(() => {
     getQuizByBatch(batchId);
   }, []);
-  console.log("QUIZ DETAILS", quizDetails)
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");

@@ -122,7 +122,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getRefaralTxn`,
@@ -130,7 +129,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setWalletDetails(res?.data?.data);
           // setLoading(false);
         }
@@ -191,7 +189,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webConatins/getQuizById/${quizId}`,
@@ -199,7 +196,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setParticularQuizDetails(res?.data?.data);
           // setLoading(false);
         }
@@ -223,7 +219,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/Notification/getNotifications`,
@@ -231,7 +226,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setNotifications(res?.data?.data);
           // setLoading(false);
         }
@@ -265,11 +259,9 @@ export const CoursesDataContext = ({ children }) => {
 
         if (res?.data?.status) {
           getNotification()
-          // console.log('coming', res?.data)
           // getAllFeed()
         }
         if (!res?.data?.status) {
-          console.log('coming', res?.data)
           toast.error(res?.data?.msg);
         }
 
@@ -290,7 +282,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getTodayClasses`,
@@ -298,7 +289,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setTodayClasses(res?.data?.data);
           // setLoading(false);
         }
@@ -323,7 +313,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getAllPosts`,
@@ -331,7 +320,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setAllFeed(res?.data?.data);
           // setLoading(false);
         }
@@ -352,7 +340,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getPostById/${postId}`,
@@ -360,7 +347,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
 
           setPostData(res?.data?.data);
           // setLoading(false);
@@ -382,7 +368,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community//getCommentsByPostId/${postId}`,
@@ -390,7 +375,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setPostComments(res?.data?.data);
           setCommentsLoading(false);
         }
@@ -426,7 +410,6 @@ export const CoursesDataContext = ({ children }) => {
           getAllFeed()
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -435,7 +418,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -513,7 +495,6 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
-    console.log(data)
 
     axios
       .delete(
@@ -543,7 +524,6 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
-    console.log(data)
 
     axios
       .delete(
@@ -578,7 +558,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getCTABanners?link=${link}&linkWith=${linkWith}`,
@@ -586,7 +565,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setCtaBanner(res?.data?.data);
           setLoading(false);
         }
@@ -610,7 +588,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit}`,
@@ -618,9 +595,7 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log("Came in here")
           if (from == "CategoryPage" && res?.data?.status == false) {
-            // console.log("Came in here y?")
             navigate("/404");
           } else {
             setCourses(res?.data);
@@ -1037,7 +1012,6 @@ export const CoursesDataContext = ({ children }) => {
                 }
               }
             } else if (res?.data?.msg == "You are not our user") {
-              console.log("comin");
 
               toast.error("Invalid Id Or Password");
             }
@@ -1052,7 +1026,6 @@ export const CoursesDataContext = ({ children }) => {
 
   //CTA
   const postCTA = (details) => {
-    // console.log("Details", details)
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1138,12 +1111,10 @@ export const CoursesDataContext = ({ children }) => {
     );
     let data = await Promise.all(
       allCategory.data?.data?.map(async (item, index) => {
-        // console.log(item);
         const newDataForItem = await axios.get(
           `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}&platform=website`,
           config
         );
-        // console.log(newDataForItem);
         if (newDataForItem?.data?.data?.blogs.length > 0) {
           return {
             index,
@@ -1153,7 +1124,6 @@ export const CoursesDataContext = ({ children }) => {
         }
       })
     );
-    // console.log(data);
     data = data.filter((element) => element !== undefined);
 
     setCategoryBlogs(data);
@@ -1268,7 +1238,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setLatestBlogs(res?.data?.data);
@@ -1323,8 +1292,6 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         // setInitiatePaymnetDetails(res?.data);
         // setVerifyCouponResponse("");
-        // console.log(res?.data);
-        // console.log(res?.data?.data?.paymentUrl)
         window.location.href = res?.data?.data?.paymentUrl;
       })
       .catch((e) => console.log(e));
@@ -1364,7 +1331,6 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
-    //console.log(data)
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/verifyCoupon`,
@@ -1373,7 +1339,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         // getAllStoreAddress()
-        // console.log(res)
         setVerifyCouponResponse(res?.data);
         if (
           res?.data?.msg == "Coupon Code Not Found Or Expired" ||
@@ -1499,7 +1464,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1546,7 +1510,6 @@ export const CoursesDataContext = ({ children }) => {
           }
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -1555,7 +1518,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1595,7 +1557,6 @@ export const CoursesDataContext = ({ children }) => {
           }
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -1604,7 +1565,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1646,7 +1606,6 @@ export const CoursesDataContext = ({ children }) => {
           // }
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -1655,7 +1614,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1688,7 +1646,6 @@ export const CoursesDataContext = ({ children }) => {
           // navigate('/')
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -1697,7 +1654,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1729,7 +1685,6 @@ export const CoursesDataContext = ({ children }) => {
           // navigate('/')
         }
         if (!res?.data?.status) {
-          // console.log('coming')
           toast.error(res?.data?.msg);
         }
         // if (res?.data?.msg == "jwt malformed") {
@@ -1738,7 +1693,6 @@ export const CoursesDataContext = ({ children }) => {
         //   toast.success("Review posted");
         //   // getProductReviews(Id);
         // }
-        // console.log(res)
 
         // setBanner(res?.data);
       })
@@ -1764,7 +1718,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setMyCourses(res?.data?.data);
@@ -1790,7 +1743,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setRecommededCourses(res?.data?.data);
@@ -1815,7 +1767,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setMyCourseByBatchId(res?.data?.data);
@@ -1840,7 +1791,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setSubjectOfBatch(res?.data?.data);
@@ -1865,7 +1815,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setNotesOfBatch(res?.data?.data);
@@ -1890,7 +1839,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setDppsOfBatch(res?.data?.data);
@@ -1915,7 +1863,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setLecturesOfBatch(res?.data?.data);
@@ -1940,7 +1887,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setAnnouncements(res?.data?.data);
@@ -1966,16 +1912,13 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setLectureDetails(res?.data?.data);
         if (from == 'two-way') {
-          // console.log('came herer')
           // document.getElementById('join-button').click()
           setTimeout(() => {
             setLoadingForTwoWay(false);
-            // console.log('res', document.getElementById('start-consume'))
             // document.getElementById('join-button').click()
 
           }, 1000)
@@ -2002,7 +1945,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setQuizDetails(res?.data?.data);
@@ -2027,7 +1969,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setPaidCoursesData(res?.data?.data);
@@ -2052,7 +1993,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setFreeCoursesData(res?.data?.data);
@@ -2116,7 +2056,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setMyProfileData(res?.data?.data);
@@ -2142,7 +2081,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setMyPurchaseData(res?.data?.data);
@@ -2203,7 +2141,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        console.log(res?.data)
         setSearchResult(res?.data);
         setLoading(false);
       })
@@ -2214,7 +2151,6 @@ export const CoursesDataContext = ({ children }) => {
 
   //twoway
   const [tranportState, setTranportState] = useState('')
-  // console.log(emiInstallment)
   let contextData = {
     setTranportState: setTranportState,
     tranportState: tranportState,

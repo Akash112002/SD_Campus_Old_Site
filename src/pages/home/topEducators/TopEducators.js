@@ -10,7 +10,6 @@ import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 const TopEducators = ({ from, list }) => {
   const { staff, getAllStaff } = useContext(CoursesData);
 
-  console.log('List ', staff)
   const [showPopup, setShowPopup] = useState(false);
 
   const [size, setSize] = useState(0);

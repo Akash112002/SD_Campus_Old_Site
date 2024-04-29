@@ -100,7 +100,6 @@ const App = () => {
     TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
   }, []);
 
-  // console.log(process.env);
 
   const redirectionMap = {
     "/blogs": "/exams",
@@ -137,7 +136,7 @@ const App = () => {
       toast.success("Session Expired..");
       localStorage.clear();
     } else {
-      console.log("Valid token");
+      // console.log("Valid token");
       // result = true;
     }
   }

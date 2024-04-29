@@ -44,7 +44,6 @@ const Home = ({ from, todayClasses }) => {
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
-    // console.log(subscribeLink);
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);
@@ -102,7 +101,6 @@ const Home = ({ from, todayClasses }) => {
 
 
   const navigate = useNavigate();
-  console.log('DropDown category', dropdownCategory)
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
     getBanner(selectedCategoryId);
@@ -287,7 +285,7 @@ const Home = ({ from, todayClasses }) => {
               <NavLink to="tel:+917428394519">
                 <button className="call_button">
                   <MdOutlineRingVolume className="help_icon" /> Call +91
-                  7428394520
+                  7428186291
                 </button>
               </NavLink>
 

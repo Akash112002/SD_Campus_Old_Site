@@ -16,7 +16,6 @@ const ViewMore = () => {
   useEffect(() => {
     getCourses(slug);
   }, []);
-  console.log("Courses", courses);
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>

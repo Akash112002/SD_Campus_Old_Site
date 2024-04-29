@@ -30,8 +30,6 @@ const MyCourses = ({ from }) => {
   } = useContext(CoursesData);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
 
-  // console.log('recommended COurses', recommendedCourses)
-
   useEffect(() => {
     if (isLoggedIn) {
       // getCourses();

@@ -86,7 +86,6 @@ const Navbar = ({ from }) => {
 
   const handleSearch = (e) => {
     const { value } = e.target;
-    console.log("Value", value)
     setSearchText(value);
     if (searchResult !== "") {
       getSearch(value);
@@ -95,7 +94,6 @@ const Navbar = ({ from }) => {
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      // console.log('key pressed')
       if (searchResult == "") {
         toast("Enter Something");
       } else {
@@ -107,7 +105,6 @@ const Navbar = ({ from }) => {
   };
 
   const token = localStorage.getItem("token");
-  // console.log('token', token)
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 
@@ -146,7 +143,6 @@ const Navbar = ({ from }) => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -159,7 +155,7 @@ const Navbar = ({ from }) => {
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
+
 
   return (
     <>

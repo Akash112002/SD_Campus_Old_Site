@@ -38,8 +38,7 @@ const TodayClasses = ({ todayClasses }) => {
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
 
-    if (curr_date >= startDate && curr_date <= endDate) {
-      console.log('currDate', true)
+    if (curr_date >= startDate) {
       if (item?.lecture_type == 'TWOWAY') {
         window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
@@ -64,7 +63,6 @@ const TodayClasses = ({ todayClasses }) => {
     // const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
 
     // if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
-    //   console.log('Class check', 'coming')
     // if (item?.lecture_type == 'TWOWAY') {
     //   window.location.href = `/two-way/${item?._id}/${item?.batchDetails?.batchSlug}`
     //   // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
@@ -95,13 +93,13 @@ const TodayClasses = ({ todayClasses }) => {
                 handleTodayClass(item)
 
               }}>
-                <div>
+                {/* <div>
                   <img
                     src={item?.banner}
                     style={{ width: "150px", height: "100%" }}
                     alt="img"
                   />
-                </div>
+                </div> */}
                 <div className="class_descrip">
                   <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
                   <p>

@@ -52,8 +52,6 @@ export default function SubjectTabs({ subjectData, from }) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  // console.log(subjectData)
-
   return (
     <>
       <div>
