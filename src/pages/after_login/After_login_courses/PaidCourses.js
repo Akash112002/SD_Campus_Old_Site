@@ -11,7 +11,7 @@ const PaidCourses = ({ from }) => {
     useContext(CoursesData);
 
   useEffect(() => {
-    getPaidCourses("", 8);
+    // getPaidCourses("", 8);
     getMyCourses();
     // console.log('Hello')
   }, []);

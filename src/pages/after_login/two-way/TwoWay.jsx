@@ -209,7 +209,7 @@ const TwoWay = () => {
         if (responseJson.status) {
             setAllLecture(responseJson);
         } else {
-            toast.error("No Lectures for Today");
+            // toast.error("No Lectures for Today");
         }
     };
     useEffect(() => {

@@ -183,11 +183,17 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                               //   navigate('/my-courses');
                               // }, 1500);
                             } else {
-                              navigate(
-                                `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
-                                }/${item?.batchSlug || "batch-name"}`,
-                                { state: { id: item?.id, payModal: true } }
-                              );
+
+                              if (from == 'after-login') {
+                                navigate(`/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"}/checkout`)
+                              }
+                              else {
+                                navigate(
+                                  `${from == "after-login" ? "/learning" : ""} /${item?.category?.slug || "category"
+                                  } /${item?.batchSlug || "batch-name"}`,
+                                  { state: { id: item?.id, payModal: true } }
+                                );
+                              }
                             }
                           } else {
                             navigate(
@@ -403,7 +409,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
           })
         ))}
 
-      {from == "search" &&
+      {
+        from == "search" &&
         (courses?.length !== 0 ? (
           !loading ? (
             courses?.map((item, index) => (
@@ -558,8 +565,9 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
               </Stack>
             );
           })
-        ))}
-    </div>
+        ))
+      }
+    </div >
   );
 };
 

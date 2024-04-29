@@ -1,7 +1,8 @@
 .sub_detail_wrapper {
   padding: 1.5rem 0rem;
   background: #f5e6fe;
-  height: 92vh;
+  min-height: 92vh;
+  height: 100%;
 }
 
 .sub_detail_upper {
@@ -22,11 +23,11 @@
   border-radius: 10px;
 }
 
-.sub_detail_upper > h1 {
+.sub_detail_upper>h1 {
   font-weight: 600;
 }
 
-.tab_header > h1 {
+.tab_header>h1 {
   margin-bottom: 15px;
   background: #fff;
   padding: 2rem;
@@ -35,7 +36,7 @@
 }
 
 @media (max-width: 768px) {
-  .sub_detail_upper > h1 {
+  .sub_detail_upper>h1 {
     font-size: 1.7rem;
   }
 }
@@ -44,11 +45,12 @@
   .sub_detail_upper {
     padding: 1.5rem;
   }
-  .sub_detail_upper > h1 {
+
+  .sub_detail_upper>h1 {
     font-size: 1.4rem;
   }
 
-  #sort > option {
+  #sort>option {
     font-size: 0.9rem !important;
   }
 

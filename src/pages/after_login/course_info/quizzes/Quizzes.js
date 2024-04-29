@@ -78,7 +78,9 @@ const Quizzes = ({ batchId }) => {
                   </div>
                   <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US">
                     <div className="quiz_right">
-                      <button onClick={() => navigate(`/quiz-page/${item?._id}`)}>Start Test</button>
+                      <button
+                      // onClick={() => navigate(`/quiz-page/${item?._id}`)}
+                      >Start Test</button>
                     </div>
                   </NavLink>
                 </div>

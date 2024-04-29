@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Wallet.css";
 import referImg from "../../../assets/refercoin.png";
 import pointsImg from "../../../assets/earnpoints.png";
@@ -9,8 +9,19 @@ import { IoMdInformationCircleOutline } from "react-icons/io";
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
+import toast, { Toaster } from "react-hot-toast";
 
 const Wallet = () => {
+
+
+  //wallet details
+  const { getRefaralTxn, walletDetails } = useContext(CoursesData)
+  useEffect(() => {
+    getRefaralTxn()
+  }, [])
+  console.log('walletDetails', walletDetails)
+
+
   const [isOpen, setIsOpen] = useState(false);
 
   const toggleModal = () => {
@@ -53,22 +64,46 @@ const Wallet = () => {
       amount: "+₹50",
     },
   ];
-  const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+  const { setSidebarExpanded, isSidebarExpanded, withdrawalRequest } = useContext(CoursesData)
+
+
+  const [upiId, setUpiId] = useState('')
+  const [amount, setAmount] = useState(0)
+
+  const handleWithdrawl = () => {
+
+
+    if (amount !== 0 && amount > 300 && amount < walletDetails?.walletAmount && upiId !== '') {
+      withdrawalRequest({ upiId, amount })
+    } else {
+      if (amount < 300) {
+        toast.error("Amount can't be less than 300")
+      } if (amount > walletDetails?.walletAmount) {
+        toast.error("Amount can't be greator than wallet amount")
+      }
+      if (upiId == '') {
+        toast.error("Upi Id can't be empty")
+      }
+      // toast.error('Enter correct details....')
+    }
+  }
 
   return (
-    <><NavBar />
+    <>
+      <Toaster />
+      <NavBar />
       <div>
         {" "}
         <SideBar />
-        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
-          <div className="wallet_wrapper">
+        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px', }}>
+          <div className="wallet_wrapper" style={{ minHeight: '92vh' }}>
             <div className="wallet_container">
               <div className="wallet_balance">
                 <div className="wallet_left">
                   {" "}
-                  <h1>₹ 0.0</h1>
+                  <h1>₹ {walletDetails?.walletAmount}</h1>
                   <h2>Wallet balance</h2>
-                  <button onClick={toggleModal}>Redeem Now</button>
+                  {walletDetails?.walletAmount > 300 ? < button style={{ cursor: 'pointer' }} onClick={toggleModal}>Redeem Now</button> : 'Wallet amount should be greator than 300 for withdrawl'}
                   {/* <div className="wallet_descrip">
                 <IoMdInformationCircleOutline className="wallet_info_icon"/>
                 <p>
@@ -86,9 +121,9 @@ const Wallet = () => {
                       <IoClose />
                     </button>
                     <div className="wallet_modal_inputs">
-                      <input placeholder="Entter UPI Id" />
-                      <input type="number" placeholder="Enter Amount" />
-                      <button>Submit</button>
+                      <input onChange={(e) => { setUpiId(e.target.value) }} placeholder="Entter UPI Id" />
+                      <input onChange={(e) => { setAmount(e.target.value) }} type="number" placeholder="Enter Amount" />
+                      <button onClick={() => handleWithdrawl()}>Submit</button>
                     </div>
                   </div>
                 </div>
@@ -113,17 +148,17 @@ const Wallet = () => {
               <div className="transaction_wrapper">
                 <h2>Transaction History</h2>
                 <div className="transction_container">
-                  {reward.map((item, index) => (
+                  {walletDetails?.transactions?.map((item, index) => (
                     <div className="transaction_history_box" key={index}>
                       <div className="transaction_left">
-                        <img src={item.icon} alt="" />
+                        <img src={earnMoneyImg} alt="" />
                         <div>
-                          <p className="rewardtitle">Reward Added</p>
-                          <p className="reward_via">Via {item.via}</p>
-                          <p className="reward_date">{item.date}</p>
+                          <p className="rewardtitle" style={{ color: item?.action == 'add' ? 'green' : 'red' }}>{item?.action == 'add' ? 'Reward Added' : 'Amount Withdrawl'}</p>
+                          <p className="reward_via">Via {item?.reason}</p>
+                          <p className="reward_date">{item?.dateTime?.split(' ')[0]}</p>
                         </div>
                       </div>
-                      <div className="transaction_right">{item.amount}</div>
+                      <div className="transaction_right" style={{ color: item?.action == 'add' ? 'green' : 'red' }}>{item?.action == 'add' ? '+' : '-'}{item?.amount}</div>
                     </div>
                   ))}
                 </div>
@@ -131,7 +166,7 @@ const Wallet = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

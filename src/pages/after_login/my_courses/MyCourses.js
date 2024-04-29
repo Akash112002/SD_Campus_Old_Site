@@ -43,7 +43,7 @@ const MyCourses = ({ from }) => {
       navigate("/login");
     }
   }, []);
-  console.log("Bnaner", banner);
+
 
   const navigate = useNavigate();
 
@@ -108,14 +108,14 @@ const MyCourses = ({ from }) => {
                       <div
                         onClick={() => {
                           if (from == "after-login") {
-                            navigate(`/learning/my-courses/${item?.slug}`, {
+                            navigate(`/learning/my-courses/c/${item?.slug}`, {
                               state: {
                                 id: item?.batchId,
                                 slug: item?.slug,
                               },
                             });
                           } else {
-                            navigate(`/my-courses/${item?.slug}`, {
+                            navigate(`/my-courses/c/${item?.slug}`, {
                               state: {
                                 id: item?.batchId,
                                 slug: item?.slug,

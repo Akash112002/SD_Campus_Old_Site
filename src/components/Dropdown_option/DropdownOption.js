@@ -15,7 +15,7 @@ const DropdownOption = ({
     setIsOpen(!isOpen);
   };
 
-  const { setDropDownCategory } = useContext(CoursesData)
+  const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
   useEffect(() => {
     setDropDownCategory('')
     setSelectedCategory('')
@@ -32,6 +32,7 @@ const DropdownOption = ({
           <div className="dropdown-content">
             {/* <NavLink to="/railway">Railway </NavLink> */}
             {category?.data?.map((item, index) => {
+              console.log('item of category', item)
               return (
                 <div
                   key={index}
@@ -39,7 +40,9 @@ const DropdownOption = ({
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setSelectedCategory(item?.name);
+                    setSelectedCategoryId(item?.id)
                     if (from == 'after-login') {
+                      setSelectedCategoryId(item?.id)
                       setDropDownCategory(item?.slug)
                       // navigate(
                       //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,

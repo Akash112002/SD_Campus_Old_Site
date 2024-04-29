@@ -40,6 +40,7 @@ const Home = ({ from, todayClasses }) => {
     setDropDownCategory,
     banner,
     getBanner,
+    selectedCategoryId
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -98,10 +99,13 @@ const Home = ({ from, todayClasses }) => {
 
   const referralCode = JSON.parse(localStorage?.getItem("details"));
 
+
+
   const navigate = useNavigate();
+  console.log('DropDown category', dropdownCategory)
   useEffect(() => {
     getCourses(dropdownCategory, 4, "CategoryPage");
-    getBanner();
+    getBanner(selectedCategoryId);
   }, [dropdownCategory]);
   return (
     <>

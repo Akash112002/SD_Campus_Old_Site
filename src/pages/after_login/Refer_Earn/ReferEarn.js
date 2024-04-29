@@ -24,6 +24,7 @@ const ReferEarn = () => {
     "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
   const referralCode = JSON.parse(localStorage?.getItem("details"));
+  const mobileNumber = JSON.parse(localStorage?.getItem("details"));
   return (
     <>
       {" "}
@@ -156,7 +157,7 @@ const ReferEarn = () => {
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
                 <p className="refer_t_c_text">
                   Cashback will be credited to your registered mobile number +
-                  91xxxxxxxxxx . You may change your number to get cashback in
+                  91{mobileNumber?.mobileNumber} . You may change your number to get cashback in
                   another mobile number.{" "}
                 </p>
               </div>

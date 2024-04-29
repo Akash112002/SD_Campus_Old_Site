@@ -194,10 +194,18 @@ const MyPurchase = ({ from }) => {
                       </button>
                       <button
                         className="purchase_batch_btn"
-                        onClick={() =>
-                          navigate(
-                            `/my-courses/${item?.batchDetails?.batchSlug}`
-                          )
+                        onClick={() => {
+                          if (from == 'after-login') {
+                            navigate(
+                              `/learning/my-courses/c/${item?.batchDetails?.batchSlug}`
+                            )
+                          }
+                          else {
+                            navigate(
+                              `/learning/my-courses/${item?.batchDetails?.batchSlug}`
+                            )
+                          }
+                        }
                         }
                       >
                         Let's Study

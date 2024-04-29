@@ -19,12 +19,13 @@ const Banner = ({ banner, from }) => {
   };
   const navigate = useNavigate()
 
-  // console.log('banner', banner)
+  console.log('banner', banner)
   return (
     <>
       <div>
         <Slider {...settings}>
           {banner?.map((item, index) => {
+            console.log('item', item)
             return (
               <div className="banner" key={index}>
                 {item && (

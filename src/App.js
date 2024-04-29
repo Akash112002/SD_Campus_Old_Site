@@ -258,7 +258,7 @@ const App = () => {
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
           />
-          <Route path="/two-way/:lectureId/:batchSlug" element={<TwoWay />} />
+          <Route path="/live-class/:lectureId/:batchSlug" element={<TwoWay />} />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
         </Routes>
 

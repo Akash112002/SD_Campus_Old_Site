@@ -91,7 +91,7 @@ const CourseDetails = ({ from, list }) => {
     <>
       <Toaster />
       {showShareModal && (
-        <div className="share_modal" style={{ right: '20px' }}>
+        <div className="share_modal" style={{ position: 'fixed', top: '10%', right: '10%' }}>
           <CancelIcon
             className="share_modal_cancel"
             onClick={() => {

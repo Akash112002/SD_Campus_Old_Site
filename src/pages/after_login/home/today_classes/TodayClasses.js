@@ -11,20 +11,40 @@ var isBetween = require('dayjs/plugin/isBetween')
 dayjs.extend(isBetween)
 
 
+
+
+
+function parseDate(dateString) {
+  const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
+  return new Date(year, month - 1, day, hour, minute, second);
+}
+
+
 const TodayClasses = ({ todayClasses }) => {
+
+
 
 
   //today class redirect
   const navigate = useNavigate()
   const handleTodayClass = (item) => {
-    const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
 
-    if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
-      console.log('Class check', 'coming')
+
+
+    const d = new Date()
+    const curr_date = new Date();
+
+
+    const startDate = parseDate(item?.starting_date);
+    const endDate = parseDate(item?.ending_date);
+
+    if (curr_date >= startDate && curr_date <= endDate) {
+      console.log('currDate', true)
       if (item?.lecture_type == 'TWOWAY') {
-        window.location.href = `/two-way/${item?._id}/${item?.batchDetails?.batchSlug}`
+        window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
+
       if (item?.lecture_type == 'YT') {
         let secretKey = "SDCAMPUS"
         let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
@@ -32,11 +52,35 @@ const TodayClasses = ({ todayClasses }) => {
         navigate(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
       }
 
-    } else if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBefore(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'))) {
+    } else if (curr_date <= startDate) {
       toast.error(`Lecture is scheduled for ${item?.starting_date}`)
     } else {
       toast.error('Time exceeded..')
+      // window.open(`/live/${item?.commonName}`)
+
     }
+
+
+    // const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
+
+    // if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
+    //   console.log('Class check', 'coming')
+    // if (item?.lecture_type == 'TWOWAY') {
+    //   window.location.href = `/two-way/${item?._id}/${item?.batchDetails?.batchSlug}`
+    //   // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+    // }
+    // if (item?.lecture_type == 'YT') {
+    //   let secretKey = "SDCAMPUS"
+    //   let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
+    //   const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
+    //   navigate(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
+    // }
+
+    // } else if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBefore(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'))) {
+    //   toast.error(`Lecture is scheduled for ${item?.starting_date}`)
+    // } else {
+    //   toast.error('Time exceeded..')
+    // }
   }
   return (
     <>

@@ -83,6 +83,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //selected Category
   const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedCategoryId, setSelectedCategoryId] = useState("");
 
   //payment
   const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -105,6 +106,75 @@ export const CoursesDataContext = ({ children }) => {
 
   //notifications
   const [notifications, setNotifications] = useState()
+
+
+  //wallet
+  const [walletDetails, setWalletDetails] = useState()
+  //wallet
+  const getRefaralTxn = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getRefaralTxn`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          // console.log(res);
+          setWalletDetails(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+
+
+  const withdrawalRequest = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/withdrawalRequest`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          getRefaralTxn()
+          toast.success('Request Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
 
 
   //quiz
@@ -371,6 +441,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
 
   const replyToComments = (details) => {
     const token = localStorage.getItem("token");
@@ -1992,7 +2063,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //free course purchase
   const freePurchaseCourses = (batchId) => {
-    setLoading(true)
+    // setLoading(true)
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -2012,11 +2083,15 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
           setTimeout(() => {
-            setLoading(false)
-            navigate("/my-courses");
+            // setLoading(false)
+            navigate("/learning/my-courses/1");
           }, 1500);
         } else {
           toast.error(res?.data?.msg);
+          setTimeout(() => {
+            // setLoading(false)
+            navigate("/learning/my-courses/1");
+          }, 1500);
         }
         // setBanner(res?.data);
       })
@@ -2289,6 +2364,11 @@ export const CoursesDataContext = ({ children }) => {
     setParticularQuizDetails: setParticularQuizDetails,
     particularQuizDetails: particularQuizDetails,
     getQuizById: getQuizById,
+    walletDetails: walletDetails,
+    getRefaralTxn: getRefaralTxn,
+    withdrawalRequest: withdrawalRequest,
+    setSelectedCategoryId: setSelectedCategoryId,
+    selectedCategoryId: selectedCategoryId,
 
 
   };

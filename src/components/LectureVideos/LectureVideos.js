@@ -13,7 +13,7 @@ import NotFound from "../NotFound/NotFound";
 const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   const navigate = useNavigate()
   function formatDateTime(inputDateTimeString) {
-    // console.log("Initail Date", inputDateTimeString)
+    console.log('Batch Slug', batchSlug)
     // var date = new Date(inputDateTimeString);
     var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
     // console.log("Dat", inputDateTimeString)
@@ -30,7 +30,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     return date;
   }
 
-  console.log('Lectire', lecturesOfBatch)
+
 
   const handleClick = (e, item) => {
     e.preventDefault();
@@ -47,7 +47,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     } else {
 
       if (item?.lecture_type == 'TWOWAY') {
-        navigate(`/two-way/${item?._id}/${batchSlug}`, {
+        navigate(`/live-class/${item?._id}/${batchSlug}`, {
           state: {
             lectureDetails: item
           }
@@ -60,7 +60,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
         const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
 
-        window.location.href = `/two-way/${item?._id}/${batchSlug}`
+        // window.location.href = `/live-class/${item?._id}/${batchSlug}`
         if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
         else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
       }
@@ -81,7 +81,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={`/two-way/${lecturesOfBatch?._id}/${batchSlug}`} onClick={(e) => handleClick(e, item)}>
+              <NavLink key={index} to={`/live-class/${lecturesOfBatch?._id}/${batchSlug}`} onClick={(e) => handleClick(e, item)}>
                 {/* // <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}> */}
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
