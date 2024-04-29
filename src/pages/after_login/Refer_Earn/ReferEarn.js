@@ -155,8 +155,8 @@ const ReferEarn = () => {
                 <h2>Term and Conditions</h2>
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
                 <p className="refer_t_c_text">
-                  Cashback will be credited to your registered mobile number +
-                  91xxxxxxxxxx . You may change your number to get cashback in
+                  Cashback will be credited to your registered mobile number
+                  +91xxxxxxxxxx . You may change your number to get cashback in
                   another mobile number.{" "}
                 </p>
               </div>

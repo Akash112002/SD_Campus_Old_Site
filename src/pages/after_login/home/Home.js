@@ -225,7 +225,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
             <div className="shishak_refer_earn_lower home_refer_earn">
               <div className="home_code_copy">
-                <p>{referralCode?.myReferralCode}Copy</p>
+                <p>{referralCode?.myReferralCode}</p>
                 <Tooltip title="Copy">
                   <MdContentCopy
                     onClick={() => {
