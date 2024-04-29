@@ -12,6 +12,7 @@ import CourseDetails from "../../after_login_course_detail/CourseDetails"
 const CourseDetailsAfterLogin = () => {
 
     const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
+
     return (
         <>
 

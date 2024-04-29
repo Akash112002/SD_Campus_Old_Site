@@ -26,6 +26,13 @@ import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 import ReactPlayer from "react-player";
 import CloseIcon from '@mui/icons-material/Close';
 
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FaFacebookSquare } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
+import { FaWhatsappSquare } from "react-icons/fa";
+import toast, { Toaster } from "react-hot-toast";
+
 const CourseDetails = ({ from, list }) => {
   const { batchSlug } = useParams();
   const {
@@ -50,7 +57,7 @@ const CourseDetails = ({ from, list }) => {
     // getLecturesByBatchId(batchSlug);
     // setStickyNav(false);
   }, []);
-  console.log('Course details', course)
+
 
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
@@ -75,8 +82,53 @@ const CourseDetails = ({ from, list }) => {
   const [showDemoVideo, setShowDemoVideo] = useState(false)
   const [demoVideo, setDemoVideo] = useState('')
 
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [showShareModalLink, setShowShareModalLink] = useState("");
+
+  console.log('course details', course)
+
   return (
     <>
+      <Toaster />
+      {showShareModal && (
+        <div className="share_modal" style={{ right: '20px' }}>
+          <CancelIcon
+            className="share_modal_cancel"
+            onClick={() => {
+              setShowShareModal(false);
+            }}
+          />
+          {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+          <div className="share_platforms">
+            <div>
+              {" "}
+              <FaWhatsappSquare className="link_share_icon share_wp" /> Whatsapp
+            </div>
+            <div>
+              {" "}
+              <RiTwitterXFill className="link_share_icon " /> Twitter
+            </div>
+            <div>
+              {" "}
+              <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+              Facebook
+            </div>
+            <div>
+              {" "}
+              Copy Link
+              <ContentCopyIcon
+                className="refer_icon refer_copy_icon"
+                onClick={() => {
+                  navigator.clipboard.writeText(showShareModalLink);
+                  toast.success("Copied");
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+
       <div className="after_login_course_details_wrapper">
         <div className="after_login_course_details_container">
           <div className="course_details_upperside">
@@ -400,7 +452,14 @@ const CourseDetails = ({ from, list }) => {
             <div className="course_box_upper">
               <h1>{course?.data?.batchName}</h1>
 
-              <div className="share_box_container">
+              <div className="share_box_container" onClick={() => {
+                setShowShareModal(!showShareModal);
+                setShowShareModalLink(
+                  `${window.location.host}
+                  /${course?.data?.categoryDetails?.slug || "category"}/${batchSlug || "batch-name"
+                  }`
+                );
+              }}>
                 <IoShareSocialOutline />
               </div>
             </div>
