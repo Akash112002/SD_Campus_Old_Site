@@ -27,16 +27,15 @@
   margin: 5px 30px;
 }
 
-.sidebar-container {
-}
+.sidebar-container {}
 
-.sidebar-container > ul {
+.sidebar-container>ul {
   list-style-type: none;
   padding: 0;
   margin: 10px 0;
 }
 
-.sidebar-container > ul > li {
+.sidebar-container>ul>li {
   padding: 6px 25px;
   color: black;
   display: flex;
@@ -44,14 +43,14 @@
   transition: all 0.5s ease-in-out;
 }
 
-.sidebar-container > .sidebar-icons > li {
+.sidebar-container>.sidebar-icons>li {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 12px;
 }
 
-.sidebar-container > ul > li > a {
+.sidebar-container>ul>li>a {
   color: #000;
   text-decoration: none;
   font-size: 1.2rem;
@@ -61,7 +60,7 @@
   gap: 1.3rem;
 }
 
-.sidebar-container > ul > li > a > span {
+.sidebar-container>ul>li>a>span {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -111,6 +110,6 @@
 .shrink-arrow,
 .expand-arrow {
   position: absolute;
-  bottom: -9rem;
+  bottom: -6rem;
   right: 0;
 }
