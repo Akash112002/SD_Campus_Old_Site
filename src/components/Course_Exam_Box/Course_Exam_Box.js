@@ -74,19 +74,20 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       {item.batchName?.length > 28 ? ".." : ""}
                     </h1>
 
-                    <div className="share_box_container">
-                      <IoShareSocialOutline
-                        onClick={() => {
-                          setShowShareModal(true);
-                          setShowShareModalLink(
-                            `http:localhost:3001${
-                              from == "after-login" ? "/learning" : ""
-                            }/${item?.category?.slug || "category"}/${
-                              item?.batchSlug || "batch-name"
-                            }`
-                          );
-                        }}
-                      />
+                    <div
+                      className="share_box_container"
+                      onClick={() => {
+                        setShowShareModal(true);
+                        setShowShareModalLink(
+                          `http:localhost:3001${
+                            from == "after-login" ? "/learning" : ""
+                          }/${item?.category?.slug || "category"}/${
+                            item?.batchSlug || "batch-name"
+                          }`
+                        );
+                      }}
+                    >
+                      <IoShareSocialOutline />
                     </div>
                   </div>
                   <img

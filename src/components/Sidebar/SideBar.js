@@ -3,7 +3,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import "./Sidebar.css";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import { GoHome } from "react-icons/go";
-import { GoLinkExternal } from "react-icons/go"
+import { GoLinkExternal } from "react-icons/go";
 import { MdOutlineAutoStories } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
 import { MdRule } from "react-icons/md";
@@ -18,9 +18,10 @@ import { MdOutlineErrorOutline } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
-import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import Tooltip from '@mui/material/Tooltip';
-
+import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import Tooltip from "@mui/material/Tooltip";
+import { LuArrowRightFromLine } from "react-icons/lu";
+import { LuArrowLeftFromLine } from "react-icons/lu";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -33,10 +34,8 @@ const SideBar = () => {
   };
 
   useEffect(() => {
-
     setIsVisible(true);
   }, []);
-
 
   const navigate = useNavigate();
   return (
@@ -59,7 +58,10 @@ const SideBar = () => {
             >
               <Link style={{ color: index == 0 ? "#b042f5" : "#000" }}>
                 {" "}
-                <GoHome className="drawer_icon" /> <Tooltip title="Home" placement="right-end">Home</Tooltip>
+                <GoHome className="drawer_icon" />{" "}
+                <Tooltip title="Home" placement="right-end">
+                  Home
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -69,7 +71,10 @@ const SideBar = () => {
             >
               <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
                 {" "}
-                <MdOutlineAutoStories className="drawer_icon" /> <Tooltip title="My Courses" placement="right-end">My Courses</Tooltip>
+                <MdOutlineAutoStories className="drawer_icon" />{" "}
+                <Tooltip title="My Courses" placement="right-end">
+                  My Courses
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -82,10 +87,10 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <PiBookBookmark className="drawer_icon" />
-                <Tooltip title="Test Series" placement="right-end">Test Series <GoLinkExternal /></Tooltip>
-
+                <Tooltip title="Test Series" placement="right-end">
+                  Test Series <GoLinkExternal />
+                </Tooltip>
               </Link>
-
             </li>
             <li
               onClick={() => {
@@ -97,7 +102,9 @@ const SideBar = () => {
               <Link>
                 {" "}
                 <MdRule className="drawer_icon" />
-                <Tooltip title="Exams" placement="right-end">Exams <GoLinkExternal /></Tooltip>
+                <Tooltip title="Exams" placement="right-end">
+                  Exams <GoLinkExternal />
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -105,13 +112,15 @@ const SideBar = () => {
                 window.open("https://store.sdcampus.com/");
               }}
             >
-              <Link >
+              <Link>
                 {" "}
                 <MdOutlineShoppingCartCheckout className="drawer_icon" />
-                <Tooltip title="Store" placement="right-end">Store <GoLinkExternal /></Tooltip>
+                <Tooltip title="Store" placement="right-end">
+                  Store <GoLinkExternal />
+                </Tooltip>
               </Link>
             </li>
-            <li
+            {/* <li
               onClick={() => {
                 navigate("/learning/library/5");
               }}
@@ -121,8 +130,8 @@ const SideBar = () => {
                 <RiFileUserLine className="drawer_icon" />
                 <Tooltip title="Library" placement="right-end">Library</Tooltip>
               </Link>
-            </li>
-            <li
+            </li> */}
+            {/* <li
               onClick={() => {
                 navigate("/learning/shikshak/6");
               }}
@@ -132,7 +141,7 @@ const SideBar = () => {
                 <MdOutlineVilla className="drawer_icon" />
                 <Tooltip title="Shishak" placement="right-end">Shishak</Tooltip>
               </Link>
-            </li>
+            </li> */}
             <li
               onClick={() => {
                 navigate("/learning/refer/7");
@@ -141,7 +150,9 @@ const SideBar = () => {
               <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePayments className="drawer_icon" />
-                <Tooltip title="Refer Earn" placement="right-end">Refer Earn</Tooltip>
+                <Tooltip title="Refer Earn" placement="right-end">
+                  Refer Earn
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -152,7 +163,9 @@ const SideBar = () => {
               <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineAccountBalanceWallet className="drawer_icon" />
-                <Tooltip title="Wallet" placement="right-end">Wallet</Tooltip>
+                <Tooltip title="Wallet" placement="right-end">
+                  Wallet
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -162,7 +175,9 @@ const SideBar = () => {
             >
               <Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
                 <IoReceiptOutline className="drawer_icon" />
-                <Tooltip title="Feeds" placement="right-end">Feeds</Tooltip>
+                <Tooltip title="Feeds" placement="right-end">
+                  Feeds
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -173,7 +188,9 @@ const SideBar = () => {
               <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlinePhone className="drawer_icon" />
-                <Tooltip title="Contact us" placement="right-end">Contact US</Tooltip>
+                <Tooltip title="Contact us" placement="right-end">
+                  Contact US
+                </Tooltip>
               </Link>
             </li>
             <li
@@ -184,8 +201,14 @@ const SideBar = () => {
               <Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
                 {" "}
                 <MdOutlineErrorOutline className="drawer_icon" />
-                <Tooltip title="About us" placement="right-end">About US</Tooltip>
+                <Tooltip title="About us" placement="right-end">
+                  About US
+                </Tooltip>
               </Link>
+            </li>
+
+            <li>
+              <LuArrowLeftFromLine className="left-icon" />
             </li>
           </ul>
         )}
@@ -196,24 +219,25 @@ const SideBar = () => {
                 navigate("/learning/adhayan/0");
               }}
             >
-              <Tooltip title="Home" placement="right-end">  <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Home" placement="right-end">
                 {" "}
-                <GoHome className="drawer_icon" />
-
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 1 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <GoHome className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/course-details/1");
               }}
             >
-
-              <Tooltip title="My Courses" placement="right-end"><Link style={{ color: index == 2 ? "#b042f5" : "#000" }}>
-                {" "}
-                <MdOutlineAutoStories className="drawer_icon" />
-              </Link></Tooltip>
-
+              <Tooltip title="My Courses" placement="right-end">
+                <Link style={{ color: index == 2 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlineAutoStories className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
@@ -222,12 +246,13 @@ const SideBar = () => {
                 );
               }}
             >
-
-              <Tooltip title="Test Series" placement="right-end"> <Link style={{ color: index == 3 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Test Series" placement="right-end">
                 {" "}
-                <PiBookBookmark className="drawer_icon" />
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 3 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <PiBookBookmark className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
@@ -236,109 +261,120 @@ const SideBar = () => {
                 );
               }}
             >
-
-              <Tooltip title="Exams" placement="right-end"> <Link style={{ color: index == 4 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Exams" placement="right-end">
                 {" "}
-                <MdRule className="drawer_icon" />
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 4 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdRule className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 window.open("https://store.sdcampus.com/");
               }}
             >
-
-              <Tooltip title="Store" placement="right-end"> <Link>
-                <MdOutlineShoppingCartCheckout className="drawer_icon" />
-              </Link></Tooltip>
-
+              <Tooltip title="Store" placement="right-end">
+                {" "}
+                <Link>
+                  <MdOutlineShoppingCartCheckout className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
-            <li
+            {/* <li
               onClick={() => {
                 navigate("/learning/library/5");
               }}
             >
-
-              <Tooltip title="Library" placement="right-end"> <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
-                <RiFileUserLine className="drawer_icon" />
-              </Link></Tooltip>
-
+              <Tooltip title="Library" placement="right-end">
+                {" "}
+                <Link style={{ color: index == 5 ? "#b042f5" : "#000" }}>
+                  <RiFileUserLine className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/shikshak/6");
               }}
             >
-
-              <Tooltip title="Shishak" placement="right-end"> <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Shishak" placement="right-end">
                 {" "}
-                <MdOutlineVilla className="drawer_icon" />
-              </Link></Tooltip>
-
-            </li>
+                <Link style={{ color: index == 6 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlineVilla className="drawer_icon" />
+                </Link>
+              </Tooltip>
+            </li> */}
             <li
               onClick={() => {
                 navigate("/learning/refer/7");
               }}
             >
-
-              <Tooltip title="Refer & Earn" placement="right-end"> <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Refer & Earn" placement="right-end">
                 {" "}
-                <MdOutlinePayments className="drawer_icon" />
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 7 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlinePayments className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/wallet/8");
               }}
             >
-
-              <Tooltip title="Wallet" placement="right-end"> <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Wallet" placement="right-end">
                 {" "}
-                <MdOutlineAccountBalanceWallet className="drawer_icon" />
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 8 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlineAccountBalanceWallet className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/feed/9");
               }}
             >
-
-
-              <Tooltip title="Feeds" placement="right-end"><Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
-                <IoReceiptOutline className="drawer_icon" />
-              </Link></Tooltip>
-
+              <Tooltip title="Feeds" placement="right-end">
+                <Link style={{ color: index == 9 ? "#b042f5" : "#000" }}>
+                  <IoReceiptOutline className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/contact-us/10");
               }}
             >
-
-              <Tooltip title="Contact us" placement="right-end"> <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
+              <Tooltip title="Contact us" placement="right-end">
                 {" "}
-                <MdOutlinePhone className="drawer_icon" />
-              </Link></Tooltip>
-
+                <Link style={{ color: index == 10 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlinePhone className="drawer_icon" />
+                </Link>
+              </Tooltip>
             </li>
             <li
               onClick={() => {
                 navigate("/learning/about-us/11");
               }}
             >
-              <Tooltip title="About us" placement="right-end"><Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
-                {" "}
-                <MdOutlineErrorOutline className="drawer_icon" />
-              </Link></Tooltip>
+              <Tooltip title="About us" placement="right-end">
+                <Link style={{ color: index == 11 ? "#b042f5" : "#000" }}>
+                  {" "}
+                  <MdOutlineErrorOutline className="drawer_icon" />
+                </Link>
+              </Tooltip>
+            </li>
 
+            <li>
+              <LuArrowRightFromLine className="right-icon" />
             </li>
           </ul>
         )}
-      </div >
+      </div>
     </>
   );
 };

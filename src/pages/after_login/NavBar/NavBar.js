@@ -29,21 +29,23 @@ const NavBar = ({ from }) => {
     getSearch,
     searchResult,
     stickyNav,
-    notifications, getNotification, updateIsRead
+    notifications,
+    getNotification,
+    updateIsRead,
   } = useContext(CoursesData);
 
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     getAllCategory();
-    getNotification()
+    getNotification();
     // getBlogs();
   }, []);
 
   //reading notification
   const handleNotificationRead = (id) => {
-    updateIsRead(id)
-  }
+    updateIsRead(id);
+  };
 
   const [menuOpen, setOpenMenu] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -72,7 +74,7 @@ const NavBar = ({ from }) => {
 
   const toggleVisibility = () => {
     setIsVisible(!isVisible);
-    getNotification()
+    getNotification();
   };
 
   const handleClickOutside = () => {
@@ -159,7 +161,7 @@ const NavBar = ({ from }) => {
     setSidebarExpanded(!isSidebarExpanded);
   };
 
-  console.log('Notifications', notifications)
+  console.log("Notifications", notifications);
   return (
     <>
       <nav className="navbar1" style={{ position: "sticky" }}>
@@ -215,7 +217,13 @@ const NavBar = ({ from }) => {
                 <li>
                   {/* <IoIosNotificationsOutline size={23} className="noti_icon" /> */}
                   <Stack spacing={2} direction="row">
-                    <Badge badgeContent={notifications?.filter(i => !i?.isRead)?.length} color="secondary">
+                    <Badge
+                      // badgeContent={
+                      //   notifications?.filter((i) => !i?.isRead)?.length
+                      // }
+                      badgeContent="4"
+                      color="secondary"
+                    >
                       <NotificationsNoneIcon
                         color="action"
                         className="noti_icon"
@@ -230,17 +238,17 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
-                <ul>
+                {/* <ul>
                   {notifications?.length > 0 ? notifications?.map((item, index) => {
                     return (<>
                       <li key={index} style={{ backgroundColor: item?.isRead ? '' : 'lightgray' }} onClick={() => {
                         handleNotificationRead(item?.id)
                       }}>
-                        <span style={{ fontWeight: 700, marginBottom: '10px', display: 'block' }}>{item?.title} ({item?.createdAt})</span>
+                        <span style={{ fontWeight: 700, marginBottom: '10px', display: 'block' }}    className="noti-ttile">{item?.title} </span>
 
-                        <span> -{item?.message}
+                        <span  className="noti-content"> {item?.message} ({item?.createdAt})
                         </span>
                       </li>
                     </>)
@@ -249,6 +257,46 @@ const NavBar = ({ from }) => {
                   </li>}
 
 
+                </ul> */}
+
+                <ul>
+                  {[
+                    { isRead: false },
+                    { isRead: false },
+                    { isRead: true },
+                    { isRead: true },
+                  ].map((item, index) => {
+                    return (
+                      <>
+                        <li
+                          key={index}
+                          style={{
+                            backgroundColor: item?.isRead ? "" : "#f5e6fe",
+                          }}
+                          onClick={() => {
+                            handleNotificationRead(item?.id);
+                          }}
+                        >
+                          <span
+                            style={{
+                              fontWeight: 700,
+                              marginBottom: "10px",
+                              display: "block",
+                            }}
+                            className="noti-ttile"
+                          >
+                            fvrvwrrrwbrbg
+                          </span>
+
+                          <span className="noti-content">
+                            {" "}
+                            efvefvwfverergbegbtebthtrhnrthnhnrthntrnh (2 months
+                            ago)
+                          </span>
+                        </li>
+                      </>
+                    );
+                  })}
                 </ul>
               </div>
             )}
@@ -329,9 +377,10 @@ const NavBar = ({ from }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      if (from == 'after-login') { navigate("/learning/my-profile") }
-                      else {
-                        navigate("/my-profile")
+                      if (from == "after-login") {
+                        navigate("/learning/my-profile");
+                      } else {
+                        navigate("/my-profile");
                       }
                     }}
                   >
@@ -344,9 +393,10 @@ const NavBar = ({ from }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      if (from == 'after-login') { navigate("/learning/course-details/1") }
-                      else {
-                        navigate("/my-courses")
+                      if (from == "after-login") {
+                        navigate("/learning/course-details/1");
+                      } else {
+                        navigate("/my-courses");
                       }
                     }}
                   >

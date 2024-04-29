@@ -40,6 +40,16 @@ const CourseDetails = ({ from, list }) => {
   const [count, setCount] = useState(6);
   const [staffData, setstaffData] = useState(null);
 
+  const [isOpen, setIsOpen] = useState(false);
+
+  const openModal = () => {
+    setIsOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsOpen(false);
+  };
+
   useEffect(() => {
     //batch-details
     getBatchDetailsById(batchSlug);
@@ -238,7 +248,11 @@ const CourseDetails = ({ from, list }) => {
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
                 return (
-                  <div className="free_demo_videos_container" key={index}>
+                  <div
+                    className="free_demo_videos_container"
+                    key={index}
+                    onClick={openModal}
+                  >
                     <div className="freedemo_left">
                       <img
                         src={playIcon}
@@ -261,6 +275,18 @@ const CourseDetails = ({ from, list }) => {
                   </div>
                 );
               })}
+
+              {isOpen && (
+                <div className="modal-overlay">
+                  <div className="modal-content">
+                    <span className="close-icon" onClick={closeModal}>
+                      X
+                    </span>
+                    <h2>This is the Modal</h2>
+                    <p>Modal content goes here...</p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -375,6 +401,13 @@ const CourseDetails = ({ from, list }) => {
 
         <div className="course_details_right_course">
           <div className="quality_course_box">
+            <div className="course_box_upper">
+              <h1>course name here</h1>
+
+              <div className="share_box_container">
+                <IoShareSocialOutline />
+              </div>
+            </div>
             <img
               src={course?.data?.banner}
               alt="posterImg"
