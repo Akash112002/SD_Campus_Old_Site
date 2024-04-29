@@ -85,7 +85,7 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-  console.log('course details', course)
+
 
   return (
     <>
@@ -293,25 +293,33 @@ const CourseDetails = ({ from, list }) => {
               Free Demo Videos
             </h2>
 
-            {showDemoVideo && <div className="demo-video-modal">
-              <CloseIcon className="demo-video-close-icon" onClick={() => {
-                setShowDemoVideo(false)
-              }} />
-              <ReactPlayer
-                url={demoVideo}
-                controls={false}
-                width="100%"
-                height="50vh"
-              />
-
-            </div>}
+            {showDemoVideo && (
+              <div className="demo-video-modal">
+                <CloseIcon
+                  className="demo-video-close-icon"
+                  onClick={() => {
+                    setShowDemoVideo(false);
+                  }}
+                />
+                <ReactPlayer
+                  url={demoVideo}
+                  controls={false}
+                  width="100%"
+                  height="50vh"
+                />
+              </div>
+            )}
             <div className="free_demo_videos">
               {course?.data?.teachers?.map((item, index) => {
                 return (
-                  <div className="free_demo_videos_container" key={index} onClick={() => {
-                    setDemoVideo(item?.demoVideo)
-                    setShowDemoVideo(true)
-                  }}>
+                  <div
+                    className="free_demo_videos_container"
+                    key={index}
+                    onClick={() => {
+                      setDemoVideo(item?.demoVideo);
+                      setShowDemoVideo(true);
+                    }}
+                  >
                     <div className="freedemo_left">
                       <img
                         src={playIcon}
@@ -331,7 +339,6 @@ const CourseDetails = ({ from, list }) => {
                         alt="mam"
                       />
                     </div>
-
                   </div>
                 );
               })}
@@ -490,16 +497,15 @@ const CourseDetails = ({ from, list }) => {
                   <span>
                     Start on{" "}
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      {course?.data?.startingDate}{" "}
-                      ||
-                    </span>
-                    {" "}   End on
+                      {course?.data?.startingDate} ||
+                    </span>{" "}
+                    End on
                     <span style={{ fontWeight: "600", color: "#000" }}>
-                      {" "}  {course?.data?.endingDate}
+                      {" "}
+                      {course?.data?.endingDate}
                     </span>
                   </span>
                 </span>
-
               </p>
 
               <p className="price_discount">
@@ -516,9 +522,11 @@ const CourseDetails = ({ from, list }) => {
 
                 {course?.data?.paid && (
                   <p className="course_discount">
-                    {(((course?.data?.amount - course?.data?.discount) /
-                      course?.data?.amount) *
-                      100).toFixed(0)}
+                    {(
+                      ((course?.data?.amount - course?.data?.discount) /
+                        course?.data?.amount) *
+                      100
+                    ).toFixed(0)}
                     % Off
                   </p>
                 )}
