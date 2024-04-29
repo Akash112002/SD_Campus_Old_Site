@@ -1,6 +1,8 @@
 .feed_wrapper {
   padding: 2rem;
   background: #f5e6fe;
+  height: 100%;
+  min-height: 94vh;
 }
 
 .feed_container {

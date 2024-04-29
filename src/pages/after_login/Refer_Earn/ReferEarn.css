@@ -111,7 +111,7 @@
 .share_container {
   height: 40px;
   width: 40px;
-  background: #fff;
+  background: #f5e6fe;
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
@@ -265,6 +265,10 @@
   .share_code_box,
   .invite_friends_box {
     width: 100%;
+  }
+
+  .share_code_box {
+    height: 10rem;
   }
 
   .share_code_box > h2 {
