@@ -17,8 +17,8 @@ const DropdownOption = ({
 
   const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
   useEffect(() => {
-    setDropDownCategory('')
-    setSelectedCategory('')
+    // setDropDownCategory('')
+    // setSelectedCategory('')
   }, [])
   const navigate = useNavigate();
   return (
@@ -40,6 +40,11 @@ const DropdownOption = ({
                   onClick={() => {
                     setSelectedCategory(item?.name);
                     setSelectedCategoryId(item?.id)
+                    setDropDownCategory(item?.slug)
+                    toggleDropdown()
+                    localStorage.setItem('currentCategoryName', item?.name)
+                    localStorage.setItem('currentCategoryId', item?.id)
+                    localStorage.setItem('currentCategorySlug', item?.slug)
                     if (from == 'after-login') {
                       setSelectedCategoryId(item?.id)
                       setDropDownCategory(item?.slug)
@@ -62,7 +67,7 @@ const DropdownOption = ({
             })}
           </div>
         )}
-      </div>
+      </div >
     </>
   );
 };

@@ -69,7 +69,7 @@ const HomePage = () => {
     }, 6000);
   }, []);
   useEffect(() => {
-    setSelectedCategory("All");
+    // setSelectedCategory("All");
     getAllCategory();
     getBanner();
     getCTABanners("home", "");

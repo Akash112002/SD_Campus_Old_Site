@@ -151,6 +151,8 @@ const Navbar = ({ from }) => {
   const handleLogout = () => {
     localStorage.clear();
     localStorage.removeItem("userDetails");
+    localStorage.removeItem("currentCategoryName");
+    localStorage.removeItem("currentCategoryId");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();

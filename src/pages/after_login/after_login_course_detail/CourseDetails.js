@@ -87,11 +87,12 @@ const CourseDetails = ({ from, list }) => {
 
 
 
+
   return (
     <>
       <Toaster />
       {showShareModal && (
-        <div className="share_modal" style={{ position: 'fixed', top: '10%', right: '10%' }}>
+        <div className="share_modal_details" style={{ position: 'fixed' }}>
           <CancelIcon
             className="share_modal_cancel"
             onClick={() => {
@@ -301,12 +302,12 @@ const CourseDetails = ({ from, list }) => {
                     setShowDemoVideo(false);
                   }}
                 />
-                <ReactPlayer
+                {demoVideo == '' ? <div className="demo_video"> Video Not Available</div> : <ReactPlayer
                   url={demoVideo}
                   controls={false}
                   width="100%"
                   height="50vh"
-                />
+                />}
               </div>
             )}
             <div className="free_demo_videos">
@@ -450,7 +451,7 @@ const CourseDetails = ({ from, list }) => {
           </div>
 
           <div className="course_details_faq" id="faq-course-details">
-            <Faq data={course?.data?.faqs} staticData={false} />
+            {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
           </div>
         </div>
 

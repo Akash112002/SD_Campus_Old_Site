@@ -248,7 +248,7 @@ const TwoWay = () => {
     };
 
     const joinRoom = () => {
-        // console.log('ONJECT', {
+        // //console.log('ONJECT', {
         //     roomName: [lectureDetails?.roomDetails?.id ?? ""],
         //     name: JSON.parse(localStorage.getItem("details"))?.name,
         //     isAdmin: false,
@@ -305,7 +305,7 @@ const TwoWay = () => {
             // getLocalStream()
             // createSendTransport()
         } catch (error) {
-            console.log(error);
+            //console.log(error);
             if (error.name === "UnsupportedError")
                 console.warn("browser not supported");
         }
@@ -318,11 +318,11 @@ const TwoWay = () => {
     //             routerRtpCapabilities: rtpCapabilities
     //         })
 
-    //         console.log('DEVICE CREATED', device)
+    //         //console.log('DEVICE CREATED', device)
     //         // createSendTransport()
 
     //     } catch (error) {
-    //         console.log(error)
+    //         //console.log(error)
     //         if (error.name === 'UnsupportedError')
     //             console.warn('browser not supported')
     //     }
@@ -332,23 +332,23 @@ const TwoWay = () => {
         // createDevice()
         let capa;
         socket.emit("getRtpCapabilities", {}, async (data) => {
-            // console.log("RTP", data?.rtpa);
-            // console.log('co=ame here tooooo')
+            // //console.log("RTP", data?.rtpa);
+            // //console.log('co=ame here tooooo')
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
                 routerRtpCapabilities: data?.rtpa,
             });
-            // console.log('Device in send', device)
+            // //console.log('Device in send', device)
             socket.emit(
                 "createWebRtcTransport",
                 { consumer: false },
                 async ({ params }) => {
                     // The server sends back params needed
                     // to create Send Transport on the client side
-                    // console.log("Calll in web rtc");
+                    // //console.log("Calll in web rtc");
                     if (params.error) {
-                        // console.log(params.error);
+                        // //console.log(params.error);
                         return;
                     }
 
@@ -356,12 +356,12 @@ const TwoWay = () => {
                     // based on the server's producer transport params
                     // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
 
-                    // console.log("DEVICEEE", device);
+                    // //console.log("DEVICEEE", device);
                     producerTransport = device.createSendTransport(params);
                     // setProducerState(producerTransport)
                     setTranportState(producerTransport);
 
-                    // console.log('Line 359', producerTransport)
+                    // //console.log('Line 359', producerTransport)
                     // https://mediasoup.org/documentation/v3/communication-between-client-and-server/#producing-media
                     // this event is raised when a first call to transport.produce() is made
                     // see connectSendTransport() below
@@ -404,7 +404,7 @@ const TwoWay = () => {
 
                                         // producerTransport.produce(videoParams);
                                         // if producers exist, then join room
-                                        // console.log('pproducer,exist', producersExist)
+                                        // //console.log('pproducer,exist', producersExist)
                                         if (producersExist) {
                                             // setOnlyProducer(false)
                                             // getProducers()
@@ -423,7 +423,7 @@ const TwoWay = () => {
                 }
             );
         });
-        // console.log("RTPA", device);
+        // //console.log("RTPA", device);
 
         // see server's socket.on('createWebRtcTransport', sender?, ...)
         // this is a call from Producer, so sender = true
@@ -439,59 +439,59 @@ const TwoWay = () => {
             // getLocalStream()
         }
 
-        // console.log('line437', producerTransport)
+        // //console.log('line437', producerTransport)
         audioProducer = await producerTransport.produce(audioParams);
-        // console.log('Video Params', videoParams)
+        // //console.log('Video Params', videoParams)
         videoProducer = await producerTransport.produce(videoParams);
 
 
         // socket.emit("audio-pause", { id: socket.id });
         setVideoProducerState(videoProducer);
 
-        // console.log('Video Producer=>', videoProducer)
+        // //console.log('Video Producer=>', videoProducer)
         // setVideoProducerId(videoProducer.id)
         // setAudioProducerId(audioProducer.id)
-        // console.log('Produced VideoPro', videoProducer)
+        // //console.log('Produced VideoPro', videoProducer)
         audioProducer.on("trackended", () => {
-            console.log("audio track ended");
+            //console.log("audio track ended");
 
             // close audio track
         });
 
         audioProducer.on("transportclose", () => {
-            console.log("audio transport ended");
+            //console.log("audio transport ended");
 
             // close audio track
         });
 
         videoProducer.observer.on("pause", () => {
-            console.log("front end paused");
+            //console.log("front end paused");
         });
         videoProducer.on("trackended", () => {
-            console.log("video track ended");
+            //console.log("video track ended");
 
             // close video track
         });
 
         videoProducer.on("transportclose", () => {
-            console.log("video transport ended");
+            //console.log("video transport ended");
 
             // close video track
         });
         videoProducer.on("paused", () => {
-            console.log("PAUSEDDD");
+            //console.log("PAUSEDDD");
         });
     };
 
     const getProducers = () => {
         socket.emit("getProducers", "", (producerIds) => {
-            // console.log("producerIds", producerIds);
+            // //console.log("producerIds", producerIds);
             // for each of the producer create a consumer
             // producerIds.forEach(id => signalNewConsumerTransport(id))
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
-                        console.log('cominggggggggggg')
+                        //console.log('cominggggggggggg')
                         setStreamStarted(true);
                         signalNewConsumerTransport(id.producer);
                     }
@@ -499,9 +499,9 @@ const TwoWay = () => {
         });
     };
     const signalNewConsumerTransport = async (remoteProducerId) => {
-        console.log('signaling')
+        //console.log('signaling')
         //check if we are already consuming the remoteProducerId
-        // console.log('remoteProducerId', remoteProducerId)
+        // //console.log('remoteProducerId', remoteProducerId)
         if (consumingTransports.includes(remoteProducerId)) return;
         consumingTransports.push(remoteProducerId);
 
@@ -511,17 +511,17 @@ const TwoWay = () => {
             ({ params }) => {
                 // The server sends back params needed
                 // to create Send Transport on the client side
-                // console.log('DEVICE', device.sctpCapabilities)
+                // //console.log('DEVICE', device.sctpCapabilities)
                 if (params.error) {
-                    console.log(params.error);
+                    //console.log(params.error);
                     return;
                 }
-                // console.log(`PARAMS... ${params}`)
+                // //console.log(`PARAMS... ${params}`)
 
                 // consumerTransport
                 socket.emit("getRtpCapabilities", {}, async (data) => {
-                    // console.log("RTP", data?.rtpa);
-                    console.log('co=ame here tooooo')
+                    // //console.log("RTP", data?.rtpa);
+                    //console.log('co=ame here tooooo')
                     device = new Device();
                     await device.load({
                         // see getRtpCapabilities() below
@@ -534,12 +534,12 @@ const TwoWay = () => {
 
                                 consumerTransport = device.createRecvTransport(params);
                                 setConsumerTranportState(consumerTransport)
-                                // console.log('Consumer transport =. inside function', consumerTransport)
+                                // //console.log('Consumer transport =. inside function', consumerTransport)
                             } catch (error) {
                                 // exceptions:
                                 // {InvalidStateError} if not loaded
                                 // {TypeError} if wrong arguments.
-                                console.log(error);
+                                //console.log(error);
                                 return;
                             }
 
@@ -566,7 +566,7 @@ const TwoWay = () => {
 
                             connectRecvTransport(consumerTransport, remoteProducerId, params.id);
                         } else {
-                            console.log("device not ready");
+                            //console.log("device not ready");
                         }
                     }
                 })
@@ -574,7 +574,7 @@ const TwoWay = () => {
         );
     };
 
-    // console.log('Consumer Transport', consumerTransportState)
+    // //console.log('Consumer Transport', consumerTransportState)
 
     const connectRecvTransport = async (
         consumerTransport,
@@ -584,9 +584,9 @@ const TwoWay = () => {
         // for consumer, we need to tell the server first
         // to create a consumer based on the rtpCapabilities and consume
         // if the router can consume, it will send back a set of params as below
-        // console.log('Remote Producer Id', remoteProducerId)
+        // //console.log('Remote Producer Id', remoteProducerId)
         // const data = { producerId: remoteProducerId }
-        // console.log('line327', data)
+        // //console.log('line327', data)
 
         await socket.emit(
             "consume",
@@ -600,15 +600,15 @@ const TwoWay = () => {
             },
             async ({ params }) => {
                 if (params.error) {
-                    console.log("Cannot Consume");
+                    //console.log("Cannot Consume");
                     return;
                 }
 
                 // then consume with the local consumer transport
                 // which creates a consumer
 
-                // console.log('In Connect Recv', consumerTransport)
-                // console.log('In Connect Recv=>>', consumerTransportState)
+                // //console.log('In Connect Recv', consumerTransport)
+                // //console.log('In Connect Recv=>>', consumerTransportState)
                 const consumer = await consumerTransport.consume({
                     id: params.id,
                     producerId: params.producerId,
@@ -616,10 +616,10 @@ const TwoWay = () => {
                     rtpParameters: params.rtpParameters,
                 });
                 consumer.on("producerpause", () => {
-                    console.log("front end paused");
+                    //console.log("front end paused");
                 });
                 consumer.observer.on("pause", () => {
-                    console.log("front end paused");
+                    //console.log("front end paused");
                 });
 
                 consumerTransports = [
@@ -632,8 +632,8 @@ const TwoWay = () => {
                     },
                 ];
 
-                console.log('Params', params)
-                // console.log('consumer producer id', consumer)
+                //console.log('Params', params)
+                // //console.log('consumer producer id', consumer)
                 // create a new div element for the new consumer media
                 videoContainer = document.getElementById("videoContainer");
                 const newElem = document.createElement("div");
@@ -712,16 +712,16 @@ const TwoWay = () => {
                 // videoContainer.appendChild(host)
 
                 // destructure and retrieve the video track from the producer
-                // console.log('Producer consuner', consumer)
+                // //console.log('Producer consuner', consumer)
 
                 const { track } = consumer;
 
-                // console.log('producer Track', track)
+                // //console.log('producer Track', track)
                 // pip.addEventListener('click', () => { handleClick(remoteProducerId) })
                 document.getElementById(remoteProducerId).srcObject = new MediaStream([
                     track,
                 ]);
-                // console.log(document?.getElementById(`td-${remoteProducerId}`))
+                // //console.log(document?.getElementById(`td-${remoteProducerId}`))
                 socket.emit("consumer-resume", {
                     serverConsumerId: params.serverConsumerId,
                 });
@@ -731,7 +731,7 @@ const TwoWay = () => {
 
     // server informs the client of a new producer just joined
     socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
-        console.log("new-producer", producerId, socketId, name, isAdmin);
+        //console.log("new-producer", producerId, socketId, name, isAdmin);
         if (isAdmin) {
             setStreamStarted(true);
             signalNewConsumerTransport(producerId);
@@ -741,7 +741,7 @@ const TwoWay = () => {
     //Producer-closed
     socket.on("producer-closed", ({ remoteProducerId }) => {
         setStreamStarted(false);
-        // console.log("producerClosed");
+        // //console.log("producerClosed");
         if (consumerTransports.length !== 0) {
             const producerToClose = consumerTransports.find(
                 (transportData) => transportData.producerId === remoteProducerId
@@ -763,12 +763,12 @@ const TwoWay = () => {
             }
         } else {
             // setOnlyProducer(true)
-            console.log("no consmers to close");
+            //console.log("no consmers to close");
         }
     });
     const curr_date = dayjs().format("DD-MM-YYYY HH:mm:ss");
 
-    // console.log("Lecture Details=>", lectureDetails);
+    // //console.log("Lecture Details=>", lectureDetails);
 
     //device states
     const [isMic, setIsMic] = useState(false);
@@ -787,21 +787,21 @@ const TwoWay = () => {
     };
 
     //stop produce
-    // console.log("Transport==>Before==>", tranportState);
+    // //console.log("Transport==>Before==>", tranportState);
     const stopProduce = async () => {
-        // console.log("Transport==>==>", tranportState);
+        // //console.log("Transport==>==>", tranportState);
         // await videoProducerState.close()
         await tranportState?.close();
         setIsProduceStart(false);
         document?.getElementById('get-producer')?.click()
     };
-    // console.log("Transport==>After==>", producerTransportState);
+    // //console.log("Transport==>After==>", producerTransportState);
 
     //Recieving message
     const [msgList, setMsgList] = useState([]);
     useEffect(() => {
         socket.on("recieve-message", (data) => {
-            // console.log(data);
+            // //console.log(data);
             setMsgList((prev) => [...prev, data]);
         });
     }, []);
@@ -809,7 +809,7 @@ const TwoWay = () => {
     //sending message
     const sendMessage = (info) => {
         socket.emit("send-message", info, (data) => {
-            // console.log("MSGGG=>", data);
+            // //console.log("MSGGG=>", data);
         });
     };
 
@@ -817,7 +817,7 @@ const TwoWay = () => {
     const [doubtsEnabled, setDoubtEnabled] = useState(false);
     useEffect(() => {
         socket.on("informationAboutDoubtsStatus", (data) => {
-            // console.log("doubt status", data);
+            // //console.log("doubt status", data);
             setDoubtEnabled(data?.status);
             if (data?.status) {
                 toast.success("Doubts Enabled, You Can Ask Your Doubts...");
@@ -833,28 +833,28 @@ const TwoWay = () => {
     useEffect(() => {
         socket.on("participants", (data) => {
             setParticipantList(data);
-            // console.log("Participants", data);
+            // //console.log("Participants", data);
         });
     }, []);
 
-    // console.log('line764  above function', producerTransportState)
+    // //console.log('line764  above function', producerTransportState)
     //admin access
     // let transporttt = producerTransportState
     const handlingVideoFromAdmin = async (data) => {
         if (data?.for == "video") {
             if (data?.status) {
-                // console.log('prod==;;;', producerTransportState)
+                // //console.log('prod==;;;', producerTransportState)
                 // await producerTransportState.produce(videoProducerState)
-                // console.log('came here')
+                // //console.log('came here')
                 document.getElementById("produce-video").click();
                 // handleVideo()
             } else if (!data?.status) {
-                // console.log("came", data);
+                // //console.log("came", data);
                 document.getElementById("stop-produce").click();
                 // stopProduce()
-                // console.log('line764', producerTransportState)
+                // //console.log('line764', producerTransportState)
                 // if (producerTransportState == '' || producerTransportState == undefined) {
-                //     console.log('Not Producing')
+                //     //console.log('Not Producing')
                 // } else {
 
                 // }
@@ -872,19 +872,24 @@ const TwoWay = () => {
 
     useEffect(() => {
         socket.on('permission-admin-to-user', (data) => {
-            // console.log('admin access', data)
+            // //console.log('admin access', data)
             if (data?.status) {
                 handlingVideoFromAdmin(data)
             }
             else if (!data?.status) {
                 if (data?.for == 'video') {
-                    // console.log('Here')
+                    // //console.log('Here')
                     document.getElementById("stop-produce").click();
                 }
             }
         })
     }, [])
+
+    //start class
     const [startClassModal, setStartClassModal] = useState(true)
+
+    //exit class
+    const [exitClassModal, setExitClassModal] = useState(false)
     const navigate = useNavigate()
     useEffect(() => {
         if (!loadingForTwoWay) {
@@ -893,7 +898,7 @@ const TwoWay = () => {
         }
 
     }, [loadingForTwoWay])
-    // console.log('lecture details via api', lectureDetails?._id)
+    // //console.log('lecture details via api', lectureDetails?._id)
     return (
         <>
             <Toaster />
@@ -902,6 +907,28 @@ const TwoWay = () => {
                 // setStartClassModal(false)
             }}>Start</button> <p>{lectureDetails?.lecture_title ? lectureDetails?.lecture_title : lectureDetails?.lectureTitle}</p> */}
             {/* {loadingForTwoWay && <CircularProgress />} */}
+            {exitClassModal &&
+                <div className="modal-parent-div">
+                    < div className="start-class" style={{ width: '280px', height: '200px' }}>
+                        <p style={{ fontSize: '18px', fontWeight: '600', textAlign: 'center' }}>Do you want to leave class?</p>
+                        <div className="exit-class-inner-div">
+
+
+                            <button onClick={() => {
+                                navigate(-1)
+                                setExitClassModal(false)
+                            }}>Yes</button>
+                            <button onClick={() => {
+
+                                setExitClassModal(false)
+                            }}>No</button>
+                            {/* <button onClick={() => { navigate(-1) }}>Go Back</button> */}
+                        </div>
+
+                    </div >
+                </div >
+            }
+
             {startClassModal &&
                 <div className="modal-parent-div">
                     < div className="start-class">
@@ -920,7 +947,7 @@ const TwoWay = () => {
             }
 
             <div className="two-way-nav" onClick={() => {
-                navigate(-1)
+                setExitClassModal(true)
             }}>
                 <p className="nav-content">
                     <FaArrowLeft className="two-way-icon" />
@@ -1033,7 +1060,7 @@ const TwoWay = () => {
                                     <button
                                         onClick={() => {
                                             // setLectureDetails(item);
-                                            console.log("Lecture Details after clicking", item);
+                                            ////console.log("Lecture Details after clicking", item);
                                         }}
                                     >
                                         set

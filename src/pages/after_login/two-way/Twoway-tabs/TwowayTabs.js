@@ -104,7 +104,7 @@ export default function TwowayTabs({ data }) {
         <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={data} setValue={setValue} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <Report data={data} />
+        <Report lectureDetails={data} />
       </CustomTabPanel>
     </Box>
   );

@@ -13,6 +13,7 @@ import LiveInfo from "../live_info/LiveInfo";
 import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import ReviewModal from "../../../../../../components/Review_Modal/ReviewModal";
+import Report from "../../../../two-way/Twoway-tabs/report/Report";
 
 
 function CustomTabPanel(props) {
@@ -131,7 +132,7 @@ export default function LiveTabs({ lectureDetails }) {
         <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={lectureDetails} setValue={setValue} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        REPORT
+        <Report lectureDetails={lectureDetails} />
       </CustomTabPanel>
     </Box>
   );

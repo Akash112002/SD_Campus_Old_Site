@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./MyCourses.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
@@ -13,9 +13,10 @@ import poster1 from "../../../assets/category/poster1.png";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
 import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
-
+import CloseIcon from '@mui/icons-material/Close';
 import Banner from "../../home/banner/Banner";
 import SideBar from "../../../components/Sidebar/SideBar";
+import ReactPlayer from "react-player";
 
 const MyCourses = ({ from }) => {
   const {
@@ -45,8 +46,28 @@ const MyCourses = ({ from }) => {
 
   const navigate = useNavigate();
 
+  const [showDemoVideo, setShowDemoVideo] = useState(false)
+  const [demoVideo, setDemoVideoLink] = useState('')
+
   return (
     <>
+
+      {showDemoVideo && (
+        <div className="demo-video-modal">
+          <CloseIcon
+            className="demo-video-close-icon"
+            onClick={() => {
+              setShowDemoVideo(false);
+            }}
+          />
+          <ReactPlayer
+            url={demoVideo}
+            controls={false}
+            width="100%"
+            height="50vh"
+          />
+        </div>
+      )}
       {from !== "after-login" && <Navbar />}
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
@@ -146,7 +167,7 @@ const MyCourses = ({ from }) => {
           </div> */}
 
           <div className="youtube_free_courses">
-            <VideoBox yt_title="Free Learning" view="View All" />
+            <VideoBox yt_title="Free Learning" view="View All" setDemoVideoLink={setDemoVideoLink} setShowDemoVideo={setShowDemoVideo} />
           </div>
         </Wrapper>
       </div>

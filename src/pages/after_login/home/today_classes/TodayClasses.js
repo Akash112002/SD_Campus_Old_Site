@@ -5,6 +5,7 @@ import notfoundimg from "../../../../assets/noclassicon.png";
 import toast from "react-hot-toast";
 import { useNavigate } from 'react-router-dom';
 import CryptoJS from "crypto-js";
+import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
 
 let dayjs = require("dayjs");
 var isBetween = require('dayjs/plugin/isBetween')
@@ -89,14 +90,11 @@ const TodayClasses = ({ todayClasses }) => {
 
           <div className="today_classes_container">
             {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
-              <div className="today_class_box" key={index} onClick={() => {
-                handleTodayClass(item)
-
-              }}>
+              <div className="today_class_box" key={index} >
                 <div>
                   <img
                     src={item?.banner}
-                    style={{ width: "150px", height: "100%" }}
+                    style={{ width: "200px", height: "100%" }}
                     alt="img"
                   />
                 </div>
@@ -109,6 +107,12 @@ const TodayClasses = ({ todayClasses }) => {
                     {item?.starting_time} to{" "}
                     {item?.ending_time}
                   </p>
+                </div>
+                <div className="join-today-class">
+                  <button onClick={() => {
+                    handleTodayClass(item)
+
+                  }}> Join <ArrowCircleRightIcon className="join-class-icon" /></button>
                 </div>
               </div>
             )) : <div className="today_class_box" style={{ display: "flex", flexDirection: "column", gap: "5px", background: "#fff" }}>

@@ -82,8 +82,9 @@ export const CoursesDataContext = ({ children }) => {
   const [isSidebarExpanded, setSidebarExpanded] = useState(true)
 
   //selected Category
-  const [selectedCategory, setSelectedCategory] = useState("");
-  const [selectedCategoryId, setSelectedCategoryId] = useState("");
+
+  const [selectedCategory, setSelectedCategory] = useState(localStorage?.getItem('currentCategoryName'));
+  const [selectedCategoryId, setSelectedCategoryId] = useState(localStorage?.getItem('currentCategoryId'));
 
   //payment
   const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -102,7 +103,7 @@ export const CoursesDataContext = ({ children }) => {
   const [todayClasses, setTodayClasses] = useState([])
 
   //Dropdown-category
-  const [dropdownCategory, setDropDownCategory] = useState('')
+  const [dropdownCategory, setDropDownCategory] = useState(localStorage?.getItem('currentCategorySlug'))
 
   //notifications
   const [notifications, setNotifications] = useState()
@@ -201,6 +202,70 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
 
           toast.success('Rating Posted...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //report
+  const postReport = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postReport`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Report Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //updateCurrentCategory
+  const updateCurrentCategory = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/updateCurrentCategory`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Report Sent...')
 
         }
         // setBanner(res?.data);
@@ -1528,6 +1593,9 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
           localStorage.setItem("isLoggedIn", true);
+          localStorage.setItem("currentCategoryName", '');
+          localStorage.setItem("currentCategoryId", '');
+          localStorage.setItem("currentCategorySlug", '');
           localStorage.removeItem("isOtpAccess");
           if (
             (res?.data?.data?.name == "Name") |
@@ -2341,6 +2409,8 @@ export const CoursesDataContext = ({ children }) => {
     setSelectedCategoryId: setSelectedCategoryId,
     selectedCategoryId: selectedCategoryId,
     postRating: postRating,
+    postReport: postReport,
+    updateCurrentCategory: updateCurrentCategory,
 
 
   };

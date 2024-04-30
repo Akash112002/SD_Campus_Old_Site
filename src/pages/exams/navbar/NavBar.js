@@ -72,6 +72,7 @@ const NavBar = () => {
     : "";
   // const userDetails = ''
   const handleLogout = () => {
+    localStorage.clear();
     localStorage.removeItem("userDetails");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
@@ -97,7 +98,7 @@ const NavBar = () => {
           {/* <div className="exams_search">
             <SearchIcon />
           </div> */}
-          
+
 
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
