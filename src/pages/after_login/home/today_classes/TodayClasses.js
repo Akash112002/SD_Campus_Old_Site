@@ -104,8 +104,10 @@ const TodayClasses = ({ todayClasses }) => {
                   <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
                   <p>
                     <IoMdTime className="class_timimg_icon" />
-                    {item?.starting_date?.split(" ")[1]} to{" "}
-                    {item?.ending_date?.split(" ")[1]}
+                    {/* {item?.starting_date?.split(" ")[1]} to{" "}
+                    {item?.ending_date?.split(" ")[1]} */}
+                    {item?.starting_time} to{" "}
+                    {item?.ending_time}
                   </p>
                 </div>
               </div>
