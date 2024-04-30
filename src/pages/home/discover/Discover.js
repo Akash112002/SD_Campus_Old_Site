@@ -1,11 +1,14 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import "./Discover.css";
 import "slick-carousel/slick/slick.css";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
+import { CoursesData } from "../../../context/courses/Courses";
 
-const Explore = ({ category }) => {
+const Explore = ({ category, setSelectedCategory }) => {
   const [showAll, setShowAll] = useState(false);
+  const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
+
 
   const navigate = useNavigate();
 
@@ -35,6 +38,12 @@ const Explore = ({ category }) => {
           <div className="explore_course_container">
             {visibleItems?.map((item, index) => (
               <div className="explore_course_box" key={index} onClick={() => {
+                setSelectedCategory(item?.name);
+                setSelectedCategoryId(item?.id)
+                setDropDownCategory(item?.slug)
+                localStorage.setItem('currentCategoryName', item?.name)
+                localStorage.setItem('currentCategoryId', item?.id)
+                localStorage.setItem('currentCategorySlug', item?.slug)
                 navigate(
                   `/${item?.slug !== "" ? item?.slug : "category"}`,
                   {

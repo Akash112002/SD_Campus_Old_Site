@@ -57,6 +57,7 @@ export default function TwowayTabs({ data }) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  console.log('data', data)
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -100,10 +101,10 @@ export default function TwowayTabs({ data }) {
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         {/* <Rating data={data} */}
-        <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} />
+        <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={data} setValue={setValue} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <Report data={data} />
+        <Report lectureDetails={data} />
       </CustomTabPanel>
     </Box>
   );

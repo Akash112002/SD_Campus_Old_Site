@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Banner.css";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
@@ -6,6 +6,7 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
+import { CoursesData } from "../../../context/courses/Courses";
 const Banner = ({ banner, from }) => {
   const settings = {
     infinite: true,
@@ -19,18 +20,32 @@ const Banner = ({ banner, from }) => {
   };
   const navigate = useNavigate()
 
+
+
+  const { setSelectedCategory, setSelectedCategoryId, selectedCategoryId, setDropDownCategory, getBanner, dropdownCategory } = useContext(CoursesData)
+  useEffect(() => {
+
+    getBanner(selectedCategoryId);
+  }, [dropdownCategory]);
   // console.log('banner', banner)
   return (
     <>
       <div>
         <Slider {...settings}>
           {banner?.map((item, index) => {
+
             return (
               <div className="banner" key={index}>
                 {item && (
                   <p
                     onClick={() => {
                       if (from == 'after-login') {
+                        setSelectedCategory(item?.categoryDetails?.title);
+                        setSelectedCategoryId(item?.categoryDetails?.id)
+                        setDropDownCategory(item?.categoryDetails?.slug)
+                        localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
+                        localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
+                        localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
                         navigate(`/learning/${item.link === "batch"
                           ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                           : item.link === "category"
@@ -40,6 +55,12 @@ const Banner = ({ banner, from }) => {
                               : "#"
                           }`)
                       } else {
+                        setSelectedCategory(item?.categoryDetails?.title);
+                        setSelectedCategoryId(item?.categoryDetails?.id)
+                        setDropDownCategory(item?.categoryDetails?.slug)
+                        localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
+                        localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
+                        localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
                         navigate(`/${item.link === "batch"
                           ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                           : item.link === "category"

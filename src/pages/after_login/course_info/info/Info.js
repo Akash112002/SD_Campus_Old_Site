@@ -10,13 +10,20 @@ import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import TopEducators from "../../../home/topEducators/TopEducators";
-import { Toaster } from "react-hot-toast";
+import toast, { Toaster } from "react-hot-toast";
 import TodayClasses from "../../home/today_classes/TodayClasses";
 import UpcomingClasses from "../../home/upcoming_classes/UpcomingClasses";
 import { UpcomingOutlined } from "@mui/icons-material";
 import { CoursesData } from "../../../../context/courses/Courses";
+import CloseIcon from '@mui/icons-material/Close';
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FaFacebookSquare } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
+import { FaWhatsappSquare } from "react-icons/fa";
 
-const Info = ({ data }) => {
+
+const Info = ({ data, setShowShareModal, showShareModal }) => {
   const [expanded, setExpanded] = useState(false);
   const { todayClasses, getTodayClasses } = useContext(CoursesData)
 
@@ -33,29 +40,83 @@ const Info = ({ data }) => {
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
   }
+
+
+
+
+  const [showShareModalLink, setShowShareModalLink] = useState("");
+
+
+  console.log('data', data)
   return (
     <>
       <Toaster />
+
+      {showShareModal && (
+        <div className="share_modal_info" style={{}}>
+          <CancelIcon
+            className="share_modal_cancel"
+            onClick={() => {
+              setShowShareModal(false);
+            }}
+          />
+          {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+          <div className="share_platforms">
+            {/* <div>
+              {" "}
+              <FaWhatsappSquare className="link_share_icon share_wp" /> Whatsapp
+            </div>
+            <div>
+              {" "}
+              <RiTwitterXFill className="link_share_icon " /> Twitter
+            </div>
+            <div>
+              {" "}
+              <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+              Facebook
+            </div> */}
+            <div style={{ borderBottom: 'none' }}>
+              {" "}
+              Copy Link
+              <ContentCopyIcon
+                className="refer_icon refer_copy_icon"
+                onClick={() => {
+                  setShowShareModal(!showShareModal);
+                  setShowShareModalLink(
+                    `${window.location.host}
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                    }`
+                  );
+                  navigator.clipboard.writeText(`${window.location.host}
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                    }`);
+                  toast.success("Copied");
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
       <div className="info_wrapper">
         <div className={`info_container ${expanded ? "expanded" : ""}`}>
           <div className="info_upper">
             <h2>Course Description</h2>
-            {/* <div className="laptop_btn">
+            <div className="laptop_btn">
               {" "}
-              <button
+              {/* <button
                 style={{ display: "flex", alignItems: "center", gap: "5px" }}
-              >
-                <MdOutlineFileDownload size={18} />
-                <a href={data?.planner?.fileLoc} download="My_File.pdf">
+              > */}
+              {/* <MdOutlineFileDownload size={18} /> */}
+              {/* <a href={data?.planner?.fileLoc} download="My_File.pdf">
                   {" "}
                   Download Course Planner{" "}
-                </a>
-              </button>
+                </a> */}
+              {/* </button> */}
               {!expanded ? <KeyboardArrowDownIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} /> : <KeyboardArrowUpIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} />}
-            </div> */}
+            </div>
           </div>
 
-          <div>
+          {expanded && < div >
             <p
               style={{
                 border: "1px solid #efefef",
@@ -93,7 +154,7 @@ const Info = ({ data }) => {
                 </div>
               </div>
             </div>
-          </div>
+          </div>}
         </div>
 
         <div>
@@ -104,7 +165,7 @@ const Info = ({ data }) => {
         <div>
           <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
         </div>
-      </div>
+      </div >
     </>
   );
 };

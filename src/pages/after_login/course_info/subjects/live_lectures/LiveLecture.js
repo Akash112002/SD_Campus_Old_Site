@@ -23,6 +23,7 @@ import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
 import LiveTabs from "./live_tabs/LiveTabs.js";
+import { FaAngleUp } from "react-icons/fa";
 
 const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
@@ -107,6 +108,9 @@ const LiveLecture = ({ subjectData, from }) => {
       setMsg(e.target.value);
     }
   };
+
+
+  console.log('Lecture details=>', lectureDetails)
   return (
     <>
       {from !== 'after-login' && < Navbar />}
@@ -144,30 +148,37 @@ const LiveLecture = ({ subjectData, from }) => {
                         </p>
                         <p style={{ border: "1px solid #e7e7e7" }}></p>
                         {(lectureDetails?.material?.fileLoc ||
-                          lectureDetails?.dpp?.fileLoc) && (
-                            <div className="live_dpp_pdf">
-                              {lectureDetails?.material?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.material?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                              {lectureDetails?.dpp?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.dpp?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                            </div>
-                          )}
+                          lectureDetails?.dpp?.fileLoc) ? (
+                          <div className="live_dpp_pdf">
+                            {lectureDetails?.material?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.material?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                            {lectureDetails?.dpp?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.dpp?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                          </div>
+                        ) : <div className="live_dpp_pdf">
+
+                          <div className="dpp_notes_download">
+                            No Resources Available
+                          </div>
+
+
+                        </div>}
                       </div>
                     )}
                   </div>
                 </div>
                 <div>
-                  <LiveTabs />
+                  <LiveTabs lectureDetails={lectureDetails} />
                 </div>
               </div>
               <div className="live_right">
@@ -184,7 +195,7 @@ const LiveLecture = ({ subjectData, from }) => {
                       <span>Live Comments</span>
                     </div>
 
-                    <FaAngleDown className="live_icon" />
+                    {isChatVisible ? < FaAngleDown className="live_icon" /> : <FaAngleUp className="live_icon" />}
                   </div>
                 ) : (
                   <div className="live_dpp">
@@ -222,7 +233,7 @@ const LiveLecture = ({ subjectData, from }) => {
 
                 {/* live chat box  */}
 
-                {isChatVisible && lectureDetails?.LiveOrRecorded == "Live" && (
+                {!isChatVisible && lectureDetails?.LiveOrRecorded == "Live" && (
                   <div className="chat-box">
                     <div className="inner_chat">
                       <div

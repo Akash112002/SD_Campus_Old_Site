@@ -90,6 +90,7 @@ const CategoryPage = ({ title, from }) => {
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
+    selectedCategoryId
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -102,7 +103,7 @@ const CategoryPage = ({ title, from }) => {
     }
 
     // getAllTestSeries(slug);
-    getBanner(location?.state?.id);
+    getBanner(selectedCategoryId);
     getallYoutube(location?.state?.id);
   }, [slug]);
   const limit = 8;

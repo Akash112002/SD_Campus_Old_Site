@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./CourseInfo.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
@@ -23,6 +23,9 @@ const CourseInfo = ({ from }) => {
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
   }
+
+  //share modal
+  const [showShareModal, setShowShareModal] = useState(false);
   return (
     <>
       {from !== "after-login" && <Navbar />}
@@ -41,11 +44,13 @@ const CourseInfo = ({ from }) => {
             <div className="tab_header_upper">
               {" "}
               <h1> {myCourseByBatchId?.batchName}</h1>
-              <IoShareSocialOutline className="tab_header_share_icon" />
+              <IoShareSocialOutline className="tab_header_share_icon" onClick={() => {
+                setShowShareModal(!showShareModal)
+              }} />
             </div>
 
             <div className="multiple_tab_container">
-              <MultipleTabs data={myCourseByBatchId} from={from} slug={slug} />
+              <MultipleTabs data={myCourseByBatchId} from={from} slug={slug} showShareModal={showShareModal} setShowShareModal={setShowShareModal} />
             </div>
           </div>
         </div>

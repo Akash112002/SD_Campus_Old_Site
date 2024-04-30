@@ -36,7 +36,7 @@ const Courses = () => {
 
   useEffect(() => {
     getCourses(false, 8);
-    setSelectedCategory("");
+    // setSelectedCategory("");
   }, []);
 
   return (

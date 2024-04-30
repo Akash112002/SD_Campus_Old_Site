@@ -5,9 +5,10 @@ import Wrapper from "../../../components/Wrapper/Wrapper";
 import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
+import { Skeleton, Stack } from "@mui/material";
 
 const PaidCourses = ({ from }) => {
-  const { getPaidCourses, paidCoursesData, getMyCourses, myCourses } =
+  const { getPaidCourses, paidCoursesData, getMyCourses, myCourses, loadingForMyCourse } =
     useContext(CoursesData);
 
   useEffect(() => {
@@ -17,12 +18,13 @@ const PaidCourses = ({ from }) => {
 
   const navigate = useNavigate();
   let paidMycourses = myCourses?.filter((item) => item?.isPaid);
+  let loaderArr = [1, 2, 3, 4]
   return (
     <>
       <div>
         <div className="new_courses_container">
           <Wrapper>
-            {from == "after-login" && (
+            {!loadingForMyCourse ? from == "after-login" && (
               <div className="mycourse_container">
                 {paidMycourses?.length > 0 ? (
                   paidMycourses?.map((item, index) => (
@@ -86,7 +88,47 @@ const PaidCourses = ({ from }) => {
                   <NotFound title={"Course"} />
                 )}
               </div>
-            )}
+            ) : <Stack direction="row" mt={5} sx={{ width: '100%', }}>{loaderArr?.map((item, index) => {
+              return (<Stack direction="row" sx={{ width: '100%', paddingLeft: '20px' }}>
+                <Stack direction="column">
+                  <Skeleton variant="rounded" width={210} height={200} />
+                  <Skeleton
+                    variant="text"
+                    height={30}
+                    width={170}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={20}
+                    width={140}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Skeleton
+                    variant="text"
+                    height={10}
+                    width={110}
+                    sx={{ fontSize: "1rem" }}
+                  />
+                  <Stack direction="row" spacing={1}>
+                    <Skeleton
+                      variant="text"
+                      height={60}
+                      width={100}
+                      sx={{ fontSize: "1rem" }}
+                    />
+                    <Skeleton
+                      variant="text"
+                      height={60}
+                      width={100}
+                      sx={{ fontSize: "1rem" }}
+                    />
+                  </Stack>
+                </Stack>
+              </Stack>)
+            })
+
+            }</Stack>}
             {/* <Course_Exam_Box
               courses={from == 'after-login' ? paidMycourses : myCourses}
               from={from}

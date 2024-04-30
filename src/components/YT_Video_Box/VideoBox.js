@@ -6,11 +6,13 @@ import { NavLink } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import ReactPlayer from "react-player";
 
-const VideoBox = ({ yt_title, view }) => {
+const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
   const { getallYoutube, youtube } = useContext(CoursesData);
   useEffect(() => {
     getallYoutube();
   }, []);
+
+
 
   return (
     <>
@@ -24,9 +26,13 @@ const VideoBox = ({ yt_title, view }) => {
 
         <div className="top_educators_yt_container">
           {youtube?.data?.map((item, index) => (
-            <div className="yt_box"  key={index}>
+            <div className="yt_box" key={index} onClick={() => {
+              // setShowDemoVideo(true)
+              // setDemoVideoLink(item?.video_url)
+            }}>
               {/* <img src={ytposter} alt="ytPoster" /> */}
               <div className="frame_cont_category_page">
+                {/* <img src='../../assets/YT/poster.png' style={{ width: '100%', height: '200px' }} /> */}
                 <ReactPlayer
                   // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                   url={item?.video_url}
