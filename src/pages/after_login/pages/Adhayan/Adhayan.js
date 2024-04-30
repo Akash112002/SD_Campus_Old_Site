@@ -7,16 +7,23 @@ import MyCourses from "../../my_courses/MyCourses"
 import { CoursesData } from "../../../../context/courses/Courses"
 import CourseInfo from "../../course_info/CourseInfo"
 import Home from "../../home/Home"
+import { useNavigate } from "react-router-dom"
 
 
 const Adhayayan = () => {
 
     const { setSidebarExpanded, isSidebarExpanded, getTodayClasses, todayClasses } = useContext(CoursesData)
 
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    const navigate = useNavigate()
     useEffect(() => {
-
-        //Today Classes
-        getTodayClasses()
+        if (isLoggedIn) {
+            //Today Classes
+            getTodayClasses()
+        }
+        else {
+            navigate('/login')
+        }
     }, [])
 
 

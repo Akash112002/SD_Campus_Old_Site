@@ -93,13 +93,13 @@ const TodayClasses = ({ todayClasses }) => {
                 handleTodayClass(item)
 
               }}>
-                {/* <div>
+                <div>
                   <img
                     src={item?.banner}
                     style={{ width: "150px", height: "100%" }}
                     alt="img"
                   />
-                </div> */}
+                </div>
                 <div className="class_descrip">
                   <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
                   <p>

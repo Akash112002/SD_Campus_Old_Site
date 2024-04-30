@@ -48,7 +48,7 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data, from, slug }) {
+export default function MultipleTabs({ data, from, slug, setShowShareModal, showShareModal }) {
   const [value, setValue] = React.useState(0);
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -80,7 +80,7 @@ export default function MultipleTabs({ data, from, slug }) {
 
       <div>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <Info data={data} />
+          <Info data={data} setShowShareModal={setShowShareModal} showShareModal={showShareModal} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Subjects

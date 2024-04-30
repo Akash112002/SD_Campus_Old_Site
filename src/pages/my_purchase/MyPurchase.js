@@ -183,15 +183,18 @@ const MyPurchase = ({ from }) => {
                     <p style={{ border: "1px solid #efefef" }}></p>
 
                     <div className="purchase_box_lower">
-                      <button
+                      {/* <a href={item?.invoice[0]?.fileUrl}> */}
+                      {!item?.isEmi && <a
                         className="purchase_download_btn"
-                        onClick={() => alert("Coming Soon...")}
+                        href={item?.invoice[0]?.fileUrl}
+                      // onClick={() => alert("Coming Soon...")}
                       >
                         {/* <button className="purchase_download_btn"
                         onClick={(e) => handleInvoice(e, item?.invoice, item?.courseOrderId, item)}
                       > */}
                         <GrDownload /> Download Invoice
-                      </button>
+                      </a>}
+                      {/* </a> */}
                       <button
                         className="purchase_batch_btn"
                         onClick={() => {
@@ -261,6 +264,12 @@ const MyPurchase = ({ from }) => {
                                           //   Pay Now
                                           // </button>
                                         }
+                                      </div>
+                                      <div className="emi_payment" style={{ cursor: 'pointer' }} >
+                                        <a href={item?.invoice[index]?.fileUrl}>
+
+                                          <GrDownload />
+                                        </a>
                                       </div>
                                     </div>
                                   ))}

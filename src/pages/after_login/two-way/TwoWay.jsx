@@ -19,10 +19,10 @@ let dayjs = require("dayjs");
 // const socket = io.connect("http://localhost:3003/mediasoup", {
 //     transports: ["websocket"],
 // });
-const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-// const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
-//     transports: ["websocket"],
-// });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+    transports: ["websocket"],
+});
 
 const TwoWay = () => {
 
@@ -531,7 +531,7 @@ const TwoWay = () => {
                     if (device?.loaded) {
                         if (device) {
                             try {
-                                console.log('camoinh in 521')
+
                                 consumerTransport = device.createRecvTransport(params);
                                 setConsumerTranportState(consumerTransport)
                                 // console.log('Consumer transport =. inside function', consumerTransport)
@@ -632,7 +632,7 @@ const TwoWay = () => {
                     },
                 ];
 
-                // console.log('remodte producer id', remoteProducerId)
+                console.log('Params', params)
                 // console.log('consumer producer id', consumer)
                 // create a new div element for the new consumer media
                 videoContainer = document.getElementById("videoContainer");
@@ -731,7 +731,7 @@ const TwoWay = () => {
 
     // server informs the client of a new producer just joined
     socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
-        // console.log("new-producer", producerId, socketId, name, isAdmin);
+        console.log("new-producer", producerId, socketId, name, isAdmin);
         if (isAdmin) {
             setStreamStarted(true);
             signalNewConsumerTransport(producerId);
@@ -888,10 +888,10 @@ const TwoWay = () => {
     const navigate = useNavigate()
     useEffect(() => {
         if (!loadingForTwoWay) {
-            console.log('||- Data Loaded -||')
+
             // document?.getElementById('join-button').click()
         }
-        console.log('||- Data Not Loaded -||')
+
     }, [loadingForTwoWay])
     // console.log('lecture details via api', lectureDetails?._id)
     return (

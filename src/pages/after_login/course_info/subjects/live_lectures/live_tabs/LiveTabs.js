@@ -10,9 +10,16 @@ import { MdOutlineSnippetFolder } from "react-icons/md";
 import { FaRegStar } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
 import LiveInfo from "../live_info/LiveInfo";
+import pdfIcon from "../../../../../../assets/live/pdf.png";
+import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
+import ReviewModal from "../../../../../../components/Review_Modal/ReviewModal";
+
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
+
+
+
 
   return (
     <div
@@ -44,8 +51,9 @@ function a11yProps(index) {
   };
 }
 
-export default function LiveTabs() {
+export default function LiveTabs({ lectureDetails }) {
   const [value, setValue] = React.useState(0);
+  const [modalOpen, setModalOpen] = React.useState(false);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -79,6 +87,7 @@ export default function LiveTabs() {
             icon={<FaRegStar className="tab_icon" />}
             label="Rating"
             {...a11yProps(2)}
+            onClick={() => setModalOpen(true)}
           />
           <Tab
             icon={<IoWarningOutline className="tab_icon" />}
@@ -88,13 +97,38 @@ export default function LiveTabs() {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <LiveInfo />
+        <LiveInfo lectureDetails={lectureDetails} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        RESOURSES
+        {(lectureDetails?.material?.fileLoc ||
+          lectureDetails?.dpp?.fileLoc) ? (
+          <div className="live_dpp_pdf">
+            {lectureDetails?.material?.fileName && (
+              <div className="dpp_notes_download">
+                <img src={pdfIcon} alt="pdficon" />
+                {lectureDetails?.material?.fileName}
+                <img src={downloadIcon} alt="downloadpdf" />
+              </div>
+            )}
+            {lectureDetails?.dpp?.fileName && (
+              <div className="dpp_notes_download">
+                <img src={pdfIcon} alt="pdficon" />
+                {lectureDetails?.dpp?.fileName}
+                <img src={downloadIcon} alt="downloadpdf" />
+              </div>
+            )}
+          </div>
+        ) : <div className="live_dpp_pdf">
+
+          <div className="dpp_notes_download">
+            No Resources Available
+          </div>
+
+
+        </div>}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        RATING
+        <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={lectureDetails} setValue={setValue} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
         REPORT

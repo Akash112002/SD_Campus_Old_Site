@@ -46,7 +46,7 @@ export const CoursesDataContext = ({ children }) => {
   const [lectures, setLectures] = useState();
   const [banner, setBanner] = useState();
   const [loading, setLoading] = useState(false);
-  // const [loadingForMyCourse, setLoadingForMyCourse] = useState(false);
+  const [loadingForMyCourse, setLoadingForMyCourse] = useState(false);
   // const [blog, setBlog] = useState();
   // const [blogData, setBlogData] = useState();
   const [categoryBlogs, setCategoryBlogs] = useState([]);
@@ -167,6 +167,40 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           getRefaralTxn()
           toast.success('Request Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+  //rating
+  const postRating = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postRating`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Rating Posted...')
 
         }
         // setBanner(res?.data);
@@ -1700,9 +1734,10 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   // My Courses
+
   const getMyCourses = async () => {
     setLoading(true);
-    // setLoadingForMyCourse(true);
+    setLoadingForMyCourse(true);
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1722,7 +1757,7 @@ export const CoursesDataContext = ({ children }) => {
 
         setMyCourses(res?.data?.data);
         setLoading(false);
-        // setLoadingForMyCourse(false);
+        setLoadingForMyCourse(false);
       })
       .catch((e) => console.log(e));
   };
@@ -2266,7 +2301,7 @@ export const CoursesDataContext = ({ children }) => {
     blogById: blogById,
     blogFeaturedMedia: blogFeaturedMedia,
     loading: loading,
-    // loadingForMyCourse: loadingForMyCourse,
+    loadingForMyCourse: loadingForMyCourse,
     selectedCategory: selectedCategory,
     allBlogs: allBlogs,
     myCourses: myCourses,
@@ -2305,6 +2340,7 @@ export const CoursesDataContext = ({ children }) => {
     withdrawalRequest: withdrawalRequest,
     setSelectedCategoryId: setSelectedCategoryId,
     selectedCategoryId: selectedCategoryId,
+    postRating: postRating,
 
 
   };
