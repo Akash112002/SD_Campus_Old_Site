@@ -113,3 +113,416 @@
   bottom: -6rem;
   right: 0;
 }
+
+@media (max-width: 375px) {
+
+  /* .sidebar3 {
+    width: 50px !important;
+  } */
+  .not-open-responsive {
+    width: 50px !important;
+  }
+
+  .open-responsive {
+    width: 80px !important;
+  }
+
+  .closed-sidebar {
+    margin-left: 50px !important;
+  }
+
+  .open-sidebar {
+    margin-left: 80px !important;
+  }
+
+  .after_login_lower_container {
+    padding: 0px !important;
+  }
+
+  .frame_cont_category_page {
+    width: 180px !important;
+  }
+
+  .after_login_lower_container {
+    font-size: 0.9rem;
+  }
+
+  .yt_description>h1 {
+    font-size: 0.9rem;
+  }
+
+  .mycourse_description>h2 {
+    font-size: 0.9rem;
+  }
+
+  .sidebar-container>ul>li {
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sidebar-container>ul>li>a {
+    flex-direction: column;
+    align-items: center;
+
+    font-size: 0.5rem;
+    gap: 2px;
+
+  }
+
+  .sidebar-container>ul>li>a>span {
+    text-align: center;
+  }
+
+  .quality_courses {
+    padding: 0 !important;
+  }
+
+  .banner>p>img {
+    height: 100px !important;
+  }
+
+  .course_box_upper>h1 {
+    font-size: 0.7rem !important;
+    text-overflow: ellipsis;
+    /* overflow: hidden; */
+  }
+
+  .share_box_container {
+    width: 20px;
+    height: 20px;
+  }
+
+  .quality_course_box {
+    width: 100% !important;
+  }
+
+  .course_box_description>p {
+    font-size: 0.5rem !important;
+  }
+
+  .course_price {
+    font-size: 0.6rem !important;
+  }
+
+  .course_discount {
+    font-size: 0.6rem !important;
+  }
+
+  .course_price>span {
+    font-size: 0.6rem !important;
+  }
+
+  .quality_course_box>img {
+    height: 100px !important;
+  }
+
+  .explore_now,
+  .courses_btns>.buy_now {
+    width: 100% !important;
+    padding: 8px 10px !important;
+  }
+
+  .offering_courses_wrapper>div>h1 {
+    font-size: 0.9rem !important;
+
+  }
+
+  .after_login_view_more {
+    font-size: 0.6rem;
+  }
+
+  .offering_courses_wrapper>div {
+    margin-bottom: 20px !important;
+  }
+
+  .today_classes>h1 {
+    font-size: 0.9rem !important;
+    text-align: center;
+  }
+
+  .class_descrip {
+    font-size: 0.7rem !important;
+  }
+
+  .refer_gift_container>p {
+    font-size: 0.6rem !important;
+  }
+
+  .refer_gift_container {
+    margin-bottom: 10px !important;
+    height: 30px !important;
+    font-size: 0.9rem !important;
+    width: 11rem !important;
+  }
+
+  .shishak_refer_earn_upper {
+    padding: 1rem !important;
+  }
+
+  .shishak_refer_earn_upper {
+    /* flex-direction: column; */
+  }
+
+  .refer_gift_container>h2 {
+    font-size: 1rem !important;
+  }
+
+  .shishak_upper_left>p {
+    font-size: 0.9rem !important;
+  }
+
+  .shishak_upper_right>img {
+    display: none;
+  }
+
+
+  .home_code_copy,
+  .home_invite {
+    font-size: 15px !important;
+    padding: 5px 8px !important;
+    height: 30px !important;
+    -webkit-border-radius: 10px !important;
+  }
+
+  .home_code_copy>p,
+  .home_invite>p {
+    font-size: 8px !important;
+  }
+
+  .home_share_icon {
+    display: none !important;
+  }
+
+  .shishak_refer_earn_lower {
+
+    gap: 10px !important;
+  }
+
+  .after_login_channel_box {
+    width: 150px !important;
+  }
+
+  .need_help_right_side>img {
+    display: none !important;
+  }
+
+  .after_login_channel_box>h2 {
+    font-size: 0.9rem !important;
+  }
+
+  .social_media {
+    overflow-x: scroll !important;
+  }
+
+  .checkout_container {
+
+    flex-direction: column !important;
+
+  }
+
+  .checkout_left {
+    width: 100% !important;
+  }
+
+  .checkout_left_upper {
+    flex-direction: column !important;
+    gap: 10px;
+    padding: 0.4rem 0.8rem !important;
+  }
+
+  .checkout_left_upper>h1 {
+    font-size: 0.9rem !important;
+  }
+
+  .checkout_payment {
+    width: 100% !important;
+  }
+
+  .checkout_payment_box>h2 {
+    font-size: 0.9rem !important;
+  }
+
+  .checkout_btn {
+    font-size: 0.8rem !important;
+  }
+
+  .checkout_payment_lower,
+  .checkout_coupon_input>p {
+    font-size: 0.8rem !important;
+  }
+
+  .checkout_wrapper2>p {
+    font-size: 0.7rem !important;
+  }
+
+
+  .after_login_course_details_container {
+    width: 100% !important;
+  }
+
+  .after_login_course_details_wrapper {
+    flex-direction: column-reverse !important;
+    padding: 0.3rem 0.6rem !important;
+  }
+
+  .course_details_right_course {
+    position: static !important;
+    width: 100% !important;
+  }
+
+  .course_details_title>h1 {
+    font-size: 0.99rem !important;
+    width: 100% !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .course_details_info>h2 {
+    font-size: 0.89rem !important;
+  }
+
+  .course_details_tabs>P {
+    font-size: 0.79rem !important;
+    padding: 0%;
+  }
+
+  .course_details_tabs {
+    gap: 0 !important;
+  }
+
+  .info_description>div>p {
+    font-size: 0.6rem !important;
+  }
+
+  .course_details_data {
+    flex-direction: column !important;
+  }
+
+  .course_details_demo_videos>h2 {
+    font-size: 0.99rem !important;
+  }
+
+  .study_container {
+    flex-direction: column;
+  }
+
+  .course_details_study>h2 {
+    font-size: 0.99rem !important;
+  }
+
+  #educators-course-details>h2 {
+    position: relative !important;
+    font-size: 0.99rem !important;
+    z-index: 100;
+    margin-bottom: 20px !important;
+  }
+
+  .free_demo_videos_container {
+    width: 200px !important;
+    height: 150px !important;
+
+    gap: 1rem;
+
+    padding: 1rem;
+
+  }
+
+  .freedemo_left {
+
+    gap: 1rem !important;
+  }
+
+  .freedemo_left>img {
+    width: 3rem !important;
+  }
+
+  .freedemo_right {
+    display: none !important;
+  }
+
+  .demo-video-modal {
+    left: 5%;
+    top: 30%;
+    width: 300px !important;
+    height: 40vh !important;
+  }
+
+  .demo-video-modal>div {
+    height: 35vh !important;
+    width: 200px !important;
+  }
+
+
+  .feed_wrapper {
+    padding: 0 !important;
+  }
+
+  .feed_post {
+    width: 200px !important;
+  }
+
+  .feed_container {
+    padding-left: 20px !important;
+    padding-top: 20px !important;
+    place-items: start !important;
+  }
+
+  .feed_icon {
+    font-size: 0.8rem !important;
+  }
+
+  .feed_post_upper>img {
+    width: 2rem !important;
+  }
+
+  .feed_post_upper>div>p {
+    font-size: 0.8rem !important;
+  }
+
+
+  .feed_poster_img>img {
+    width: 100%;
+    height: 100px !important;
+
+  }
+
+  .mid_lower_contents {
+    padding: 0%;
+  }
+
+  .post_view,
+  .post_likes,
+  .post_comments {
+
+    font-size: 0.6rem !important;
+
+  }
+
+
+  .feed_post_upper,
+  .mid_lower_contents,
+  .feed_post_lower {
+    padding: 0.8rem !important;
+  }
+
+  .avatar_container>div {
+    height: 20px !important;
+    width: 20px !important;
+  }
+
+  .user_cmnt_detail {
+    gap: 0px !important;
+  }
+
+  .feed_username {
+    font-size: 0.6rem !important;
+  }
+
+  .feed_cmnt_time {
+
+    font-size: 0.5rem !important;
+  }
+
+  .user_cmnts {
+    font-size: 0.8rem !important;
+  }
+}

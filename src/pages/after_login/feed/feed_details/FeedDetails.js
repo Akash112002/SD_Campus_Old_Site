@@ -126,7 +126,7 @@ const FeedDetails = () => {
         <SideBar />
         {!loader ? (
           <div
-            className="after-login-mid"
+            className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"}
             style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
           >
             <div className="feed_details_wrapper">
@@ -333,7 +333,7 @@ const FeedDetails = () => {
                                                 )}
                                                 {isOpen &&
                                                   commentId ==
-                                                    replyItem?.id && (
+                                                  replyItem?.id && (
                                                     <div className="edit-update">
                                                       <span
                                                         style={{

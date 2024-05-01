@@ -164,10 +164,10 @@ const NavBar = ({ from }) => {
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
         <div className="left_section">
-          <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+          {from !== 'after-login' && <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
             {/* <HiMenu style={{ fontSize: "35px" }} /> */}
             <img src={hamburgerMenu} alt="hamburgermenu" />
-          </div>
+          </div>}
           <div className="logo">
             <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
@@ -289,6 +289,7 @@ const NavBar = ({ from }) => {
               <div
                 aria-describedby={id}
                 onClick={handleClick}
+                className="after-login-name"
                 style={{
                   cursor: "pointer",
                   display: "flex",
@@ -297,12 +298,13 @@ const NavBar = ({ from }) => {
                 }}
               >
                 <AccountCircleIcon
+                  className="after-login-user-icon"
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "600" }}>
+                <p style={{ fontWeight: "600" }} className="name-in-navbar">
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>
@@ -339,9 +341,9 @@ const NavBar = ({ from }) => {
             >
               {isLoggedIn !== null && (
                 <>
-                  {/* <Typography sx={{ p: 2, fontWeight: "500" }}>
+                  <Typography sx={{ p: 2, fontWeight: "500" }} className="name-dropdown">
                     {name ? name.split(" ")[0] : "Me"}
-                  </Typography> */}
+                  </Typography>
                   <Typography
                     sx={{
                       padding: "10px",

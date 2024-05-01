@@ -51,7 +51,7 @@
   font-size: 24px;
 }
 
-.newlogo > img {
+.newlogo>img {
   width: 8rem;
 }
 
@@ -60,7 +60,7 @@
   font-size: 1rem;
 }
 
-.menu_section > ul > li > .noti_icon {
+.menu_section>ul>li>.noti_icon {
   height: 50px;
   width: 50px;
   background: #f4e6fe;
@@ -122,4 +122,36 @@
 
 .notification-dropdown li:hover {
   background-color: #f0f0f0;
+}
+
+
+.name-dropdown {
+  display: none;
+}
+
+@media (max-width: 375px) {
+  .navbar1 {
+    padding: 0.7rem 1.5rem;
+  }
+
+  .name-in-navbar {
+    display: none;
+  }
+
+  .name-dropdown {
+    display: block;
+  }
+
+  .after-login-name {
+    flex-direction: column !important;
+    font-size: 12px;
+  }
+
+  .after-login-user-icon {
+    font-size: 25px !important;
+  }
+
+  .noti_icon {
+    font-size: 25px !important;
+  }
 }

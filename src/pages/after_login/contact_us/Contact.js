@@ -16,7 +16,7 @@ const Contact = () => {
       <div>
         {" "}
         <SideBar />
-        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
+        <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
           <div className="contactus_wrapper">
             <h1>Feel free to message us at</h1>
 

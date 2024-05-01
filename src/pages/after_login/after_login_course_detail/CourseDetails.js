@@ -87,7 +87,6 @@ const CourseDetails = ({ from, list }) => {
 
 
 
-
   return (
     <>
       <Toaster />
@@ -458,7 +457,7 @@ const CourseDetails = ({ from, list }) => {
         <div className="course_details_right_course">
           <div className="quality_course_box">
             <div className="course_box_upper">
-              <h1>{course?.data?.batchName}</h1>
+              <h1 style={{ textOverflow: 'ellipsis' }}>{course?.data?.batchName}</h1>
 
               <div className="share_box_container" onClick={() => {
                 setShowShareModal(!showShareModal);

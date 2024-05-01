@@ -42,7 +42,7 @@ const Feeds = () => {
       <div>
         {" "}
         <SideBar />
-        <div className="after-login-mid" style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
+        <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
           {!loader ? <div className="feed_wrapper">
             <div className="feed_container">
               {allFeed?.length > 0 && allFeed?.map((item, index) => (

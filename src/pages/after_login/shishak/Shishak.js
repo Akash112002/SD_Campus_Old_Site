@@ -56,7 +56,7 @@ const Shishak = () => {
         {" "}
         <SideBar />
         <div
-          className="after-login-mid"
+          className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"}
           style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
         >
           {" "}

@@ -7,6 +7,7 @@ import Box from "@mui/material/Box";
 import PaidCourses from "./After_login_courses/PaidCourses";
 import AllCourses from "./After_login_courses/AllCourses";
 import FreeCourses from "./After_login_courses/FreeCourses";
+import '../../pages/after_login/my_courses/MyCourses.css'
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -57,10 +58,11 @@ export default function AfterLoginTabs({ from }) {
           aria-label="basic tabs example"
           textColor="secondary"
           indicatorColor="secondary"
+        // sx={{ width: '100px' }}
         >
           {/* <Tab label="All" {...a11yProps(0)} /> */}
-          <Tab label="Paid Courses" {...a11yProps(0)} />
-          <Tab label="Free Courses" {...a11yProps(1)} />
+          <Tab label="Paid Courses" {...a11yProps(0)} className="after-login-mycourses-tab" />
+          <Tab label="Free Courses" {...a11yProps(1)} className="after-login-mycourses-tab" />
         </Tabs>
       </Box>
       {/* <CustomTabPanel value={value} index={0}>

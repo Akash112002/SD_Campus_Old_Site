@@ -103,7 +103,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                         gap: "10px",
                       }}
                     >
-                      <MdOutlineTrackChanges /> Targeted Batch for CDS
+                      <MdOutlineTrackChanges /> Targeted Batch for {item?.category?.title}
                     </p>
                     <p>
                       <span

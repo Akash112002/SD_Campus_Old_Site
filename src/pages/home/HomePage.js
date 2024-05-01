@@ -32,6 +32,7 @@ import FreeLearning from "./free_learning/FreeLearning";
 // import { CoursesData } from "../../context/courses/Courses";
 import UseModal from "./cta/BatchCTA";
 import USP from "./campus_USP/USP";
+import CounsellingCTA from "./cta/CounsellingCTA";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -181,6 +182,12 @@ const HomePage = () => {
           <UseModal></UseModal>
         </div>
       </section> */}
+
+      <section className="course_cta">
+        <div>
+          <CounsellingCTA></CounsellingCTA>
+        </div>
+      </section>
 
       <section className="why_sd_section">
         <Wrapper>
