@@ -86,7 +86,7 @@ const
                   onClick={() => {
                     handleCategoryChange(item?.slug);
                     setClicked(item?.id);
-                    setSelectedCategory("");
+                    // setSelectedCategory("");
                   }}
                 >
                   {item.name}

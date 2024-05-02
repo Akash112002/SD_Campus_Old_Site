@@ -57,6 +57,32 @@ import MyPurchase from "./pages/my_purchase/MyPurchase";
 import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterDetail";
 import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
+import AfterLogin from "./pages/after_login/AfterLogin";
+import Course_Details from "./pages/after_login/course_details/Course_Details";
+import FeedDetails from "./pages/after_login/feed/feed_details/FeedDetails";
+// import Adhyayan from "./pages/after_login/pages/Adhyayan/Adhyayan";
+import CourseInfoAfterLogin from "./pages/after_login/pages/CourseInfoAfterLogin/CourseInfoAfterLogin";
+import SubjectDetailsAfterLogin from "./pages/after_login/pages/SubjectDetails/SubjectDetailsAfterLogin";
+import MyCoursesAfterLogin from "./pages/after_login/pages/MyCoursesAfterLogin/MyCoursesAfterLogin";
+import Adhayayan from "./pages/after_login/pages/Adhayan/Adhayan";
+import CourseDetailsAfterLogin from "./pages/after_login/pages/CourseDetailsAfterLogin/CourseDetailsAfterLogin";
+import Shishak from "./pages/after_login/shishak/Shishak";
+import Wallet from "./pages/after_login/Wallet/Wallet";
+import AboutUs from "./pages/after_login/aboutUs/AboutUs";
+import Refer from "./pages/home/refer/Refer";
+import ReferEarn from "./pages/after_login/Refer_Earn/ReferEarn";
+import Feeds from "./pages/after_login/feed/Feeds";
+import CategoryAfterLogin from "./pages/after_login/pages/CategoryAfterLogin/CategoryAfterLogin";
+import Contact from "./pages/after_login/contact_us/Contact";
+import toast from "react-hot-toast";
+import { jwtDecode } from "jwt-decode";
+import ViewMore from "./pages/after_login/home/category_view_more/ViewMore";
+import LiveLectureAfterLogin from "./pages/after_login/pages/LiveLectureAfterLogin/LiveLectureAfterLogin";
+import CheckoutPage from "./pages/after_login/checkout/CheckoutPage";
+import MyProfileAfterLogin from "./pages/after_login/pages/MyProfileAfterLogin/MyProfileAfterLogin";
+import MyPurchaseAfterLogin from "./pages/after_login/pages/MyPurchaseAfterLogin/MyPurchaseAfterLogin";
+import TwoWay from "./pages/after_login/two-way/TwoWay";
+// import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -74,7 +100,6 @@ const App = () => {
     TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
   }, []);
 
-  // console.log(process.env);
 
   const redirectionMap = {
     "/blogs": "/exams",
@@ -99,8 +124,22 @@ const App = () => {
       setRedirectUrl(redirectPath);
     }
   }, []);
+  if (localStorage.getItem("token")) {
+    let token = localStorage.getItem("token");
+    let decodedToken = jwtDecode(token ? token : "");
+    // console.log("Decoded Token", decodedToken);
+    let currentDate = new Date();
 
-  console.log('Inner Width', window.innerWidth)
+    // JWT exp is in seconds
+    if (decodedToken.exp * 1000 < currentDate.getTime()) {
+      // console.log("Token expired.");
+      toast.success("Session Expired..");
+      localStorage.clear();
+    } else {
+      // console.log("Valid token");
+      // result = true;
+    }
+  }
 
   return (
     <>
@@ -138,8 +177,9 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
+
           <Route path="/quiz-description" element={<QuizDescription />} />
-          <Route path="/quiz-page" element={<QuizPage />} />
+          <Route path="/quiz-page/:quizId" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />
           <Route
@@ -157,6 +197,68 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
+
+          {/* AFTER LOGIN ROUTES */}
+          <Route exact path="/learning" element={<AfterLogin />} />
+          <Route path="/learning/home/:index" element={<Adhayayan />} />
+          <Route
+            path="/learning/home/:slug/view-more/:index"
+            element={<ViewMore />}
+          />
+          <Route path="/learning/shikshak/:index" element={<Shishak />} />
+          <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route path="/learning/wallet/:index" element={<Wallet />} />
+          <Route path="/learning/about-us/:index" element={<AboutUs />} />
+          <Route path="/learning/contact-us/:index" element={<Contact />} />
+          <Route path="/learning/feed/:index" element={<Feeds />} />
+          <Route
+            path="/learning/privacy-policy/:index"
+            element={<Privacy_Policy />}
+          />
+          <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
+          <Route
+            path="/learning/:categorySlug/:batchSlug"
+            element={<CourseDetailsAfterLogin />}
+          />
+          <Route
+            path="/learning/subject-details"
+            element={<SubjectDetailsAfterLogin />}
+          />
+          {/* <Route path="/learning/subject-details" element={<SubjectDetails />} /> */}
+          <Route
+            path="/learning/my-courses/:index"
+            element={<MyCoursesAfterLogin />}
+          />
+          <Route
+            path="/learning/my-courses/c/:slug"
+            element={<CourseInfoAfterLogin />}
+          />
+          {/* <Route path="/course-details" element={<Course_Details />} /> */}
+          <Route
+            exact
+            path="/learning/feed-details/:postId"
+            element={<FeedDetails />}
+          />
+          <Route
+            path="/learning/live-lecture/:batchSlug/:hashId/:index"
+            element={<LiveLectureAfterLogin />}
+          />
+
+          <Route path="/course_details" element={<CourseDetails />} />
+          <Route
+            path="/learning/my-profile"
+            element={<MyProfileAfterLogin />}
+          />
+          <Route
+            path="/learning/my-purchase"
+            element={<MyPurchaseAfterLogin />}
+          />
+          <Route
+            path="/learning/:categorySlug/:batchSlug/checkout"
+            element={<CheckoutPage />}
+          />
+          <Route path="/live-class/:lectureId/:batchSlug" element={<TwoWay />} />
+          {/* <Route path="/two-way" element={<TwoWay />} /> */}
         </Routes>
 
         <Whatsapp />

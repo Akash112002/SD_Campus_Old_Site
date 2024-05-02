@@ -13,44 +13,47 @@ import { HiChevronRight } from "react-icons/hi2";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
-import Modal from '@mui/material/Modal';
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import Modal from "@mui/material/Modal";
 import { Box } from "@mui/material";
 import UpdateUserProfile from "./UpdateUserProfile/UpdateUserProfile";
 
 const style = {
-  position: 'absolute',
-  display: 'flex',
-  justifyContent: 'center',
-  alignItems: 'center',
-  flexDirection: 'column',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
+  position: "absolute",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  flexDirection: "column",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
   width: 500,
-  height: '60vh',
-  bgcolor: 'white',
+  height: "60vh",
+  bgcolor: "white",
   // border: '3px solid lightgray',
   boxShadow: 24,
-  borderRadius: '20px',
+  borderRadius: "20px",
   p: 4,
 };
-const MyProfile = () => {
-  const { myProfile, myProfileData } = useContext(CoursesData)
-  const [open, setOpen] = useState(false)
-  const handleOpen = () => { setOpen(true) }
-  const handleClose = () => { setOpen(false) }
-  const navigate = useNavigate()
+const MyProfile = ({ from }) => {
+  const { myProfile, myProfileData } = useContext(CoursesData);
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => {
+    setOpen(true);
+  };
+  const handleClose = () => {
+    setOpen(false);
+  };
+  const navigate = useNavigate();
 
-  const isLoggedIn = localStorage.getItem('isLoggedIn')
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
 
   useEffect(() => {
     if (isLoggedIn) {
-      myProfile()
-    }
-    else {
-      navigate('/login')
+      myProfile();
+    } else {
+      navigate("/login");
     }
   }, []);
 
@@ -61,16 +64,15 @@ const MyProfile = () => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     // window.location.reload();
-    toast.success('Logged Out')
+    toast.success("Logged Out");
     setTimeout(() => {
-      navigate('/')
-    }, 1500)
-
+      navigate("/");
+    }, 1500);
   };
 
   return (
     <>
-      <Navbar />
+      {from !== "after-login" && <Navbar />}
       <Toaster />
       <Modal
         open={open}
@@ -82,15 +84,28 @@ const MyProfile = () => {
           {/* <Typography sx={{ textAlign: 'center', fontSize: '20px', fontWeight: '500' }}>
             Update Your Name
           </Typography> */}
-          <UpdateUserProfile userData={myProfileData} handleClose={handleClose} />
-
-
+          <UpdateUserProfile
+            userData={myProfileData}
+            handleClose={handleClose}
+          />
         </Box>
-      </Modal >
+      </Modal>
       <div className="my_profile_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500", marginTop: "1rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>{">"} <span className="primary_color">My Profile</span>
+            <span
+              style={{ cursor: "pointer" }}
+              onClick={() => {
+                if (from == "after-login") {
+                  navigate("/learning");
+                } else {
+                  navigate("/");
+                }
+              }}
+            >
+              Home
+            </span>{" "}
+            {">"} <span className="primary_color">My Profile</span>
           </p>
           <div className="my_profile_container">
             <div className="profile_upper">
@@ -134,7 +149,16 @@ const MyProfile = () => {
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
-              <div className="lower_profile_box" onClick={() => navigate('/my-courses')}>
+              <div
+                className="lower_profile_box"
+                onClick={() => {
+                  if (from == "after-login") {
+                    navigate("/learning/my-courses/1");
+                  } else {
+                    navigate("/my-courses");
+                  }
+                }}
+              >
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "1rem" }}
                 >
@@ -151,7 +175,16 @@ const MyProfile = () => {
                   <HiChevronRight className="profile_icon" />
                 </div>
               </div>
-              <div className="lower_profile_box" onClick={() => navigate('/my-purchase')}>
+              <div
+                className="lower_profile_box"
+                onClick={() => {
+                  if (from == "after-login") {
+                    navigate("/learning/my-purchase");
+                  } else {
+                    navigate("/my-purchase");
+                  }
+                }}
+              >
                 <div
                   style={{ display: "flex", alignItems: "center", gap: "1rem" }}
                 >
@@ -186,7 +219,7 @@ const MyProfile = () => {
         </Wrapper>
       </div>
 
-      <Footer />
+      {from !== "after-login" && <Footer />}
     </>
   );
 };

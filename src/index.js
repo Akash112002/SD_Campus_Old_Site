@@ -44,25 +44,25 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 </HeadProvider>
 const headTags = [];
 root.render(
-  <React.StrictMode>
-    <BrowserRouter>
-      <CoursesDataContext>
+  // <React.StrictMode>
+  <BrowserRouter>
+    <CoursesDataContext>
 
-        <ScrollToTop />
-        <CacheBuster
-          currentVersion={packageInfo.version}
-          isEnabled={true} //If false, the library is disabled.
-          isVerboseMode={true} //If true, the library writes verbose logs to console.
-          metaFileDirectory={'.'} //If public assets are hosted somewhere other than root on your server.
-        >
-          <HelmetProvider>
-            <HeadProvider headTags={headTags}>
-              <App />
-            </HeadProvider>
-          </HelmetProvider>
-        </CacheBuster>
+      <ScrollToTop />
+      <CacheBuster
+        currentVersion={packageInfo.version}
+        isEnabled={true} //If false, the library is disabled.
+        isVerboseMode={true} //If true, the library writes verbose logs to console.
+        metaFileDirectory={'.'} //If public assets are hosted somewhere other than root on your server.
+      >
+        <HelmetProvider>
+          <HeadProvider headTags={headTags}>
+            <App />
+          </HeadProvider>
+        </HelmetProvider>
+      </CacheBuster>
 
-      </CoursesDataContext>
-    </BrowserRouter>
-  </React.StrictMode>
+    </CoursesDataContext>
+  </BrowserRouter>
+  // </React.StrictMode>
 );

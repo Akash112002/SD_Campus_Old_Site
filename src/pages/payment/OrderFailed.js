@@ -9,7 +9,7 @@ const OrderFailed = () => {
     const navigate = useNavigate()
     useEffect(() => {
         // getTxn()
-        setTimeout(() => { navigate('/') }, 2000)
+        setTimeout(() => { navigate('/learning') }, 2000)
     }, [])
     // console.log(txn)
     return (

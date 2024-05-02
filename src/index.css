@@ -5,6 +5,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: "Gilroy", sans-serif;
+  font-family: "Gilroy", sans-serif;
 }
 
 :root {
@@ -29,5 +30,11 @@ a {
 }
 
 ::-webkit-scrollbar {
+  width: 0;
   display: none;
+}
+
+li{
+  list-style: none ;
+
 }

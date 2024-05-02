@@ -826,7 +826,6 @@ async function generateSitemap(batch, category, exams) {
         for (var i = 0; i < examsCateBlogUrls.length; i++) {
             examsCatPostMap.push({ categorySlug: examsCateBlogUrls[i].cat, slug: examsCateBlogUrls[i].slug, lastmod: lastModifiedDate, changefreq: changeFrequency, priority: priorityValue });
         }
-        // console.log(courseCatMap)
         const paramsConfig = {
             "/:slug": courseCatMap,
             "/:categorySlug/:batchSlug": courseMap,

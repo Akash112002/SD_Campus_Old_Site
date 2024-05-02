@@ -74,7 +74,7 @@ const CustomNextArrow = (props) => {
   );
 };
 
-const CategoryPage = ({ title }) => {
+const CategoryPage = ({ title, from }) => {
   const { slug } = useParams();
   const {
     getAllTestSeries,
@@ -90,6 +90,7 @@ const CategoryPage = ({ title }) => {
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
+    selectedCategoryId
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -102,7 +103,7 @@ const CategoryPage = ({ title }) => {
     }
 
     // getAllTestSeries(slug);
-    getBanner(location?.state?.id);
+    getBanner(selectedCategoryId);
     getallYoutube(location?.state?.id);
   }, [slug]);
   const limit = 8;
@@ -231,7 +232,7 @@ const CategoryPage = ({ title }) => {
         />
       </HeadProvider>
 
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <Toaster />
       {loading ? (
         <div
@@ -420,7 +421,7 @@ const CategoryPage = ({ title }) => {
                       : paidCoursesData
                 }
                 slug={slug}
-                from="course"
+                from={from == 'after-login' ? 'after-login' : "course"}
               />
             </Wrapper>
           </div>

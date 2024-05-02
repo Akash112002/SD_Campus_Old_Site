@@ -3,6 +3,7 @@ import "./CoursesDescription.css";
 import { BsArrowRight } from "react-icons/bs";
 import { CoursesData } from "../../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
+import Counselling from "../components/counselling/Counselling";
 
 const CoursesDescription = ({ course }) => {
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
@@ -84,7 +85,8 @@ const CoursesDescription = ({ course }) => {
             </div>
           </div>
           <div className="course_description_right">
-            <div className="free_counselling">
+            <Counselling course={course} />
+            {/* <div className="free_counselling">
               <div className="free_counselling_box">
                 <div className="free_counselling_up">
                   <h2>Get Free Counselling</h2>
@@ -125,7 +127,7 @@ const CoursesDescription = ({ course }) => {
                       ))}
                     </select>
                   )}
-                  <div className="custom-arrow "></div>
+                 
                   <input
                     placeholder="Tell Us what you Need..."
                     name="msg"
@@ -134,12 +136,12 @@ const CoursesDescription = ({ course }) => {
                     onChange={handleChange}
                   />
                 </div>
-                {/* <button className="try_free_classes" onClick={sendCTA}>Try Free Classes <BsArrowRight /></button> */}
+
                 <p className="try_free_classes" onClick={sendCTA}>
                   Book free Demo <BsArrowRight />
                 </p>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

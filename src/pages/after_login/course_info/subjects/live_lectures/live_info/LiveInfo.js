@@ -1,25 +1,28 @@
 import React from "react";
 import "./LiveInfo.css"
 
-const LiveInfo = () => {
+const LiveInfo = ({ lectureDetails }) => {
   return (
     <>
       <div className="live_info_wrapper">
-        {/* <div className="live_info_upper">
+        <div className="live_info_upper">
           {" "}
-          <h1>SSC Foundation Mastery Live Course</h1>
+          <h1>{lectureDetails?.lectureTitle}</h1>
           <p>
-            <span>By :</span> Sachin Sir
+            <span>By :</span> {lectureDetails?.teacher?.name}
           </p>
-        </div> */}
+        </div>
 
-        {/* <div className="live_info_lower">
-          <p>Start Date : 27 Nov 2023</p>
-          <p>Duration : 3 Months</p>
+        <div className="live_info_lower">
+          <p>Start Date : {lectureDetails?.starting_date}</p>
+          <p>Duration : {lectureDetails?.duration} Months</p>
           <p>Batch Details:</p>
 
           <ol>
-            <li>
+            <div
+              dangerouslySetInnerHTML={{ __html: lectureDetails?.description }}
+            />
+            {/* <li>
               The Batch is Completely based on the syllabus of Chandigarh JBT
               PRT 2023.
             </li>
@@ -57,9 +60,9 @@ const LiveInfo = () => {
             <li>The syllabus will be completed by 15 Feb 202$</li>
             <li>Weekly Doubt Session will be held on SD Campus Application</li>
             <li>Regular test will held in the SD Campus App</li>
-            <li>Daily Practice Problem will be provided</li>
+            <li>Daily Practice Problem will be provided</li> */}
           </ol>
-        </div> */}
+        </div>
       </div>
     </>
   );

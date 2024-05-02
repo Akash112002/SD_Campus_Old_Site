@@ -4,7 +4,7 @@ import LectureVideos from "../../../../../../components/LectureVideos/LectureVid
 import { CoursesData } from "../../../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 
-const Lectures = ({ subjectData }) => {
+const Lectures = ({ subjectData, from }) => {
   const { lecturesOfBatch, getLecturesOfSubject } = useContext(CoursesData);
   useEffect(() => {
     getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);
@@ -17,6 +17,7 @@ const Lectures = ({ subjectData }) => {
     <>
       <div className="lower_videos">
         <LectureVideos
+          from={from}
           lecturesOfBatch={lecturesOfBatch}
           batchSlug={subjectData?.batchSlug}
         />

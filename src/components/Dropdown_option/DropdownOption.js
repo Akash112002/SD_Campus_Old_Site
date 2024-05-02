@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { NavLink, useNavigate } from "react-router-dom";
+import { CoursesData } from "../../context/courses/Courses";
 
 const DropdownOption = ({
   selectedCategory,
   setSelectedCategory,
-  category,
+  category, from
 }) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -14,6 +15,11 @@ const DropdownOption = ({
     setIsOpen(!isOpen);
   };
 
+  const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
+  useEffect(() => {
+    // setDropDownCategory('')
+    // setSelectedCategory('')
+  }, [])
   const navigate = useNavigate();
   return (
     <>
@@ -33,10 +39,26 @@ const DropdownOption = ({
                   style={{ cursor: "pointer" }}
                   onClick={() => {
                     setSelectedCategory(item?.name);
-                    navigate(
-                      `/${item?.slug !== "" ? item?.slug : "category"}`,
-                      { state: { id: item?.id, name: item?.name } }
-                    );
+                    setSelectedCategoryId(item?.id)
+                    setDropDownCategory(item?.slug)
+                    toggleDropdown()
+                    localStorage.setItem('currentCategoryName', item?.name)
+                    localStorage.setItem('currentCategoryId', item?.id)
+                    localStorage.setItem('currentCategorySlug', item?.slug)
+                    if (from == 'after-login') {
+                      setSelectedCategoryId(item?.id)
+                      setDropDownCategory(item?.slug)
+                      // navigate(
+                      //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                      //   { state: { id: item?.id, name: item?.name } }
+                      // );
+                    }
+                    else {
+                      navigate(
+                        `/${item?.slug !== "" ? item?.slug : "category"}`,
+                        { state: { id: item?.id, name: item?.name } }
+                      );
+                    }
                   }}
                 >
                   {item?.name}
@@ -45,7 +67,7 @@ const DropdownOption = ({
             })}
           </div>
         )}
-      </div>
+      </div >
     </>
   );
 };

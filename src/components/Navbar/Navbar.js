@@ -39,7 +39,8 @@ const Navbar = ({ from }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       if (scrollTop > 400) {
-        if (from == "courseDetails") {
+        if (from == "courseDetails"
+        ) {
           setIsScrolled(true);
         } else {
           setIsScrolled(false);
@@ -85,7 +86,6 @@ const Navbar = ({ from }) => {
 
   const handleSearch = (e) => {
     const { value } = e.target;
-    console.log("Value", value)
     setSearchText(value);
     if (searchResult !== "") {
       getSearch(value);
@@ -94,7 +94,6 @@ const Navbar = ({ from }) => {
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      // console.log('key pressed')
       if (searchResult == "") {
         toast("Enter Something");
       } else {
@@ -106,7 +105,6 @@ const Navbar = ({ from }) => {
   };
 
   const token = localStorage.getItem("token");
-  // console.log('token', token)
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 
@@ -145,7 +143,6 @@ const Navbar = ({ from }) => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -154,11 +151,13 @@ const Navbar = ({ from }) => {
   const handleLogout = () => {
     localStorage.clear();
     localStorage.removeItem("userDetails");
+    localStorage.removeItem("currentCategoryName");
+    localStorage.removeItem("currentCategoryId");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
+
 
   return (
     <>
@@ -324,7 +323,7 @@ const Navbar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-profile")}
+                    onClick={() => navigate("/learning/my-profile")}
                   >
                     My Profile
                   </Typography>
@@ -334,7 +333,7 @@ const Navbar = ({ from }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-courses")}
+                    onClick={() => navigate("/learning/my-courses/1")}
                   >
                     My Courses
                   </Typography>

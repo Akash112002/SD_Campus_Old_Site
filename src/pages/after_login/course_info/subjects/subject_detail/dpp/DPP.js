@@ -35,7 +35,6 @@ const DPP = ({ subjectData }) => {
   }, []);
 
   const handleDownload = (url) => {
-    // console.log(url);
     const fileUrl = url;
     const link = document.createElement("a");
     link.href = fileUrl;
@@ -49,7 +48,6 @@ const DPP = ({ subjectData }) => {
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
   }
-  console.log("dppsss", dppsOfBatch);
   const [selectedPdf, setSelectedPdf] = useState(-1);
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 

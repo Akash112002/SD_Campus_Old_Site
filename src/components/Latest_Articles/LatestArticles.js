@@ -39,12 +39,10 @@ const LatestArticles = () => {
   // ];
 
   const { getLatestBlogs, latestBlogs } = useContext(CoursesData);
-  // console.log(latestBlogs?.blogs);
   // useEffect(() => {
   //   getLatestBlogs();
   // }, [])
 
-  // console.log(latestBlogs)
   return (
     <>
       <div className="article_compo" data-aos="fade-left">

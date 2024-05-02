@@ -1,0 +1,17 @@
+.aboutus_wrapper {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 95%;
+  margin: 0 auto;
+}
+
+.aboutus_wrapper > h1 {
+  font-size: 1.7rem;
+}
+
+.aboutus_wrapper > p {
+  color: var(--textGray);
+  font-size: 1.1rem;
+}
