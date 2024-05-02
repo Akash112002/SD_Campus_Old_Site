@@ -5,10 +5,11 @@
 }
 
 .info_container {
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1);
   padding: 1.5rem;
   overflow: hidden;
   transition: max-height 0.3s ease;
+  border-radius: 10px;
 }
 
 .accordion:not(.expanded) .accordion-content {
@@ -147,4 +148,20 @@ ol>li {
     margin-top: 1rem;
     margin-left: 2rem;
   }
+}
+
+.share_modal_info {
+  position: absolute;
+  height: 60px;
+  width: 220px;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  right: 8%;
+  top: 20%;
+  background-color: white;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
 }

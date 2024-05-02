@@ -45,7 +45,6 @@ const YoutubePlayer = ({ videoId }) => {
 
   const onPlayerStateChange = (event) => {
     if (event.data === window.YT.PlayerState.ENDED) {
-      console.log("Video has ended");
     }
   };
 

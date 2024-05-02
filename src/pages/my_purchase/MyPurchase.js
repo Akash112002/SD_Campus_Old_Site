@@ -11,7 +11,7 @@ import { Category, Instagram } from "@mui/icons-material";
 import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 
-const MyPurchase = () => {
+const MyPurchase = ({ from }) => {
   const { myPurchaseData, myPurchase, reInitiatePayment, emiInitiatePayment } = useContext(CoursesData);
 
   const emi_data = [
@@ -124,17 +124,28 @@ const MyPurchase = () => {
   // console.log("TT", myPurchaseData)
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <div className="mypurchase_wrapper">
         <Wrapper>
           <p style={{ fontWeight: "500" }}>
-            <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
+            <span style={{ cursor: "pointer" }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning') }
+              else {
+                navigate('/')
+              }
+            }}>
               Home
             </span>{" "}
             {">"}{" "}
             <span
               style={{ cursor: "pointer" }}
-              onClick={() => navigate("/my-profile")}
+              onClick={() => {
+                if (from == 'after-login') { navigate('/learning/my-profile') }
+                else {
+                  // navigate('/my-profile')
+                  navigate('/learning/my-profile')
+                }
+              }}
             >
               My Profile
             </span>{" "}
@@ -172,21 +183,32 @@ const MyPurchase = () => {
                     <p style={{ border: "1px solid #efefef" }}></p>
 
                     <div className="purchase_box_lower">
-                      <button
+                      {/* <a href={item?.invoice[0]?.fileUrl}> */}
+                      {!item?.isEmi && <a
                         className="purchase_download_btn"
-                        onClick={() => alert("Coming Soon...")}
+                        href={item?.invoice[0]?.fileUrl}
+                      // onClick={() => alert("Coming Soon...")}
                       >
                         {/* <button className="purchase_download_btn"
                         onClick={(e) => handleInvoice(e, item?.invoice, item?.courseOrderId, item)}
                       > */}
                         <GrDownload /> Download Invoice
-                      </button>
+                      </a>}
+                      {/* </a> */}
                       <button
                         className="purchase_batch_btn"
-                        onClick={() =>
-                          navigate(
-                            `/my-courses/${item?.batchDetails?.batchSlug}`
-                          )
+                        onClick={() => {
+                          if (from == 'after-login') {
+                            navigate(
+                              `/learning/my-courses/c/${item?.batchDetails?.batchSlug}`
+                            )
+                          }
+                          else {
+                            navigate(
+                              `/learning/my-courses/${item?.batchDetails?.batchSlug}`
+                            )
+                          }
+                        }
                         }
                       >
                         Let's Study
@@ -242,6 +264,12 @@ const MyPurchase = () => {
                                           //   Pay Now
                                           // </button>
                                         }
+                                      </div>
+                                      <div className="emi_payment" style={{ cursor: 'pointer' }} >
+                                        <a href={item?.invoice[index]?.fileUrl}>
+
+                                          <GrDownload />
+                                        </a>
                                       </div>
                                     </div>
                                   ))}
@@ -346,7 +374,7 @@ const MyPurchase = () => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

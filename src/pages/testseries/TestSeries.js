@@ -31,7 +31,7 @@ const TestSeries = () => {
 
   useEffect(() => {
     getAllTestSeries();
-    setSelectedCategory("");
+    // setSelectedCategory("");
   }, []);
 
   // console.log(testSeries)

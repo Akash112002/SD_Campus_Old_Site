@@ -23,8 +23,9 @@ import CustomVideoPlayer from "./CustomVideoPlayer.js";
 import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
 import LiveTabs from "./live_tabs/LiveTabs.js";
+import { FaAngleUp } from "react-icons/fa";
 
-const LiveLecture = ({ subjectData }) => {
+const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
@@ -37,7 +38,6 @@ const LiveLecture = ({ subjectData }) => {
     secretKey
   );
   const Id = bytes.toString(CryptoJS.enc.Utf8);
-  // console.log(hashId, batchSlug);
   const {
     lectureDetails,
     getLectureById,
@@ -67,23 +67,19 @@ const LiveLecture = ({ subjectData }) => {
     // const roomId = batchSlug;
     const roomId = Id;
     socket.emit("create", roomId);
-    // console.log('idr')
   };
   useEffect(() => {
     joinRoom();
-    // console.log('Hello')s
+
   }, []);
   const [newMessageScroll, setNewMessageScroll] = useState(0);
   const [count, setCount] = useState(0);
 
   const sendMessage = async (msgg) => {
-    // console.log('MESSAGE', msgg)
     if (msg !== "") {
       setCount(count + 1);
       // const roomId = batchSlug;
       const roomId = Id;
-      // console.log('line26', msgg)
-      // console.log('Sending msg to backend', msgg)
       await socket.emit("send-message", msgg, name, roomId, "ICON");
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
@@ -91,7 +87,6 @@ const LiveLecture = ({ subjectData }) => {
   };
 
   const arrivalMessage = (message, name, userIconUrl) => {
-    // console.log('COMING', message, name)
     setMessageList((prev) => [
       ...prev,
       { message: message, name: name, icon: userIconUrl },
@@ -100,29 +95,25 @@ const LiveLecture = ({ subjectData }) => {
 
   const recieveMessage = () => {
     socket.on("receive-message", (message, name, userIconUrl) => {
-      // console.log('line32', message)
       arrivalMessage(message, name, userIconUrl);
       setNameOfUser(name);
       setIconIfUser(userIconUrl);
-      // console.log(message)
     });
   };
   useEffect(() => {
     recieveMessage();
   }, [socket]);
-  // console.log(socket)
   const handleChange = (e) => {
-    // console.log(e.target.value)
     if (e.target.value !== "") {
       setMsg(e.target.value);
     }
   };
 
-  console.log("Message", lectureDetails)
 
+  console.log('Lecture details=>', lectureDetails)
   return (
     <>
-      <Navbar />
+      {from !== 'after-login' && < Navbar />}
       <div className="livelecture_wrapper">
         <Wrapper>
           <div className="livelecture_container">
@@ -157,30 +148,37 @@ const LiveLecture = ({ subjectData }) => {
                         </p>
                         <p style={{ border: "1px solid #e7e7e7" }}></p>
                         {(lectureDetails?.material?.fileLoc ||
-                          lectureDetails?.dpp?.fileLoc) && (
-                            <div className="live_dpp_pdf">
-                              {lectureDetails?.material?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.material?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                              {lectureDetails?.dpp?.fileName && (
-                                <div className="dpp_notes_download">
-                                  <img src={pdficon} alt="pdficon" />
-                                  {lectureDetails?.dpp?.fileName}
-                                  <img src={downloadpdf} alt="downloadpdf" />
-                                </div>
-                              )}
-                            </div>
-                          )}
+                          lectureDetails?.dpp?.fileLoc) ? (
+                          <div className="live_dpp_pdf">
+                            {lectureDetails?.material?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.material?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                            {lectureDetails?.dpp?.fileName && (
+                              <div className="dpp_notes_download">
+                                <img src={pdficon} alt="pdficon" />
+                                {lectureDetails?.dpp?.fileName}
+                                <img src={downloadpdf} alt="downloadpdf" />
+                              </div>
+                            )}
+                          </div>
+                        ) : <div className="live_dpp_pdf">
+
+                          <div className="dpp_notes_download">
+                            No Resources Available
+                          </div>
+
+
+                        </div>}
                       </div>
                     )}
                   </div>
                 </div>
                 <div>
-                  <LiveTabs />
+                  <LiveTabs lectureDetails={lectureDetails} />
                 </div>
               </div>
               <div className="live_right">
@@ -197,7 +195,7 @@ const LiveLecture = ({ subjectData }) => {
                       <span>Live Comments</span>
                     </div>
 
-                    <FaAngleDown className="live_icon" />
+                    {isChatVisible ? < FaAngleDown className="live_icon" /> : <FaAngleUp className="live_icon" />}
                   </div>
                 ) : (
                   <div className="live_dpp">
@@ -235,7 +233,7 @@ const LiveLecture = ({ subjectData }) => {
 
                 {/* live chat box  */}
 
-                {isChatVisible && lectureDetails?.LiveOrRecorded == "Live" && (
+                {!isChatVisible && lectureDetails?.LiveOrRecorded == "Live" && (
                   <div className="chat-box">
                     <div className="inner_chat">
                       <div
@@ -248,8 +246,6 @@ const LiveLecture = ({ subjectData }) => {
                         }}
                       >
                         {messagelist?.map((item, index) => {
-                          // console.log(item)
-                          // console.log
                           if (index % 2 == 0) {
                             return (
                               <Stack
@@ -337,7 +333,7 @@ const LiveLecture = ({ subjectData }) => {
           </div>
         </Wrapper>
       </div>
-      <Footer />
+      {from !== 'after-login' && <Footer />}
     </>
   );
 };

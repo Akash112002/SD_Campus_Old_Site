@@ -1,7 +1,8 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./MyCourses.css";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
+import AfterLoginTabs from "../../../pages/after_login/LoginTabs";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import coursePic from "../../../assets/exams.png";
 import { IoCalendarOutline } from "react-icons/io5";
@@ -12,85 +13,147 @@ import poster1 from "../../../assets/category/poster1.png";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
 import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
-
+import CloseIcon from '@mui/icons-material/Close';
 import Banner from "../../home/banner/Banner";
+import SideBar from "../../../components/Sidebar/SideBar";
+import ReactPlayer from "react-player";
 
-const MyCourses = () => {
-  const { getCourses, courses, getBanner,
-    banner, myCourses, getMyCourses, recommendedCourses, getRecommendedCourses } = useContext(CoursesData);
-  const isLoggedIn = localStorage.getItem('isLoggedIn')
+const MyCourses = ({ from }) => {
+  const {
+    getCourses,
+    courses,
+    getBanner,
+    banner,
+    myCourses,
+    getMyCourses,
+    recommendedCourses,
+    getRecommendedCourses,
+  } = useContext(CoursesData);
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
 
   useEffect(() => {
     if (isLoggedIn) {
       // getCourses();
-      getMyCourses()
+
+      getMyCourses();
       getBanner();
-      getRecommendedCourses()
-    }
-    else {
-      navigate('/login')
+      getRecommendedCourses();
+    } else {
+      navigate("/login");
     }
   }, []);
-  // console.log(myCourses)
 
-  const navigate = useNavigate()
+
+  const navigate = useNavigate();
+
+  const [showDemoVideo, setShowDemoVideo] = useState(false)
+  const [demoVideo, setDemoVideoLink] = useState('')
 
   return (
     <>
-      <Navbar />
+
+      {showDemoVideo && (
+        <div className="demo-video-modal">
+          <CloseIcon
+            className="demo-video-close-icon"
+            onClick={() => {
+              setShowDemoVideo(false);
+            }}
+          />
+          <ReactPlayer
+            url={demoVideo}
+            controls={false}
+            width="100%"
+            height="50vh"
+          />
+        </div>
+      )}
+      {from !== "after-login" && <Navbar />}
       <div className="mycourses_wrapper">
         {/* <img src={poster1} alt="poster1" /> */}
-        {/* <section className="hero_section"> */}
-        <Banner banner={banner?.data} />
-        {/* </section> */}
+        {from !== "after-login" && (
+          <section className="hero_section">
+            {from == "after-login" && <SideBar />}
+            <Banner banner={banner?.data} />
+          </section>
+        )}
         <Wrapper>
-          <p style={{ fontWeight: "500", marginTop: "1.5rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span>    {">"} <span className="primary_color">My Courses</span>
-          </p>
           <div className="mycourses">
-            {/* <h1>My Courses</h1> */}
-            <div className="mycourse_container">
-              {myCourses?.length > 0 ? myCourses?.map((item, index) => (
-                <div className="mycourses_box">
-                  <img src={item?.banner} alt="cover" />
-                  <div className="mycourse_description">
-                    <h2>{item?.batchName}</h2>
-                    <p>
-                      <span
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "5px",
-                          marginTop: "10px",
+            <div
+              className="after_login_lower_container"
+              style={{ padding: "10px" }}
+            >
+              {" "}
+              {from == "after-login" && <AfterLoginTabs from={from} />}
+            </div>
+            {from !== "after-login" && (
+              <div className="mycourse_container">
+                {myCourses?.length > 0 ? (
+                  myCourses?.map((item, index) => (
+                    <div className="mycourses_box" key={index}>
+                      <img src={item?.banner} alt="cover" />
+                      <div className="mycourse_description">
+                        <h2>
+                          {item.batchName?.slice(0, 10)}
+                          {item.batchName?.length > 10 ? ".." : ""}
+                        </h2>
+
+                        <p>
+                          <span
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "5px",
+                              marginTop: "10px",
+                            }}
+                          >
+                            <IoCalendarOutline />
+
+                            <span>
+                              Start on{" "}
+                              <span
+                                style={{ fontWeight: "600", color: "#000" }}
+                              ></span>{" "}
+                              | End on{" "}
+                              <span
+                                style={{ fontWeight: "600", color: "#000" }}
+                              >
+                                {item?.endingDate}
+                              </span>
+                            </span>
+                          </span>{" "}
+                        </p>
+                      </div>
+                      <div
+                        onClick={() => {
+                          if (from == "after-login") {
+                            navigate(`/learning/my-courses/c/${item?.slug}`, {
+                              state: {
+                                id: item?.batchId,
+                                slug: item?.slug,
+                              },
+                            });
+                          } else {
+                            navigate(`/my-courses/c/${item?.slug}`, {
+                              state: {
+                                id: item?.batchId,
+                                slug: item?.slug,
+                              },
+                            });
+                          }
                         }}
                       >
-                        <IoCalendarOutline />
-
-                        <span>
-                          Start on{" "}
-                          <span style={{ fontWeight: "600", color: "#000" }}>
-                            {/* {item?.startingDate} */}
-                          </span>{" "}
-                          | End on{" "}
-                          <span style={{ fontWeight: "600", color: "#000" }}>
-                            {item?.endingDate}
-                          </span>
-                        </span>
-                      </span>{" "}
-                    </p>
-                  </div>
-                  <div onClick={() => navigate(`/my-courses/${item?.slug}`, {
-                    state: {
-                      id: item?.batchId,
-                      slug: item?.slug
-                    }
-                  })}>
-                    <button>Let's Study</button>
-                  </div>
-                </div>
-              )) : <NotFound title={"Course"} />}
-            </div>
+                        <button>Let's Study</button>
+                      </div>
+                    </div>
+                  ))
+                ) : (
+                  <NotFound title={"Course"} />
+                )}
+              </div>
+            )}
           </div>
+
           {/* <div className="recommended_courses">
             <div className="category_upper" style={{ marginBottom: "1rem" }}>
               {" "}
@@ -104,11 +167,10 @@ const MyCourses = () => {
           </div> */}
 
           <div className="youtube_free_courses">
-            <VideoBox yt_title="Free Learning" view="View All" />
+            <VideoBox yt_title="Free Learning" view="View All" setDemoVideoLink={setDemoVideoLink} setShowDemoVideo={setShowDemoVideo} />
           </div>
         </Wrapper>
       </div>
-      <Footer />
     </>
   );
 };

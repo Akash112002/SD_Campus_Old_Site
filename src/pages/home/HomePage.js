@@ -31,6 +31,8 @@ import Channel from "./channels/Channel";
 import FreeLearning from "./free_learning/FreeLearning";
 // import { CoursesData } from "../../context/courses/Courses";
 import UseModal from "./cta/BatchCTA";
+import USP from "./campus_USP/USP";
+import CounsellingCTA from "./cta/CounsellingCTA";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -46,7 +48,7 @@ const HomePage = () => {
     selectedCategory,
     setSelectedCategory,
     getSiteMap,
-    getCTABanners
+    getCTABanners,
   } = useContext(CoursesData);
 
   const details = JSON.parse(localStorage.getItem("details"));
@@ -68,10 +70,10 @@ const HomePage = () => {
     }, 6000);
   }, []);
   useEffect(() => {
-    setSelectedCategory("All");
+    // setSelectedCategory("All");
     getAllCategory();
     getBanner();
-    getCTABanners('home' , '')
+    getCTABanners("home", "");
   }, []);
 
   // console.log(selectedCategory)
@@ -175,15 +177,33 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      <section className="course_cta">
+      {/* <section className="course_cta">
         <div>
           <UseModal></UseModal>
+        </div>
+      </section> */}
+
+      <section className="course_cta">
+        <div>
+          <CounsellingCTA></CounsellingCTA>
         </div>
       </section>
 
       <section className="why_sd_section">
         <Wrapper>
           <WhySD />
+        </Wrapper>
+      </section>
+
+      <section className="USP_section">
+        <Wrapper>
+          <USP />
+        </Wrapper>
+      </section>
+
+      <section className="results_section">
+        <Wrapper>
+          <Result />
         </Wrapper>
       </section>
 
@@ -204,12 +224,6 @@ const HomePage = () => {
           <Centers />
         </Wrapper>
       </section> */}
-
-      <section className="results_section">
-        <Wrapper>
-          <Result />
-        </Wrapper>
-      </section>
 
       <section className="our_students_parents_love">
         <Wrapper>

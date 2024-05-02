@@ -1,15 +1,13 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
-// import login_bg from '../../../assets/login/otp_bg.png';
 import login_bg from "../../../assets/login/login_pic.png";
 import otp_img from "../../../assets/login/otp_img.png";
 import "./OTP.css";
-import { Button, Typography } from "@mui/material";
-
+import { Button, CircularProgress, Typography } from "@mui/material";
+import { AiOutlineEdit } from "react-icons/ai";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { set } from "js-cookie";
-// import { StoreData } from '../../../context/Store';
-import { Toaster } from "react-hot-toast";
+
+import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../context/courses/Courses";
 
 let correctOTP = 123456;
@@ -18,73 +16,86 @@ const OTP = () => {
   const ref = searchParams.get("ref");
 
   const [otp, setOtp] = useState(new Array(6).fill(""));
-  const [otpError, setOtpError] = useState(null);
-  const otpBoxReference = useRef([]);
+  const [counter, setCounter] = React.useState(5);
 
-  function handleChange(value, index) {
-    let newArr = [...otp];
-    newArr[index] = value;
-    setOtp(newArr);
-    //console.log(value)
-    if (value && index < 6 - 1) {
-      otpBoxReference.current[index + 1].focus();
-    }
+  // Third Attempts
+  React.useEffect(() => {
+    const timer =
+      counter > 0 && setInterval(() => setCounter(counter - 1), 1000);
+    return () => clearInterval(timer);
+  }, [counter]);
+
+
+  // const [otpError, setOtpError] = useState(null);
+  // const otpBoxReference = useRef([]);
+
+  function handleChange(e) {
+
+    setOtp(e.target.value);
+
   }
 
-  function handleBackspaceAndEnter(e, index) {
-    if (e.key === "Backspace" && !e.target.value && index > 0) {
-      otpBoxReference.current[index - 1].focus();
+  function handleBackspaceAndEnter(e) {
+
+    if (e.key === "Enter") {
+      console.log()
+      if (otp.toString().length == 6) { handleVerify() }
+      else {
+        toast.error('Enter 6 digit otp')
+      }
+
     }
-    if (e.key === "Enter" && e.target.value && index < 6 - 1) {
-      otpBoxReference.current[index + 1].focus();
-    }
+
   }
 
   useEffect(() => {
-    if (location?.state?.from !== "signup") {
-      navigate("/");
+    if (location?.state?.from !== "login") {
+      navigate("/404");
     }
-    if (otp.join("") !== "" && otp.join("") !== correctOTP) {
-      setOtpError("❌ Wrong OTP Please Check Again");
-    } else {
-      setOtpError(null);
-    }
-  }, [otp]);
 
-  // console.log(otp.join(""))
+  }, []);
 
-  const { verifyOtp, resendOtp } = useContext(CoursesData);
+
+
+
+  // console.log('seconds', seconds)
+
+  const { verifyOtp, resendOtp, loading } = useContext(CoursesData);
 
   const location = useLocation();
-  // console.log('LOCATION', location)
-  // const [otp, setOtp] = useState({
-  //     hundredthousands: 0,
-  //     tenthousands: 0,
-  //     thousands: 0,
-  //     hundreds: 0,
-  //     tens: 0,
-  //     ones: 0
-  // })
-  // console.log(location)
+
   const handleVerify = () => {
-    let digit =
-      100000 * otp?.hundredthousands +
-      10000 * otp?.tenthousands +
-      1000 * otp.thousands +
-      100 * otp?.hundreds +
-      10 * otp?.tens +
-      1 * otp?.ones;
-    // console.log(digit)
-    verifyOtp(otp.join(""), ref);
+
+    if (otp.toString().length == 6) { verifyOtp(otp, ref); }
+    else {
+      toast.error('Enter 6 digit otp')
+    }
+
   };
   const handleResend = () => {
-    resendOtp(location?.state?.phone);
+    resendOtp(location?.state?.phone, ref);
+    setCounter(30)
   };
 
   const navigate = useNavigate();
   return (
     <div className="otp_wrapper">
       <div className="otp_container">
+        {loading && (
+          <div
+            style={{
+              position: "absolute",
+              width: "100%",
+              background: "rgba(236,236,236,0.5)",
+              height: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <CircularProgress />
+          </div>
+        )}
         <Toaster />
         <div className="otp_left">
           <img src={login_bg} />
@@ -110,7 +121,10 @@ const OTP = () => {
             Enter OTP
           </Typography>
           <div className="otp_right_input_container">
-            {otp.map((digit, index) => (
+            <input type='number' className="otp_input_box" placeholder="Enter OTP..." onChange={(e) => handleChange(e)}
+              onKeyUp={(e) => handleBackspaceAndEnter(e)} />
+            {/*  */}
+            {/* {otp.map((digit, index) => (
               <input
                 key={index}
                 value={digit}
@@ -122,7 +136,7 @@ const OTP = () => {
                 }
                 className="otp_input"
               />
-            ))}
+            ))} */}
 
             {/* <OutlinedInput className='otp_input' placeholder="" onChange={(e) => setOtp(prev => ({ ...prev, hundredthousands: e.target.value }))} />
                     <OutlinedInput className='otp_input' placeholder="" onChange={(e) => setOtp(prev => ({ ...prev, tenthousands: e.target.value }))} />
@@ -133,18 +147,23 @@ const OTP = () => {
           </div>
           <div className="otp_right_register">
             <p>
-              {location?.state?.otp}{" "}
+              <span2 style={{ fontWeight: "500", fontSize: '12px' }}>
+                {" "}
+                {location?.state?.otp}{" "}
+              </span2>
               <span
-                style={{ cursor: "pointer" }}
+                style={{ cursor: "pointer", fontSize: '12px' }}
                 onClick={() => {
                   navigate(`/login?ref=${ref}`);
                 }}
               >
-                Change
+                Edit
+                <AiOutlineEdit />
               </span>
             </p>
           </div>
           <div className="otp_right_button_cont">
+
             <Button className="otp_right_button" onClick={handleVerify}>
               Verify
             </Button>
@@ -153,12 +172,18 @@ const OTP = () => {
             <p>
               Did not recieve the code?{" "}
               <span
-                style={{ cursor: "pointer" }}
-                onClick={() => handleResend()}
+                style={{ cursor: "pointer", color: counter !== 0 ? 'gray' : '' }}
+                onClick={() => {
+                  if (counter == 0) { handleResend() } else {
+                    toast.error(`Wait ${counter} sec for resend otp`)
+                  }
+                }
+                }
               >
                 {" "}
-                Try again
+                Resend OTP {counter !== 0 ? `(${counter}) ` : ''}
               </span>
+
             </p>
           </div>
         </div>

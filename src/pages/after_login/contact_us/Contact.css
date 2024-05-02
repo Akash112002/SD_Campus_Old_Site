@@ -1,0 +1,50 @@
+.contactus_wrapper {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  height: 91vh;
+  background: #f5e6fe;
+}
+
+.contactus_wrapper > h1 {
+  font-size: 1.8rem;
+  font-weight: 500;
+}
+
+.contact_box {
+  border: 1px solid #dfdfdf;
+  margin-top: 2rem;
+  padding: 1rem;
+  border-radius: 20px;
+  -webkit-border-radius: 10px;
+  -moz-border-radius: 10px;
+  -ms-border-radius: 10px;
+  -o-border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  width: 400px;
+  background: #fff;
+}
+
+.contact_box > h3 {
+  margin-bottom: 0px;
+  font-weight: 600;
+}
+
+.contact_mail_icon {
+  font-size: 3.8rem;
+  color: var(--secondaryColor);
+}
+
+.contact_box > img {
+  width: 4.5rem;
+  cursor: pointer;
+}
+
+.contact_box > p {
+  font-size: 1.1rem;
+}

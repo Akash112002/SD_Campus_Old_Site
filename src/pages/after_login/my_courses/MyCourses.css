@@ -1,9 +1,10 @@
 .mycourses_wrapper {
-  margin-bottom: 4rem;
+  background: #f2ecff;
 }
 
 .mycourses {
-  margin-top: 1.5rem;
+  /* margin-top: 1.5rem; */
+  padding: 1rem;
 }
 
 .mycourses_wrapper>img {
@@ -13,6 +14,10 @@
 .mycourses>h1 {
   font-size: 1.5rem;
   font-weight: 600;
+}
+
+.youtube_free_courses {
+  padding: 2rem;
 }
 
 .mycourse_container {
@@ -26,13 +31,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   width: 100%;
 }
 
 .mycourses_box {
-  width: 300px;
+  width: 280px;
   border: 2px solid #eee;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -44,10 +49,12 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  background: #fff;
   /* height:300px; */
 }
 
 .mycourses_box>img {
+  max-height: 150px;
   width: 100%;
   object-fit: cover;
   padding: 5px;
@@ -56,6 +63,7 @@
 
 .mycourse_description>h2 {
   font-size: 1.1rem;
+  overflow-x: hidden;
 }
 
 .mycourses_box>div>button {
@@ -88,4 +96,9 @@
   margin-top: 5px;
 }
 
-@media (max-width: 768px) {}
+@media (max-width: 375px) {
+  .after-login-mycourses-tab {
+    font-size: 10px !important;
+    width: 50px !important;
+  }
+}

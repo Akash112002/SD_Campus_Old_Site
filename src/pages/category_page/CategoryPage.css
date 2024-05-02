@@ -1,9 +1,9 @@
-.category_banner>img {
+.category_banner > img {
   width: 100%;
   margin-bottom: 1rem;
 }
 
-.category_upper_part>.contentWrapper {
+.category_upper_part > .contentWrapper {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -12,7 +12,7 @@
   position: relative;
 }
 
-.category_upper_part>p {
+.category_upper_part > p {
   font-weight: 500;
 }
 
@@ -43,12 +43,12 @@
   margin-top: 2rem;
 } */
 
-.category_upper>h2 {
+.category_upper > h2 {
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
-.category_upper>div>p {
+.category_upper > div > p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;
@@ -81,14 +81,14 @@
   align-items: center;
 }
 
-.top_educators_yt_upper>a>p {
+.top_educators_yt_upper > a > p {
   font-weight: 600;
   color: var(--secondaryColor);
   cursor: pointer;
   margin-top: 12px;
 }
 
-.top_educators_yt_upper>h1 {
+.top_educators_yt_upper > h1 {
   font-weight: 600;
   font-size: 1.7rem;
   margin-top: 1rem;
@@ -100,6 +100,7 @@
   flex-wrap: wrap;
   gap: 2rem;
   margin-bottom: 2rem;
+  padding: 2rem;
 }
 
 .yt_box {
@@ -112,10 +113,11 @@
   -o-border-radius: 10px;
   cursor: pointer;
   position: relative;
-  width: 280px;
+  width: 300px;
+  background: #fff;
 }
 
-.yt_box>img {
+.yt_box > img {
   width: 100px;
   height: 100px;
   /* align-items: center; */
@@ -127,13 +129,13 @@
   gap: 10px;
 }
 
-.yt_description>h1 {
+.yt_description > h1 {
   font-size: 1.1rem;
   font-weight: 600;
   margin-top: 10px;
 }
 
-.yt_description>p {
+.yt_description > p {
   font-weight: 600;
 }
 
@@ -175,12 +177,12 @@
   align-items: center;
 }
 
-.bottom_header_upper>h1 {
+.bottom_header_upper > h1 {
   font-size: 1.8rem;
   width: 75%;
 }
 
-.bottom_header_upper>button {
+.bottom_header_upper > button {
   padding: 10px 50px;
   font-size: 0.8rem;
   font-weight: 500;
@@ -204,11 +206,11 @@
 }
 
 @media (max-width: 768px) {
-  .category_upper>h2 {
+  .category_upper > h2 {
     font-size: 1.2rem;
   }
 
-  .top_educators_yt_upper>h1 {
+  .top_educators_yt_upper > h1 {
     font-size: 1.3rem;
   }
 
@@ -222,14 +224,14 @@
     justify-content: center;
   }
 
-  .bottom_header_upper>h1 {
+  .bottom_header_upper > h1 {
     font-size: 1.8rem;
     width: 50%;
   }
 }
 
 @media (max-width: 500px) {
-  .top_educators_yt_upper>h1 {
+  .top_educators_yt_upper > h1 {
     font-size: 1.2rem;
   }
 
@@ -245,7 +247,7 @@
     margin-top: 2rem;
   }
 
-  .bottom_header_upper>h1 {
+  .bottom_header_upper > h1 {
     font-size: 1.4rem;
     width: 100%;
     text-align: center;
