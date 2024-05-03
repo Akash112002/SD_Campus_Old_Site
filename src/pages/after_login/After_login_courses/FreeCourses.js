@@ -37,6 +37,7 @@ const FreeCourses = ({ from }) => {
                           {item.batchName?.slice(0, 30)}
                           {item.batchName?.length > 30 ? ".." : ""}
                         </h2>
+                        <p>Targeted Batch for  {item?.categoryDetails?.title}</p>
                         <p>
                           <span
                             style={{
@@ -52,7 +53,7 @@ const FreeCourses = ({ from }) => {
                               Start on{" "}
                               <span
                                 style={{ fontWeight: "600", color: "#000" }}
-                              ></span>{" "}
+                              >{item?.startingDate}</span>{" "}
                               | End on{" "}
                               <span
                                 style={{ fontWeight: "600", color: "#000" }}

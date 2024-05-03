@@ -13,7 +13,7 @@ const Privacy_Policy = () => {
           <div className="privacy_policy_wrapper">
             <div className="privacy_policy_header">
               <h1>Privacy Policy</h1>
-              <p>Last updated: April 16, 2024</p>
+              <p>Last updated: May 2, 2024</p>
               <p>
                 This Privacy Policy describes Our policies and procedures on the
                 collection, use and disclosure of Your information when You use
@@ -106,17 +106,17 @@ const Privacy_Policy = () => {
                 </p>
                 <p>
                   <ul>
-                    <li>Name</li>
-                    <li>Telephone Number</li>
-                    <li>Email Address</li>
-                    <li>Service Address</li>
-                    <li>Other information about the service address which You give Us</li>
-                    <li>Information about your device</li>
-                    <li>Your IP address</li>
-                    <li>Network information</li>
-                    <li>User uploaded photo</li>
-                    <li>Demographic information such as postcode, preferences and interests</li>
-                    <li>Any other personal information which you give us in connection while booking a service or is relevant to customer surveys and/or offers.</li>
+                    <li>1. Name</li>
+                    <li>2. Telephone Number</li>
+                    <li>3. Email Address</li>
+                    <li>4. Service Address</li>
+                    <li>5. Other information about the service address which You give Us</li>
+                    <li>6. Information about your device</li>
+                    <li>7. Your IP address</li>
+                    <li>8. Network information</li>
+                    <li>9. User uploaded photo</li>
+                    <li>10. Demographic information such as postcode, preferences and interests</li>
+                    <li>11. Any other personal information which you give us in connection while booking a service or is relevant to customer surveys and/or offers.</li>
                   </ul>
                 </p>
 
@@ -397,14 +397,12 @@ const Privacy_Policy = () => {
                 <h2>Children's Privacy </h2>
                 <p>
                   {" "}
-                  Our Service does not address anyone under the age of 13. We do
-                  not knowingly collect personally identifiable information from
-                  anyone under the age of 13. If You are a parent or guardian
-                  and You are aware that Your child has provided Us with
-                  Personal Data, please contact Us. If We become aware that We
-                  have collected Personal Data from anyone under the age of 13
-                  without verification of parental consent, We take steps to
-                  remove that information from Our servers.
+                  To register on the website/app, you must meet the Age Requirements specified hereinbelow. If you are a ‘Minor’ or ‘Child’, i.e., an individual who does not meet the Age Requirements, then you may not register on the website/app, and only your parent can register on your behalf, agree to all website/app Terms and
+                  Another part of our priority is adding protection for children while using the internet. We encourage parents and guardians to observe, participate in, and/or monitor and guide their online activity.
+                  app does not knowingly collect any Personal Identifiable Information from children under the age of 13. If you think that your child provided this kind of information on our website/app, we strongly encourage you to contact us immediately and we will do our best efforts to promptly remove such information from our records.
+                  If you are a parent / legal guardian and you are aware that your child has provided us with personal information without your consent, please contact us at info@sdempire.co.in
+
+                  If your Child faces bullying, abuse or harassment while availing our Services, please contact us at info@sdempire.co.in
                 </p>
                 <p>
                   If We need to rely on consent as a legal basis for processing
