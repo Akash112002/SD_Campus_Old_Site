@@ -189,8 +189,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                               }
                               else {
                                 navigate(
-                                  `${from == "after-login" ? "/learning" : ""} /${item?.category?.slug || "category"
-                                  } /${item?.batchSlug || "batch-name"}`,
+                                  `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`,
                                   { state: { id: item?.id, payModal: true } }
                                 );
                               }
@@ -347,8 +346,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
-                            }/${item?.batchSlug || "batch-name"}`,
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
                         } else {
@@ -505,8 +503,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
-                            }/${item?.slug || "batch-name"}`,
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
                         } else {
