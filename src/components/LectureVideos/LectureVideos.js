@@ -56,8 +56,8 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
 
         // window.location.href = `/live-class/${item?._id}/${batchSlug}`
-        if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
-        else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
+        if (from == 'after-login') { window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`) }
+        else { window.open(`/live-lecture/${batchSlug}/${hasKeyText}`) }
       }
     }
     // currentDate = currentDate.getDate()

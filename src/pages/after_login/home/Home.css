@@ -34,7 +34,9 @@
 }
 
 .today_class_box {
-  width: 240px;
+  /* max-width: 240px; */
+  /* min-width: 180px; */
+  /* width: 240px; */
   display: flex;
   align-items: center;
   gap: 10px;
@@ -48,6 +50,9 @@
   /* cursor: pointer; */
 }
 
+.today_class_box>div>img {
+  max-width: 150px;
+}
 
 
 

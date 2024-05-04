@@ -47,7 +47,6 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
 
-  console.log('data', data)
   return (
     <>
       <Toaster />

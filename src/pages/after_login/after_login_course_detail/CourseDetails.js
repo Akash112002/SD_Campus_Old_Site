@@ -264,13 +264,14 @@ const CourseDetails = ({ from, list }) => {
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Lectures</p>
-                  <p>80</p>
+                  <p>{lectures?.batchLectures?.length}</p>
                 </p>
               </div>
               <div className="course_download">
                 <div className="info_icon_container">
                   {" "}
-                  <MdOutlineDownloadForOffline className="course_info_icon" />
+                  <a href={course?.data?.planner?.fileLoc == '' ? null : course?.data?.planner?.fileLoc}>   <MdOutlineDownloadForOffline className="course_info_icon" />
+                  </a>
                 </div>
 
                 <p className="course_para">

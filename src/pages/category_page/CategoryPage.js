@@ -90,7 +90,8 @@ const CategoryPage = ({ title, from }) => {
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
-    selectedCategoryId
+    selectedCategoryId,
+    getFAQs, faq
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -98,6 +99,7 @@ const CategoryPage = ({ title, from }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
+    getFAQs({ type: 'category', id: selectedCategoryId })
     if (slug) {
       getCourses(slug, 8, "CategoryPage");
     }
@@ -145,7 +147,7 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  // console.log("efdgrvf", courses)
+  console.log("efdgrvf", faq)
   return (
     <>
       <Modal
@@ -508,7 +510,7 @@ const CategoryPage = ({ title, from }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq />
+              <Faq data={faq?.data} staticData={false} />
             </Wrapper>
           </div>
         </div>

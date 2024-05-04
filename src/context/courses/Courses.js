@@ -109,6 +109,37 @@ export const CoursesDataContext = ({ children }) => {
   const [notifications, setNotifications] = useState()
 
 
+  //getFAQs
+  const [faq, setFaq] = useState()
+  //getFAQs
+  const getFAQs = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getFAQs?type=${data?.type}&id=${data?.id}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setFaq(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   //wallet
   const [walletDetails, setWalletDetails] = useState()
   //wallet
@@ -2411,6 +2442,8 @@ export const CoursesDataContext = ({ children }) => {
     postRating: postRating,
     postReport: postReport,
     updateCurrentCategory: updateCurrentCategory,
+    getFAQs: getFAQs,
+    faq: faq,
 
 
   };

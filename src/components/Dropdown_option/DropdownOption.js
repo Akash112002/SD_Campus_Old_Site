@@ -3,6 +3,7 @@ import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
+import { selectClasses } from "@mui/material";
 
 const DropdownOption = ({
   selectedCategory,
@@ -20,12 +21,13 @@ const DropdownOption = ({
     // setDropDownCategory('')
     // setSelectedCategory('')
   }, [])
+
   const navigate = useNavigate();
   return (
     <>
       <div className="dropdown">
         <button onClick={toggleDropdown} className="dropdown-button">
-          {(selectedCategory != "" && selectedCategory !== 'All') ? selectedCategory : "All Courses"}{" "}
+          {(selectedCategory != "" && selectedCategory !== 'All' && selectedCategory !== null) ? selectedCategory : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
         </button>
         {isOpen && (

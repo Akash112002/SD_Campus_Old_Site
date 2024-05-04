@@ -185,7 +185,8 @@ const HomePage = () => {
 
       <section className="course_cta">
         <div>
-          <CounsellingCTA></CounsellingCTA>
+
+          <CounsellingCTA from='home-page' />
         </div>
       </section>
 

@@ -34,7 +34,11 @@ a {
   display: none;
 }
 
-li{
-  list-style: none ;
+li {
+  list-style: none;
 
+}
+
+.css-1r2bn3-JoySvgIcon-rooMuiSvgIcon-root {
+  color: white !important;
 }

@@ -49,11 +49,11 @@ const TodayClasses = ({ todayClasses }) => {
         let secretKey = "SDCAMPUS"
         let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
         const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-        navigate(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
+        window.open(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
       }
 
     } else if (curr_date <= startDate) {
-      toast.error(`Lecture is scheduled for ${item?.starting_date}`)
+      toast.error(`Lecture is scheduled for ${item?.starting_time}`)
     } else {
       toast.error('Time exceeded..')
       // window.open(`/live/${item?.commonName}`)
@@ -92,11 +92,11 @@ const TodayClasses = ({ todayClasses }) => {
             {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
               <div className="today_class_box" key={index} >
                 <div>
-                  { item?.banner !="" && <img
+                  {item?.banner != "" && <img
                     src={item?.banner}
                     style={{ width: "200px", height: "100%" }}
                     alt="img"
-                  /> }
+                  />}
                 </div>
                 <div className="class_descrip">
                   <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>

@@ -119,7 +119,7 @@ const Counselling = ({ course, from, setOpen }) => {
                             ))}
                         </select>
                     )}
-                    <div className="custom-arrow "></div>
+                    {/* <div className="custom-arrow "></div>t */}
                     <input
                         placeholder="Tell Us what you Need..."
                         name="msg"
@@ -129,8 +129,8 @@ const Counselling = ({ course, from, setOpen }) => {
                     />
                 </div>
                 {/* <button className="try_free_classes" onClick={sendCTA}>Try Free Classes <BsArrowRight /></button> */}
-                <p className="try_free_classes" onClick={sendCTA}>
-                    Book free Demo <BsArrowRight />
+                <p className="try_free_classes" style={{ fontSize: from == 'home-page' ? '1.5rem' : '' }} onClick={sendCTA}>
+                    {from == 'home-page' ? 'Talk to Counsellor ' : 'Book free Demo'} <BsArrowRight />
                 </p>
             </div>
         </div>

@@ -264,6 +264,7 @@ const Navbar = ({ from }) => {
               <div
                 aria-describedby={id}
                 onClick={handleClick}
+                className="navbar-username"
                 style={{
                   cursor: "pointer",
                   display: "flex",
@@ -275,9 +276,10 @@ const Navbar = ({ from }) => {
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
+                  className=""
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "600" }}>
+                <p style={{ fontWeight: "600" }} className="navbar-username-text">
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>

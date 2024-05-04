@@ -465,7 +465,7 @@ const CourseDetails = ({ from_after }) => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          <Faq />
+          {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
         </Wrapper>
       </div>
 
