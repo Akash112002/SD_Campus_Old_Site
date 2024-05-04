@@ -1,0 +1,45 @@
+import React from "react";
+import "./HeroSection.css";
+import heroImg from "../../../assets/campaign/herosec2.png";
+import { MdArrowRightAlt } from "react-icons/md";
+import { HiArrowLongRight } from "react-icons/hi2";
+import Wrapper from "../../../components/Wrapper/Wrapper";
+
+const HeroSection = () => {
+  return (
+    <>
+      <Wrapper>
+        <div className="c2_herosection_wrapper">
+          <div className="c2_herosection_left">
+            <h1>
+              Welcome to SD Campus{" "}
+              <span style={{ color: "rgba(228, 110, 48, 1)" }}>
+                India’s Best Ed-Tech Platform
+              </span>
+            </h1>
+            <p>
+              Student's Dream Campus is a leading EdTech platform that
+              specializes in comprehensive education across various fields. We
+              have experienced tremendous growth thanks to our commitment to
+              excellence, particularly in preparing students for competitive
+              exams.
+            </p>
+            <div className="c2_hero_buttons">
+              <button className="c2_register-btn">
+                Register Now <HiArrowLongRight className="btn-right_icon" />
+              </button>
+              <button className="c2_login-btn">
+                Login <HiArrowLongRight className="btn-right_icon" />
+              </button>
+            </div>
+          </div>
+          <div className="c2_herosection_right">
+            <img src={heroImg} alt="herosecImg" />
+          </div>
+        </div>
+      </Wrapper>
+    </>
+  );
+};
+
+export default HeroSection;

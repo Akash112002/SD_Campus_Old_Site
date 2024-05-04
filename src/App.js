@@ -58,6 +58,7 @@ import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterD
 import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
 import Campaign from "./pages/campaign/Campaign";
+import CampaignPage2 from "./pages/campaign 2/CampaignPage2";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -159,6 +160,7 @@ const App = () => {
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
           <Route path="/campaign" element={<Campaign />} />
+          <Route path="/campaign2" element={<CampaignPage2 />} />
         </Routes>
 
         <Whatsapp />
