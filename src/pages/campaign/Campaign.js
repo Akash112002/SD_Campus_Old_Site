@@ -2,17 +2,17 @@ import React, { useContext, useState } from "react";
 import "./Campaign.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import HeroSection from "./heroSection/HeroSection";
-import RegisterDemo from "./registerDemo/RegisterDemo";
-import ExploreProgram from "./exploreProgram/ExploreProgram";
-import AboutJNV from "./aboutJNV/AboutJNV";
-import ExamPattern_Year from "./examPattern_year/ExamPattern_Year";
-import ExamPattern_Class from "./examPattern_class/ExamPattern_Class";
-import Facilities from "./facilities/Facilities";
-import Footer from "./footer/Footer";
-import Faculties from "./faculties/Faculties";
-import Stars from "./jnv_stars/Stars";
-import Testimonials from "./testimonials/Testimonials";
+import HeroSection from "./sections/heroSection/HeroSection";
+import RegisterDemo from "./sections/registerDemo/RegisterDemo";
+import ExploreProgram from "./sections/exploreProgram/ExploreProgram";
+import AboutJNV from "./sections/aboutJNV/AboutJNV";
+import ExamPattern_Year from "./sections/examPattern_year/ExamPattern_Year";
+import ExamPattern_Class from "./sections/examPattern_class/ExamPattern_Class";
+import Facilities from "./sections/facilities/Facilities";
+import Footer from "./sections/footer/Footer";
+import Faculties from "./components/faculties/Faculties";
+import Stars from "./components/jnv_stars/Stars";
+import Testimonials from "./components/testimonials/Testimonials";
 
 const Campaign = () => {
   return (

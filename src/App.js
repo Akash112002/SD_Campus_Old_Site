@@ -58,7 +58,9 @@ import CenterDetail from "./pages/home/campus_centers/center_detail_page/CenterD
 import Whatsapp from "./components/Whatsapp/Whatsapp";
 import SearchPage from "./pages/search_page/SearchPage";
 import Campaign from "./pages/campaign/Campaign";
-import CampaignPage2 from "./pages/campaign 2/CampaignPage2";
+import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
+import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
+import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -161,6 +163,8 @@ const App = () => {
           <Route path="/search-page" element={<SearchPage />} />
           <Route path="/campaign" element={<Campaign />} />
           <Route path="/campaign2" element={<CampaignPage2 />} />
+          <Route path="/campaign3" element={<Campaign3 />} />
+          <Route path="/campaign4" element={<Campaign4 />} />
         </Routes>
 
         <Whatsapp />
