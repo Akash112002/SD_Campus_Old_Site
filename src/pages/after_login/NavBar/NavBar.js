@@ -164,10 +164,12 @@ const NavBar = ({ from }) => {
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
         <div className="left_section">
-          {from !== 'after-login' && <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
-            <img src={hamburgerMenu} alt="hamburgermenu" />
-          </div>}
+          {from !== "after-login" && (
+            <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+              {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+              <img src={hamburgerMenu} alt="hamburgermenu" />
+            </div>
+          )}
           <div className="logo">
             <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
@@ -233,43 +235,58 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
-                  {notifications?.length > 0 ? notifications?.map((item, index) => {
-                    return (<>
-                      <li key={index} style={{
-                        backgroundColor: item?.isRead ? "" : "#f5e6fe",
-                      }} onClick={() => {
-                        handleNotificationRead(item?.id)
-                      }}>
-                        <span style={{
+                  {notifications?.length > 0 ? (
+                    notifications?.map((item, index) => {
+                      return (
+                        <>
+                          <li
+                            key={index}
+                            style={{
+                              backgroundColor: item?.isRead ? "" : "#f5e6fe",
+                            }}
+                            onClick={() => {
+                              handleNotificationRead(item?.id);
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontWeight: 700,
+                                marginBottom: "10px",
+                                display: "block",
+                              }}
+                              className="noti-ttile"
+                            >
+                              {item?.title}{" "}
+                            </span>
+
+                            <span className="noti-content">
+                              {" "}
+                              {item?.message} ({item?.createdAt})
+                            </span>
+                          </li>
+                        </>
+                      );
+                    })
+                  ) : (
+                    <li>
+                      <span
+                        style={{
                           fontWeight: 700,
                           marginBottom: "10px",
                           display: "block",
                         }}
-                          className="noti-ttile">{item?.title} </span>
+                        className="noti-ttile"
+                      >
+                        No Notifications{" "}
+                      </span>
 
-                        <span className="noti-content"> {item?.message} ({item?.createdAt})
-                        </span>
-                      </li>
-                    </>)
-                  }) : <li >
-                    <span style={{
-                      fontWeight: 700,
-                      marginBottom: "10px",
-                      display: "block",
-                    }}
-                      className="noti-ttile">No Notifications </span>
-
-                    <span className="noti-content">
-                    </span>
-                  </li>}
-
-
+                      <span className="noti-content"></span>
+                    </li>
+                  )}
                 </ul>
-
-
               </div>
             )}
           </div>
@@ -341,7 +358,10 @@ const NavBar = ({ from }) => {
             >
               {isLoggedIn !== null && (
                 <>
-                  <Typography sx={{ p: 2, fontWeight: "500" }} className="name-dropdown">
+                  <Typography
+                    sx={{ p: 2, fontWeight: "500" }}
+                    className="name-dropdown"
+                  >
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography>
                   <Typography
@@ -367,9 +387,10 @@ const NavBar = ({ from }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      if (from == 'after-login') { navigate("/learning/my-courses/1") }
-                      else {
-                        navigate("/my-courses")
+                      if (from == "after-login") {
+                        navigate("/learning/my-courses/1");
+                      } else {
+                        navigate("/my-courses");
                       }
                     }}
                   >

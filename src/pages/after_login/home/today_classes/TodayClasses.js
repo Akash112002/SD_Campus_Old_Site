@@ -3,45 +3,32 @@ import "./TodayClasses.css";
 import { IoMdTime } from "react-icons/io";
 import notfoundimg from "../../../../assets/noclassicon.png";
 import toast from "react-hot-toast";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from "react-router-dom";
 import CryptoJS from "crypto-js";
-import ArrowCircleRightIcon from '@mui/icons-material/ArrowCircleRight';
+import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 
 let dayjs = require("dayjs");
-var isBetween = require('dayjs/plugin/isBetween')
-dayjs.extend(isBetween)
-
-
-
-
+var isBetween = require("dayjs/plugin/isBetween");
+dayjs.extend(isBetween);
 
 function parseDate(dateString) {
   const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
   return new Date(year, month - 1, day, hour, minute, second);
 }
 
-
 const TodayClasses = ({ todayClasses }) => {
-
-
-
-
   //today class redirect
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   const handleTodayClass = (item) => {
-
-
-
-    const d = new Date()
+    const d = new Date();
     const curr_date = new Date();
-
 
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
 
     if (curr_date >= startDate) {
-      if (item?.lecture_type == 'TWOWAY') {
-        window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`
+      if (item?.lecture_type == "TWOWAY") {
+        window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`;
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
 
@@ -51,15 +38,12 @@ const TodayClasses = ({ todayClasses }) => {
         const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
         window.open(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
       }
-
     } else if (curr_date <= startDate) {
-      toast.error(`Lecture is scheduled for ${item?.starting_time}`)
+      toast.error(`Lecture is scheduled for ${item?.starting_date}`)
     } else {
-      toast.error('Time exceeded..')
+      toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
-
     }
-
 
     // const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
 
@@ -80,7 +64,7 @@ const TodayClasses = ({ todayClasses }) => {
     // } else {
     //   toast.error('Time exceeded..')
     // }
-  }
+  };
   return (
     <>
       <div className="today_classes_wrapper">
@@ -92,11 +76,11 @@ const TodayClasses = ({ todayClasses }) => {
             {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
               <div className="today_class_box" key={index} >
                 <div>
-                  {item?.banner != "" && <img
+                  <img
                     src={item?.banner}
                     style={{ width: "200px", height: "100%" }}
                     alt="img"
-                  />}
+                  />
                 </div>
                 <div className="class_descrip">
                   <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
@@ -104,25 +88,46 @@ const TodayClasses = ({ todayClasses }) => {
                     <IoMdTime className="class_timimg_icon" />
                     {/* {item?.starting_date?.split(" ")[1]} to{" "}
                     {item?.ending_date?.split(" ")[1]} */}
-                    {item?.starting_time} to{" "}
-                    {item?.ending_time}
-                  </p>
+                      {item?.starting_time} to {item?.ending_time}
+                    </p>
+                  </div>
+                  <div className="join-today-class">
+                    <button
+                      onClick={() => {
+                        handleTodayClass(item);
+                      }}
+                    >
+                      {" "}
+                      Join <ArrowCircleRightIcon className="join-class-icon" />
+                    </button>
+                  </div>
                 </div>
-                <div className="join-today-class">
-                  <button onClick={() => {
-                    handleTodayClass(item)
-
-                  }}> Join <ArrowCircleRightIcon className="join-class-icon" /></button>
+              ))
+            ) : (
+              <div
+                className="today_class_box"
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: "5px",
+                  background: "#fff",
+                }}
+              >
+                <div>
+                  <img
+                    src={notfoundimg}
+                    style={{ width: "80px", height: "50%" }}
+                    alt="img"
+                  />
+                </div>
+                <div
+                  className="class_descrip"
+                  style={{ fontSize: "14px", fontWeight: "700" }}
+                >
+                  No Classes Scheduled for today
                 </div>
               </div>
-            )) : <div className="today_class_box" style={{ display: "flex", flexDirection: "column", gap: "5px", background: "#fff" }}>
-              <div>
-                <img src={notfoundimg} style={{ width: '80px', height: '50%' }} alt="img" />
-              </div>
-              <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
-                No Classes Scheduled for today
-              </div>
-            </div>}
+            )}
           </div>
         </div>
       </div>

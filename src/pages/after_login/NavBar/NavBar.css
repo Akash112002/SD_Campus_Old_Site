@@ -51,7 +51,7 @@
   font-size: 24px;
 }
 
-.newlogo>img {
+.newlogo > img {
   width: 8rem;
 }
 
@@ -60,7 +60,7 @@
   font-size: 1rem;
 }
 
-.menu_section>ul>li>.noti_icon {
+.menu_section > ul > li > .noti_icon {
   height: 50px;
   width: 50px;
   background: #f4e6fe;
@@ -124,6 +124,11 @@
   background-color: #f0f0f0;
 }
 
+@media (max-width: 768px) {
+  .logo2 > a > img {
+    width: 5rem;
+  }
+}
 
 .name-dropdown {
   display: none;
