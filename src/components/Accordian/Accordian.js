@@ -5,7 +5,7 @@ import AccordionDetails from "@mui/material/AccordionDetails";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import "./Accordian.css";
 
-const Accordian = () => {
+const Accordian = ({ data, staticData }) => {
   const ques_and_ans = [
     {
       question: "What courses do you offer?",
@@ -40,7 +40,25 @@ const Accordian = () => {
 
   return (
     <>
-      {ques_and_ans.map((items, index) => (
+      {staticData ? ques_and_ans.map((items, index) => (
+        <Accordion key={index}>
+          <AccordionSummary
+            expandIcon={<ExpandMoreIcon />}
+            aria-controls="panel1a-content"
+            id="panel1a-header"
+            style={{ height: "60px" }}
+          >
+            <h3 style={{ fontWeight: "600" }} className="accordian_ques">
+              {items.question}
+            </h3>
+          </AccordionSummary>
+          <AccordionDetails>
+            <p style={{ fontWeight: "500" }} className="accordian_ans">
+              {items.answer}
+            </p>
+          </AccordionDetails>
+        </Accordion>
+      )) : data?.map((items, index) => (
         <Accordion key={index}>
           <AccordionSummary
             expandIcon={<ExpandMoreIcon />}

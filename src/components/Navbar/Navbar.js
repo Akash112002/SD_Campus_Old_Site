@@ -39,7 +39,8 @@ const Navbar = ({ from, campaign }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       if (scrollTop > 400) {
-        if (from == "courseDetails") {
+        if (from == "courseDetails"
+        ) {
           setIsScrolled(true);
         } else {
           setIsScrolled(false);
@@ -85,7 +86,6 @@ const Navbar = ({ from, campaign }) => {
 
   const handleSearch = (e) => {
     const { value } = e.target;
-    console.log("Value", value);
     setSearchText(value);
     if (searchResult !== "") {
       getSearch(value);
@@ -94,7 +94,6 @@ const Navbar = ({ from, campaign }) => {
 
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
-      // console.log('key pressed')
       if (searchResult == "") {
         toast("Enter Something");
       } else {
@@ -106,7 +105,6 @@ const Navbar = ({ from, campaign }) => {
   };
 
   const token = localStorage.getItem("token");
-  // console.log('token', token)
   const details = JSON.parse(localStorage.getItem("details"));
   const name = details?.name;
 
@@ -145,7 +143,6 @@ const Navbar = ({ from, campaign }) => {
 
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  // console.log("PREVIOS", previousPageURL)
   let isLoggedIn = localStorage.getItem("isLoggedIn");
   const userDetails = isLoggedIn
     ? JSON.parse(localStorage.getItem("userDetails"))
@@ -154,11 +151,13 @@ const Navbar = ({ from, campaign }) => {
   const handleLogout = () => {
     localStorage.clear();
     localStorage.removeItem("userDetails");
+    localStorage.removeItem("currentCategoryName");
+    localStorage.removeItem("currentCategoryId");
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
   };
-  // console.log(isLoggedIn)
+
 
   return (
     <>
@@ -333,6 +332,7 @@ const Navbar = ({ from, campaign }) => {
               <div
                 aria-describedby={id}
                 onClick={handleClick}
+                className="navbar-username"
                 style={{
                   cursor: "pointer",
                   display: "flex",
@@ -344,9 +344,10 @@ const Navbar = ({ from, campaign }) => {
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
+                  className=""
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "600" }}>
+                <p style={{ fontWeight: "600" }} className="navbar-username-text">
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>
@@ -392,7 +393,7 @@ const Navbar = ({ from, campaign }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-profile")}
+                    onClick={() => navigate("/learning/my-profile")}
                   >
                     My Profile
                   </Typography>
@@ -402,7 +403,7 @@ const Navbar = ({ from, campaign }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/my-courses")}
+                    onClick={() => navigate("/learning/my-courses/1")}
                   >
                     My Courses
                   </Typography>

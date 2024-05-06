@@ -12,9 +12,9 @@ import Announcements from "../course_info/announcements/Announcements";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   const { children, value, index, ...other } = props;
 
@@ -48,17 +48,16 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data }) {
+export default function MultipleTabs({ data, from, slug, setShowShareModal, showShareModal }) {
   const [value, setValue] = React.useState(0);
-  // console.log(data);
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
   return (
     <>
-      <div>
-        <Box sx={{ bgcolor: "#f5e6fe", width: "100%" }}>
+      <div style={{ boxShadow: " 1px 2px 10px 1px rgba(0, 0, 0, 0.1)" }}>
+        <Box sx={{ width: "100%" }}>
           <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
             <Tabs
               value={value}
@@ -81,10 +80,15 @@ export default function MultipleTabs({ data }) {
 
       <div>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <Info data={data} />
+          <Info data={data} setShowShareModal={setShowShareModal} showShareModal={showShareModal} />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
-          <Subjects batchId={data?.batchId} batchSlug={data?.slug} data={data} />
+          <Subjects
+            batchId={data?.batchId}
+            batchSlug={data?.slug}
+            data={data}
+            from={from}
+          />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={2}>
           <Quizzes batchId={data?.batchId} />

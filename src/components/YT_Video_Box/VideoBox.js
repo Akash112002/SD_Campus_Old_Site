@@ -6,11 +6,13 @@ import { NavLink } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import ReactPlayer from "react-player";
 
-const VideoBox = ({ yt_title, view }) => {
-  const { getallYoutube, youtube } = useContext(CoursesData)
+const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
+  const { getallYoutube, youtube } = useContext(CoursesData);
   useEffect(() => {
-    getallYoutube()
-  }, [])
+    getallYoutube();
+  }, []);
+
+
 
   return (
     <>
@@ -18,24 +20,36 @@ const VideoBox = ({ yt_title, view }) => {
         <div className="top_educators_yt_upper">
           <h1>{yt_title}</h1>
           <NavLink to="./view-all">
-            <p>{view}</p>
+            {/* <p>{view}</p> */}
           </NavLink>
         </div>
 
         <div className="top_educators_yt_container">
           {youtube?.data?.map((item, index) => (
-            <div className="yt_box" key={index}>
+            <div className="yt_box" key={index} onClick={() => {
+              // setShowDemoVideo(true)
+              // setDemoVideoLink(item?.video_url)
+            }}>
               {/* <img src={ytposter} alt="ytPoster" /> */}
               <div className="frame_cont_category_page">
+                {/* <img src='../../assets/YT/poster.png' style={{ width: '100%', height: '200px' }} /> */}
                 <ReactPlayer
                   // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                   url={item?.video_url}
                   light={true}
                   playing
-                  width='100%'
-                  height='200px'
-                  playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
+                  width="100%"
+                  height="200px"
+                  playIcon={
+                    <img src={playbtn} alt="playbtn" className="yt_play_btn" />
+                  }
+                  config={{
+                    youtube: {
+                      playerVars: { poster: "../../assets/YT/poster.png" },
+                    },
+                  }}
                 />
+
                 {/* <iframe
                   id="frame"
                   // src={item?.video_url}
@@ -46,14 +60,13 @@ const VideoBox = ({ yt_title, view }) => {
                   allowfullscreen
                 ></iframe> */}
               </div>
-              <div className="yt_description">
-                <h1>{item.title}</h1>
+              <div className="yt_description" >
+                <h1 style={{ wordBreak: 'break-all' }}>{item.title}</h1>
 
-                {/* <p>
+                {/* <p style={{ fontWeight: "500" }}>
                   By: <span className="primary_color">{item.owner}</span>
                 </p> */}
               </div>
-
             </div>
           ))}
         </div>

@@ -74,7 +74,7 @@ const CustomNextArrow = (props) => {
   );
 };
 
-const CategoryPage = ({ title }) => {
+const CategoryPage = ({ title, from }) => {
   const { slug } = useParams();
   const {
     getAllTestSeries,
@@ -90,6 +90,8 @@ const CategoryPage = ({ title }) => {
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
+    selectedCategoryId,
+    getFAQs, faq
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -97,12 +99,13 @@ const CategoryPage = ({ title }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
+    getFAQs({ type: 'category', id: selectedCategoryId })
     if (slug) {
       getCourses(slug, 8, "CategoryPage");
     }
 
     // getAllTestSeries(slug);
-    getBanner(location?.state?.id);
+    getBanner(selectedCategoryId);
     getallYoutube(location?.state?.id);
   }, [slug]);
   const limit = 8;
@@ -144,7 +147,7 @@ const CategoryPage = ({ title }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  // console.log("efdgrvf", courses)
+  console.log("efdgrvf", faq)
   return (
     <>
       <Modal
@@ -231,7 +234,7 @@ const CategoryPage = ({ title }) => {
         />
       </HeadProvider>
 
-      <Navbar />
+      {from !== 'after-login' && <Navbar />}
       <Toaster />
       {loading ? (
         <div
@@ -420,7 +423,7 @@ const CategoryPage = ({ title }) => {
                       : paidCoursesData
                 }
                 slug={slug}
-                from="course"
+                from={from == 'after-login' ? 'after-login' : "course"}
               />
             </Wrapper>
           </div>
@@ -507,7 +510,7 @@ const CategoryPage = ({ title }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq />
+              <Faq data={faq?.data} staticData={false} />
             </Wrapper>
           </div>
         </div>

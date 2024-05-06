@@ -6,36 +6,50 @@ import Wrapper from "../../../../../components/Wrapper/Wrapper";
 
 import SubjectTabs from "./subject_tabs/SubjectTabs";
 import { useLocation, useNavigate } from "react-router-dom";
+import SideBar from "../../../../../components/Sidebar/SideBar";
 
-const SubjectDetails = () => {
-
-  const location = useLocation()
-  const navigate = useNavigate()
-  if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+const SubjectDetails = ({ from }) => {
+  const location = useLocation();
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate("/login");
   }
   return (
     <>
-      <Navbar />
+      {from !== "after-login" && <Navbar />}
+      {/* <SideBar /> */}
       <div className="sub_detail_wrapper">
         <Wrapper>
-          <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => navigate('/my-courses')}>My Courses</span> {">"} <span style={{ cursor: 'pointer' }} onClick={() => navigate(`/my-courses/${location?.state?.batchSlug}`)}>{location?.state?.batchName} </span>{">"}{" "}
+          {/* <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
+            <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning') }
+              else {
+                navigate('/')
+              }
+            }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate('/learning/my-courses/0') }
+              else {
+                navigate('/my-courses')
+              }
+            }}>My Courses</span> {">"} <span style={{ cursor: 'pointer' }} onClick={() => {
+              if (from == 'after-login') { navigate(`/learning/my-courses/${location?.state?.batchSlug}`) }
+              else { navigate(`/my-courses/${location?.state?.batchSlug}`) }
+            }}>{location?.state?.batchName} </span>{">"}{" "}
             <span className="primary_color">{location?.state?.subjectName}</span>
-          </p>
+          </p> */}
 
           <div className="sub_detail_container">
             <div className="tab_header">
               <h1>{location?.state?.subjectName}</h1>
               <div className="multiple_tab_container">
-                <SubjectTabs subjectData={location?.state} />
+                <SubjectTabs from={from} subjectData={location?.state} />
               </div>
             </div>
           </div>
         </Wrapper>
       </div>
 
-      <Footer />
+      {from !== "after-login" && <Footer />}
     </>
   );
 };

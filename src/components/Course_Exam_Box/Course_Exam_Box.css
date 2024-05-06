@@ -1,41 +1,68 @@
 .quality_courses {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 2rem 1rem;
   justify-content: flex-start;
   align-items: center;
+  padding: 2rem;
 }
 
 .quality_course_box {
-  width: 300px;
+  width: 330px;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  background: #fff;
 }
 
-.quality_course_box>img {
+.course_box_upper {
+  display: flex;
+  justify-content: space-between;
   width: 100%;
-  padding: 12px;
+  align-items: center;
+  padding: 10px 15px;
+}
+
+.course_box_upper > h1 {
+  font-size: 1rem !important;
+  font-weight: 600;
+  width: 80%;
+}
+
+.quality_course_box > img {
+  width: 100%;
+  padding: 9px;
+  object-fit: fill;
+  border-radius: 15px;
+}
+
+.share_box_container {
+  width: 30px;
+  height: 30px;
+  background: #f2ecff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  -webkit-border-radius: 50%;
+  -moz-border-radius: 50%;
+  -ms-border-radius: 50%;
+  -o-border-radius: 50%;
 }
 
 .course_box_description {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-  padding: 12px;
+  padding: 10px;
 }
 
-.course_box_description>h1 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-top: -1rem;
-}
-
-.course_box_description>p {
+.course_box_description > p {
   display: flex;
   font-size: 0.8rem;
   color: var(--textGray);
@@ -56,10 +83,10 @@
 .course_price {
   font-size: 1.1rem;
   font-weight: 500;
-  color: #000;
+  color: var(--secondaryColor);
 }
 
-.course_price>span {
+.course_price > span {
   font-size: 0.8rem;
   color: var(--textGray);
 }
@@ -73,31 +100,33 @@
 .courses_btns {
   display: flex;
   justify-content: space-between;
+  padding: 10px;
+  gap: 10px;
 }
 
-.courses_btns>.explore_now {
-  padding: 14px 41px;
+.courses_btns > .explore_now {
+  padding: 14px 45px;
   outline: none;
   border: none;
-  border-radius: 0px 0px 0px 10px;
-  -webkit-border-radius: 0px 0px 0px 10px;
-  -moz-border-radius: 0px 0px 0px 10px;
-  -ms-border-radius: 0px 0px 0px 10px;
-  -o-border-radius: 0px 0px 0px 10px;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
   font-weight: 600;
   background: #f5e6fe;
   cursor: pointer;
 }
 
-.courses_btns>.buy_now {
-  padding: 14px 40px;
+.courses_btns > .buy_now {
+  padding: 14px 45px;
   outline: none;
   border: none;
-  border-radius: 0px 0px 10px 0px;
-  -webkit-border-radius: 0px 0px 10px 0px;
-  -moz-border-radius: 0px 0px 10px 0px;
-  -ms-border-radius: 0px 0px 10px 0px;
-  -o-border-radius: 0px 0px 10px 0px;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
   font-weight: 600;
   background: var(--secondaryColor);
   color: white;
@@ -135,4 +164,70 @@
     flex-direction: column;
     overflow-y: auto;
   }
+}
+
+.share_modal {
+  position: absolute;
+  height: 250px;
+  width: 220px;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  left: 30%;
+  top: 10%;
+  background-color: white;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+}
+
+.share_modal_wrapper {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.link_share_icon {
+  font-size: 1.4rem;
+}
+
+.share_wp {
+  color: green;
+}
+
+.share_fb {
+  color: blue;
+}
+
+.text_share_modal {
+  border: 1px dotted black;
+  width: 90%;
+  border-radius: 10px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+.share_platforms {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.share_platforms > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #dfdfdf;
+  padding: 5px;
+}
+
+.share_modal_cancel {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.quality_courses {
+  position: relative;
 }

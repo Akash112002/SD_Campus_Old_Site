@@ -28,7 +28,7 @@ import ShareButton from "../../components/ShareButton/ShareButton";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 import { IoLanguageSharp } from "react-icons/io5";
 
-const CourseDetails = () => {
+const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
   const toggleContentVisibility = () => {
@@ -102,7 +102,7 @@ const CourseDetails = () => {
   // console.log("RRR", lectures?.data?.faculty)
   return (
     <>
-      <Navbar from="courseDetails" />
+      {from_after !== 'after-login' && <Navbar from="courseDetails" />}
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -465,7 +465,7 @@ const CourseDetails = () => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          <Faq />
+          {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
         </Wrapper>
       </div>
 

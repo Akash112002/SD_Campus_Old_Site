@@ -23,6 +23,13 @@ import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
+
+  const navigate = useNavigate();
+
+  var previousPageURL = document.refrer;
+
+
+
   const [courses, setCourses] = useState();
   const [course, setCourse] = useState();
   const [testSeries, setTestSeries] = useState();
@@ -39,6 +46,7 @@ export const CoursesDataContext = ({ children }) => {
   const [lectures, setLectures] = useState();
   const [banner, setBanner] = useState();
   const [loading, setLoading] = useState(false);
+  const [loadingForMyCourse, setLoadingForMyCourse] = useState(false);
   // const [blog, setBlog] = useState();
   // const [blogData, setBlogData] = useState();
   const [categoryBlogs, setCategoryBlogs] = useState([]);
@@ -70,8 +78,13 @@ export const CoursesDataContext = ({ children }) => {
   const [emiInstallment, setEmiInstallment] = useState(0)
   const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
 
+  //sidebar
+  const [isSidebarExpanded, setSidebarExpanded] = useState(true)
+
   //selected Category
-  const [selectedCategory, setSelectedCategory] = useState("");
+
+  const [selectedCategory, setSelectedCategory] = useState(localStorage?.getItem('currentCategoryName'));
+  const [selectedCategoryId, setSelectedCategoryId] = useState(localStorage?.getItem('currentCategoryId'));
 
   //payment
   const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -80,9 +93,589 @@ export const CoursesDataContext = ({ children }) => {
   // ctaBanner
   const [ctaBanner, setCtaBanner] = useState([]);
 
-  const navigate = useNavigate();
+  //Feed-section
+  const [allFeed, setAllFeed] = useState([])
+  const [postData, setPostData] = useState([])
+  const [postComments, setPostComments] = useState([])
+  const [commentsLoading, setCommentsLoading] = useState(false)
 
-  var previousPageURL = document.refrer;
+  //Today-Classes
+  const [todayClasses, setTodayClasses] = useState([])
+
+  //Dropdown-category
+  const [dropdownCategory, setDropDownCategory] = useState(localStorage?.getItem('currentCategorySlug'))
+
+  //notifications
+  const [notifications, setNotifications] = useState()
+
+
+  //getFAQs
+  const [faq, setFaq] = useState()
+  //getFAQs
+  const getFAQs = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getFAQs?type=${data?.type}&id=${data?.id}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setFaq(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //wallet
+  const [walletDetails, setWalletDetails] = useState()
+  //wallet
+  const getRefaralTxn = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getRefaralTxn`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setWalletDetails(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+
+
+  const withdrawalRequest = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/withdrawalRequest`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          getRefaralTxn()
+          toast.success('Request Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+  //rating
+  const postRating = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postRating`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Rating Posted...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //report
+  const postReport = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postReport`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Report Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //updateCurrentCategory
+  const updateCurrentCategory = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/updateCurrentCategory`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success('Report Sent...')
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+  //quiz
+  const [particularQuizDetails, setParticularQuizDetails] = useState()
+  //quiz
+  const getQuizById = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webConatins/getQuizById/${quizId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setParticularQuizDetails(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  //notification
+  const getNotification = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/Notification/getNotifications`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setNotifications(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const updateIsRead = (id) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/Notification/updateIsRead/${id}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          getNotification()
+          // getAllFeed()
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+
+      })
+      .catch((e) => console.log(e));
+  };
+
+
+  //Today Classes
+  const getTodayClasses = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getTodayClasses`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setTodayClasses(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+
+  //Feed API
+  const getAllFeed = async () => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getAllPosts`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setAllFeed(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const getpostById = async (postId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getPostById/${postId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+
+          setPostData(res?.data?.data);
+          // setLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const getCommentsByPostId = async (postId) => {
+    setCommentsLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community//getCommentsByPostId/${postId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setPostComments(res?.data?.data);
+          setCommentsLoading(false);
+        }
+        else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const likeOrRemoveLike = (postId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/likeOrRemoveLike?postId=${postId}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+
+          getAllFeed()
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        // if (res?.data?.msg == "jwt malformed") {
+        //   navigate("/login");
+        // } else {
+        //   toast.success("Review posted");
+        //   // getProductReviews(Id);
+        // }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => console.log(e));
+  };
+
+
+  const replyToComments = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/replyToComments`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Added...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const addCommentToPost = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/addCommentToPost`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Added...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  const deleteComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/deleteComment?commentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Deleted...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteReplyComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/deleteReplyComment?replyCommentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success('Comment Deleted...')
+          getCommentsByPostId(details?.postId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+
 
   const getCTABanners = async (link, linkWith) => {
     setLoading(true);
@@ -95,7 +688,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getCTABanners?link=${link}&linkWith=${linkWith}`,
@@ -103,7 +695,6 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-          // console.log(res);
           setCtaBanner(res?.data?.data);
           setLoading(false);
         }
@@ -127,7 +718,6 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit}`,
@@ -552,7 +1142,6 @@ export const CoursesDataContext = ({ children }) => {
                 }
               }
             } else if (res?.data?.msg == "You are not our user") {
-              console.log("comin");
 
               toast.error("Invalid Id Or Password");
             }
@@ -567,7 +1156,6 @@ export const CoursesDataContext = ({ children }) => {
 
   //CTA
   const postCTA = (details) => {
-    // console.log("Details", details)
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -659,12 +1247,10 @@ export const CoursesDataContext = ({ children }) => {
     );
     let data = await Promise.all(
       allCategory.data?.data?.map(async (item, index) => {
-        // console.log(item);
         const newDataForItem = await axios.get(
           `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getBlogs?categorySlug=${item.slug}&platform=website`,
           config
         );
-        // console.log(newDataForItem);
         if (newDataForItem?.data?.data?.blogs.length > 0) {
           return {
             index,
@@ -674,7 +1260,6 @@ export const CoursesDataContext = ({ children }) => {
         }
       })
     );
-    // console.log(data);
     data = data.filter((element) => element !== undefined);
 
     setCategoryBlogs(data);
@@ -789,7 +1374,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        // console.log(res);
         // setBlog(res?.data?.data);
 
         setLatestBlogs(res?.data?.data);
@@ -844,999 +1428,1034 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         // setInitiatePaymnetDetails(res?.data);
         // setVerifyCouponResponse("");
-        // console.log(res?.data);
-        // console.log(res?.data?.data?.paymentUrl)
         window.location.href = res?.data?.data?.paymentUrl;
       })
       .catch((e) => console.log(e));
   };
 
   const emiInitiatePayment = async (emiId, courseOrderId, installmentNumber, amount) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/x-www-form-urlencoded",
-        Authorization: `Bearer ${authToken}`,
-      },
+    const emiInitiatePayment = async (emiId, courseOrderId, installmentNumber, amount) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/x-www-form-urlencoded",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { emiId: emiId, courseOrderId: courseOrderId, installmentNumber, amount };
+
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/emiInitiatePayment`,
+          data,
+          config
+        )
+        .then((res) => {
+          window.location.href = res?.data?.data?.paymentUrl;
+        })
+
+        .catch((e) => console.log(e));
     };
-    const data = { emiId: emiId, courseOrderId: courseOrderId, installmentNumber, amount };
-
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/emiInitiatePayment`,
-        data,
-        config
-      )
-      .then((res) => {
-        window.location.href = res?.data?.data?.paymentUrl;
-      })
-
-      .catch((e) => console.log(e));
-  };
-  //verufy coupon
-  const verifyCoupon = (details) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { ...details };
-    //console.log(data)
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/verifyCoupon`,
-        data,
-        config
-      )
-      .then((res) => {
-        // getAllStoreAddress()
-        // console.log(res)
-        setVerifyCouponResponse(res?.data);
-        if (
-          res?.data?.msg == "Coupon Code Not Found Or Expired" ||
-          res?.data?.msg == "Invalid Coupon Code" ||
-          res?.data?.status == false
-        ) {
-          toast.error(res?.data?.msg);
-        } else {
-          toast.success("Coupon Applied");
-        }
-        // if (res?.data?.msg !== 'wishlist fetched' && res?.data?.msg !== 'jwt malformed') { toast.success(res?.data?.msg) }
-        // if (details && res?.data?.msg == 'jwt malformed') {
-        //   toast.error('Please Login')
-        //   navigate('/login')
-        // }
-
-        // setWishlist(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-
-  const signup = (details, from, ref) => {
-    const previousPageBase = previousPageURL?.split("?")[0];
-
-    var utm_campaign = Cookies.get("utm_campaign");
-    var utm_medium = Cookies.get("utm_medium");
-    var utm_source = Cookies.get("utm_source");
-    if (utm_campaign == "") {
-      utm_campaign = "direct_search";
-    }
-    if (utm_medium == "") {
-      utm_medium = "direct_search";
-    }
-    if (utm_source == "") {
-      utm_source = "sdcampuswebsite";
-    }
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = {
-      ...details,
-      utm_campaign: utm_campaign,
-      utm_medium: utm_medium,
-      utm_source: utm_source,
-    };
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,
-        data,
-        config
-      )
-      .then((res) => {
-        if (!res?.data.status) {
-          toast.error(res?.data?.msg);
-        }
-
-        if (res?.data?.status) {
-          if (res?.data?.msg == "This Email Already Exists.") {
-            toast.error(res?.data?.msg);
-          }
-          if (res?.data?.msg == "This Phone Number Already Exists.") {
+    //verufy coupon
+    const verifyCoupon = (details) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { ...details };
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/verifyCoupon`,
+          data,
+          config
+        )
+        .then((res) => {
+          // getAllStoreAddress()
+          setVerifyCouponResponse(res?.data);
+          if (
+            res?.data?.msg == "Coupon Code Not Found Or Expired" ||
+            res?.data?.msg == "Invalid Coupon Code" ||
+            res?.data?.status == false
+          ) {
             toast.error(res?.data?.msg);
           } else {
-            localStorage.setItem("token", res?.data?.data);
-            toast.success(
-              res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
-            );
-            // toast.success('OTP Sent')
-            // localStorage.setItem('isOtpAccess', true)
-            setTimeout(() => {
-              navigate(`/otp?ref=${ref}`, {
-                state: {
-                  otp: res?.data?.msg,
-                  phone: details?.user_phone,
-                  from: "signup",
-                },
-              });
-            }, 2000);
+            toast.success("Coupon Applied");
+          }
+          // if (res?.data?.msg !== 'wishlist fetched' && res?.data?.msg !== 'jwt malformed') { toast.success(res?.data?.msg) }
+          // if (details && res?.data?.msg == 'jwt malformed') {
+          //   toast.error('Please Login')
+          //   navigate('/login')
+          // }
 
+          // setWishlist(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+
+    const signup = (details, from, ref) => {
+      const previousPageBase = previousPageURL?.split("?")[0];
+
+      var utm_campaign = Cookies.get("utm_campaign");
+      var utm_medium = Cookies.get("utm_medium");
+      var utm_source = Cookies.get("utm_source");
+      if (utm_campaign == "") {
+        utm_campaign = "direct_search";
+      }
+      if (utm_medium == "") {
+        utm_medium = "direct_search";
+      }
+      if (utm_source == "") {
+        utm_source = "sdcampuswebsite";
+      }
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = {
+        ...details,
+        utm_campaign: utm_campaign,
+        utm_medium: utm_medium,
+        utm_source: utm_source,
+      };
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,
+          data,
+          config
+        )
+        .then((res) => {
+          if (!res?.data.status) {
+            toast.error(res?.data?.msg);
+          }
+
+          if (res?.data?.status) {
+            if (res?.data?.msg == "This Email Already Exists.") {
+              toast.error(res?.data?.msg);
+            }
+            if (res?.data?.msg == "This Phone Number Already Exists.") {
+              toast.error(res?.data?.msg);
+            } else {
+              localStorage.setItem("token", res?.data?.data);
+              toast.success(
+                res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
+              );
+              // toast.success('OTP Sent')
+              // localStorage.setItem('isOtpAccess', true)
+              setTimeout(() => {
+                navigate(`/otp?ref=${ref}`, {
+                  state: {
+                    otp: res?.data?.msg,
+                    phone: details?.user_phone,
+                    from: "login",
+                  },
+                });
+              }, 2000);
+
+              // navigate('/')
+            }
+          }
+        })
+        .catch((e) => console.log(e));
+    };
+
+    const resendOtp = (phone) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = {
+        user_phone: phone,
+      };
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/resendOtp`,
+          data,
+          config
+        )
+        .then((res) => {
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            // localStorage.setItem('token', res?.data?.data?.token)
+            // localStorage.setItem('isLoggedIn', true)
             // navigate('/')
           }
-        }
-      })
-      .catch((e) => console.log(e));
-  };
-
-  const resendOtp = (phone) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = {
-      user_phone: phone,
-    };
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/resendOtp`,
-        data,
-        config
-      )
-      .then((res) => {
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          // localStorage.setItem('token', res?.data?.data?.token)
-          // localStorage.setItem('isLoggedIn', true)
-          // navigate('/')
-        }
-        if (!res?.data?.status) {
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
-
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-  //verify OTP
-  const verifyOtp = (otp, ref) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { otp: otp };
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/verifyOtp`,
-        data,
-        config
-      )
-      .then((res) => {
-        // var previousPageURL = document.refrer;
-
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          localStorage.setItem("token", res?.data?.data?.token);
-          localStorage.setItem("details", JSON.stringify(res?.data?.data));
-          localStorage.setItem("isLoggedIn", true);
-          localStorage.removeItem("isOtpAccess");
-          if (
-            (res?.data?.data?.name == "Name") |
-            (res?.data?.data?.name == "")
-          ) {
-            navigate(`/name?ref=${ref}`);
-          } else {
-            if (ref == "null" || !ref) {
-              navigate("/my-courses");
-            } else {
-              window?.location?.replace(ref);
-            }
-            // navigate('/my-courses')
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
           }
-        }
-        if (!res?.data?.status) {
-          // console.log('coming')
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
-
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-  const updateUserName = (name, ref) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { name: name };
-    axios
-      .put(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserName`,
-        data,
-        config
-      )
-      .then((res) => {
-        // var previousPageURL = document.refrer;
-
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          // localStorage.setItem('token', res?.data?.data?.token)
-          localStorage.setItem("details", JSON.stringify(res?.data?.data));
-          // navigate('/stream')
-          // localStorage.setItem('isLoggedIn', true)
-          // localStorage.removeItem('isOtpAccess')
-          if (res?.data?.data?.isNew) {
-            navigate(`/stream?ref=${ref}`);
-          } else {
-            window.location.replace(ref);
-            // navigate('/my-courses')
-          }
-        }
-        if (!res?.data?.status) {
-          // console.log('coming')
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
-
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-  const updateUserProfile = (details) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { ...details };
-    axios
-      .put(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateProfile`,
-        data,
-        config
-      )
-      .then((res) => {
-        // var previousPageURL = document.refrer;
-
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          myProfile();
-          // localStorage.setItem('token', res?.data?.data?.token)
-          // localStorage.setItem('details', JSON.stringify(res?.data?.data))
-          // navigate('/stream')
-          // localStorage.setItem('isLoggedIn', true)
-          // localStorage.removeItem('isOtpAccess')
-          // if (res?.data?.data?.isNew) {
-          //     navigate(`/stream?ref=${ref}`)
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
           // }
-          // else {
-          //     window.location.replace(ref)
-          //     // navigate('/my-courses')
-          // }
-        }
-        if (!res?.data?.status) {
-          // console.log('coming')
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
 
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-  //User Language
-  const updateUserlanguage = (language) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
     };
-    const data = { language: language };
-    axios
-      .put(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
-        data,
-        config
-      )
-      .then((res) => {
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          localStorage.setItem("details", JSON.stringify(res?.data?.data));
-          // localStorage.setItem('token', res?.data?.data?.token)
-          // localStorage.setItem('isLoggedIn', true)
-          // localStorage.removeItem('isOtpAccess')
-          // navigate('/')
-        }
-        if (!res?.data?.status) {
-          // console.log('coming')
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
-
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-  const updateUserStream = (stream) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { Stream: stream };
-    axios
-      .put(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
-        data,
-        config
-      )
-      .then((res) => {
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          localStorage.setItem("details", JSON.stringify(res?.data?.data));
-          // localStorage.setItem('token', res?.data?.data?.token)
-          // localStorage.setItem('isLoggedIn', true)
-          // localStorage.removeItem('isOtpAccess')
-          // navigate('/')
-        }
-        if (!res?.data?.status) {
-          // console.log('coming')
-          toast.error(res?.data?.msg);
-        }
-        // if (res?.data?.msg == "jwt malformed") {
-        //   navigate("/login");
-        // } else {
-        //   toast.success("Review posted");
-        //   // getProductReviews(Id);
-        // }
-        // console.log(res)
-
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-
-  // My Courses
-  const getMyCourses = async () => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCourses`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setMyCourses(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getRecommendedCourses = async () => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getRecommendedCourses`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setRecommededCourses(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getMyCoursesByBatchId = async (slug) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCoursesByBatch/${slug}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setMyCourseByBatchId(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getSubjectOfBatch = async (slug) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSubjectOfBatch?batchSlug=${slug}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setSubjectOfBatch(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getNotes = async (batchSlug, subjectId) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getNotes?batchSlug=${batchSlug}&subjectId=${subjectId}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setNotesOfBatch(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getDPPs = async (batchSlug, subjectId) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getDPPs?batchSlug=${batchSlug}&subjectId=${subjectId}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setDppsOfBatch(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getLecturesOfSubject = async (batchSlug, subjectId) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchSlug=${batchSlug}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setLecturesOfBatch(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getAnnouncements = async (batchSlug) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsByBatch/${batchSlug}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setAnnouncements(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getLectureById = async (id, slug) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecture?id=${id}&batchSlug=${slug}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setLectureDetails(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getQuizByBatch = async (id) => {
-    setLoading(true);
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizDetailsByBatchId/${id}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setQuizDetails(res?.data?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
-  };
-  const getPaidCourses = async (stream, limit) => {
-    // setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ""}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}&limit=${limit}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setPaidCoursesData(res?.data?.data);
-        // setLoading(false)
-      })
-      .catch((e) => console.log(e));
-  };
-  const getFreeCourses = async (stream, limit) => {
-    // setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ""}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}&limit=${limit}`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setFreeCoursesData(res?.data?.data);
-        // setLoading(false)
-      })
-      .catch((e) => console.log(e));
-  };
-
-  //free course purchase
-  const freePurchaseCourses = (batchId) => {
-    setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    const data = { batchId: batchId };
-    axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freePurchaseCourses`,
-        data,
-        config
-      )
-      .then((res) => {
-        if (res?.data?.status) {
-          toast.success(res?.data?.msg);
-          setTimeout(() => {
-            setLoading(false)
-            navigate("/my-courses");
-          }, 1500);
-        } else {
-          toast.error(res?.data?.msg);
-        }
-        // setBanner(res?.data);
-      })
-      .catch((e) => console.log(e));
-  };
-
-  //My Profile
-  const myProfile = async (stream, limit) => {
-    // setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ""}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/myProfile`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setMyProfileData(res?.data?.data);
-        // setLoading(false)
-      })
-      .catch((e) => console.log(e));
-  };
-  //My Purchase
-  const myPurchase = async (stream, limit) => {
-    // setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ""}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/myPurchase`,
-        config
-      )
-      .then((res) => {
-        // console.log(res);
-        // setBlog(res?.data?.data);
-
-        setMyPurchaseData(res?.data?.data);
-        // setLoading(false)
-      })
-      .catch((e) => console.log(e));
-  };
-  //SiteMap
-  const [sitemapData, setSiteMapData] = useState();
-  const getSiteMap = async () => {
-    // setLoading(true)
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ""}`,
-      },
-    };
-
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSiteMap`,
-        config
-      )
-      .then((res) => {
-        setSiteMapData(res);
-        // setBlog(res?.data?.data);
-
-        // setMyPurchaseData(res?.data?.data);
-        // setLoading(false)
-      })
-      .catch((e) => console.log(e));
-  };
-
-  const getSearch = async (query) => {
-    const token = localStorage.getItem("token");
-    const authToken = token;
-    const config = {
-      headers: {
-        "content-type": "application/json",
-        Authorization: `Bearer ${authToken}`,
-      },
-    };
-    axios
-      .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/searchCourses`,
-        {
-          params: {
-            search: query,
-            limit: 100,
-          },
-          headers: {
-            "content-type": "application/json",
-            Authorization: `Bearer ${authToken}`,
-          },
+    //verify OTP
+    const verifyOtp = (otp, ref) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
         },
-        config
-      )
-      .then((res) => {
-        console.log(res?.data)
-        setSearchResult(res?.data);
-        setLoading(false);
-      })
-      .catch((e) => console.log(e));
+      };
+      const data = { otp: otp };
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/verifyOtp`,
+          data,
+          config
+        )
+        .then((res) => {
+          // var previousPageURL = document.refrer;
+
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            localStorage.setItem("token", res?.data?.data?.token);
+            localStorage.setItem("details", JSON.stringify(res?.data?.data));
+            localStorage.setItem("isLoggedIn", true);
+            localStorage.setItem("currentCategoryName", '');
+            localStorage.setItem("currentCategoryId", '');
+            localStorage.setItem("currentCategorySlug", '');
+            localStorage.removeItem("isOtpAccess");
+            if (
+              (res?.data?.data?.name == "Name") |
+              (res?.data?.data?.name == "")
+            ) {
+              navigate(`/name?ref=${ref}`);
+            } else {
+              if (ref == "null" || !ref) {
+                navigate("/my-courses");
+              } else {
+                window?.location?.replace(ref);
+              }
+              // navigate('/my-courses')
+            }
+          }
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
+          }
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
+          // }
+
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+    const updateUserName = (name, ref) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { name: name };
+      axios
+        .put(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserName`,
+          data,
+          config
+        )
+        .then((res) => {
+          // var previousPageURL = document.refrer;
+
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            // localStorage.setItem('token', res?.data?.data?.token)
+            localStorage.setItem("details", JSON.stringify(res?.data?.data));
+            // navigate('/stream')
+            // localStorage.setItem('isLoggedIn', true)
+            // localStorage.removeItem('isOtpAccess')
+            if (res?.data?.data?.isNew) {
+              navigate(`/stream?ref=${ref}`);
+            } else {
+              window.location.replace(ref);
+              // navigate('/my-courses')
+            }
+          }
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
+          }
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
+          // }
+
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+    const updateUserProfile = (details) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { ...details };
+      axios
+        .put(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateProfile`,
+          data,
+          config
+        )
+        .then((res) => {
+          // var previousPageURL = document.refrer;
+
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            myProfile();
+            // localStorage.setItem('token', res?.data?.data?.token)
+            // localStorage.setItem('details', JSON.stringify(res?.data?.data))
+            // navigate('/stream')
+            // localStorage.setItem('isLoggedIn', true)
+            // localStorage.removeItem('isOtpAccess')
+            // if (res?.data?.data?.isNew) {
+            //     navigate(`/stream?ref=${ref}`)
+            // }
+            // else {
+            //     window.location.replace(ref)
+            //     // navigate('/my-courses')
+            // }
+          }
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
+          }
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
+          // }
+
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+    //User Language
+    const updateUserlanguage = (language) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { language: language };
+      axios
+        .put(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserLanguage`,
+          data,
+          config
+        )
+        .then((res) => {
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            localStorage.setItem("details", JSON.stringify(res?.data?.data));
+            // localStorage.setItem('token', res?.data?.data?.token)
+            // localStorage.setItem('isLoggedIn', true)
+            // localStorage.removeItem('isOtpAccess')
+            // navigate('/')
+          }
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
+          }
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
+          // }
+
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+    const updateUserStream = (stream) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { Stream: stream };
+      axios
+        .put(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/updateUserStream`,
+          data,
+          config
+        )
+        .then((res) => {
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            localStorage.setItem("details", JSON.stringify(res?.data?.data));
+            // localStorage.setItem('token', res?.data?.data?.token)
+            // localStorage.setItem('isLoggedIn', true)
+            // localStorage.removeItem('isOtpAccess')
+            // navigate('/')
+          }
+          if (!res?.data?.status) {
+            toast.error(res?.data?.msg);
+          }
+          // if (res?.data?.msg == "jwt malformed") {
+          //   navigate("/login");
+          // } else {
+          //   toast.success("Review posted");
+          //   // getProductReviews(Id);
+          // }
+
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+
+    // My Courses
+
+    const getMyCourses = async () => {
+      setLoading(true);
+      setLoadingForMyCourse(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCourses`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setMyCourses(res?.data?.data);
+          setLoading(false);
+          setLoadingForMyCourse(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getRecommendedCourses = async () => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getRecommendedCourses`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setRecommededCourses(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getMyCoursesByBatchId = async (slug) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getMyCoursesByBatch/${slug}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setMyCourseByBatchId(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getSubjectOfBatch = async (slug) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSubjectOfBatch?batchSlug=${slug}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setSubjectOfBatch(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getNotes = async (batchSlug, subjectId) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getNotes?batchSlug=${batchSlug}&subjectId=${subjectId}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setNotesOfBatch(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getDPPs = async (batchSlug, subjectId) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getDPPs?batchSlug=${batchSlug}&subjectId=${subjectId}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setDppsOfBatch(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getLecturesOfSubject = async (batchSlug, subjectId) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecturesOfSubject?subjectId=${subjectId}&batchSlug=${batchSlug}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setLecturesOfBatch(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getAnnouncements = async (batchSlug) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsByBatch/${batchSlug}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setAnnouncements(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const [loadingForTwoWay, setLoadingForTwoWay] = useState(true)
+    const getLectureById = async (id, slug, from = '') => {
+      setLoadingForTwoWay(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLecture?id=${id}&batchSlug=${slug}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setLectureDetails(res?.data?.data);
+          if (from == 'two-way') {
+            // document.getElementById('join-button').click()
+            setTimeout(() => {
+              setLoadingForTwoWay(false);
+              // document.getElementById('join-button').click()
+
+            }, 1000)
+
+          }
+
+        })
+        .catch((e) => console.log(e));
+    };
+    const getQuizByBatch = async (id) => {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizDetailsByBatchId/${id}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setQuizDetails(res?.data?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+    const getPaidCourses = async (stream, limit) => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}&limit=${limit}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setPaidCoursesData(res?.data?.data);
+          // setLoading(false)
+        })
+        .catch((e) => console.log(e));
+    };
+    const getFreeCourses = async (stream, limit) => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}&limit=${limit}`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setFreeCoursesData(res?.data?.data);
+          // setLoading(false)
+        })
+        .catch((e) => console.log(e));
+    };
+
+    //free course purchase
+    const freePurchaseCourses = (batchId) => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      const data = { batchId: batchId };
+      axios
+        .post(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freePurchaseCourses`,
+          data,
+          config
+        )
+        .then((res) => {
+          if (res?.data?.status) {
+            toast.success(res?.data?.msg);
+            setTimeout(() => {
+              // setLoading(false)
+              navigate("/learning/my-courses/1");
+            }, 1500);
+          } else {
+            toast.error(res?.data?.msg);
+            setTimeout(() => {
+              // setLoading(false)
+              navigate("/learning/my-courses/1");
+            }, 1500);
+          }
+          // setBanner(res?.data);
+        })
+        .catch((e) => console.log(e));
+    };
+
+    //My Profile
+    const myProfile = async (stream, limit) => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/myProfile`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setMyProfileData(res?.data?.data);
+          // setLoading(false)
+        })
+        .catch((e) => console.log(e));
+    };
+    //My Purchase
+    const myPurchase = async (stream, limit) => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/myPurchase`,
+          config
+        )
+        .then((res) => {
+          // setBlog(res?.data?.data);
+
+          setMyPurchaseData(res?.data?.data);
+          // setLoading(false)
+        })
+        .catch((e) => console.log(e));
+    };
+    //SiteMap
+    const [sitemapData, setSiteMapData] = useState();
+    const getSiteMap = async () => {
+      // setLoading(true)
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken ? authToken : ""}`,
+        },
+      };
+
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSiteMap`,
+          config
+        )
+        .then((res) => {
+          setSiteMapData(res);
+          // setBlog(res?.data?.data);
+
+          // setMyPurchaseData(res?.data?.data);
+          // setLoading(false)
+        })
+        .catch((e) => console.log(e));
+    };
+
+    const getSearch = async (query) => {
+      const token = localStorage.getItem("token");
+      const authToken = token;
+      const config = {
+        headers: {
+          "content-type": "application/json",
+          Authorization: `Bearer ${authToken}`,
+        },
+      };
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/searchCourses`,
+          {
+            params: {
+              search: query,
+              limit: 100,
+            },
+            headers: {
+              "content-type": "application/json",
+              Authorization: `Bearer ${authToken}`,
+            },
+          },
+          config
+        )
+        .then((res) => {
+          setSearchResult(res?.data);
+          setLoading(false);
+        })
+        .catch((e) => console.log(e));
+    };
+
+
+
+    //twoway
+    const [tranportState, setTranportState] = useState('')
+    let contextData = {
+      setTranportState: setTranportState,
+      tranportState: tranportState,
+      ctaBanner: ctaBanner,
+      getCTABanners: getCTABanners,
+      getCourses: getCourses,
+      getBatchDetailsById: getBatchDetailsById,
+      getAllTestSeries: getAllTestSeries,
+      getAllTestimonal: getAllTestimonal,
+      getAllQuiz: getAllQuiz,
+      getAllTest: getAllTest,
+      getAllSubCategory: getAllSubCategory,
+      getAllCategory: getAllCategory,
+      getFreeTestSeries: getFreeTestSeries,
+      getLatestTestSeries: getLatestTestSeries,
+      getAllFreeTest: getAllFreeTest,
+      getAllStaff: getAllStaff,
+      getallYoutube: getallYoutube,
+      getCoupons: getCoupons,
+      getLecturesByBatchId: getLecturesByBatchId,
+      getBanner: getBanner,
+      register: register,
+      postCTA: postCTA,
+      // getBlog: getBlog,
+      getBlogById: getBlogById,
+      getBlogs: getBlogs,
+
+      getLatestBlogs: getLatestBlogs,
+      getBlogFeaturedMedia: getBlogFeaturedMedia,
+      login: login,
+      setSelectedCategory: setSelectedCategory,
+      initiatePayment: initiatePayment,
+      verifyCoupon: verifyCoupon,
+      setVerifyCouponResponse: setVerifyCouponResponse,
+      signup: signup,
+      verifyOtp: verifyOtp,
+      resendOtp: resendOtp,
+      updateUserStream: updateUserStream,
+      updateUserlanguage: updateUserlanguage,
+      getAllBlogs: getAllBlogs,
+      getMyCourses: getMyCourses,
+      getRecommendedCourses: getRecommendedCourses,
+      getMyCoursesByBatchId: getMyCoursesByBatchId,
+      getSubjectOfBatch: getSubjectOfBatch,
+      getLecturesOfSubject: getLecturesOfSubject,
+      getNotes: getNotes,
+      getDPPs: getDPPs,
+      getLectureById: getLectureById,
+      getAnnouncements: getAnnouncements,
+      getQuizByBatch: getQuizByBatch,
+      getBlogsByCategory: getBlogsByCategory,
+
+      updateUserName: updateUserName,
+      getFreeCourses: getFreeCourses,
+      getPaidCourses: getPaidCourses,
+      freePurchaseCourses: freePurchaseCourses,
+      myProfile: myProfile,
+      myPurchase: myPurchase,
+      updateUserProfile: updateUserProfile,
+      getSiteMap: getSiteMap,
+      getSearch: getSearch,
+      getAllFeed: getAllFeed,
+      getpostById: getpostById,
+      likeOrRemoveLike: likeOrRemoveLike,
+      addCommentToPost: addCommentToPost,
+      deleteComment: deleteComment,
+      replyToComments: replyToComments,
+      deleteReplyComment: deleteReplyComment,
+      getCommentsByPostId: getCommentsByPostId,
+      getTodayClasses: getTodayClasses,
+      todayClasses: todayClasses,
+
+      setAllFeed: setAllFeed,
+      allFeed: allFeed,
+      postData: postData,
+      postComments: postComments,
+      commentsLoading: commentsLoading,
+
+      sitemapData: sitemapData,
+      myProfileData: myProfileData,
+      myPurchaseData: myPurchaseData,
+      freePurchaseCourse: freePurchaseCourse,
+
+      particularCategoryBlogs: particularCategoryBlogs,
+      quizDetails: quizDetails,
+      dppsOfBatch: dppsOfBatch,
+      lectureDetails: lectureDetails,
+      announcements: announcements,
+
+      // getBlogData: getBlogData,
+      testSeries: testSeries,
+      verifyCouponResponse: verifyCouponResponse,
+      courses: courses,
+      course: course,
+      testimonial: testimonial,
+      test: test,
+      quiz: quiz,
+      category: category,
+      subCategory: subCategory,
+      freeTestSeries: freeTestSeries,
+      latestTestSeries: latestTestSeries,
+      staff: staff,
+      youtube: youtube,
+      coupon: coupon,
+      lectures: lectures,
+      banner: banner,
+      // blog: blog,
+      // blogData: blogData,
+      categoryBlogs: categoryBlogs,
+      latestBlogs: latestBlogs,
+      blog: blog,
+      blogCategory: blogCategory,
+      blogById: blogById,
+      blogFeaturedMedia: blogFeaturedMedia,
+      loading: loading,
+      loadingForMyCourse: loadingForMyCourse,
+      selectedCategory: selectedCategory,
+      allBlogs: allBlogs,
+      myCourses: myCourses,
+      recommendedCourses: recommendedCourses,
+      myCourseByBatchId: myCourseByBatchId,
+      subjectOfBatch: subjectOfBatch,
+      lecturesOfBatch: lecturesOfBatch,
+      notesOfBatch: notesOfBatch,
+      paidCoursesData: paidCoursesData,
+      freeCoursesData: freeCoursesData,
+      searchResult: searchResult,
+      setStickyNav: setStickyNav,
+      stickyNav: stickyNav,
+      setEmiInstallment: setEmiInstallment,
+      emiInstallment: emiInstallment,
+      setSelectedPlan: setSelectedPlan,
+      selectedPlan: selectedPlan,
+      setTotalAmountOfInstallment: setTotalAmountOfInstallment,
+      totalAmountOfInstallment: totalAmountOfInstallment,
+      reInitiatePayment: reInitiatePayment,
+      emiInitiatePayment: emiInitiatePayment,
+      setSidebarExpanded: setSidebarExpanded,
+      isSidebarExpanded: isSidebarExpanded,
+      setDropDownCategory: setDropDownCategory,
+      dropdownCategory: dropdownCategory,
+      updateIsRead: updateIsRead,
+      getNotification: getNotification,
+      notifications: notifications,
+      setLoadingForTwoWay: setLoadingForTwoWay,
+      loadingForTwoWay: loadingForTwoWay,
+      setParticularQuizDetails: setParticularQuizDetails,
+      particularQuizDetails: particularQuizDetails,
+      getQuizById: getQuizById,
+      walletDetails: walletDetails,
+      getRefaralTxn: getRefaralTxn,
+      withdrawalRequest: withdrawalRequest,
+      setSelectedCategoryId: setSelectedCategoryId,
+      selectedCategoryId: selectedCategoryId,
+      postRating: postRating,
+      postReport: postReport,
+      updateCurrentCategory: updateCurrentCategory,
+      getFAQs: getFAQs,
+      faq: faq,
+
+
+    };
+
+    return (
+      <CoursesData.Provider value={contextData}>{children}</CoursesData.Provider>
+    );
   };
-
-
-  // console.log(emiInstallment)
-  let contextData = {
-    ctaBanner: ctaBanner,
-    getCTABanners: getCTABanners,
-    getCourses: getCourses,
-    getBatchDetailsById: getBatchDetailsById,
-    getAllTestSeries: getAllTestSeries,
-    getAllTestimonal: getAllTestimonal,
-    getAllQuiz: getAllQuiz,
-    getAllTest: getAllTest,
-    getAllSubCategory: getAllSubCategory,
-    getAllCategory: getAllCategory,
-    getFreeTestSeries: getFreeTestSeries,
-    getLatestTestSeries: getLatestTestSeries,
-    getAllFreeTest: getAllFreeTest,
-    getAllStaff: getAllStaff,
-    getallYoutube: getallYoutube,
-    getCoupons: getCoupons,
-    getLecturesByBatchId: getLecturesByBatchId,
-    getBanner: getBanner,
-    register: register,
-    postCTA: postCTA,
-    // getBlog: getBlog,
-    getBlogById: getBlogById,
-    getBlogs: getBlogs,
-
-    getLatestBlogs: getLatestBlogs,
-    getBlogFeaturedMedia: getBlogFeaturedMedia,
-    login: login,
-    setSelectedCategory: setSelectedCategory,
-    initiatePayment: initiatePayment,
-    verifyCoupon: verifyCoupon,
-    setVerifyCouponResponse: setVerifyCouponResponse,
-    signup: signup,
-    verifyOtp: verifyOtp,
-    resendOtp: resendOtp,
-    updateUserStream: updateUserStream,
-    updateUserlanguage: updateUserlanguage,
-    getAllBlogs: getAllBlogs,
-    getMyCourses: getMyCourses,
-    getRecommendedCourses: getRecommendedCourses,
-    getMyCoursesByBatchId: getMyCoursesByBatchId,
-    getSubjectOfBatch: getSubjectOfBatch,
-    getLecturesOfSubject: getLecturesOfSubject,
-    getNotes: getNotes,
-    getDPPs: getDPPs,
-    getLectureById: getLectureById,
-    getAnnouncements: getAnnouncements,
-    getQuizByBatch: getQuizByBatch,
-    getBlogsByCategory: getBlogsByCategory,
-
-    updateUserName: updateUserName,
-    getFreeCourses: getFreeCourses,
-    getPaidCourses: getPaidCourses,
-    freePurchaseCourses: freePurchaseCourses,
-    myProfile: myProfile,
-    myPurchase: myPurchase,
-    updateUserProfile: updateUserProfile,
-    getSiteMap: getSiteMap,
-    getSearch: getSearch,
-
-    sitemapData: sitemapData,
-    myProfileData: myProfileData,
-    myPurchaseData: myPurchaseData,
-    freePurchaseCourse: freePurchaseCourse,
-
-    particularCategoryBlogs: particularCategoryBlogs,
-    quizDetails: quizDetails,
-    dppsOfBatch: dppsOfBatch,
-    lectureDetails: lectureDetails,
-    announcements: announcements,
-
-    // getBlogData: getBlogData,
-    testSeries: testSeries,
-    verifyCouponResponse: verifyCouponResponse,
-    courses: courses,
-    course: course,
-    testimonial: testimonial,
-    test: test,
-    quiz: quiz,
-    category: category,
-    subCategory: subCategory,
-    freeTestSeries: freeTestSeries,
-    latestTestSeries: latestTestSeries,
-    staff: staff,
-    youtube: youtube,
-    coupon: coupon,
-    lectures: lectures,
-    banner: banner,
-    // blog: blog,
-    // blogData: blogData,
-    categoryBlogs: categoryBlogs,
-    latestBlogs: latestBlogs,
-    blog: blog,
-    blogCategory: blogCategory,
-    blogById: blogById,
-    blogFeaturedMedia: blogFeaturedMedia,
-    loading: loading,
-    selectedCategory: selectedCategory,
-    allBlogs: allBlogs,
-    myCourses: myCourses,
-    recommendedCourses: recommendedCourses,
-    myCourseByBatchId: myCourseByBatchId,
-    subjectOfBatch: subjectOfBatch,
-    lecturesOfBatch: lecturesOfBatch,
-    notesOfBatch: notesOfBatch,
-    paidCoursesData: paidCoursesData,
-    freeCoursesData: freeCoursesData,
-    searchResult: searchResult,
-    setStickyNav: setStickyNav,
-    stickyNav: stickyNav,
-    setEmiInstallment: setEmiInstallment,
-    emiInstallment: emiInstallment,
-    setSelectedPlan: setSelectedPlan,
-    selectedPlan: selectedPlan,
-    setTotalAmountOfInstallment: setTotalAmountOfInstallment,
-    totalAmountOfInstallment: totalAmountOfInstallment,
-    reInitiatePayment: reInitiatePayment,
-    emiInitiatePayment: emiInitiatePayment
-  };
-
-  // const msg = 'hello'
-  return (
-    <CoursesData.Provider value={contextData}>{children}</CoursesData.Provider>
-  );
-};

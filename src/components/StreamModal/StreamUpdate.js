@@ -89,7 +89,6 @@ const StreamUpdate = ({ updateStream, setUpdateStream }) => {
         setTimeout(() => { handleClose() }, 1500)
 
     };
-    // console.log('STREAM', streamList)
     return (
         <>
 

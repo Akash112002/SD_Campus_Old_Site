@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 const OrderSuccess = () => {
     const navigate = useNavigate()
     useEffect(() => {
-        setTimeout(() => { navigate('/') }, 2000)
+        setTimeout(() => { navigate('/learning') }, 2000)
     }, [])
     return (
         <div style={{ width: '100%', height: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
