@@ -15,6 +15,13 @@
   cursor: pointer;
 }
 
+.camp_store_icon {
+  color: rgba(10, 75, 122, 1) !important;
+  animation: animateWord 1s ease-in-out infinite;
+  -webkit-animation: animateWord 1s ease-in-out infinite;
+  font-size: 1.1rem;
+}
+
 .navbar .title {
   font-size: 1rem;
   text-decoration: none;

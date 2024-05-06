@@ -1,0 +1,131 @@
+import React from "react";
+import "./Campaign4.css";
+import Navbar from "../../../components/Navbar/Navbar";
+import Wrapper from "../../../components/Wrapper/Wrapper";
+import Footer from "../../campaign/sections/footer/Footer";
+import HeroSection from "../components/herosection/HeroSection";
+import Expertise from "../components/expertise/Expertise";
+import OfferCourses from "../components/offeredCourses/OfferCourses";
+import Faculties from "../components/faculties/Faculties";
+import Facilities from "../components/facilities/Facilities";
+import Vision from "../components/ourVision/Vision";
+import Journey from "../components/journey/Journey";
+import Asset from "../components/asset/Asset";
+import UGC_Exam from "../components/UGC_exam/UGC_Exam";
+import Stars from "../components/jnv_stars/Stars";
+import Testimonials from "../components/testimonials/Testimonials";
+import Recruitment from "./recruitment/Recruitment";
+import Vacancy from "./vacancy/Vacancy";
+import EntranceExam from "./entrance_exam/EntranceExam";
+import EligibilityTest from "./eligibility_test/EligibilityTest";
+import StateTET from "./state_TET/StateTET";
+import NET_Test from "./net_test/NET_Test";
+
+const Campaign4 = () => {
+  return (
+    <>
+      <Navbar campaign={true} />
+      <div className="campaign_wrapper">
+        <div>
+          <HeroSection />
+        </div>
+
+        <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
+          <Expertise />
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <OfferCourses />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <Faculties />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Facilities />
+        </div>
+
+        <div style={{ background: "rgba(133, 48, 125, 0.04)" }}>
+          <Vision />
+        </div>
+
+        <div>
+          <Journey />
+        </div>
+
+        <div>
+          <Asset />
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <UGC_Exam />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <Recruitment />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <Vacancy />
+          </Wrapper>
+        </div>
+
+        <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
+          <Wrapper>
+            <EligibilityTest />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            <StateTET />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            <NET_Test />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            <EntranceExam />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <Stars />
+          </Wrapper>
+        </div>
+
+        <div>
+          <Wrapper>
+            {" "}
+            <Testimonials />
+          </Wrapper>
+        </div>
+      </div>
+      <Footer />
+    </>
+  );
+};
+
+export default Campaign4;

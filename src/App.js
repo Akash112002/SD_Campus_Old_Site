@@ -83,6 +83,10 @@ import MyProfileAfterLogin from "./pages/after_login/pages/MyProfileAfterLogin/M
 import MyPurchaseAfterLogin from "./pages/after_login/pages/MyPurchaseAfterLogin/MyPurchaseAfterLogin";
 import TwoWay from "./pages/after_login/two-way/TwoWay";
 // import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
+import Campaign from "./pages/campaign/Campaign";
+import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
+import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
+import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -197,6 +201,10 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
+          <Route path="/campaign" element={<Campaign />} />
+          <Route path="/campaign2" element={<CampaignPage2 />} />
+          <Route path="/campaign3" element={<Campaign3 />} />
+          <Route path="/campaign4" element={<Campaign4 />} />
 
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />

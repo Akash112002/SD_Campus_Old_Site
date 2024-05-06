@@ -40,6 +40,11 @@ const TopEducators = ({ from, list }) => {
             India's Top <span className="primary_color">Educators</span> To
             Learn From
           </h1>
+          <h1 data-aos="fade-up">
+            {" "}
+            India's Top <span className="primary_color">Educators</span> To
+            Learn From
+          </h1>
         )}
         {from !== "Course Details" && (
           <>
