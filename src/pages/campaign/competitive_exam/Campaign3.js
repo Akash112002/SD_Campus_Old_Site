@@ -93,7 +93,7 @@ const Campaign3 = () => {
           </Wrapper>
         </div>
 
-        <div>
+        <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
           <Wrapper>
             {" "}
             <ExamPattern />
