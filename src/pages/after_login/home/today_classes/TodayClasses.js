@@ -32,14 +32,21 @@ const TodayClasses = ({ todayClasses }) => {
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
 
-      if (item?.lecture_type == 'YT') {
-        let secretKey = "SDCAMPUS"
-        let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-        const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-        window.open(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
+      if (item?.lecture_type == "YT") {
+        let secretKey = "SDCAMPUS";
+        let hashKey = CryptoJS.AES.encrypt(
+          String(item?._id),
+          secretKey
+        ).toString();
+        const hasKeyText = CryptoJS.enc.Base64.stringify(
+          CryptoJS.enc.Utf8.parse(hashKey)
+        );
+        window.open(
+          `/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`
+        );
       }
     } else if (curr_date <= startDate) {
-      toast.error(`Lecture is scheduled for ${item?.starting_date}`)
+      toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
@@ -73,20 +80,25 @@ const TodayClasses = ({ todayClasses }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
 
           <div className="today_classes_container">
-            {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
-              <div className="today_class_box" key={index} >
-                <div>
-                  <img
-                    src={item?.banner}
-                    style={{ width: "200px", height: "100%" }}
-                    alt="img"
-                  />
-                </div>
-                <div className="class_descrip">
-                  <h2>{item?.lecture_title ? item.lecture_title : item.lectureTitle}</h2>
-                  <p>
-                    <IoMdTime className="class_timimg_icon" />
-                    {/* {item?.starting_date?.split(" ")[1]} to{" "}
+            {todayClasses?.length > 0 ? (
+              todayClasses?.map((item, index) => (
+                <div className="today_class_box" key={index}>
+                  <div>
+                    <img
+                      src={item?.banner}
+                      style={{ width: "200px", height: "100%" }}
+                      alt="img"
+                    />
+                  </div>
+                  <div className="class_descrip">
+                    <h2>
+                      {item?.lecture_title
+                        ? item.lecture_title
+                        : item.lectureTitle}
+                    </h2>
+                    <p>
+                      <IoMdTime className="class_timimg_icon" />
+                      {/* {item?.starting_date?.split(" ")[1]} to{" "}
                     {item?.ending_date?.split(" ")[1]} */}
                       {item?.starting_time} to {item?.ending_time}
                     </p>
