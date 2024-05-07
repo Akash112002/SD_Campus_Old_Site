@@ -13,6 +13,7 @@ import Footer from "./sections/footer/Footer";
 import Faculties from "./components/faculties/Faculties";
 import Stars from "./components/jnv_stars/Stars";
 import Testimonials from "./components/testimonials/Testimonials";
+import CampaignCTA from "../home/cta/CampaignCTA";
 
 const Campaign = () => {
   return (
@@ -23,6 +24,13 @@ const Campaign = () => {
           <div>
             <HeroSection />
 
+
+            <section className="course_cta">
+              <div>
+
+                <CampaignCTA from='campaign' />
+              </div>
+            </section>
             <div>
               <RegisterDemo />
             </div>

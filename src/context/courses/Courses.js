@@ -1138,7 +1138,13 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        toast.success(res?.data?.msg);
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+        else {
+          toast.error(res?.data?.msg)
+        }
         // setBanner(res?.data);
         // alert(res?.data?.msg)
       })

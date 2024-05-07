@@ -29,6 +29,7 @@ const Counselling = ({ course, from, setOpen }) => {
         msg: "",
         category: "",
         utm_campaign: "",
+        class: '',
         utm_source: "",
         utm_medium: "",
     });
@@ -45,6 +46,7 @@ const Counselling = ({ course, from, setOpen }) => {
             phoneNumber,
             msg,
             category,
+
             utm_campaign,
             utm_source,
             utm_medium,
@@ -54,21 +56,24 @@ const Counselling = ({ course, from, setOpen }) => {
             fullName.trim() !== "" &&
             phoneNumber.trim() !== "" &&
             msg.trim() !== "" &&
-            category &&
+
+
             utm_campaign.trim() !== "" &&
             utm_medium.trim() !== "" &&
             utm_source.trim() !== ""
         ) {
             if (from == 'home-page' || from == 'campaign') {
                 localStorage.setItem('counsellingFormSubmitted', true);
+                setOpen(false)
             }
-            setOpen(false)
+
             postCTA(userDetails);
             setUserDetails({
                 fullName: "",
                 phoneNumber: "",
                 msg: "",
                 category: "",
+                class: '',
                 utm_campaign: "direct",
                 utm_source: "sdcampus_website",
                 utm_medium: "sdcampus_website",
@@ -77,6 +82,12 @@ const Counselling = ({ course, from, setOpen }) => {
             toast.error("Fill all the required details");
         }
     };
+
+    const classData = [
+        { id: 1, name: "sainik" },
+        { id: 2, name: 'teaching' }
+    ]
+
     return (<>
         <div className="free_counselling">
             <div className="free_counselling_box" style={{ backgroundColor: from == 'campaign' ? 'rgba(10, 75, 122, 1)' : '' }}>
@@ -103,7 +114,23 @@ const Counselling = ({ course, from, setOpen }) => {
                         onChange={handleChange}
                     />
 
-                    {category && category.data.length > 0 && (
+                    {from == 'campaign' && (
+                        <select
+                            id="selectBox"
+                            name="class"
+                            className="custom_select"
+                            value={userDetails.class}
+                            onChange={handleChange}
+                        >
+                            <option value="">Select Category</option>
+                            {classData?.map((item) => (
+                                <option key={item.id} value={item.id}>
+                                    {item.name}
+                                </option>
+                            ))}
+                        </select>
+                    )}
+                    {from !== 'campaign' && category && category.data.length > 0 && (
                         <select
                             id="selectBox"
                             name="category"

@@ -147,7 +147,6 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  console.log("efdgrvf", faq)
   return (
     <>
       <Modal

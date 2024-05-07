@@ -29,10 +29,10 @@ const HeroSection = () => {
               exams.
             </p>
             <div className="c2_hero_buttons">
-              <button className="c2_register-btn" onClick={() => { navigate(`/login?ref=${window.location.href}`) }}>
+              <button className="c2_register-btn" onClick={() => { navigate(`/login?ref=${window.location.hostname}/competitive-exam`) }}>
                 Register Now <HiArrowLongRight className="btn-right_icon" />
               </button>
-              <button className="c2_login-btn" onClick={() => { navigate(`/login?ref=${window.location.href}`) }}>
+              <button className="c2_login-btn" onClick={() => { navigate(`/login?ref=${window.location.hostname}/competitive-exam`) }}>
                 Login <HiArrowLongRight className="btn-right_icon" />
               </button>
             </div>
