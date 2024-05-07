@@ -19,10 +19,10 @@ let dayjs = require("dayjs");
 // const socket = io.connect("http://localhost:3003/mediasoup", {
 //     transports: ["websocket"],
 // });
-const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-// const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
-//     transports: ["websocket"],
-// });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+    transports: ["websocket"],
+});
 
 const TwoWay = () => {
 
@@ -899,6 +899,38 @@ const TwoWay = () => {
 
     }, [loadingForTwoWay])
     // //console.log('lecture details via api', lectureDetails?._id)
+
+
+
+    //camera toggle
+    const handleCameraOff = () => {
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        videoTrack.enabled = false;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
+    const handleCameraOn = () => {
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        videoTrack.enabled = true;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
     return (
         <>
             <Toaster />
@@ -965,7 +997,7 @@ const TwoWay = () => {
                         </div>
                     ) : (
                         <div className="two-way-left" >
-                            <TwoWayVideo isProduceStart={isProduceStart} onDoubleClickHandler={onDoubleClickHandler} />
+                            <TwoWayVideo isProduceStart={isProduceStart} onDoubleClickHandler={onDoubleClickHandler} handleCameraOff={handleCameraOff} handleCameraOn={handleCameraOn} />
                         </div>
                     )}
 

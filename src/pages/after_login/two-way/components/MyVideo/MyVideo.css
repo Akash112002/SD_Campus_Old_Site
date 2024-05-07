@@ -27,6 +27,27 @@
     outline: none
 }
 
+.camera-on-off,
+.mic-on-off,
+.call-end {
+    position: absolute;
+    bottom: 10px;
+    right: 55%;
+    cursor: pointer;
+    z-index: 1000;
+    background: transparent;
+    border: none;
+    outline: none
+}
+
+.mic-on-off {
+    right: 45%;
+}
+
+.call-end {
+    right: 35%;
+}
+
 .pip-exit-my-video {
     position: absolute;
     top: 10px;
