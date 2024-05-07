@@ -7,7 +7,7 @@ const OfferCourses = () => {
   const { getCourses, courses } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses();
+    getCourses('');
   }, []);
 
   console.log("offered courses" + courses);
