@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 25%;
+  width: 27%;
   font-size: 0.9rem;
   cursor: pointer;
   font-weight: 600;
@@ -71,5 +71,22 @@
     margin: 0 auto;
     display: flex;
     justify-content: center;
+  }
+
+  .ugc_net_right > img {
+    width: 70%;
+  }
+}
+
+@media (max-width: 500px) {
+  .ugc_net_left {
+    text-align: center;
+  }
+
+  .ugc_net_left > button {
+    width: 50%;
+  }
+  .ugc_net_right > img {
+    width: 90%;
   }
 }

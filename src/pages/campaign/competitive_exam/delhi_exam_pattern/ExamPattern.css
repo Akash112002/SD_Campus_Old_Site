@@ -16,6 +16,10 @@
   gap: 10px;
 }
 
+.exam_pattern_table {
+  width: 100%;
+}
+
 .exam_pattern_container > h1 {
   color: rgba(10, 75, 122, 1);
 }

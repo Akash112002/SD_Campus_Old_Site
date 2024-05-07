@@ -8,7 +8,8 @@ import { selectClasses } from "@mui/material";
 const DropdownOption = ({
   selectedCategory,
   setSelectedCategory,
-  category, from
+  category,
+  from,
   campaign,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -17,16 +18,20 @@ const DropdownOption = ({
     setIsOpen(!isOpen);
   };
 
-  const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
+  const { setDropDownCategory, setSelectedCategoryId } =
+    useContext(CoursesData);
   useEffect(() => {
     // setDropDownCategory('')
     // setSelectedCategory('')
-  }, [])
+  }, []);
 
   const navigate = useNavigate();
   return (
     <>
       <div className="dropdown">
+        {selectedCategory != "" && selectedCategory !== "All"
+          ? selectedCategory
+          : "All Courses"}{" "}
         <button
           onClick={toggleDropdown}
           className="dropdown-button"
@@ -35,53 +40,52 @@ const DropdownOption = ({
             borderColor: campaign ? "rgba(10, 75, 122, 1)" : "",
           }}
         >
-          {selectedCategory != "" && selectedCategory !== "All"
+          {selectedCategory != "" &&
+          selectedCategory !== "All" &&
+          selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
-          <button onClick={toggleDropdown} className="dropdown-button">
-            {(selectedCategory != "" && selectedCategory !== 'All' && selectedCategory !== null) ? selectedCategory : "All Courses"}{" "}
-            <ArrowDropDownIcon className="arrow_down" />
-          </button>
-          {isOpen && (
-            <div className="dropdown-content">
-              {/* <NavLink to="/railway">Railway </NavLink> */}
-              {category?.data?.map((item, index) => {
-                return (
-                  <div
-                    key={index}
-                    // to={`/category/${item?.name}`}
-                    style={{ cursor: "pointer" }}
-                    onClick={() => {
-                      setSelectedCategory(item?.name);
-                      setSelectedCategoryId(item?.id)
-                      setDropDownCategory(item?.slug)
-                      toggleDropdown()
-                      localStorage.setItem('currentCategoryName', item?.name)
-                      localStorage.setItem('currentCategoryId', item?.id)
-                      localStorage.setItem('currentCategorySlug', item?.slug)
-                      if (from == 'after-login') {
-                        setSelectedCategoryId(item?.id)
-                        setDropDownCategory(item?.slug)
-                        // navigate(
-                        //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
-                        //   { state: { id: item?.id, name: item?.name } }
-                        // );
-                      }
-                      else {
-                        navigate(
-                          `/${item?.slug !== "" ? item?.slug : "category"}`,
-                          { state: { id: item?.id, name: item?.name } }
-                        );
-                      }
-                    }}
-                  >
-                    {item?.name}
-                  </div>
-                );
-              })}
-            </div>
-          )}
-      </div >
+          <ArrowDropDownIcon className="arrow_down" />
+        </button>
+        {isOpen && (
+          <div className="dropdown-content">
+            {/* <NavLink to="/railway">Railway </NavLink> */}
+            {category?.data?.map((item, index) => {
+              return (
+                <div
+                  key={index}
+                  // to={`/category/${item?.name}`}
+                  style={{ cursor: "pointer" }}
+                  onClick={() => {
+                    setSelectedCategory(item?.name);
+                    setSelectedCategoryId(item?.id);
+                    setDropDownCategory(item?.slug);
+                    toggleDropdown();
+                    localStorage.setItem("currentCategoryName", item?.name);
+                    localStorage.setItem("currentCategoryId", item?.id);
+                    localStorage.setItem("currentCategorySlug", item?.slug);
+                    if (from == "after-login") {
+                      setSelectedCategoryId(item?.id);
+                      setDropDownCategory(item?.slug);
+                      // navigate(
+                      //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                      //   { state: { id: item?.id, name: item?.name } }
+                      // );
+                    } else {
+                      navigate(
+                        `/${item?.slug !== "" ? item?.slug : "category"}`,
+                        { state: { id: item?.id, name: item?.name } }
+                      );
+                    }
+                  }}
+                >
+                  {item?.name}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
     </>
   );
 };

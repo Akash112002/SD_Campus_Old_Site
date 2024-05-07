@@ -1,12 +1,13 @@
 import React, { useContext, useEffect } from "react";
 import "./OfferCourses.css";
 import { CoursesData } from "../../../../context/courses/Courses";
+import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const OfferCourses = () => {
   const { getCourses, courses } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses("police-exams");
+    getCourses();
   }, []);
 
   console.log("offered courses" + courses);
@@ -20,7 +21,9 @@ const OfferCourses = () => {
             <p style={{ color: "rgba(228, 110, 48, 1)" }}> View All </p>
           </div>
 
-          <div className="offered_courses_wrapper"></div>
+          <div className="offered_courses_wrapper">
+            <CourseExamBox courses={courses?.data?.batches} />
+          </div>
         </div>
       </div>
     </>

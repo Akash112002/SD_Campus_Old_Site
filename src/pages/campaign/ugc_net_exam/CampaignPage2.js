@@ -83,9 +83,7 @@ const CampaignPage2 = () => {
         </div>
 
         <div>
-          <Wrapper>
-            <Pattern />
-          </Wrapper>
+          <Wrapper>{/* <Pattern /> */}</Wrapper>
         </div>
 
         <div>

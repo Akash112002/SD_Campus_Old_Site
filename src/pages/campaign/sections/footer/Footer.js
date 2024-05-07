@@ -5,7 +5,6 @@ import { FaXTwitter } from "react-icons/fa6";
 import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
-
 import { FaFacebookF } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 import logo from "../../../../assets/logo2.png";
@@ -13,10 +12,10 @@ import logo from "../../../../assets/logo2.png";
 const Footer = () => {
   return (
     <>
-      <footer className="footer_camp">
+      <footer className="footer_camp2">
         <Wrapper>
-          <div className="footer_down">
-            <div className="descrip2">
+          <div className="footer_down2">
+            <div className="descrip3">
               <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
@@ -30,7 +29,7 @@ const Footer = () => {
               </p>
             </div>
 
-            <div className="company">
+            <div className="company2">
               <h3>Company</h3>
               <NavLink to="/">
                 <p>Home</p>
@@ -54,7 +53,7 @@ const Footer = () => {
                 <p>Online Support</p>
               </NavLink> */}
             </div>
-            <div className="footer_courses">
+            <div className="footer_courses2">
               <h3>Products</h3>
               <NavLink to="/my-courses">
                 <p>Live Classes</p>
@@ -70,7 +69,7 @@ const Footer = () => {
               </NavLink>
             </div>
 
-            <div className="other_courses">
+            <div className="other_courses2">
               <h3>Latest Online Coaching</h3>
               <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
@@ -85,7 +84,7 @@ const Footer = () => {
                 <p>NVS Online</p>
               </NavLink> */}
             </div>
-            <div className="policies">
+            <div className="policies2">
               <h3>Policies</h3>
               <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
@@ -102,10 +101,10 @@ const Footer = () => {
               /> */}
             </div>
           </div>
-          <div className="upper_part">
-            <div className="upper_left">
+          <div className="upper_part2">
+            <div className="upper_left2">
               <p>FOLLOW US</p>
-              <div className="socials">
+              <div className="socials2">
                 <a
                   href="https://www.linkedin.com/company/sd-campus/"
                   target="_blank"
@@ -143,7 +142,7 @@ const Footer = () => {
                 </a>
               </div>
             </div>
-            <div className="upper_right">
+            <div className="upper_right2">
               <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
                 <button>
                   {" "}

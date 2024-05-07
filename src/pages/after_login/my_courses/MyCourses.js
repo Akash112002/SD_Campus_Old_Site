@@ -13,7 +13,7 @@ import poster1 from "../../../assets/category/poster1.png";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
 import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import Banner from "../../home/banner/Banner";
 import SideBar from "../../../components/Sidebar/SideBar";
 import ReactPlayer from "react-player";
@@ -43,15 +43,13 @@ const MyCourses = ({ from }) => {
     }
   }, []);
 
-
   const navigate = useNavigate();
 
-  const [showDemoVideo, setShowDemoVideo] = useState(false)
-  const [demoVideo, setDemoVideoLink] = useState('')
+  const [showDemoVideo, setShowDemoVideo] = useState(false);
+  const [demoVideo, setDemoVideoLink] = useState("");
 
   return (
     <>
-
       {showDemoVideo && (
         <div className="demo-video-modal">
           <CloseIcon
@@ -113,7 +111,10 @@ const MyCourses = ({ from }) => {
                               Start on{" "}
                               <span
                                 style={{ fontWeight: "600", color: "#000" }}
-                              > {item?.startingDate}</span>{" "}
+                              >
+                                {" "}
+                                {item?.startingDate}
+                              </span>{" "}
                               | End on{" "}
                               <span
                                 style={{ fontWeight: "600", color: "#000" }}
@@ -154,20 +155,13 @@ const MyCourses = ({ from }) => {
             )}
           </div>
 
-          {/* <div className="recommended_courses">
-            <div className="category_upper" style={{ marginBottom: "1rem" }}>
-              {" "}
-              <h2>Recommended courses for You</h2>
-              <div>
-                <p>View All</p>
-              </div>
-            </div>
-
-            <Course_Exam_Box courses={recommendedCourses} from='myCourses' />
-          </div> */}
-
           <div className="youtube_free_courses">
-            <VideoBox yt_title="Free Learning" view="View All" setDemoVideoLink={setDemoVideoLink} setShowDemoVideo={setShowDemoVideo} />
+            <VideoBox
+              yt_title="Free Learning"
+              view="View All"
+              setDemoVideoLink={setDemoVideoLink}
+              setShowDemoVideo={setShowDemoVideo}
+            />
           </div>
         </Wrapper>
       </div>

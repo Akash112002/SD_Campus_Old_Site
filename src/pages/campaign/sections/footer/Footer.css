@@ -1,16 +1,16 @@
-.footer_camp {
+.footer_camp2 {
   background: rgba(10, 75, 122, 0.04);
   padding: 1rem;
   width: 100%;
 }
 
-.descrip2 > p {
+.descrip3 > p {
   font-size: 15px;
   color: rgba(72, 101, 129, 1);
   line-height: 25px;
 }
 
-.upper_part {
+.upper_part2 {
   display: flex;
   width: 100%;
   align-items: center;
@@ -19,45 +19,45 @@
   margin-bottom: 1rem;
 }
 
-.upper_left,
-.upper_right {
+.upper_left2,
+.upper_right2 {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2rem;
 }
 
-.upper_left > p {
+.upper_left2 > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
 }
 
-.upper_right > p {
+.upper_right2 > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
 }
 
-.upper_right > a > p {
+.upper_right2 > a > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
 }
 
-.upper_right .whatsapp {
+.upper_right2 .whatsapp {
   font-size: 25px !important;
   color: #fff;
   cursor: pointer;
 }
 
-.socials {
+.socials2 {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
-.socials > a {
+.socials2 > a {
   border: 1px solid rgba(10, 75, 122, 1);
   padding: 7px;
   display: flex;
@@ -71,7 +71,7 @@
   color: rgba(10, 75, 122, 1);
 }
 
-.footer_down {
+.footer_down2 {
   width: 100%;
   margin-top: 4rem;
   display: grid;
@@ -79,48 +79,48 @@
   gap: 2rem;
 }
 
-.footer_down .descrip2 {
+.footer_down2 .descrip3 {
   display: flex;
   flex-direction: column;
   /* align-items: center; */
   gap: 1rem;
 }
 
-.descrip2 > img {
+.descrip3 > img {
   width: 13rem;
   margin-top: -1.5rem;
 }
 
-.call_us,
-.company,
-.footer_courses,
-.other_courses,
-.policies {
+.call_us2,
+.company2,
+.footer_courses2,
+.other_courses2,
+.policies2 {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
 }
 
-.call_us > h3,
-.company > h3,
-.footer_courses > h3,
-.other_courses > h3,
-.policies > h3 {
+.call_us2 > h3,
+.company2 > h3,
+.footer_courses2 > h3,
+.other_courses2 > h3,
+.policies2 > h3 {
   color: rgba(10, 75, 122, 1);
   font-size: 17px;
 }
 
-.call_us > p,
-.company > a > p,
-.footer_courses > a > p,
-.other_courses > a > p,
-.policies > a > p {
+.call_us2 > p,
+.company2 > a > p,
+.footer_courses2 > a > p,
+.other_courses2 > a > p,
+.policies2 > a > p {
   color: rgba(72, 101, 129, 1);
   font-size: 15px;
   font-weight: 500;
 }
 
-.upper_right > a > button {
+.upper_right2 > a > button {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -134,19 +134,19 @@
 }
 
 @media (max-width: 940px) {
-  .upper_left > p {
+  .upper_left2 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right > p {
+  .upper_right2 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right .whatsapp {
+  .upper_right2 .whatsapp {
     font-size: 22px !important;
     color: #fff;
   }
@@ -155,16 +155,16 @@
     gap: 0.8rem;
   }
 
-  .footer_down {
+  .footer_down2 {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .upper_left,
-  .upper_right {
+  .upper_left2,
+  .upper_right2 {
     gap: 1rem;
   }
 
-  .upper_part {
+  .upper_part2 {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -175,42 +175,42 @@
 }
 
 @media (max-width: 480px) {
-  .upper_left {
+  .upper_left2 {
     display: flex;
     flex-direction: column;
   }
 
-  .footer_down {
+  .footer_down2 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .descrip2 > img {
+  .descrip3 > img {
     width: 10rem;
   }
 
-  .call_us > h3,
-  .company > h3,
-  .footer_courses > h3,
-  .other_courses > h3,
-  .policies > h3 {
+  .call_us2 > h3,
+  .company2 > h3,
+  .footer_courses2 > h3,
+  .other_courses2 > h3,
+  .policies2 > h3 {
     font-size: 16px;
   }
 
-  .call_us > p,
-  .company > a > p,
-  .footer_courses > a > p,
-  .other_courses > a > p,
-  .policies > a > p {
+  .call_us2 > p,
+  .company2 > a > p,
+  .footer_courses2 > a > p,
+  .other_courses2 > a > p,
+  .policies2 > a > p {
     font-size: 14px;
   }
 
-  .descrip2 > p {
+  .descrip3 > p {
     font-size: 15px;
   }
 }
 
 @media (max-width: 350px) {
-  .upper_part {
+  .upper_part2 {
     margin-top: 2rem;
   }
 }

@@ -39,8 +39,7 @@ const Navbar = ({ from, campaign }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       if (scrollTop > 400) {
-        if (from == "courseDetails"
-        ) {
+        if (from == "courseDetails") {
           setIsScrolled(true);
         } else {
           setIsScrolled(false);
@@ -158,7 +157,6 @@ const Navbar = ({ from, campaign }) => {
     window.location.reload();
   };
 
-
   return (
     <>
       <nav className="navbar" style={{ position: !isScrolled ? "sticky" : "" }}>
@@ -181,57 +179,6 @@ const Navbar = ({ from, campaign }) => {
             />
           </div>
         </div>
-
-        {campaign ? (
-          <div className="mid_section">
-            {" "}
-            <div className="menu_section">
-              <ul className={menuOpen ? "open" : ""}>
-                {menuOptions.map((item, index) => (
-                  <React.Fragment key={index}>
-                    {item.title === "Store" && "Search" ? (
-                      <>
-                        <li className="mobile_li">
-                          <div
-                            className="store_icon"
-                            style={{ color: "rgba(10, 75, 122, 1)" }}
-                          >
-                            {item?.icon ? item.icon : null}
-                          </div>
-                          <NavLink
-                            className="title"
-                            to={item.path}
-                            style={{ color: "rgba(10, 75, 122, 1)" }}
-                          >
-                            {item.title}
-                          </NavLink>
-                        </li>
-                        <li>
-                          <div className="mobile_search">
-                            <input type="text" placeholder="Search here..." />
-                          </div>
-                        </li>
-                      </>
-                    ) : (
-                      <li key={index}>
-                        <div>{item?.icon ? item.icon : null}</div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
-                          {item.title}
-                        </NavLink>
-                      </li>
-                    )}
-                  </React.Fragment>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : (
-          ""
-        )}
 
         <div className="right_section">
           <div
@@ -259,44 +206,38 @@ const Navbar = ({ from, campaign }) => {
             </div>
           </div>
 
-          {!campaign && (
-            <div className="menu_section">
-              <ul className={menuOpen ? "open" : ""}>
-                {menuOptions.map((item, index) => (
-                  <React.Fragment key={index}>
-                    {item.title === "Store" && "Search" ? (
-                      <>
-                        <li className="mobile_li">
-                          <div className="store_icon">
-                            {item?.icon ? item.icon : null}
-                          </div>
-                          <NavLink className="title" to={item.path}>
-                            {item.title}
-                          </NavLink>
-                        </li>
-                        <li>
-                          <div className="mobile_search">
-                            <input type="text" placeholder="Search here..." />
-                          </div>
-                        </li>
-                      </>
-                    ) : (
-                      <li key={index}>
-                        <div>{item?.icon ? item.icon : null}</div>
-                        <NavLink
-                          className="title"
-                          to={item.path}
-                          target="_blank"
-                        >
+          <div className="menu_section">
+            <ul className={menuOpen ? "open" : ""}>
+              {menuOptions.map((item, index) => (
+                <React.Fragment key={index}>
+                  {item.title === "Store" && "Search" ? (
+                    <>
+                      <li className="mobile_li">
+                        <div className="store_icon">
+                          {item?.icon ? item.icon : null}
+                        </div>
+                        <NavLink className="title" to={item.path}>
                           {item.title}
                         </NavLink>
                       </li>
-                    )}
-                  </React.Fragment>
-                ))}
-              </ul>
-            </div>
-          )}
+                      <li>
+                        <div className="mobile_search">
+                          <input type="text" placeholder="Search here..." />
+                        </div>
+                      </li>
+                    </>
+                  ) : (
+                    <li key={index}>
+                      <div>{item?.icon ? item.icon : null}</div>
+                      <NavLink className="title" to={item.path} target="_blank">
+                        {item.title}
+                      </NavLink>
+                    </li>
+                  )}
+                </React.Fragment>
+              ))}
+            </ul>
+          </div>
 
           <NavLink
             to={
@@ -310,7 +251,10 @@ const Navbar = ({ from, campaign }) => {
               <MdOutlineShoppingCartCheckout
                 className={campaign ? "camp_store_icon" : "store_icon "}
               />
-              <span className={campaign ? "camp_store_icon" : "store_icon "}>
+              <span
+                className={campaign ? "camp_store_icon" : "store_icon "}
+                style={{ fontSize: "16px" }}
+              >
                 {" "}
                 Store
               </span>
@@ -347,7 +291,10 @@ const Navbar = ({ from, campaign }) => {
                   className=""
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "600" }} className="navbar-username-text">
+                <p
+                  style={{ fontWeight: "600" }}
+                  className="navbar-username-text"
+                >
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>
