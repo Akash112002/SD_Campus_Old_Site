@@ -23,12 +23,9 @@ import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
-
   const navigate = useNavigate();
 
   var previousPageURL = document.refrer;
-
-
 
   const [courses, setCourses] = useState();
   const [course, setCourse] = useState();
@@ -75,16 +72,20 @@ export const CoursesDataContext = ({ children }) => {
   const [searchResult, setSearchResult] = useState([]);
   const [stickyNav, setStickyNav] = useState(true);
 
-  const [emiInstallment, setEmiInstallment] = useState(0)
-  const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState('')
+  const [emiInstallment, setEmiInstallment] = useState(0);
+  const [totalAmountOfInstallment, setTotalAmountOfInstallment] = useState("");
 
   //sidebar
-  const [isSidebarExpanded, setSidebarExpanded] = useState(true)
+  const [isSidebarExpanded, setSidebarExpanded] = useState(true);
 
   //selected Category
 
-  const [selectedCategory, setSelectedCategory] = useState(localStorage?.getItem('currentCategoryName'));
-  const [selectedCategoryId, setSelectedCategoryId] = useState(localStorage?.getItem('currentCategoryId'));
+  const [selectedCategory, setSelectedCategory] = useState(
+    localStorage?.getItem("currentCategoryName")
+  );
+  const [selectedCategoryId, setSelectedCategoryId] = useState(
+    localStorage?.getItem("currentCategoryId")
+  );
 
   //payment
   const [initiatePaymentDetails, setInitiatePaymnetDetails] = useState();
@@ -94,23 +95,24 @@ export const CoursesDataContext = ({ children }) => {
   const [ctaBanner, setCtaBanner] = useState([]);
 
   //Feed-section
-  const [allFeed, setAllFeed] = useState([])
-  const [postData, setPostData] = useState([])
-  const [postComments, setPostComments] = useState([])
-  const [commentsLoading, setCommentsLoading] = useState(false)
+  const [allFeed, setAllFeed] = useState([]);
+  const [postData, setPostData] = useState([]);
+  const [postComments, setPostComments] = useState([]);
+  const [commentsLoading, setCommentsLoading] = useState(false);
 
   //Today-Classes
-  const [todayClasses, setTodayClasses] = useState([])
+  const [todayClasses, setTodayClasses] = useState([]);
 
   //Dropdown-category
-  const [dropdownCategory, setDropDownCategory] = useState(localStorage?.getItem('currentCategorySlug'))
+  const [dropdownCategory, setDropDownCategory] = useState(
+    localStorage?.getItem("currentCategorySlug")
+  );
 
   //notifications
-  const [notifications, setNotifications] = useState()
-
+  const [notifications, setNotifications] = useState();
 
   //getFAQs
-  const [faq, setFaq] = useState()
+  const [faq, setFaq] = useState();
   //getFAQs
   const getFAQs = async (data) => {
     // setLoading(true);
@@ -132,8 +134,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setFaq(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           // toast.error('No Classes')
           // navigate("/404");
         }
@@ -141,7 +142,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //wallet
-  const [walletDetails, setWalletDetails] = useState()
+  const [walletDetails, setWalletDetails] = useState();
   //wallet
   const getRefaralTxn = async (quizId) => {
     // setLoading(true);
@@ -163,16 +164,13 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setWalletDetails(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           // toast.error('No Classes')
           // navigate("/404");
         }
       })
       .catch((e) => console.log(e));
   };
-
-
 
   const withdrawalRequest = (details) => {
     const token = localStorage.getItem("token");
@@ -185,7 +183,6 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/withdrawalRequest`,
@@ -197,15 +194,13 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          getRefaralTxn()
-          toast.success('Request Sent...')
-
+          getRefaralTxn();
+          toast.success("Request Sent...");
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-
 
   //rating
   const postRating = (details) => {
@@ -219,7 +214,6 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postRating`,
@@ -231,9 +225,7 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-
-          toast.success('Rating Posted...')
-
+          toast.success("Rating Posted...");
         }
         // setBanner(res?.data);
       })
@@ -251,7 +243,6 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postReport`,
@@ -263,9 +254,7 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-
-          toast.success('Report Sent...')
-
+          toast.success("Report Sent...");
         }
         // setBanner(res?.data);
       })
@@ -283,7 +272,6 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/updateCurrentCategory`,
@@ -295,18 +283,15 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-
-          toast.success('Report Sent...')
-
+          toast.success("Report Sent...");
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
 
-
   //quiz
-  const [particularQuizDetails, setParticularQuizDetails] = useState()
+  const [particularQuizDetails, setParticularQuizDetails] = useState();
   //quiz
   const getQuizById = async (quizId) => {
     // setLoading(true);
@@ -328,8 +313,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setParticularQuizDetails(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           // toast.error('No Classes')
           // navigate("/404");
         }
@@ -358,8 +342,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setNotifications(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           // toast.error('No Classes')
           // navigate("/404");
         }
@@ -388,17 +371,15 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-          getNotification()
+          getNotification();
           // getAllFeed()
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
-
 
   //Today Classes
   const getTodayClasses = async () => {
@@ -421,15 +402,13 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setTodayClasses(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           // toast.error('No Classes')
           // navigate("/404");
         }
       })
       .catch((e) => console.log(e));
   };
-
 
   //Feed API
   const getAllFeed = async () => {
@@ -452,8 +431,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setAllFeed(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           navigate("/404");
         }
       })
@@ -477,11 +455,9 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res.data.status) {
-
           setPostData(res?.data?.data);
           // setLoading(false);
-        }
-        else {
+        } else {
           navigate("/404");
         }
       })
@@ -507,8 +483,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setPostComments(res?.data?.data);
           setCommentsLoading(false);
-        }
-        else {
+        } else {
           navigate("/404");
         }
       })
@@ -536,8 +511,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-
-          getAllFeed()
+          getAllFeed();
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
@@ -554,7 +528,6 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-
   const replyToComments = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -565,7 +538,6 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
-
 
     axios
       .post(
@@ -578,8 +550,8 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          toast.success('Comment Added...')
-          getCommentsByPostId(details?.postId)
+          toast.success("Comment Added...");
+          getCommentsByPostId(details?.postId);
         }
         // setBanner(res?.data);
       })
@@ -607,8 +579,8 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          toast.success('Comment Added...')
-          getCommentsByPostId(details?.postId)
+          toast.success("Comment Added...");
+          getCommentsByPostId(details?.postId);
         }
         // setBanner(res?.data);
       })
@@ -637,8 +609,8 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          toast.success('Comment Deleted...')
-          getCommentsByPostId(details?.postId)
+          toast.success("Comment Deleted...");
+          getCommentsByPostId(details?.postId);
         }
         // setBanner(res?.data);
       })
@@ -666,16 +638,13 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          toast.success('Comment Deleted...')
-          getCommentsByPostId(details?.postId)
+          toast.success("Comment Deleted...");
+          getCommentsByPostId(details?.postId);
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-
-
-
 
   const getCTABanners = async (link, linkWith) => {
     setLoading(true);
@@ -697,14 +666,12 @@ export const CoursesDataContext = ({ children }) => {
         if (res.data.status) {
           setCtaBanner(res?.data?.data);
           setLoading(false);
-        }
-        else {
+        } else {
           navigate("/404");
         }
       })
       .catch((e) => console.log(e));
   };
-
 
   const getCourses = async (stream, limit, from) => {
     setLoading(true);
@@ -738,7 +705,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const [selectedPlan, setSelectedPlan] = useState('')
+  const [selectedPlan, setSelectedPlan] = useState("");
   const getBatchDetailsById = async (slug) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -756,7 +723,7 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           setCourse(res?.data);
-          setSelectedPlan(res?.data?.data?.emiOptions[0])
+          setSelectedPlan(res?.data?.data?.emiOptions[0]);
         } else {
           navigate("/404");
         }
@@ -1142,7 +1109,6 @@ export const CoursesDataContext = ({ children }) => {
                 }
               }
             } else if (res?.data?.msg == "You are not our user") {
-
               toast.error("Invalid Id Or Password");
             }
           } else {
@@ -1427,7 +1393,12 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const emiInitiatePayment = async (emiId, courseOrderId, installmentNumber, amount) => {
+  const emiInitiatePayment = async (
+    emiId,
+    courseOrderId,
+    installmentNumber,
+    amount
+  ) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1436,7 +1407,12 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { emiId: emiId, courseOrderId: courseOrderId, installmentNumber, amount };
+    const data = {
+      emiId: emiId,
+      courseOrderId: courseOrderId,
+      installmentNumber,
+      amount,
+    };
 
     axios
       .post(
@@ -1624,9 +1600,9 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
           localStorage.setItem("isLoggedIn", true);
-          localStorage.setItem("currentCategoryName", '');
-          localStorage.setItem("currentCategoryId", '');
-          localStorage.setItem("currentCategorySlug", '');
+          localStorage.setItem("currentCategoryName", "");
+          localStorage.setItem("currentCategoryId", "");
+          localStorage.setItem("currentCategorySlug", "");
           localStorage.removeItem("isOtpAccess");
           if (
             (res?.data?.data?.name == "Name") |
@@ -2028,8 +2004,8 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [loadingForTwoWay, setLoadingForTwoWay] = useState(true)
-  const getLectureById = async (id, slug, from = '') => {
+  const [loadingForTwoWay, setLoadingForTwoWay] = useState(true);
+  const getLectureById = async (id, slug, from = "") => {
     setLoadingForTwoWay(true);
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2049,16 +2025,13 @@ export const CoursesDataContext = ({ children }) => {
         // setBlog(res?.data?.data);
 
         setLectureDetails(res?.data?.data);
-        if (from == 'two-way') {
+        if (from == "two-way") {
           // document.getElementById('join-button').click()
           setTimeout(() => {
             setLoadingForTwoWay(false);
             // document.getElementById('join-button').click()
-
-          }, 1000)
-
+          }, 1000);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -2281,10 +2254,8 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-
-
   //twoway
-  const [tranportState, setTranportState] = useState('')
+  const [tranportState, setTranportState] = useState("");
   let contextData = {
     setTranportState: setTranportState,
     tranportState: tranportState,
@@ -2444,8 +2415,6 @@ export const CoursesDataContext = ({ children }) => {
     updateCurrentCategory: updateCurrentCategory,
     getFAQs: getFAQs,
     faq: faq,
-
-
   };
 
   return (

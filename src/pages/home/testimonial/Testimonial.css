@@ -1,4 +1,4 @@
-.testimonial_wrapper>h1 {
+.testimonial_wrapper > h1 {
   margin-top: 1.8rem;
   font-weight: 600;
 }
@@ -47,16 +47,16 @@
   margin-bottom: 1rem;
 }
 
-.testimonial_box>img {
+.testimonial_box > img {
   position: absolute;
   width: 3rem;
 }
 
-.testimonial_box>.upper_quote {
+.testimonial_box > .upper_quote {
   top: -1rem;
 }
 
-.testimonial_box>.lower_quote {
+.testimonial_box > .lower_quote {
   bottom: -1rem;
   right: 1rem;
 }
@@ -86,7 +86,6 @@
 
 .testimmonial_card_conatiner {
   display: flex;
-  flex-direction: row;
   gap: 40px;
   overflow-x: scroll;
   height: 100%;
@@ -112,7 +111,7 @@
   margin-top: 1rem;
 }
 
-.testi_desctip>img {
+.testi_desctip > img {
   height: 80px;
   width: 80px;
 }
@@ -136,7 +135,7 @@
 }
 
 @media (max-width: 550px) {
-  .testimonial_wrapper>h1 {
+  .testimonial_wrapper > h1 {
     font-size: 1.3rem;
   }
 
