@@ -59,7 +59,7 @@ const Counselling = ({ course, from, setOpen }) => {
             utm_medium.trim() !== "" &&
             utm_source.trim() !== ""
         ) {
-            if (from == 'home-page') {
+            if (from == 'home-page' || from == 'campaign') {
                 localStorage.setItem('counsellingFormSubmitted', true);
             }
             setOpen(false)
@@ -79,7 +79,7 @@ const Counselling = ({ course, from, setOpen }) => {
     };
     return (<>
         <div className="free_counselling">
-            <div className="free_counselling_box">
+            <div className="free_counselling_box" style={{ backgroundColor: from == 'campaign' ? 'rgba(10, 75, 122, 1)' : '' }}>
                 <div className="free_counselling_up">
                     <h2>Get Free Counselling</h2>
                     <p>
@@ -129,7 +129,7 @@ const Counselling = ({ course, from, setOpen }) => {
                     />
                 </div>
                 {/* <button className="try_free_classes" onClick={sendCTA}>Try Free Classes <BsArrowRight /></button> */}
-                <p className="try_free_classes" style={{ fontSize: from == 'home-page' ? '1.5rem' : '' }} onClick={sendCTA}>
+                <p className="try_free_classes" style={{ fontSize: (from == 'home-page' || from == 'campaign') ? '1.5rem' : '', color: from == 'campaign' ? 'rgba(10, 75, 122, 1)' : '' }} onClick={sendCTA}>
                     {from == 'home-page' ? 'Talk to Counsellor ' : 'Book free Demo'} <BsArrowRight />
                 </p>
             </div>

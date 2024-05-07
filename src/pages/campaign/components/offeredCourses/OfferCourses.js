@@ -7,10 +7,10 @@ const OfferCourses = () => {
   const { getCourses, courses } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses();
+    getCourses('');
   }, []);
 
-  console.log("offered courses" + courses);
+  // console.log("offered courses" + courses);
   return (
     <>
       <div className="offered_course_wrapper">

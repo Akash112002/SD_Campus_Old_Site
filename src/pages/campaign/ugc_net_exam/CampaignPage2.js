@@ -18,15 +18,25 @@ import Eligibility from "./eligibility/Eligibility";
 import Pattern from "./pattern/Pattern";
 import Dates from "./dates/Dates";
 import Prepare from "../components/prepare/Prepare";
+import CampaignCTA from "../../home/cta/CampaignCTA";
+import { Toaster } from "react-hot-toast";
 
 const CampaignPage2 = () => {
   return (
     <>
+      <Toaster />
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
           <HeroSection />
         </div>
+
+        <section className="course_cta">
+          <div>
+
+            <CampaignCTA from='campaign' />
+          </div>
+        </section>
 
         <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
           <Expertise />

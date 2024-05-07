@@ -21,10 +21,13 @@ import Testimonials from "../components/testimonials/Testimonials";
 import ExamPattern from "./delhi_exam_pattern/ExamPattern";
 import DelhiPolice_Syllabus from "./delhi_police_syllabus/DelhiPolice_Syllabus";
 import Tests from "./pe_mt_tests/Tests";
+import CampaignCTA from "../../home/cta/CampaignCTA";
+import { Toaster } from "react-hot-toast";
 
 const Campaign3 = () => {
   return (
     <>
+      <Toaster />
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
@@ -35,6 +38,13 @@ const Campaign3 = () => {
           <Expertise />
         </div>
 
+
+        <section className="course_cta">
+          <div>
+
+            <CampaignCTA from='campaign' />
+          </div>
+        </section>
         <div>
           <Wrapper>
             {" "}

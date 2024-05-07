@@ -20,15 +20,25 @@ import EntranceExam from "./entrance_exam/EntranceExam";
 import EligibilityTest from "./eligibility_test/EligibilityTest";
 import StateTET from "./state_TET/StateTET";
 import NET_Test from "./net_test/NET_Test";
+import CampaignCTA from "../../home/cta/CampaignCTA";
+import { Toaster } from "react-hot-toast";
 
 const Campaign4 = () => {
   return (
     <>
+      <Toaster />
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
           <HeroSection />
         </div>
+
+        <section className="course_cta">
+          <div>
+
+            <CampaignCTA from='campaign' />
+          </div>
+        </section>
 
         <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
           <Expertise />

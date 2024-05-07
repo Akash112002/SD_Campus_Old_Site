@@ -29,9 +29,9 @@ const DropdownOption = ({
   return (
     <>
       <div className="dropdown">
-        {selectedCategory != "" && selectedCategory !== "All"
+        {/* {selectedCategory != "" && selectedCategory !== "All"
           ? selectedCategory
-          : "All Courses"}{" "}
+          : "All Courses"}{" "} */}
         <button
           onClick={toggleDropdown}
           className="dropdown-button"
@@ -41,8 +41,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-          selectedCategory !== "All" &&
-          selectedCategory !== null
+            selectedCategory !== "All" &&
+            selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
