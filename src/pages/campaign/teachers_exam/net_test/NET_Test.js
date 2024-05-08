@@ -19,7 +19,10 @@ const NET_Test = () => {
     <>
       <div className="test_net_wrapper">
         <div className="test_net_container">
-          <h1>National Eligibility Test (NET)</h1>
+          <h1>
+            National Eligibility{" "}
+            <span style={{ color: "rgba(228, 110, 48, 1)" }}>Test (NET)</span>T
+          </h1>
           <p>
             The National Eligibility Test (NET), commonly referred to as NET, is
             a crucial examination aimed at determining a candidate's suitability

@@ -64,7 +64,9 @@ const StateTET = () => {
     <>
       <div className="state_tet_wrapper">
         <div className="state_tet_container">
-          <h1>State TETs</h1>
+          <h1>
+            State <span style={{ color: "rgba(228, 110, 48, 1)" }}>TETs</span>
+          </h1>
 
           <div className="maha_tet">
             <div className="maha_tet_descrip">
