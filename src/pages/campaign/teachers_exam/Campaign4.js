@@ -22,6 +22,7 @@ import StateTET from "./state_TET/StateTET";
 import NET_Test from "./net_test/NET_Test";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
+import hero3 from "../../../assets/campaign/hero3.png";
 
 const Campaign4 = () => {
   return (
@@ -30,13 +31,12 @@ const Campaign4 = () => {
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
-          <HeroSection />
+          <HeroSection imgSrc={hero3} />
         </div>
 
         <section className="course_cta">
           <div>
-
-            <CampaignCTA from='campaign' />
+            <CampaignCTA from="campaign" />
           </div>
         </section>
 
@@ -47,7 +47,7 @@ const Campaign4 = () => {
         <div>
           <Wrapper>
             {" "}
-            <OfferCourses />
+            <OfferCourses source="campaign2" />
           </Wrapper>
         </div>
 

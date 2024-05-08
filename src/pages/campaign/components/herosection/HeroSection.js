@@ -1,14 +1,12 @@
 import React from "react";
 import "./HeroSection.css";
-import heroImg from "../../../../assets/campaign/herosec2.png";
 import { MdArrowRightAlt } from "react-icons/md";
 import { HiArrowLongRight } from "react-icons/hi2";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { useNavigate } from "react-router-dom";
 
-const HeroSection = () => {
-
-  const navigate = useNavigate()
+const HeroSection = ({ imgSrc }) => {
+  const navigate = useNavigate();
 
   return (
     <>
@@ -29,19 +27,33 @@ const HeroSection = () => {
               exams.
             </p>
             <div className="c2_hero_buttons">
-              <button className="c2_register-btn" onClick={() => { navigate(`/login?ref=${window.location.hostname}/competitive-exam`) }}>
+              <button
+                className="c2_register-btn"
+                onClick={() => {
+                  navigate(
+                    `/login?ref=${window.location.hostname}/competitive-exam`
+                  );
+                }}
+              >
                 Register Now <HiArrowLongRight className="btn-right_icon" />
               </button>
-              <button className="c2_login-btn" onClick={() => { navigate(`/login?ref=${window.location.hostname}/competitive-exam`) }}>
+              <button
+                className="c2_login-btn"
+                onClick={() => {
+                  navigate(
+                    `/login?ref=${window.location.hostname}/competitive-exam`
+                  );
+                }}
+              >
                 Login <HiArrowLongRight className="btn-right_icon" />
               </button>
             </div>
           </div>
           <div className="c2_herosection_right">
-            <img src={heroImg} alt="herosecImg" />
+            <img src={imgSrc} alt="herosecImg" />
           </div>
         </div>
-      </Wrapper >
+      </Wrapper>
     </>
   );
 };

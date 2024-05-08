@@ -20,13 +20,10 @@ const Pattern = () => {
             <table className="custom-table">
               <thead>
                 <tr>
-                  <th>Paper</th>
-                  <th>Description</th>
-                  <th>Question</th>
-                  <th>Marks per Questions</th>
-                  <th>Total Marks</th>
-                  <th>Duration</th>
-                  <th>Minimum Passing Marks</th>
+                  <th>General Awareness</th>
+                  <th>Reasoning Ability</th>
+                  <th>Computer Knowledge</th>
+                  <th>Quantitative Aptitude</th>
                 </tr>
               </thead>
               <tbody>

@@ -14,12 +14,11 @@ import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
 
-const CourseExamBox = ({ courses, slug, from, filter }) => {
+const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const navigate = useNavigate();
   const { freePurchaseCourses, loading } = useContext(CoursesData);
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
-
 
   return (
     <div className="quality_courses">
@@ -80,8 +79,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       onClick={() => {
                         setShowShareModal(true);
                         setShowShareModalLink(
-                          `${window.location.host}${from == "after-login" ? "" : ""
-                          }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
+                          `${window.location.host}${
+                            from == "after-login" ? "" : ""
+                          }/${item?.category?.slug || "category"}/${
+                            item?.batchSlug || "batch-name"
                           }`
                         );
                       }}
@@ -103,7 +104,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                         gap: "10px",
                       }}
                     >
-                      <MdOutlineTrackChanges /> Targeted Batch for {item?.category?.title}
+                      <MdOutlineTrackChanges /> Targeted Batch for{" "}
+                      {item?.category?.title}
                     </p>
                     <p>
                       <span
@@ -147,10 +149,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           100
                         ).toFixed(0) > 0
                           ? (
-                            ((item?.realPrice - item?.salePrice) /
-                              item?.realPrice) *
-                            100
-                          ).toFixed(0) + "% OFF"
+                              ((item?.realPrice - item?.salePrice) /
+                                item?.realPrice) *
+                              100
+                            ).toFixed(0) + "% OFF"
                           : "Free"}
                       </p>
                     </p>
@@ -158,11 +160,20 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                   <p style={{ border: "1px solid #dfdfdf" }}></p>
                   <div className="courses_btns">
                     <button
+                      style={{
+                        background:
+                          source == "campaign2"
+                            ? "  rgba(10, 75, 122, 0.08)"
+                            : "",
+                        color:
+                          source == "campaign2" ? "rgba(10, 75, 122, 1) " : "",
+                      }}
                       className="explore_now"
                       onClick={() => {
                         if (from !== "test") {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -173,6 +184,10 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                     </button>
                     <button
                       className="buy_now"
+                      style={{
+                        background:
+                          source == "campaign2" ? "rgba(10, 75, 122, 1)" : "",
+                      }}
                       onClick={() => {
                         if (from !== "test") {
                           if (localStorage.getItem("isLoggedIn")) {
@@ -183,13 +198,19 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                               //   navigate('/my-courses');
                               // }, 1500);
                             } else {
-
-                              if (from == 'after-login') {
-                                navigate(`/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"}/checkout`)
-                              }
-                              else {
+                              if (from == "after-login") {
                                 navigate(
-                                  `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`,
+                                  `/learning/${item?.category?.slug}/${
+                                    item?.batchSlug || "batch-name"
+                                  }/checkout`
+                                );
+                              } else {
+                                navigate(
+                                  `${
+                                    from == "after-login" ? "/learning" : ""
+                                  }/${item?.category?.slug || "category"}/${
+                                    item?.batchSlug || "batch-name"
+                                  }`,
                                   { state: { id: item?.id, payModal: true } }
                                 );
                               }
@@ -330,7 +351,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -346,7 +368,9 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"}`,
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
                         } else {
@@ -407,8 +431,7 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
           })
         ))}
 
-      {
-        from == "search" &&
+      {from == "search" &&
         (courses?.length !== 0 ? (
           !loading ? (
             courses?.map((item, index) => (
@@ -487,7 +510,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -503,7 +527,9 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"}/${item?.slug || "batch-name"}`,
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
+                            }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
                         } else {
@@ -562,9 +588,8 @@ const CourseExamBox = ({ courses, slug, from, filter }) => {
               </Stack>
             );
           })
-        ))
-      }
-    </div >
+        ))}
+    </div>
   );
 };
 

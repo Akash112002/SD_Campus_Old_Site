@@ -20,6 +20,7 @@ import Dates from "./dates/Dates";
 import Prepare from "../components/prepare/Prepare";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
+import heroImg from "../../../assets/campaign/herosec2.png";
 
 const CampaignPage2 = () => {
   return (
@@ -28,13 +29,12 @@ const CampaignPage2 = () => {
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
-          <HeroSection />
+          <HeroSection imgSrc={heroImg} />
         </div>
 
         <section className="course_cta">
           <div>
-
-            <CampaignCTA from='campaign' />
+            <CampaignCTA from="campaign" />
           </div>
         </section>
 
@@ -45,7 +45,7 @@ const CampaignPage2 = () => {
         <div>
           <Wrapper>
             {" "}
-            <OfferCourses />
+            <OfferCourses source="campaign2" />
           </Wrapper>
         </div>
 

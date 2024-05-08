@@ -23,6 +23,7 @@ import DelhiPolice_Syllabus from "./delhi_police_syllabus/DelhiPolice_Syllabus";
 import Tests from "./pe_mt_tests/Tests";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
+import hero2 from "../../../assets/campaign/hero2.png";
 
 const Campaign3 = () => {
   return (
@@ -31,24 +32,22 @@ const Campaign3 = () => {
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
         <div>
-          <HeroSection />
+          <HeroSection imgSrc={hero2} />
         </div>
 
         <div style={{ background: "rgba(10, 75, 122, 0.04)" }}>
           <Expertise />
         </div>
 
-
         <section className="course_cta">
           <div>
-
-            <CampaignCTA from='campaign' />
+            <CampaignCTA from="campaign" />
           </div>
         </section>
         <div>
           <Wrapper>
             {" "}
-            <OfferCourses />
+            <OfferCourses source="campaign2" />
           </Wrapper>
         </div>
 
