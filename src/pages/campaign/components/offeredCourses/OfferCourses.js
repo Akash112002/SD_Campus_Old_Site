@@ -3,11 +3,11 @@ import "./OfferCourses.css";
 import { CoursesData } from "../../../../context/courses/Courses";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
 
-const OfferCourses = () => {
+const OfferCourses = ({ source }) => {
   const { getCourses, courses } = useContext(CoursesData);
 
   useEffect(() => {
-    getCourses('');
+    getCourses("");
   }, []);
 
   // console.log("offered courses" + courses);
@@ -22,7 +22,7 @@ const OfferCourses = () => {
           </div>
 
           <div className="offered_courses_wrapper">
-            <CourseExamBox courses={courses?.data?.batches} />
+            <CourseExamBox courses={courses?.data?.batches} source={source} />
           </div>
         </div>
       </div>

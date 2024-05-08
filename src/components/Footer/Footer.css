@@ -213,3 +213,10 @@ footer {
 /* .copyrigh p {
   padding-top: 10px;
 } */
+
+@media (max-width: 320px) {
+  .footer_down {
+    display: flex;
+    flex-direction: column;
+  }
+}
