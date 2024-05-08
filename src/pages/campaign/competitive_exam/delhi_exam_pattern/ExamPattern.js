@@ -93,8 +93,8 @@ const ExamPattern = () => {
                     <td>{item.ques}</td>
                     <td>{item.maxMarks}</td>
 
-                    {index == 0 && <td >{item?.duration}</td>}
-                    {index == 1 && <td rowSpan='4' >Ok</td>}
+                    {index == 0 && <td>{item?.duration}</td>}
+                    {index == 1 && <td rowSpan="4">Ok</td>}
                   </tr>
                 ))}
               </tbody>
