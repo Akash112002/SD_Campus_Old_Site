@@ -931,6 +931,7 @@ const TwoWay = () => {
         // console.log('VIDEO PRODUCER RESUME', videoProducer)
         // socket.emit('producer-resume')
     }
+    console.log("EXIT CLASS", exitClassModal)
     return (
         <>
             <Toaster />

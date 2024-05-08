@@ -264,7 +264,7 @@ const CourseDetails = ({ from, list }) => {
 
                 <p className="course_para">
                   <p style={{ color: "var(--textGray)" }}>Lectures</p>
-                  <p>{lectures?.batchLectures?.length}</p>
+                  <p>{lectures?.batchLectures?.length ? lectures?.batchLectures?.length : 0}</p>
                 </p>
               </div>
               <div className="course_download">

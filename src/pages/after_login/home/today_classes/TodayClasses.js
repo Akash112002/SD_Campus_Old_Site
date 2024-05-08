@@ -12,6 +12,7 @@ var isBetween = require("dayjs/plugin/isBetween");
 dayjs.extend(isBetween);
 
 function parseDate(dateString) {
+
   const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
   return new Date(year, month - 1, day, hour, minute, second);
 }
@@ -26,7 +27,7 @@ const TodayClasses = ({ todayClasses }) => {
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
 
-    if (curr_date >= startDate) {
+    if (curr_date >= startDate && curr_date < endDate) {
       if (item?.lecture_type == "TWOWAY") {
         window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`;
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')

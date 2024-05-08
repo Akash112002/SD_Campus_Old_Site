@@ -10,6 +10,14 @@ import moment from 'moment';
 import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
 
+
+
+function parseDate(dateString) {
+
+  const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
+  return new Date(year, month - 1, day, hour, minute, second);
+}
+
 const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   const navigate = useNavigate()
   function formatDateTime(inputDateTimeString) {
@@ -32,34 +40,42 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
 
   const handleClick = (e, item) => {
     e.preventDefault();
+    const d = new Date();
+    const curr_date = new Date();
 
-    let currentDate = moment(new Date()).format("DD-MM-YYYY");
-    let dateTime = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
-    let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
-    if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
-      e.preventDefault();
-      toast.error(`Class will start at ${dateTime}`)
+
+
+    const startDate = parseDate(item?.starting_date);
+    // const endDate = parseDate(item?.ending_date);
+
+    if (curr_date >= startDate) {
+      if (item?.lecture_type == "TWOWAY") {
+        window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`;
+        // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+      }
+
+      if (item?.lecture_type == "YT") {
+        let secretKey = "SDCAMPUS";
+        let hashKey = CryptoJS.AES.encrypt(
+          String(item?._id),
+          secretKey
+        ).toString();
+        const hasKeyText = CryptoJS.enc.Base64.stringify(
+          CryptoJS.enc.Utf8.parse(hashKey)
+        );
+        window.open(
+          `/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`
+        );
+      }
+    } else if (curr_date <= startDate) {
+      toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
-
-      if (item?.lecture_type == 'TWOWAY') {
-        navigate(`/live-class/${item?._id}/${batchSlug}`, {
-          state: {
-            lectureDetails: item
-          }
-        })
-      }
-      else {
-
-
-        let secretKey = "SDCAMPUS"
-        let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-        const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-
-        // window.location.href = `/live-class/${item?._id}/${batchSlug}`
-        if (from == 'after-login') { window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`) }
-        else { window.open(`/live-lecture/${batchSlug}/${hasKeyText}`) }
-      }
+      toast.error("Time exceeded..");
+      // window.open(`/live/${item?.commonName}`)
     }
+
+
+
     // currentDate = currentDate.getDate()
   }
 
@@ -69,13 +85,14 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         <div className="top_educators_yt_container">
           {lecturesOfBatch?.length !== 0 ? (lecturesOfBatch?.map((item, index) => {
             //  const hash = SHA256(String(item.id));
+
             let secretKey = "SDCAMPUS"
             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
             //  only alphanumeric key 
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
-              <NavLink key={index} to={`/live-class/${lecturesOfBatch?._id}/${batchSlug}`} onClick={(e) => handleClick(e, item)}>
+              <NavLink key={index} onClick={(e) => handleClick(e, item)}>
                 {/* // <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}> */}
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
