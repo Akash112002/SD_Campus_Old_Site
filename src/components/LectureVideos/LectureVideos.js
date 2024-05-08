@@ -50,7 +50,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
 
     if (curr_date >= startDate) {
       if (item?.lecture_type == "TWOWAY") {
-        window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`;
+        window.location.href = `/live-class/${item?._id}/${batchSlug}`;
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
 
@@ -64,7 +64,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
           CryptoJS.enc.Utf8.parse(hashKey)
         );
         window.open(
-          `/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`
+          `/learning/live-lecture/${batchSlug}/${hasKeyText}/1`
         );
       }
     } else if (curr_date <= startDate) {

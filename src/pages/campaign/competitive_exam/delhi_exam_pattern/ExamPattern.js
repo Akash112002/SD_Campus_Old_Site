@@ -80,12 +80,21 @@ const ExamPattern = () => {
                 </tr>
               </thead>
               <tbody>
+                {/* <tr >
+                  <td>Paper-1</td>
+                  <td>20</td>
+                  <td>300</td>
+
+                  <td >1 hour 30 minutes</td>
+                </tr> */}
                 {data.map((item, index) => (
                   <tr key={index}>
                     <td>{item.section}</td>
                     <td>{item.ques}</td>
                     <td>{item.maxMarks}</td>
-                    <td>{item.duration}</td>
+
+                    {index == 0 && <td >{item?.duration}</td>}
+                    {index == 1 && <td rowSpan='4' >Ok</td>}
                   </tr>
                 ))}
               </tbody>

@@ -5,7 +5,7 @@ import heroImg from "../../../../assets/campaign/herosection.png";
 const HeroSection = () => {
   return (
     <>
-      <div className="hero_section">
+      <div className="hero_section_two">
         <div className="hero_section_left">
           <h1>India's No. 1</h1>
           <p style={{ color: "rgba(72, 101, 129, 1)" }}>
