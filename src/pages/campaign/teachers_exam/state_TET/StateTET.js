@@ -3,61 +3,141 @@ import "./StateTET.css";
 
 const StateTET = () => {
   const maha_tet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have completed Class 12 and Graduation.",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "Candidates must possess a Diploma in Education or a Bachelor of Education degree.",
+    },
   ];
 
   const mp_tet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have completed Class 12 with at least 50% aggregate marks.",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "A two-year Diploma in Elementary Education with at least 50% aggregate marks, A Bachelor of Education (B.Ed) degree with at least 50% aggregate marks, A Diploma in Special Education,A Bachelor of Elementary Education degree ",
+    },
   ];
 
   const htet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have scored 50% or above in their 12th standard examination",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "Candidates must possess either a Bachelor of Education (B.Ed) degree or a diploma in education",
+    },
+  ];
+
+  const uptet = [
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have scored a minimum of 50% marks in their Bachelor of Education (B.Ed) degree or a minimum of 45% marks in their  Diploma in Education (D.Ed)",
+    },
+    { id: "", name: "" },
   ];
 
   const tstet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "General",
+      name: "Candidates must have scored 50% or above in  their 12th standard examination",
+    },
+    {
+      id: "Reserved Categories",
+      name: "Candidates from reserved categories must have secured a minimum of 45% aggregate marks in their bachelor's degree",
+    },
   ];
 
   const otet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have scored a minimum of 50% marks in their Bachelor of Education (B.Ed) degree or a minimum of 45% marks in their  Diploma in Education (D.Ed)",
+    },
+    { id: "", name: "" },
   ];
 
   const rtet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have secured a minimum of  50% marks in their graduation degree.",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "Candidates must have either completed or be appearing in the final year of their diploma program.",
+    },
   ];
 
   const tntet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "JCandidates must have scored 50% or above in their 12th standard examinationohn",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "Candidates must possess either a Bachelor of Education (B.Ed) degree or a diploma in education",
+    },
   ];
 
   const ktet = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Candidates must have scored a minimum of  45% marks in their Senior Secondary examination.",
+    },
+    {
+      id: "Teaching Qualification",
+      name: "Candidates must possess either a 2-year Diploma in Elementary Education or a Trained Teachers' Certificate.",
+    },
   ];
 
   const state_level = [
-    { test: "Paper-1", name: "John", name: "Doe", name: "Doe" },
-    { test: "Paper-2", name: "Jane", name: "Doe", name: "Doe" },
-    { test: "Paper-3", name: "Doe", name: "Doe", name: "Doe" },
-    { test: "Paper-3", name: "Doe", name: "Doe", name: "Doe" },
-    { test: "Paper-3", name: "Doe", name: "Doe", name: "Doe" },
-    { test: "Paper-3", name: "Doe", name: "Doe", name: "Doe" },
-    { test: "Paper-3", name: "Doe", name: "Doe", name: "Doe" },
+    {
+      test: "Maharashtra State Eligibility Test (MH SET)",
+      name: "Assistant Professor",
+      name: "No Age Limit",
+      name: "Post Graduation",
+    },
+    {
+      test: "Andhra Pradesh State Eligibility Test (APSET)",
+      name: "Assistant Professor  or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduation",
+    },
+    {
+      test: "Kerala State Eligibility  Test (Kerala SET)",
+      name: "Assistant Professor or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduation",
+    },
+    {
+      test: "Telangana State Eligibility Test",
+      name: "Assistant Professor  or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduation",
+    },
+    {
+      test: "Jammu & Kashmir State  Eligibility Test (JK SET)",
+      name: "Assistant Professor  or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduation",
+    },
+    {
+      test: "West Bengal State  Eligibility Test (WB SET",
+      name: "Assistant Professor or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduatione",
+    },
+    {
+      test: "Kendriya Vidyalaya Sangathan (KVS Exam)",
+      name: "Assistant Professor or Lecturer",
+      name: "No Age Limit",
+      name: "Post Graduatione",
+    },
   ];
 
   return (
@@ -97,7 +177,7 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -141,14 +221,14 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
                   {mp_tet.map((item, index) => (
                     <tr key={index}>
                       <td>{item.id}</td>
-                      <td>{item.name}</td>
+                      <td style={{ width: "70%" }}>{item.name}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -203,11 +283,52 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
                   {htet.map((item, index) => (
+                    <tr key={index}>
+                      <td>{item.id}</td>
+                      <td>{item.name}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="uptet">
+            <h2>5. Uttar Pradesh Teacher Eligibility Test (UPTET)</h2>
+            <p>
+              The Haryana Teacher Eligibility Test (HTET) is a state-level exam
+              organized by the Board of Secondary Education Haryana (BSEH). The
+              purpose of this exam is to shortlist candidates for teaching
+              positions in private and government schools within the state. The
+              HTET consists of three different offline papers, each carrying 150
+              marks, and candidates are given 2.5 hours to complete the paper.
+            </p>
+
+            <p>
+              The UPTET examination is conducted annually to recruit candidates
+              for teaching primary (classes I to V) and upper primary (classes
+              VI to VIII) levels. Applicants can appear for both UPTET Paper 1
+              and Paper 2. Candidates who qualify Paper 1 will become teachers
+              for Class I to Class V, while those who clear Paper 2 will be
+              selected as teachers for Class VI to Class VIII. Each paper
+              consists of 150 multiple-choice questions carrying 1 mark each,
+              and candidates are given 2.5 hours to solve each paper.
+            </p>
+
+            <div className="patter-table">
+              <table className="custom-table">
+                <thead>
+                  <tr>
+                    <th colSpan="2">Eligibility Criteria</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {uptet.map((item, index) => (
                     <tr key={index}>
                       <td>{item.id}</td>
                       <td>{item.name}</td>
@@ -247,14 +368,14 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
                   {tstet.map((item, index) => (
                     <tr key={index}>
                       <td>{item.id}</td>
-                      <td>{item.name}</td>
+                      <td style={{ width: "70%" }}>{item.name}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -285,7 +406,7 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -332,7 +453,7 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -376,7 +497,7 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -423,7 +544,7 @@ const StateTET = () => {
               <table className="custom-table">
                 <thead>
                   <tr>
-                    <th colSpan="2">General Awareness</th>
+                    <th colSpan="2">Eligibility Criteria</th>
                   </tr>
                 </thead>
                 <tbody>

@@ -23,8 +23,17 @@ import NET_Test from "./net_test/NET_Test";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
 import hero3 from "../../../assets/campaign/hero3.png";
+import ugc4 from "../../../assets/campaign/ugc4.png";
+
 import { HeadProvider, Title, Link, Meta } from "react-head";
 const Campaign4 = () => {
+  const teaching_exam = {
+    title: "Teaching Recruitment Exams",
+    p: [
+      "   In India, central and state governments conduct teaching exams to appoint teachers and professors across the country. If you want to apply for a government teaching job or become a professor, you need to clear certain eligibility tests. These tests are mandatory for candidates aspiring to work as teachers or professors in government institutions.",
+      "Below, we have provided the list of all Teaching Recruitment Exams including central as well as state entrance.",
+    ],
+  };
   return (
     <>
       <HeadProvider>
@@ -32,7 +41,9 @@ const Campaign4 = () => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="./site.webmanifest" />
-        <Title>India's Best TET Coaching for DSSSB, UPTET, BPSC TRE & Chandigarh JBT</Title>
+        <Title>
+          India's Best TET Coaching for DSSSB, UPTET, BPSC TRE & Chandigarh JBT
+        </Title>
         <Meta
           name="description"
           content="Join India's best TET online coaching for DSSSB TGT, PRT, PGT,  UPTET, BPSC & Chandigarh JBT preparation. SD Campus offers Live & Recorded Classes, DPPs, Mock Test, Doubt Classes etc at one platform."
@@ -128,7 +139,7 @@ const Campaign4 = () => {
         <div>
           <Wrapper>
             {" "}
-            <UGC_Exam />
+            <UGC_Exam data={teaching_exam} imgSrc={ugc4} />
           </Wrapper>
         </div>
 

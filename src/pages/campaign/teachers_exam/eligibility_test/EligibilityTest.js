@@ -13,7 +13,7 @@ const EligibilityTest = () => {
       eligibility: "Candidates who have obtained 50% marks in their graduation",
     },
     {
-      id: "Paper-3",
+      id: "Paper-1 & Paper-2",
       eligibility: "Candidates with a Bachelor of Education (B.Ed) degree",
     },
   ];

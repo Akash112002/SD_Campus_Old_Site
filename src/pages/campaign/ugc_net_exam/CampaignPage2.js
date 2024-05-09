@@ -21,9 +21,19 @@ import Prepare from "../components/prepare/Prepare";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
 import heroImg from "../../../assets/campaign/herosec2.png";
+import ugc2 from "../../../assets/campaign/ugc2.png";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 
 const CampaignPage2 = () => {
+  const ugc_exam = {
+    title: "What is the UGC NET Exam?",
+    p: [
+      " The UGC NET Exam is an important test in India. It is also calledthe National Eligibility Test. This exam is organized twice a year, usually in June and December, by the National Testing Agenc (NTA). The NTA conducts the exam on behalf of the University Grants Commission (UGC).",
+      " The UGC NET Exam is considered a very difficult and prestigious exam. It is taken by people who want to become assistant   professors or seek a Junior Research Fellowship (JRF) in universities and other institutions across India.",
+      "Clearing this exam is crucial for those who wish to pursue a career in teaching or research at the university level in India. It tests the candidates' knowledge and aptitude in their  respective subjects, as well as their research abilities.",
+    ],
+  };
+
   return (
     <>
       <HeadProvider>
@@ -134,7 +144,7 @@ const CampaignPage2 = () => {
 
         <div>
           <Wrapper>
-            <UGC_Exam />
+            <UGC_Exam data={ugc_exam} imgSrc={ugc2} />
           </Wrapper>
         </div>
 

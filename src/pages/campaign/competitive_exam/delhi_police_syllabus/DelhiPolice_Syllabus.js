@@ -5,87 +5,87 @@ const DelhiPolice_Syllabus = () => {
   const data = [
     {
       awareness: "Inventions",
-      name: "John",
-      email: "john@example.com",
-      adaptive: "Time And Distance",
+      ability: "Logical Venn diagram",
+      knowledge: "MS Excel",
+      aptitude: "Time And Distance",
     },
     {
       awareness: "Famous Places in India",
-      name: "Jane",
-      email: "jane@example.com",
-      adaptive: "Time And Distance",
+      ability: "FPuzzle test",
+      knowledge: "Function and Formulas",
+      aptitude: "True Discount",
     },
     {
       awareness: "Technology",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Logical sequence test",
+      knowledge: "Opening and Closing Documents",
+      aptitude: "Decimal Fractions",
     },
     {
       awareness: "Important Days and Years",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Sitting arrangement",
+      knowledge: "Elements of Word Processing",
+      aptitude: "Mensuration",
     },
     {
       awareness: "Indian Politics",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Blood relationse",
+      knowledge: "Communication",
+      aptitude: "Percentage",
     },
     {
       awareness: "Honours and Awards",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Data Sufficiency",
+      knowledge: "Elements of Spread Sheet",
+      aptitude: "Ratio And Proportion",
     },
     {
       awareness: "General Science",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Mathematical operations",
+      knowledge: "Chats, Video conferen  cing, e-Banking, etc",
+      aptitude: "Average",
     },
     {
       awareness: "Sports",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Situation reaction test",
+      knowledge: "WWW and Web  Browsers",
+      aptitude: "Heights and Distances",
     },
     {
       awareness: "Indian Economy",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Numbers",
+      knowledge: "Services on the Internet",
+      aptitude: "H.C.F. and L.C.M of Numbers",
     },
     {
       awareness: "Indian Geography",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Ranking & time sequence test",
+      knowledge: "Editing of Cells",
+      aptitude: "Triangle",
     },
     {
       awareness: "Books and Authors",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Syllogism",
+      knowledge: "Formatting the text and its presentation features",
+      aptitude: "Circle",
     },
     {
       awareness: "General Knowledge",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Inserting the missing characters",
+      knowledge: "Websites, Blogs",
+      aptitude: "Time And Work",
     },
     {
       awareness: "Physics",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Alpha-numerical sequence puzzle",
+      knowledge: "Basics of E-mail",
+      aptitude: "Area",
     },
     {
       awareness: "Famous Personalities",
-      name: "Doe",
-      email: "doe@example.com",
-      adaptive: "Time And Distance",
+      ability: "Direction sense test",
+      knowledge: "Web Browsing Software",
+      aptitude: "Problems On Ages",
     },
   ];
   return (
@@ -118,9 +118,9 @@ const DelhiPolice_Syllabus = () => {
                   {data.map((item, index) => (
                     <tr key={index}>
                       <td>{item.awareness}</td>
-                      <td>{item.name}</td>
-                      <td>{item.email}</td>
-                      <td>{item.adaptive}</td>
+                      <td>{item.ability}</td>
+                      <td>{item.knowledge}</td>
+                      <td>{item.aptitude}</td>
                     </tr>
                   ))}
                 </tbody>

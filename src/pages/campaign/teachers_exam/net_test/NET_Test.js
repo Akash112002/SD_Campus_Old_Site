@@ -3,17 +3,37 @@ import "./NET_Test.css";
 
 const NET_Test = () => {
   const test_ugc_net = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "Postgraduate degree with at least 55% aggregate marks (50% for Reserved Category candidates)",
+    },
+    {
+      id: "Age Limit for Junior Research Fellowship (JRF)",
+      name: "Not exceeding 30 years",
+    },
+    {
+      id: "Age Limit for Assistant Professor Positions",
+      name: "No upper age limit",
+    },
+    {
+      id: "Recognized Institutions",
+      name: "Colleges or universities recognized by the University Grants Commission (UGC)",
+    },
   ];
 
   const test_csir_net = [
-    { id: "Paper-1", name: "John" },
-    { id: "Paper-2", name: "Jane" },
-    { id: "Paper-3", name: "Doe" },
-    { id: "Paper-3", name: "Doe" },
+    {
+      id: "Educational Qualification",
+      name: "BTech, BE, BPharm, MBBS, or Integrated BS-MS/ MSc with minimum 55% score (50% for Reserved Category)",
+    },
+    {
+      id: "Age Limit for Junior Research Fellowship JRF)",
+      name: "Not exceeding 28 years (with relaxations for Reserved Category and OBC-NCL candidates)",
+    },
+    {
+      id: "Age Limit for Assistant Professor Positions",
+      name: "No upper age limit",
+    },
   ];
   return (
     <>
@@ -21,7 +41,7 @@ const NET_Test = () => {
         <div className="test_net_container">
           <h1>
             National Eligibility{" "}
-            <span style={{ color: "rgba(228, 110, 48, 1)" }}>Test (NET)</span>T
+            <span style={{ color: "rgba(228, 110, 48, 1)" }}>Test (NET)</span>
           </h1>
           <p>
             The National Eligibility Test (NET), commonly referred to as NET, is

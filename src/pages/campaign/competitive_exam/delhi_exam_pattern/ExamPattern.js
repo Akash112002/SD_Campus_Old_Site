@@ -5,30 +5,30 @@ import { duration } from "moment/moment";
 const ExamPattern = () => {
   const data = [
     {
-      section: "Paper-1",
-      ques: "24",
-      maxMarks: "300",
+      section: "Reasoning",
+      ques: "25",
+      maxMarks: "25",
       duration: "1 hour 30 minutes",
     },
     {
-      section: "Paper-1",
-      ques: "56",
-      maxMarks: "300",
+      section: "General Knowledge/ Current Affairs",
+      ques: "50",
+      maxMarks: "50",
     },
     {
-      section: "Paper-1",
-      ques: "20",
-      maxMarks: "300",
+      section: "Quantitative Aptitude",
+      ques: "15",
+      maxMarks: "15",
     },
     {
-      section: "Paper-1",
-      ques: "32",
-      maxMarks: "300",
+      section: "Computer Awareness",
+      ques: "10",
+      maxMarks: "10",
     },
     {
-      section: "Paper-1",
-      ques: "20",
-      maxMarks: "300",
+      section: "Total",
+      ques: "100",
+      maxMarks: "100",
     },
   ];
   return (
@@ -81,7 +81,7 @@ const ExamPattern = () => {
               </thead>
               <tbody>
                 {/* <tr >
-                  <td>Paper-1</td>
+                  <td></td>
                   <td>20</td>
                   <td>300</td>
 
@@ -94,7 +94,9 @@ const ExamPattern = () => {
                     <td>{item.maxMarks}</td>
 
                     {index == 0 && <td>{item?.duration}</td>}
-                    {index == 1 && <td rowSpan="4">Ok</td>}
+                    {index == 1 && (
+                      <td rowSpan="4">A cumulative time of 90 minutes</td>
+                    )}
                   </tr>
                 ))}
               </tbody>

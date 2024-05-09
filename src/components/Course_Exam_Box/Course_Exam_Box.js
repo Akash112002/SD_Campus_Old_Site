@@ -138,7 +138,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           style={{
                             color:
                               source == "campaign2"
-                                ? "rgba(10, 75, 122, 1) "
+                                ? "rgba(228, 110, 48, 1) "
                                 : "var(--secondaryColor)",
                             fontSize: "18px",
                             fontWeight: "600",
@@ -152,7 +152,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                             style={{
                               color:
                                 source == "campaign2"
-                                  ? "rgba(10, 75, 122, 1) "
+                                  ? "rgba(228, 110, 48, 1) "
                                   : "var(--secondaryColor)",
                               fontSize: "17px",
                             }}
@@ -347,7 +347,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           style={{
                             color:
                               source == "campaign2"
-                                ? "rgba(10, 75, 122, 1) "
+                                ? "rgba(228, 110, 48, 1) "
                                 : "var(--secondaryColor)",
                             fontSize: "17px",
                           }}
@@ -516,7 +516,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         style={{
                           color:
                             source == "campaign2"
-                              ? "rgba(10, 75, 122, 1) "
+                              ? "rgba(228, 110, 48, 1)"
                               : "var(--secondaryColor)",
                           fontSize: "17px",
                           fontWeight: "600",
@@ -530,7 +530,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           style={{
                             color:
                               source == "campaign2"
-                                ? "rgba(10, 75, 122, 1) "
+                                ? "rgba(228, 110, 48, 1) "
                                 : "",
                             fontSize: "17px",
                             fontWeight: "600",
