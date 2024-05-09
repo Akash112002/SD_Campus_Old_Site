@@ -108,6 +108,7 @@ const CategoryPage = ({ title, from }) => {
     getBanner(selectedCategoryId);
     getallYoutube(location?.state?.id);
   }, [slug]);
+  // console.log("FAQ IN CATEGORY", faq)
   const limit = 8;
   const handleTypeChange = (type) => {
     if (type == "free") {
@@ -509,7 +510,7 @@ const CategoryPage = ({ title, from }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq data={faq?.data} staticData={false} />
+              <Faq data={faq} staticData={false} />
             </Wrapper>
           </div>
         </div>

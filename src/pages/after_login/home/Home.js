@@ -51,6 +51,9 @@ const Home = ({ from, todayClasses }) => {
     window.open(subscribeLink, "_blank");
   };
 
+
+  console.log("Category Set", dropdownCategory, selectedCategoryId)
+
   const yt_channel = [
     {
       img: "https://yt3.googleusercontent.com/SVSWQ6Vtnmg5wln74I43yIBwaQq8dhJExplH7ePGvpNMEqKx6OA8rSD49hXSeIbA1MAv5-coMA=s176-c-k-c0x00ffffff-no-rj",
@@ -163,7 +166,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div> */}
-        <TodayClasses todayClasses={todayClasses} />
+        {dropdownCategory == '' && <TodayClasses todayClasses={todayClasses} />}
 
         <div className="offering_courses_wrapper">
           <div>
@@ -200,7 +203,7 @@ const Home = ({ from, todayClasses }) => {
           </div>
         </div>
 
-        <div className="shishak_refer_earn">
+        {dropdownCategory == '' && <div className="shishak_refer_earn">
           <div className="shishak_refer_earn_container">
             <div
               className="shishak_refer_earn_upper"
@@ -255,7 +258,7 @@ const Home = ({ from, todayClasses }) => {
               </div>
             </div>
           </div>
-        </div>
+        </div>}
 
         <div className="after_login_channel" data-aos="fade-up">
           <div className="chanel_top_title" data-aos="fade-up">

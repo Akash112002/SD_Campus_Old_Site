@@ -16,7 +16,8 @@ const Info = (data) => {
           <p>Start Date : {data?.data?.starting_date}</p>{" "}
           <p>Duration : {data?.data?.duration} Months </p>
           <p>Batch Details: </p>
-          <p>{data?.data?.description}</p>
+          <div dangerouslySetInnerHTML={{ __html: data?.data?.description }} />
+          {/* <p>{data?.data?.description}</p> */}
         </div>
       </div>
     </>

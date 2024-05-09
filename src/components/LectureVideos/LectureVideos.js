@@ -50,7 +50,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
 
     if (curr_date >= startDate) {
       if (item?.lecture_type == "TWOWAY") {
-        window.location.href = `/live-class/${item?._id}/${batchSlug}`;
+        window.open(`/live-class/${item?._id}/${batchSlug}`);
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
 
