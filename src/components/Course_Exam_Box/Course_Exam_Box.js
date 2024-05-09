@@ -133,10 +133,32 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
 
                     <p className="price_discount">
                       {item?.realPrice === "0" ? (
-                        <p className="course_price">Free</p>
+                        <p
+                          className="course_price"
+                          style={{
+                            color:
+                              source == "campaign2"
+                                ? "rgba(10, 75, 122, 1) "
+                                : "var(--secondaryColor)",
+                            fontSize: "18px",
+                            fontWeight: "600",
+                          }}
+                        >
+                          Free
+                        </p>
                       ) : (
                         <p className="course_price">
-                          ₹{item.salePrice}{" "}
+                          <span
+                            style={{
+                              color:
+                                source == "campaign2"
+                                  ? "rgba(10, 75, 122, 1) "
+                                  : "var(--secondaryColor)",
+                              fontSize: "17px",
+                            }}
+                          >
+                            ₹{item.salePrice}{" "}
+                          </span>
                           <span>
                             <del>₹{item?.realPrice}</del>
                           </span>
@@ -321,7 +343,17 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       <p className="course_price">Free</p>
                     ) : (
                       <p className="course_price">
-                        ₹{item.realPrice}{" "}
+                        <span
+                          style={{
+                            color:
+                              source == "campaign2"
+                                ? "rgba(10, 75, 122, 1) "
+                                : "var(--secondaryColor)",
+                            fontSize: "17px",
+                          }}
+                        >
+                          ₹{item.realPrice}{" "}
+                        </span>
                         <span>
                           <del>₹{item?.salePrice}</del>
                         </span>
@@ -479,10 +511,33 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                   </p>
                   <p className="price_discount">
                     {item?.realPrice === "0" ? (
-                      <p className="course_price">Free</p>
+                      <p
+                        className="course_price"
+                        style={{
+                          color:
+                            source == "campaign2"
+                              ? "rgba(10, 75, 122, 1) "
+                              : "var(--secondaryColor)",
+                          fontSize: "17px",
+                          fontWeight: "600",
+                        }}
+                      >
+                        Free
+                      </p>
                     ) : (
                       <p className="course_price">
-                        ₹{item.discount}{" "}
+                        <span
+                          style={{
+                            color:
+                              source == "campaign2"
+                                ? "rgba(10, 75, 122, 1) "
+                                : "",
+                            fontSize: "17px",
+                            fontWeight: "600",
+                          }}
+                        >
+                          ₹{item.discount}{" "}
+                        </span>
                         <span>
                           <del>₹{item?.charges}</del>
                         </span>
