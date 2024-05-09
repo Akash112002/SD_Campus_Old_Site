@@ -27,7 +27,7 @@ const TodayClasses = ({ todayClasses }) => {
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
 
-    if (curr_date >= startDate && curr_date < endDate) {
+    if (curr_date >= startDate) {
       if (item?.lecture_type == "TWOWAY") {
         window.location.href = `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`;
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
@@ -85,11 +85,12 @@ const TodayClasses = ({ todayClasses }) => {
               todayClasses?.map((item, index) => (
                 <div className="today_class_box" key={index}>
                   <div>
-                    <img
+                    {item.banner ? <img
                       src={item?.banner}
                       style={{ width: "200px", height: "100%" }}
                       alt="img"
-                    />
+                    /> : ""}
+
                   </div>
                   <div className="class_descrip">
                     <h2>

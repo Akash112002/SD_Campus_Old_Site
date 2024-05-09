@@ -201,10 +201,10 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
-          <Route path="/campaign" element={<Campaign />} />
-          <Route path="/campaign2" element={<CampaignPage2 />} />
-          <Route path="/campaign3" element={<Campaign3 />} />
-          <Route path="/campaign4" element={<Campaign4 />} />
+          <Route path="/school-entrance-exams-coaching" element={<Campaign />} />
+          <Route path="/ugc-net-online-coaching" element={<CampaignPage2 />} />
+          <Route path="/competitive-exams-coaching" element={<Campaign3 />} />
+          <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
 
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
