@@ -21,10 +21,72 @@ import Prepare from "../components/prepare/Prepare";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
 import heroImg from "../../../assets/campaign/herosec2.png";
+import ugc2 from "../../../assets/campaign/ugc2.png";
+import { HeadProvider, Title, Link, Meta } from "react-head";
 
 const CampaignPage2 = () => {
+  const ugc_exam = {
+    title: "What is the UGC NET Exam?",
+    p: [
+      " The UGC NET Exam is an important test in India. It is also calledthe National Eligibility Test. This exam is organized twice a year, usually in June and December, by the National Testing Agenc (NTA). The NTA conducts the exam on behalf of the University Grants Commission (UGC).",
+      " The UGC NET Exam is considered a very difficult and prestigious exam. It is taken by people who want to become assistant   professors or seek a Junior Research Fellowship (JRF) in universities and other institutions across India.",
+      "Clearing this exam is crucial for those who wish to pursue a career in teaching or research at the university level in India. It tests the candidates' knowledge and aptitude in their  respective subjects, as well as their research abilities.",
+    ],
+  };
+
   return (
     <>
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="./site.webmanifest" />
+        <Title>Best UGC NET Online Coaching in India </Title>
+        <Meta
+          name="description"
+          content="Are you struggling to crack UGC NET exam then no worry, SD Campus, India's best UGC NET Online Coaching has brought you the comprehnsive program for the examination. To know more, explore our courses or fill the form provided here."
+        />
+        <Meta
+          name="keywords"
+          content="SD, SD Campus, sdcampus, sd campus website, student's dream campus, sd empire"
+        />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus" />
+        <Meta property="og:type" content="website" />
+        <Meta
+          property="og:title"
+          content="Best UGC NET Online Coaching in India"
+        />
+        <Meta
+          property="og:description"
+          content="Are you struggling to crack UGC NET exam then no worry, SD Campus, India's best UGC NET Online Coaching has brought you the comprehnsive program for the examination. To know more, explore our courses or fill the form provided here."
+        />
+        <Meta
+          property="og:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta
+          name="twitter:title"
+          content="Best UGC NET Online Coaching in India"
+        />
+        <Meta
+          name="twitter:description"
+          content="Are you struggling to crack UGC NET exam then no worry, SD Campus, India's best UGC NET Online Coaching has brought you the comprehnsive program for the examination. To know more, explore our courses or fill the form provided here. "
+        />
+        <Meta
+          name="twitter:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
+      </HeadProvider>
       <Toaster />
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
@@ -82,7 +144,7 @@ const CampaignPage2 = () => {
 
         <div>
           <Wrapper>
-            <UGC_Exam />
+            <UGC_Exam data={ugc_exam} imgSrc={ugc2} />
           </Wrapper>
         </div>
 

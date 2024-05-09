@@ -24,10 +24,74 @@ import Tests from "./pe_mt_tests/Tests";
 import CampaignCTA from "../../home/cta/CampaignCTA";
 import { Toaster } from "react-hot-toast";
 import hero2 from "../../../assets/campaign/hero2.png";
+import { HeadProvider, Title, Link, Meta } from "react-head";
+import ugc3 from "../../../assets/campaign/ugc3.png";
 
 const Campaign3 = () => {
+  const competitive_exam = {
+    title: "Delhi Police Constable Recruitment 2024",
+    p: [
+      "SSC will release the Delhi Police Constable Recruitment Drive 2024 to hire new Constables (Executive) for both male and female candidates. This upcoming recruitment drive aims to fill more than 7,500 vacancies (tentative) for the position of Constable (Executive)",
+      "Interested candidates can apply for the Delhi Police Constable Recruitment once the notification is released.",
+    ],
+  };
+
   return (
     <>
+      <HeadProvider>
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+        <Meta name="viewport" content="width=device-width,initial-scale=1" />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
+        <Link rel="manifest" href="./site.webmanifest" />
+        <Title>
+          India's No 1 Coaching for SSC, Railway, Delhi Police & All Government
+          Exam
+        </Title>
+        <Meta
+          name="description"
+          content="Join SD Campus India's No 1 Coaching for SSC, Railway, Delhi Police and All Government Exam preparation. We provide target batch for all competitive exam with Live and Recorded lecture facilities, Regular Doubt sessions, DPPs, Mock Tests and many more. "
+        />
+        <Meta
+          name="keywords"
+          content="SD, SD Campus, sdcampus, sd campus website, student's dream campus, sd empire"
+        />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
+        <Link rel="canonical" href={window.location.href} />
+        <Meta property="og:locale" content="en_US" />
+        <Meta property="og:site_name" content="SD Campus" />
+        <Meta property="og:type" content="website" />
+        <Meta
+          property="og:title"
+          content="India's No 1 Coaching for SSC, Railway, Delhi Police & All Government Exam"
+        />
+        <Meta
+          property="og:description"
+          content="Join SD Campus India's No 1 Coaching for SSC, Railway, Delhi Police and All Government Exam preparation. We provide target batch for all competitive exam with Live and Recorded lecture facilities, Regular Doubt sessions, DPPs, Mock Tests and many more. "
+        />
+        <Meta
+          property="og:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
+        <Meta property="og:image:width" content="560" />
+        <Meta property="og:image:height" content="292" />
+        <Meta property="og:url" content={window.location.href} />
+        <Meta name="twitter:card" content="summary_large_image" />
+        <Meta
+          name="twitter:title"
+          content="India's No 1 Coaching for SSC, Railway, Delhi Police & All Government Exam"
+        />
+        <Meta
+          name="twitter:description"
+          content="Join SD Campus India's No 1 Coaching for SSC, Railway, Delhi Police and All Government Exam preparation. We provide target batch for all competitive exam with Live and Recorded lecture facilities, Regular Doubt sessions, DPPs, Mock Tests and many more. "
+        />
+        <Meta
+          name="twitter:image"
+          content="https://www.sdcampus.com/feature_image.png"
+        />
+      </HeadProvider>
       <Toaster />
       <Navbar campaign={true} />
       <div className="campaign_wrapper">
@@ -77,7 +141,7 @@ const Campaign3 = () => {
         <div>
           <Wrapper>
             {" "}
-            <UGC_Exam />
+            <UGC_Exam data={competitive_exam} imgSrc={ugc3} />
           </Wrapper>
         </div>
 

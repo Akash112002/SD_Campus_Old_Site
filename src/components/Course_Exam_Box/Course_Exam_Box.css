@@ -82,12 +82,11 @@
 
 .course_price {
   font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--secondaryColor);
+  font-weight: 600;
 }
 
 .course_price > span {
-  font-size: 0.8rem;
+  font-size: 0.9rem;
   color: var(--textGray);
 }
 

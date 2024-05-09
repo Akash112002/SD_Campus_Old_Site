@@ -4,22 +4,22 @@ import "./Salary.css";
 const Salary = () => {
   const data = [
     { post: "Constable", pay: "21700-69100", sal: "36000-120000" },
-    { post: "Head Constable", pay: "29200-92300", sal: "j36000-120000" },
-    { post: "Inspector", pay: "37400-112400", sal: "36000-120000" },
+    { post: "Head Constable", pay: "29200-92300", sal: "45000-150000" },
+    { post: "Inspector", pay: "37400-112400", sal: "57000-180000" },
     {
       post: "Deputy Superintendent of Police (DSP)",
       pay: "44600-131100",
-      sal: "36000-120000",
+      sal: "69000-210000",
     },
     {
       post: "Assistant Commissioner of Police (ACP)",
-      pay: "44600-131100",
-      sal: "36000-120000",
+      pay: "56100-156600",
+      sal: "84000-250000",
     },
     {
       post: "Deputy Commissioner of Police (DCP)",
-      pay: "44600-131100",
-      sal: "36000-120000",
+      pay: "67700-182200",
+      sal: "101000-300000",
     },
   ];
   return (

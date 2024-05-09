@@ -380,8 +380,8 @@
     padding: 12px 8px;
   }
 
-  .login_signup > p {
-    font-size: 9px;
+  .login_signup > a > p {
+    font-size: 12px;
   }
 
   .hamburger > img {
@@ -390,5 +390,17 @@
 
   .logo img {
     width: 2.6rem !important;
+  }
+  .left_section {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .login_signup > a > p {
+    font-size: 9px;
+  }
+  .left_section {
+    gap: 8px;
   }
 }

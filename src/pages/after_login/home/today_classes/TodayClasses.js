@@ -88,11 +88,12 @@ const TodayClasses = ({ todayClasses }) => {
               todayClasses?.map((item, index) => (
                 <div className="today_class_box" key={index}>
                   <div>
-                    <img
+                    {item.banner ? <img
                       src={item?.banner}
                       style={{ width: "200px", height: "100%" }}
                       alt="img"
-                    />
+                    /> : ""}
+
                   </div>
                   <div className="class_descrip">
                     <h2>

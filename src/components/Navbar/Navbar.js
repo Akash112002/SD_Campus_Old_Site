@@ -262,12 +262,15 @@ const Navbar = ({ from, campaign }) => {
           </NavLink>
 
           {!isLoggedIn && (
-            <div className="login_signup">
+            <div
+              className="login_signup"
+              style={{ background: campaign ? "rgba(10, 75, 122, 1)" : "" }}
+            >
               <NavLink
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Login/SignUp</p>
+                <p className="reg_btn">Login / SignUp</p>
               </NavLink>
             </div>
           )}
