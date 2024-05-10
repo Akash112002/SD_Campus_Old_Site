@@ -23,7 +23,7 @@ import Controls from "./components/Controls";
 const useStyles = makeStyles((theme) => ({
   playerWrapper: {
     width: "100%",
-    height: "50vh",
+    height: "450px",
     position: "relative",
     // "&:hover": {
     //   "& $controlsWrapper": {

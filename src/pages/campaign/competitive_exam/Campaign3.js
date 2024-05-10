@@ -111,7 +111,7 @@ const Campaign3 = () => {
         <div>
           <Wrapper>
             {" "}
-            <OfferCourses source="campaign2" />
+            <OfferCourses source="campaign2" slug="competitive-exam" />
           </Wrapper>
         </div>
 
