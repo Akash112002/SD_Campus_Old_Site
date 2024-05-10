@@ -67,10 +67,10 @@ const DropdownOption = ({
                     if (from == "after-login") {
                       setSelectedCategoryId(item?.id);
                       setDropDownCategory(item?.slug);
-                      // navigate(
-                      //   `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
-                      //   { state: { id: item?.id, name: item?.name } }
-                      // );
+                      navigate(
+                        `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                        { state: { id: item?.id, name: item?.name } }
+                      );
                     } else {
                       navigate(
                         `/${item?.slug !== "" ? item?.slug : "category"}`,

@@ -257,6 +257,10 @@ const App = () => {
             path="/learning/my-profile"
             element={<MyProfileAfterLogin />}
           />
+          {/* <Route
+            path="/learning/:slug"
+            element={<CategoryAfterLogin />}
+          /> */}
           <Route
             path="/learning/my-purchase"
             element={<MyPurchaseAfterLogin />}
