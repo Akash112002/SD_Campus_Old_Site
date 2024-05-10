@@ -91,7 +91,8 @@ const CategoryPage = ({ title, from }) => {
     paidCoursesData,
     freeCoursesData,
     selectedCategoryId,
-    getFAQs, faq
+    getFAQs,
+    faq,
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -99,7 +100,7 @@ const CategoryPage = ({ title, from }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
-    getFAQs({ type: 'category', id: selectedCategoryId })
+    getFAQs({ type: "category", id: selectedCategoryId });
     if (slug) {
       getCourses(slug, 8, "CategoryPage");
     }
@@ -234,7 +235,7 @@ const CategoryPage = ({ title, from }) => {
         />
       </HeadProvider>
 
-      {from !== 'after-login' && <Navbar />}
+      {from !== "after-login" && <Navbar />}
       <Toaster />
       {loading ? (
         <div
@@ -264,10 +265,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -285,7 +286,9 @@ const CategoryPage = ({ title, from }) => {
             <Wrapper>
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
-                  <h1>Batches for {courses?.data?.batches[0]?.category?.title}</h1>
+                  <h1>
+                    Batches for {courses?.data?.batches[0]?.category?.title}
+                  </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
 
@@ -299,8 +302,7 @@ const CategoryPage = ({ title, from }) => {
                         </div>
                         <div className="option_box_lower">
                           <p>
-                            Watch free online classes by our best
-                            educators.{" "}
+                            Watch free online classes by our best educators.{" "}
                           </p>
                         </div>
                       </div>
@@ -419,24 +421,24 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
-                from={from == 'after-login' ? 'after-login' : "course"}
+                from={from == "after-login" ? "after-login" : "course"}
               />
             </Wrapper>
           </div>
-          {courses?.data?.faculty && courses?.data?.faculty.length > 0
-
-            && <div className="top_educators" id="educators">
+          {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
+            <div className="top_educators" id="educators">
               <Wrapper>
-                <TopEducators from="Course Details" list={courses?.data?.faculty} />
+                <TopEducators
+                  from="Course Details"
+                  list={courses?.data?.faculty}
+                />
               </Wrapper>
             </div>
-
-          }
-
+          )}
 
           <div>
             <Wrapper>
@@ -459,7 +461,7 @@ const CategoryPage = ({ title, from }) => {
 
               <div className="top_educators_yt_container">
                 {youtube?.data?.map((item, index) => (
-                  <div
+                  <disv
                     className="yt_box"
                     key={index}
                     onClick={() => {
@@ -468,11 +470,7 @@ const CategoryPage = ({ title, from }) => {
                       setDemoLink(item?.video_url);
                     }}
                   >
-                    <img
-                      src={playbtn}
-                      alt="ytPoster"
-
-                    />
+                    <img src={playbtn} alt="ytPoster" />
                     {/* <div className="frame_cont_category_page">
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
@@ -495,7 +493,7 @@ const CategoryPage = ({ title, from }) => {
                         alt="playbtn"
                         className="yt_play_btn"
                       /> */}
-                  </div>
+                  </disv>
                 ))}
               </div>
             </Wrapper>

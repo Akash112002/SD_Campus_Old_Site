@@ -42,8 +42,10 @@ const SideBar = () => {
   return (
     <>
       <div
-        className={`sidebar3 ${isSidebarExpanded ? "open open-responsive" : "not-open-responsive"}`}
-        style={{ width: isSidebarExpanded ? "260px" : "100px" }}
+        className={`sidebar3 ${
+          isSidebarExpanded ? "open open-responsive" : "not-open-responsive"
+        }`}
+        style={{ width: isSidebarExpanded ? "270px" : "100px" }}
       >
         {/* <div className="toggle-btn" onClick={toggleSidebar}>
           {isSidebarExpanded ? <FaTimes /> : <FaBars />}

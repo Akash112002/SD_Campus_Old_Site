@@ -5,15 +5,15 @@
 .resources_container {
   padding-top: 20px;
   box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.1);
-  border-bottom-left-radius: 10px 10px;
-  border-bottom-right-radius: 10px 10px;
+  border-radius: 0px 0px 10px 10px;
   padding-bottom: 20px;
+  margin-top: -10rem;
 }
 
 .live_video_player_container {
-  width: 100%;
-  height: '620px';
-  /* border-radius: 20px; */
+  width: 106%;
+  /* height: 420px; */
+  margin-left: -22px;
 }
 
 .livelecture_container,
@@ -28,12 +28,15 @@
 .livelecture_upper {
   display: flex;
   justify-content: space-between;
+  align-items: flex-start;
   gap: 2rem;
   margin-bottom: 2rem;
 }
 
 .live_left {
-  width: 58%;
+  width: 60%;
+  display: flex;
+  flex-direction: column;
 }
 
 .left_upper {
@@ -41,17 +44,17 @@
   flex-direction: column;
 }
 
-.left_upper>img {
+.left_upper > img {
   width: 98%;
 }
 
-.left_upper>p {
+.left_upper > p {
   font-weight: 500;
   color: var(--textGray);
   margin-top: 1rem;
 }
 
-.left_upper>h1 {
+.left_upper > h1 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 10px;
@@ -99,7 +102,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  margin-top: 1.5rem;
+  margin-top: 10px;
   width: 98%;
 }
 
@@ -172,7 +175,7 @@
   -o-border-radius: 50px;
 }
 
-.chat_input_box>input {
+.chat_input_box > input {
   width: 90%;
   height: 100%;
   padding: 8px;
@@ -238,7 +241,13 @@
     flex-direction: column;
   }
 
-  .left_upper>h1 {
+  .left_upper > h1 {
     font-size: 1.2rem;
   }
+}
+
+.WithStyles\(ForwardRef\(Slider\)\)-root-16 {
+  height: 10px !important;
+  margin-top: 0px !important;
+  margin-top: -1rem !important;
 }
