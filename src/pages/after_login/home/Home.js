@@ -166,7 +166,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div> */}
-        {dropdownCategory == '' && <TodayClasses todayClasses={todayClasses} />}
+        <TodayClasses todayClasses={todayClasses} />
 
         <div className="offering_courses_wrapper">
           <div>

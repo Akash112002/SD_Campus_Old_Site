@@ -84,33 +84,29 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
       <div className="top_educators_yt" data-aos="fade-right">
         <div className="top_educators_yt_container">
           {lecturesOfBatch?.length !== 0 ? (lecturesOfBatch?.map((item, index) => {
-            //  const hash = SHA256(String(item.id));
-
             let secretKey = "SDCAMPUS"
             let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-            //  only alphanumeric key 
             const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
             return (
 
               <NavLink key={index} onClick={(e) => handleClick(e, item)}>
-                {/* // <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}> */}
                 <div className="yt_box" key={index}>
                   {/* <img src={ytposter} alt="ytPoster" /> */}
-                  <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
+                  <div>
+                    <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
+                    <img src={item?.teacher?.profilePhoto} alt="playbtn" className="faculty_icon" />
+                  </div>
                   <div className="yt_description">
                     <h1 style={{ color: "#000" }}>{item.lectureTitle ? item?.lectureTitle : item?.lecture_title}</h1>
 
                     <div className="descrip_mid">
                       <div className="left_descrip">
-                        <IoCalendarOutline />{" "}
                         <span>
-                          {" "}
-                          Start on{" "}
-                          <span style={{ color: "#000" }}>
+                          <span style={{ color: "#000" }}>{formatDateTime(item?.starting_date)} </span>
+                        </span>
+                        <span>
 
-                            {formatDateTime(item?.starting_date)}
-
-                          </span>
+                          By: <span style={{ color: "#000" }}>{item?.teacher?.name} </span>
                         </span>
 
                       </div>
@@ -120,9 +116,9 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                           By : {" "}
                           <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
                         </span> */}
-                        <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
+                        {/* <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
                           <GoClock /> {item?.duration} min.
-                        </span>
+                        </span> */}
 
                       </div>
                     </div>

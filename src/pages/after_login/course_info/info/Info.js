@@ -102,15 +102,16 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
             <h2>Course Description</h2>
             <div className="laptop_btn">
               {" "}
-              {/* <button
+              {data?.planner?.fileLoc && data.planner.fileLoc != '' ? <button
                 style={{ display: "flex", alignItems: "center", gap: "5px" }}
-              > */}
-              {/* <MdOutlineFileDownload size={18} /> */}
-              {/* <a href={data?.planner?.fileLoc} download="My_File.pdf">
+              >
+                <MdOutlineFileDownload size={18} />
+                <a href={data?.planner?.fileLoc} download={data?.planner?.fileLoc}>
                   {" "}
                   Download Course Planner{" "}
-                </a> */}
-              {/* </button> */}
+                </a>
+              </button> : ""}
+
               {!expanded ? <KeyboardArrowDownIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} /> : <KeyboardArrowUpIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} />}
             </div>
           </div>

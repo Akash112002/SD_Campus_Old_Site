@@ -122,15 +122,11 @@ const LiveLecture = ({ subjectData, from }) => {
                 <div className="left_upper">
                   {" "}
                   {/* <img src={liveImg} alt="Live Img" /> */}
-                  <div
-                    style={{
-                      borderRadius: "20px",
-                    }}
-                  >
+                  <div className="video_payer_container" >
                     {" "}
                     {lectureDetails?.lectureType &&
                       lectureDetails?.LiveOrRecorded && (
-                        <div style={{ width: "100%" }}>
+                        <div className="live_video_player_container">
                           <VideoPlayer
                             link={lectureDetails?.link}
                             type="Recorded"
@@ -141,43 +137,9 @@ const LiveLecture = ({ subjectData, from }) => {
                           </h1> */}
                         </div>
                       )}
-                    {/* {lectureDetails?.LiveOrRecorded == "Live" && (
-                      <div className="live_dpp">
-                        <p className="live_dpp_title">
-                          Resoures shared with you
-                        </p>
-                        <p style={{ border: "1px solid #e7e7e7" }}></p>
-                        {(lectureDetails?.material?.fileLoc ||
-                          lectureDetails?.dpp?.fileLoc) ? (
-                          <div className="live_dpp_pdf">
-                            {lectureDetails?.material?.fileName && (
-                              <div className="dpp_notes_download">
-                                <img src={pdficon} alt="pdficon" />
-                                {lectureDetails?.material?.fileName}
-                                <img src={downloadpdf} alt="downloadpdf" />
-                              </div>
-                            )}
-                            {lectureDetails?.dpp?.fileName && (
-                              <div className="dpp_notes_download">
-                                <img src={pdficon} alt="pdficon" />
-                                {lectureDetails?.dpp?.fileName}
-                                <img src={downloadpdf} alt="downloadpdf" />
-                              </div>
-                            )}
-                          </div>
-                        ) : <div className="live_dpp_pdf">
-
-                          <div className="dpp_notes_download">
-                            No Resources Available
-                          </div>
-
-
-                        </div>}
-                      </div>
-                    )} */}
                   </div>
                 </div>
-                <div>
+                <div className="resources_container">
                   <LiveTabs lectureDetails={lectureDetails} />
                 </div>
               </div>

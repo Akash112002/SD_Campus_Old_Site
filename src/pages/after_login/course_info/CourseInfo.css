@@ -1,5 +1,5 @@
 .courseinfo_wrapper {
-  padding: 2rem 0px;
+  padding: 0.5rem 0px;
 }
 
 .tab_header {
@@ -22,7 +22,7 @@
   box-shadow: 0px 1px 6px 1px rgba(0, 0, 0, 0.1);
   background: #fff;
   width: 100%;
-  padding: 2rem;
+  padding: 1rem;
   border-radius: 10px 10px 0px 0px;
   -webkit-border-radius: 10px 10px 0px 0px;
   -moz-border-radius: 10px 10px 0px 0px;
@@ -30,7 +30,7 @@
   -o-border-radius: 10px 10px 0px 0px;
 }
 
-.tab_header_upper > h1 {
+.tab_header_upper>h1 {
   font-size: 1.6rem;
   font-weight: 600;
 }
@@ -49,7 +49,7 @@
 }
 
 @media (max-width: 550px) {
-  .tab_header > h1 {
+  .tab_header>h1 {
     font-size: 1.2rem;
   }
 }

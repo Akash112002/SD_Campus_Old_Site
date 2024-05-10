@@ -15,12 +15,14 @@ const Lectures = ({ subjectData, from }) => {
   }
   return (
     <>
-      <div className="lower_videos">
-        <LectureVideos
-          from={from}
-          lecturesOfBatch={lecturesOfBatch}
-          batchSlug={subjectData?.batchSlug}
-        />
+      <div className="lecture_wrapper">
+        <div className="lecture_container">
+          <LectureVideos
+            from={from}
+            lecturesOfBatch={lecturesOfBatch}
+            batchSlug={subjectData?.batchSlug}
+          />
+        </div>
       </div>
     </>
   );

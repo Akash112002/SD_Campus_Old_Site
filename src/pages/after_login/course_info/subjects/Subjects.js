@@ -75,7 +75,7 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
   return (
     <>
       <div className="subject_wrapper">
-        <h2>Choose your favourite subject & start learning </h2>
+        <h4>Choose your favourite subject & start learning </h4>
         <p
           style={{
             border: "1px solid #efefef",
@@ -114,7 +114,7 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
                 <img src={item?.icon ? item?.icon : subjects[0]?.img} alt="" />
                 <div className="sub_descrip">
                   <p className="sub_name">{item?.title}</p>
-                  <p className="chapters">{item?.chapters}</p>
+                  <p className="chapters">{item?.chapter} Lectutes</p>
                 </div>
               </div>
             </div>

@@ -163,7 +163,6 @@ function VideoPlayer({ link, type, title }) {
     playing: true,
     controls: false,
     light: false,
-
     muted: false,
     played: 0,
     duration: 0,
@@ -314,10 +313,10 @@ function VideoPlayer({ link, type, title }) {
   return (
     <>
       {/* <AppBar position="fixed">
-                <Toolbar>
-                    <Typography>React Video Player</Typography>
-                </Toolbar>
-            </AppBar> */}
+        <Toolbar>
+          <Typography>React Video Player</Typography>
+        </Toolbar>
+      </AppBar> */}
       {/* <Toolbar /> */}
       <Container maxWidth="md">
         <div
@@ -400,7 +399,7 @@ function VideoPlayer({ link, type, title }) {
             </Grid>
           ))}
         </Grid>
-        {/* <canvas ref={canvasRef} /> */}
+        <canvas ref={canvasRef} />
       </Container>
     </>
   );

@@ -2,6 +2,20 @@
   padding: 1rem 0rem;
 }
 
+.resources_container {
+  padding-top: 20px;
+  box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 10px 10px;
+  border-bottom-right-radius: 10px 10px;
+  padding-bottom: 20px;
+}
+
+.live_video_player_container {
+  width: 100%;
+  height: '620px';
+  /* border-radius: 20px; */
+}
+
 .livelecture_container,
 .livelecture_upper {
   width: 100%;
