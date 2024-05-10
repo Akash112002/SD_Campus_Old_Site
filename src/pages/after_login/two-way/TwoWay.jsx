@@ -212,11 +212,7 @@ const TwoWay = () => {
 
         getLeture();
     }, []);
-    // useEffect(() => {
-    //     joinRoom()
-    // }, [lectureDetails])
 
-    //getting local stream
     useEffect(() => {
         socket.on("connection-success", ({ socketId }) => { });
         getLectureById(lectureId, batchSlug)
@@ -248,18 +244,7 @@ const TwoWay = () => {
     };
 
     const joinRoom = () => {
-        // //console.log('ONJECT', {
-        //     roomName: [lectureDetails?.roomDetails?.id ?? ""],
-        //     name: JSON.parse(localStorage.getItem("details"))?.name,
-        //     isAdmin: false,
-        //     // adminId: socket.id
-        //     roomId: lectureDetails?.roomDetails?.id ?? "",
-        //     userId: JSON.parse(localStorage.getItem("details"))?.id,
-        //     mentor: "mentor",
-        //     batch: "batch",
-        //     lectureId: lectureDetails._id,
-        //     role: "user",
-        // })
+
         socket.emit(
             "joinRoom",
             {
@@ -310,30 +295,13 @@ const TwoWay = () => {
                 console.warn("browser not supported");
         }
     }
-    // const createDevice = async () => {
-    //     try {
 
-    //         device = Device();
-    //         await device.load({
-    //             routerRtpCapabilities: rtpCapabilities
-    //         })
-
-    //         //console.log('DEVICE CREATED', device)
-    //         // createSendTransport()
-
-    //     } catch (error) {
-    //         //console.log(error)
-    //         if (error.name === 'UnsupportedError')
-    //             console.warn('browser not supported')
-    //     }
-    // }
 
     const createSendTransport = async () => {
         // createDevice()
         let capa;
         socket.emit("getRtpCapabilities", {}, async (data) => {
-            // //console.log("RTP", data?.rtpa);
-            // //console.log('co=ame here tooooo')
+
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
@@ -485,13 +453,11 @@ const TwoWay = () => {
 
     const getProducers = () => {
         socket.emit("getProducers", "", (producerIds) => {
-            // //console.log("producerIds", producerIds);
-            // for each of the producer create a consumer
-            // producerIds.forEach(id => signalNewConsumerTransport(id))
+
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
-                        //console.log('cominggggggggggg')
+
                         setStreamStarted(true);
                         signalNewConsumerTransport(id.producer);
                     }
@@ -499,9 +465,9 @@ const TwoWay = () => {
         });
     };
     const signalNewConsumerTransport = async (remoteProducerId) => {
-        //console.log('signaling')
+
         //check if we are already consuming the remoteProducerId
-        // //console.log('remoteProducerId', remoteProducerId)
+
         if (consumingTransports.includes(remoteProducerId)) return;
         consumingTransports.push(remoteProducerId);
 
@@ -516,7 +482,7 @@ const TwoWay = () => {
                     //console.log(params.error);
                     return;
                 }
-                // //console.log(`PARAMS... ${params}`)
+
 
                 // consumerTransport
                 socket.emit("getRtpCapabilities", {}, async (data) => {
