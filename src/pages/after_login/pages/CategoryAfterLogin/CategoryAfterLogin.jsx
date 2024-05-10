@@ -8,6 +8,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import './CategoryAfterLogin.css'
 
 
+
 const CategoryAfterLogin = () => {
     const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
     const navigate = useNavigate()
@@ -16,19 +17,15 @@ const CategoryAfterLogin = () => {
         dropdownCategory,
         getCourses,
         courses,
-        setSelectedCategory,
-        setDropDownCategory,
-        banner,
-        getBanner,
-        selectedCategoryId
     } = useContext(CoursesData);
 
 
     useEffect(() => {
         if (slug) {
-            getCourses(slug, 8)
+            getCourses(slug)
         }
     }, [slug, dropdownCategory])
+
     return (
         <>
             <NavBar from='after-login' />
@@ -70,6 +67,7 @@ const CategoryAfterLogin = () => {
                                 courses={courses?.data?.batches}
                             />
                         </div>
+
                     </div>
 
 
