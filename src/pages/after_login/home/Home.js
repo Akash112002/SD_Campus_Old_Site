@@ -52,7 +52,7 @@ const Home = ({ from, todayClasses }) => {
   };
 
 
-  console.log("Category Set", dropdownCategory, selectedCategoryId)
+  // console.log("Category Set", dropdownCategory, selectedCategoryId)
 
   const yt_channel = [
     {

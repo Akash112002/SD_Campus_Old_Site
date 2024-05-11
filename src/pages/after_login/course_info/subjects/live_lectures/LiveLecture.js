@@ -110,7 +110,7 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
 
-  console.log('Lecture details=>', lectureDetails)
+  // console.log('Lecture details=>', lectureDetails)
   return (
     <>
       {from !== 'after-login' && < Navbar />}
