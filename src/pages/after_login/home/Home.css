@@ -287,7 +287,8 @@
 
 .social_media > img {
   cursor: pointer;
-  width: 3rem;
+  width: 4rem;
+  margin-top: 1rem;
 }
 
 .help_icon {

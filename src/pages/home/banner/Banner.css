@@ -1,31 +1,29 @@
-.banner a>img {
+.banner a > img {
   /* width: 20rem; */
   width: 100%;
 
   /* height: 65vh; */
-
 }
 
 .banner {
-  border-radius: 10px;
+  /* border-radius: 10px; */
   overflow: hidden;
   cursor: pointer;
 }
 
-.slick-slider>.slik-prev {
+.slick-slider > .slik-prev {
   background: blue !important;
-  border-radius: 50px;
+  /* border-radius: 50px; */
   overflow: hidden;
 }
 
-.banner a>img {
+.banner a > img {
   position: relative;
   width: 100%;
-
 }
 
-.banner>p>img {
-  border-radius: 10px;
+.banner > p > img {
+  /* border-radius: 10px; */
   width: 100%;
   cursor: pointer;
 }
@@ -66,7 +64,6 @@
 }
 
 @media (max-width: 1000px) {
-
   .left_arrow,
   .right_arrow {
     font-size: 30px;
@@ -82,7 +79,6 @@
 }
 
 @media (max-width: 800px) {
-
   .left_arrow,
   .right_arrow {
     position: absolute;
@@ -100,7 +96,6 @@
 }
 
 @media (max-width: 500px) {
-
   .left_arrow,
   .right_arrow {
     display: none;
