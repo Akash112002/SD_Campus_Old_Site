@@ -82,7 +82,11 @@
 }
 
 .explore_course_box:hover {
-  transform: scale(1);
+  transform: scale(1.08);
+  -webkit-transform: scale(1.05);
+  -moz-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  -o-transform: scale(1.05);
 }
 
 .explore_heading {

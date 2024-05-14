@@ -42,20 +42,20 @@ const Channel = () => {
       img: "https://yt3.googleusercontent.com/XCpTneh6aOlmNgGnQ8yE6Vm5Jecw6Wxpk4MSr1qjCRfjBwmH3r-Usy1wLSwQpV2fzU86tNamIA=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD Sainik School",
       subs: "",
-      subLink: "https://www.youtube.com/@sdsainikschool"
+      subLink: "https://www.youtube.com/@sdsainikschool",
     },
     {
       img: "https://yt3.googleusercontent.com/kVMPgnqJwGSs3-uHg7-vYaBY6DzjX_kHAs49kDY8sfistL49vizgOzX2MC0UiWlz4ylRRR_jgAw=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD JNV School",
       subs: "",
-      subLink: "https://www.youtube.com/@SDJNVST"
+      subLink: "https://www.youtube.com/@SDJNVST",
     },
     {
       img: "https://yt3.googleusercontent.com/tte7JH5Z1klaALh-mH1I1phMIUqDBoVMW6DIaZDaG1uaqkAd8at0wni3FtZXgCeBd7mDc8V_PZY=s176-c-k-c0x00ffffff-no-rj-mo",
       title: "SD Study Abroad",
       subs: "",
-      subLink: "https://www.youtube.com/@sdstudyabroad"
-    }
+      subLink: "https://www.youtube.com/@sdstudyabroad",
+    },
   ];
 
   return (
@@ -78,19 +78,18 @@ const Channel = () => {
             >
               <img src={item.img} alt="" />
               <h2>{item.title}</h2>
-              {/* <div className="subs_videos">
-                <p>{item.subs}</p>
-              </div> */}
+              <div className="subs_videos">
+                <p>17.1K subscribers |‧807 videos</p>
+              </div>
 
-              {/* <button >
+              <button>
                 <MdOutlineTouchApp className="channel_icon" />
                 Subscribe
-              </button> */}
-
+              </button>
             </div>
           ))}
         </div>
-      </div >
+      </div>
     </>
   );
 };

@@ -9,7 +9,6 @@ import { HiOutlineUserGroup } from "react-icons/hi2";
 import circleline from "../../../assets/circleline.png";
 import { Link, useNavigate } from "react-router-dom";
 
-
 const USP = () => {
   const navigate = useNavigate();
   const usp_keys = [
@@ -22,7 +21,7 @@ const USP = () => {
   return (
     <>
       <div className="usp_wrapper">
-        <div className="usp_left_side">
+        <div className="usp_left_side" data-aos="fade-up">
           <h2>
             SD Campus{" "}
             <span style={{ color: "var(--secondaryColor)" }}>
@@ -32,7 +31,7 @@ const USP = () => {
           </h2>
           <div className="usp-keys-container">
             {usp_keys.map((item, index) => (
-              <div className="usp_keys">
+              <div className="usp_keys" data-aos="fade-up">
                 <FiArrowRightCircle
                   style={{ color: "var(--secondaryColor )" }}
                 />
@@ -40,13 +39,15 @@ const USP = () => {
               </div>
             ))}
           </div>
-          <button onClick={() => {
-            navigate(`/school-entrance-exams`);
-          }}>
+          <button
+            onClick={() => {
+              navigate(`/school-entrance-exams`);
+            }}
+          >
             LEARN MORE <MdOutlineArrowRightAlt className="usp_icon" />
           </button>
         </div>
-        <div className="usp_right_side">
+        <div className="usp_right_side" data-aos="fade-up">
           <img src={circleline} alt="circlepng" className="circle_line" />
           <div className="circle_container">
             <h2>100%</h2>

@@ -213,6 +213,12 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
+      <section className="channel_section">
+        <Wrapper>
+          <Channel />
+        </Wrapper>
+      </section>
+
       {/* <section className="popular_exams">
         <Wrapper>
           <PopularExams title="Exams" />
@@ -231,27 +237,21 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      <section className="testimonials_section">
-        <Wrapper>
-          <Testimonial />
-        </Wrapper>
-      </section>
-
       <section className="refer_section">
         <Wrapper>
           <Refer />
         </Wrapper>
       </section>
 
-      <section className="channel_section">
-        <Wrapper>
-          <Channel />
-        </Wrapper>
-      </section>
-
       <section className="free_learning_section">
         <Wrapper>
           <FreeLearning />
+        </Wrapper>
+      </section>
+
+      <section className="testimonials_section">
+        <Wrapper>
+          <Testimonial />
         </Wrapper>
       </section>
 

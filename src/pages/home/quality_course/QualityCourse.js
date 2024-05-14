@@ -16,11 +16,11 @@ const QualityCourse = () => {
       >
         <div className="quality_container">
           <div className="quality_left">
-            <div className="quality_left_top">
+            <div className="quality_left_top" data-aos="fade-up">
               <MdAutoStories className="quality_icon" />
               <p>100% Quality Courses</p>
             </div>
-            <p>
+            <p data-aos="fade-up">
               Unlock your potential by signing up with SD Campus <br></br>
               The most affordable learning solution
             </p>

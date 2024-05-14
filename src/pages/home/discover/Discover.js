@@ -34,12 +34,11 @@ const Explore = ({ category, setSelectedCategory }) => {
             </span>
           </p>
         </div>
-        <div className="explore_courses_wrapper">
+        <div className="explore_courses_wrapper" data-aos="fade-up">
           <div className="explore_course_container">
             {visibleItems?.map((item, index) => (
               <div
                 className="explore_course_box"
-                data-aos="fade-up"
                 key={index}
                 onClick={() => {
                   setSelectedCategory(item?.name);

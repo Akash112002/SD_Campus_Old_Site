@@ -65,12 +65,11 @@
   background: #fff;
   box-shadow: 1px 2px 4px 3px rgba(0, 0, 0, 0.1);
   margin-bottom: 1rem;
+  margin-top: 1.2rem;
+  margin-left: 5px;
 }
 .educator_profile:hover {
-  -webkit-transform: scaleX(1.05);
-  -moz-transform: scaleY(1.1);
-  -ms-transform: scaleY(1.1);
-  -o-transform: scaleY(1.1);
+  transform: translateY(-1.2rem);
 }
 
 .educator_profile > img {
