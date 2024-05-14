@@ -54,6 +54,7 @@
     "react-scroll": "^1.9.0",
     "react-share": "^5.1.0",
     "react-slick": "^0.29.0",
+    "react-smooth-scrolling": "^1.0.2",
     "react-stars": "^2.2.5",
     "react-toastify": "^9.1.3",
     "react-youtube": "^10.1.0",

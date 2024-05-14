@@ -82,11 +82,7 @@
 }
 
 .explore_course_box:hover {
-  transform: scale(1.08);
-  -webkit-transform: scale(1.08);
-  -moz-transform: scale(1.08);
-  -ms-transform: scale(1.08);
-  -o-transform: scale(1.08);
+  transform: scale(1);
 }
 
 .explore_heading {
@@ -198,7 +194,7 @@
 
 .explore_course_left {
   background: #f5e6fe;
-  height: 8.2rem;
+  height: 9.2rem;
   width: 6rem;
   display: flex;
   flex-direction: column;

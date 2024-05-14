@@ -7,8 +7,8 @@ import { CoursesData } from "../../../context/courses/Courses";
 
 const Explore = ({ category, setSelectedCategory }) => {
   const [showAll, setShowAll] = useState(false);
-  const { setDropDownCategory, setSelectedCategoryId } = useContext(CoursesData)
-
+  const { setDropDownCategory, setSelectedCategoryId } =
+    useContext(CoursesData);
 
   const navigate = useNavigate();
 
@@ -23,7 +23,7 @@ const Explore = ({ category, setSelectedCategory }) => {
       <div
         className="explore_wrapper"
         style={{ position: "relative" }}
-        data-aos="fade-right"
+        data-aos="fade-up"
       >
         <div className="explore_heading_arrow_box">
           <p className="explore_heading">
@@ -37,23 +37,25 @@ const Explore = ({ category, setSelectedCategory }) => {
         <div className="explore_courses_wrapper">
           <div className="explore_course_container">
             {visibleItems?.map((item, index) => (
-              <div className="explore_course_box" key={index} onClick={() => {
-                setSelectedCategory(item?.name);
-                setSelectedCategoryId(item?.id)
-                setDropDownCategory(item?.slug)
-                localStorage.setItem('currentCategoryName', item?.name)
-                localStorage.setItem('currentCategoryId', item?.id)
-                localStorage.setItem('currentCategorySlug', item?.slug)
-                navigate(
-                  `/${item?.slug !== "" ? item?.slug : "category"}`,
-                  {
+              <div
+                className="explore_course_box"
+                data-aos="fade-up"
+                key={index}
+                onClick={() => {
+                  setSelectedCategory(item?.name);
+                  setSelectedCategoryId(item?.id);
+                  setDropDownCategory(item?.slug);
+                  localStorage.setItem("currentCategoryName", item?.name);
+                  localStorage.setItem("currentCategoryId", item?.id);
+                  localStorage.setItem("currentCategorySlug", item?.slug);
+                  navigate(`/${item?.slug !== "" ? item?.slug : "category"}`, {
                     state: {
                       name: item?.name,
                       id: item?.id,
                     },
-                  }
-                );
-              }}>
+                  });
+                }}
+              >
                 <div className="explore_course_left">
                   <img
                     src={item?.banner}
@@ -70,10 +72,7 @@ const Explore = ({ category, setSelectedCategory }) => {
                       ))}
                   </div>
 
-                  <div
-                    className="explore_category_btn"
-
-                  >
+                  <div className="explore_category_btn">
                     <p>Explore Category</p>
                     <div className="explore_icon_container">
                       <FaArrowRightLong className="explore_icon" />
@@ -95,7 +94,6 @@ const Explore = ({ category, setSelectedCategory }) => {
               <hr className="hr-line"></hr>
             </div>
           )} */}
-
         </div>
       </div>
     </>
