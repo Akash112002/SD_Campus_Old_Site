@@ -408,3 +408,38 @@
     font-size: 3.2rem;
   }
 }
+@media (max-width: 500px) {
+  @keyframes p-animation {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      font-size: 0.7rem;
+      opacity: 50%;
+    }
+    75% {
+      font-size: 0.8rem;
+      opacity: 100%;
+    }
+    100% {
+      font-size: 1rem;
+    }
+  }
+
+  @keyframes a-animation {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      font-size: 1.3rem;
+      opacity: 50%;
+    }
+    75% {
+      font-size: 1.7rem;
+      opacity: 100%;
+    }
+    100% {
+      font-size: 2rem;
+    }
+  }
+}

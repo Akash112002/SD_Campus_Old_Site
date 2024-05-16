@@ -14,6 +14,7 @@ import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
+import giftIcon from "../../assets/gift.png";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -238,7 +239,9 @@ const Navbar = ({ from, campaign }) => {
               ))}
             </ul>
           </div>
-
+          <div className="gift_container">
+            <img src={giftIcon} alt="gifticon" height="28px" />
+          </div>
           <NavLink
             to={
               token

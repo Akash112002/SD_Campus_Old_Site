@@ -201,15 +201,27 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      <section className="results_section">
+      <section className="campus_center_section">
         <Wrapper>
-          <Result />
+          <Centers />
         </Wrapper>
       </section>
 
       <section className="top_educators">
         <Wrapper>
           <TopEducators from="Home Page" />
+        </Wrapper>
+      </section>
+
+      <section className="results_section">
+        <Wrapper>
+          <Result />
+        </Wrapper>
+      </section>
+
+      <section className="our_students_parents_love">
+        <Wrapper>
+          <Love />
         </Wrapper>
       </section>
 
@@ -225,23 +237,12 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      {/* <section className="campus_center_section">
-        <Wrapper>
-          <Centers />
-        </Wrapper>
-      </section> */}
-
-      <section className="our_students_parents_love">
-        <Wrapper>
-          <Love />
-        </Wrapper>
-      </section>
-
+      {/* 
       <section className="refer_section">
         <Wrapper>
           <Refer />
         </Wrapper>
-      </section>
+      </section> */}
 
       <section className="free_learning_section">
         <Wrapper>

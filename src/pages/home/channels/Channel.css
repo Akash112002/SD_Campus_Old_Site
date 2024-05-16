@@ -1,5 +1,5 @@
 .channel_wrapper {
-  margin-top: 2rem;
+  margin-top: 4rem;
   margin-bottom: 2rem;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .channel_box > img {
-  width: 5rem;
+  width: 4rem;
   /* height: 7rem; */
   border-radius: 50%;
 }

@@ -68,7 +68,12 @@ const Channel = () => {
     <>
       <div className="channel_wrapper" data-aos="fade-up">
         <div className="top_title" data-aos="fade-up">
-          <h2>SD Campus YouTube Channels</h2>
+          <h2>
+            SD Campus{" "}
+            <span style={{ color: "var(--secondaryColor)" }}>
+              YouTube Channels
+            </span>
+          </h2>
           <p>
             Explore our YouTube channels and subscribe for free access to
             quality education.
