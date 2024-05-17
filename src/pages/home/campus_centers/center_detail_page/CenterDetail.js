@@ -59,7 +59,7 @@ const CenterDetail = () => {
           <Wrapper>
             <div className="course_header_upper">
               <h1>
-                SD CAMPUS-{" "}
+                SD CAMPUS -{" "}
                 <span style={{ color: "var(--secondaryColor)" }}>NOIDA</span>
               </h1>
               <p>
