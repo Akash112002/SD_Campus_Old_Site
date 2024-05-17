@@ -64,8 +64,13 @@
     width: 400px;
   }
 
+  .parents_header > h1 {
+    font-size: 1.5rem;
+  }
+
   .parents_header > p {
     width: 80%;
+    font-size: 0.9rem;
   }
 
   .plan_box > p {

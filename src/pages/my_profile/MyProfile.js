@@ -123,7 +123,7 @@ const MyProfile = ({ from }) => {
                 style={{
                   fontWeight: "500",
                   color: "var(--textGray)",
-                  marginTop: "-10px",
+                  marginTop: "3px",
                 }}
               >
                 {myProfileData?.enrollId}

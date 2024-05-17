@@ -357,8 +357,16 @@
   }
 
   .option_box {
-    width: 310px;
+    width: 300px;
     padding: 1rem;
     /* margin-left: 1rem; */
+  }
+
+  .option_box_icon {
+    font-size: 1.4rem;
+  }
+
+  .option_box_lower > p {
+    font-size: 0.9rem;
   }
 }

@@ -48,3 +48,9 @@
 .counseling-phone {
   font-size: 11px;
 }
+
+@media (max-width: 768px) {
+  .counseling-left > h1 {
+    font-size: 1rem;
+  }
+}

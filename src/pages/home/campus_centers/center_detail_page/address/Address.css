@@ -23,3 +23,10 @@
 .map_location > img {
   width: 100%;
 }
+
+@media (max-width: 500px) {
+  .address_container > h1 {
+    font-size: 1.4rem;
+    padding: 10px;
+  }
+}

@@ -153,7 +153,6 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  width: 60%;
 }
 
 @media (max-width: 768px) {
@@ -170,12 +169,16 @@
 
 @media (max-width: 550px) {
   .center_details_header > h1 {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
   .center_details_header > p {
     margin-top: 12px;
     width: 80%;
     font-size: 0.9rem;
+  }
+
+  .center_details_header {
+    padding: 1.5rem;
   }
 
   .center_details_container > div > h1 {
@@ -200,7 +203,53 @@
     width: 100%;
     padding: 0px;
   }
+  .header_img_info > button {
+    padding: 10px 1.1rem;
+    font-size: 0.8rem;
+  }
+
+  .header_img_info > p {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .center_why_sd > h1 {
+    font-size: 1.5rem;
+  }
+
+  .center_why_sd > p {
+    font-size: 0.9rem;
+    width: 90%;
+  }
+
+  .sd_container_box > h2 {
+    font-size: 1.1rem;
+  }
+
+  .course_header_upper > h1 {
+    font-size: 1.4rem;
+    text-align: center;
+  }
+
+  .course_header_upper > p {
+    font-size: 0.8rem;
+  }
+
+  .header_icon {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 400px) {
+}
+
+@media (max-width: 350px) {
+  .sd_container_box > h2 {
+    font-size: 1rem;
+  }
+
+  .header_img_info > button {
+    padding: 9px 13px;
+    font-size: 0.7rem;
+  }
 }
