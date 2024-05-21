@@ -40,6 +40,7 @@ import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
+import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 const style = {
   position: "absolute",
   top: "50%",
@@ -149,6 +150,8 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  console.log("lecture title : " + lectTitle);
+
   return (
     <>
       <Modal
@@ -173,7 +176,8 @@ const CategoryPage = ({ title, from }) => {
             </div>
 
             <div className="playerDiv">
-              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+              {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
+              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
             </div>
           </Container>
         </div>
@@ -461,13 +465,14 @@ const CategoryPage = ({ title, from }) => {
 
               <div className="top_educators_yt_container">
                 {youtube?.data?.map((item, index) => (
-                  <disv
+                  <div
                     className="yt_box"
                     key={index}
                     onClick={() => {
                       handleOpen();
-                      setlectTitle(item?.name);
+                      setlectTitle(item?.title);
                       setDemoLink(item?.video_url);
+                      console.log(item);
                     }}
                   >
                     <img src={playbtn} alt="ytPoster" />
@@ -493,7 +498,7 @@ const CategoryPage = ({ title, from }) => {
                         alt="playbtn"
                         className="yt_play_btn"
                       /> */}
-                  </disv>
+                  </div>
                 ))}
               </div>
             </Wrapper>

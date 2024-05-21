@@ -4,9 +4,9 @@ import teachingimg from "../../../assets/teachingimg.png";
 import tab from "../../../assets/tabview.png";
 import phone from "../../../assets/phoneview.png";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
+import Slider from "react-slick";
 
 const WhySD = () => {
-
   const videoUrls = [
     "https://www.youtube.com/embed/nj0BDbqmy9k",
     "https://www.youtube.com/embed/EFyAN4NyX04",
@@ -15,6 +15,15 @@ const WhySD = () => {
     "https://www.youtube.com/embed/bNg-p69Ueh8",
     // Add more video URLs here as needed
   ];
+
+  const settings = {
+    infinite: true,
+    autoplay: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    arrows: false,
+  };
 
   const [randomVideoUrl, setRandomVideoUrl] = useState("");
 
@@ -32,7 +41,7 @@ const WhySD = () => {
     <>
       <div className="why_sd_wrapper" data-aos="fade-up">
         <div className="left_side" data-aos="fade-up">
-          <div className="frame_cont">
+          {/* <div className="frame_cont">
             <iframe
               id="frame"
               src={randomVideoUrl}
@@ -41,7 +50,26 @@ const WhySD = () => {
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
               allowFullScreen
             ></iframe>
-          </div>
+          </div> */}
+
+          <Slider {...settings}>
+            {videoUrls?.map((item, index) => {
+              return (
+                <div className="banner" key={index}>
+                  <div className="frame_cont">
+                    <iframe
+                      id="frame"
+                      src={item}
+                      title="YouTube video player"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    ></iframe>
+                  </div>
+                </div>
+              );
+            })}
+          </Slider>
           <div>
             {/* <img src={tab} alt="" className="float_device tablet" />
             <img src={phone} alt="" className="float_device phone" /> */}

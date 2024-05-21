@@ -10,7 +10,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  padding: 1.5rem;
+  padding: 12px 1.5rem;
   display: flex;
   justify-content: space-between;
 }
@@ -26,12 +26,12 @@
 }
 
 .learn_left > p {
-  font-size: 1.3rem;
-  width: 80%;
+  font-size: 1.2rem;
+  width: 60%;
 }
 
 .learn_left > h2 {
-  font-size: 3.2rem;
+  font-size: 2rem;
 }
 
 .learn_app > p {
@@ -42,7 +42,7 @@
 }
 
 .learn_app {
-  margin-top: 5rem;
+  margin-top: 2rem;
 }
 
 .learn_app > img {
@@ -51,7 +51,7 @@
 }
 
 .learn_right > img {
-  width: 18rem;
+  width: 16rem;
 }
 
 @media (max-width: 768px) {
