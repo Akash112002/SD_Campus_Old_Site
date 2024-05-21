@@ -3,6 +3,7 @@ import "./HeroSection.css";
 import heroImg from "../../../../assets/campaign/herosection.png";
 
 const HeroSection = () => {
+
   return (
     <>
       <div className="hero_section_two">
@@ -13,7 +14,9 @@ const HeroSection = () => {
           </p>
           <p className="border_text">For Class 6th & 9th Admission</p>
 
-          <button style={{ borderRadius: "50px" }}>
+          <button style={{ borderRadius: "50px" }} onClick={() => {
+            window.location.href = 'https://www.sdcampus.com/school-entrance-exams';
+          }}>
             One & Two Year Program
           </button>
         </div>

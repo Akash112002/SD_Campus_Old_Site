@@ -8,43 +8,24 @@ import ssc from "../../../assets/login/ssc.png";
 import teacher from "../../../assets/login/teacher.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../context/courses/Courses";
-import { NavLink, useSearchParams } from "react-router-dom";
-
+import { NavLink, useNavigate, useSearchParams } from "react-router-dom";
 const Stream = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const refer = searchParams.get('refer')
-  const stream = [
-    {
-      title: "Police Exam",
-      img: police,
-    },
-    {
-      title: "SSC Exam",
-      img: ssc,
-    },
-    {
-      title: "Teacher Exam",
-      img: teacher,
-    },
-    {
-      title: "Entrance Exam",
-      img: entrance,
-    },
-    {
-      title: "Civil Exam",
-      img: civil,
-    },
-    {
-      title: "Railway Exam",
-      img: railway,
-    },
-  ];
+  const navigate = useNavigate();
   const { updateUserStream, updateUserlanguage, getAllCategory, category } = useContext(CoursesData);
   const [language, setLanguage] = useState("");
   const [streamList, setStreamList] = useState([]);
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  useEffect(() => {
+    if (isLoggedIn) {
+      getAllCategory()
+    } else {
+      navigate('/login')
+    }
 
-  useEffect(() => { getAllCategory() }, [])
+  }, [])
 
   const handleStreammList = (data) => {
     setStreamList(data?.name);
@@ -60,7 +41,7 @@ const Stream = () => {
     updateUserStream(streamList, refer);
     updateUserlanguage(language, refer);
   };
-  console.log('STREAM', category)
+  // console.log('STREAM', category)
   return (
     <>
       <div className="stream_wrapper">

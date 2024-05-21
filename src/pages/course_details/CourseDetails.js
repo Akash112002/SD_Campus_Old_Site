@@ -32,6 +32,7 @@ import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import playbtn from "../../assets/YT/playbtn.png";
 import ReactPlayer from "react-player";
+import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -113,13 +114,13 @@ const CourseDetails = ({ from_after }) => {
 
   const style = {
     position: "absolute",
-    top: "50%",
+    top: "40%",
     left: "50%",
     transform: "translate(-50%, -50%)",
-    width: 550,
+    width: '100%',
     height: 380,
     // backgroundColor: "#fff",
-    borderRadius: "10px",
+    borderRadius: "20px",
     boxShadow: 24,
   };
   return (
@@ -494,7 +495,8 @@ const CourseDetails = ({ from_after }) => {
             </div>
 
             <div className="playerDiv">
-              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+              {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
+              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
             </div>
           </Container>
         </div>
@@ -516,16 +518,14 @@ const CourseDetails = ({ from_after }) => {
                 key={index}
                 onClick={() => {
                   handleOpen();
-                  setlectTitle('Demo viewo' + item + 1);
+                  setlectTitle('Demo viewo');
                   setDemoLink(item);
                 }}
               >
-                <ReactPlayer width={'100%'} height={300} url={item} />
-                {/* <img src={playbtn} alt="ytPoster" /> */}
+                {/* <ReactPlayer width={'100%'} height={300} url={item} /> */}
+                <img src={playbtn} alt="ytPoster" />
                 <div className="yt_description">
-                  <h1>
-
-                  </h1>
+                  <h1 style={{ textAlign: 'center' }}>{"Demo video - "}{index + 1}</h1>
                 </div>
               </div>
             ))}

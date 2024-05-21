@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import login_bg from "../../../assets/login/login_pic.png";
-import logo from "../../../assets/login/logo.png";
+// import logo from "../../../assets/login/logo.png";
 import "./Login.css";
 import { Button, Typography } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
@@ -20,6 +20,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import login_logo from "../../../assets/logo_store.png";
+import logo from "../../../assets/logo.png";
 
 const Login = () => {
   const navigate = useNavigate();
@@ -117,7 +118,7 @@ const Login = () => {
         <Toaster />
         <div className="login_right">
           <div className="login_right_img">
-            <img src={login_logo} alt="logo.png" />
+            <img src={logo} alt="logo.png" />
           </div>
 
           <Typography className="login_right_title">

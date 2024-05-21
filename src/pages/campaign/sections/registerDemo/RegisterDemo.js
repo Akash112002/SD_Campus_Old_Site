@@ -68,8 +68,9 @@ const RegisterDemo = () => {
       <Toaster />
       <div className="register_demo">
         <div className="register_demo_left">
-          <img src={registerDemo} alt="" />
-          <button>Download JNV Brochure</button>
+          {/* <img src={registerDemo} alt="" /> */}
+          <iframe src="https://www.youtube.com/embed/rnh0961GmJM"></iframe>
+          {/* <button>Download JNV Brochure</button> */}
         </div>
         <div className="register_demo_right">
           <div className="register_right_input_container">

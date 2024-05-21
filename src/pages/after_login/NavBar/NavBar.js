@@ -151,6 +151,7 @@ const NavBar = ({ from }) => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
+    navigate('/login')
   };
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {

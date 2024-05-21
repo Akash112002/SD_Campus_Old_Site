@@ -29,8 +29,8 @@ const Footer = () => {
             <div className="call_us">
               <h3>Call us for</h3>
               <p> Support & Counseling</p>
-              <NavLink to="tel:+917428394519">
-                <p>+91 7428394519</p>
+              <NavLink to="tel:+917428394524">
+                <p>+91 7428394524</p>
               </NavLink>
               <NavLink to="mailto:info@sdempire.co.in">
                 <p>info@sdempire.co.in</p>

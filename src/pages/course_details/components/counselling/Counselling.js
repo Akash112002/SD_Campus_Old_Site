@@ -84,8 +84,10 @@ const Counselling = ({ course, from, setOpen }) => {
     };
 
     const classData = [
-        { id: 1, name: "sainik" },
-        { id: 2, name: 'teaching' }
+        { id: 1, name: "Sainik School" },
+        { id: 2, name: 'JNV School' },
+        { id: 3, name: 'RMC' },
+        { id: 4, name: 'RIMC' }
     ]
 
     return (<>
@@ -122,7 +124,7 @@ const Counselling = ({ course, from, setOpen }) => {
                             value={userDetails.class}
                             onChange={handleChange}
                         >
-                            <option value="">Select Category</option>
+                            <option value="">Select Exams</option>
                             {classData?.map((item) => (
                                 <option key={item.id} value={item.id}>
                                     {item.name}
