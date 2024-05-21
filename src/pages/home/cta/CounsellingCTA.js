@@ -23,12 +23,10 @@ export default function CounsellingCTA({ from }) {
     // const { ctaBanner  } = useContext(CoursesData);
 
     useEffect(() => {
-
-        const modalsShown = localStorage.getItem(STORAGE_KEY);
-        const formSubmitted = localStorage.getItem('counsellingFormSubmitted');
         const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const modalsShownForCounselling = localStorage.getItem(STORAGE_KEY);
         const timer = setTimeout(() => {
-            if (!modalsShown && !formSubmitted && !isLoggedIn) {
+            if (!modalsShownForCounselling && !isLoggedIn) {
                 setOpen(true);
                 localStorage.setItem(STORAGE_KEY, 'true');
             }

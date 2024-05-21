@@ -6,7 +6,8 @@ import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
-import logo from "../../assets/logo_store.png";
+// import logo from "../../assets/logo_store.png";
+import logo from "../../assets/logo.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 import { NavLink } from "react-router-dom";
@@ -177,8 +178,7 @@ const Footer = () => {
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
             <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
-              Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt.
-              Ltd. All rights reserved.{" "}
+              Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH PRIVATE LIMITED All rights reserved.{" "}
             </p>
           </div>
         </Wrapper>

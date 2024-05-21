@@ -8,7 +8,7 @@
   margin-bottom: 2rem;
 }
 
-.address_container > h1 {
+.address_container>h1 {
   font-size: 1.7rem;
   padding: 1rem;
   margin-top: 10px;
@@ -20,12 +20,17 @@
   padding: 1rem;
 }
 
-.map_location > img {
+.map_location>iframe {
+  width: 100%;
+  height: 450px;
+}
+
+.map_location>img {
   width: 100%;
 }
 
 @media (max-width: 500px) {
-  .address_container > h1 {
+  .address_container>h1 {
     font-size: 1.4rem;
     padding: 10px;
   }

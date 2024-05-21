@@ -297,7 +297,7 @@ const NavBar = ({ from }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Register</p>
+                <p className="reg_btn">SignUp</p>
               </NavLink>
             </div>
           )}

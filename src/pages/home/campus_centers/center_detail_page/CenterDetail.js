@@ -60,15 +60,14 @@ const CenterDetail = () => {
             <div className="course_header_upper">
               <h1>
                 SD CAMPUS -{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>NOIDA</span>
+                <span style={{ color: "var(--secondaryColor)" }}>Ghaziabad</span>
               </h1>
               <p>
                 <CiLocationOn className="header_icon" />
-                20 Yamuna Vihar Road, Yamuna Vihar, Yamuna vihar, New Delhi,
-                Delhi, 110053
+                Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad, Uttar Pradesh 201005
               </p>
               <p>
-                <MdOutlineLocalPhone className="header_icon" /> +91 7428186291
+                <MdOutlineLocalPhone className="header_icon" /> <a href="tel:+917428186291">+917428186291</a>
               </p>
             </div>
             <div className="center_header_lower">
@@ -146,9 +145,9 @@ const CenterDetail = () => {
             <Address />
           </div>
 
-          <div>
+          {/* <div>
             <Faq />
-          </div>
+          </div> */}
         </Wrapper>
       </div>
       <Footer />

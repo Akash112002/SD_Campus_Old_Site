@@ -177,11 +177,11 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      {/* <section className="course_cta">
+      <section className="course_cta">
         <div>
           <UseModal></UseModal>
         </div>
-      </section> */}
+      </section>
 
       <section className="course_cta">
         <div>
@@ -249,7 +249,11 @@ const HomePage = () => {
           <FreeLearning />
         </Wrapper>
       </section>
-
+      <section className="learn_section">
+        <Wrapper>
+          <Learn />
+        </Wrapper>
+      </section>
       <section className="testimonials_section">
         <Wrapper>
           <Testimonial />
@@ -264,11 +268,7 @@ const HomePage = () => {
 
       <Wrapper> {/* <YT_Player /> */}</Wrapper>
 
-      <section className="learn_section">
-        <Wrapper>
-          <Learn />
-        </Wrapper>
-      </section>
+
       <Cookie />
       <Footer />
     </>

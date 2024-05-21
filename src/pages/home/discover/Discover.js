@@ -4,7 +4,7 @@ import "slick-carousel/slick/slick.css";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
-
+import { MDBBtn, MDBContainer } from 'mdb-react-ui-kit';
 const Explore = ({ category, setSelectedCategory }) => {
   const [showAll, setShowAll] = useState(false);
   const { setDropDownCategory, setSelectedCategoryId } =

@@ -240,7 +240,10 @@ const Navbar = ({ from, campaign }) => {
             </ul>
           </div>
           <div className="gift_container">
-            <img src={giftIcon} alt="gifticon" height="28px" />
+            <NavLink to='https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp' target="_blank">
+              <img src={giftIcon} alt="gifticon" height="28px" />
+            </NavLink>
+
           </div>
           <NavLink
             to={
@@ -273,7 +276,7 @@ const Navbar = ({ from, campaign }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Register</p>
+                <p className="reg_btn">SignUp</p>
               </NavLink>
             </div>
           )}

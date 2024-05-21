@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./WhySD.css";
 import teachingimg from "../../../assets/teachingimg.png";
 import tab from "../../../assets/tabview.png";
@@ -6,6 +6,28 @@ import phone from "../../../assets/phoneview.png";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 
 const WhySD = () => {
+
+  const videoUrls = [
+    "https://www.youtube.com/embed/nj0BDbqmy9k",
+    "https://www.youtube.com/embed/EFyAN4NyX04",
+    "https://www.youtube.com/embed/9-W3vHU8pkA",
+    "https://www.youtube.com/embed/rnh0961GmJM",
+    "https://www.youtube.com/embed/bNg-p69Ueh8",
+    // Add more video URLs here as needed
+  ];
+
+  const [randomVideoUrl, setRandomVideoUrl] = useState("");
+
+  useEffect(() => {
+    // Function to get a random item from an array
+    const getRandomItem = (array) => {
+      return array[Math.floor(Math.random() * array.length)];
+    };
+
+    // Set a random video URL when the component mounts
+    setRandomVideoUrl(getRandomItem(videoUrls));
+  }, []); // Empty dependency array ensures this runs only once on mount
+
   return (
     <>
       <div className="why_sd_wrapper" data-aos="fade-up">
@@ -13,8 +35,7 @@ const WhySD = () => {
           <div className="frame_cont">
             <iframe
               id="frame"
-              // https://www.youtube.com/watch?v=uYFJYzqQqrA
-              src="https://www.youtube.com/embed/uYFJYzqQqrA"
+              src={randomVideoUrl}
               title="YouTube video player"
               frameBorder="0"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"

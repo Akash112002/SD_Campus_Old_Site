@@ -13,7 +13,7 @@ const Centers = () => {
         <div className="center_upper">
           <h1>
             Explore SD{" "}
-            <span style={{ color: "  #9603f2" }}>Campus Centers</span>
+            <span style={{ color: "  #9603f2" }}>Campus Offline Centers</span>
           </h1>
           <div className="center_keys">
             <p>
@@ -29,22 +29,20 @@ const Centers = () => {
               Bonus access to online learning
             </p>
 
-            <NavLink to="/center-details">
+            {/* <NavLink to="/center-details">
               <button>
                 Explore <MdArrowRightAlt className="explore_center_icon" />
               </button>
-            </NavLink>
+            </NavLink> */}
           </div>
         </div>
 
         <div className="center_lower">
-          <div className="center_img_container">
-            {" "}
-            <img src={centerImg} alt="centerImg" />{" "}
+          <NavLink to="/center-details">
             <button>
-              <IoIosPlayCircle className="watch_video_icon" /> Watch Video
+              Explore <MdArrowRightAlt className="explore_center_icon" />
             </button>
-          </div>
+          </NavLink>
         </div>
       </div>
     </>
