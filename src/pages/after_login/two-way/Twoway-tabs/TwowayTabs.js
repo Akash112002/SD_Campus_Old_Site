@@ -57,7 +57,6 @@ export default function TwowayTabs({ data }) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  console.log('data', data)
 
   return (
     <Box sx={{ width: "100%" }}>

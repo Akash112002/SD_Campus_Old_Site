@@ -62,16 +62,19 @@ const LiveLecture = ({ subjectData, from }) => {
   const [nameOfUser, setNameOfUser] = useState();
   const [IconIfUser, setIconIfUser] = useState("");
   const [isLiveFullScreen, setIsLiveFullScreen] = useState(false);
-
+  // let roomId = 'livetesting115-05-2024-182919'
+  let batchName = "Batch"
+  let batchId = "BatchId"
   const joinRoom = () => {
     // const roomId = batchSlug;
-    const roomId = Id;
-    socket.emit("create", roomId);
+    ;
+    socket.emit("create", lectureDetails?.commonName);
   };
   useEffect(() => {
-    joinRoom();
+    if (lectureDetails?.commonName !== '')
+      joinRoom();
 
-  }, []);
+  }, [lectureDetails]);
   const [newMessageScroll, setNewMessageScroll] = useState(0);
   const [count, setCount] = useState(0);
 
@@ -79,23 +82,24 @@ const LiveLecture = ({ subjectData, from }) => {
     if (msg !== "") {
       setCount(count + 1);
       // const roomId = batchSlug;
-      const roomId = Id;
-      await socket.emit("send-message", msgg, name, roomId, "ICON");
+      let roomId = lectureDetails?.commonName
+      await socket.emit("send-message", msgg, name, roomId, "ICON", lectureDetails?.batchDetails?.batchName, lectureDetails?.batchDetails?.id);
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
     }
   };
 
-  const arrivalMessage = (message, name, userIconUrl) => {
+  const arrivalMessage = (message, name, userIconUrl, batchName, batchId) => {
     setMessageList((prev) => [
       ...prev,
-      { message: message, name: name, icon: userIconUrl },
+      { message: message, name: name, icon: userIconUrl, batchName: batchName, batchId: batchId },
     ]);
   };
-
+  console.log("Messages", messagelist)
   const recieveMessage = () => {
-    socket.on("receive-message", (message, name, userIconUrl) => {
-      arrivalMessage(message, name, userIconUrl);
+    socket.on("receive-message", (message, name, userIconUrl, batchName, batchId) => {
+      console.log(message, name, userIconUrl, batchName, batchId);
+      arrivalMessage(message, name, userIconUrl, batchName, batchId);
       setNameOfUser(name);
       setIconIfUser(userIconUrl);
     });
@@ -110,7 +114,15 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
 
-  console.log('Lecture details=>', lectureDetails)
+
+  useEffect(() => {
+    var elem = document.getElementById('chat-section');
+    if (elem) { elem.scrollTop = elem.scrollHeight; }
+    else {
+
+    }
+  }, [messagelist])
+
   return (
     <>
       {from !== 'after-login' && < Navbar />}
@@ -206,6 +218,7 @@ const LiveLecture = ({ subjectData, from }) => {
                   <div className="chat-box">
                     <div className="inner_chat">
                       <div
+                        id='chat-section'
                         style={{
                           overflowY: "scroll",
                           padding: "20px",
@@ -215,36 +228,71 @@ const LiveLecture = ({ subjectData, from }) => {
                         }}
                       >
                         {messagelist?.map((item, index) => {
-                          if (index % 2 == 0) {
-                            return (
-                              <Stack
-                                key={index}
-                                direction="row"
-                                alignItems="center"
-                                justifyContent={name == item?.name ? "" : ""}
-                                mb={2}
-                                sx={{
-                                  width: "100%",
-                                  color: name == item?.name ? "green" : "",
-                                }}
-                              >
-                                <Avatar
-                                  src={IconIfUser}
-                                  style={{ height: "30px", width: "30px" }}
-                                />{" "}
-                                &nbsp;
-                                <h5 style={{ textAlign: "start" }}>
-                                  {item?.name} :{" "}
-                                </h5>
-                                <br /> &nbsp;
-                                <span style={{ fontSize: "12px" }}>
-                                  {item?.message}
-                                </span>
-                              </Stack>
-                            );
-                          } else {
-                            return;
-                          }
+                          // console.log('Item', item)
+                          // if (index % 2 == 0) {
+                          return (
+                            // <Stack
+                            //   key={index}
+                            //   direction="row"
+                            //   alignItems="center"
+                            //   justifyContent={name == item?.name ? "" : ""}
+                            //   mb={2}
+                            //   sx={{
+                            //     width: "100%",
+                            //     color: name == item?.name ? "green" : "",
+                            //   }}
+                            // >
+                            //   <Avatar
+                            //     src={item?.icon}
+                            //     style={{ height: "30px", width: "30px" }}
+                            //   />{" "}
+                            //   &nbsp;
+                            //   <h5 style={{ textAlign: "start" }}>
+                            //     {item?.name} :{" "}
+                            //   </h5>
+                            //   <br /> &nbsp;
+                            //   <span style={{ fontSize: "12px" }}>
+                            //     {item?.message}
+                            //   </span>
+                            // </Stack>
+                            <Stack
+                              key={index}
+                              direction="row"
+                              alignItems="center"
+                              justifyContent={name == item?.name ? "" : ""}
+                              mb={2}
+                              sx={{
+                                width: "100%",
+                                color: name == item?.name ? "green" : "",
+                              }}
+                            >
+
+                              <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
+                                <div className="from-to-box" style={{ color: name == item?.name ? "green" : "", }}>
+                                  <Avatar
+                                    src={IconIfUser}
+                                    style={{ height: "20px", width: "20px" }}
+                                  /> {item?.name}
+                                </div>
+                                <p style={{ marginLeft: '30px', marginTop: '10px' }}>  {item?.message}</p>
+                              </div>
+                              {/* <Avatar
+                              src={IconIfUser}
+                              style={{ height: "30px", width: "30px" }}
+                            />{" "}
+                            &nbsp;
+                            <h5 style={{ textAlign: "start" }}>
+                              {item?.name}{name == item?.name ? "" : `(${item?.batchName})`} :{" "}
+                            </h5>
+                            <br /> &nbsp;
+                            <span style={{ fontSize: "12px" }}>
+                              {item?.message}
+                            </span> */}
+                            </Stack>
+                          );
+                          // } else {
+                          //   return;
+                          // }
                         })}
                       </div>
                       <p
@@ -261,6 +309,7 @@ const LiveLecture = ({ subjectData, from }) => {
                             type="text"
                             placeholder="Comment"
                             value={msg}
+                            maxlength="200"
                             onChange={(e) => {
                               handleChange(e);
                             }}

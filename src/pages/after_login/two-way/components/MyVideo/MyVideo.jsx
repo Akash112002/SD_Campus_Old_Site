@@ -12,11 +12,11 @@ import MicOffRoundedIcon from '@mui/icons-material/MicOffRounded';
 import MicRoundedIcon from '@mui/icons-material/MicRounded';
 import CallEndRoundedIcon from '@mui/icons-material/CallEndRounded';
 
-const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn }) => {
+const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn, setIsCameraOn, isCameraOn, isMicOn, setIsMicOn, handleMicOff, handleMicOn }) => {
 
     const [isPipOn, setIsPipOn] = useState(false)
-    const [isMicOn, setIsMicOn] = useState(true)
-    const [isCameraOn, setIsCameraOn] = useState(true)
+    // const [isMicOn, setIsMicOn] = useState(true)
+    // const [isCameraOn, setIsCameraOn] = useState(true)
 
     const handleClick = async (id) => {
         const videoRef = document.getElementById(id)
@@ -53,6 +53,7 @@ const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn }) => {
         }
     };
 
+    console.log('IsCamera On', isCameraOn)
 
 
 
@@ -65,17 +66,20 @@ const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn }) => {
                 <button className='drag' ><DragHandleIcon className='drag-icon' style={{ color: 'white' }} /></button>
                 {isCameraOn ? <button className='camera-on-off' ><CameraAltRoundedIcon onClick={() => {
                     handleCameraOff()
-                    setIsCameraOn(!isCameraOn)
+
+                    // setIsCameraOn(!isCameraOn)
                 }} className='drag-icon' style={{ color: 'white' }} /></button> :
                     <button className='camera-on-off' ><NoPhotographyRoundedIcon onClick={() => {
                         handleCameraOn()
-                        setIsCameraOn(!isCameraOn)
+                        // setIsCameraOn(!isCameraOn`)
                     }} className='drag-icon' style={{ color: 'white' }} /></button>}
                 {isMicOn ? <button className='mic-on-off' ><MicRoundedIcon onClick={() => {
-                    setIsMicOn(!isMicOn)
+                    // setIsMicOn(!isMicOn)
+                    handleMicOff()
                 }} className='drag-icon' style={{ color: 'white' }} /></button> :
                     <button className='mic-on-off' ><MicOffRoundedIcon onClick={() => {
-                        setIsMicOn(!isMicOn)
+                        // setIsMicOn(!isMicOn)
+                        handleMicOn()
                     }} className='drag-icon' style={{ color: 'white' }} /></button>}
                 <button className='call-end' ><CallEndRoundedIcon onClick={() => { document?.getElementById('stop-produce')?.click() }} className='drag-icon' style={{ color: 'red' }} /></button>
                 <video id='myVideo' autoPlay ></video>

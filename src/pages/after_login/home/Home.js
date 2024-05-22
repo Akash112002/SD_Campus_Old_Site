@@ -52,7 +52,6 @@ const Home = ({ from, todayClasses }) => {
   };
 
 
-  console.log("Category Set", dropdownCategory, selectedCategoryId)
 
   const yt_channel = [
     {
@@ -166,7 +165,7 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div> */}
-        <TodayClasses todayClasses={todayClasses} />
+        {dropdownCategory == '' && <TodayClasses todayClasses={todayClasses} />}
 
         <div className="offering_courses_wrapper">
           <div>

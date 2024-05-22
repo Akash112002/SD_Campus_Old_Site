@@ -2,7 +2,9 @@
 import MyVideo from "./MyVideo/MyVideo";
 import "./TwoWayVideo.css";
 
-const TwoWayVideo = ({ isProduceStart, onDoubleClickHandler, handleCameraOff, handleCameraOn }) => {
+const TwoWayVideo = ({ isProduceStart, onDoubleClickHandler, handleCameraOff, handleCameraOn, setIsCameraOn, isCameraOn, isMicOn, setIsMicOn, handleMicOff, handleMicOn }) => {
+  console.log('Inside two way video', isCameraOn)
+
   // const onDoubleClickHandler = () => {
   //     console.log('Coming')
   // }
@@ -20,7 +22,7 @@ const TwoWayVideo = ({ isProduceStart, onDoubleClickHandler, handleCameraOff, ha
       </div>
 
       <div style={{ width: !isProduceStart ? '0px' : '100%', height: !isProduceStart ? '0px' : '100%', overflow: 'hidden', position: 'absolute' }}>
-        <MyVideo isProduceStart={isProduceStart} handleCameraOff={handleCameraOff} handleCameraOn={handleCameraOn} />
+        <MyVideo isMicOn={isMicOn} setIsMicOn={setIsMicOn} isProduceStart={isProduceStart} handleCameraOff={handleCameraOff} handleCameraOn={handleCameraOn} isCameraOn={isCameraOn} setIsCameraOn={setIsCameraOn} handleMicOff={handleMicOff} handleMicOn={handleMicOn} />
       </div>
     </>
   )
