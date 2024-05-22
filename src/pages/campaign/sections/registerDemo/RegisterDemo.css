@@ -21,8 +21,10 @@
   gap: 1rem;
 }
 
-.register_demo_left>img {
+.register_demo_left>iframe {
   border-radius: 20px;
+  height: 260px;
+  width: '100%';
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;

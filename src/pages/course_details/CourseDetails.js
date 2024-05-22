@@ -27,7 +27,12 @@ import EMI_Plan from "./emi_plan/EMI_Plan";
 import ShareButton from "../../components/ShareButton/ShareButton";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 import { IoLanguageSharp } from "react-icons/io5";
-
+import Modal from "@mui/material/Modal";
+import Container from "@mui/material/Container";
+import CloseIcon from "@mui/icons-material/Close";
+import playbtn from "../../assets/YT/playbtn.png";
+import ReactPlayer from "react-player";
+import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -96,10 +101,28 @@ const CourseDetails = ({ from_after }) => {
   };
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
-  // console.log('Course Details', course)
+  console.log('Course Details', course?.data?.demoVideo)
   // console.log('Course Details', course?.data?.isEmi)
   // console.log('EMI Installment', emiInstallment)
   // console.log("RRR", lectures?.data?.faculty)
+
+  const [openYT, setYTOpen] = React.useState(false);
+  const [demoLink, setDemoLink] = React.useState("");
+  const [lectTitle, setlectTitle] = React.useState("");
+  const handleOpen = () => setYTOpen(true);
+  const handleClose = () => setYTOpen(false);
+
+  const style = {
+    position: "absolute",
+    top: "40%",
+    left: "50%",
+    transform: "translate(-50%, -50%)",
+    width: '100%',
+    height: 380,
+    // backgroundColor: "#fff",
+    borderRadius: "20px",
+    boxShadow: 24,
+  };
   return (
     <>
       {from_after !== 'after-login' && <Navbar from="courseDetails" />}
@@ -442,14 +465,73 @@ const CourseDetails = ({ from_after }) => {
           </Wrapper>
         </div>
       )}
-      {
+      {/* {
         lectures?.data?.batchLectures?.length > 0 ? <div className="free_live_classess">
           <Wrapper>
-            <FreeLive Id={location?.state?.id} />
+            <FreeLive Id={location?.state?.batchSlug} />
           </Wrapper>
         </div> : ""
-      }
+      } */}
 
+      <Modal
+        open={openYT}
+        onClose={handleClose}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <div style={style} className="video_player_box">
+          <Container maxWidth="md">
+            <div
+              className="video_player_header"
+              style={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "flex-end",
+              }}
+            >
+              <span onClick={handleClose}>
+                <CloseIcon />
+              </span>
+            </div>
+
+            <div className="playerDiv">
+              {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
+              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
+            </div>
+          </Container>
+        </div>
+      </Modal>
+
+      <div
+        className="top_educators_yt"
+        data-aos="fade-right"
+        id="liveclasses"
+      >
+        <Wrapper>
+          <div className="top_educators_yt_upper">
+            <h1>Demo Classes</h1>
+          </div>
+          <div className="top_educators_yt_container">
+            {course?.data?.demoVideo.map((item, index) => (
+              <div
+                className="yt_box"
+                key={index}
+                onClick={() => {
+                  handleOpen();
+                  setlectTitle('Demo viewo');
+                  setDemoLink(item);
+                }}
+              >
+                {/* <ReactPlayer width={'100%'} height={300} url={item} /> */}
+                <img src={playbtn} alt="ytPoster" />
+                <div className="yt_description">
+                  <h1 style={{ textAlign: 'center' }}>{"Demo video - "}{index + 1}</h1>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Wrapper>
+      </div>
 
       {/* <div className="book_counselling">
         <Wrapper>

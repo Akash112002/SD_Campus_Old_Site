@@ -87,7 +87,7 @@
   -ms-transform: scale(1.05);
   -o-transform: scale(1.05);
   box-shadow: rgba(17, 17, 26, 0.1) 5px 8px 0px,
-    rgba(17, 17, 26, 0.1) 0px 8px 14px, rgba(17, 17, 26, 0.1) 0px 10px 30px;
+    rgba(17, 17, 26, 0.1) 0px 8px 14px, rgba(17, 17, 26, 0.1) 0px 6px 15px;
 }
 
 @media (max-width: 768px) {

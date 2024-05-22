@@ -177,16 +177,15 @@ const HomePage = () => {
         </Wrapper>
       </section> */}
 
-      {/* <section className="course_cta">
+      <section className="course_cta">
         <div>
           <UseModal></UseModal>
         </div>
-      </section> */}
+      </section>
 
       <section className="course_cta">
         <div>
-
-          <CounsellingCTA from='home-page' />
+          <CounsellingCTA from="home-page" />
         </div>
       </section>
 
@@ -202,9 +201,9 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      <section className="results_section">
+      <section className="campus_center_section">
         <Wrapper>
-          <Result />
+          <Centers />
         </Wrapper>
       </section>
 
@@ -214,33 +213,15 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
-      {/* <section className="popular_exams">
+      <section className="results_section">
         <Wrapper>
-          <PopularExams title="Exams" />
+          <Result />
         </Wrapper>
-      </section> */}
-
-      {/* <section className="campus_center_section">
-        <Wrapper>
-          <Centers />
-        </Wrapper>
-      </section> */}
+      </section>
 
       <section className="our_students_parents_love">
         <Wrapper>
           <Love />
-        </Wrapper>
-      </section>
-
-      <section className="testimonials_section">
-        <Wrapper>
-          <Testimonial />
-        </Wrapper>
-      </section>
-
-      <section className="refer_section">
-        <Wrapper>
-          <Refer />
         </Wrapper>
       </section>
 
@@ -250,9 +231,32 @@ const HomePage = () => {
         </Wrapper>
       </section>
 
+      {/* <section className="popular_exams">
+        <Wrapper>
+          <PopularExams title="Exams" />
+        </Wrapper>
+      </section> */}
+
+      {/* 
+      <section className="refer_section">
+        <Wrapper>
+          <Refer />
+        </Wrapper>
+      </section> */}
+
       <section className="free_learning_section">
         <Wrapper>
           <FreeLearning />
+        </Wrapper>
+      </section>
+      <section className="learn_section">
+        <Wrapper>
+          <Learn />
+        </Wrapper>
+      </section>
+      <section className="testimonials_section">
+        <Wrapper>
+          <Testimonial />
         </Wrapper>
       </section>
 
@@ -264,11 +268,7 @@ const HomePage = () => {
 
       <Wrapper> {/* <YT_Player /> */}</Wrapper>
 
-      <section className="learn_section">
-        <Wrapper>
-          <Learn />
-        </Wrapper>
-      </section>
+
       <Cookie />
       <Footer />
     </>

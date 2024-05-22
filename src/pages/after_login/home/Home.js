@@ -101,11 +101,16 @@ const Home = ({ from, todayClasses }) => {
   const referralCode = JSON.parse(localStorage?.getItem("details"));
 
 
-
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
   const navigate = useNavigate();
   useEffect(() => {
-    getCourses(dropdownCategory, 4, "CategoryPage");
-    getBanner(selectedCategoryId);
+    if (isLoggedIn) {
+      getCourses(dropdownCategory, 4, "CategoryPage");
+      getBanner(selectedCategoryId);
+    } else {
+      navigate('/login')
+    }
+
   }, [dropdownCategory]);
   return (
     <>
@@ -284,18 +289,15 @@ const Home = ({ from, todayClasses }) => {
           <div className="need_our_help" data-aos="fade-up">
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
-              <NavLink to="tel:+917428394519">
-                <button className="call_button">
-                  <MdOutlineRingVolume className="help_icon" /> Call +91
-                  7428186291
-                </button>
+              <NavLink to="tel:+917428394524">
+                <button className="call_button"><MdOutlineRingVolume className="help_icon" /> Call +917428394524</button>
               </NavLink>
 
               <button
                 className="wp_button"
                 onClick={() =>
                   window.open(
-                    "https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0"
+                    "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
                   )
                 }
               >

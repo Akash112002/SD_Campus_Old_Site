@@ -3,6 +3,7 @@ import "./AboutJNV.css";
 import jnvImg from "../../../../assets/campaign/aboutJNV.png";
 
 const AboutJNV = () => {
+  const modalsShown = localStorage.getItem('modalsShownForCounselling');
   return (
     <>
       <div className="about_jnv_container">
@@ -23,7 +24,10 @@ const AboutJNV = () => {
             releases admission forms every year for students seeking admission
             into Class 6 and Class 9 in various JNV schools.
           </p>
-          <button>Book Free Demo!</button>
+          <button onClick={() => {
+            // window.location.href = ""
+            localStorage.setItem('modalsShownForCounselling', 'true');
+          }}>Book Free Demo!</button>
         </div>
         <div className="about_jnv_right">
           <img src={jnvImg} alt="" />

@@ -48,7 +48,7 @@
   -o-border-radius: 5px;
 }
 
-.details_batch_amount>del {
+.details_batch_amount > del {
   font-size: 0.8rem;
   color: #333333;
 }
@@ -74,7 +74,7 @@
   align-items: flex-start;
 }
 
-.course_details_leftside>img {
+.course_details_leftside > img {
   width: 100%;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -83,7 +83,7 @@
   -o-border-radius: 10px;
 }
 
-.course_details_leftside>h1 {
+.course_details_leftside > h1 {
   font-size: 1.8rem;
   font-weight: 600;
   margin-top: 0.8rem;
@@ -103,11 +103,11 @@
   gap: 4rem;
 }
 
-.download_course_btn>p {
+.download_course_btn > p {
   font-weight: 700;
 }
 
-.download_course_btn>button {
+.download_course_btn > button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -161,7 +161,7 @@
   border-radius: 50%;
 }
 
-.course_details_lower_right>div>button {
+.course_details_lower_right > div > button {
   display: flex;
   align-items: center;
   gap: 0.3rem;
@@ -209,6 +209,11 @@
   /* justify-content: space-between; */
   cursor: pointer;
   background: #fff;
+  transition: all 0.5s ease;
+}
+
+.option_box:hover {
+  transform: translateY(-1rem);
 }
 
 .option_box_icon {
@@ -221,12 +226,12 @@
   align-items: center;
 }
 
-.option_box_upper>p {
+.option_box_upper > p {
   font-weight: 600;
   font-size: 1.2rem;
 }
 
-.option_box_lower>p {
+.option_box_lower > p {
   color: var(--textGray);
 }
 
@@ -262,7 +267,7 @@
 }
 
 @media (max-width: 1200px) {
-  .course_details_leftside>h1 {
+  .course_details_leftside > h1 {
     font-size: 1.6rem;
   }
 
@@ -281,7 +286,6 @@
 }
 
 @media (max-width: 768px) {
-
   .course_details_leftside,
   .course_details_rightside {
     width: 100%;
@@ -323,7 +327,7 @@
     flex-direction: column;
   }
 
-  .course_details_rightside>h1 {
+  .course_details_rightside > h1 {
     font-size: 1.2rem;
   }
 
@@ -353,8 +357,16 @@
   }
 
   .option_box {
-    width: 310px;
+    width: 300px;
     padding: 1rem;
     /* margin-left: 1rem; */
+  }
+
+  .option_box_icon {
+    font-size: 1.4rem;
+  }
+
+  .option_box_lower > p {
+    font-size: 0.9rem;
   }
 }

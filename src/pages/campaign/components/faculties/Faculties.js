@@ -5,9 +5,19 @@ import educator from "../../../../assets/campaign/mam.png";
 const Faculties = () => {
   const faculties = [
     {
-      img: educator,
+      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/faculty/shivani_mam.png',
+      techerName: "Shivani Ma'am",
+      subject: "English",
+    },
+    {
+      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/faculty/renu_mam.png',
+      techerName: "Renu Ma'am",
+      subject: "Maths",
+    },
+    {
+      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/faculty/deepika.png',
       techerName: "Deepika Ma’am",
-      subject: "Mathematics",
+      subject: "GK/GS",
     },
     {
       img: educator,
@@ -15,19 +25,9 @@ const Faculties = () => {
       subject: "Mathematics",
     },
     {
-      img: educator,
-      techerName: "Deepika Ma’am",
-      subject: "Mathematics",
-    },
-    {
-      img: educator,
-      techerName: "Deepika Ma’am",
-      subject: "Mathematics",
-    },
-    {
-      img: educator,
-      techerName: "Deepika Ma’am",
-      subject: "Mathematics",
+      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/jpeg-optimizer_Vijaykant%20Sir_1716200992.png',
+      techerName: "Vijaykant Sir",
+      subject: "Hindi",
     },
   ];
   return (

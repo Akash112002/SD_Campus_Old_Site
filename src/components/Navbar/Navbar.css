@@ -33,6 +33,21 @@
   display: flex;
 }
 
+.gift_container {
+  border: 1px solid #dfdfdf;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+
+  cursor: pointer;
+}
+.gift_container > img {
+  height: 30px;
+  width: 30px;
+}
+
 .navbar ul li {
   list-style: none;
 }
@@ -72,6 +87,11 @@
 @media (max-width: 600px) {
   .right_section {
     display: contents;
+  }
+
+  .gift_container > img {
+    height: 20px;
+    width: 20px;
   }
 }
 
@@ -327,12 +347,6 @@
 
   .logo img {
     width: 3rem;
-  }
-
-  .gift {
-    display: flex;
-    height: 40px;
-    width: 40px;
   }
 
   .navbar {

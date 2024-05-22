@@ -19,7 +19,8 @@ const ContactUs = () => {
         <img src={poster1} alt="contactBanner" className="contactBanner" />
         <Wrapper>
           <div className="contact_us_wrapper">
-            <img src={map} alt="map" />
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3500.3755278720455!2d77.35627437544399!3d28.678411181995767!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfb7397510b91%3A0x63e3aac142fcf376!2sSD%20CAMPUS%20Ghaziabad%20-%20Best%20Coaching%20for%20SSC%2C%20Railway%2C%20CTET%2C%20UPTET%2C%20DSSSB%2C%20UPPGT%20%26%20All%20Competitive%20Examinations!5e0!3m2!1sen!2sin!4v1716243670080!5m2!1sen!2sin"
+              allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
             <div className="contact_detail">
               <div className="contact_detail_left">
@@ -35,10 +36,10 @@ const ContactUs = () => {
                 <div className="left_contact_detail">
                   <p>
                     <span className="primary_color">Email: </span>
-                    <a href="mailto:contact@sdempire.co.in">contact@sdempire.co.in</a>
+                    <a href="mailto:contact@sdempire.co.in">info@sdempire.co.in</a>
                   </p>
                   <p>
-                    <span className="primary_color">Phone No: </span> <a href="tel: 7428394519"> 7428394519</a>
+                    <span className="primary_color">Phone No: </span> <a href="tel: 7428394519"> +91 7428394519</a>
                   </p>
                   <p>
                     <span className="primary_color">Website: </span>
@@ -55,8 +56,7 @@ const ContactUs = () => {
                   <p>Address</p>
                 </div>
                 <p>
-                  640/A, Kamla Quarter Near Santosh Hospital,Bhatiya Mod, Grand
-                  Trunk Rd, Ghaziabad, Uttar Pradesh 201001
+                  Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad, Uttar Pradesh 201005
                 </p>
               </div>
             </div>
@@ -64,9 +64,9 @@ const ContactUs = () => {
               <BookCounselling />
             </div>
 
-            <div className="contact_faq">
+            {/* <div className="contact_faq">
               <Faq />
-            </div>
+            </div> */}
           </div>
         </Wrapper>
       </div>

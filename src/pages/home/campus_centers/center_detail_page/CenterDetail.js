@@ -9,74 +9,116 @@ import TopEducators from "../../topEducators/TopEducators";
 import VisitCenter from "./visit_center/VisitCenter";
 import Result from "../../results/Result";
 import Testimonial from "../../testimonial/Testimonial";
+import { CiLocationOn } from "react-icons/ci";
+import { MdOutlineLocalPhone } from "react-icons/md";
+import facility1 from "../../../../assets/centers/facility1.png";
+import facility2 from "../../../../assets/centers/facility2.png";
+import facility3 from "../../../../assets/centers/facility3.png";
+import Faq from "../../../courses/asked_Ques/Faq";
+import { Parents } from "./parents/Parents";
+import BookCounselling from "../../../course_details/book_counselling/BookCounselling";
+import header1 from "../../../../assets/centers/header1.png";
+import header2 from "../../../../assets/centers/header2.png";
+import header3 from "../../../../assets/centers/header3.png";
+import header4 from "../../../../assets/centers/header4.png";
+import Address from "./address/Address";
+import { IoIosPlayCircle } from "react-icons/io";
 
 const CenterDetail = () => {
+  const whySD = [
+    {
+      title: "Top Educator From The India ",
+      img: facility1,
+    },
+    {
+      title: "Best In Class Study material",
+      img: facility2,
+    },
+    {
+      title: "Added Benefits of Online Leaning",
+      img: facility3,
+    },
+    {
+      title: "High Tech And Equipped Library",
+      img: facility1,
+    },
+    {
+      title: "User-Friendly & Easy to use Digital Experience",
+      img: facility2,
+    },
+    {
+      title: "Regular attendance updates",
+      img: facility3,
+    },
+  ];
   return (
     <>
       <Navbar />
       <div className="center_detail_wrapper">
         <div className="center_details_header">
-          <h1>SD Centers</h1>
-          <p>
-            Coaching Center is accommodating for students looking for one-to-one
-            interactions and special instructions.
-          </p>
+          <Wrapper>
+            <div className="course_header_upper">
+              <h1>
+                SD CAMPUS -{" "}
+                <span style={{ color: "var(--secondaryColor)" }}>Ghaziabad</span>
+              </h1>
+              <p>
+                <CiLocationOn className="header_icon" />
+                Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad, Uttar Pradesh 201005
+              </p>
+              <p>
+                <MdOutlineLocalPhone className="header_icon" /> <a href="tel:+917428186291">+917428186291</a>
+              </p>
+            </div>
+            <div className="center_header_lower">
+              <div className="center_header_left">
+                <div className="left_img_container">
+                  <div className="header_img_wrapper">
+                    {" "}
+                    <img src={header1} alt="header1" />
+                    <div className="header_img_info">
+                      <p>Experience SD Campus Center</p>
+                      <button>
+                        <IoIosPlayCircle className="watch_video_icon" /> Watch
+                        Video
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="center_header_right">
+                <div className="right_img_container">
+                  <img src={header2} alt="" />
+                  <img src={header3} alt="" />
+                  <img src={header2} alt="" />
+                  <img src={header4} alt="" />
+                </div>
+              </div>
+            </div>
+          </Wrapper>
         </div>
+
         <Wrapper>
-          <div className="center_details_container">
-            <div>
-              <h1>SD Centres in Noida </h1>
-              <CenterBox />
-            </div>
+          <div className="center_why_sd">
+            <h1>
+              Why{" "}
+              <span style={{ color: "var(--secondaryColor)" }}>SD Campus?</span>
+            </h1>
+            <p>
+              SD Campus is India’s premier learning platform for students in
+              classes 6 to 12. We provide affordable access to education with a
+              commitment to excellence. At SD Campus, we take pride in being
+              more than just an edtech company.
+            </p>
 
-            <div style={{ marginTop: "3rem" }}>
-              <WhySD />
+            <div className="why_sd_container">
+              {whySD.map((item, index) => (
+                <div className="sd_container_box" key={index}>
+                  <img src={item.img} alt="" />
+                  <h2>{item.title}</h2>
+                </div>
+              ))}
             </div>
-          </div>
-
-          <div className="about_center">
-            <h1>About Coaching in Noida</h1>
-            <h3>SD Campus Best  IIT-JEE, NEET Coaching Centre in Noida</h3>     
-             
-            <div className="about_descrip">
-              <p>
-                The SD Campus brings quality education closer to you in your
-                city, Noida.  Noida offers all-around expert mentorship to IIT
-                JEE and NEET aspirants in Noida at a minimal fee.
-              </p>
-              <p>
-                {" "}
-                Candidates aspiring to get top ranks in IIT JEE and NEET can
-                enrol in the Foundation course right from 9th class onward to
-                stay ahead in their preparation under the guidance of India's
-                top faculty.
-              </p>
-              <p>
-                The classrooms are equipped with advanced infrastructure to
-                facilitate quality learning and offer subject-focused
-                interactive education programs at one of the lowest fees
-                in Noida.{" "}
-              </p>
-              <p>
-                {" "}
-                SD Campus Home Tuition Centre Noida for Foundation, IIT-JEE and
-                NEET  SD Campus is all set to revolutionise home tuition through
-                its one-of-a-kind home tuition centres across the country.
-                Physics Wallah Home Tuition Centre of Noida facilitates
-                PW-certified dedicated teachers who will visit your home to
-                impart personalised learning to students.
-              </p>
-              <p>
-                The classrooms are equipped with advanced infrastructure to
-                facilitate quality learning and offer subject-focused
-                interactive education programs at one of the lowest fees
-                in Noida.  
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <TopEducators />
           </div>
 
           <div>
@@ -88,8 +130,24 @@ const CenterDetail = () => {
           </div>
 
           <div>
+            <Parents />
+          </div>
+
+          <div>
+            <BookCounselling />
+          </div>
+
+          <div>
             <Testimonial />
           </div>
+
+          <div>
+            <Address />
+          </div>
+
+          {/* <div>
+            <Faq />
+          </div> */}
         </Wrapper>
       </div>
       <Footer />

@@ -40,12 +40,13 @@ import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
+import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 const style = {
   position: "absolute",
-  top: "50%",
+  top: "40%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 550,
+  width: '100%',
   height: 380,
   // backgroundColor: "#fff",
   borderRadius: "10px",
@@ -149,6 +150,8 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  console.log("lecture title : " + lectTitle);
+
   return (
     <>
       <Modal
@@ -173,7 +176,8 @@ const CategoryPage = ({ title, from }) => {
             </div>
 
             <div className="playerDiv">
-              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+              {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
+              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
             </div>
           </Container>
         </div>
@@ -265,10 +269,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -421,8 +425,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -461,13 +465,14 @@ const CategoryPage = ({ title, from }) => {
 
               <div className="top_educators_yt_container">
                 {youtube?.data?.map((item, index) => (
-                  <disv
+                  <div
                     className="yt_box"
                     key={index}
                     onClick={() => {
                       handleOpen();
-                      setlectTitle(item?.name);
+                      setlectTitle(item?.title);
                       setDemoLink(item?.video_url);
+                      console.log(item);
                     }}
                   >
                     <img src={playbtn} alt="ytPoster" />
@@ -493,7 +498,7 @@ const CategoryPage = ({ title, from }) => {
                         alt="playbtn"
                         className="yt_play_btn"
                       /> */}
-                  </disv>
+                  </div>
                 ))}
               </div>
             </Wrapper>

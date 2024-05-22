@@ -48,7 +48,9 @@ const ExploreProgram = () => {
                   </div>
                 ))}
 
-                <button className="explore_1st_btn">Buy Now</button>
+                <button className="explore_1st_btn" onClick={() => {
+                  window.location.href = 'https://www.sdcampus.com/school-entrance-exams/sainik-school-entrance-exam-2025-for-admission-in-class-6th654de8d80139029158f3bb8c';
+                }}>Buy Now</button>
               </div>
             </div>
           </div>
@@ -66,7 +68,9 @@ const ExploreProgram = () => {
                   </div>
                 ))}
 
-                <button className="explore_2nd_btn">Buy Now</button>
+                <button className="explore_2nd_btn" onClick={() => {
+                  window.location.href = "https://www.sdcampus.com/school-entrance-exams/ujjawal-batch-two-year-program-for-jnv-sainik-rms-rimc-entrance-exam-class-6th"
+                }}>Buy Now</button>
               </div>
             </div>
           </div>

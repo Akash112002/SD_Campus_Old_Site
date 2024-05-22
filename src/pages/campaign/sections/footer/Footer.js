@@ -7,7 +7,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
 import { FaFacebookF } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
-import logo from "../../../../assets/logo2.png";
+import logo from "../../../../assets/logo.png";
 
 const Footer = () => {
   return (
@@ -55,7 +55,7 @@ const Footer = () => {
             </div>
             <div className="footer_courses2">
               <h3>Products</h3>
-              <NavLink to="/my-courses">
+              <NavLink to="/login">
                 <p>Live Classes</p>
               </NavLink>
               <NavLink to="https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
@@ -74,10 +74,10 @@ const Footer = () => {
               <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
               </NavLink>
-              <NavLink to="/sainik-school">
+              <NavLink to="/school-entrance-exams">
                 <p>Sainik School</p>
               </NavLink>
-              <NavLink to="/jnv-school">
+              <NavLink to="/school-entrance-exams">
                 <p>JNV School</p>
               </NavLink>
               {/* <NavLink to="">

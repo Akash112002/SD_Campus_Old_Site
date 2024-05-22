@@ -14,6 +14,7 @@ import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
+import giftIcon from "../../assets/gift.png";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -238,7 +239,12 @@ const Navbar = ({ from, campaign }) => {
               ))}
             </ul>
           </div>
+          <div className="gift_container">
+            <NavLink to='https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp' target="_blank">
+              <img src={giftIcon} alt="gifticon" height="28px" />
+            </NavLink>
 
+          </div>
           <NavLink
             to={
               token
@@ -270,7 +276,7 @@ const Navbar = ({ from, campaign }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Login / SignUp</p>
+                <p className="reg_btn">SignUp</p>
               </NavLink>
             </div>
           )}

@@ -32,6 +32,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+}
+
+
+.___cat__tags::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.5) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: shine 1.5s infinite;
+}
+
+@keyframes shine {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 .__category_tag {
@@ -83,10 +110,10 @@
 
 .explore_course_box:hover {
   transform: scale(1.08);
-  -webkit-transform: scale(1.08);
-  -moz-transform: scale(1.08);
-  -ms-transform: scale(1.08);
-  -o-transform: scale(1.08);
+  -webkit-transform: scale(1.05);
+  -moz-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  -o-transform: scale(1.05);
 }
 
 .explore_heading {
@@ -95,7 +122,7 @@
   font-weight: 700;
 }
 
-.explore_heading > span {
+.explore_heading>span {
   text-align: center;
   font-size: 0.9rem;
   color: var(--textGray);
@@ -110,12 +137,12 @@
   width: 70%;
 }
 
-.explore_course_right > h2 {
+.explore_course_right>h2 {
   font-size: 1.2rem;
   font-weight: 700;
 }
 
-.explore_course_right > p {
+.explore_course_right>p {
   color: var(--textGray);
   border: 1px solid #eee;
   font-size: 0.9rem;
@@ -152,7 +179,7 @@
   -o-transition: 0.4s all ease;
 }
 
-.explore_category_btn > p {
+.explore_category_btn>p {
   font-size: 0.8rem;
 }
 
@@ -184,7 +211,7 @@
   -o-transition: 0.4s all ease;
 }
 
-.course_view_all_btn > button {
+.course_view_all_btn>button {
   color: var(--secondaryColor);
   font-weight: 600;
   border: none;
@@ -198,7 +225,7 @@
 
 .explore_course_left {
   background: #f5e6fe;
-  height: 8.2rem;
+  height: 9.2rem;
   width: 6rem;
   display: flex;
   flex-direction: column;
@@ -222,7 +249,7 @@
     width: 340px;
   }
 
-  .explore_course_left > img {
+  .explore_course_left>img {
     width: 4.5rem;
     height: 4.5rem;
     border-radius: 50%;
@@ -246,7 +273,7 @@
     font-size: 1.4rem;
   }
 
-  .explore_category_btn > p {
+  .explore_category_btn>p {
     font-size: 0.8rem;
   }
 
@@ -265,7 +292,7 @@
     width: 300px;
   }
 
-  .explore_course_left > img {
+  .explore_course_left>img {
     width: 4rem;
     height: 4rem;
     border-radius: 50%;
@@ -276,11 +303,11 @@
     font-size: 0.9rem;
   }
 
-  .explore_course_right > h2 {
+  .explore_course_right>h2 {
     font-size: 1.1rem;
   }
 
-  .explore_course_right > p {
+  .explore_course_right>p {
     font-size: 0.8rem;
 
     width: 3.5rem;

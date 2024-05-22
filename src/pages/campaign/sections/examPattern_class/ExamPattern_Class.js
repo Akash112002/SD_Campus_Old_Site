@@ -12,8 +12,8 @@ const ExamPattern_Class = () => {
           <div className="exampattern_class_upper">
             {" "}
             <p>JNVST Exam Pattern - Class 6th</p>
-            <Switch {...label} />
-            <p>Class 9th</p>
+            {/* <Switch {...label} />
+            <p>Class 9th</p> */}
           </div>
 
           <ClassTable />
