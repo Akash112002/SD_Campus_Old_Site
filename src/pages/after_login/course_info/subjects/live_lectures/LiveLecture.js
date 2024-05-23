@@ -83,7 +83,7 @@ const LiveLecture = ({ subjectData, from }) => {
       setCount(count + 1);
       // const roomId = batchSlug;
       let roomId = lectureDetails?.commonName
-      await socket.emit("send-message", msgg, name, roomId, "ICON", lectureDetails?.batchDetails?.batchName, lectureDetails?.batchDetails?.id);
+      await socket.emit("send-message", msgg, name, roomId, details?.profilePhoto, lectureDetails?.batchDetails?.batchName, lectureDetails?.batchDetails?.id);
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
     }
@@ -270,7 +270,7 @@ const LiveLecture = ({ subjectData, from }) => {
                               <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
                                 <div className="from-to-box" style={{ color: name == item?.name ? "green" : "", }}>
                                   <Avatar
-                                    src={IconIfUser}
+                                    src={item?.icon}
                                     style={{ height: "20px", width: "20px" }}
                                   /> {item?.name}
                                 </div>
