@@ -35,17 +35,16 @@
 
 .gift_container {
   border: 1px solid #dfdfdf;
-  padding: 8px;
+  height: 45px;
+  width: 45px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-
   cursor: pointer;
 }
-.gift_container > img {
-  height: 30px;
-  width: 30px;
+.gift_container > a > img {
+  width: 1.8rem;
 }
 
 .navbar ul li {
@@ -387,6 +386,14 @@
 @media (max-width: 500px) {
   .search {
     display: none;
+  }
+
+  .gift_container {
+    height: 40px;
+    width: 40px;
+  }
+  .gift_container > a > img {
+    width: 1.6rem;
   }
 }
 
