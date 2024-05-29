@@ -476,13 +476,40 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community//getCommentsByPostId/${postId}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getCommentsByPostId/${postId}`,
         config
       )
       .then((res) => {
         if (res.data.status) {
           setPostComments(res?.data?.data);
           setCommentsLoading(false);
+        } else {
+          navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const [lectureComments, setLectureComments] = useState([])
+  const getCommentsByLectureId = async (lectureId) => {
+    // setCommentsLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/getRecordedComments?lectureId=${lectureId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setLectureComments(res?.data?.data);
+          // setCommentsLoading(false);
         } else {
           navigate("/404");
         }
@@ -528,6 +555,8 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
+
+  //post
   const replyToComments = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -557,6 +586,38 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  //lecture
+  const replyToCommentsLecture = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/replyToCommentForRecorded`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Added...");
+          getCommentsByLectureId(details?.lectureId);
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  //post
   const addCommentToPost = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -587,6 +648,39 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
+  //lecture
+  const addCommentToLecture = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/postCommentForRecorded`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Added...");
+          getCommentsByLectureId(details?.lectureId)
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+  //post
   const deleteComment = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -616,6 +710,39 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+
+  //lecture
+  const deleteCommentForLecture = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/deleteCommentForRecorded?commentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Deleted...");
+          getCommentsByLectureId(details?.lectureId);
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  //post
   const deleteReplyComment = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2421,6 +2548,11 @@ export const CoursesDataContext = ({ children }) => {
     updateCurrentCategory: updateCurrentCategory,
     getFAQs: getFAQs,
     faq: faq,
+    addCommentToLecture: addCommentToLecture,
+    getCommentsByLectureId: getCommentsByLectureId,
+    lectureComments: lectureComments,
+    deleteCommentForLecture: deleteCommentForLecture,
+    replyToCommentsLecture: replyToCommentsLecture,
   };
 
   return (

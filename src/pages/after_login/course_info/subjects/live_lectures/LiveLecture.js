@@ -24,6 +24,8 @@ import VideoPlayer from "../../../../../components/VideoPlayer/VideoPlayer.js";
 import { useNavigate } from "react-router-dom";
 import LiveTabs from "./live_tabs/LiveTabs.js";
 import { FaAngleUp } from "react-icons/fa";
+import { Toaster } from "react-hot-toast";
+
 
 const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
@@ -43,12 +45,21 @@ const LiveLecture = ({ subjectData, from }) => {
     getLectureById,
     lecturesOfBatch,
     getLecturesOfSubject,
+    addCommentToLecture,
+    getCommentsByLectureId,
+    lectureComments,
+    deleteCommentForLecture,
+    replyToCommentsLecture
   } = useContext(CoursesData);
+  console.log(lectureComments)
   useEffect(() => {
     getLectureById(Id, batchSlug);
     getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);
   }, []);
   const [isChatVisible, setChatVisible] = useState(false);
+
+  //showing more menu
+  const [showMoreMenu, setShowMoreMenu] = useState({ id: '', state: false });
 
   const handleToggleChat = () => {
     setChatVisible((prevVisibility) => !prevVisibility);
@@ -71,6 +82,7 @@ const LiveLecture = ({ subjectData, from }) => {
     socket.emit("create", lectureDetails?.commonName);
   };
   useEffect(() => {
+    getCommentsByLectureId(Id)
     if (lectureDetails?.commonName !== '')
       joinRoom();
 
@@ -78,14 +90,35 @@ const LiveLecture = ({ subjectData, from }) => {
   const [newMessageScroll, setNewMessageScroll] = useState(0);
   const [count, setCount] = useState(0);
 
-  const sendMessage = async (msgg) => {
-    if (msg !== "") {
+  //replyComment
+  const [replyTo, setReplyTo] = useState({
+    post: true,
+    comment: false,
+    replyComment: false,
+    name: "",
+  });
+  const [commentIdForReply, setCommentIdForReply] = useState("");
+
+  const sendMessage = async (msgg, from) => {
+    if (msg !== "" && from == 'live') {
       setCount(count + 1);
       // const roomId = batchSlug;
       let roomId = lectureDetails?.commonName
       await socket.emit("send-message", msgg, name, roomId, details?.profilePhoto, lectureDetails?.batchDetails?.batchName, lectureDetails?.batchDetails?.id);
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
+    }
+    else if (msg !== "" && from == 'recorded') {
+      if (replyTo?.comment) {
+        replyToCommentsLecture({
+          commentText: msg,
+          lectureId: Id,
+          replyTo: commentIdForReply,
+        });
+      } else {
+        addCommentToLecture({ commentText: msg, lectureId: Id })
+      }
+      setMsg("");
     }
   };
 
@@ -95,7 +128,7 @@ const LiveLecture = ({ subjectData, from }) => {
       { message: message, name: name, icon: userIconUrl, batchName: batchName, batchId: batchId },
     ]);
   };
-  console.log("Messages", messagelist)
+
   const recieveMessage = () => {
     socket.on("receive-message", (message, name, userIconUrl, batchName, batchId) => {
       console.log(message, name, userIconUrl, batchName, batchId);
@@ -113,7 +146,12 @@ const LiveLecture = ({ subjectData, from }) => {
     }
   };
 
+  useEffect(() => {
+    socket.on('usersOfYoutube', (data) => {
+      // console.log('data', data)
+    })
 
+  }, [])
 
   useEffect(() => {
     var elem = document.getElementById('chat-section');
@@ -121,10 +159,20 @@ const LiveLecture = ({ subjectData, from }) => {
     else {
 
     }
+
   }, [messagelist])
+  useEffect(() => {
+    var elem = document.getElementById('comment-section');
+    if (elem) { elem.scrollTop = - elem.scrollHeight; }
+    else {
+
+    }
+
+  }, [lectureComments])
 
   return (
     <>
+      <Toaster />
       {from !== 'after-login' && < Navbar />}
       <div className="livelecture_wrapper">
         <Wrapper>
@@ -152,7 +200,25 @@ const LiveLecture = ({ subjectData, from }) => {
                   </div>
                 </div>
                 <div className="resources_container">
-                  <LiveTabs lectureDetails={lectureDetails} />
+                  <LiveTabs
+                    setCommentIdForReply={setCommentIdForReply}
+                    commentIdForReply={commentIdForReply}
+                    setReplyTo={setReplyTo}
+                    replyTo={replyTo}
+                    replyToCommentsLecture={replyToCommentsLecture}
+                    lectureDetails={lectureDetails}
+                    isChatVisible={isChatVisible}
+                    lectureComments={lectureComments}
+                    name={name}
+                    showMoreMenu={showMoreMenu}
+                    details={details}
+                    deleteCommentForLecture={deleteCommentForLecture}
+                    Id={Id}
+                    setShowMoreMenu={setShowMoreMenu}
+                    avatarimg={avatarimg}
+                    sendMessage={sendMessage}
+                    msg={msg}
+                    handleChange2={handleChange} />
                 </div>
               </div>
               <div className="live_right">
@@ -172,7 +238,7 @@ const LiveLecture = ({ subjectData, from }) => {
                     {isChatVisible ? < FaAngleDown className="live_icon" /> : <FaAngleUp className="live_icon" />}
                   </div>
                 ) : (
-                  <div className="live_dpp">
+                  < div className="live_dpp">
                     <p className="live_dpp_title">Resoures shared with you</p>
                     <p style={{ border: "1px solid #e7e7e7" }}></p>
                     {(lectureDetails?.material?.fileLoc ||
@@ -315,19 +381,110 @@ const LiveLecture = ({ subjectData, from }) => {
                             }}
                             onKeyDown={(e) => {
                               if (e.key === "Enter") {
-                                sendMessage(msg);
+                                sendMessage(msg, 'live');
                               }
                             }}
                           />
                           <LuSendHorizonal
                             className="send_icon"
-                            onClick={() => sendMessage(msg)}
+                            onClick={() => sendMessage(msg, 'live')}
                           />
                         </div>
                       </div>
                     </div>
                   </div>
                 )}
+                {/* {!isChatVisible && lectureDetails?.LiveOrRecorded == "Recorded" && (
+                  <div className="chat-box">
+                    <div className="inner_chat">
+                      <div
+                        id='comment-section'
+                        style={{
+                          overflowY: "scroll",
+                          padding: "20px",
+                          height: "40vh",
+                          display: "flex",
+                          flexDirection: "column",
+                        }}
+                      >
+                        {lectureComments?.map((item, index) => {
+                          // console.log('Item', item)
+                          // if (index % 2 == 0) {
+                          return (
+
+                            <Stack
+                              key={index}
+                              direction="row"
+                              alignItems="center"
+                              justifyContent={name == item?.name ? "" : ""}
+                              mb={2}
+                              sx={{
+                                width: "100%",
+                                color: name == item?.name ? "green" : "",
+                              }}
+                            >
+
+                              <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
+                                <div className="from-to-box" style={{ color: name == item?.name ? "green" : "", }}>
+                                  <Avatar
+                                    src={item?.user?.profilePhoto}
+                                    style={{ height: "20px", width: "20px" }}
+                                  /> {item?.user?.name}
+                                </div>
+                                <p style={{ marginLeft: '30px', marginTop: '10px' }}>
+                                  {item?.comment}
+
+
+
+                                </p>
+                                {showMoreMenu?.state && showMoreMenu?.id == item?.id && < div className="comment-options" style={{ position: 'absolute', right: 0, top: '60%' }}>
+                                  <ul>
+                                    {details?.id == item?.user?.id && <li style={{ color: 'red' }} onClick={() => deleteCommentForLecture({ commentId: item?.id, lectureId: Id })}><DeleteIcon /><span>Delete</span></li>}
+                                    {details?.id == item?.user?.id && <li><EditIcon /><span>Edit</span></li>}
+                                    <li><ReplyIcon /> <span>Reply</span></li>
+                                  </ul>
+                                </div>}
+                                <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: item?.id, state: !showMoreMenu?.state })} />
+                              </div>
+
+                            </Stack>
+                          );
+
+                        })}
+                      </div>
+                      <p
+                        style={{
+                          border: "1px solid #e7e7e7",
+                          marginTop: "1.5rem",
+                        }}
+                      ></p>
+
+                      <div className="inner_chat_lower">
+                        <Avatar alt="Remy Sharp" src={avatarimg} />
+                        <div className="chat_input_box">
+                          <input
+                            type="text"
+                            placeholder="Comment"
+                            value={msg}
+                            maxlength="200"
+                            onChange={(e) => {
+                              handleChange(e);
+                            }}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") {
+                                sendMessage(msg, 'recorded');
+                              }
+                            }}
+                          />
+                          <LuSendHorizonal
+                            className="send_icon"
+                            onClick={() => sendMessage(msg, 'recorded')}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )} */}
 
                 {/* live chat box  */}
               </div>
@@ -349,8 +506,8 @@ const LiveLecture = ({ subjectData, from }) => {
               />
             </div> */}
           </div>
-        </Wrapper>
-      </div>
+        </Wrapper >
+      </div >
       {from !== 'after-login' && <Footer />}
     </>
   );

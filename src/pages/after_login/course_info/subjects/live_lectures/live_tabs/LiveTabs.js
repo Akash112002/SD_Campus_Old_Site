@@ -9,11 +9,18 @@ import { TbFileDescription } from "react-icons/tb";
 import { MdOutlineSnippetFolder } from "react-icons/md";
 import { FaRegStar } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
+import { LuSendHorizonal } from "react-icons/lu";
 import LiveInfo from "../live_info/LiveInfo";
 import pdfIcon from "../../../../../../assets/live/pdf.png";
 import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import ReviewModal from "../../../../../../components/Review_Modal/ReviewModal";
 import Report from "../../../../two-way/Twoway-tabs/report/Report";
+import { Avatar, Stack } from "@mui/material";
+import MoreVertIcon from '@mui/icons-material/MoreVert';
+import { Toaster } from "react-hot-toast";
+import DeleteIcon from '@mui/icons-material/Delete';
+import EditIcon from '@mui/icons-material/Edit';
+import ReplyIcon from '@mui/icons-material/Reply';
 
 
 function CustomTabPanel(props) {
@@ -52,7 +59,7 @@ function a11yProps(index) {
   };
 }
 
-export default function LiveTabs({ lectureDetails }) {
+export default function LiveTabs({ lectureDetails, setCommentIdForReply, commentIdForReply, setReplyTo, replyTo, handleChange2, msg, isChatVisible, lectureComments, details, deleteCommentForLecture, Id, setShowMoreMenu, showMoreMenu, avatarimg, sendMessage }) {
   const [value, setValue] = React.useState(0);
   const [modalOpen, setModalOpen] = React.useState(false);
 
@@ -79,21 +86,26 @@ export default function LiveTabs({ lectureDetails }) {
             label="Info"
             {...a11yProps(0)}
           />
+          {lectureDetails?.LiveOrRecorded == 'Recorded' && <Tab
+            icon={<TbFileDescription className="tab_icon" />}
+            label="Comments"
+            {...a11yProps(1)}
+          />}
           <Tab
             icon={<MdOutlineSnippetFolder className="tab_icon" />}
             label="Resources"
-            {...a11yProps(1)}
+            {...a11yProps(2)}
           />
           <Tab
             icon={<FaRegStar className="tab_icon" />}
             label="Rating"
-            {...a11yProps(2)}
+            {...a11yProps(3)}
             onClick={() => setModalOpen(true)}
           />
           <Tab
             icon={<IoWarningOutline className="tab_icon" />}
             label="Report"
-            {...a11yProps(3)}
+            {...a11yProps(4)}
           />
         </Tabs>
       </Box>
@@ -101,6 +113,135 @@ export default function LiveTabs({ lectureDetails }) {
         <LiveInfo lectureDetails={lectureDetails} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
+        {!isChatVisible && lectureDetails?.LiveOrRecorded == "Recorded" && (
+          <div className="chat-box">
+            <div className="inner_chat">
+              <div
+                id='comment-section'
+                style={{
+                  overflowY: "scroll",
+                  padding: "20px",
+                  height: "40vh",
+                  display: "flex",
+                  flexDirection: "column",
+                }}
+              >
+                {lectureComments?.map((item, index) => {
+                  console.log('Item', item)
+                  // if (index % 2 == 0) {
+                  return (
+
+                    <Stack
+                      key={index}
+                      direction="row"
+                      alignItems="center"
+                      justifyContent={details?.name == item?.user?.name ? "" : ""}
+                      mb={2}
+                      sx={{
+                        width: "100%",
+                        color: details?.name == item?.user?.name ? "green" : "",
+                      }}
+                    >
+                      <div >
+                        <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
+                          <div className="from-to-box" style={{ color: details?.name == item?.name ? "green" : "", }}>
+                            <Avatar
+                              src={item?.user?.profilePhoto}
+                              style={{ height: "20px", width: "20px" }}
+                            /> {item?.user?.name}
+                          </div>
+                          <p style={{ marginLeft: '30px', marginTop: '10px' }}>
+                            {item?.comment}
+
+
+
+                          </p>
+                          {showMoreMenu?.state && showMoreMenu?.id == item?.id && < div className="comment-options" style={{ position: 'absolute', right: 0, top: '60%' }}>
+                            <ul>
+                              {details?.id == item?.user?.id && <li style={{ color: 'red' }} onClick={() => deleteCommentForLecture({ commentId: item?.id, lectureId: Id })}><DeleteIcon /><span>Delete</span></li>}
+                              {details?.id == item?.user?.id && <li><EditIcon /><span>Edit</span></li>}
+                              <li onClick={() => {
+                                document
+                                  .getElementById("input-field")
+                                  .focus();
+                                setCommentIdForReply(item?.id);
+                                setReplyTo({
+                                  post: false,
+                                  comment: true,
+                                  replyComment: false,
+                                  name: item?.user?.name,
+                                });
+                              }}><ReplyIcon /> <span>Reply</span></li>
+                            </ul>
+                          </div>}
+                          <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: item?.id, state: !showMoreMenu?.state })} />
+                        </div>
+                        {item?.replies?.length > 0 && item?.replies?.map((i, index2) => {
+                          return <div className="msg-box msg-box-youtube" key={index2} style={{ position: 'relative', marginLeft: '25px', marginTop: '10px', maxWidth: '100%' }}>
+                            <div className="from-to-box" style={{ color: details?.name == i?.user?.name ? "green" : "", }}>
+                              <Avatar
+                                src={i?.user?.profilePhoto}
+                                style={{ height: "20px", width: "20px" }}
+                              /> {i?.user?.name}
+                            </div>
+                            <p style={{ marginLeft: '30px', marginTop: '10px' }}>
+                              {i?.comment}
+
+
+
+                            </p>
+                            {showMoreMenu?.state && showMoreMenu?.id == i?.id && < div className="comment-options" style={{ position: 'absolute', right: 0, top: '60%' }}>
+                              <ul>
+                                {details?.id == i?.user?.id && <li style={{ color: 'red' }} onClick={() => deleteCommentForLecture({ commentId: i?.id, lectureId: Id })}><DeleteIcon /><span>Delete</span></li>}
+                                {details?.id == i?.user?.id && <li><EditIcon /><span>Edit</span></li>}
+                                <li><ReplyIcon /> <span>Reply</span></li>
+                              </ul>
+                            </div>}
+                            <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: i?.id, state: !showMoreMenu?.state })} />
+                          </div>
+                        })}
+                      </div>
+                    </Stack>
+                  );
+
+                })}
+              </div>
+              <p
+                style={{
+                  border: "1px solid #e7e7e7",
+                  marginTop: "1.5rem",
+                }}
+              ></p>
+
+              <div className="inner_chat_lower">
+                <Avatar alt="Remy Sharp" src={avatarimg} />
+                <div className="chat_input_box">
+                  <input
+                    id="input-field"
+                    type="text"
+                    placeholder="Comment"
+                    value={msg}
+                    maxlength="200"
+                    onChange={(e) => {
+                      handleChange2(e);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        sendMessage(msg, 'recorded');
+                      }
+                    }}
+                  />
+                  <LuSendHorizonal
+                    className="send_icon"
+                    onClick={() => sendMessage(msg, 'recorded')}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </CustomTabPanel>
+      <CustomTabPanel value={value} index={2}>
         {(lectureDetails?.material?.fileLoc ||
           lectureDetails?.dpp?.fileLoc) ? (
           <div className="live_dpp_pdf">
@@ -128,12 +269,13 @@ export default function LiveTabs({ lectureDetails }) {
 
         </div>}
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={2}>
+      <CustomTabPanel value={value} index={3}>
         <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={lectureDetails} setValue={setValue} />
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={3}>
+      <CustomTabPanel value={value} index={4}>
         <Report lectureDetails={lectureDetails} />
       </CustomTabPanel>
-    </Box>
+
+    </Box >
   );
 }
