@@ -29,18 +29,18 @@
   justify-content: space-between;
   width: 100%;
   align-items: center;
-  padding: 10px 15px;
+  padding: 6px 15px;
 }
 
 .course_box_upper > h1 {
-  font-size: 1rem !important;
-  font-weight: 600;
+  font-size: 0.9rem !important;
+  font-weight: 700;
   width: 80%;
 }
 
 .quality_course_box > img {
   width: 100%;
-  padding: 9px;
+  padding: 7px;
   object-fit: fill;
   border-radius: 15px;
 }

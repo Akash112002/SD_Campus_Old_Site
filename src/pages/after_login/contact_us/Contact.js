@@ -7,20 +7,26 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
 
-
 const Contact = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
   return (
     <>
-      <NavBar from='after-login' />
+      <NavBar from="after-login" />
       <div>
         {" "}
         <SideBar />
-        <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}>
+        <div
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
+          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+        >
           <div className="contactus_wrapper">
-            <h1>Feel free to message us at</h1>
+            <h1 data-aos="fade-left">Feel Free To Message US At</h1>
 
-            <div className="contact_box">
+            <div className="contact_box" data-aos="fade-up">
               <IoIosMail className="contact_mail_icon" />
               <h3>Mail us at </h3>
               <p style={{ borderBottom: "1px solid black" }}>
@@ -34,7 +40,7 @@ const Contact = () => {
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

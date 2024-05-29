@@ -1,6 +1,7 @@
 .after_login_home {
   padding: 1.2rem;
   background: #f2ecff;
+  transition: all 0.3s ease;
 }
 
 .today_classes > h1 {

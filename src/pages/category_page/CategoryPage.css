@@ -158,7 +158,7 @@
 }
 
 .frame_cont_category_page {
-  width: 270px;
+  /* width: 270px; */
   border-radius: 10px;
   overflow: hidden;
   -webkit-border-radius: 10px;
