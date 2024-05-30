@@ -26,8 +26,6 @@ import LiveTabs from "./live_tabs/LiveTabs.js";
 import { FaAngleUp } from "react-icons/fa";
 import { Toaster } from "react-hot-toast";
 
-
-
 const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
@@ -52,7 +50,7 @@ const LiveLecture = ({ subjectData, from }) => {
     deleteCommentForLecture,
     replyToCommentsLecture,
     markCommentToReport,
-    markCommentToPin
+    markCommentToPin,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -62,7 +60,7 @@ const LiveLecture = ({ subjectData, from }) => {
   const [isChatVisible, setChatVisible] = useState(false);
 
   //showing more menu
-  const [showMoreMenu, setShowMoreMenu] = useState({ id: '', state: false });
+  const [showMoreMenu, setShowMoreMenu] = useState({ id: "", state: false });
 
   const handleToggleChat = () => {
     setChatVisible((prevVisibility) => !prevVisibility);
@@ -77,17 +75,14 @@ const LiveLecture = ({ subjectData, from }) => {
   const [IconIfUser, setIconIfUser] = useState("");
   const [isLiveFullScreen, setIsLiveFullScreen] = useState(false);
 
-  let batchName = "Batch"
-  let batchId = "BatchId"
+  let batchName = "Batch";
+  let batchId = "BatchId";
   const joinRoom = () => {
-
     socket.emit("create", lectureDetails?.commonName);
   };
   useEffect(() => {
-    getCommentsByLectureId(Id)
-    if (lectureDetails?.commonName !== '')
-      joinRoom();
-
+    getCommentsByLectureId(Id);
+    if (lectureDetails?.commonName !== "") joinRoom();
   }, [lectureDetails]);
   const [newMessageScroll, setNewMessageScroll] = useState(0);
   const [count, setCount] = useState(0);
@@ -102,15 +97,22 @@ const LiveLecture = ({ subjectData, from }) => {
   const [commentIdForReply, setCommentIdForReply] = useState("");
 
   const sendMessage = async (msgg, from) => {
-    if (msg !== "" && from == 'live') {
+    if (msg !== "" && from == "live") {
       setCount(count + 1);
       // const roomId = batchSlug;
-      let roomId = lectureDetails?.commonName
-      await socket.emit("send-message", msgg, name, roomId, details?.profilePhoto, lectureDetails?.batchDetails?.batchName, lectureDetails?.batchDetails?.id);
+      let roomId = lectureDetails?.commonName;
+      await socket.emit(
+        "send-message",
+        msgg,
+        name,
+        roomId,
+        details?.profilePhoto,
+        lectureDetails?.batchDetails?.batchName,
+        lectureDetails?.batchDetails?.id
+      );
       setMsg("");
       if (count >= 7) setNewMessageScroll(50);
-    }
-    else if (msg !== "" && from == 'recorded') {
+    } else if (msg !== "" && from == "recorded") {
       if (replyTo?.comment) {
         replyToCommentsLecture({
           commentText: msg,
@@ -118,7 +120,7 @@ const LiveLecture = ({ subjectData, from }) => {
           replyTo: commentIdForReply,
         });
       } else {
-        addCommentToLecture({ commentText: msg, lectureId: Id })
+        addCommentToLecture({ commentText: msg, lectureId: Id });
       }
       setMsg("");
     }
@@ -127,17 +129,26 @@ const LiveLecture = ({ subjectData, from }) => {
   const arrivalMessage = (message, name, userIconUrl, batchName, batchId) => {
     setMessageList((prev) => [
       ...prev,
-      { message: message, name: name, icon: userIconUrl, batchName: batchName, batchId: batchId },
+      {
+        message: message,
+        name: name,
+        icon: userIconUrl,
+        batchName: batchName,
+        batchId: batchId,
+      },
     ]);
   };
 
   const recieveMessage = () => {
-    socket.on("receive-message", (message, name, userIconUrl, batchName, batchId) => {
-      console.log(message, name, userIconUrl, batchName, batchId);
-      arrivalMessage(message, name, userIconUrl, batchName, batchId);
-      setNameOfUser(name);
-      setIconIfUser(userIconUrl);
-    });
+    socket.on(
+      "receive-message",
+      (message, name, userIconUrl, batchName, batchId) => {
+        console.log(message, name, userIconUrl, batchName, batchId);
+        arrivalMessage(message, name, userIconUrl, batchName, batchId);
+        setNameOfUser(name);
+        setIconIfUser(userIconUrl);
+      }
+    );
   };
   useEffect(() => {
     recieveMessage();
@@ -149,42 +160,49 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
   useEffect(() => {
-    socket.on('usersOfYoutube', (data) => {
+    socket.on("usersOfYoutube", (data) => {
       // console.log('data', data)
-    })
-
-  }, [])
+    });
+  }, []);
 
   useEffect(() => {
-    var elem = document.getElementById('chat-section');
-    if (elem) { elem.scrollTop = elem.scrollHeight; }
-    else {
-
+    var elem = document.getElementById("chat-section");
+    if (elem) {
+      elem.scrollTop = elem.scrollHeight;
+    } else {
     }
-
-  }, [messagelist])
+  }, [messagelist]);
   useEffect(() => {
-    var elem = document.getElementById('comment-section');
-    if (elem) { elem.scrollTop = - elem.scrollHeight; }
-    else {
-
+    var elem = document.getElementById("comment-section");
+    if (elem) {
+      elem.scrollTop = -elem.scrollHeight;
+    } else {
     }
-
-  }, [lectureComments])
+  }, [lectureComments]);
 
   return (
     <>
       <Toaster />
-      {from !== 'after-login' && < Navbar />}
-      <div className="livelecture_wrapper" style={{ maxWidth: lectureDetails?.LiveOrRecorded == 'Recorded' && '100%', }}>
+      {from !== "after-login" && <Navbar />}
+      <div
+        className="livelecture_wrapper"
+        style={{
+          maxWidth: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+        }}
+      >
         {/* <Wrapper> */}
         <div className="livelecture_container">
           <div className="livelecture_upper">
-            <div className="live_left" style={{ width: lectureDetails?.LiveOrRecorded == "Recorded" && '100%' }}>
+            <div
+              className="live_left"
+              style={{
+                width: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+              }}
+            >
               <div className="left_upper">
                 {" "}
                 {/* <img src={liveImg} alt="Live Img" /> */}
-                <div className="video_payer_container" >
+                <div className="video_payer_container">
                   {" "}
                   {lectureDetails?.lectureType &&
                     lectureDetails?.LiveOrRecorded && (
@@ -194,8 +212,6 @@ const LiveLecture = ({ subjectData, from }) => {
                           type={lectureDetails?.LiveOrRecorded}
                           title={lectureDetails?.lectureTitle}
                         />
-
-
 
                         {/* <h1 className="lecture_title">
                             {lectureDetails?.lectureTitle}
@@ -225,10 +241,16 @@ const LiveLecture = ({ subjectData, from }) => {
                   avatarimg={avatarimg}
                   sendMessage={sendMessage}
                   msg={msg}
-                  handleChange2={handleChange} />
+                  handleChange2={handleChange}
+                />
               </div>
             </div>
-            <div className="live_right" style={{ display: lectureDetails?.LiveOrRecorded == "Recorded" && 'none' }}>
+            <div
+              className="live_right"
+              style={{
+                display: lectureDetails?.LiveOrRecorded == "Recorded" && "none",
+              }}
+            >
               {lectureDetails?.LiveOrRecorded == "Live" ? (
                 <div className="live_comment" onClick={handleToggleChat}>
                   <div
@@ -242,9 +264,14 @@ const LiveLecture = ({ subjectData, from }) => {
                     <span>Live Comments</span>
                   </div>
 
-                  {isChatVisible ? < FaAngleDown className="live_icon" /> : <FaAngleUp className="live_icon" />}
+                  {isChatVisible ? (
+                    <FaAngleDown className="live_icon" />
+                  ) : (
+                    <FaAngleUp className="live_icon" />
+                  )}
                 </div>
-              ) : (''
+              ) : (
+                ""
                 // < div className="live_dpp">
                 //   <p className="live_dpp_title">Resoures shared with you</p>
                 //   <p style={{ border: "1px solid #e7e7e7" }}></p>
@@ -279,7 +306,6 @@ const LiveLecture = ({ subjectData, from }) => {
                 //       No Resources Available
                 //     </div>
 
-
                 //   </div>}
 
                 // </div>
@@ -291,7 +317,7 @@ const LiveLecture = ({ subjectData, from }) => {
                 <div className="chat-box">
                   <div className="inner_chat">
                     <div
-                      id='chat-section'
+                      id="chat-section"
                       style={{
                         overflowY: "scroll",
                         padding: "20px",
@@ -339,15 +365,35 @@ const LiveLecture = ({ subjectData, from }) => {
                               color: name == item?.name ? "green" : "",
                             }}
                           >
-
-                            <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
-                              <div className="from-to-box" style={{ color: name == item?.name ? "green" : "", }}>
+                            <div
+                              className="msg-box msg-box-youtube"
+                              style={{
+                                position: "relative",
+                                marginTop: "10px",
+                                maxWidth: "100%",
+                              }}
+                            >
+                              <div
+                                className="from-to-box"
+                                style={{
+                                  color: name == item?.name ? "green" : "",
+                                }}
+                              >
                                 <Avatar
                                   src={item?.icon}
                                   style={{ height: "20px", width: "20px" }}
-                                /> {item?.name}
+                                />{" "}
+                                {item?.name}
                               </div>
-                              <p style={{ marginLeft: '30px', marginTop: '10px' }}>  {item?.message}</p>
+                              <p
+                                style={{
+                                  marginLeft: "30px",
+                                  marginTop: "10px",
+                                }}
+                              >
+                                {" "}
+                                {item?.message}
+                              </p>
                             </div>
                             {/* <Avatar
                               src={IconIfUser}
@@ -388,13 +434,13 @@ const LiveLecture = ({ subjectData, from }) => {
                           }}
                           onKeyDown={(e) => {
                             if (e.key === "Enter") {
-                              sendMessage(msg, 'live');
+                              sendMessage(msg, "live");
                             }
                           }}
                         />
                         <LuSendHorizonal
                           className="send_icon"
-                          onClick={() => sendMessage(msg, 'live')}
+                          onClick={() => sendMessage(msg, "live")}
                         />
                       </div>
                     </div>
@@ -514,9 +560,8 @@ const LiveLecture = ({ subjectData, from }) => {
             </div> */}
         </div>
         {/* </Wrapper >  */}
-      </div >
-      {from !== 'after-login' && <Footer />
-      }
+      </div>
+      {from !== "after-login" && <Footer />}
     </>
   );
 };

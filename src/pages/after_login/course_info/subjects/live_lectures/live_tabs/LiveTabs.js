@@ -16,19 +16,16 @@ import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import ReviewModal from "../../../../../../components/Review_Modal/ReviewModal";
 import Report from "../../../../two-way/Twoway-tabs/report/Report";
 import { Avatar, Stack } from "@mui/material";
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { Toaster } from "react-hot-toast";
-import DeleteIcon from '@mui/icons-material/Delete';
-import EditIcon from '@mui/icons-material/Edit';
-import ReplyIcon from '@mui/icons-material/Reply';
-import ReportIcon from '@mui/icons-material/Report';
-import PushPinIcon from '@mui/icons-material/PushPin';
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import ReplyIcon from "@mui/icons-material/Reply";
+import ReportIcon from "@mui/icons-material/Report";
+import PushPinIcon from "@mui/icons-material/PushPin";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
-
-
-
 
   return (
     <div
@@ -60,7 +57,26 @@ function a11yProps(index) {
   };
 }
 
-export default function LiveTabs({ markCommentToPin, markCommentToReport, lectureDetails, setCommentIdForReply, commentIdForReply, setReplyTo, replyTo, handleChange2, msg, isChatVisible, lectureComments, details, deleteCommentForLecture, Id, setShowMoreMenu, showMoreMenu, avatarimg, sendMessage }) {
+export default function LiveTabs({
+  markCommentToPin,
+  markCommentToReport,
+  lectureDetails,
+  setCommentIdForReply,
+  commentIdForReply,
+  setReplyTo,
+  replyTo,
+  handleChange2,
+  msg,
+  isChatVisible,
+  lectureComments,
+  details,
+  deleteCommentForLecture,
+  Id,
+  setShowMoreMenu,
+  showMoreMenu,
+  avatarimg,
+  sendMessage,
+}) {
   const [value, setValue] = React.useState(0);
   const [modalOpen, setModalOpen] = React.useState(false);
 
@@ -86,27 +102,34 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
             icon={<TbFileDescription className="tab_icon" />}
             label="Info"
             {...a11yProps(0)}
+            className="custom-tab"
           />
-          {lectureDetails?.LiveOrRecorded == 'Recorded' && <Tab
-            icon={<TbFileDescription className="tab_icon" />}
-            label="Comments"
-            {...a11yProps(1)}
-          />}
+          {lectureDetails?.LiveOrRecorded == "Recorded" && (
+            <Tab
+              icon={<TbFileDescription className="tab_icon" />}
+              label="Comments"
+              {...a11yProps(1)}
+              className="custom-tab"
+            />
+          )}
           <Tab
             icon={<MdOutlineSnippetFolder className="tab_icon" />}
             label="Resources"
             {...a11yProps(2)}
+            className="custom-tab"
           />
           <Tab
             icon={<FaRegStar className="tab_icon" />}
             label="Rating"
             {...a11yProps(3)}
             onClick={() => setModalOpen(true)}
+            className="custom-tab"
           />
           <Tab
             icon={<IoWarningOutline className="tab_icon" />}
             label="Report"
             {...a11yProps(4)}
+            className="custom-tab"
           />
         </Tabs>
       </Box>
@@ -118,7 +141,7 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
           <div className="chat-box">
             <div className="inner_chat">
               <div
-                id='comment-section'
+                id="comment-section"
                 style={{
                   overflowY: "scroll",
                   padding: "20px",
@@ -128,84 +151,224 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
                 }}
               >
                 {lectureComments?.map((item, index) => {
-
                   return (
-
                     <Stack
                       key={index}
                       direction="row"
                       alignItems="center"
-                      justifyContent={details?.name == item?.user?.name ? "" : ""}
+                      justifyContent={
+                        details?.name == item?.user?.name ? "" : ""
+                      }
                       mb={2}
                       sx={{
                         width: "100%",
                         color: details?.name == item?.user?.name ? "green" : "",
                       }}
                     >
-                      <div >
-                        <div className="msg-box msg-box-youtube" style={{ position: 'relative', marginTop: '10px', maxWidth: '100%' }}>
-                          <div className="from-to-box" style={{ color: details?.name == item?.name ? "green" : "", }}>
+                      <div>
+                        <div
+                          className="msg-box msg-box-youtube"
+                          style={{
+                            position: "relative",
+                            marginTop: "10px",
+                            maxWidth: "100%",
+                          }}
+                        >
+                          <div
+                            className="from-to-box"
+                            style={{
+                              color: details?.name == item?.name ? "green" : "",
+                            }}
+                          >
                             <Avatar
                               src={item?.user?.profilePhoto}
                               style={{ height: "20px", width: "20px" }}
-                            /> {item?.user?.name}
+                            />{" "}
+                            {item?.user?.name}
                           </div>
-                          <p style={{ marginLeft: '30px', marginTop: '10px' }}>
+                          <p style={{ marginLeft: "30px", marginTop: "10px" }}>
                             {item?.comment}
-
-
-
                           </p>
-                          {showMoreMenu?.state && showMoreMenu?.id == item?.id && < div className="comment-options" style={{ position: 'absolute', right: 0, top: '60%' }}>
-                            <ul>
-                              {details?.id == item?.user?.id && <li style={{ color: 'red' }} onClick={() => deleteCommentForLecture({ commentId: item?.id, lectureId: Id })}><DeleteIcon /><span>Delete</span></li>}
-                              {details?.id == item?.user?.id && <li><EditIcon /><span>Edit</span></li>}
-                              <li onClick={() => {
-                                document
-                                  .getElementById("input-field")
-                                  .focus();
-                                setCommentIdForReply(item?.id);
-                                setReplyTo({
-                                  post: false,
-                                  comment: true,
-                                  replyComment: false,
-                                  name: item?.user?.name,
-                                });
-                              }}><ReplyIcon /> <span>Reply</span></li>
-                              {details?.id !== item?.user?.id && <li onClick={() => markCommentToReport(item?.id)}><ReportIcon /><span>Report Comment</span></li>}
-                              {details?.email.includes('@sdempire.co.in') && <li onClick={() => markCommentToPin(item?.id)}><PushPinIcon /><span>Pin Comment</span></li>}
-                            </ul>
-                          </div>}
-                          <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: item?.id, state: !showMoreMenu?.state })} />
+                          {showMoreMenu?.state &&
+                            showMoreMenu?.id == item?.id && (
+                              <div
+                                className="comment-options"
+                                style={{
+                                  position: "absolute",
+                                  right: 0,
+                                  top: "60%",
+                                }}
+                              >
+                                <ul>
+                                  {details?.id == item?.user?.id && (
+                                    <li
+                                      style={{ color: "red" }}
+                                      onClick={() =>
+                                        deleteCommentForLecture({
+                                          commentId: item?.id,
+                                          lectureId: Id,
+                                        })
+                                      }
+                                    >
+                                      <DeleteIcon />
+                                      <span>Delete</span>
+                                    </li>
+                                  )}
+                                  {details?.id == item?.user?.id && (
+                                    <li>
+                                      <EditIcon />
+                                      <span>Edit</span>
+                                    </li>
+                                  )}
+                                  <li
+                                    onClick={() => {
+                                      document
+                                        .getElementById("input-field")
+                                        .focus();
+                                      setCommentIdForReply(item?.id);
+                                      setReplyTo({
+                                        post: false,
+                                        comment: true,
+                                        replyComment: false,
+                                        name: item?.user?.name,
+                                      });
+                                    }}
+                                  >
+                                    <ReplyIcon /> <span>Reply</span>
+                                  </li>
+                                  {details?.id !== item?.user?.id && (
+                                    <li
+                                      onClick={() =>
+                                        markCommentToReport(item?.id)
+                                      }
+                                    >
+                                      <ReportIcon />
+                                      <span>Report Comment</span>
+                                    </li>
+                                  )}
+                                  {details?.email.includes(
+                                    "@sdempire.co.in"
+                                  ) && (
+                                    <li
+                                      onClick={() => markCommentToPin(item?.id)}
+                                    >
+                                      <PushPinIcon />
+                                      <span>Pin Comment</span>
+                                    </li>
+                                  )}
+                                </ul>
+                              </div>
+                            )}
+                          <MoreVertIcon
+                            size="small"
+                            sx={{
+                              position: "absolute",
+                              cursor: "pointer",
+                              right: 0,
+                              top: "16px",
+                            }}
+                            onClick={() =>
+                              setShowMoreMenu({
+                                id: item?.id,
+                                state: !showMoreMenu?.state,
+                              })
+                            }
+                          />
                         </div>
-                        {item?.replies?.length > 0 && item?.replies?.map((i, index2) => {
-                          return <div className="msg-box msg-box-youtube" key={index2} style={{ position: 'relative', marginLeft: '25px', marginTop: '10px', maxWidth: '100%' }}>
-                            <div className="from-to-box" style={{ color: details?.name == i?.user?.name ? "green" : "", }}>
-                              <Avatar
-                                src={i?.user?.profilePhoto}
-                                style={{ height: "20px", width: "20px" }}
-                              /> {i?.user?.name}
-                            </div>
-                            <p style={{ marginLeft: '30px', marginTop: '10px' }}>
-                              {i?.comment}
-
-
-
-                            </p>
-                            {showMoreMenu?.state && showMoreMenu?.id == i?.id && < div className="comment-options" style={{ position: 'absolute', right: 0, top: '60%' }}>
-                              <ul>
-                                {details?.id == i?.user?.id && <li style={{ color: 'red' }} onClick={() => deleteCommentForLecture({ commentId: i?.id, lectureId: Id })}><DeleteIcon /><span>Delete</span></li>}
-                                {details?.id == i?.user?.id && <li><EditIcon /><span>Edit</span></li>}
-                                <li><ReplyIcon /> <span>Reply</span></li>
-                              </ul>
-                            </div>}
-                            <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: i?.id, state: !showMoreMenu?.state })} />
-                          </div>
-                        })}
+                        {item?.replies?.length > 0 &&
+                          item?.replies?.map((i, index2) => {
+                            return (
+                              <div
+                                className="msg-box msg-box-youtube"
+                                key={index2}
+                                style={{
+                                  position: "relative",
+                                  marginLeft: "25px",
+                                  marginTop: "10px",
+                                  maxWidth: "100%",
+                                }}
+                              >
+                                <div
+                                  className="from-to-box"
+                                  style={{
+                                    color:
+                                      details?.name == i?.user?.name
+                                        ? "green"
+                                        : "",
+                                  }}
+                                >
+                                  <Avatar
+                                    src={i?.user?.profilePhoto}
+                                    style={{ height: "20px", width: "20px" }}
+                                  />{" "}
+                                  {i?.user?.name}
+                                </div>
+                                <p
+                                  style={{
+                                    marginLeft: "30px",
+                                    marginTop: "10px",
+                                  }}
+                                >
+                                  {i?.comment}
+                                </p>
+                                {showMoreMenu?.state &&
+                                  showMoreMenu?.id == i?.id && (
+                                    <div
+                                      className="comment-options"
+                                      style={{
+                                        position: "absolute",
+                                        right: 0,
+                                        top: "60%",
+                                      }}
+                                    >
+                                      <ul>
+                                        {details?.id == i?.user?.id && (
+                                          <li
+                                            style={{ color: "red" }}
+                                            onClick={() =>
+                                              deleteCommentForLecture({
+                                                commentId: i?.id,
+                                                lectureId: Id,
+                                              })
+                                            }
+                                          >
+                                            <DeleteIcon />
+                                            <span>Delete</span>
+                                          </li>
+                                        )}
+                                        {details?.id == i?.user?.id && (
+                                          <li>
+                                            <EditIcon />
+                                            <span>Edit</span>
+                                          </li>
+                                        )}
+                                        <li>
+                                          <ReplyIcon /> <span>Reply</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  )}
+                                <MoreVertIcon
+                                  size="small"
+                                  sx={{
+                                    position: "absolute",
+                                    cursor: "pointer",
+                                    right: 0,
+                                    top: "16px",
+                                  }}
+                                  onClick={() =>
+                                    setShowMoreMenu({
+                                      id: i?.id,
+                                      state: !showMoreMenu?.state,
+                                    })
+                                  }
+                                />
+                              </div>
+                            );
+                          })}
                       </div>
                     </Stack>
                   );
-
                 })}
               </div>
               <p
@@ -229,13 +392,13 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
                     }}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") {
-                        sendMessage(msg, 'recorded');
+                        sendMessage(msg, "recorded");
                       }
                     }}
                   />
                   <LuSendHorizonal
                     className="send_icon"
-                    onClick={() => sendMessage(msg, 'recorded')}
+                    onClick={() => sendMessage(msg, "recorded")}
                   />
                 </div>
               </div>
@@ -244,8 +407,7 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
         )}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        {(lectureDetails?.material?.fileLoc ||
-          lectureDetails?.dpp?.fileLoc) ? (
+        {lectureDetails?.material?.fileLoc || lectureDetails?.dpp?.fileLoc ? (
           <div className="live_dpp_pdf">
             {lectureDetails?.material?.fileName && (
               <div className="dpp_notes_download">
@@ -262,22 +424,23 @@ export default function LiveTabs({ markCommentToPin, markCommentToReport, lectur
               </div>
             )}
           </div>
-        ) : <div className="live_dpp_pdf">
-
-          <div className="dpp_notes_download">
-            No Resources Available
+        ) : (
+          <div className="live_dpp_pdf">
+            <div className="dpp_notes_download">No Resources Available</div>
           </div>
-
-
-        </div>}
+        )}
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} lectureDetails={lectureDetails} setValue={setValue} />
+        <ReviewModal
+          modalOpen={modalOpen}
+          setModalOpen={setModalOpen}
+          lectureDetails={lectureDetails}
+          setValue={setValue}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={4}>
         <Report lectureDetails={lectureDetails} />
       </CustomTabPanel>
-
-    </Box >
+    </Box>
   );
 }
