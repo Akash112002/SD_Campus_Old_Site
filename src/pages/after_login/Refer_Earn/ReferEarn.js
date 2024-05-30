@@ -34,12 +34,16 @@ const ReferEarn = () => {
         {" "}
         <SideBar />
         <div
-          className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"}
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
           style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
         >
           <div className="refer-earn_wrapper">
             <div className="refer-earn_container">
-              <div className="earn_cash">
+              <div className="earn_cash" data-aos="fade-left">
                 <h1>
                   <span style={{ fontWeight: "600" }}>Earn Cash</span> upto{" "}
                   <span
@@ -57,7 +61,7 @@ const ReferEarn = () => {
                 <img src={referImg} alt="referCoin" />
               </div>
 
-              <div className="share_invite">
+              <div className="share_invite" data-aos="fade-left">
                 <div className="share_code_box">
                   <h2>Share Your Referral Code</h2>
                   <p style={{ border: "1px solid white" }}></p>
@@ -128,7 +132,7 @@ const ReferEarn = () => {
                 </div>
               </div>
 
-              <div className="how_it_works">
+              <div className="how_it_works" data-aos="fade-left">
                 <h2>How it Works?</h2>
                 <p style={{ border: "1px solid #efefef" }}></p>
 
@@ -152,13 +156,13 @@ const ReferEarn = () => {
                 </div>
               </div>
 
-              <div className="refer_t_c">
+              <div className="refer_t_c" data-aos="fade-left">
                 <h2>Term and Conditions</h2>
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
                 <p className="refer_t_c_text">
                   Cashback will be credited to your registered mobile number +
-                  91{mobileNumber?.mobileNumber} . You may change your number to get cashback in
-                  another mobile number.{" "}
+                  91{mobileNumber?.mobileNumber} . You may change your number to
+                  get cashback in another mobile number.{" "}
                 </p>
               </div>
             </div>

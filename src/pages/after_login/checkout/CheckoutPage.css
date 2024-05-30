@@ -6,7 +6,6 @@
 }
 
 .checkout_container {
-  margin-top: 2rem;
   display: flex;
   justify-content: space-between;
   width: 100%;
@@ -84,15 +83,12 @@
   width: 100%;
 }
 
-
-.checkout_product_amount >p{
-color:var(--textGray);
+.checkout_product_amount > p {
+  color: var(--textGray);
 }
-.checkout_product_discount > p{
-color: var(--textGray);
+.checkout_product_discount > p {
+  color: var(--textGray);
 }
-
-
 
 .checkout_payment_lower {
   display: flex;
@@ -114,26 +110,23 @@ color: var(--textGray);
   border-radius: 6px;
   cursor: pointer;
   font-size: 1rem;
-  
 }
 
-.checkout_coupon_input{
+.checkout_coupon_input {
   background: #f2ecff;
   padding: 10px;
   border-radius: 5px;
 }
 
-.checkout_coupon_input > input{
-  outline:none;
+.checkout_coupon_input > input {
+  outline: none;
   width: 100%;
-  border:none;
+  border: none;
   background: #f2ecff;
 }
 
-.checkout_coupon_input >p{
+.checkout_coupon_input > p {
   font-size: 0.9rem;
-  color:var(--secondaryColor);
-  cursor:pointer;
+  color: var(--secondaryColor);
+  cursor: pointer;
 }
-
-

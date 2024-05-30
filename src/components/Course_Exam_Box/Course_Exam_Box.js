@@ -13,7 +13,11 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
-import { FacebookShareButton, TwitterShareButton, WhatsappShareButton } from "react-share";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+} from "react-share";
 
 const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const navigate = useNavigate();
@@ -21,8 +25,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-  const title =
-    "";
+  const title = "";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
 
   return (
@@ -45,24 +48,29 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                 separator="Download Now : "
                 className="Demo__some-network__share-button"
               >
-                <FaWhatsappSquare className="link_share_icon share_wp" /> Whatsapp
+                <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                Whatsapp
               </WhatsappShareButton>
             </div>
             <div>
               {" "}
-              <TwitterShareButton url={showShareModalLink}
+              <TwitterShareButton
+                url={showShareModalLink}
                 title={title}
                 separator=":"
-                className="Demo__some-network__share-button">
+                className="Demo__some-network__share-button"
+              >
                 <RiTwitterXFill className="link_share_icon " /> Twitter
               </TwitterShareButton>
             </div>
             <div>
               {" "}
-              <FacebookShareButton url={showShareModalLink}
+              <FacebookShareButton
+                url={showShareModalLink}
                 title={title}
                 separator=":"
-                className="Demo__some-network__share-button">
+                className="Demo__some-network__share-button"
+              >
                 <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
                 Facebook
               </FacebookShareButton>
@@ -101,8 +109,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       onClick={() => {
                         setShowShareModal(true);
                         setShowShareModalLink(
-                          `${window.location.host}${from == "after-login" ? "" : ""
-                          }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
+                          `${window.location.host}${
+                            from == "after-login" ? "" : ""
+                          }/${item?.category?.slug || "category"}/${
+                            item?.batchSlug || "batch-name"
                           }`
                         );
                       }}
@@ -191,10 +201,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           100
                         ).toFixed(0) > 0
                           ? (
-                            ((item?.realPrice - item?.salePrice) /
-                              item?.realPrice) *
-                            100
-                          ).toFixed(0) + "% OFF"
+                              ((item?.realPrice - item?.salePrice) /
+                                item?.realPrice) *
+                              100
+                            ).toFixed(0) + "% OFF"
                           : "Free"}
                       </p>
                     </p>
@@ -214,7 +224,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       onClick={() => {
                         if (from !== "test") {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -241,13 +252,16 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                             } else {
                               if (from == "after-login") {
                                 navigate(
-                                  `/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"
+                                  `/learning/${item?.category?.slug}/${
+                                    item?.batchSlug || "batch-name"
                                   }/checkout`
                                 );
                               } else {
                                 navigate(
-                                  `${from == "after-login" ? "/learning" : ""
-                                  }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
+                                  `${
+                                    from == "after-login" ? "/learning" : ""
+                                  }/${item?.category?.slug || "category"}/${
+                                    item?.batchSlug || "batch-name"
                                   }`,
                                   { state: { id: item?.id, payModal: true } }
                                 );
@@ -399,7 +413,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -415,7 +430,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
@@ -579,7 +595,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -595,7 +612,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${
+                              item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );

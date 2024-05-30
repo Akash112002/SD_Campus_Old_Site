@@ -85,10 +85,14 @@ const MyCourses = ({ from }) => {
               {from == "after-login" && <AfterLoginTabs from={from} />}
             </div>
             {from !== "after-login" && (
-              <div className="mycourse_container">
+              <div className="mycourse_container" data-aos="fade-left">
                 {myCourses?.length > 0 ? (
                   myCourses?.map((item, index) => (
-                    <div className="mycourses_box" key={index}>
+                    <div
+                      className="mycourses_box"
+                      key={index}
+                      data-aos="fade-left"
+                    >
                       <img src={item?.banner} alt="cover" />
                       <div className="mycourse_description">
                         <h2>
@@ -101,7 +105,7 @@ const MyCourses = ({ from }) => {
                             style={{
                               display: "flex",
                               alignItems: "center",
-                              gap: "5px",
+                              gap: "2px",
                               marginTop: "10px",
                             }}
                           >

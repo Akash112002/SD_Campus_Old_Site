@@ -36,7 +36,14 @@ a {
 
 li {
   list-style: none;
+}
 
+h1 {
+  font-weight: 500 !important;
+}
+
+p {
+  font-weight: 400 !important;
 }
 
 .css-1r2bn3-JoySvgIcon-rooMuiSvgIcon-root {

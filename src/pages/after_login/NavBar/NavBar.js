@@ -151,7 +151,7 @@ const NavBar = ({ from }) => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
-    navigate('/login')
+    navigate("/login");
   };
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
@@ -236,7 +236,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -254,7 +254,7 @@ const NavBar = ({ from }) => {
                           >
                             <span
                               style={{
-                                fontWeight: 700,
+                                fontWeight: "600",
                                 marginBottom: "10px",
                                 display: "block",
                               }}

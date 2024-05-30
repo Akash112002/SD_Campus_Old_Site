@@ -72,7 +72,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
 
   return (
     <>
-      <div className="top_educators_yt" data-aos="fade-right">
+      <div className="top_educators_yt" data-aos="fade-left">
         <div className="top_educators_yt_container">
           {lecturesOfBatch?.length !== 0 ? (
             lecturesOfBatch?.map((item, index) => {

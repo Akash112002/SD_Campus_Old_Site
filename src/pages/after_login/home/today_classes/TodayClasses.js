@@ -12,7 +12,6 @@ var isBetween = require("dayjs/plugin/isBetween");
 dayjs.extend(isBetween);
 
 function parseDate(dateString) {
-
   const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
   return new Date(year, month - 1, day, hour, minute, second);
 }
@@ -27,12 +26,11 @@ const TodayClasses = ({ todayClasses }) => {
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
 
-    if (curr_date >= startDate && curr_date < endDate
-
-
-    ) {
+    if (curr_date >= startDate && curr_date < endDate) {
       if (item?.lecture_type == "TWOWAY") {
-        window.open(`/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`);
+        window.open(
+          `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`
+        );
         // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
       }
 
@@ -78,7 +76,7 @@ const TodayClasses = ({ todayClasses }) => {
   };
   return (
     <>
-      <div className="today_classes_wrapper">
+      <div className="today_classes_wrapper" data-aos="fade-left">
         <div className="today_classes">
           <h1>Today’s Classes</h1>
           <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -86,14 +84,21 @@ const TodayClasses = ({ todayClasses }) => {
           <div className="today_classes_container">
             {todayClasses?.length > 0 ? (
               todayClasses?.map((item, index) => (
-                <div className="today_class_box" key={index}>
+                <div
+                  className="today_class_box"
+                  key={index}
+                  data-aos="fade-left"
+                >
                   <div>
-                    {item.banner ? <img
-                      src={item?.banner}
-                      style={{ width: "200px", height: "100%" }}
-                      alt="img"
-                    /> : ""}
-
+                    {item.banner ? (
+                      <img
+                        src={item?.banner}
+                        style={{ width: "200px", height: "100%" }}
+                        alt="img"
+                      />
+                    ) : (
+                      ""
+                    )}
                   </div>
                   <div className="class_descrip">
                     <h2>
