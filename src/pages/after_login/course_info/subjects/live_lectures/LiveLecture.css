@@ -172,7 +172,8 @@
   width: 100%;
   display: flex;
   align-items: center;
-  padding: 8px;
+  justify-content: space-between;
+  padding: 10px 1rem;
   border: 1px solid var(--secondaryColor);
   border-radius: 50px;
   -webkit-border-radius: 50px;
