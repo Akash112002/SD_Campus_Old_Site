@@ -307,6 +307,7 @@ function VideoPlayer({ link, type, title }) {
   const elapsedTime =
     timeDisplayFormat == "normal"
       ? format(currentTime)
+
       : `-${format(duration - currentTime)}`;
 
   const totalDuration = format(duration);
@@ -333,8 +334,9 @@ function VideoPlayer({ link, type, title }) {
         </Toolbar>
       </AppBar> */}
       {/* <Toolbar /> */}
-      <Container maxWidth={type == "Recorded" ? "" : "md"} disableGutters={type == 'Recorded' && widthOfscreen < 428}>
+      <Container maxWidth={type == "Recorded" ? "" : "md"} maxHeight='400px' disableGutters={type == 'Recorded' && widthOfscreen < 428} onClick={handleMouseMove}>
         <div
+
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
@@ -345,8 +347,8 @@ function VideoPlayer({ link, type, title }) {
             ref={playerRef}
             width="100%"
             height="100%"
-            // url={link}
-            url="https://www.youtube.com/watch?v=I1nMJ6M6F50"
+            url={link}
+
             pip={pip}
             playing={playing}
             controls={false}

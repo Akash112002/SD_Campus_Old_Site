@@ -305,10 +305,11 @@ const Controls = forwardRef(
                   <ValueLabelComponent {...props} value={elapsedTime} />
                 )}
                 aria-label="custom thumb label"
-                value={played * 100}
-                onChange={onSeek}
-                onMouseDown={onSeekMouseDown}
-                onChangeCommitted={onSeekMouseUp}
+                // value={played * 100}
+                value={type == 'Live' ? 99 : played * 100}
+                onChange={type == 'Live' ? '' : onSeek}
+                onMouseDown={type == 'Live' ? '' : onSeekMouseDown}
+                onChangeCommitted={type == 'Live' ? '' : onSeekMouseUp}
                 onDuration={onDuration}
               />
             </Grid>
@@ -362,7 +363,7 @@ const Controls = forwardRef(
                         color: "#fff", marginLeft: 16, fontSize: widthOfscreen < 427 && '10px'
                       }}
                     >
-                      {elapsedTime} / {totalDuration}
+                      {type == "Recorded" ? ` ${elapsedTime} / ${totalDuration}` : ` ${elapsedTime}`}
                     </Typography>
                   </Button>
                   <IconButton
