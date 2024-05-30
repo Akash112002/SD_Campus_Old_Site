@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from "react";
+import React, { forwardRef, useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import Typography from "@material-ui/core/Typography";
 import { makeStyles, withStyles } from "@material-ui/core/styles";
@@ -148,8 +148,8 @@ const Controls = forwardRef(
     const [anchorEl, setAnchorEl] = React.useState(null);
     const handleClick = (event) => {
       event.preventDefault()
-      // setSettings(true)
-      // setSetting({ speed: !setting?.speed, quality: false })
+      setSettings(true)
+      setSetting({ speed: !setting?.speed, quality: false })
 
 
       setAnchorEl(event.currentTarget);
@@ -167,6 +167,22 @@ const Controls = forwardRef(
     const [setting, setSetting] = useState({
       quality: false, speed: false
     })
+
+    const [widthOfscreen, setWidthOfScreen] = useState(window.innerWidth)
+    useEffect(() => {
+
+      const handleResize = () => {
+        setWidthOfScreen(window.innerWidth)
+      }
+
+      window.addEventListener('resize', handleResize);
+
+      return () => {
+        window.removeEventListener('resize', handleResize);
+      };
+
+    }, []);
+
     return (
       <div ref={ref} className={classes.controlsWrapper}>
         <Grid
@@ -192,8 +208,8 @@ const Controls = forwardRef(
                 width: '100%'
               }}
             >
-              <Typography variant="h5" style={{ color: "#fff", display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Avatar sx={{ height: '30px', width: '30px' }} /> {title}
+              <Typography variant="h5" style={{ color: "#fff", display: 'flex', alignItems: 'center', gap: '10px', fontSize: widthOfscreen < 427 && '0.7rem' }}>
+                <Avatar sx={{ height: widthOfscreen < 427 ? '20px' : '30px', width: widthOfscreen < 427 ? '20px' : '30px' }} /> {title}
               </Typography>
             </Grid>
             {/* <Grid item>
@@ -207,13 +223,31 @@ const Controls = forwardRef(
                             </Button>
                         </Grid> */}
           </Grid>
-          {/* <IconButton
+
+          {type == "Recorded" && widthOfscreen <= 427 && (
+            <IconButton
+              onClick={onRewind}
+              // className={classes.controlIcons}
+              aria-label="rewind"
+              style={{
+                position: "absolute",
+                top: '40%',
+                left: '25%',
+                color: 'white',
+                fontSize: '10px',
+                background: '#191B23'
+              }}
+            >
+              <Replay10Icon fontSize={widthOfscreen > 760 ? "large" : "small"} />
+            </IconButton>
+          )}
+          <IconButton
             style={{
               position: "absolute",
               top: '40%',
               left: '45%',
               color: 'white',
-              fontSize: '50px',
+              fontSize: '10px',
               background: '#191B23'
             }}
             onClick={onPlayPause}
@@ -221,19 +255,36 @@ const Controls = forwardRef(
           >
             {
               playing ? (
-                <PauseIcon fontSize="large" sx={{
+                <PauseIcon fontSize={widthOfscreen > 760 ? "large" : "small"} sx={{
 
                   color: 'white',
                   fontSize: '50px'
                 }} />
               ) : (
-                <PlayArrowIcon fontSize="large" sx={{
+                <PlayArrowIcon fontSize={widthOfscreen > 760 ? "large" : "small"} sx={{
 
                   color: 'white',
                   fontSize: '50px'
                 }} />
               )}
-          </IconButton> */}
+          </IconButton>
+          {type == "Recorded" && widthOfscreen < 427 && (
+            <IconButton
+              onClick={onFastForward}
+              // className={classes.controlIcons}
+              aria-label="forward"
+              style={{
+                position: "absolute",
+                top: '40%',
+                left: '65%',
+                color: 'white',
+                fontSize: '10px',
+                background: '#191B23'
+              }}
+            >
+              <Forward10Icon fontSize={widthOfscreen > 760 ? "large" : "small"} />
+            </IconButton>
+          )}
           {/* bottom controls */}
           <Grid
             container
@@ -242,7 +293,7 @@ const Controls = forwardRef(
 
             style={{
               // height: '0px',
-              padding: "0px 18px",
+              padding: widthOfscreen < 426 ? "0px 10px" : "0px 18px",
               backgroundColor: "#191B23",
             }}
           >
@@ -266,32 +317,32 @@ const Controls = forwardRef(
               <Grid container className="player_bottom_controls">
                 <span>
 
-                  {type == "Recorded" && (
+                  {type == "Recorded" && widthOfscreen >= 427 && (
                     <IconButton
                       onClick={onRewind}
                       className={classes.controlIcons}
                       aria-label="rewind"
                     >
-                      <Replay10Icon fontSize="small" />
+                      <Replay10Icon fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     </IconButton>
                   )}
-                  <IconButton
+                  {type == "Recorded" && widthOfscreen >= 427 && <IconButton
                     onClick={onPlayPause}
                     className={classes.bottomIcons}
                   >
                     {playing ? (
-                      <PauseIcon fontSize="small" />
+                      <PauseIcon fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     ) : (
-                      <PlayArrowIcon fontSize="small" />
+                      <PlayArrowIcon fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     )}
-                  </IconButton>
-                  {type == "Recorded" && (
+                  </IconButton>}
+                  {type == "Recorded" && widthOfscreen >= 427 && (
                     <IconButton
                       onClick={onFastForward}
                       className={classes.controlIcons}
                       aria-label="forward"
                     >
-                      <Forward10Icon fontSize="small" />
+                      <Forward10Icon fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     </IconButton>
                   )}
 
@@ -307,9 +358,11 @@ const Controls = forwardRef(
                   >
                     <Typography
                       variant="body1"
-                      style={{ color: "#fff", marginLeft: 16 }}
+                      style={{
+                        color: "#fff", marginLeft: 16, fontSize: widthOfscreen < 427 && '10px'
+                      }}
                     >
-                      {elapsedTime}/{totalDuration}
+                      {elapsedTime} / {totalDuration}
                     </Typography>
                   </Button>
                   <IconButton
@@ -318,11 +371,11 @@ const Controls = forwardRef(
                     className={`${classes.bottomIcons} ${classes.volumeButton}`}
                   >
                     {muted ? (
-                      <VolumeMute fontSize="small" />
+                      <VolumeMute fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     ) : volume > 0.5 ? (
-                      <VolumeUp fontSize="small" />
+                      <VolumeUp fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     ) : (
-                      <VolumeDown fontSize="small" />
+                      <VolumeDown fontSize={widthOfscreen > 760 ? "large" : "small"} />
                     )}
                   </IconButton>
 
@@ -332,7 +385,9 @@ const Controls = forwardRef(
                     value={muted ? 0 : volume * 100}
                     onChange={onVolumeChange}
                     aria-labelledby="input-slider"
+
                     className={classes.volumeSlider}
+                    style={{ width: widthOfscreen < 426 && 40 }}
                     onMouseDown={onSeekMouseDown}
                     onChangeCommitted={onVolumeSeekDown}
                   />
@@ -348,8 +403,8 @@ const Controls = forwardRef(
                 onClick={() => setSettings(!settings)}
                 className={`${classes.bottomIcons} ${classes.volumeButton}`}
               >
-                {settings && <ul className="settings_box" >
-                  <li style={{ borderBottom: '1px solid gray' }}>Quality</li>
+                {settings && type == 'Recorded' && <ul className="settings_box" >
+                  {/* <li style={{ borderBottom: '1px solid gray' }}>Quality</li> */}
                   <li onClick={handleClick} aria-describedby={id}>     <Typography>{playbackRate}x</Typography></li>
                 </ul>}
                 {setting?.quality && <ul className="settings_box" >
@@ -357,7 +412,7 @@ const Controls = forwardRef(
                   <li onClick={handleClick} aria-describedby={id}>     <Typography>{playbackRate}x</Typography></li>
                 </ul>}
 
-                {/* <SettingsIcon /> */}
+                <SettingsIcon fontSize={widthOfscreen > 760 ? "large" : "small"} style={{ fontSize: widthOfscreen > 760 ? "" : "1.25rem" }} />
                 {/* <Popover
                   container={ref.current}
                   open={open}
@@ -393,41 +448,8 @@ const Controls = forwardRef(
                   </Grid>
                 </Popover> */}
               </IconButton>
-              <Popover
-                container={ref.current}
-                open={open}
-                id={id}
-                onClose={handleClose}
-                anchorEl={anchorEl}
-                anchorOrigin={{
-                  // vertical: "top",
-                  // horizontal: "left",
-                }}
-                transformOrigin={{
-                  vertical: "bottom",
-                  horizontal: "left",
-                }}
-                sx={{ position: 'absolute' }}
-              >
-                <Grid container direction="column-reverse">
 
-                  {[0.5, 1, 1.5, 2].map((rate) => (
-                    <Button
-                      key={rate}
-                      //   onClick={() => setState({ ...state, playbackRate: rate })}
-                      onClick={() => onPlaybackRateChange(rate)}
-                      variant="text"
-                    >
-                      <Typography
-                        color={rate === playbackRate ? "secondary" : "inherit"}
-                      >
-                        {rate}x
-                      </Typography>
-                    </Button>
-                  ))}
-                </Grid>
-              </Popover>
-              {/* {setting?.speed && <Grid container className="speed_dropdown" direction="column-reverse">
+              {setting?.speed && <Grid container className="speed_dropdown" direction="column-reverse">
 
                 {[0.5, 1, 1.5, 2].map((rate) => (
                   <Button
@@ -449,8 +471,8 @@ const Controls = forwardRef(
                     </Typography>
                   </Button>
                 ))}
-              </Grid>} */}
-              {type == "Recorded" && (
+              </Grid>}
+              {/* {type == "Recorded" && (
                 <Button
                   onClick={handleClick}
                   aria-describedby={id}
@@ -459,13 +481,13 @@ const Controls = forwardRef(
                 >
                   <Typography>{playbackRate}x</Typography>
                 </Button>
-              )}
+              )} */}
 
               <IconButton
                 onClick={onToggleFullScreen}
                 className={classes.bottomIcons}
               >
-                <FullScreen fontSize="small" />
+                <FullScreen fontSize={window.innerWidth > 760 ? "large" : "small"} />
               </IconButton>
             </Grid>
           </Grid>

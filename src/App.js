@@ -249,7 +249,7 @@ const App = () => {
           />
           <Route
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
-            element={<LiveLectureAfterLogin />}
+            element={<LiveLecture />}
           />
 
           <Route path="/course_details" element={<CourseDetails />} />

@@ -1,4 +1,7 @@
 .livelecture_wrapper {
+  max-width: 1300px;
+  width: 100%;
+  margin: 0 auto;
   padding: 1rem 0rem;
 }
 

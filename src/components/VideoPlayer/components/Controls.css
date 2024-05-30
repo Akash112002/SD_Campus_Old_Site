@@ -47,3 +47,7 @@
   max-width: 55px;
   text-align: left;
 }
+
+.MuiSlider-root {
+  padding: 13px 0 !important;
+}
