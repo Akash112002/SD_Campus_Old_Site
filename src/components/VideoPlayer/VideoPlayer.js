@@ -346,15 +346,14 @@ function VideoPlayer({ link, type, title }) {
                 ? widthOfscreen < 426
                   ? "400px"
                   : "620px"
-                : "450px",
+                : "600px",
           }}
         >
           <ReactPlayer
             ref={playerRef}
             width="100%"
             height="100%"
-            // url={link}
-            url="https://www.youtube.com/watch?v=I1nMJ6M6F50"
+            url={link}
             pip={pip}
             playing={playing}
             controls={false}
