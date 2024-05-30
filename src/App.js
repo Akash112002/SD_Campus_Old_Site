@@ -104,7 +104,6 @@ const App = () => {
     TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
   }, []);
 
-
   const redirectionMap = {
     "/blogs": "/exams",
     "/courses": "/",
@@ -201,7 +200,10 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
-          <Route path="/school-entrance-exams-coaching" element={<Campaign />} />
+          <Route
+            path="/school-entrance-exams-coaching"
+            element={<Campaign />}
+          />
           <Route path="/ugc-net-online-coaching" element={<CampaignPage2 />} />
           <Route path="/competitive-exams-coaching" element={<Campaign3 />} />
           <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
@@ -269,7 +271,10 @@ const App = () => {
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
           />
-          <Route path="/live-class/:lectureId/:batchSlug" element={<TwoWay />} />
+          <Route
+            path="/live-class/:lectureId/:batchSlug"
+            element={<TwoWay />}
+          />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
         </Routes>
 

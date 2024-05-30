@@ -25,6 +25,7 @@ const useStyles = makeStyles((theme) => ({
     width: "100%",
     height: "450px",
     position: "relative",
+
     // "&:hover": {
     //   "& $controlsWrapper": {
     //     visibility: "visible",
@@ -219,7 +220,6 @@ function VideoPlayer({ link, type, title }) {
     setState({ ...state, played: parseFloat(newValue / 100) });
   };
 
-
   const handleSeekMouseDown = (e) => {
     setState({ ...state, seeking: true });
   };
@@ -310,19 +310,17 @@ function VideoPlayer({ link, type, title }) {
       : `-${format(duration - currentTime)}`;
 
   const totalDuration = format(duration);
-  const [widthOfscreen, setWidthOfScreen] = useState(window.innerWidth)
+  const [widthOfscreen, setWidthOfScreen] = useState(window.innerWidth);
   useEffect(() => {
-
     const handleResize = () => {
-      setWidthOfScreen(window.innerWidth)
-    }
-
-    window.addEventListener('resize', handleResize);
-
-    return () => {
-      window.removeEventListener('resize', handleResize);
+      setWidthOfScreen(window.innerWidth);
     };
 
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
 
   return (
@@ -333,13 +331,23 @@ function VideoPlayer({ link, type, title }) {
         </Toolbar>
       </AppBar> */}
       {/* <Toolbar /> */}
-      <Container maxWidth={type == "Recorded" ? "" : "md"} disableGutters={type == 'Recorded' && widthOfscreen < 428}>
+      <Container
+        maxWidth={type == "Recorded" ? "" : "md"}
+        disableGutters={type == "Recorded" && widthOfscreen < 428}
+      >
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
           className={classes.playerWrapper}
-          style={{ height: type == "Recorded" ? widthOfscreen < 426 ? '400px' : '620px' : '450px' }}
+          style={{
+            height:
+              type == "Recorded"
+                ? widthOfscreen < 426
+                  ? "400px"
+                  : "620px"
+                : "450px",
+          }}
         >
           <ReactPlayer
             ref={playerRef}
@@ -357,17 +365,15 @@ function VideoPlayer({ link, type, title }) {
             playIcon={<span></span>}
             muted={muted}
             onProgress={handleProgress}
-
             config={{
-
               file: {
                 attributes: {
                   crossorigin: "anonymous",
                 },
               },
             }}
+            style={{ borderRadius: "20px" }}
           />
-
 
           <Controls
             type={type}
@@ -420,7 +426,7 @@ function VideoPlayer({ link, type, title }) {
           ))}
         </Grid>
         <canvas ref={canvasRef} />
-      </Container >
+      </Container>
     </>
   );
 }

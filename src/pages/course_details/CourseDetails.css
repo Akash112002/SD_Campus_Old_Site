@@ -121,7 +121,24 @@
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
   border: 1px solid var(--secondaryColor);
+  background: #fff;
+  cursor: pointer;
+}
 
+.download_course_btn > button {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primaryColor);
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  border: 1px solid var(--secondaryColor);
   background: #fff;
   cursor: pointer;
 }
