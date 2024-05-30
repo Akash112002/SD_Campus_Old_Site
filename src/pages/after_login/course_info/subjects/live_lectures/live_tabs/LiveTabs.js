@@ -21,7 +21,8 @@ import { Toaster } from "react-hot-toast";
 import DeleteIcon from '@mui/icons-material/Delete';
 import EditIcon from '@mui/icons-material/Edit';
 import ReplyIcon from '@mui/icons-material/Reply';
-
+import ReportIcon from '@mui/icons-material/Report';
+import PushPinIcon from '@mui/icons-material/PushPin';
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -59,7 +60,7 @@ function a11yProps(index) {
   };
 }
 
-export default function LiveTabs({ lectureDetails, setCommentIdForReply, commentIdForReply, setReplyTo, replyTo, handleChange2, msg, isChatVisible, lectureComments, details, deleteCommentForLecture, Id, setShowMoreMenu, showMoreMenu, avatarimg, sendMessage }) {
+export default function LiveTabs({ markCommentToPin, markCommentToReport, lectureDetails, setCommentIdForReply, commentIdForReply, setReplyTo, replyTo, handleChange2, msg, isChatVisible, lectureComments, details, deleteCommentForLecture, Id, setShowMoreMenu, showMoreMenu, avatarimg, sendMessage }) {
   const [value, setValue] = React.useState(0);
   const [modalOpen, setModalOpen] = React.useState(false);
 
@@ -127,8 +128,7 @@ export default function LiveTabs({ lectureDetails, setCommentIdForReply, comment
                 }}
               >
                 {lectureComments?.map((item, index) => {
-                  console.log('Item', item)
-                  // if (index % 2 == 0) {
+
                   return (
 
                     <Stack
@@ -172,6 +172,8 @@ export default function LiveTabs({ lectureDetails, setCommentIdForReply, comment
                                   name: item?.user?.name,
                                 });
                               }}><ReplyIcon /> <span>Reply</span></li>
+                              {details?.id !== item?.user?.id && <li onClick={() => markCommentToReport(item?.id)}><ReportIcon /><span>Report Comment</span></li>}
+                              {details?.email.includes('@sdempire.co.in') && <li onClick={() => markCommentToPin(item?.id)}><PushPinIcon /><span>Pin Comment</span></li>}
                             </ul>
                           </div>}
                           <MoreVertIcon size='small' sx={{ position: 'absolute', cursor: 'pointer', right: 0, top: '16px' }} onClick={() => setShowMoreMenu({ id: item?.id, state: !showMoreMenu?.state })} />

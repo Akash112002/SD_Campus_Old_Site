@@ -27,6 +27,7 @@ import { FaAngleUp } from "react-icons/fa";
 import { Toaster } from "react-hot-toast";
 
 
+
 const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
@@ -49,9 +50,11 @@ const LiveLecture = ({ subjectData, from }) => {
     getCommentsByLectureId,
     lectureComments,
     deleteCommentForLecture,
-    replyToCommentsLecture
+    replyToCommentsLecture,
+    markCommentToReport,
+    markCommentToPin
   } = useContext(CoursesData);
-  console.log(lectureComments)
+
   useEffect(() => {
     getLectureById(Id, batchSlug);
     getLecturesOfSubject(subjectData?.batchSlug, subjectData?.subjectId);
@@ -73,12 +76,11 @@ const LiveLecture = ({ subjectData, from }) => {
   const [nameOfUser, setNameOfUser] = useState();
   const [IconIfUser, setIconIfUser] = useState("");
   const [isLiveFullScreen, setIsLiveFullScreen] = useState(false);
-  // let roomId = 'livetesting115-05-2024-182919'
+
   let batchName = "Batch"
   let batchId = "BatchId"
   const joinRoom = () => {
-    // const roomId = batchSlug;
-    ;
+
     socket.emit("create", lectureDetails?.commonName);
   };
   useEffect(() => {
@@ -178,7 +180,7 @@ const LiveLecture = ({ subjectData, from }) => {
         <Wrapper>
           <div className="livelecture_container">
             <div className="livelecture_upper">
-              <div className="live_left">
+              <div className="live_left" style={{ width: lectureDetails?.LiveOrRecorded == "Recorded" && '100%' }}>
                 <div className="left_upper">
                   {" "}
                   {/* <img src={liveImg} alt="Live Img" /> */}
@@ -189,9 +191,12 @@ const LiveLecture = ({ subjectData, from }) => {
                         <div className="live_video_player_container">
                           <VideoPlayer
                             link={lectureDetails?.link}
-                            type="Recorded"
+                            type={lectureDetails?.LiveOrRecorded}
                             title={lectureDetails?.lectureTitle}
                           />
+
+
+
                           {/* <h1 className="lecture_title">
                             {lectureDetails?.lectureTitle}
                           </h1> */}
@@ -201,6 +206,8 @@ const LiveLecture = ({ subjectData, from }) => {
                 </div>
                 <div className="resources_container">
                   <LiveTabs
+                    markCommentToPin={markCommentToPin}
+                    markCommentToReport={markCommentToReport}
                     setCommentIdForReply={setCommentIdForReply}
                     commentIdForReply={commentIdForReply}
                     setReplyTo={setReplyTo}
@@ -221,7 +228,7 @@ const LiveLecture = ({ subjectData, from }) => {
                     handleChange2={handleChange} />
                 </div>
               </div>
-              <div className="live_right">
+              <div className="live_right" style={{ display: lectureDetails?.LiveOrRecorded == "Recorded" && 'none' }}>
                 {lectureDetails?.LiveOrRecorded == "Live" ? (
                   <div className="live_comment" onClick={handleToggleChat}>
                     <div
@@ -237,45 +244,45 @@ const LiveLecture = ({ subjectData, from }) => {
 
                     {isChatVisible ? < FaAngleDown className="live_icon" /> : <FaAngleUp className="live_icon" />}
                   </div>
-                ) : (
-                  < div className="live_dpp">
-                    <p className="live_dpp_title">Resoures shared with you</p>
-                    <p style={{ border: "1px solid #e7e7e7" }}></p>
-                    {(lectureDetails?.material?.fileLoc ||
-                      lectureDetails?.dpp?.fileLoc) ? (
-                      <div className="recorded_dpp">
-                        {lectureDetails?.material?.fileName && (
-                          <div className="dpp_notes_download">
-                            <img src={pdficon} alt="pdficon" />
-                            <span className="pdf_name">
-                              {" "}
-                              {lectureDetails?.material?.fileName}
-                            </span>
+                ) : (''
+                  // < div className="live_dpp">
+                  //   <p className="live_dpp_title">Resoures shared with you</p>
+                  //   <p style={{ border: "1px solid #e7e7e7" }}></p>
+                  //   {(lectureDetails?.material?.fileLoc ||
+                  //     lectureDetails?.dpp?.fileLoc) ? (
+                  //     <div className="recorded_dpp">
+                  //       {lectureDetails?.material?.fileName && (
+                  //         <div className="dpp_notes_download">
+                  //           <img src={pdficon} alt="pdficon" />
+                  //           <span className="pdf_name">
+                  //             {" "}
+                  //             {lectureDetails?.material?.fileName}
+                  //           </span>
 
-                            <img src={downloadpdf} alt="downloadpdf" />
-                          </div>
-                        )}
-                        {lectureDetails?.dpp?.fileName && (
-                          <div className="dpp_notes_download">
-                            <img src={pdficon} alt="pdficon" />
-                            <span className="pdf_name">
-                              {" "}
-                              {lectureDetails?.dpp?.fileName}
-                            </span>
+                  //           <img src={downloadpdf} alt="downloadpdf" />
+                  //         </div>
+                  //       )}
+                  //       {lectureDetails?.dpp?.fileName && (
+                  //         <div className="dpp_notes_download">
+                  //           <img src={pdficon} alt="pdficon" />
+                  //           <span className="pdf_name">
+                  //             {" "}
+                  //             {lectureDetails?.dpp?.fileName}
+                  //           </span>
 
-                            <img src={downloadpdf} alt="downloadpdf" />
-                          </div>
-                        )}
-                      </div>) : <div className="live_dpp_pdf">
+                  //           <img src={downloadpdf} alt="downloadpdf" />
+                  //         </div>
+                  //       )}
+                  //     </div>) : <div className="live_dpp_pdf">
 
-                      <div className="dpp_notes_download">
-                        No Resources Available
-                      </div>
+                  //     <div className="dpp_notes_download">
+                  //       No Resources Available
+                  //     </div>
 
 
-                    </div>}
+                  //   </div>}
 
-                  </div>
+                  // </div>
                 )}
 
                 {/* live chat box  */}

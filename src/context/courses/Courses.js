@@ -517,6 +517,72 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
+  //comment report
+  const markCommentToReport = (id) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/markCommentToReport?commentId=${id}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success("Comment reported")
+          // getNotification();
+          // getAllFeed()
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //comment report
+  const markCommentToPin = (id) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/lecture/markCommentToPin?commentId=${id}`,
+
+        {},
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success("Comment Pinned")
+          // getNotification();
+          // getAllFeed()
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+
   const likeOrRemoveLike = (postId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2553,6 +2619,8 @@ export const CoursesDataContext = ({ children }) => {
     lectureComments: lectureComments,
     deleteCommentForLecture: deleteCommentForLecture,
     replyToCommentsLecture: replyToCommentsLecture,
+    markCommentToReport: markCommentToReport,
+    markCommentToPin: markCommentToPin,
   };
 
   return (

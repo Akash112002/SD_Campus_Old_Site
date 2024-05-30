@@ -33,7 +33,7 @@ const useStyles = makeStyles((theme) => ({
   },
 
   controlsWrapper: {
-    visibility: "hidden",
+    visibility: "visible",
     position: "absolute",
     top: 0,
     left: 0,
@@ -160,7 +160,7 @@ function VideoPlayer({ link, type, title }) {
   const [bookmarks, setBookmarks] = useState([]);
   const [state, setState] = useState({
     pip: false,
-    playing: true,
+    playing: false,
     controls: false,
     light: false,
     muted: false,
@@ -219,6 +219,7 @@ function VideoPlayer({ link, type, title }) {
     setState({ ...state, played: parseFloat(newValue / 100) });
   };
 
+  console.log('Type')
   const handleSeekMouseDown = (e) => {
     setState({ ...state, seeking: true });
   };
@@ -253,7 +254,7 @@ function VideoPlayer({ link, type, title }) {
   };
 
   const hanldeMouseLeave = () => {
-    controlsRef.current.style.visibility = "hidden";
+    controlsRef.current.style.visibility = "visible";
     count = 0;
   };
 
@@ -310,6 +311,7 @@ function VideoPlayer({ link, type, title }) {
 
   const totalDuration = format(duration);
 
+
   return (
     <>
       {/* <AppBar position="fixed">
@@ -318,12 +320,13 @@ function VideoPlayer({ link, type, title }) {
         </Toolbar>
       </AppBar> */}
       {/* <Toolbar /> */}
-      <Container maxWidth="md">
+      <Container maxWidth={type == "Recorded" ? "" : "md"}>
         <div
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
           className={classes.playerWrapper}
+          style={{ height: type == "Recorded" ? '620px' : '450px' }}
         >
           <ReactPlayer
             ref={playerRef}
@@ -348,6 +351,7 @@ function VideoPlayer({ link, type, title }) {
               },
             }}
           />
+
 
           <Controls
             type={type}
@@ -400,7 +404,7 @@ function VideoPlayer({ link, type, title }) {
           ))}
         </Grid>
         <canvas ref={canvasRef} />
-      </Container>
+      </Container >
     </>
   );
 }
