@@ -181,7 +181,7 @@ const App = () => {
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
 
-          <Route path="/quiz-description" element={<QuizDescription />} />
+          <Route path="/quiz-description/:quizId" element={<QuizDescription />} />
           <Route path="/quiz-page/:quizId" element={<QuizPage />} />
           <Route path="/after-submit" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />

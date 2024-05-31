@@ -1,10 +1,16 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./AfterSubmit.css";
 import QuizHeader from "../../quiz_header/QuizHeader";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import hourglass from "../../../../../../assets/hourglass.png";
+import { useLocation } from "react-router-dom";
+import { CoursesData } from "../../../../../../context/courses/Courses";
 
 const AfterSubmit = () => {
+
+  const location = useLocation()
+  console.log('Location', location)
+  const { getQuizResult, quizResult } = useContext(CoursesData)
   return (
     <>
       <div className="aftersubmit_wrapper">
@@ -14,17 +20,17 @@ const AfterSubmit = () => {
           <div className="aftersubmit_container">
             <div className="submit_box_mid">
               <div>
-                <p className="number_circle total">20</p>
+                <p className="number_circle total">{location?.state?.total?.length}</p>
                 <p className="total_text">Total</p>
               </div>
               <div>
                 {" "}
-                <p className="number_circle attempt">10</p>
+                <p className="number_circle attempt">{location?.state?.attempted}</p>
                 <p className="attempt_text">Attempted</p>
               </div>
               <div>
                 {" "}
-                <p className="number_circle skip">5</p>
+                <p className="number_circle skip">{location?.state?.total?.length - location?.state?.attempted}</p>
                 <p className="skip_text">Skipped</p>
               </div>
             </div>

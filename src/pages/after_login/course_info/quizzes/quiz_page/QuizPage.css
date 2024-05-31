@@ -32,7 +32,7 @@
   justify-content: space-between;
 }
 
-.quiz_option_number > p {
+.quiz_option_number>p {
   background: #fff;
   height: 2.8rem;
   width: 2.8rem;
@@ -64,7 +64,7 @@
 }
 
 .quiz_question {
-  width: 70%;
+  /* width: 70%; */
   font-weight: 600;
   color: var(--textGray);
   text-align: center;

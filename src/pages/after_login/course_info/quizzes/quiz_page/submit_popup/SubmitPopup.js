@@ -2,16 +2,39 @@ import * as React from "react";
 import PropTypes from "prop-types";
 import "./SubmitPopup.css";
 import Dialog from "@mui/material/Dialog";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open } = props;
+  const { onClose, selectedValue, open, ans_res, quizId, timeLeft, attemptQuiz } = props;
 
   const handleClose = () => {
     onClose(selectedValue);
   };
+
+
+  //selected answers
+  const [selectedCount, setSelectedCount] = React.useState(0)
+  React.useEffect(() => {
+    if (ans_res) {
+      for (let j = 0; j < ans_res?.length; j++) {
+
+        for (const [key, val] of Object.entries(ans_res[j])) {
+
+          if (val !== '') {
+            setSelectedCount(selectedCount + 1)
+          }
+
+
+        }
+      }
+
+    }
+
+  }, [ans_res])
+
+  const navigate = useNavigate()
 
   return (
     <Dialog onClose={handleClose} open={open}>
@@ -20,17 +43,17 @@ function SimpleDialog(props) {
         <p style={{ border: "1px solid #efefef" }}></p>
         <div className="submit_box_mid">
           <div>
-            <p className="number_circle total">20</p>
+            <p className="number_circle total">{ans_res?.length}</p>
             <p className="total_text">Total</p>
           </div>
           <div>
             {" "}
-            <p className="number_circle attempt">10</p>
+            <p className="number_circle attempt">{selectedCount}</p>
             <p className="attempt_text">Attempted</p>
           </div>
           <div>
             {" "}
-            <p className="number_circle skip">5</p>
+            <p className="number_circle skip">{ans_res?.length - selectedCount}</p>
             <p className="skip_text">Skipped</p>
           </div>
         </div>
@@ -38,13 +61,31 @@ function SimpleDialog(props) {
         <p style={{ border: "1px solid #efefef" }}></p>
 
         <div className="submit_box_lower">
-          <p>No</p>
-          <NavLink to="/after-submit">
-            <p className="yes">Yes</p>
-          </NavLink>
+          <p onClick={handleClose}>No</p>
+          <div
+            // to='/after-submit'
+
+            //   state={{
+            //     attempted: selectedCount,
+            //     total: ans_res
+            //   }}
+            onClick={() => {
+              navigate('/after-submit', {
+                state: {
+                  attempted: selectedCount,
+                  total: ans_res
+                }
+              })
+              // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
+            }}
+          >
+            <p className="yes"
+
+            >Yes</p>
+          </div>
         </div>
       </div>
-    </Dialog>
+    </Dialog >
   );
 }
 
@@ -54,7 +95,7 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-export default function SubmitPopup() {
+export default function SubmitPopup({ ans_res, quizId, timeLeft, attemptQuiz }) {
   const [open, setOpen] = React.useState(false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
 
@@ -73,8 +114,12 @@ export default function SubmitPopup() {
         <button>Submit</button>
       </div>
       <SimpleDialog
+        ans_res={ans_res}
         selectedValue={selectedValue}
         open={open}
+        quizId={quizId}
+        timeLeft={timeLeft}
+        attemptQuiz={attemptQuiz}
         onClose={handleClose}
       />
     </div>

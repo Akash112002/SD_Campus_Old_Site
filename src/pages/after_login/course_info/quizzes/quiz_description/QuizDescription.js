@@ -1,26 +1,43 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./QuizDescription.css";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
 import banner from "../../../../../assets/quizbanner.png";
 import quizIcon from "../../../../../assets/quizicon.png";
 import quizTimer from "../../../../../assets/quiztimer.png";
 import QuizHeader from "../quiz_header/QuizHeader";
-import { NavLink } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
+import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizDescription = () => {
+
+  //fetching quiz id from url
+  const { quizId } = useParams()
+
+
+  //api-context
+  const { getQuizById, particularQuizDetails } = useContext(CoursesData)
+
+  useEffect(() => {
+    if (quizId) {
+      getQuizById(quizId)
+    }
+  }, [quizId])
+
+
+
   return (
     <>
       <div className="quiz_desctip_wrapper">
         <QuizHeader />
         <Wrapper>
           <div className="quiz_descrip_container">
-            <img src={banner} alt="banner" />
+            <img src={particularQuizDetails?.quiz_banner} alt="banner" />
 
             <div className="quiz_descrip">
-              <h3 className="quiz_box_title"> Test Series Details</h3>
+              <h3 className="quiz_box_title"> {particularQuizDetails?.quiz_title}</h3>
               <p style={{ border: "1px solid gray" }}></p>
               <div className="quiz_descrip_mid">
-                <p>
+                {/* <p>
                   Price: 1999 (5,000)Start Date : 27 Nov 2023
                   <p> Duration : 3 Months</p> <p>Batch Details:</p>
                   <ol>
@@ -123,7 +140,10 @@ const QuizDescription = () => {
                       will be provided
                     </li>
                   </ol>
-                </p>
+                </p> */}
+                <div
+                  dangerouslySetInnerHTML={{ __html: particularQuizDetails?.quiz_desc }}
+                />
               </div>
 
               <p style={{ border: "1px solid gray" }}></p>
@@ -131,15 +151,20 @@ const QuizDescription = () => {
                 <div className="quiz_lower_left">
                   <div className="quiz_lower_left_box">
                     <img src={quizIcon} alt="quiz" />
-                    <p>10 Questions</p>
+                    <p>{particularQuizDetails?.no_ques} Questions</p>
                   </div>
                   <div className="quiz_lower_left_box">
                     {" "}
                     <img src={quizTimer} alt="quiz" />
-                    <p>45 Mins</p>
+                    <p>{particularQuizDetails?.quiz_duration} Mins</p>
+                  </div>
+                  <div className="quiz_lower_left_box">
+                    {" "}
+                    <img src={quizTimer} alt="quiz" />
+                    <p>{particularQuizDetails?.negativeMarks} Negative Marks</p>
                   </div>
                 </div>
-                <NavLink to="/quiz-page">
+                <NavLink to={`/quiz-page/${quizId}`}>
                   <div className="quiz_lower_right">
                     <button>Continue</button>
                   </div>

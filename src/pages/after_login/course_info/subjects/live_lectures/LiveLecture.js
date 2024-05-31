@@ -222,7 +222,7 @@ const LiveLecture = ({ subjectData, from }) => {
                     )}
                 </div>
               </div>
-              <div className="resources_container">
+              {lectureDetails?.LiveOrRecorded == 'Recorded' && <div className="resources_container">
                 <LiveTabs
                   markCommentToPin={markCommentToPin}
                   markCommentToReport={markCommentToReport}
@@ -245,7 +245,7 @@ const LiveLecture = ({ subjectData, from }) => {
                   msg={msg}
                   handleChange2={handleChange}
                 />
-              </div>
+              </div>}
             </div>
             <div
               className="live_right"
@@ -323,7 +323,7 @@ const LiveLecture = ({ subjectData, from }) => {
                       style={{
                         overflowY: "scroll",
                         padding: "20px",
-                        height: "40vh",
+                        height: "45vh",
                         display: "flex",
                         flexDirection: "column",
                       }}
@@ -544,7 +544,30 @@ const LiveLecture = ({ subjectData, from }) => {
               {/* live chat box  */}
             </div>
           </div>
-
+          {lectureDetails?.LiveOrRecorded == 'Live' && <div className="resources_container">
+            <LiveTabs
+              markCommentToPin={markCommentToPin}
+              markCommentToReport={markCommentToReport}
+              setCommentIdForReply={setCommentIdForReply}
+              commentIdForReply={commentIdForReply}
+              setReplyTo={setReplyTo}
+              replyTo={replyTo}
+              replyToCommentsLecture={replyToCommentsLecture}
+              lectureDetails={lectureDetails}
+              isChatVisible={isChatVisible}
+              lectureComments={lectureComments}
+              name={name}
+              showMoreMenu={showMoreMenu}
+              details={details}
+              deleteCommentForLecture={deleteCommentForLecture}
+              Id={Id}
+              setShowMoreMenu={setShowMoreMenu}
+              avatarimg={avatarimg}
+              sendMessage={sendMessage}
+              msg={msg}
+              handleChange2={handleChange}
+            />
+          </div>}
           {/* <div className="upcoming_lectures">
               <h2>Upcoming Lectures</h2>
               <LectureVideos

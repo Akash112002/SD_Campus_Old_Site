@@ -333,18 +333,14 @@ function VideoPlayer({ link, type, title }) {
       </AppBar> */}
       {/* <Toolbar /> */}
       <Container
-        maxWidth={type == "Recorded" ? "" : "md"}
+        maxWidth={type == "Recorded" ? "" : ""}
         // disableGutters={type == "Recorded" && widthOfscreen < 428}
         // disableGutters={widthOfscreen < 428}
         disableGutters={true}
-        onClick={() => {
-          console.log('Clicked')
-        }}
+
       >
         <div
-          onClick={() => {
-            console.log('Clicked')
-          }}
+
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
@@ -355,7 +351,9 @@ function VideoPlayer({ link, type, title }) {
                 ? widthOfscreen < 426
                   ? "400px"
                   : "620px"
-                : "600px",
+                : widthOfscreen < 787 ? '450px' : "600px",
+            borderRadius: '20px',
+            overflow: 'hidden'
           }}
         >
           <ReactPlayer

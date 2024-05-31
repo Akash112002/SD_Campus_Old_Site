@@ -76,7 +76,7 @@ const Quizzes = ({ batchId }) => {
                     </div>
                   </div>
                   <NavLink
-                    to={`/quiz-page/${item?.id}`}
+                    to={`/quiz-description/${item?.id}`}
                   // to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US"
                   >
                     <div className="quiz_right">

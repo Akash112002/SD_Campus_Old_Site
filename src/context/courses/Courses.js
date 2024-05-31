@@ -296,6 +296,7 @@ export const CoursesDataContext = ({ children }) => {
   const getQuizById = async (quizId) => {
     // setLoading(true);
 
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -306,7 +307,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webConatins/getQuizById/${quizId}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizById/${quizId}`,
         config
       )
       .then((res) => {
@@ -319,6 +320,97 @@ export const CoursesDataContext = ({ children }) => {
         }
       })
       .catch((e) => console.log(e));
+  };
+  //quiz-questions
+  const [particularQuizQuestions, setParticularQuizQuestions] = useState();
+  //quiz-question
+  const getQuestionsByQuizId = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/getQuestionsByQuizId/${quizId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setParticularQuizQuestions(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //quiz-result
+  const [quizResult, setQuizResult] = useState();
+  //quiz-question
+  const getQuizResult = async (details) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizResult?quizId=${details?.quizId}&attemptId=${details?.attemptId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setQuizResult(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  //quiz-submission
+  const attemptQuiz = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/attemptQuiz/${details?.quizId}`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Quiz Submitted..");
+
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
   };
 
   //notification
@@ -2621,6 +2713,11 @@ export const CoursesDataContext = ({ children }) => {
     replyToCommentsLecture: replyToCommentsLecture,
     markCommentToReport: markCommentToReport,
     markCommentToPin: markCommentToPin,
+    getQuestionsByQuizId: getQuestionsByQuizId,
+    particularQuizQuestions: particularQuizQuestions,
+    attemptQuiz: attemptQuiz,
+    getQuizResult: getQuizResult,
+    quizResult: quizResult,
   };
 
   return (
