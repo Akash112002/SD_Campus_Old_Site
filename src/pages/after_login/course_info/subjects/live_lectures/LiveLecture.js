@@ -187,7 +187,8 @@ const LiveLecture = ({ subjectData, from }) => {
       <div
         className="livelecture_wrapper"
         style={{
-          maxWidth: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+          // maxWidth: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+          maxWidth: "100%",
         }}
       >
         {/* <Wrapper> */}
@@ -196,7 +197,8 @@ const LiveLecture = ({ subjectData, from }) => {
             <div
               className="live_left"
               style={{
-                width: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+                // width: lectureDetails?.LiveOrRecorded == "Recorded" && "100%",
+                width: "100%",
               }}
             >
               <div className="left_upper">
@@ -561,7 +563,7 @@ const LiveLecture = ({ subjectData, from }) => {
         </div>
         {/* </Wrapper >  */}
       </div>
-      {from !== "after-login" && <Footer />}
+      {/* {from !== "after-login" && <Footer />} */}
     </>
   );
 };

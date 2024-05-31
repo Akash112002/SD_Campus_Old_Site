@@ -2,7 +2,7 @@
   max-width: 1300px;
   width: 100%;
   margin: 0 auto;
-  padding: 1rem 0rem;
+  padding: 1rem 1rem;
 }
 
 .resources_container {
@@ -50,17 +50,17 @@
   flex-direction: column;
 }
 
-.left_upper > img {
+.left_upper>img {
   width: 98%;
 }
 
-.left_upper > p {
+.left_upper>p {
   font-weight: 500;
   color: var(--textGray);
   margin-top: 1rem;
 }
 
-.left_upper > h1 {
+.left_upper>h1 {
   font-size: 1.5rem;
   font-weight: 600;
   margin-bottom: 10px;
@@ -182,7 +182,7 @@
   -o-border-radius: 50px;
 }
 
-.chat_input_box > input {
+.chat_input_box>input {
   width: 90%;
   height: 100%;
   padding: 8px;
@@ -242,7 +242,7 @@
     width: 100%;
   }
 
-  .live_video_player_container > div {
+  .live_video_player_container>div {
     padding: 0px !important;
   }
 
@@ -256,7 +256,7 @@
     flex-direction: column;
   }
 
-  .left_upper > h1 {
+  .left_upper>h1 {
     font-size: 1.2rem;
   }
 
@@ -264,7 +264,7 @@
     height: 100%;
   }
 
-  .live_video_player_container > div {
+  .live_video_player_container>div {
     height: 55vh !important;
   }
 
@@ -311,7 +311,7 @@
   min-width: 100px;
 }
 
-.comment-options > ul > li {
+.comment-options>ul>li {
   border-bottom: 2px solid lightgray;
   padding: 5px 5px;
   cursor: pointer;
@@ -322,7 +322,7 @@
   gap: 5px;
 }
 
-.comment-options > ul > li:hover {
+.comment-options>ul>li:hover {
   background-color: #dfdfdf;
 }
 

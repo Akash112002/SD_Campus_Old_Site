@@ -75,7 +75,10 @@ const Quizzes = ({ batchId }) => {
                       <p><strong>Negative Marking :</strong> {item?.is_negative == true ? item?.negativeMarks : "No"}</p>
                     </div>
                   </div>
-                  <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US">
+                  <NavLink
+                    to={`/quiz-page/${item?.id}`}
+                  // to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US"
+                  >
                     <div className="quiz_right">
                       <button
                       // onClick={() => navigate(`/quiz-page/${item?._id}`)}
