@@ -43,7 +43,7 @@ const Stars = () => {
           {" "}
           <h1>
             SD Campus -{" "}
-            <span style={{ color: "rgba(228, 110, 48, 1)" }}>JNV Stars</span>
+            <span style={{ color: "rgba(228, 110, 48, 1)" }}>Top Student</span>
           </h1>
           <p>Meet Our Topper Students</p>
         </div>

@@ -101,8 +101,8 @@ const RegisterDemo = () => {
               required
               onChange={handleChange}
             >
-              <option value="" disabled selected>
-                Class
+              <option value="" disabled selected style={{ cursor: "pointer" }}>
+                Select Your Class
               </option>
               <option value="4" defaultValue="4">
                 4
