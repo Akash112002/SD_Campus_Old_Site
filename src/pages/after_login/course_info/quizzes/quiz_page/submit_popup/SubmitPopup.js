@@ -7,34 +7,35 @@ import { NavLink, useNavigate } from "react-router-dom";
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
 function SimpleDialog(props) {
-  const { onClose, selectedValue, open, ans_res, quizId, timeLeft, attemptQuiz } = props;
+  const {
+    onClose,
+    selectedValue,
+    open,
+    ans_res,
+    quizId,
+    timeLeft,
+    attemptQuiz,
+  } = props;
 
   const handleClose = () => {
     onClose(selectedValue);
   };
 
-
   //selected answers
-  const [selectedCount, setSelectedCount] = React.useState(0)
+  const [selectedCount, setSelectedCount] = React.useState(0);
   React.useEffect(() => {
     if (ans_res) {
       for (let j = 0; j < ans_res?.length; j++) {
-
         for (const [key, val] of Object.entries(ans_res[j])) {
-
-          if (val !== '') {
-            setSelectedCount(selectedCount + 1)
+          if (val !== "") {
+            setSelectedCount(selectedCount + 1);
           }
-
-
         }
       }
-
     }
+  }, [ans_res]);
 
-  }, [ans_res])
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <Dialog onClose={handleClose} open={open}>
@@ -53,7 +54,9 @@ function SimpleDialog(props) {
           </div>
           <div>
             {" "}
-            <p className="number_circle skip">{ans_res?.length - selectedCount}</p>
+            <p className="number_circle skip">
+              {ans_res?.length - selectedCount}
+            </p>
             <p className="skip_text">Skipped</p>
           </div>
         </div>
@@ -70,22 +73,22 @@ function SimpleDialog(props) {
             //     total: ans_res
             //   }}
             onClick={() => {
-              navigate('/after-submit', {
+              navigate("/after-submit", {
                 state: {
                   attempted: selectedCount,
-                  total: ans_res
-                }
-              })
+                  total: ans_res,
+                },
+              });
               // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
             }}
           >
-            <p className="yes"
-
-            >Yes</p>
+            <p className="yes" style={{ cursor: "pointer" }}>
+              Yes
+            </p>
           </div>
         </div>
       </div>
-    </Dialog >
+    </Dialog>
   );
 }
 
@@ -95,7 +98,12 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-export default function SubmitPopup({ ans_res, quizId, timeLeft, attemptQuiz }) {
+export default function SubmitPopup({
+  ans_res,
+  quizId,
+  timeLeft,
+  attemptQuiz,
+}) {
   const [open, setOpen] = React.useState(false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
 

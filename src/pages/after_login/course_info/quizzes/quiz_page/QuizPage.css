@@ -24,6 +24,10 @@
   width: 2rem;
 }
 
+.quiz-page-icon {
+  font-size: 1.3rem;
+}
+
 .quiz_option_number {
   display: flex;
   background: #f5e6fe;
@@ -32,7 +36,7 @@
   justify-content: space-between;
 }
 
-.quiz_option_number>p {
+.quiz_option_number > p {
   background: #fff;
   height: 2.8rem;
   width: 2.8rem;
@@ -64,10 +68,13 @@
 }
 
 .quiz_question {
-  /* width: 70%; */
   font-weight: 600;
   color: var(--textGray);
   text-align: center;
+}
+
+.quiz_question > div > p {
+  margin-top: 2rem;
 }
 
 .quiz_options {
