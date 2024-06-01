@@ -10,12 +10,20 @@ import quizLeftActive from "../../../../../assets/leftArrowActive.png";
 import quizRight from "../../../../../assets/quizRight.png";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
 import SubmitPopup from "./submit_popup/SubmitPopup";
-import { useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
+
+
+  const navigate = useNavigate()
+
+  const deadline = "June, 6, 2024";
+
+  //location state(duration)
+  const location = useLocation()
 
   //api-context
   const { getQuestionsByQuizId, particularQuizQuestions, attemptQuiz } =
@@ -41,7 +49,7 @@ const QuizPage = () => {
       );
     }
   }, [particularQuizQuestions]);
-  console.log("answwer", ans_res);
+
 
   //cuurent question
   const [currentQuestion, setCurrentQuestion] = useState(1);
@@ -49,7 +57,7 @@ const QuizPage = () => {
   //current language
   const [currentLanguage, setCurrentLanguage] = useState("e");
 
-  //settinh answer
+  //setting answer
   const settingAnswer = (ans) => {
     let helper = [];
     for (let j = 0; j < ans_res?.length; j++) {
@@ -83,7 +91,7 @@ const QuizPage = () => {
   const [minutes, setMinutes] = useState(0);
   const [seconds, setSeconds] = useState(0);
 
-  const deadline = "December, 31, 2022";
+
 
   const getTime = () => {
     const time = Date.parse(deadline) - Date.now();
@@ -99,6 +107,14 @@ const QuizPage = () => {
 
     return () => clearInterval(interval);
   }, []);
+
+
+
+  //clear option
+  const handleClearOption = () => {
+
+    settingAnswer("")
+  }
   return (
     <>
       <div className="quiz_page_wrapper">
@@ -127,7 +143,7 @@ const QuizPage = () => {
               >
                 <MdOutlineTimer className="quiz-page-icon" />
                 <p>
-                  {-hours}h : {-minutes}m : {-seconds}s
+                  {-days}d : {-hours}h : {-minutes}m : {-seconds}s
                 </p>
               </div>
               <div
@@ -151,7 +167,7 @@ const QuizPage = () => {
             <div className="quiz_page_mid">
               <div className="quiz_option_number">
                 {currentQuestion == 1 ? (
-                  <img src={quizLeft} alt="rightrow" onClick={() => {}} />
+                  <img src={quizLeft} alt="rightrow" onClick={() => { }} />
                 ) : (
                   <img
                     src={quizLeftActive}
@@ -195,9 +211,9 @@ const QuizPage = () => {
                         particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.question_title?.e
+                              ?.question_title?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.question_title?.h
+                              ?.question_title?.h
                           : "",
                     }}
                   />
@@ -220,9 +236,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option1?.e
+                            ?.option1?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option1?.h
+                            ?.option1?.h
                         : ""}
                     </p>
                   </div>
@@ -240,9 +256,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option2?.e
+                            ?.option2?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option2?.h
+                            ?.option2?.h
                         : ""}
                     </p>
                   </div>
@@ -260,9 +276,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option3?.e
+                            ?.option3?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option3?.h
+                            ?.option3?.h
                         : ""}
                     </p>
                   </div>
@@ -280,14 +296,18 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option4?.e
+                            ?.option4?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option4?.h
+                            ?.option4?.h
                         : ""}
                     </p>
                   </div>
                   {/* </>) */}
                   {/* })} */}
+                </div>
+                <div className="quiz_clear_option">
+
+                  <button onClick={() => handleClearOption()}> Clear Option</button>
                 </div>
               </div>
             </div>

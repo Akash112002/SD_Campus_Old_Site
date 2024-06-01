@@ -24,16 +24,22 @@ function SimpleDialog(props) {
   //selected answers
   const [selectedCount, setSelectedCount] = React.useState(0);
   React.useEffect(() => {
+    let count = 0
     if (ans_res) {
+
       for (let j = 0; j < ans_res?.length; j++) {
         for (const [key, val] of Object.entries(ans_res[j])) {
-          if (val !== "") {
-            setSelectedCount(selectedCount + 1);
+          if (val == "") {
+          } else {
+            ++count
           }
         }
       }
+      setSelectedCount(count);
+
     }
   }, [ans_res]);
+
 
   const navigate = useNavigate();
 
@@ -73,13 +79,13 @@ function SimpleDialog(props) {
             //     total: ans_res
             //   }}
             onClick={() => {
-              navigate("/after-submit", {
+              navigate(`/after-submit/${quizId}`, {
                 state: {
                   attempted: selectedCount,
                   total: ans_res,
                 },
               });
-              // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
+              attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
             }}
           >
             <p className="yes" style={{ cursor: "pointer" }}>
@@ -88,7 +94,7 @@ function SimpleDialog(props) {
           </div>
         </div>
       </div>
-    </Dialog>
+    </Dialog >
   );
 }
 

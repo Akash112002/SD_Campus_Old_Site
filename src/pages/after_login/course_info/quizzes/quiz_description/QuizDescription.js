@@ -5,7 +5,7 @@ import banner from "../../../../../assets/quizbanner.png";
 import quizIcon from "../../../../../assets/quizicon.png";
 import quizTimer from "../../../../../assets/quiztimer.png";
 import QuizHeader from "../quiz_header/QuizHeader";
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizDescription = () => {
@@ -13,6 +13,9 @@ const QuizDescription = () => {
   //fetching quiz id from url
   const { quizId } = useParams()
 
+
+  //useNavigate
+  const navigate = useNavigate()
 
   //api-context
   const { getQuizById, particularQuizDetails } = useContext(CoursesData)
@@ -164,11 +167,21 @@ const QuizDescription = () => {
                     <p>{particularQuizDetails?.negativeMarks} Negative Marks</p>
                   </div>
                 </div>
-                <NavLink to={`/quiz-page/${quizId}`}>
+                <div
+                  onClick={() => {
+                    navigate(`/quiz-page/${quizId}`, {
+                      state: {
+                        duration: particularQuizDetails?.quiz_duration
+                      },
+                    });
+                    // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
+                  }}
+
+                >
                   <div className="quiz_lower_right">
                     <button>Continue</button>
                   </div>
-                </NavLink>
+                </div>
               </div>
             </div>
           </div>

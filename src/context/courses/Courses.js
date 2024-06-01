@@ -405,6 +405,7 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
+          getQuizResult({ quizId: res?.data?.data?.quizId, attemptId: '' })
           toast.success("Quiz Submitted..");
 
         }

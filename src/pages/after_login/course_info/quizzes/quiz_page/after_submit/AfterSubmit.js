@@ -1,16 +1,31 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./AfterSubmit.css";
 import QuizHeader from "../../quiz_header/QuizHeader";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import hourglass from "../../../../../../assets/hourglass.png";
-import { useLocation } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 
 const AfterSubmit = () => {
 
+  const { quizId } = useParams()
+
+  //location state data
   const location = useLocation()
-  console.log('Location', location)
+
+  //fetching result
   const { getQuizResult, quizResult } = useContext(CoursesData)
+
+  //call
+  useEffect(() => {
+    if (quizId) {
+      getQuizResult({ quizId: quizId, attemptId: '' })
+    }
+
+  }, [quizId])
+
+  console.log(quizResult)
+
   return (
     <>
       <div className="aftersubmit_wrapper">
