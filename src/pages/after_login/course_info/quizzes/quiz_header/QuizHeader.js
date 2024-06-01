@@ -10,7 +10,7 @@ const QuizHeader = () => {
       <div className="quiz_header">
         <Wrapper>
           <NavLink to="/course-detail-page">
-            <FaArrowLeftLong className="arrow_icon" />
+            <FaArrowLeftLong className="arrow_icon_quiz" />
           </NavLink>
           <h2>SSC Foundation Mastery Live Course</h2>
         </Wrapper>
