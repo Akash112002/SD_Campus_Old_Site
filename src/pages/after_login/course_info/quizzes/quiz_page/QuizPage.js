@@ -12,10 +12,12 @@ import Wrapper from "../../../../../components/Wrapper/Wrapper";
 import SubmitPopup from "./submit_popup/SubmitPopup";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../context/courses/Courses";
+import { duration } from "moment";
 
 const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
+
 
 
   const navigate = useNavigate()
@@ -24,6 +26,8 @@ const QuizPage = () => {
 
   //location state(duration)
   const location = useLocation()
+
+  console.log('Log', location)
 
   //api-context
   const { getQuestionsByQuizId, particularQuizQuestions, attemptQuiz } =
@@ -85,29 +89,43 @@ const QuizPage = () => {
     }
   }, [currentQuestion, ans_res]);
 
-  //timer
-  const [days, setDays] = useState(0);
-  const [hours, setHours] = useState(0);
-  const [minutes, setMinutes] = useState(0);
-  const [seconds, setSeconds] = useState(0);
 
-
-
-  const getTime = () => {
-    const time = Date.parse(deadline) - Date.now();
-
-    setDays(Math.floor(time / (1000 * 60 * 60 * 24)));
-    setHours(Math.floor((time / (1000 * 60 * 60)) % 24));
-    setMinutes(Math.floor((time / 1000 / 60) % 60));
-    setSeconds(Math.floor((time / 1000) % 60));
+  const convertMinutesToTime = (totalMinutes) => {
+    const hours = Math.floor(totalMinutes / 60);
+    const minutes = totalMinutes % 60;
+    return { hours, minutes, seconds: 0 };
   };
 
-  useEffect(() => {
-    const interval = setInterval(() => getTime(deadline), 1000);
+  const [time, setTime] = useState(() => convertMinutesToTime(location?.state?.duration));
 
-    return () => clearInterval(interval);
+  useEffect(() => {
+    const countdown = setInterval(() => {
+      setTime(prevTime => {
+        const totalSeconds =
+          prevTime.hours * 3600 + prevTime.minutes * 60 + prevTime.seconds;
+        if (totalSeconds <= 0) {
+          clearInterval(countdown);
+          return { hours: 0, minutes: 0, seconds: 0 };
+        }
+        const nextTotalSeconds = totalSeconds - 1;
+        return {
+          hours: Math.floor(nextTotalSeconds / 3600),
+          minutes: Math.floor((nextTotalSeconds % 3600) / 60),
+          seconds: nextTotalSeconds % 60,
+        };
+      });
+    }, 1000);
+
+    return () => clearInterval(countdown);
   }, []);
 
+
+  //automatically-submit
+  useEffect(() => {
+    if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
+      attemptQuiz({ quizId: quizId, timeLeft: 10, ans_res: ans_res })
+    }
+  }, [time])
 
 
   //clear option
@@ -115,6 +133,28 @@ const QuizPage = () => {
 
     settingAnswer("")
   }
+
+
+
+  //preventing full screen off
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        // onEscape();
+        event.preventDefault();
+        console.log('I ll Not do anything')
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Cleanup event listener on component unmount
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+
   return (
     <>
       <div className="quiz_page_wrapper">
@@ -143,7 +183,10 @@ const QuizPage = () => {
               >
                 <MdOutlineTimer className="quiz-page-icon" />
                 <p>
-                  {-days}d : {-hours}h : {-minutes}m : {-seconds}s
+                  {`${time.hours.toString().padStart(2, '0')}:${time.minutes
+                    .toString()
+                    .padStart(2, '0')}:${time.seconds.toString().padStart(2, '0')}`}
+
                 </p>
               </div>
               <div

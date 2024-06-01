@@ -14,6 +14,61 @@ const QuizDescription = () => {
   const { quizId } = useParams()
 
 
+  //full-screen
+  function openFullscreen() {
+    var elem = document.getElementById("root");
+    var doc = window.document;
+    var elem = doc.documentElement;
+
+    if (elem.requestFullscreen) {
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) { /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) { /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+
+
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) { /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) { /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+
+  useEffect(() => {
+    var elem = document.getElementById("root");
+    if (!document.fullscreenElement) { openFullscreen() }
+    else {
+      // console.log('Ide')
+      closeFullscreen()
+    }
+
+  }, [])
+
+  //preventing full screen off
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape' || event.key === 'Esc') {
+        // onEscape();
+        event.preventDefault();
+
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    // Cleanup event listener on component unmount
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
+
   //useNavigate
   const navigate = useNavigate()
 
