@@ -25,9 +25,7 @@ const Campaign = () => {
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="./site.webmanifest" />
-        <Title>
-          India's No 1 JNV, Sainik, RMS & RIMC Coaching
-        </Title>
+        <Title>India's No 1 JNV, Sainik, RMS & RIMC Coaching</Title>
         <Meta
           name="description"
           content="Are you looking for the best Sainik, JNV, RMS and RIMC Coaching for your child studying in Class 6 & Class 9? We at SD Campus offer India's 1st child mentorship program for students. Explore our new courses or fill the form, our support team will  contact you in 24 hrs. "
@@ -79,11 +77,9 @@ const Campaign = () => {
           <div>
             <HeroSection />
 
-
             <section className="course_cta">
               <div>
-
-                <CampaignCTA from='campaign' />
+                <CampaignCTA from="campaign" />
               </div>
             </section>
             <div>
@@ -98,13 +94,9 @@ const Campaign = () => {
               <AboutJNV />
             </div>
 
-            <div>
-              <ExamPattern_Year />
-            </div>
+            <div>{/* <ExamPattern_Year /> */}</div>
 
-            <div>
-              <ExamPattern_Class />
-            </div>
+            <div>{/* <ExamPattern_Class /> */}</div>
 
             <div>
               <Facilities />

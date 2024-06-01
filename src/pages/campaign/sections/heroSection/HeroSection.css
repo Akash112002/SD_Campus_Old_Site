@@ -7,30 +7,32 @@
 
 .border_text {
   display: inline-flex;
-  width: 80%;
+  width: 75%;
   border-bottom: 2px solid orange;
   text-align: "center";
+  font-size: 1.2rem !important;
 }
 
 .hero_section_left {
   display: flex;
   flex-direction: column;
   gap: 1.3rem;
-  width: 30%;
+  width: 40%;
 }
 
-.hero_section_left>h1 {
-  font-size: 4rem;
+.hero_section_left > h1 {
+  font-size: 3rem;
   color: rgba(10, 75, 122, 1);
+  font-weight: bold !important;
 }
 
-.hero_section_left>p {
+.hero_section_left > p {
   font-size: 1.4rem;
   color: var(--textGray);
   color: rgba(10, 75, 122, 1);
 }
 
-.hero_section_right>img {
+.hero_section_right > img {
   width: 38rem;
 }
 
@@ -38,7 +40,7 @@
   width: 50%;
 }
 
-.hero_section_left>button {
+.hero_section_left > button {
   background: rgba(133, 48, 125, 0.08);
   color: rgba(133, 48, 125, 1);
   outline: none;
@@ -53,14 +55,15 @@
   font-size: 1rem;
   cursor: pointer;
   margin-top: 1rem;
+  width: 40%;
 }
 
 @media (max-width: 1024px) {
-  .hero_section_right>img {
+  .hero_section_right > img {
     width: 30rem;
   }
 
-  .hero_section_left>p {
+  .hero_section_left > p {
     font-size: 1.1rem;
   }
 
@@ -80,7 +83,7 @@
     width: 100%;
   }
 
-  .hero_section_left>.border_text {
+  .hero_section_left > .border_text {
     width: 35%;
     align-items: center;
     margin: 0 auto;
@@ -91,20 +94,20 @@
     width: 100%;
   }
 
-  .hero_section_right>img {
+  .hero_section_right > img {
     width: 100%;
   }
 }
 
 @media (max-width: 500px) {
-  .hero_section_left>.border_text {
+  .hero_section_left > .border_text {
     width: 48%;
     align-items: center;
     margin: 0 auto;
     font-size: 0.9rem;
   }
 
-  .hero_section_left>button {
+  .hero_section_left > button {
     margin-top: 0rem;
   }
 
@@ -112,27 +115,27 @@
     margin-top: 2rem;
   }
 
-  .hero_section_left>h1 {
+  .hero_section_left > h1 {
     font-size: 3rem;
     color: rgba(10, 75, 122, 1);
   }
 }
 
 @media (max-width: 350px) {
-  .hero_section_left>h1 {
+  .hero_section_left > h1 {
     font-size: 2.5rem;
     color: rgba(10, 75, 122, 1);
   }
 
-  .hero_section_left>p {
+  .hero_section_left > p {
     font-size: 1rem;
   }
 
-  .hero_section_left>.border_text {
+  .hero_section_left > .border_text {
     width: 65%;
   }
 
-  .hero_section_left>button {
+  .hero_section_left > button {
     font-size: 0.8rem;
   }
 }

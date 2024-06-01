@@ -10,7 +10,9 @@
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;
   -o-border-radius: 20px;
-  padding: 3rem;
+  padding: 1rem;
+  width: 90%;
+  margin: 0 auto;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
 }
 
@@ -21,17 +23,17 @@
   gap: 1rem;
 }
 
-.register_demo_left>iframe {
+.register_demo_left > iframe {
   border-radius: 20px;
   height: 260px;
-  width: '100%';
+  width: "100%";
   -webkit-border-radius: 20px;
   -moz-border-radius: 20px;
   -ms-border-radius: 20px;
   -o-border-radius: 20px;
 }
 
-.register_demo_left>button {
+.register_demo_left > button {
   border: none;
   outline: none;
   padding: 0.7rem;
@@ -62,7 +64,7 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container>input {
+.register_right_input_container > input {
   outline: none;
   border: 1px solid #dfdfdf;
   padding: 10px;
@@ -84,7 +86,7 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container>div>input {
+.register_right_input_container > div > input {
   outline: none;
   border: 1px solid #dfdfdf;
   padding: 10px;
@@ -95,13 +97,13 @@
   -o-border-radius: 10px;
 }
 
-.register_right_input_container>h3 {
+.register_right_input_container > h3 {
   text-align: center;
   color: rgba(10, 75, 122, 1);
   font-size: 1.1rem;
 }
 
-.register_right_input_container>button {
+.register_right_input_container > button {
   border: none;
   outline: none;
   padding: 0.7rem;
@@ -122,11 +124,11 @@
     flex-direction: column;
   }
 
-  .register_right_input_container>div {
+  .register_right_input_container > div {
     display: flex;
   }
 
-  .register_right_input_container>div>input {
+  .register_right_input_container > div > input {
     width: 50%;
   }
 }
@@ -146,7 +148,7 @@
     padding: 1rem;
   }
 
-  .register_right_input_container>h3 {
+  .register_right_input_container > h3 {
     font-size: 0.9rem;
   }
 }

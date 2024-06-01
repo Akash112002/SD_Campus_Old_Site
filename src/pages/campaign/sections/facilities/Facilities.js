@@ -2,16 +2,7 @@ import React from "react";
 import "./Facilities.css";
 
 const Facilities = () => {
-  const facilities = [
-    "Free Boarding and Lodging",
-    "Free School Uniforms",
-    "Free Textbooks , Stationery, Notebooks & School Bags",
-    "Washing and Ironing of Clothes",
-    "Sanitary Napkins for Girls",
-    "Free Medical Expenditure",
-    "Free CBSE Exam Fees",
-    "Free Travel Expenditure for Students by III AC Train / AC Bus",
-  ];
+  const facilities = ["Sainik", "JNV", "RMS", "RIMC"];
 
   const colors = [
     "rgba(10, 75, 122, 1)",
