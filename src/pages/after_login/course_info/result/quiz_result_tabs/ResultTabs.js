@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import Summary from "./summary/Summary";
 import Difficulty from "./difficulty/Difficulty";
-import Leaderboards from "./leaderboard/Leaderboards";
+import Leaderboard from "./leaderboard/Leaderboard";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -72,7 +72,7 @@ export default function ResultTabs({ quizResult }) {
         >
           <Tab label="Summary" {...a11yProps(0)} />
           <Tab label="Difficulty" {...a11yProps(1)} />
-          <Tab label="Leaderboards" {...a11yProps(2)} />
+          <Tab label="Leaderboard" {...a11yProps(2)} />
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
@@ -82,7 +82,7 @@ export default function ResultTabs({ quizResult }) {
         <Difficulty quizResult={quizResult} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <Leaderboards />
+        <Leaderboard />
       </CustomTabPanel>
     </Box>
   );

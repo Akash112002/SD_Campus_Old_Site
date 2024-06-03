@@ -6,7 +6,7 @@
 .quiz_header > .contentWrapper {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 3rem;
 }
 
 .arrow_icon_quiz {
