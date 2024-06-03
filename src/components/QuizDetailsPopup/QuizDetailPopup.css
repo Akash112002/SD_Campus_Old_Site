@@ -78,13 +78,13 @@
 .popup-lower_options {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  gap: 6px;
+  justify-content: center;
+  gap: 12px;
   padding: 10px;
 }
 
 .popup-lower_options > p {
-  padding: 10px;
+  padding: 10px 12px;
   font-size: 0.8rem;
   background: var(--secondaryColor);
   color: white;
