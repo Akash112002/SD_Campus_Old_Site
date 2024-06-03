@@ -18,6 +18,19 @@ const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
 
+  //refersh confirmation
+  useEffect(() => {
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      // Custom logic to handle the refresh
+      // Display a confirmation message or perform necessary actions
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
 
 
   const navigate = useNavigate()
@@ -123,7 +136,7 @@ const QuizPage = () => {
   //automatically-submit
   useEffect(() => {
     if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
-      attemptQuiz({ quizId: quizId, timeLeft: 10, ans_res: ans_res })
+      attemptQuiz({ quizId: quizId, timeLeft: 0, ans_res: ans_res })
     }
   }, [time])
 
@@ -378,7 +391,7 @@ const QuizPage = () => {
                   ans_res={ans_res}
                   attemptQuiz={attemptQuiz}
                   quizId={quizId}
-                  timeLeft={10}
+                  timeLeft={time?.minutes}
                 />
               </div>
               <div

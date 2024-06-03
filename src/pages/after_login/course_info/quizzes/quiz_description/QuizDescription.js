@@ -13,6 +13,19 @@ const QuizDescription = () => {
   //fetching quiz id from url
   const { quizId } = useParams()
 
+  //refersh confirmation
+  useEffect(() => {
+    const handleBeforeUnload = (event) => {
+      event.preventDefault();
+      // Custom logic to handle the refresh
+      // Display a confirmation message or perform necessary actions
+    };
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+    };
+  }, []);
+
 
   //full-screen
   function openFullscreen() {
