@@ -36,7 +36,7 @@
   justify-content: space-between;
 }
 
-.quiz_option_number>p {
+.quiz_option_number > p {
   background: #fff;
   height: 2.8rem;
   width: 2.8rem;
@@ -73,26 +73,7 @@
   text-align: center;
 }
 
-.quiz_clear_option {
-  display: flex;
-  width: 100%;
-
-  justify-content: flex-end;
-  padding-right: 20px;
-}
-
-.quiz_clear_option>button {
-  background-color: #ae3cf5;
-  color: #fff;
-  cursor: pointer;
-  font-size: 1rem;
-  border-radius: 5px;
-  padding: 5px 8px;
-  border: none;
-
-}
-
-.quiz_question>div>p {
+.quiz_question > div > p {
   margin-top: 2rem;
 }
 

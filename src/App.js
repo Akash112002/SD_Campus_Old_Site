@@ -87,6 +87,7 @@ import Campaign from "./pages/campaign/Campaign";
 import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
 import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
 import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
+import QuizResult from "./pages/after_login/course_info/result/QuizResult";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -181,7 +182,10 @@ const App = () => {
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
 
-          <Route path="/quiz-description/:quizId" element={<QuizDescription />} />
+          <Route
+            path="/quiz-description/:quizId"
+            element={<QuizDescription />}
+          />
           <Route path="/quiz-page/:quizId" element={<QuizPage />} />
           <Route path="/after-submit/:quizId" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />
@@ -276,6 +280,8 @@ const App = () => {
             element={<TwoWay />}
           />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
+
+          <Route path="/quizresult" element={<QuizResult />} />
         </Routes>
 
         <Whatsapp />
