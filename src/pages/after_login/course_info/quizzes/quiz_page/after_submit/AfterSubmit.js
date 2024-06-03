@@ -33,31 +33,38 @@ const AfterSubmit = () => {
         <QuizHeader />
 
         <Wrapper>
-          <QuizResult quizResult={quizResult} />
-          {/* <div className="aftersubmit_container">
-            <div className="submit_box_mid">
-              <div>
-                <p className="number_circle total">{location?.state?.total?.length}</p>
-                <p className="total_text">Total</p>
-              </div>
-              <div>
-                {" "}
-                <p className="number_circle attempt">{location?.state?.attempted}</p>
-                <p className="attempt_text">Attempted</p>
-              </div>
-              <div>
-                {" "}
-                <p className="number_circle skip">{location?.state?.total?.length - location?.state?.attempted}</p>
-                <p className="skip_text">Skipped</p>
-              </div>
-            </div>
+          {quizResult?.is_published ? <QuizResult quizResult={quizResult} /> :
+            <div className="aftersubmit_container">
 
-            <div className="aftersubmit_lower">
-              <img src={hourglass} alt="" />
-              <p>Waiting for the result....</p>
-              <p>Your result yet to publish.</p>
+
+
+
+
+              <div className="submit_box_mid">
+                <div>
+                  <p className="number_circle total">{quizResult?.summary?.noOfQues}</p>
+                  <p className="total_text">Total</p>
+                </div>
+                <div>
+                  {" "}
+                  <p className="number_circle attempt">{quizResult?.summary?.Attempted}</p>
+                  <p className="attempt_text">Attempted</p>
+                </div>
+                <div>
+                  {" "}
+                  <p className="number_circle skip">{quizResult?.summary?.noOfQues - quizResult?.summary?.Attempted}</p>
+                  <p className="skip_text">Skipped</p>
+                </div>
+              </div>
+
+              <div className="aftersubmit_lower">
+                <img src={hourglass} alt="" />
+                <p>Waiting for the result....</p>
+                <p>Your result yet to publish.</p>
+              </div>
             </div>
-          </div> */}
+          }
+
         </Wrapper>
       </div>
     </>

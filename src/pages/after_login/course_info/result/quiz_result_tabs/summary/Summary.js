@@ -14,6 +14,7 @@ import { CircularProgressbar } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
 import { green } from "@mui/material/colors";
 import { GiConsoleController } from "react-icons/gi";
+import QuizQuestion from "../components/QuizQuestion";
 
 // const data = [{ value: 5 }, { value: 10 }, { value: 15 }];
 
@@ -92,7 +93,7 @@ const Summary = ({ quizResult }) => {
                   {" "}
                   <CircularProgressbar
                     value={quizResult?.toperScore?.percentage * 100}
-                    text='100 %'
+                    text={`${quizResult?.toperScore?.percentage * 100} %`}
                   />
                   <h3>Topper's Score</h3>
                 </div>
@@ -141,7 +142,8 @@ const Summary = ({ quizResult }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
           <div className="summary_ques">
             {" "}
-            <div className="summary_ques_box">
+            <QuizQuestion quizResult={quizResult} currentLanguage={currentLanguage} currentQuestion={currentQuestion} />
+            {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 <div
                   dangerouslySetInnerHTML={{
@@ -205,7 +207,7 @@ const Summary = ({ quizResult }) => {
                   </span>
                 </div>
               </div>
-            </div>
+            </div> */}
             {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.question_title?.e : quizResult?.response[currentQuestion - 1]?.question_title?.h}

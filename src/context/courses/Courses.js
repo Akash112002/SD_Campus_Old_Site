@@ -351,6 +351,35 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+  const [quizLeaderboard, setQuizLeaderboard] = useState();
+  const getleaderBoard = async (quizId) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getleaderBoard/${quizId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setQuizLeaderboard(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   //quiz-result
   const [quizResult, setQuizResult] = useState();
   //quiz-question
@@ -2719,6 +2748,8 @@ export const CoursesDataContext = ({ children }) => {
     attemptQuiz: attemptQuiz,
     getQuizResult: getQuizResult,
     quizResult: quizResult,
+    getleaderBoard: getleaderBoard,
+    quizLeaderboard: quizLeaderboard,
   };
 
   return (

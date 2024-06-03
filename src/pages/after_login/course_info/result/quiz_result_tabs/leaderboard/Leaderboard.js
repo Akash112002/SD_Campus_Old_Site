@@ -1,8 +1,28 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./Leaderboard.css";
 import leaderboardImg from "../../../../../../assets/leaderboard.png";
+import { CoursesData } from "../../../../../../context/courses/Courses";
+import { useParams } from "react-router-dom";
 
-const Leaderboard = () => {
+const Leaderboard = ({ quizResult }) => {
+
+
+  //fetching  quizId
+  const { quizId } = useParams()
+
+  //api
+  const { getleaderBoard, quizLeaderboard } = useContext(CoursesData)
+
+
+  //api-call
+  useEffect(() => {
+    if (quizId) {
+      getleaderBoard(quizId)
+    }
+  }, [quizId])
+
+  console.log("Quiz Leaderboard", quizLeaderboard)
+
   const result = [
     {
       rank: "1st",
@@ -50,6 +70,11 @@ const Leaderboard = () => {
       score: 35,
     },
   ];
+
+
+
+
+
   return (
     <>
       <div className="leader_board_wrapper">
@@ -67,11 +92,11 @@ const Leaderboard = () => {
                   <th>Name</th>
                   <th>Score</th>
                 </tr>
-                {result.map((item, index) => (
+                {quizLeaderboard?.leaderBoard?.map((item, index) => (
                   <tr key={index} className="result_data">
-                    <td>{item.rank}</td>
-                    <td>{item.name}</td>
-                    <td>{item.score}</td>
+                    <td>{index + 1}</td>
+                    <td>{item.studentName}</td>
+                    <td>{item.myScore}/{parseInt(item?.totalMarks).toFixed(0)}</td>
                   </tr>
                 ))}
                 <p style={{ border: "1px solid #efefef" }}></p>

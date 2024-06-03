@@ -82,7 +82,7 @@ export default function ResultTabs({ quizResult }) {
         <Difficulty quizResult={quizResult} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <Leaderboard />
+        <Leaderboard quizResult={quizResult} />
       </CustomTabPanel>
     </Box>
   );

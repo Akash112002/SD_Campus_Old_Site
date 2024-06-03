@@ -3,12 +3,10 @@ import "./Difficulty.css";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import { styled } from "@mui/material/styles";
-import pencil from "../../../../../../assets/pencil.png";
-import notepad from "../../../../../../assets/notepad.png";
-import correct from "../../../../../../assets/correct.png";
-import { FaAngleDown } from "react-icons/fa6";
+
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
+import QuizQuestion from "../components/QuizQuestion";
 
 const Difficulty = ({ quizResult }) => {
   // const data = [{ value: 5 }, { value: 10 }, { value: 15 }];
@@ -97,7 +95,8 @@ const Difficulty = ({ quizResult }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
           <div className="summary_ques">
             {" "}
-            <div className="summary_ques_box">
+            <QuizQuestion quizResult={quizResult} currentLanguage={currentLanguage} currentQuestion={currentQuestion} />
+            {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 <div
                   dangerouslySetInnerHTML={{
@@ -161,7 +160,7 @@ const Difficulty = ({ quizResult }) => {
                   </span>
                 </div>
               </div>
-            </div>
+            </div> */}
             {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 1. Lorem Ipsum is simply dummy text of the printing and
