@@ -13,21 +13,26 @@ import SubmitPopup from "./submit_popup/SubmitPopup";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../context/courses/Courses";
 import { duration } from "moment";
+import QuizDetailPopup from "../../../../../components/QuizDetailsPopup/QuizDetailPopup";
 
 const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
 
-
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const deadline = "June, 6, 2024";
 
   //location state(duration)
-  const location = useLocation()
+  const location = useLocation();
 
-  console.log('Log', location)
+  console.log("Log", location);
+
+  const [open, Isopen] = useState(false);
+
+  const showpopup = () => {
+    Isopen(!open);
+  };
 
   //api-context
   const { getQuestionsByQuizId, particularQuizQuestions, attemptQuiz } =
@@ -53,7 +58,6 @@ const QuizPage = () => {
       );
     }
   }, [particularQuizQuestions]);
-
 
   //cuurent question
   const [currentQuestion, setCurrentQuestion] = useState(1);
@@ -89,18 +93,19 @@ const QuizPage = () => {
     }
   }, [currentQuestion, ans_res]);
 
-
   const convertMinutesToTime = (totalMinutes) => {
     const hours = Math.floor(totalMinutes / 60);
     const minutes = totalMinutes % 60;
     return { hours, minutes, seconds: 0 };
   };
 
-  const [time, setTime] = useState(() => convertMinutesToTime(location?.state?.duration));
+  const [time, setTime] = useState(() =>
+    convertMinutesToTime(location?.state?.duration)
+  );
 
   useEffect(() => {
     const countdown = setInterval(() => {
-      setTime(prevTime => {
+      setTime((prevTime) => {
         const totalSeconds =
           prevTime.hours * 3600 + prevTime.minutes * 60 + prevTime.seconds;
         if (totalSeconds <= 0) {
@@ -119,41 +124,35 @@ const QuizPage = () => {
     return () => clearInterval(countdown);
   }, []);
 
-
   //automatically-submit
   useEffect(() => {
     if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
-      attemptQuiz({ quizId: quizId, timeLeft: 10, ans_res: ans_res })
+      attemptQuiz({ quizId: quizId, timeLeft: 10, ans_res: ans_res });
     }
-  }, [time])
-
+  }, [time]);
 
   //clear option
   const handleClearOption = () => {
-
-    settingAnswer("")
-  }
-
-
+    settingAnswer("");
+  };
 
   //preventing full screen off
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
+      if (event.key === "Escape") {
         // onEscape();
         event.preventDefault();
-        console.log('I ll Not do anything')
+        console.log("I ll Not do anything");
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     // Cleanup event listener on component unmount
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
-
 
   return (
     <>
@@ -167,7 +166,12 @@ const QuizPage = () => {
                 style={{ display: "flex", alignItems: "center", gap: "10px" }}
               >
                 {" "}
-                <TfiMenuAlt className="quiz-page-icon" />{" "}
+                <TfiMenuAlt
+                  className="quiz-page-icon"
+                  onClick={showpopup}
+                  style={{ cursor: "pointer" }}
+                />{" "}
+                {open && <QuizDetailPopup showpopup={showpopup} />}
                 <p>{particularQuizQuestions?.length} Questions :</p>
               </div>
 
@@ -183,10 +187,11 @@ const QuizPage = () => {
               >
                 <MdOutlineTimer className="quiz-page-icon" />
                 <p>
-                  {`${time.hours.toString().padStart(2, '0')}:${time.minutes
+                  {`${time.hours.toString().padStart(2, "0")}:${time.minutes
                     .toString()
-                    .padStart(2, '0')}:${time.seconds.toString().padStart(2, '0')}`}
-
+                    .padStart(2, "0")}:${time.seconds
+                    .toString()
+                    .padStart(2, "0")}`}
                 </p>
               </div>
               <div
@@ -210,7 +215,7 @@ const QuizPage = () => {
             <div className="quiz_page_mid">
               <div className="quiz_option_number">
                 {currentQuestion == 1 ? (
-                  <img src={quizLeft} alt="rightrow" onClick={() => { }} />
+                  <img src={quizLeft} alt="rightrow" onClick={() => {}} />
                 ) : (
                   <img
                     src={quizLeftActive}
@@ -254,9 +259,9 @@ const QuizPage = () => {
                         particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                              ?.question_title?.e
+                                ?.question_title?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                              ?.question_title?.h
+                                ?.question_title?.h
                           : "",
                     }}
                   />
@@ -279,9 +284,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option1?.e
+                              ?.option1?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                            ?.option1?.h
+                              ?.option1?.h
                         : ""}
                     </p>
                   </div>
@@ -299,9 +304,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option2?.e
+                              ?.option2?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                            ?.option2?.h
+                              ?.option2?.h
                         : ""}
                     </p>
                   </div>
@@ -319,9 +324,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option3?.e
+                              ?.option3?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                            ?.option3?.h
+                              ?.option3?.h
                         : ""}
                     </p>
                   </div>
@@ -339,9 +344,9 @@ const QuizPage = () => {
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option4?.e
+                              ?.option4?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                            ?.option4?.h
+                              ?.option4?.h
                         : ""}
                     </p>
                   </div>
@@ -349,8 +354,10 @@ const QuizPage = () => {
                   {/* })} */}
                 </div>
                 <div className="quiz_clear_option">
-
-                  <button onClick={() => handleClearOption()}> Clear Option</button>
+                  <button onClick={() => handleClearOption()}>
+                    {" "}
+                    Clear Option
+                  </button>
                 </div>
               </div>
             </div>

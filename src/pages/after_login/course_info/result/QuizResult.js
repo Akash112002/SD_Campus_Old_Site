@@ -8,7 +8,7 @@ const QuizResult = ({ quizResult }) => {
   return (
     <>
       <div className="quiz_result_wrapper">
-        {/* <QuizHeader /> */}
+        <QuizHeader />
 
         <Wrapper>
           <div className="quiz_result_container">
