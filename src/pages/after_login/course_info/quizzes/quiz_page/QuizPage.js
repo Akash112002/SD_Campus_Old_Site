@@ -41,7 +41,7 @@ const QuizPage = () => {
   //location state(duration)
   const location = useLocation();
 
-  console.log("Log", location);
+
 
   const [open, Isopen] = useState(false);
 
@@ -80,6 +80,19 @@ const QuizPage = () => {
   //current language
   const [currentLanguage, setCurrentLanguage] = useState("e");
 
+
+  //sorting array
+  const sortByNumericKey = (array) => {
+    return array.sort((a, b) => {
+      // Extract keys from the objects (assuming each object has only one key)
+      const keyA = Object.keys(a)[0];
+      const keyB = Object.keys(b)[0];
+
+      // Convert keys to numbers and compare them
+      return Number(keyA) - Number(keyB);
+    });
+  };
+
   //setting answer
   const settingAnswer = (ans) => {
     let helper = [];
@@ -92,8 +105,11 @@ const QuizPage = () => {
     }
 
     let helper2 = [...helper, { [currentQuestion]: ans }];
+    const sortedArray = sortByNumericKey(helper2);
 
-    setAnsRes(helper2);
+
+
+    setAnsRes(sortedArray);
   };
 
   const [currentValueOfQuestion, setCurrentValueOfQuestion] = useState("");
@@ -186,7 +202,7 @@ const QuizPage = () => {
                   onClick={showpopup}
                   style={{ cursor: "pointer" }}
                 />{" "}
-                {open && <QuizDetailPopup showpopup={showpopup} />}
+                {open && <QuizDetailPopup setCurrentQuestion={setCurrentQuestion} currentQuestion={setCurrentQuestion} ans_res={ans_res} showpopup={showpopup} />}
                 <p>{particularQuizQuestions?.length} Questions :</p>
               </div>
 

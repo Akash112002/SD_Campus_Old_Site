@@ -2,11 +2,27 @@ import React from "react";
 import "./QuizDetailPopup.css";
 import { IoClose } from "react-icons/io5";
 
-const QuizDetailPopup = ({ showpopup }) => {
-  const ques_nums = [
-    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21,
-    22, 23, 24, 25, 26, 27, 28, 29, 30,
-  ];
+const QuizDetailPopup = ({ showpopup, ans_res, setCurrentQuestion, currentQuestion }) => {
+
+
+  //selected answers
+  const [selectedCount, setSelectedCount] = React.useState(0);
+  React.useEffect(() => {
+    let count = 0
+    if (ans_res) {
+
+      for (let j = 0; j < ans_res?.length; j++) {
+        for (const [key, val] of Object.entries(ans_res[j])) {
+          if (val == "") {
+          } else {
+            ++count
+          }
+        }
+      }
+      setSelectedCount(count);
+
+    }
+  }, [ans_res]);
   return (
     <>
       <div className="popup-overlay">
@@ -24,21 +40,21 @@ const QuizDetailPopup = ({ showpopup }) => {
           <div className="popup-content-lower">
             <div className="popup-upper">
               <div className="attempted">
-                <span>0</span>
+                <span>{selectedCount}</span>
                 <p>Attemped</p>
               </div>
-              <div className="marked">
+              {/* <div className="marked">
                 <span>0</span> <p>Marked</p>
-              </div>
+              </div> */}
               <div className="not-attempted">
-                <span>0</span> <p>Not Attempted</p>
+                <span>{ans_res?.length - selectedCount}</span> <p>Not Attempted</p>
               </div>
-              <div className="not-visited">
+              {/* <div className="not-visited">
                 <span>0</span> <p>Not Visited</p>
-              </div>
-              <div className="mark-answered">
+              </div> */}
+              {/* <div className="mark-answered">
                 <span>0</span> <p>Marked & Answered</p>
-              </div>
+              </div> */}
             </div>
             <div className="popup-lower">
               <div className="popup-lower_options">
@@ -47,9 +63,17 @@ const QuizDetailPopup = ({ showpopup }) => {
                 <p>IT</p>
               </div>
               <div className="popup-lower-ques">
-                {ques_nums.map((item) => (
-                  <p className="ques_nums">{item}</p>
-                ))}
+                {ans_res?.map((item, index) => {
+
+                  let flag
+                  for (const [key, val] of Object.entries(item)) {
+                    if (val !== '') {
+                      flag = true
+                      // setCurrentValueOfQuestion(val);
+                    }
+                  }
+                  return <p className="ques_nums" style={{ border: currentQuestion == (index + 1) && '2px solid black' }} onClick={() => { setCurrentQuestion(index + 1) }} style={{ background: flag ? 'lightgreen' : 'lightyellow' }} key={index}>{index + 1}</p>
+                })}
               </div>
             </div>
           </div>
