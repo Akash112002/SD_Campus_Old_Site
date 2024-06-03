@@ -5,6 +5,7 @@ import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import hourglass from "../../../../../../assets/hourglass.png";
 import { useLocation, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../../context/courses/Courses";
+import QuizResult from "../../../result/QuizResult";
 
 const AfterSubmit = () => {
 
@@ -32,7 +33,8 @@ const AfterSubmit = () => {
         <QuizHeader />
 
         <Wrapper>
-          <div className="aftersubmit_container">
+          <QuizResult quizResult={quizResult} />
+          {/* <div className="aftersubmit_container">
             <div className="submit_box_mid">
               <div>
                 <p className="number_circle total">{location?.state?.total?.length}</p>
@@ -55,7 +57,7 @@ const AfterSubmit = () => {
               <p>Waiting for the result....</p>
               <p>Your result yet to publish.</p>
             </div>
-          </div>
+          </div> */}
         </Wrapper>
       </div>
     </>

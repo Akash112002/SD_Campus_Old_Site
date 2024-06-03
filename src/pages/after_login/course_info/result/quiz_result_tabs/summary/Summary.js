@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./Summary.css";
 import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
@@ -12,8 +12,10 @@ import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import { CircularProgressbar } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
+import { green } from "@mui/material/colors";
+import { GiConsoleController } from "react-icons/gi";
 
-const data = [{ value: 5 }, { value: 10 }, { value: 15 }];
+// const data = [{ value: 5 }, { value: 10 }, { value: 15 }];
 
 const size = {
   width: 400,
@@ -36,8 +38,27 @@ function PieCenterLabel({ children }) {
   );
 }
 
-const Summary = () => {
+const Summary = ({ quizResult }) => {
   const percentage = 66;
+
+
+
+  const handleChange = (event, value) => {
+    setCurrentQuestion(value);
+  };
+
+
+  //question-handling
+  const [currentQuestion, setCurrentQuestion] = useState(1)
+  const [currentLanguage, setCurrentLanguage] = useState('e')
+  const [data, setData1] = useState([{ value: 25 }, { value: 25 }, { value: 25 }, { value: 25 }])
+
+  useEffect(() => {
+    if (quizResult) {
+      setData1([{ value: quizResult?.summary?.correctAns }, { value: quizResult?.summary?.Attempted }, { value: quizResult?.summary?.wrongAnswers }, { value: quizResult?.summary?.skipped }])
+    }
+  }, [quizResult])
+
 
   return (
     <>
@@ -56,24 +77,24 @@ const Summary = () => {
                   <div style={{ width: 150, height: 150 }}>
                     {" "}
                     <CircularProgressbar
-                      value={percentage}
-                      text={`${percentage}%`}
+                      value={quizResult?.myScore}
+                      text={`${quizResult?.myScore?.number}`}
                     />
                   </div>{" "}
-                  <h3>akash</h3>
+                  <h3>{quizResult?.myScore?.number}/{quizResult?.totalMarks}</h3>
                 </div>
                 <div>
                   {" "}
-                  <CircularProgressbar value={14} text={`14 %`} maxValue={50} />
-                  <h3>akash</h3>
+                  <CircularProgressbar value={quizResult?.accuracy?.percentage * 100} text={`${quizResult?.accuracy?.percentage * 100} %`} maxValue={50} />
+                  <h3>Accuracy</h3>
                 </div>
                 <div>
                   {" "}
                   <CircularProgressbar
-                    value={percentage}
-                    text={`${percentage}%`}
+                    value={quizResult?.toperScore?.percentage * 100}
+                    text='100 %'
                   />
-                  <h3>akash</h3>
+                  <h3>Topper's Score</h3>
                 </div>
               </div>
             </div>
@@ -82,32 +103,32 @@ const Summary = () => {
             <div className="quiz_performance2">
               <div className="pie_chart2">
                 {" "}
-                <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
+                {data && <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
                   <PieCenterLabel>Correctness</PieCenterLabel>
-                </PieChart>
+                </PieChart>}
               </div>
 
               <p style={{ border: "1px solid #dfdfdf" }}></p>
 
               <div className="result_details">
                 <div>
-                  <p className="result_total quiz-detail-box">20</p>
+                  <p className="result_total quiz-detail-box">{quizResult?.summary?.noOfQues}</p>
                   <p>Total</p>
                 </div>
                 <div>
-                  <p className="result_attempt quiz-detail-box">5</p>
+                  <p className="result_attempt quiz-detail-box">{quizResult?.summary?.Attempted}</p>
                   <p>Attempted</p>
                 </div>
                 <div>
-                  <p className="result_correct quiz-detail-box">6</p>
+                  <p className="result_correct quiz-detail-box">{quizResult?.summary?.correctAns}</p>
                   <p>Correct</p>
                 </div>
                 <div>
-                  <p className="result_incorrect quiz-detail-box">10</p>
+                  <p className="result_incorrect quiz-detail-box">{quizResult?.summary?.wrongAnswers}</p>
                   <p>Incorrect</p>
                 </div>
                 <div>
-                  <p className="result_skipped quiz-detail-box">7</p>
+                  <p className="result_skipped quiz-detail-box">{quizResult?.summary?.skipped}</p>
                   <p>Skipped</p>
                 </div>
               </div>
@@ -122,43 +143,59 @@ const Summary = () => {
             {" "}
             <div className="summary_ques_box">
               <div className="ques_upper">
-                1. Lorem Ipsum is simply dummy text of the printing and
-                typesetting industry. Lorem Ipsum has been the industry's
-                standard dummy text ever since the 1500s, when an unknown
-                printer took a galley of type and scrambled it to make a type
-                specimen book.
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.question_title?.e : quizResult?.response[currentQuestion - 1]?.question_title?.h
+                  }}
+                />
               </div>
               <div className="ques_mid">
-                <div>
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                <div style={{ border: parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 1 ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.correctOption == "1" ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '1' && '2px solid red' }}>
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == 1} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option1?.e : quizResult?.response[currentQuestion - 1]?.option1?.h}
+
                 </div>
-                <div>
+                <div style={{ border: parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 2 ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.correctOption == "2" ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '2' && '2px solid red' }}>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == 2} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option2?.e : quizResult?.response[currentQuestion - 1]?.option2?.h}
+
+
+
                 </div>
-                <div>
+                <div style={{ border: parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 3 ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.correctOption == "3" ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '3' && '2px solid red' }}>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == 3} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option3?.e : quizResult?.response[currentQuestion - 1]?.option3?.h}
+
+
                 </div>
-                <div>
+                <div style={{ border: parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 4 ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.correctOption == "4" ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '4' && '2px solid red' }}>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.myAnswer) == 4} />
+
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option4?.e : quizResult?.response[currentQuestion - 1]?.option4?.h}
+
                 </div>
               </div>
               <p style={{ border: "1px solid #dfdfdf" }}></p>
               <div className="ques_lower">
                 <div>
                   <img src={pencil} alt="" />
-                  Your Answer : B
+                  Your Answer :
+                  {quizResult?.response[currentQuestion - 1]?.myAnswer == 1 && "A"}
+                  {quizResult?.response[currentQuestion - 1]?.myAnswer == 2 && "B"}
+                  {quizResult?.response[currentQuestion - 1]?.myAnswer == 3 && "C"}
+                  {quizResult?.response[currentQuestion - 1]?.myAnswer == 4 && "D"}
                 </div>
                 <div>
                   {" "}
                   <img src={correct} alt="" />
-                  Correct Answer : B
+                  Correct Answer :
+                  {quizResult?.response[currentQuestion - 1]?.correctOption == 1 && "A"}
+                  {quizResult?.response[currentQuestion - 1]?.correctOption == 2 && "B"}
+                  {quizResult?.response[currentQuestion - 1]?.correctOption == 3 && "C"}
+                  {quizResult?.response[currentQuestion - 1]?.correctOption == 4 && "D"}
                 </div>
                 <div>
                   {" "}
@@ -169,33 +206,37 @@ const Summary = () => {
                 </div>
               </div>
             </div>
-            <div className="summary_ques_box">
+            {/* <div className="summary_ques_box">
               <div className="ques_upper">
-                1. Lorem Ipsum is simply dummy text of the printing and
-                typesetting industry. Lorem Ipsum has been the industry's
-                standard dummy text ever since the 1500s, when an unknown
-                printer took a galley of type and scrambled it to make a type
-                specimen book.
+                {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.question_title?.e : quizResult?.response[currentQuestion - 1]?.question_title?.h}
               </div>
               <div className="ques_mid">
                 <div>
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 1} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option1?.e : quizResult?.response[currentQuestion - 1]?.option1?.h}
+
                 </div>
                 <div>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 2} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option2?.e : quizResult?.response[currentQuestion - 1]?.option2?.h}
+
+
+
                 </div>
                 <div>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 3} />
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option3?.e : quizResult?.response[currentQuestion - 1]?.option3?.h}
+
+
                 </div>
                 <div>
                   {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
+                  <input type="radio" disabled checked={parseInt(quizResult?.response[currentQuestion - 1]?.correctOption) == 4} />
+
+                  {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.option4?.e : quizResult?.response[currentQuestion - 1]?.option4?.h}
+
                 </div>
               </div>
               <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -217,65 +258,17 @@ const Summary = () => {
                   </span>
                 </div>
               </div>
-            </div>
-            <div className="summary_ques_box">
-              <div className="ques_upper">
-                1. Lorem Ipsum is simply dummy text of the printing and
-                typesetting industry. Lorem Ipsum has been the industry's
-                standard dummy text ever since the 1500s, when an unknown
-                printer took a galley of type and scrambled it to make a type
-                specimen book.
-              </div>
-              <div className="ques_mid">
-                <div>
-                  <input type="radio" />
-                  User Interfoce and User Experience
-                </div>
-                <div>
-                  {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
-                </div>
-                <div>
-                  {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
-                </div>
-                <div>
-                  {" "}
-                  <input type="radio" />
-                  User Interfoce and User Experience
-                </div>
-              </div>
-              <p style={{ border: "1px solid #dfdfdf" }}></p>
-              <div className="ques_lower">
-                <div>
-                  <img src={pencil} alt="" />
-                  Your Answer : B
-                </div>
-                <div>
-                  {" "}
-                  <img src={correct} alt="" />
-                  Correct Answer : B
-                </div>
-                <div>
-                  {" "}
-                  <img src={notepad} alt="" />
-                  <span>
-                    Explanation <FaAngleDown />
-                  </span>
-                </div>
-              </div>
-            </div>
+            </div> */}
+
             <div style={{ margin: "0 auto" }}>
               {" "}
               <Stack spacing={2}>
-                <Pagination count={10} color="secondary" />
+                <Pagination count={quizResult?.response?.length} page={currentQuestion} onChange={handleChange} color="secondary" />
               </Stack>
             </div>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

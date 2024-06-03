@@ -41,7 +41,7 @@ function a11yProps(index) {
   };
 }
 
-export default function ResultTabs() {
+export default function ResultTabs({ quizResult }) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -76,10 +76,10 @@ export default function ResultTabs() {
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <Summary />
+        <Summary quizResult={quizResult} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <Difficulty />
+        <Difficulty quizResult={quizResult} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <Leaderboards />
