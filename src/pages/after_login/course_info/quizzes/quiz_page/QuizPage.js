@@ -206,16 +206,7 @@ const QuizPage = () => {
                 <p>{particularQuizQuestions?.length} Questions :</p>
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  background: "#f5e6fe",
-                  padding: "10px 15px",
-                  borderRadius: "20px",
-                }}
-              >
+              <div className="quiz-timer">
                 <MdOutlineTimer className="quiz-page-icon" />
                 <p>
                   {`${time.hours.toString().padStart(2, "0")}:${time.minutes
@@ -256,6 +247,7 @@ const QuizPage = () => {
                         setCurrentQuestion(currentQuestion - 1);
                       }
                     }}
+                    className="quiz-arrow"
                   />
                 )}
                 {particularQuizQuestions?.map((item, index) => {
@@ -279,6 +271,7 @@ const QuizPage = () => {
                       setCurrentQuestion(currentQuestion + 1);
                     }
                   }}
+                  className="quiz-arrow"
                 />
               </div>
 

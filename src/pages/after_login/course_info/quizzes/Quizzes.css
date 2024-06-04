@@ -102,3 +102,25 @@
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
 }
+
+@media (max-width: 768px) {
+  .left_mid,
+  .mid_detail,
+  .left_lower {
+    font-size: 0.9rem;
+  }
+
+  .quiz_right > button {
+    padding: 0.6rem 1.5rem;
+  }
+
+  .quiz_left_upper > div {
+    width: 70%;
+  }
+
+  .quiz_left_upper,
+  .left_lower {
+    gap: 1.5rem;
+    padding: 0.7rem 1rem;
+  }
+}

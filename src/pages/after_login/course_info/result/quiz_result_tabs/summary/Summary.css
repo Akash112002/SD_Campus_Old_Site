@@ -20,6 +20,10 @@
   border-radius: 10px;
 }
 
+.circular-container {
+  width: 11rem;
+}
+
 .quiz_performance > h2 {
   display: flex;
   align-items: center;
@@ -35,12 +39,13 @@ h2 > img {
 
 .pie_chart {
   display: flex;
+  justify-content: center;
   width: 100%;
   padding: 1rem;
   height: 18.5rem;
 }
 .pie_chart > div {
-  width: 30%;
+  /* width: 30%; */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -79,6 +84,7 @@ h2 > img {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 5px;
 }
 
 .result_total {
@@ -113,11 +119,6 @@ h2 > img {
 
 .quiz-detail-box > p {
   text-align: center;
-}
-
-.css-66gjpw-MuiResponsiveChart-container > svg {
-  /* height: 0% !important; */
-  /* width: 100% !important; */
 }
 
 .summary_lower {
@@ -168,6 +169,7 @@ h2 > img {
 .ques_lower {
   display: flex;
   justify-content: center;
+  align-items: center;
   gap: 5rem;
   padding: 2rem;
 }
@@ -184,7 +186,7 @@ h2 > img {
   width: 1.8rem;
 }
 
-.ques_lower > div > span {
+.ques_lower > div > p {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -199,5 +201,89 @@ h2 > img {
   .summary_upper_left,
   .summary_upper_right {
     width: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .result_details {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .quiz-detail-box {
+    height: 35px;
+    width: 35px;
+  }
+
+  .result_details > div > p {
+    font-size: 0.8rem;
+  }
+
+  .ques_mid > div {
+    width: 19rem;
+  }
+
+  .summary_ques {
+    padding: 10px;
+  }
+
+  .ques_lower {
+    padding: 15px;
+    gap: 13px;
+  }
+
+  .ques_lower > div > img {
+    width: 1.3rem;
+  }
+
+  .ques_lower > div > p {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .ques_mid > div {
+    width: 17rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .result_details {
+    padding: 1rem;
+    gap: 10px;
+  }
+
+  .quiz-detail-box {
+    height: 30px;
+    width: 30px;
+  }
+
+  .result_details > div > p {
+    font-size: 0.7rem;
+  }
+
+  .ques_mid > div {
+    width: 13rem;
+  }
+
+  .summary_ques {
+    padding: 10px;
+  }
+
+  .ques_lower {
+    padding: 15px;
+    gap: 13px;
+  }
+
+  .ques_lower > div > img {
+    width: 1.3rem;
+  }
+
+  .ques_lower > div > p {
+    font-size: 11px;
+  }
+
+  .pie_chart2 {
+    padding: 5px;
   }
 }

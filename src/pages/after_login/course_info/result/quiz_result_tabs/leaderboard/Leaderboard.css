@@ -68,3 +68,22 @@ tr {
 .result_data:hover {
   background: #efefef;
 }
+
+@media (max-width: 500px) {
+  .board_upper > img {
+    width: 4rem;
+  }
+
+  .board_upper > h1 {
+    font-size: 1rem;
+  }
+
+  table {
+    height: 7vh;
+  }
+
+  th {
+    font-size: 13px;
+    padding: 10px;
+  }
+}
