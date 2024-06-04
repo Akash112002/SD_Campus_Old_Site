@@ -25,12 +25,21 @@ const AfterSubmit = () => {
 
   }, [quizId])
 
-  console.log(quizResult)
-
+  function closeFullscreen() {
+    if (document?.exitFullscreen) {
+      document?.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      /* Safari */
+      document?.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      /* IE11 */
+      document?.msExitFullscreen();
+    }
+  }
   return (
     <>
       <div className="aftersubmit_wrapper">
-        <QuizHeader />
+        <QuizHeader closeFullscreen={closeFullscreen} from="quiz-result" />
 
         <Wrapper>
           {quizResult?.is_published ? <QuizResult quizResult={quizResult} /> :

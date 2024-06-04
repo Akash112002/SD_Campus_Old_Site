@@ -24,7 +24,7 @@
   width: 11rem;
 }
 
-.quiz_performance > h2 {
+.quiz_performance>h2 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -33,7 +33,7 @@
   font-weight: 600;
 }
 
-h2 > img {
+h2>img {
   width: 1.5rem;
 }
 
@@ -44,7 +44,8 @@ h2 > img {
   padding: 1rem;
   height: 18.5rem;
 }
-.pie_chart > div {
+
+.pie_chart>div {
   /* width: 30%; */
   display: flex;
   flex-direction: column;
@@ -60,7 +61,7 @@ h2 > img {
   margin: 0 auto;
 }
 
-.pie_chart2 > div {
+.pie_chart2>div {
   width: 100%;
   margin: 0 auto;
   display: flex;
@@ -69,7 +70,7 @@ h2 > img {
   margin-left: 2rem;
 }
 
-.pie_chart2 > div > h3 {
+.pie_chart2>div>h3 {
   text-align: center;
 }
 
@@ -80,7 +81,7 @@ h2 > img {
   gap: 2rem;
 }
 
-.result_details > div {
+.result_details>div {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -104,6 +105,7 @@ h2 > img {
 }
 
 .result_skipped {
+  color: black !important;
   background: rgba(187, 227, 255, 0.33);
 }
 
@@ -117,7 +119,7 @@ h2 > img {
   color: #fff;
 }
 
-.quiz-detail-box > p {
+.quiz-detail-box>p {
   text-align: center;
 }
 
@@ -127,7 +129,7 @@ h2 > img {
   margin-top: 2rem;
 }
 
-.summary_lower > h1 {
+.summary_lower>h1 {
   padding: 12px 2rem;
   font-size: 1.4rem;
 }
@@ -157,7 +159,7 @@ h2 > img {
   padding: 10px 0px;
 }
 
-.ques_mid > div {
+.ques_mid>div {
   width: 100%;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   padding: 1rem;
@@ -174,7 +176,7 @@ h2 > img {
   padding: 2rem;
 }
 
-.ques_lower > div {
+.ques_lower>div {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -182,11 +184,11 @@ h2 > img {
   gap: 5px;
 }
 
-.ques_lower > div > img {
+.ques_lower>div>img {
   width: 1.8rem;
 }
 
-.ques_lower > div > p {
+.ques_lower>div>p {
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -215,11 +217,11 @@ h2 > img {
     width: 35px;
   }
 
-  .result_details > div > p {
+  .result_details>div>p {
     font-size: 0.8rem;
   }
 
-  .ques_mid > div {
+  .ques_mid>div {
     width: 19rem;
   }
 
@@ -232,17 +234,17 @@ h2 > img {
     gap: 13px;
   }
 
-  .ques_lower > div > img {
+  .ques_lower>div>img {
     width: 1.3rem;
   }
 
-  .ques_lower > div > p {
+  .ques_lower>div>p {
     font-size: 11px;
   }
 }
 
 @media (max-width: 400px) {
-  .ques_mid > div {
+  .ques_mid>div {
     width: 17rem;
   }
 }
@@ -258,11 +260,11 @@ h2 > img {
     width: 30px;
   }
 
-  .result_details > div > p {
+  .result_details>div>p {
     font-size: 0.7rem;
   }
 
-  .ques_mid > div {
+  .ques_mid>div {
     width: 13rem;
   }
 
@@ -275,11 +277,11 @@ h2 > img {
     gap: 13px;
   }
 
-  .ques_lower > div > img {
+  .ques_lower>div>img {
     width: 1.3rem;
   }
 
-  .ques_lower > div > p {
+  .ques_lower>div>p {
     font-size: 11px;
   }
 

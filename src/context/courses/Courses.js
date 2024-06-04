@@ -413,7 +413,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //quiz-submission
   const attemptQuiz = (details) => {
-    console.log('details')
+    console.log()
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {

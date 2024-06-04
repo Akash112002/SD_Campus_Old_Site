@@ -280,7 +280,10 @@ const QuizPage = () => {
 
   //automatically-submit
   useEffect(() => {
-    if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
+    console.log('time', time)
+    if (time?.seconds == 35 || time?.minutes == 0) {
+      console.log('came')
+      document?.getElementById('submit-quiz')?.click()
       attemptQuiz({ quizId: quizId, timeLeft: 0, ans_res: ans_res });
     }
   }, [time]);
@@ -321,7 +324,7 @@ const QuizPage = () => {
       return confirmationMessage; // Required for legacy browsers
     };
 
-    console.log(ans_res)
+
     const handleUnload = () => {
       // performAsyncAction().then(() => {
       //   attemptQuiz({ quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res })
@@ -348,6 +351,18 @@ const QuizPage = () => {
     };
   }, [ans_res]);
 
+  //exit full screen
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
 
 
 
@@ -355,7 +370,7 @@ const QuizPage = () => {
     <>
       {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
       </div> : <div className="quiz_page_wrapper">
-        <QuizHeader from='quiz' />
+        <QuizHeader from='quiz' closeFullscreen={closeFullscreen} quizId={quizId} timeLeft={time?.minutes} ans_res={ans_res} />
 
         <Wrapper>
           <div className="quiz_page_container">
@@ -468,9 +483,13 @@ const QuizPage = () => {
                 <div className="quiz_options">
                   {/* {particularQuizQuestions?.length > 0 && particularQuizQuestions[currentQuestion - 1]?.map((item, index) => {
                     return (<> */}
-                  <div className="tick_box">
+                  <div className="tick_box" style={{ cursor: 'pointer' }} onClick={() => {
+                    document.getElementById('option1').checked = true
+                    settingAnswer("1")
+                  }}>
                     <input
                       type="radio"
+                      id='option1'
                       checked={currentValueOfQuestion == 1}
                       onChange={() => {
                         settingAnswer("1");
@@ -488,9 +507,13 @@ const QuizPage = () => {
                         : ""}
                     </p>
                   </div>
-                  <div className="tick_box">
+                  <div className="tick_box" onClick={() => {
+                    document.getElementById('option2').checked = true
+                    settingAnswer("2")
+                  }}>
                     <input
                       type="radio"
+                      id='option2'
                       checked={currentValueOfQuestion == 2}
                       onChange={() => {
                         settingAnswer("2");
@@ -508,9 +531,13 @@ const QuizPage = () => {
                         : ""}
                     </p>
                   </div>
-                  <div className="tick_box">
+                  <div className="tick_box" onClick={() => {
+                    document.getElementById('option3').checked = true
+                    settingAnswer("3")
+                  }}>
                     <input
                       type="radio"
+                      id='option3'
                       checked={currentValueOfQuestion == 3}
                       onChange={() => {
                         settingAnswer("3");
@@ -528,9 +555,13 @@ const QuizPage = () => {
                         : ""}
                     </p>
                   </div>
-                  <div className="tick_box">
+                  <div className="tick_box" onClick={() => {
+                    document.getElementById('option4').checked = true
+                    settingAnswer("4")
+                  }}>
                     <input
                       type="radio"
+                      id='option4'
                       checked={currentValueOfQuestion == 4}
                       name={`answer-res-${currentQuestion - 1}`}
                       onChange={() => {

@@ -88,7 +88,7 @@ function SimpleDialog(props) {
               attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
             }}
           >
-            <p className="yes" style={{ cursor: "pointer" }}>
+            <p className="yes" style={{ cursor: "pointer" }} id='submit-quiz'>
               Yes
             </p>
           </div>

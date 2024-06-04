@@ -19,7 +19,7 @@ const MyCoursesAfterLogin = () => {
 
     let data = localStorage?.getItem('reloadquiz-data')
     useEffect(() => {
-        console.log(JSON.parse(data))
+
 
 
         if (data) {
