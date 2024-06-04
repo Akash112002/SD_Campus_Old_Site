@@ -131,11 +131,21 @@
   .register_right_input_container > div > input {
     width: 50%;
   }
+
+  .register_demo_left > iframe {
+    height: 18rem;
+    width: 100%;
+  }
 }
 
 @media (max-width: 500px) {
   .register_demo {
     padding: 1.2rem;
+  }
+
+  .register_demo_left > iframe {
+    height: 10rem;
+    width: 100%;
   }
 }
 
@@ -150,5 +160,10 @@
 
   .register_right_input_container > h3 {
     font-size: 0.9rem;
+  }
+
+  .register_demo_left > iframe {
+    height: 8rem;
+    width: 100%;
   }
 }
