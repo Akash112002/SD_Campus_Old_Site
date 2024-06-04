@@ -9,9 +9,8 @@ import { NavLink, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizDescription = () => {
-
   //fetching quiz id from url
-  const { quizId } = useParams()
+  const { quizId } = useParams();
 
   //refersh confirmation
   useEffect(() => {
@@ -20,12 +19,11 @@ const QuizDescription = () => {
       // Custom logic to handle the refresh
       // Display a confirmation message or perform necessary actions
     };
-    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener("beforeunload", handleBeforeUnload);
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, []);
-
 
   //full-screen
   function openFullscreen() {
@@ -35,77 +33,79 @@ const QuizDescription = () => {
 
     if (elem.requestFullscreen) {
       elem.requestFullscreen();
-    } else if (elem.webkitRequestFullscreen) { /* Safari */
+    } else if (elem.webkitRequestFullscreen) {
+      /* Safari */
       elem.webkitRequestFullscreen();
-    } else if (elem.msRequestFullscreen) { /* IE11 */
+    } else if (elem.msRequestFullscreen) {
+      /* IE11 */
       elem.msRequestFullscreen();
     }
   }
 
-
   function closeFullscreen() {
     if (document.exitFullscreen) {
       document.exitFullscreen();
-    } else if (document.webkitExitFullscreen) { /* Safari */
+    } else if (document.webkitExitFullscreen) {
+      /* Safari */
       document.webkitExitFullscreen();
-    } else if (document.msExitFullscreen) { /* IE11 */
+    } else if (document.msExitFullscreen) {
+      /* IE11 */
       document.msExitFullscreen();
     }
   }
 
   useEffect(() => {
     var elem = document.getElementById("root");
-    if (!document.fullscreenElement) { openFullscreen() }
-    else {
+    if (!document.fullscreenElement) {
+      openFullscreen();
+    } else {
       // console.log('Ide')
-      closeFullscreen()
+      closeFullscreen();
     }
-
-  }, [])
+  }, []);
 
   //preventing full screen off
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape' || event.key === 'Esc') {
+      if (event.key === "Escape" || event.key === "Esc") {
         // onEscape();
         event.preventDefault();
-
       }
     };
 
-    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener("keydown", handleKeyDown);
 
     // Cleanup event listener on component unmount
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown);
     };
   }, []);
 
-
   //useNavigate
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   //api-context
-  const { getQuizById, particularQuizDetails } = useContext(CoursesData)
+  const { getQuizById, particularQuizDetails } = useContext(CoursesData);
 
   useEffect(() => {
     if (quizId) {
-      getQuizById(quizId)
+      getQuizById(quizId);
     }
-  }, [quizId])
-
-
+  }, [quizId]);
 
   return (
     <>
       <div className="quiz_desctip_wrapper">
-        <QuizHeader />
+        <QuizHeader title={particularQuizDetails?.quiz_title} />
         <Wrapper>
           <div className="quiz_descrip_container">
             <img src={particularQuizDetails?.quiz_banner} alt="banner" />
 
             <div className="quiz_descrip">
-              <h3 className="quiz_box_title"> {particularQuizDetails?.quiz_title}</h3>
+              <h3 className="quiz_box_title">
+                {" "}
+                {particularQuizDetails?.quiz_title}
+              </h3>
               <p style={{ border: "1px solid gray" }}></p>
               <div className="quiz_descrip_mid">
                 {/* <p>
@@ -213,7 +213,9 @@ const QuizDescription = () => {
                   </ol>
                 </p> */}
                 <div
-                  dangerouslySetInnerHTML={{ __html: particularQuizDetails?.quiz_desc }}
+                  dangerouslySetInnerHTML={{
+                    __html: particularQuizDetails?.quiz_desc,
+                  }}
                 />
               </div>
 
@@ -239,12 +241,11 @@ const QuizDescription = () => {
                   onClick={() => {
                     navigate(`/quiz-page/${quizId}`, {
                       state: {
-                        duration: particularQuizDetails?.quiz_duration
+                        duration: particularQuizDetails?.quiz_duration,
                       },
                     });
                     // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
                   }}
-
                 >
                   <div className="quiz_lower_right">
                     <button>Continue</button>

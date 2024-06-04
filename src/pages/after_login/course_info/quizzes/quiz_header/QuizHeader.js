@@ -4,7 +4,7 @@ import { FaArrowLeftLong } from "react-icons/fa6";
 import { NavLink } from "react-router-dom";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
 
-const QuizHeader = () => {
+const QuizHeader = ({ title }) => {
   return (
     <>
       <div className="quiz_header">
@@ -12,9 +12,9 @@ const QuizHeader = () => {
           <NavLink to={-1}>
             <FaArrowLeftLong className="arrow_icon_quiz" />
           </NavLink>
-          <h2></h2>
+          <h2>{title}</h2>
         </Wrapper>
-      </div >
+      </div>
     </>
   );
 };

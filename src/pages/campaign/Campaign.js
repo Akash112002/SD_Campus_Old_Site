@@ -86,9 +86,9 @@ const Campaign = () => {
               <RegisterDemo />
             </div>
 
-            <div>
+            {/* <div>
               <ExploreProgram />
-            </div>
+            </div> */}
 
             <div>
               <AboutJNV />

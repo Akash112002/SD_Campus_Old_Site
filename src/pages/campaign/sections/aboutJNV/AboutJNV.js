@@ -1,9 +1,29 @@
 import React from "react";
 import "./AboutJNV.css";
 import jnvImg from "../../../../assets/campaign/aboutJNV.png";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
+import Modal from "@mui/material/Modal";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  border: "2px solid #000",
+  boxShadow: 24,
+  p: 4,
+};
 
 const AboutJNV = () => {
   const modalsShown = localStorage.getItem("modalsShownForCounselling");
+
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(!open);
+
   return (
     <>
       <div className="about_jnv_container">
@@ -24,13 +44,31 @@ const AboutJNV = () => {
             due to the competitive nature of the exam.
           </p>
           <button
-            onClick={() => {
-              // window.location.href = ""
-              localStorage.setItem("modalsShownForCounselling", "true");
-            }}
+            // onClick={() => {
+            //   // window.location.href = ""
+            //   localStorage.setItem("modalsShownForCounselling", "true");
+            // }}
+
+            onClick={handleOpen}
           >
             Book Free Demo!
           </button>
+
+          <Modal
+            open={open}
+            onClose={handleOpen}
+            aria-labelledby="modal-modal-title"
+            aria-describedby="modal-modal-description"
+          >
+            <Box sx={style}>
+              <Typography id="modal-modal-title" variant="h6" component="h2">
+                Register Demo
+              </Typography>
+              <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+                Sainik / JNV / RMS/ RIMC School Entrance exam
+              </Typography>
+            </Box>
+          </Modal>
         </div>
         <div className="about_jnv_right">
           <img src={jnvImg} alt="" />

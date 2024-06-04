@@ -42,24 +42,30 @@ function PieCenterLabel({ children }) {
 const Summary = ({ quizResult }) => {
   const percentage = 66;
 
-
-
   const handleChange = (event, value) => {
     setCurrentQuestion(value);
   };
 
-
   //question-handling
-  const [currentQuestion, setCurrentQuestion] = useState(1)
-  const [currentLanguage, setCurrentLanguage] = useState('e')
-  const [data, setData1] = useState([{ value: 25 }, { value: 25 }, { value: 25 }, { value: 25 }])
+  const [currentQuestion, setCurrentQuestion] = useState(1);
+  const [currentLanguage, setCurrentLanguage] = useState("e");
+  const [data, setData1] = useState([
+    { value: 25 },
+    { value: 25 },
+    { value: 25 },
+    { value: 25 },
+  ]);
 
   useEffect(() => {
     if (quizResult) {
-      setData1([{ value: quizResult?.summary?.correctAns }, { value: quizResult?.summary?.Attempted }, { value: quizResult?.summary?.wrongAnswers }, { value: quizResult?.summary?.skipped }])
+      setData1([
+        { value: quizResult?.summary?.correctAns },
+        { value: quizResult?.summary?.Attempted },
+        { value: quizResult?.summary?.wrongAnswers },
+        { value: quizResult?.summary?.skipped },
+      ]);
     }
-  }, [quizResult])
-
+  }, [quizResult]);
 
   return (
     <>
@@ -75,21 +81,27 @@ const Summary = ({ quizResult }) => {
               <div className="pie_chart">
                 {" "}
                 <div>
-                  <div style={{ width: 150, height: 150 }}>
+                  <div className="circular-container">
                     {" "}
                     <CircularProgressbar
                       value={quizResult?.myScore}
                       text={`${quizResult?.myScore?.number}`}
                     />
                   </div>{" "}
-                  <h3>{quizResult?.myScore?.number}/{quizResult?.totalMarks}</h3>
+                  <h3>
+                    {quizResult?.myScore?.number}/{quizResult?.totalMarks}
+                  </h3>
                 </div>
-                <div>
+                <div className="circular-container">
                   {" "}
-                  <CircularProgressbar value={quizResult?.accuracy?.percentage * 100} text={`${quizResult?.accuracy?.percentage * 100} %`} maxValue={50} />
+                  <CircularProgressbar
+                    value={quizResult?.accuracy?.percentage * 100}
+                    text={`${quizResult?.accuracy?.percentage * 100} %`}
+                    maxValue={50}
+                  />
                   <h3>Accuracy</h3>
                 </div>
-                <div>
+                <div className="circular-container">
                   {" "}
                   <CircularProgressbar
                     value={quizResult?.toperScore?.percentage * 100}
@@ -104,32 +116,44 @@ const Summary = ({ quizResult }) => {
             <div className="quiz_performance2">
               <div className="pie_chart2">
                 {" "}
-                {data && <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
-                  <PieCenterLabel>Correctness</PieCenterLabel>
-                </PieChart>}
+                {data && (
+                  <PieChart series={[{ data, innerRadius: 80 }]} {...size}>
+                    <PieCenterLabel>Correctness</PieCenterLabel>
+                  </PieChart>
+                )}
               </div>
 
               <p style={{ border: "1px solid #dfdfdf" }}></p>
 
               <div className="result_details">
                 <div>
-                  <p className="result_total quiz-detail-box">{quizResult?.summary?.noOfQues}</p>
+                  <p className="result_total quiz-detail-box">
+                    {quizResult?.summary?.noOfQues}
+                  </p>
                   <p>Total</p>
                 </div>
                 <div>
-                  <p className="result_attempt quiz-detail-box">{quizResult?.summary?.Attempted}</p>
+                  <p className="result_attempt quiz-detail-box">
+                    {quizResult?.summary?.Attempted}
+                  </p>
                   <p>Attempted</p>
                 </div>
                 <div>
-                  <p className="result_correct quiz-detail-box">{quizResult?.summary?.correctAns}</p>
+                  <p className="result_correct quiz-detail-box">
+                    {quizResult?.summary?.correctAns}
+                  </p>
                   <p>Correct</p>
                 </div>
                 <div>
-                  <p className="result_incorrect quiz-detail-box">{quizResult?.summary?.wrongAnswers}</p>
+                  <p className="result_incorrect quiz-detail-box">
+                    {quizResult?.summary?.wrongAnswers}
+                  </p>
                   <p>Incorrect</p>
                 </div>
                 <div>
-                  <p className="result_skipped quiz-detail-box">{quizResult?.summary?.skipped}</p>
+                  <p className="result_skipped quiz-detail-box">
+                    {quizResult?.summary?.skipped}
+                  </p>
                   <p>Skipped</p>
                 </div>
               </div>
@@ -142,7 +166,11 @@ const Summary = ({ quizResult }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
           <div className="summary_ques">
             {" "}
-            <QuizQuestion quizResult={quizResult} currentLanguage={currentLanguage} currentQuestion={currentQuestion} />
+            <QuizQuestion
+              quizResult={quizResult}
+              currentLanguage={currentLanguage}
+              currentQuestion={currentQuestion}
+            />
             {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 <div
@@ -261,16 +289,20 @@ const Summary = ({ quizResult }) => {
                 </div>
               </div>
             </div> */}
-
             <div style={{ margin: "0 auto" }}>
               {" "}
               <Stack spacing={2}>
-                <Pagination count={quizResult?.response?.length} page={currentQuestion} onChange={handleChange} color="secondary" />
+                <Pagination
+                  count={quizResult?.response?.length}
+                  page={currentQuestion}
+                  onChange={handleChange}
+                  color="secondary"
+                />
               </Stack>
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

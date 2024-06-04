@@ -2,7 +2,17 @@ import React from "react";
 import "./Facilities.css";
 
 const Facilities = () => {
-  const facilities = ["Sainik", "JNV", "RMS", "RIMC"];
+  const facilities = [
+    "Team of Experienced Faculties",
+    "Provide Comprehensive Study Material",
+    "Live Doubt Session",
+    "Offline ka Feel Online Me",
+    "Fast Solution Oriented Approach",
+    "High Selection Rate",
+    "Proper Lecture Planner",
+    "Aptitude-based Mocks",
+    "Daily Practice Sets & Mock Test",
+  ];
 
   const colors = [
     "rgba(10, 75, 122, 1)",
@@ -31,10 +41,13 @@ const Facilities = () => {
         <div className="facility_container">
           <div className="facility_upper">
             <h1>
-              Jawahar Navodaya School{" "}
-              <span style={{ color: "rgba(228, 110, 48, 1)" }}>Facilities</span>
+              Sainik / JNV / RMS/ RIMC School
+              <span style={{ color: "rgba(228, 110, 48, 1)" }}>
+                {" "}
+                Facilities
+              </span>
             </h1>
-            <p>Here is the list of facilities provided in JNV schools</p>
+            <p>Here is the list of facilities are:</p>
           </div>
           <div className="facility_lower">
             {facilities.map((item, index) => (

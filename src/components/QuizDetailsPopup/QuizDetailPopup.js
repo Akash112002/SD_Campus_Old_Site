@@ -2,25 +2,26 @@ import React from "react";
 import "./QuizDetailPopup.css";
 import { IoClose } from "react-icons/io5";
 
-const QuizDetailPopup = ({ showpopup, ans_res, setCurrentQuestion, currentQuestion }) => {
-
-
+const QuizDetailPopup = ({
+  showpopup,
+  ans_res,
+  setCurrentQuestion,
+  currentQuestion,
+}) => {
   //selected answers
   const [selectedCount, setSelectedCount] = React.useState(0);
   React.useEffect(() => {
-    let count = 0
+    let count = 0;
     if (ans_res) {
-
       for (let j = 0; j < ans_res?.length; j++) {
         for (const [key, val] of Object.entries(ans_res[j])) {
           if (val == "") {
           } else {
-            ++count
+            ++count;
           }
         }
       }
       setSelectedCount(count);
-
     }
   }, [ans_res]);
   return (
@@ -47,7 +48,8 @@ const QuizDetailPopup = ({ showpopup, ans_res, setCurrentQuestion, currentQuesti
                 <span>0</span> <p>Marked</p>
               </div> */}
               <div className="not-attempted">
-                <span>{ans_res?.length - selectedCount}</span> <p>Not Attempted</p>
+                <span>{ans_res?.length - selectedCount}</span>{" "}
+                <p>Not Attempted</p>
               </div>
               {/* <div className="not-visited">
                 <span>0</span> <p>Not Visited</p>
@@ -64,15 +66,29 @@ const QuizDetailPopup = ({ showpopup, ans_res, setCurrentQuestion, currentQuesti
               </div>
               <div className="popup-lower-ques">
                 {ans_res?.map((item, index) => {
-
-                  let flag
+                  let flag;
                   for (const [key, val] of Object.entries(item)) {
-                    if (val !== '') {
-                      flag = true
+                    if (val !== "") {
+                      flag = true;
                       // setCurrentValueOfQuestion(val);
                     }
                   }
-                  return <p className="ques_nums" style={{ border: currentQuestion == (index + 1) && '2px solid black' }} onClick={() => { setCurrentQuestion(index + 1) }} style={{ background: flag ? 'lightgreen' : 'lightyellow' }} key={index}>{index + 1}</p>
+                  return (
+                    <p
+                      className="ques_nums"
+                      style={{
+                        border:
+                          currentQuestion == index + 1 && "2px solid black",
+                        background: flag ? "lightgreen" : "lightyellow",
+                      }}
+                      onClick={() => {
+                        setCurrentQuestion(index + 1);
+                      }}
+                      key={index}
+                    >
+                      {index + 1}
+                    </p>
+                  );
                 })}
               </div>
             </div>
