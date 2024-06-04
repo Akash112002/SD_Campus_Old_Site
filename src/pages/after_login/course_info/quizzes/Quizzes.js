@@ -18,6 +18,16 @@ const Quizzes = ({ batchId }) => {
     navigate("/login");
   }
 
+  // useEffect(() => {
+
+  //   document.addEventListener('contextmenu', (e) => { });
+  //   return () => {
+
+  //     window.removeEventListener('devtools-opened', (e) => e.preventDefault());
+  //     window.removeEventListener('devtools-closed', (e) => e.preventDefault());
+  //   };
+  // }, [batchId]);
+
   return (
     <>
       <div className="quiz_wrapper">

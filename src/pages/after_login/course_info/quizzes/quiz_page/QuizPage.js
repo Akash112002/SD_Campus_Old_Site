@@ -19,19 +19,146 @@ const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
 
-  //refersh confirmation
+
+
+
+
+
   useEffect(() => {
-    const handleBeforeUnload = (event) => {
-      event.preventDefault();
-      // Custom logic to handle the refresh
-      // Display a confirmation message or perform necessary actions
+    const handleKeyDown = (event) => {
+      if (event.ctrlKey && event.shiftKey && event.key === 'I') {
+        event.preventDefault();
+        console.log('Ctrl + Shift + I pressed on Special Page');
+        // Custom behavior here
+      }
     };
-    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    //stop accessing console
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    document.onkeydown = (e) => {
+      if (e.key === 123 || // F12
+        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) || // Ctrl+Shift+I, Ctrl+Shift+J
+        (e.ctrlKey && e.key === 85) || // Ctrl+U
+        (e.ctrlKey && e.shiftKey && e.key === 67)) { // Ctrl+Shift+C
+
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    window.addEventListener('devtools-opened', () => {
+      // alert('Developer tools are not allowed during the exam!');
+      // Optionally log out the user or take other actions
+      // window.location.href = '/logout';
+    });
+
+    window.addEventListener('devtools-closed', () => {
+      console.log('Developer tools closed');
+    });
+
+
+    // Attach the event listener
+    // document.addEventListener('keydown', handleKeyDown);
+
+    // Clean up the event listener on component unmount
     return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('contextmenu', (e) => e.preventDefault());
+      window.removeEventListener('devtools-opened', (e) => e.preventDefault());
+      window.removeEventListener('devtools-closed', (e) => e.preventDefault());
     };
   }, []);
 
+
+
+  let devtools = { open: false, orientation: undefined };
+  const threshold = 160;
+
+  const emitEvent = (isOpen) => {
+    window.dispatchEvent(new Event(isOpen ? 'devtools-opened' : 'devtools-closed'));
+  };
+
+  const detectDevTools = ({ emitEvents = true } = {}) => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    const orientation = window.innerWidth > window.innerHeight ? 'horizontal' : 'vertical';
+
+    if (!(heightThreshold && widthThreshold) &&
+      (widthThreshold || heightThreshold)) {
+      if ((!devtools.open || devtools.orientation !== orientation) && emitEvents) {
+        emitEvent(true);
+      }
+      devtools.open = true;
+      devtools.orientation = orientation;
+    } else {
+      if (devtools.open && emitEvents) {
+        emitEvent(false);
+      }
+      devtools.open = false;
+      devtools.orientation = undefined;
+    }
+  };
+
+  setInterval(detectDevTools, 500);
+
+
+
+  setInterval(() => {
+    if (!document.fullscreenElement) {
+      // openFullscreen()
+      setIsFullScreen(false)
+      // document.getElementById('full-screen').click()
+      // alert('Please return to fullscreen mode to continue the exam.');
+    }
+    else {
+      setIsFullScreen(true)
+    }
+  }, 1000);
+
+  function goFullscreen() {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    } else if (document.documentElement.mozRequestFullScreen) { // Firefox
+      document.documentElement.mozRequestFullScreen();
+    } else if (document.documentElement.webkitRequestFullscreen) { // Chrome, Safari and Opera
+      document.documentElement.webkitRequestFullscreen();
+    } else if (document.documentElement.msRequestFullscreen) { // IE/Edge
+      document.documentElement.msRequestFullscreen();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', goFullscreen);
+
+
+  function openFullscreen() {
+    setIsFullScreen(true)
+    var elem = document.getElementById("root");
+    var doc = window.document;
+    var elem = doc.documentElement;
+
+    if (elem.requestFullscreen) {
+
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+
+
+
+  const performAsyncAction = () => {
+    // Simulate an asynchronous action
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        console.log('Async action performed');
+        resolve();
+      }, 2000);
+    });
+  };
   const navigate = useNavigate();
 
   const deadline = "June, 6, 2024";
@@ -52,6 +179,9 @@ const QuizPage = () => {
   useEffect(() => {
     if (quizId) {
       getQuestionsByQuizId(quizId);
+    }
+    if (localStorage?.getItem('reloadquiz-data')) {
+      navigate('/learning/my-courses/1')
     }
   }, [quizId]);
 
@@ -178,10 +308,54 @@ const QuizPage = () => {
     };
   }, []);
 
+
+  const [isFullScreen, setIsFullScreen] = useState(false)
+  //refersh confirmation
+  useEffect(() => {
+    const handleBeforeUnload = (event) => {
+      // Cancel the page reload event
+      event.preventDefault();
+      // Prompt the user for confirmation
+      const confirmationMessage = 'Are you sure you want to reload the page?';
+      event.returnValue = confirmationMessage; // Standard for most browsers
+      return confirmationMessage; // Required for legacy browsers
+    };
+
+    console.log(ans_res)
+    const handleUnload = () => {
+      // performAsyncAction().then(() => {
+      //   attemptQuiz({ quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res })
+
+      //   console.log('Async action completed');
+      // });
+      // Action to perform when the page is reloaded after confirmation
+      // navigate('/learning/my-courses/1')
+      let data = { quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res }
+      localStorage?.setItem('reloadquiz-data',
+        JSON.stringify(data)
+      )
+      console.log('Page reloaded after confirmation');
+    };
+
+    // Attach event listeners
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('unload', handleUnload);
+
+    // Clean up event listeners on component unmount
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('unload', handleUnload);
+    };
+  }, [ans_res]);
+
+
+
+
   return (
     <>
-      <div className="quiz_page_wrapper">
-        <QuizHeader />
+      {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
+      </div> : <div className="quiz_page_wrapper">
+        <QuizHeader from='quiz' />
 
         <Wrapper>
           <div className="quiz_page_container">
@@ -221,8 +395,8 @@ const QuizPage = () => {
                   {`${time.hours.toString().padStart(2, "0")}:${time.minutes
                     .toString()
                     .padStart(2, "0")}:${time.seconds
-                    .toString()
-                    .padStart(2, "0")}`}
+                      .toString()
+                      .padStart(2, "0")}`}
                 </p>
               </div>
               <div
@@ -246,7 +420,7 @@ const QuizPage = () => {
             <div className="quiz_page_mid">
               <div className="quiz_option_number">
                 {currentQuestion == 1 ? (
-                  <img src={quizLeft} alt="rightrow" onClick={() => {}} />
+                  <img src={quizLeft} alt="rightrow" onClick={() => { }} />
                 ) : (
                   <img
                     src={quizLeftActive}
@@ -290,9 +464,9 @@ const QuizPage = () => {
                         particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.question_title?.e
+                              ?.question_title?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.question_title?.h
+                              ?.question_title?.h
                           : "",
                     }}
                   />
@@ -304,80 +478,80 @@ const QuizPage = () => {
                   <div className="tick_box">
                     <input
                       type="radio"
-                      checked={currentValueOfQuestion == "A"}
+                      checked={currentValueOfQuestion == 1}
                       onChange={() => {
-                        settingAnswer("A");
+                        settingAnswer(1);
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value="A"
+                      value={1}
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option1?.e
+                            ?.option1?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option1?.h
+                            ?.option1?.h
                         : ""}
                     </p>
                   </div>
                   <div className="tick_box">
                     <input
                       type="radio"
-                      checked={currentValueOfQuestion == "B"}
+                      checked={currentValueOfQuestion == 2}
                       onChange={() => {
-                        settingAnswer("B");
+                        settingAnswer(2);
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value="B"
+                      value={2}
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option2?.e
+                            ?.option2?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option2?.h
+                            ?.option2?.h
                         : ""}
                     </p>
                   </div>
                   <div className="tick_box">
                     <input
                       type="radio"
-                      checked={currentValueOfQuestion == "C"}
+                      checked={currentValueOfQuestion == 3}
                       onChange={() => {
-                        settingAnswer("C");
+                        settingAnswer(3);
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value="C"
+                      value={3}
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option3?.e
+                            ?.option3?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option3?.h
+                            ?.option3?.h
                         : ""}
                     </p>
                   </div>
                   <div className="tick_box">
                     <input
                       type="radio"
-                      checked={currentValueOfQuestion == "D"}
+                      checked={currentValueOfQuestion == 4}
                       name={`answer-res-${currentQuestion - 1}`}
                       onChange={() => {
-                        settingAnswer("D");
+                        settingAnswer(4);
                       }}
-                      value="D"
+                      value={4}
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
                         ? currentLanguage == "e"
                           ? particularQuizQuestions[currentQuestion - 1]
-                              ?.option4?.e
+                            ?.option4?.e
                           : particularQuizQuestions[currentQuestion - 1]
-                              ?.option4?.h
+                            ?.option4?.h
                         : ""}
                     </p>
                   </div>
@@ -433,7 +607,7 @@ const QuizPage = () => {
             </div>
           </div>
         </Wrapper>
-      </div>
+      </div>}
     </>
   );
 };

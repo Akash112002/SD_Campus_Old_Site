@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./QuizDescription.css";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
 import banner from "../../../../../assets/quizbanner.png";
@@ -12,26 +12,150 @@ const QuizDescription = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
 
-  //refersh confirmation
+
+
   useEffect(() => {
-    const handleBeforeUnload = (event) => {
-      event.preventDefault();
-      // Custom logic to handle the refresh
-      // Display a confirmation message or perform necessary actions
+    const handleKeyDown = (event) => {
+      if (event.ctrlKey && event.shiftKey && event.key === 'I') {
+        event.preventDefault();
+        console.log('Ctrl + Shift + I pressed on Special Page');
+        // Custom behavior here
+      }
     };
-    window.addEventListener("beforeunload", handleBeforeUnload);
+
+    //stop accessing console
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    document.onkeydown = (e) => {
+      if (e.key === 123 || // F12
+        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) || // Ctrl+Shift+I, Ctrl+Shift+J
+        (e.ctrlKey && e.key === 85) || // Ctrl+U
+        (e.ctrlKey && e.shiftKey && e.key === 67)) { // Ctrl+Shift+C
+        console.log('presses')
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    window.addEventListener('devtools-opened', () => {
+      // alert('Developer tools are not allowed during the exam!');
+      // Optionally log out the user or take other actions
+      // window.location.href = '/logout';
+    });
+
+    window.addEventListener('devtools-closed', () => {
+      console.log('Developer tools closed');
+    });
+
+
+    // Attach the event listener
+    // document.addEventListener('keydown', handleKeyDown);
+
+    // Clean up the event listener on component unmount
     return () => {
-      window.removeEventListener("beforeunload", handleBeforeUnload);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('contextmenu', (e) => e.preventDefault());
+      window.removeEventListener('devtools-opened', (e) => e.preventDefault());
+      window.removeEventListener('devtools-closed', (e) => e.preventDefault());
     };
   }, []);
 
+
+
+  let devtools = { open: false, orientation: undefined };
+  const threshold = 160;
+
+  const emitEvent = (isOpen) => {
+    window.dispatchEvent(new Event(isOpen ? 'devtools-opened' : 'devtools-closed'));
+  };
+
+  const detectDevTools = ({ emitEvents = true } = {}) => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    const orientation = window.innerWidth > window.innerHeight ? 'horizontal' : 'vertical';
+
+    if (!(heightThreshold && widthThreshold) &&
+      (widthThreshold || heightThreshold)) {
+      if ((!devtools.open || devtools.orientation !== orientation) && emitEvents) {
+        emitEvent(true);
+      }
+      devtools.open = true;
+      devtools.orientation = orientation;
+    } else {
+      if (devtools.open && emitEvents) {
+        emitEvent(false);
+      }
+      devtools.open = false;
+      devtools.orientation = undefined;
+    }
+  };
+
+  setInterval(detectDevTools, 500);
+
+
+
+  setInterval(() => {
+    if (!document.fullscreenElement) {
+      // openFullscreen()
+      setIsFullScreen(false)
+      // document.getElementById('full-screen').click()
+      // alert('Please return to fullscreen mode to continue the exam.');
+    }
+    else {
+      setIsFullScreen(true)
+    }
+  }, 1000);
+
+  function goFullscreen() {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    } else if (document.documentElement.mozRequestFullScreen) { // Firefox
+      document.documentElement.mozRequestFullScreen();
+    } else if (document.documentElement.webkitRequestFullscreen) { // Chrome, Safari and Opera
+      document.documentElement.webkitRequestFullscreen();
+    } else if (document.documentElement.msRequestFullscreen) { // IE/Edge
+      document.documentElement.msRequestFullscreen();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', goFullscreen);
+
+
+  //refersh confirmation
+  useEffect(() => {
+    const handleBeforeUnload = (event) => {
+      // Cancel the page reload event
+      event.preventDefault();
+      // Prompt the user for confirmation
+      const confirmationMessage = 'Are you sure you want to reload the page?';
+      event.returnValue = confirmationMessage; // Standard for most browsers
+      return confirmationMessage; // Required for legacy browsers
+    };
+
+    const handleUnload = () => {
+      // Action to perform when the page is reloaded after confirmation
+      console.log('Page reloaded after confirmation');
+
+    };
+
+    // Attach event listeners
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('unload', handleUnload);
+
+    // Clean up event listeners on component unmount
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('unload', handleUnload);
+    };
+  }, []);
   //full-screen
   function openFullscreen() {
+    setIsFullScreen(true)
     var elem = document.getElementById("root");
     var doc = window.document;
     var elem = doc.documentElement;
 
     if (elem.requestFullscreen) {
+
       elem.requestFullscreen();
     } else if (elem.webkitRequestFullscreen) {
       /* Safari */
@@ -55,14 +179,14 @@ const QuizDescription = () => {
   }
 
   useEffect(() => {
-    var elem = document.getElementById("root");
+
     if (!document.fullscreenElement) {
-      openFullscreen();
+      // openFullscreen();
     } else {
       // console.log('Ide')
-      closeFullscreen();
+      // closeFullscreen();
     }
-  }, []);
+  }, [document.fullscreenElement]);
 
   //preventing full screen off
   useEffect(() => {
@@ -93,10 +217,13 @@ const QuizDescription = () => {
     }
   }, [quizId]);
 
+  const [isFullScreen, setIsFullScreen] = useState(false)
   return (
     <>
-      <div className="quiz_desctip_wrapper">
-        <QuizHeader title={particularQuizDetails?.quiz_title} />
+      {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
+      </div> : <div className="quiz_desctip_wrapper" id='quiz'>
+        <QuizHeader title={particularQuizDetails?.quiz_title} closeFullscreen={closeFullscreen} />
+
         <Wrapper>
           <div className="quiz_descrip_container">
             <img src={particularQuizDetails?.quiz_banner} alt="banner" />
@@ -104,6 +231,7 @@ const QuizDescription = () => {
             <div className="quiz_descrip">
               <h3 className="quiz_box_title">
                 {" "}
+
                 {particularQuizDetails?.quiz_title}
               </h3>
               <p style={{ border: "1px solid gray" }}></p>
@@ -255,7 +383,7 @@ const QuizDescription = () => {
             </div>
           </div>
         </Wrapper>
-      </div>
+      </div>}
     </>
   );
 };

@@ -35,11 +35,6 @@ const AfterSubmit = () => {
         <Wrapper>
           {quizResult?.is_published ? <QuizResult quizResult={quizResult} /> :
             <div className="aftersubmit_container">
-
-
-
-
-
               <div className="submit_box_mid">
                 <div>
                   <p className="number_circle total">{quizResult?.summary?.noOfQues}</p>
@@ -64,7 +59,6 @@ const AfterSubmit = () => {
               </div>
             </div>
           }
-
         </Wrapper>
       </div>
     </>
