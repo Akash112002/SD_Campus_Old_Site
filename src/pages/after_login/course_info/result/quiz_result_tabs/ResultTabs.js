@@ -69,6 +69,8 @@ export default function ResultTabs({ quizResult }) {
           }}
           indicatorColor="secondary"
           textColor="secondary"
+          variant="scrollable"
+          scrollButtons="auto"
         >
           <Tab label="Summary" {...a11yProps(0)} />
           <Tab label="Difficulty" {...a11yProps(1)} />

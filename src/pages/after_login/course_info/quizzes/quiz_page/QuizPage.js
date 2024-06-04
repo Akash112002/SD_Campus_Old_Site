@@ -380,16 +380,7 @@ const QuizPage = () => {
                 <p>{particularQuizQuestions?.length} Questions :</p>
               </div>
 
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "10px",
-                  background: "#f5e6fe",
-                  padding: "10px 15px",
-                  borderRadius: "20px",
-                }}
-              >
+              <div className="quiz-timer">
                 <MdOutlineTimer className="quiz-page-icon" />
                 <p>
                   {`${time.hours.toString().padStart(2, "0")}:${time.minutes
@@ -430,6 +421,7 @@ const QuizPage = () => {
                         setCurrentQuestion(currentQuestion - 1);
                       }
                     }}
+                    className="quiz-arrow"
                   />
                 )}
                 {particularQuizQuestions?.map((item, index) => {
@@ -453,6 +445,7 @@ const QuizPage = () => {
                       setCurrentQuestion(currentQuestion + 1);
                     }
                   }}
+                  className="quiz-arrow"
                 />
               </div>
 
@@ -480,10 +473,10 @@ const QuizPage = () => {
                       type="radio"
                       checked={currentValueOfQuestion == 1}
                       onChange={() => {
-                        settingAnswer(1);
+                        settingAnswer("1");
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value={1}
+                      value="1"
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
@@ -500,10 +493,10 @@ const QuizPage = () => {
                       type="radio"
                       checked={currentValueOfQuestion == 2}
                       onChange={() => {
-                        settingAnswer(2);
+                        settingAnswer("2");
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value={2}
+                      value="2"
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
@@ -520,10 +513,10 @@ const QuizPage = () => {
                       type="radio"
                       checked={currentValueOfQuestion == 3}
                       onChange={() => {
-                        settingAnswer(3);
+                        settingAnswer("3");
                       }}
                       name={`answer-res-${currentQuestion - 1}`}
-                      value={3}
+                      value="3"
                     />
                     <p>
                       {particularQuizQuestions?.length > 0
@@ -541,9 +534,9 @@ const QuizPage = () => {
                       checked={currentValueOfQuestion == 4}
                       name={`answer-res-${currentQuestion - 1}`}
                       onChange={() => {
-                        settingAnswer(4);
+                        settingAnswer("4");
                       }}
-                      value={4}
+                      value="4"
                     />
                     <p>
                       {particularQuizQuestions?.length > 0

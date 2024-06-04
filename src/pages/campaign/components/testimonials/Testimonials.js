@@ -2,6 +2,21 @@ import React from "react";
 import "./Testimonials.css";
 import testiImg from "../../../../assets/campaign/testi.png";
 import playbtn from "../../../../assets/campaign/playbtn.png";
+import Typography from "@mui/material/Typography";
+import Modal from "@mui/material/Modal";
+import Box from "@mui/material/Box";
+
+const style = {
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: 400,
+  bgcolor: "background.paper",
+  border: "2px solid #000",
+  boxShadow: 24,
+  p: 4,
+};
 
 const Testimonials = () => {
   const testimonials = [
@@ -28,6 +43,10 @@ const Testimonials = () => {
     },
   ];
 
+  const [open, setOpen] = React.useState(false);
+
+  const handleOpen = () => setOpen(!open);
+
   return (
     <>
       <div className="camp_testi_wrapper">
@@ -42,8 +61,33 @@ const Testimonials = () => {
                 <div className="left_img">
                   {" "}
                   <img src={testiImg} alt="testimonial" className="testi_img" />
-                  <img src={playbtn} alt="playbtn" className="testi_play_btn" />
+                  <img
+                    src={playbtn}
+                    alt="playbtn"
+                    className="testi_play_btn"
+                    onClick={handleOpen}
+                  />
                 </div>
+
+                <Modal
+                  open={open}
+                  onClose={handleOpen}
+                  aria-labelledby="modal-modal-title"
+                  aria-describedby="modal-modal-description"
+                >
+                  <Box sx={style}>
+                    <Typography
+                      id="modal-modal-title"
+                      variant="h6"
+                      component="h2"
+                    >
+                      THE VIDEO
+                    </Typography>
+                    <Typography id="modal-modal-description" sx={{ mt: 2 }}>
+                      <iframe src="https://www.youtube.com/embed/rnh0961GmJM"></iframe>
+                    </Typography>
+                  </Box>
+                </Modal>
               </div>
               <div className="testi_box_right">
                 <div className="testi-right_descrip">
