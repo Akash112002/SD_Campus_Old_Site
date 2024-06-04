@@ -19,74 +19,77 @@ const QuizPage = () => {
   //fetching quiz id from url
   const { quizId } = useParams();
 
-
-
-
-
-
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.ctrlKey && event.shiftKey && event.key === 'I') {
+      if (event.ctrlKey && event.shiftKey && event.key === "I") {
         event.preventDefault();
-        console.log('Ctrl + Shift + I pressed on Special Page');
+        console.log("Ctrl + Shift + I pressed on Special Page");
         // Custom behavior here
       }
     };
 
     //stop accessing console
-    document.addEventListener('contextmenu', (e) => e.preventDefault());
+    document.addEventListener("contextmenu", (e) => e.preventDefault());
 
     document.onkeydown = (e) => {
-      if (e.key === 123 || // F12
+      if (
+        e.key === 123 || // F12
         (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) || // Ctrl+Shift+I, Ctrl+Shift+J
         (e.ctrlKey && e.key === 85) || // Ctrl+U
-        (e.ctrlKey && e.shiftKey && e.key === 67)) { // Ctrl+Shift+C
+        (e.ctrlKey && e.shiftKey && e.key === 67)
+      ) {
+        // Ctrl+Shift+C
 
         e.preventDefault();
         return false;
       }
     };
 
-    window.addEventListener('devtools-opened', () => {
+    window.addEventListener("devtools-opened", () => {
       // alert('Developer tools are not allowed during the exam!');
       // Optionally log out the user or take other actions
       // window.location.href = '/logout';
     });
 
-    window.addEventListener('devtools-closed', () => {
-      console.log('Developer tools closed');
+    window.addEventListener("devtools-closed", () => {
+      console.log("Developer tools closed");
     });
-
 
     // Attach the event listener
     // document.addEventListener('keydown', handleKeyDown);
 
     // Clean up the event listener on component unmount
     return () => {
-      document.removeEventListener('keydown', handleKeyDown);
-      document.removeEventListener('contextmenu', (e) => e.preventDefault());
-      window.removeEventListener('devtools-opened', (e) => e.preventDefault());
-      window.removeEventListener('devtools-closed', (e) => e.preventDefault());
+      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("contextmenu", (e) => e.preventDefault());
+      window.removeEventListener("devtools-opened", (e) => e.preventDefault());
+      window.removeEventListener("devtools-closed", (e) => e.preventDefault());
     };
   }, []);
-
-
 
   let devtools = { open: false, orientation: undefined };
   const threshold = 160;
 
   const emitEvent = (isOpen) => {
-    window.dispatchEvent(new Event(isOpen ? 'devtools-opened' : 'devtools-closed'));
+    window.dispatchEvent(
+      new Event(isOpen ? "devtools-opened" : "devtools-closed")
+    );
   };
 
   const detectDevTools = ({ emitEvents = true } = {}) => {
     const widthThreshold = window.outerWidth - window.innerWidth > threshold;
     const heightThreshold = window.outerHeight - window.innerHeight > threshold;
-    const orientation = window.innerWidth > window.innerHeight ? 'horizontal' : 'vertical';
+    const orientation =
+      window.innerWidth > window.innerHeight ? "horizontal" : "vertical";
 
-    if (!(heightThreshold && widthThreshold) &&
-      (widthThreshold || heightThreshold)) {
-      if ((!devtools.open || devtools.orientation !== orientation) && emitEvents) {
+    if (
+      !(heightThreshold && widthThreshold) &&
+      (widthThreshold || heightThreshold)
+    ) {
+      if (
+        (!devtools.open || devtools.orientation !== orientation) &&
+        emitEvents
+      ) {
         emitEvent(true);
       }
       devtools.open = true;
@@ -102,42 +105,40 @@ const QuizPage = () => {
 
   setInterval(detectDevTools, 500);
 
-
-
   setInterval(() => {
     if (!document.fullscreenElement) {
       // openFullscreen()
-      setIsFullScreen(false)
+      setIsFullScreen(false);
       // document.getElementById('full-screen').click()
       // alert('Please return to fullscreen mode to continue the exam.');
-    }
-    else {
-      setIsFullScreen(true)
+    } else {
+      setIsFullScreen(true);
     }
   }, 1000);
 
   function goFullscreen() {
     if (document.documentElement.requestFullscreen) {
       document.documentElement.requestFullscreen();
-    } else if (document.documentElement.mozRequestFullScreen) { // Firefox
+    } else if (document.documentElement.mozRequestFullScreen) {
+      // Firefox
       document.documentElement.mozRequestFullScreen();
-    } else if (document.documentElement.webkitRequestFullscreen) { // Chrome, Safari and Opera
+    } else if (document.documentElement.webkitRequestFullscreen) {
+      // Chrome, Safari and Opera
       document.documentElement.webkitRequestFullscreen();
-    } else if (document.documentElement.msRequestFullscreen) { // IE/Edge
+    } else if (document.documentElement.msRequestFullscreen) {
+      // IE/Edge
       document.documentElement.msRequestFullscreen();
     }
   }
-  document.addEventListener('DOMContentLoaded', goFullscreen);
-
+  document.addEventListener("DOMContentLoaded", goFullscreen);
 
   function openFullscreen() {
-    setIsFullScreen(true)
+    setIsFullScreen(true);
     var elem = document.getElementById("root");
     var doc = window.document;
     var elem = doc.documentElement;
 
     if (elem.requestFullscreen) {
-
       elem.requestFullscreen();
     } else if (elem.webkitRequestFullscreen) {
       /* Safari */
@@ -148,13 +149,11 @@ const QuizPage = () => {
     }
   }
 
-
-
   const performAsyncAction = () => {
     // Simulate an asynchronous action
     return new Promise((resolve) => {
       setTimeout(() => {
-        console.log('Async action performed');
+        console.log("Async action performed");
         resolve();
       }, 2000);
     });
@@ -180,8 +179,8 @@ const QuizPage = () => {
     if (quizId) {
       getQuestionsByQuizId(quizId);
     }
-    if (localStorage?.getItem('reloadquiz-data')) {
-      navigate('/learning/my-courses/1')
+    if (localStorage?.getItem("reloadquiz-data")) {
+      navigate("/learning/my-courses/1");
     }
   }, [quizId]);
 
@@ -280,10 +279,10 @@ const QuizPage = () => {
 
   //automatically-submit
   useEffect(() => {
-    console.log('time', time)
+    console.log("time", time);
     if (time?.seconds == 35 || time?.minutes == 0) {
-      console.log('came')
-      document?.getElementById('submit-quiz')?.click()
+      console.log("came");
+      document?.getElementById("submit-quiz")?.click();
       attemptQuiz({ quizId: quizId, timeLeft: 0, ans_res: ans_res });
     }
   }, [time]);
@@ -311,19 +310,17 @@ const QuizPage = () => {
     };
   }, []);
 
-
-  const [isFullScreen, setIsFullScreen] = useState(false)
+  const [isFullScreen, setIsFullScreen] = useState(false);
   //refersh confirmation
   useEffect(() => {
     const handleBeforeUnload = (event) => {
       // Cancel the page reload event
       event.preventDefault();
       // Prompt the user for confirmation
-      const confirmationMessage = 'Are you sure you want to reload the page?';
+      const confirmationMessage = "Are you sure you want to reload the page?";
       event.returnValue = confirmationMessage; // Standard for most browsers
       return confirmationMessage; // Required for legacy browsers
     };
-
 
     const handleUnload = () => {
       // performAsyncAction().then(() => {
@@ -333,21 +330,19 @@ const QuizPage = () => {
       // });
       // Action to perform when the page is reloaded after confirmation
       // navigate('/learning/my-courses/1')
-      let data = { quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res }
-      localStorage?.setItem('reloadquiz-data',
-        JSON.stringify(data)
-      )
-      console.log('Page reloaded after confirmation');
+      let data = { quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res };
+      localStorage?.setItem("reloadquiz-data", JSON.stringify(data));
+      console.log("Page reloaded after confirmation");
     };
 
     // Attach event listeners
-    window.addEventListener('beforeunload', handleBeforeUnload);
-    window.addEventListener('unload', handleUnload);
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    window.addEventListener("unload", handleUnload);
 
     // Clean up event listeners on component unmount
     return () => {
-      window.removeEventListener('beforeunload', handleBeforeUnload);
-      window.removeEventListener('unload', handleUnload);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
+      window.removeEventListener("unload", handleUnload);
     };
   }, [ans_res]);
 
@@ -364,274 +359,300 @@ const QuizPage = () => {
     }
   }
 
-
-
   return (
     <>
-      {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
-      </div> : <div className="quiz_page_wrapper">
-        <QuizHeader from='quiz' closeFullscreen={closeFullscreen} quizId={quizId} timeLeft={time?.minutes} ans_res={ans_res} />
+      {!isFullScreen ? (
+        <div className="modal-full-screen">
+          {" "}
+          <button id="full-screen" onClick={() => openFullscreen()}>
+            Go Full screen
+          </button>
+        </div>
+      ) : (
+        <div className="quiz_page_wrapper">
+          <QuizHeader
+            from="quiz"
+            closeFullscreen={closeFullscreen}
+            quizId={quizId}
+            timeLeft={time?.minutes}
+            ans_res={ans_res}
+          />
 
-        <Wrapper>
-          <div className="quiz_page_container">
-            <div className="quiz_page_upper">
-              <div
-                style={{ display: "flex", alignItems: "center", gap: "10px" }}
-              >
-                {" "}
-                <TfiMenuAlt
-                  className="quiz-page-icon"
-                  onClick={showpopup}
-                  style={{ cursor: "pointer" }}
-                />{" "}
-                {open && (
-                  <QuizDetailPopup
-                    setCurrentQuestion={setCurrentQuestion}
-                    currentQuestion={setCurrentQuestion}
-                    ans_res={ans_res}
-                    showpopup={showpopup}
-                  />
-                )}
-                <p>{particularQuizQuestions?.length} Questions :</p>
-              </div>
+          <Wrapper>
+            <div className="quiz_page_container">
+              <div className="quiz_page_upper">
+                <div
+                  style={{ display: "flex", alignItems: "center", gap: "10px" }}
+                >
+                  {" "}
+                  <TfiMenuAlt
+                    className="quiz-page-icon"
+                    onClick={showpopup}
+                    style={{ cursor: "pointer" }}
+                  />{" "}
+                  {open && (
+                    <QuizDetailPopup
+                      setCurrentQuestion={setCurrentQuestion}
+                      currentQuestion={setCurrentQuestion}
+                      ans_res={ans_res}
+                      showpopup={showpopup}
+                    />
+                  )}
+                  <p>{particularQuizQuestions?.length} Questions :</p>
+                </div>
 
-              <div className="quiz-timer">
-                <MdOutlineTimer className="quiz-page-icon" />
-                <p>
-                  {`${time.hours.toString().padStart(2, "0")}:${time.minutes
-                    .toString()
-                    .padStart(2, "0")}:${time.seconds
+                <div className="quiz-timer">
+                  <MdOutlineTimer className="quiz-page-icon" />
+                  <p>
+                    {`${time.hours.toString().padStart(2, "0")}:${time.minutes
+                      .toString()
+                      .padStart(2, "0")}:${time.seconds
                       .toString()
                       .padStart(2, "0")}`}
-                </p>
+                  </p>
+                </div>
+                <div
+                  style={{ cursor: "pointer" }}
+                  onClick={() => {
+                    if (currentLanguage == "e") {
+                      setCurrentLanguage("h");
+                    } else {
+                      setCurrentLanguage("e");
+                    }
+                  }}
+                >
+                  {currentLanguage == "e" ? (
+                    <img src={engIcon} alt="english" />
+                  ) : (
+                    // ""
+                    <p className="hindi-symbol">अ</p>
+                  )}
+                </div>
               </div>
-              <div
-                style={{ cursor: "pointer" }}
-                onClick={() => {
-                  if (currentLanguage == "e") {
-                    setCurrentLanguage("h");
-                  } else {
-                    setCurrentLanguage("e");
-                  }
-                }}
-              >
-                {currentLanguage == "e" ? (
-                  <img src={engIcon} alt="english" />
-                ) : (
-                  "Hindi"
-                )}
-              </div>
-            </div>
 
-            <div className="quiz_page_mid">
-              <div className="quiz_option_number">
-                {currentQuestion == 1 ? (
-                  <img src={quizLeft} alt="rightrow" onClick={() => { }} />
-                ) : (
+              <div className="quiz_page_mid">
+                <div className="quiz_option_number">
+                  {currentQuestion == 1 ? (
+                    <img src={quizLeft} alt="rightrow" onClick={() => {}} />
+                  ) : (
+                    <img
+                      src={quizLeftActive}
+                      alt="rightrow"
+                      onClick={() => {
+                        if (currentQuestion > 1) {
+                          setCurrentQuestion(currentQuestion - 1);
+                        }
+                      }}
+                      className="quiz-arrow"
+                    />
+                  )}
+                  {particularQuizQuestions?.map((item, index) => {
+                    return (
+                      <p
+                        onClick={() => setCurrentQuestion(index + 1)}
+                        style={{
+                          background: currentQuestion == index + 1 && "#ae3cf5",
+                          color: currentQuestion == index + 1 && "#fff",
+                        }}
+                      >
+                        {index + 1}
+                      </p>
+                    );
+                  })}
                   <img
-                    src={quizLeftActive}
+                    src={quizRight}
                     alt="rightrow"
                     onClick={() => {
-                      if (currentQuestion > 1) {
-                        setCurrentQuestion(currentQuestion - 1);
+                      if (currentQuestion < particularQuizQuestions?.length) {
+                        setCurrentQuestion(currentQuestion + 1);
                       }
                     }}
                     className="quiz-arrow"
                   />
-                )}
-                {particularQuizQuestions?.map((item, index) => {
-                  return (
-                    <p
-                      onClick={() => setCurrentQuestion(index + 1)}
-                      style={{
-                        background: currentQuestion == index + 1 && "#ae3cf5",
-                        color: currentQuestion == index + 1 && "#fff",
+                </div>
+
+                <div className="quiz_ques_ans">
+                  <h3 className="quiz_question">
+                    <div
+                      dangerouslySetInnerHTML={{
+                        __html:
+                          particularQuizQuestions?.length > 0
+                            ? currentLanguage == "e"
+                              ? particularQuizQuestions[currentQuestion - 1]
+                                  ?.question_title?.e
+                              : particularQuizQuestions[currentQuestion - 1]
+                                  ?.question_title?.h
+                            : "",
+                      }}
+                    />
+                  </h3>
+
+                  <div className="quiz_options">
+                    {/* {particularQuizQuestions?.length > 0 && particularQuizQuestions[currentQuestion - 1]?.map((item, index) => {
+                    return (<> */}
+                    <div
+                      className="tick_box"
+                      style={{ cursor: "pointer" }}
+                      onClick={() => {
+                        document.getElementById("option1").checked = true;
+                        settingAnswer("1");
                       }}
                     >
-                      {index + 1}
-                    </p>
-                  );
-                })}
-                <img
-                  src={quizRight}
-                  alt="rightrow"
+                      <input
+                        type="radio"
+                        id="option1"
+                        checked={currentValueOfQuestion == 1}
+                        onChange={() => {
+                          settingAnswer("1");
+                        }}
+                        name={`answer-res-${currentQuestion - 1}`}
+                        value="1"
+                      />
+                      <p>
+                        {particularQuizQuestions?.length > 0
+                          ? currentLanguage == "e"
+                            ? particularQuizQuestions[currentQuestion - 1]
+                                ?.option1?.e
+                            : particularQuizQuestions[currentQuestion - 1]
+                                ?.option1?.h
+                          : ""}
+                      </p>
+                    </div>
+                    <div
+                      className="tick_box"
+                      onClick={() => {
+                        document.getElementById("option2").checked = true;
+                        settingAnswer("2");
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        id="option2"
+                        checked={currentValueOfQuestion == 2}
+                        onChange={() => {
+                          settingAnswer("2");
+                        }}
+                        name={`answer-res-${currentQuestion - 1}`}
+                        value="2"
+                      />
+                      <p>
+                        {particularQuizQuestions?.length > 0
+                          ? currentLanguage == "e"
+                            ? particularQuizQuestions[currentQuestion - 1]
+                                ?.option2?.e
+                            : particularQuizQuestions[currentQuestion - 1]
+                                ?.option2?.h
+                          : ""}
+                      </p>
+                    </div>
+                    <div
+                      className="tick_box"
+                      onClick={() => {
+                        document.getElementById("option3").checked = true;
+                        settingAnswer("3");
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        id="option3"
+                        checked={currentValueOfQuestion == 3}
+                        onChange={() => {
+                          settingAnswer("3");
+                        }}
+                        name={`answer-res-${currentQuestion - 1}`}
+                        value="3"
+                      />
+                      <p>
+                        {particularQuizQuestions?.length > 0
+                          ? currentLanguage == "e"
+                            ? particularQuizQuestions[currentQuestion - 1]
+                                ?.option3?.e
+                            : particularQuizQuestions[currentQuestion - 1]
+                                ?.option3?.h
+                          : ""}
+                      </p>
+                    </div>
+                    <div
+                      className="tick_box"
+                      onClick={() => {
+                        document.getElementById("option4").checked = true;
+                        settingAnswer("4");
+                      }}
+                    >
+                      <input
+                        type="radio"
+                        id="option4"
+                        checked={currentValueOfQuestion == 4}
+                        name={`answer-res-${currentQuestion - 1}`}
+                        onChange={() => {
+                          settingAnswer("4");
+                        }}
+                        value="4"
+                      />
+                      <p>
+                        {particularQuizQuestions?.length > 0
+                          ? currentLanguage == "e"
+                            ? particularQuizQuestions[currentQuestion - 1]
+                                ?.option4?.e
+                            : particularQuizQuestions[currentQuestion - 1]
+                                ?.option4?.h
+                          : ""}
+                      </p>
+                    </div>
+                    {/* </>) */}
+                    {/* })} */}
+                  </div>
+                  <div className="quiz_clear_option">
+                    <button onClick={() => handleClearOption()}>
+                      {" "}
+                      Clear Option
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <p style={{ border: "1px solid gray", marginTop: "2rem" }}></p>
+              <div className="quiz_page_lower">
+                <div
+                  className="arrow_btn_div"
+                  style={{}}
+                  onClick={() => {
+                    if (currentQuestion > 1) {
+                      setCurrentQuestion(currentQuestion - 1);
+                    }
+                  }}
+                >
+                  {currentQuestion == 1 ? (
+                    <img src={quizLeft} alt="quizicon" />
+                  ) : (
+                    <img src={quizLeftActive} alt="quizicon" />
+                  )}
+
+                  <p>Previous</p>
+                </div>
+                <div>
+                  <SubmitPopup
+                    ans_res={ans_res}
+                    attemptQuiz={attemptQuiz}
+                    quizId={quizId}
+                    timeLeft={time?.minutes}
+                  />
+                </div>
+                <div
+                  className="arrow_btn_div"
                   onClick={() => {
                     if (currentQuestion < particularQuizQuestions?.length) {
                       setCurrentQuestion(currentQuestion + 1);
                     }
                   }}
-                  className="quiz-arrow"
-                />
-              </div>
-
-              <div className="quiz_ques_ans">
-                <h3 className="quiz_question">
-                  <div
-                    dangerouslySetInnerHTML={{
-                      __html:
-                        particularQuizQuestions?.length > 0
-                          ? currentLanguage == "e"
-                            ? particularQuizQuestions[currentQuestion - 1]
-                              ?.question_title?.e
-                            : particularQuizQuestions[currentQuestion - 1]
-                              ?.question_title?.h
-                          : "",
-                    }}
-                  />
-                </h3>
-
-                <div className="quiz_options">
-                  {/* {particularQuizQuestions?.length > 0 && particularQuizQuestions[currentQuestion - 1]?.map((item, index) => {
-                    return (<> */}
-                  <div className="tick_box" style={{ cursor: 'pointer' }} onClick={() => {
-                    document.getElementById('option1').checked = true
-                    settingAnswer("1")
-                  }}>
-                    <input
-                      type="radio"
-                      id='option1'
-                      checked={currentValueOfQuestion == 1}
-                      onChange={() => {
-                        settingAnswer("1");
-                      }}
-                      name={`answer-res-${currentQuestion - 1}`}
-                      value="1"
-                    />
-                    <p>
-                      {particularQuizQuestions?.length > 0
-                        ? currentLanguage == "e"
-                          ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option1?.e
-                          : particularQuizQuestions[currentQuestion - 1]
-                            ?.option1?.h
-                        : ""}
-                    </p>
-                  </div>
-                  <div className="tick_box" onClick={() => {
-                    document.getElementById('option2').checked = true
-                    settingAnswer("2")
-                  }}>
-                    <input
-                      type="radio"
-                      id='option2'
-                      checked={currentValueOfQuestion == 2}
-                      onChange={() => {
-                        settingAnswer("2");
-                      }}
-                      name={`answer-res-${currentQuestion - 1}`}
-                      value="2"
-                    />
-                    <p>
-                      {particularQuizQuestions?.length > 0
-                        ? currentLanguage == "e"
-                          ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option2?.e
-                          : particularQuizQuestions[currentQuestion - 1]
-                            ?.option2?.h
-                        : ""}
-                    </p>
-                  </div>
-                  <div className="tick_box" onClick={() => {
-                    document.getElementById('option3').checked = true
-                    settingAnswer("3")
-                  }}>
-                    <input
-                      type="radio"
-                      id='option3'
-                      checked={currentValueOfQuestion == 3}
-                      onChange={() => {
-                        settingAnswer("3");
-                      }}
-                      name={`answer-res-${currentQuestion - 1}`}
-                      value="3"
-                    />
-                    <p>
-                      {particularQuizQuestions?.length > 0
-                        ? currentLanguage == "e"
-                          ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option3?.e
-                          : particularQuizQuestions[currentQuestion - 1]
-                            ?.option3?.h
-                        : ""}
-                    </p>
-                  </div>
-                  <div className="tick_box" onClick={() => {
-                    document.getElementById('option4').checked = true
-                    settingAnswer("4")
-                  }}>
-                    <input
-                      type="radio"
-                      id='option4'
-                      checked={currentValueOfQuestion == 4}
-                      name={`answer-res-${currentQuestion - 1}`}
-                      onChange={() => {
-                        settingAnswer("4");
-                      }}
-                      value="4"
-                    />
-                    <p>
-                      {particularQuizQuestions?.length > 0
-                        ? currentLanguage == "e"
-                          ? particularQuizQuestions[currentQuestion - 1]
-                            ?.option4?.e
-                          : particularQuizQuestions[currentQuestion - 1]
-                            ?.option4?.h
-                        : ""}
-                    </p>
-                  </div>
-                  {/* </>) */}
-                  {/* })} */}
-                </div>
-                <div className="quiz_clear_option">
-                  <button onClick={() => handleClearOption()}>
-                    {" "}
-                    Clear Option
-                  </button>
+                >
+                  <p>Next</p>
+                  <img src={quizRight} alt="quizicon" />
                 </div>
               </div>
             </div>
-            <p style={{ border: "1px solid gray", marginTop: "2rem" }}></p>
-            <div className="quiz_page_lower">
-              <div
-                className="arrow_btn_div"
-                style={{}}
-                onClick={() => {
-                  if (currentQuestion > 1) {
-                    setCurrentQuestion(currentQuestion - 1);
-                  }
-                }}
-              >
-                {currentQuestion == 1 ? (
-                  <img src={quizLeft} alt="quizicon" />
-                ) : (
-                  <img src={quizLeftActive} alt="quizicon" />
-                )}
-
-                <p>Previous</p>
-              </div>
-              <div>
-                <SubmitPopup
-                  ans_res={ans_res}
-                  attemptQuiz={attemptQuiz}
-                  quizId={quizId}
-                  timeLeft={time?.minutes}
-                />
-              </div>
-              <div
-                className="arrow_btn_div"
-                onClick={() => {
-                  if (currentQuestion < particularQuizQuestions?.length) {
-                    setCurrentQuestion(currentQuestion + 1);
-                  }
-                }}
-              >
-                <p>Next</p>
-                <img src={quizRight} alt="quizicon" />
-              </div>
-            </div>
-          </div>
-        </Wrapper>
-      </div>}
+          </Wrapper>
+        </div>
+      )}
     </>
   );
 };

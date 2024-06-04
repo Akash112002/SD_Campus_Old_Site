@@ -152,6 +152,17 @@
   cursor: pointer;
 }
 
+.hindi-symbol {
+  background: rgba(242, 236, 255, 1);
+  height: 32px;
+  width: 32px;
+  border-radius: 50%;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 @media (max-width: 768px) {
   .quiz_option_number {
     display: flex;
@@ -216,6 +227,11 @@
   }
 
   .quiz-timer > p {
-    font-size: 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .quiz-timer {
+    padding: 10px;
+    gap: 5px;
   }
 }

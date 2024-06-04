@@ -37,9 +37,11 @@
   overflow-y: scroll;
   border-radius: 0px 0px 10px 10px;
 }
+
 .result_data {
   padding: 1rem;
 }
+
 table {
   width: 100%;
   border-spacing: 0px;

@@ -84,29 +84,34 @@ const Summary = ({ quizResult }) => {
                   <div className="circular-container">
                     {" "}
                     <CircularProgressbar
-                      value={quizResult?.myScore}
-                      text={`${quizResult?.myScore?.number}`}
+                      value={Math.floor(quizResult?.myScore?.number)}
+                      text={`${Math.floor(quizResult?.myScore?.number)}`}
                     />
                   </div>{" "}
                   <h3>
-                    {quizResult?.myScore?.number}/{quizResult?.totalMarks}
+                    {Math.floor(quizResult?.myScore?.number)} /{" "}
+                    {Math.floor(quizResult?.totalMarks)}
                   </h3>
                 </div>
-                <div className="circular-container">
-                  {" "}
-                  <CircularProgressbar
-                    value={quizResult?.accuracy?.percentage * 100}
-                    text={`${quizResult?.accuracy?.percentage * 100} %`}
-                    maxValue={50}
-                  />
+                <div>
+                  <div className="circular-container">
+                    {" "}
+                    <CircularProgressbar
+                      value={quizResult?.accuracy?.percentage * 100}
+                      text={`${quizResult?.accuracy?.percentage * 100} %`}
+                      maxValue={50}
+                    />
+                  </div>
                   <h3>Accuracy</h3>
                 </div>
-                <div className="circular-container">
-                  {" "}
-                  <CircularProgressbar
-                    value={quizResult?.toperScore?.percentage * 100}
-                    text={`${quizResult?.toperScore?.percentage * 100} %`}
-                  />
+                <div>
+                  <div className="circular-container">
+                    {" "}
+                    <CircularProgressbar
+                      value={quizResult?.toperScore?.percentage * 100}
+                      text={`${quizResult?.toperScore?.percentage * 100} %`}
+                    />
+                  </div>
                   <h3>Topper's Score</h3>
                 </div>
               </div>

@@ -1,6 +1,6 @@
 .popup-overlay {
   position: fixed;
-  top: 17%;
+  top: 15%;
   left: 8%;
   width: 22rem;
   height: 100%;
@@ -35,35 +35,36 @@
   gap: 10px;
 }
 
-.popup-upper>div {
+.popup-upper > div {
   display: flex;
   align-items: center;
   gap: 5px;
 }
 
-.attempted>span {
+.attempted > span {
   background: rgba(30, 112, 38, 1);
   padding: 3px 1rem;
   color: #fff;
 }
 
-.marked>span {
+.marked > span {
   background: rgba(255, 213, 0, 1);
   padding: 3px 1rem;
 }
 
-.not-attempted>span {
+.not-attempted > span {
   background: lightyellow;
   color: #fff;
   padding: 3px 1rem;
+  color: #000;
 }
 
-.not-visited>span {
+.not-visited > span {
   background: #fff;
   padding: 3px 1rem;
 }
 
-.mark-answered>span {
+.mark-answered > span {
   background: rgba(255, 213, 0, 1);
   padding: 3px 1rem;
 }
@@ -84,7 +85,7 @@
   padding: 10px;
 }
 
-.popup-lower_options>p {
+.popup-lower_options > p {
   padding: 10px 12px;
   font-size: 0.8rem;
   background: var(--secondaryColor);
@@ -101,7 +102,7 @@
   padding: 12px;
 }
 
-.popup-lower-ques>p {
+.popup-lower-ques > p {
   padding: 5px 1rem;
   border: 1px solid gray;
   cursor: pointer;
