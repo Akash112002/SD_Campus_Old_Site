@@ -14,7 +14,7 @@ function SimpleDialog(props) {
     ans_res,
     quizId,
     timeLeft,
-    attemptQuiz,
+    attemptQuiz, batchSlug
   } = props;
 
   const handleClose = () => {
@@ -72,14 +72,14 @@ function SimpleDialog(props) {
         <div className="submit_box_lower">
           <p onClick={handleClose}>No</p>
           <div
-            // to='/after-submit'
+            // to='/quiz-result'
 
             //   state={{
             //     attempted: selectedCount,
             //     total: ans_res
             //   }}
             onClick={() => {
-              navigate(`/after-submit/${quizId}`, {
+              navigate(`/quiz-result/${quizId}/${batchSlug}`, {
                 state: {
                   attempted: selectedCount,
                   total: ans_res,
@@ -108,8 +108,10 @@ export default function SubmitPopup({
   ans_res,
   quizId,
   timeLeft,
-  attemptQuiz,
+  attemptQuiz, batchSlug
 }) {
+
+
   const [open, setOpen] = React.useState(false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
 
@@ -128,6 +130,7 @@ export default function SubmitPopup({
         <button>Submit</button>
       </div>
       <SimpleDialog
+        batchSlug={batchSlug}
         ans_res={ans_res}
         selectedValue={selectedValue}
         open={open}

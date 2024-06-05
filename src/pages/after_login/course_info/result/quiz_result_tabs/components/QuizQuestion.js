@@ -1,9 +1,13 @@
 import pencil from "../../../../../../assets/pencil.png";
 import notepad from "../../../../../../assets/notepad.png";
 import correct from "../../../../../../assets/correct.png";
-import { FaAngleDown } from "react-icons/fa6";
+import { FaAngleDown, FaAngleUp } from "react-icons/fa6";
+import { useState } from "react";
 
 const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
+
+
+  const [explanation, setExplanation] = useState(false)
   return (
     <>
       <div className="summary_ques_box">
@@ -14,7 +18,7 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
                 currentLanguage == "e"
                   ? quizResult?.response[currentQuestion - 1]?.question_title?.e
                   : quizResult?.response[currentQuestion - 1]?.question_title
-                      ?.h,
+                    ?.h,
             }}
           />
         </div>
@@ -28,13 +32,13 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
                   parseInt(
                     quizResult?.response[currentQuestion - 1]?.correctOption
                   )) ==
-                1
+                  1
                   ? "2px solid green"
                   : quizResult?.response[currentQuestion - 1]?.correctOption ==
                     "1"
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                      "1" && "2px solid red",
+                    ? "2px solid green"
+                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
+                    "1" && "2px solid red",
             }}
           >
             <input
@@ -58,13 +62,13 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
                   parseInt(
                     quizResult?.response[currentQuestion - 1]?.correctOption
                   )) ==
-                2
+                  2
                   ? "2px solid green"
                   : quizResult?.response[currentQuestion - 1]?.correctOption ==
                     "2"
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                      "2" && "2px solid red",
+                    ? "2px solid green"
+                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
+                    "2" && "2px solid red",
             }}
           >
             {" "}
@@ -89,13 +93,13 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
                   parseInt(
                     quizResult?.response[currentQuestion - 1]?.correctOption
                   )) ==
-                3
+                  3
                   ? "2px solid green"
                   : quizResult?.response[currentQuestion - 1]?.correctOption ==
                     "3"
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                      "3" && "2px solid red",
+                    ? "2px solid green"
+                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
+                    "3" && "2px solid red",
             }}
           >
             {" "}
@@ -120,13 +124,13 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
                   parseInt(
                     quizResult?.response[currentQuestion - 1]?.correctOption
                   )) ==
-                4
+                  4
                   ? "2px solid green"
                   : quizResult?.response[currentQuestion - 1]?.correctOption ==
                     "4"
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                      "4" && "2px solid red",
+                    ? "2px solid green"
+                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
+                    "4" && "2px solid red",
             }}
           >
             {" "}
@@ -186,11 +190,16 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div>
             {" "}
             <img src={notepad} alt="" />
-            <p>
-              Explanation <FaAngleDown />
+            <p onClick={() => setExplanation(!explanation)}>
+              Explanation{explanation ? <FaAngleUp /> : <FaAngleDown />}
             </p>
+
           </div>
+
         </div>
+        {explanation && <div className="explanation">
+          {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.answer?.e : quizResult?.response[currentQuestion - 1]?.answer?.h}
+        </div>}
       </div>
     </>
   );

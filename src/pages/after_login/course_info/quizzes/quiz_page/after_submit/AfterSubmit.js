@@ -6,9 +6,10 @@ import hourglass from "../../../../../../assets/hourglass.png";
 import { useLocation, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 import QuizResult from "../../../result/QuizResult";
+import { CircularProgress } from "@mui/material";
 
 const AfterSubmit = () => {
-  const { quizId } = useParams();
+  const { quizId, batchSlug } = useParams();
 
   //location state data
   const location = useLocation();
@@ -36,13 +37,19 @@ const AfterSubmit = () => {
       }
     }
   }
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    if (quizResult) {
+      setLoading(false)
+    }
+  }, [quizResult])
   return (
     <>
       <div className="aftersubmit_wrapper">
-        <QuizHeader closeFullscreen={closeFullscreen} from="quiz-result" />
+        <QuizHeader closeFullscreen={closeFullscreen} from="quiz-result" batchSlug={batchSlug} />
 
         <Wrapper>
-          {quizResult?.is_published ? (
+          {loading ? <div style={{ display: 'flex', width: '100%', height: '70vh', alignItems: 'center', justifyContent: 'center' }}><CircularProgress /></div> : (quizResult?.is_published ? (
             <QuizResult quizResult={quizResult} />
           ) : (
             <div className="aftersubmit_container">
@@ -76,7 +83,7 @@ const AfterSubmit = () => {
                 <p>Your result yet to publish.</p>
               </div>
             </div>
-          )}
+          ))}
         </Wrapper>
       </div>
     </>

@@ -185,11 +185,11 @@ const App = () => {
           <Route path="/subject-details" element={<SubjectDetails />} />
 
           <Route
-            path="/quiz-description/:quizId"
+            path="/quiz-description/:quizId/:batchSlug"
             element={<QuizDescription />}
           />
-          <Route path="/quiz-page/:quizId" element={<QuizPage />} />
-          <Route path="/after-submit/:quizId" element={<AfterSubmit />} />
+          <Route path="/quiz-page/:quizId/:batchSlug" element={<QuizPage />} />
+          <Route path="/quiz-result/:quizId/:batchSlug" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />
           <Route
             path="/live-lecture/:batchSlug/:hashId"

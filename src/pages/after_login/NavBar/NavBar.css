@@ -117,7 +117,7 @@
   margin-bottom: 10px;
   width: 100%;
   border-radius: 10px;
-  border-left: 2px solid var(--secondaryColor);
+  /* border-left: 2px solid var(--secondaryColor); */
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
 

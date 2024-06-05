@@ -6,10 +6,13 @@ import Course_Details from "../../course_details/Course_Details"
 import MyCourses from "../../my_courses/MyCourses"
 import { CoursesData } from "../../../../context/courses/Courses"
 import CourseInfo from "../../course_info/CourseInfo"
+import { useLocation } from "react-router-dom"
 
 
 const CourseInfoAfterLogin = () => {
 
+    const location = useLocation()
+    console.log("location", location)
     const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
     return (
         <>
@@ -22,7 +25,7 @@ const CourseInfoAfterLogin = () => {
                 <div>
                     {" "}
                     <SideBar />
-                    <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}><CourseInfo from='after-login' /></div>
+                    <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px' }}><CourseInfo test={location?.state?.test} from='after-login' /></div>
                 </div>
 
 

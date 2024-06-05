@@ -10,7 +10,7 @@ import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizDescription = () => {
   //fetching quiz id from url
-  const { quizId } = useParams();
+  const { quizId, batchSlug } = useParams();
 
 
 
@@ -222,7 +222,7 @@ const QuizDescription = () => {
     <>
       {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
       </div> : <div className="quiz_desctip_wrapper" id='quiz'>
-        <QuizHeader title={particularQuizDetails?.quiz_title} closeFullscreen={closeFullscreen} />
+        <QuizHeader title={particularQuizDetails?.quiz_title} closeFullscreen={closeFullscreen} batchSlug={batchSlug} />
 
         <Wrapper>
           <div className="quiz_descrip_container">
@@ -367,7 +367,7 @@ const QuizDescription = () => {
                 </div>
                 <div
                   onClick={() => {
-                    navigate(`/quiz-page/${quizId}`, {
+                    navigate(`/quiz-page/${quizId}/${batchSlug}`, {
                       state: {
                         duration: particularQuizDetails?.quiz_duration,
                       },

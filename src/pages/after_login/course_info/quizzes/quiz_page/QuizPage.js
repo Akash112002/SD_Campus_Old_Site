@@ -17,7 +17,7 @@ import QuizDetailPopup from "../../../../../components/QuizDetailsPopup/QuizDeta
 
 const QuizPage = () => {
   //fetching quiz id from url
-  const { quizId } = useParams();
+  const { quizId, batchSlug } = useParams();
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -371,6 +371,7 @@ const QuizPage = () => {
       ) : (
         <div className="quiz_page_wrapper">
           <QuizHeader
+            batchSlug={batchSlug}
             from="quiz"
             closeFullscreen={closeFullscreen}
             quizId={quizId}
@@ -407,8 +408,8 @@ const QuizPage = () => {
                     {`${time.hours.toString().padStart(2, "0")}:${time.minutes
                       .toString()
                       .padStart(2, "0")}:${time.seconds
-                      .toString()
-                      .padStart(2, "0")}`}
+                        .toString()
+                        .padStart(2, "0")}`}
                   </p>
                 </div>
                 <div
@@ -433,7 +434,7 @@ const QuizPage = () => {
               <div className="quiz_page_mid">
                 <div className="quiz_option_number">
                   {currentQuestion == 1 ? (
-                    <img src={quizLeft} alt="rightrow" onClick={() => {}} />
+                    <img src={quizLeft} alt="rightrow" onClick={() => { }} />
                   ) : (
                     <img
                       src={quizLeftActive}
@@ -479,9 +480,9 @@ const QuizPage = () => {
                           particularQuizQuestions?.length > 0
                             ? currentLanguage == "e"
                               ? particularQuizQuestions[currentQuestion - 1]
-                                  ?.question_title?.e
+                                ?.question_title?.e
                               : particularQuizQuestions[currentQuestion - 1]
-                                  ?.question_title?.h
+                                ?.question_title?.h
                             : "",
                       }}
                     />
@@ -512,9 +513,9 @@ const QuizPage = () => {
                         {particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.option1?.e
+                              ?.option1?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.option1?.h
+                              ?.option1?.h
                           : ""}
                       </p>
                     </div>
@@ -539,9 +540,9 @@ const QuizPage = () => {
                         {particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.option2?.e
+                              ?.option2?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.option2?.h
+                              ?.option2?.h
                           : ""}
                       </p>
                     </div>
@@ -566,9 +567,9 @@ const QuizPage = () => {
                         {particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.option3?.e
+                              ?.option3?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.option3?.h
+                              ?.option3?.h
                           : ""}
                       </p>
                     </div>
@@ -593,9 +594,9 @@ const QuizPage = () => {
                         {particularQuizQuestions?.length > 0
                           ? currentLanguage == "e"
                             ? particularQuizQuestions[currentQuestion - 1]
-                                ?.option4?.e
+                              ?.option4?.e
                             : particularQuizQuestions[currentQuestion - 1]
-                                ?.option4?.h
+                              ?.option4?.h
                           : ""}
                       </p>
                     </div>
@@ -631,6 +632,7 @@ const QuizPage = () => {
                 </div>
                 <div>
                   <SubmitPopup
+                    batchSlug={batchSlug}
                     ans_res={ans_res}
                     attemptQuiz={attemptQuiz}
                     quizId={quizId}
