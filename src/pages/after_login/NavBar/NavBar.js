@@ -247,6 +247,9 @@ const NavBar = ({ from }) => {
                             key={index}
                             style={{
                               backgroundColor: item?.isRead ? "" : "#f5e6fe",
+                              borderLeft: item?.isRead
+                                ? ""
+                                : "2px solid var(--secondaryColor)",
                             }}
                             onClick={() => {
                               handleNotificationRead(item?.id);

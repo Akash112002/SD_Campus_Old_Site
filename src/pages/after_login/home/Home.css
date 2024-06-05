@@ -163,6 +163,18 @@
   padding: 2rem;
 }
 
+.after_login_channel_Container::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.after_login_channel_Container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.after_login_channel_Container::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
 .after_login_channel_box {
   width: 300px;
   padding: 20px;
