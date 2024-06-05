@@ -26,19 +26,7 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div
             style={{
               border:
-                (parseInt(
-                  quizResult?.response[currentQuestion - 1]?.myAnswer
-                ) ==
-                  parseInt(
-                    quizResult?.response[currentQuestion - 1]?.correctOption
-                  )) ==
-                  1
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.correctOption ==
-                    "1"
-                    ? "2px solid green"
-                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                    "1" && "2px solid red",
+                quizResult?.response[currentQuestion - 1]?.correctOption == '1' ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '1' ? '2px solid red' : ''
             }}
           >
             <input
@@ -56,19 +44,7 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div
             style={{
               border:
-                (parseInt(
-                  quizResult?.response[currentQuestion - 1]?.myAnswer
-                ) ==
-                  parseInt(
-                    quizResult?.response[currentQuestion - 1]?.correctOption
-                  )) ==
-                  2
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.correctOption ==
-                    "2"
-                    ? "2px solid green"
-                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                    "2" && "2px solid red",
+                quizResult?.response[currentQuestion - 1]?.correctOption == '2' ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '2' ? '2px solid red' : ''
             }}
           >
             {" "}
@@ -87,19 +63,7 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div
             style={{
               border:
-                (parseInt(
-                  quizResult?.response[currentQuestion - 1]?.myAnswer
-                ) ==
-                  parseInt(
-                    quizResult?.response[currentQuestion - 1]?.correctOption
-                  )) ==
-                  3
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.correctOption ==
-                    "3"
-                    ? "2px solid green"
-                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                    "3" && "2px solid red",
+                quizResult?.response[currentQuestion - 1]?.correctOption == '3' ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '3' ? '2px solid red' : ''
             }}
           >
             {" "}
@@ -118,19 +82,7 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div
             style={{
               border:
-                (parseInt(
-                  quizResult?.response[currentQuestion - 1]?.myAnswer
-                ) ==
-                  parseInt(
-                    quizResult?.response[currentQuestion - 1]?.correctOption
-                  )) ==
-                  4
-                  ? "2px solid green"
-                  : quizResult?.response[currentQuestion - 1]?.correctOption ==
-                    "4"
-                    ? "2px solid green"
-                    : quizResult?.response[currentQuestion - 1]?.myAnswer ==
-                    "4" && "2px solid red",
+                quizResult?.response[currentQuestion - 1]?.correctOption == '4' ? '2px solid green' : quizResult?.response[currentQuestion - 1]?.myAnswer == '4' ? '2px solid red' : ''
             }}
           >
             {" "}
