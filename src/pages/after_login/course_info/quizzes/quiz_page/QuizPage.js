@@ -280,8 +280,7 @@ const QuizPage = () => {
   //automatically-submit
   useEffect(() => {
     console.log("time", time);
-    if (time?.seconds == 35 || time?.minutes == 0) {
-      console.log("came");
+    if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
       document?.getElementById("submit-quiz")?.click();
       attemptQuiz({ quizId: quizId, timeLeft: 0, ans_res: ans_res });
     }
@@ -438,37 +437,43 @@ const QuizPage = () => {
                   ) : (
                     <img
                       src={quizLeftActive}
-                      alt="rightrow"
+                      alt="left-arrow-quiz"
                       onClick={() => {
                         if (currentQuestion > 1) {
                           setCurrentQuestion(currentQuestion - 1);
                         }
                       }}
-                      className="quiz-arrow"
+                      className="quiz-arrow left-arrow-quiz"
                     />
                   )}
-                  {particularQuizQuestions?.map((item, index) => {
-                    return (
-                      <p
-                        onClick={() => setCurrentQuestion(index + 1)}
-                        style={{
-                          background: currentQuestion == index + 1 && "#ae3cf5",
-                          color: currentQuestion == index + 1 && "#fff",
-                        }}
-                      >
-                        {index + 1}
-                      </p>
-                    );
-                  })}
+
+                  <div>
+                    {" "}
+                    {particularQuizQuestions?.map((item, index) => {
+                      return (
+                        <p
+                          onClick={() => setCurrentQuestion(index + 1)}
+                          style={{
+                            background:
+                              currentQuestion == index + 1 && "#ae3cf5",
+                            color: currentQuestion == index + 1 && "#fff",
+                          }}
+                        >
+                          {index + 1}
+                        </p>
+                      );
+                    })}
+                  </div>
+
                   <img
                     src={quizRight}
-                    alt="rightrow"
+                    alt="right-arrow-quiz"
                     onClick={() => {
                       if (currentQuestion < particularQuizQuestions?.length) {
                         setCurrentQuestion(currentQuestion + 1);
                       }
                     }}
-                    className="quiz-arrow"
+                    className="quiz-arrow right-arrow-quiz"
                   />
                 </div>
 

@@ -190,17 +190,15 @@ const QuizQuestion = ({ currentLanguage, currentQuestion, quizResult }) => {
           <div>
             {" "}
             <img src={notepad} alt="" />
-            <p onClick={() => setExplanation(!explanation)}>
-              Explanation{explanation ? <FaAngleUp /> : <FaAngleDown />}
+            <p onClick={() => {
+              setExplanation(!explanation)
+            }}>
+              Explanation {explanation ? <FaAngleUp /> : <FaAngleDown />}
             </p>
-
           </div>
-
         </div>
-        {explanation && <div className="explanation">
-          {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.answer?.e : quizResult?.response[currentQuestion - 1]?.answer?.h}
-        </div>}
-      </div>
+        {explanation && < div > {currentLanguage == 'e' ? quizResult?.response[currentQuestion - 1]?.answer?.e : quizResult?.response[currentQuestion - 1]?.answer?.h}</div>}
+      </div >
     </>
   );
 };

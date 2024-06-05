@@ -1,8 +1,9 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Leaderboard.css";
 import leaderboardImg from "../../../../../../assets/leaderboard.png";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
+import { CircularProgress } from "@mui/material";
 
 const Leaderboard = ({ quizResult }) => {
 
@@ -21,7 +22,8 @@ const Leaderboard = ({ quizResult }) => {
     }
   }, [quizId])
 
-  console.log("Quiz Leaderboard", quizLeaderboard)
+
+
 
   const result = [
     {
@@ -71,8 +73,12 @@ const Leaderboard = ({ quizResult }) => {
     },
   ];
 
-
-
+  const [loading, setLoading] = useState(true)
+  useEffect(() => {
+    if (quizLeaderboard) {
+      setLoading(false)
+    }
+  }, [quizLeaderboard])
 
 
   return (
@@ -85,22 +91,22 @@ const Leaderboard = ({ quizResult }) => {
           </div>
           <div className="board_lower">
             <div className="board_lower_result">
-              <table>
+              {loading ? <div style={{ display: 'flex', width: '100%', height: '70vh', alignItems: 'center', justifyContent: 'center' }}><CircularProgress /></div> : <table>
                 <tr className="header-row">
                   {" "}
-                  <th>Rank's</th>
+                  <th>Rank</th>
                   <th>Name</th>
                   <th>Score</th>
                 </tr>
                 {quizLeaderboard?.leaderBoard?.map((item, index) => (
                   <tr key={index} className="result_data">
-                    <td>{index + 1}</td>
+                    <td># {index + 1}</td>
                     <td>{item.studentName}</td>
-                    <td>{item.myScore}/{parseInt(item?.totalMarks).toFixed(0)}</td>
+                    <td>{item.myScore} / {parseInt(item?.totalMarks).toFixed(0)}</td>
                   </tr>
                 ))}
                 <p style={{ border: "1px solid #efefef" }}></p>
-              </table>
+              </table>}
             </div>
           </div>
         </div>

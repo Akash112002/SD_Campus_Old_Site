@@ -32,23 +32,31 @@ const Difficulty = ({ quizResult }) => {
     );
   }
 
-
-
   const handleChange = (event, value) => {
     setCurrentQuestion(value);
   };
 
-  const [data, setData1] = useState([{ value: 25 }, { value: 25 }, { value: 25 }, { value: 25 }])
+  const [data, setData1] = useState([
+    { value: 25 },
+    { value: 25 },
+    { value: 25 },
+    { value: 25 },
+  ]);
 
   useEffect(() => {
     if (quizResult) {
-      setData1([{ value: quizResult?.summary?.correctAns }, { value: quizResult?.summary?.Attempted }, { value: quizResult?.summary?.wrongAnswers }, { value: quizResult?.summary?.skipped }])
+      setData1([
+        { value: quizResult?.summary?.correctAns },
+        { value: quizResult?.summary?.Attempted },
+        { value: quizResult?.summary?.wrongAnswers },
+        { value: quizResult?.summary?.skipped },
+      ]);
     }
-  }, [quizResult])
+  }, [quizResult]);
 
   //question-handling
-  const [currentQuestion, setCurrentQuestion] = useState(1)
-  const [currentLanguage, setCurrentLanguage] = useState('e')
+  const [currentQuestion, setCurrentQuestion] = useState(1);
+  const [currentLanguage, setCurrentLanguage] = useState("e");
   return (
     <>
       <div className="diffifulty_wrapper">
@@ -66,23 +74,33 @@ const Difficulty = ({ quizResult }) => {
 
               <div className="result_details">
                 <div>
-                  <p className="result_total quiz-detail-box">{quizResult?.summary?.noOfQues}</p>
+                  <p className="result_total quiz-detail-box">
+                    {quizResult?.summary?.noOfQues}
+                  </p>
                   <p>Total</p>
                 </div>
                 <div>
-                  <p className="result_attempt quiz-detail-box">{quizResult?.summary?.Attempted}</p>
+                  <p className="result_attempt quiz-detail-box">
+                    {quizResult?.summary?.Attempted}
+                  </p>
                   <p>Attempted</p>
                 </div>
                 <div>
-                  <p className="result_correct quiz-detail-box">{quizResult?.summary?.correctAns}</p>
+                  <p className="result_correct quiz-detail-box">
+                    {quizResult?.summary?.correctAns}
+                  </p>
                   <p>Correct</p>
                 </div>
                 <div>
-                  <p className="result_incorrect quiz-detail-box">{quizResult?.summary?.wrongAnswers}</p>
+                  <p className="result_incorrect quiz-detail-box">
+                    {quizResult?.summary?.wrongAnswers}
+                  </p>
                   <p>Incorrect</p>
                 </div>
                 <div>
-                  <p className="result_skipped quiz-detail-box">{quizResult?.summary?.skipped}</p>
+                  <p className="result_skipped quiz-detail-box">
+                    {quizResult?.summary?.skipped}
+                  </p>
                   <p>Skipped</p>
                 </div>
               </div>
@@ -95,7 +113,11 @@ const Difficulty = ({ quizResult }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
           <div className="summary_ques">
             {" "}
-            <QuizQuestion quizResult={quizResult} currentLanguage={currentLanguage} currentQuestion={currentQuestion} />
+            <QuizQuestion
+              quizResult={quizResult}
+              currentLanguage={currentLanguage}
+              currentQuestion={currentQuestion}
+            />
             {/* <div className="summary_ques_box">
               <div className="ques_upper">
                 <div
@@ -262,7 +284,12 @@ const Difficulty = ({ quizResult }) => {
             <div style={{ margin: "0 auto" }}>
               {" "}
               <Stack spacing={2}>
-                <Pagination color="secondary" count={quizResult?.response?.length} page={currentQuestion} onChange={handleChange} color="secondary" />
+                <Pagination
+                  color="secondary"
+                  count={quizResult?.response?.length}
+                  page={currentQuestion}
+                  onChange={handleChange}
+                />
               </Stack>
             </div>
           </div>

@@ -100,6 +100,20 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 12px;
+  overflow: scroll;
+  max-height: 20rem;
+}
+
+.popup-lower-ques::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.popup-lower-ques::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.popup-lower-ques::-webkit-scrollbar-thumb {
+  background: transparent;
 }
 
 .popup-lower-ques > p {
