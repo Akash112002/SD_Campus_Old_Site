@@ -117,6 +117,11 @@
   background: rgba(0, 0, 0, 0.2) !important;
 }
 
+.popup-video > iframe {
+  height: 20rem;
+  width: 35em;
+}
+
 @media (max-width: 1024px) {
   .icon_upper {
     top: -15%;
@@ -157,6 +162,11 @@
     font-size: 0.9rem;
   }
 
+  .popup-video > iframe {
+    height: 13rem;
+    width: 22rem;
+  }
+
   .icon_lower {
     right: 5%;
     bottom: -12%;
@@ -179,6 +189,11 @@
 @media (max-width: 350px) {
   .icon_upper {
     top: -10%;
+  }
+
+  .popup-video > iframe {
+    height: 11rem;
+    width: 17rem;
   }
 
   .testi_img {

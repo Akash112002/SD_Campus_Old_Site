@@ -29,22 +29,37 @@ a {
   text-decoration: none;
 }
 
-::-webkit-scrollbar {
+/* ::-webkit-scrollbar {
   width: 0;
   display: none;
+} */
+
+/* .scroll-container::-webkit-scrollbar {
+  width: 15px;
+  background: var(--primaryColor);
+} */
+
+/* .scroll-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
 }
+
+.scroll-container::-webkit-scrollbar-thumb {
+  background: var(--primaryColor);
+  border-radius: 12px;
+} */
 
 li {
   list-style: none;
 }
 
-h1 {
+/* h1 {
   font-weight: 500 !important;
 }
 
 p {
   font-weight: 400 !important;
-}
+} */
 
 .css-1r2bn3-JoySvgIcon-rooMuiSvgIcon-root {
   color: white !important;

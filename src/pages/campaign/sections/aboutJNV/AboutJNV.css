@@ -54,6 +54,14 @@
   width: 90%;
 }
 
+.counseling-popup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px;
+}
+
 @media (max-width: 768px) {
   .about_jnv_container {
     flex-direction: column;
@@ -74,11 +82,20 @@
   .about_jnv_left > h1 {
     font-size: 1.7rem;
   }
+
+  .counseling-popup {
+    width: 65%;
+  }
 }
 
 @media (max-width: 500px) {
   .about_jnv_container {
     padding: 1rem;
+  }
+
+  .counseling-popup {
+    width: 100%;
+    /* top: 40%; */
   }
 
   .about_jnv_left > h1 {

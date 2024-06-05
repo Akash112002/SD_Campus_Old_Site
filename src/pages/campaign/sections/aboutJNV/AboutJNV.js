@@ -4,16 +4,14 @@ import jnvImg from "../../../../assets/campaign/aboutJNV.png";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
+import Counselling from "../../../course_details/components/counselling/Counselling";
 
 const style = {
   position: "absolute",
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
-  bgcolor: "background.paper",
-  border: "2px solid #000",
-  boxShadow: 24,
+  width: "100%",
   p: 4,
 };
 
@@ -59,14 +57,9 @@ const AboutJNV = () => {
             aria-labelledby="modal-modal-title"
             aria-describedby="modal-modal-description"
           >
-            <Box sx={style}>
-              <Typography id="modal-modal-title" variant="h6" component="h2">
-                Register Demo
-              </Typography>
-              <Typography id="modal-modal-description" sx={{ mt: 2 }}>
-                Sainik / JNV / RMS/ RIMC School Entrance exam
-              </Typography>
-            </Box>
+            <div sx={style} className="counseling-popup">
+              <Counselling from="campaign" />
+            </div>
           </Modal>
         </div>
         <div className="about_jnv_right">

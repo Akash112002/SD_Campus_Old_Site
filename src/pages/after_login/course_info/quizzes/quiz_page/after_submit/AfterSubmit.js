@@ -8,32 +8,32 @@ import { CoursesData } from "../../../../../../context/courses/Courses";
 import QuizResult from "../../../result/QuizResult";
 
 const AfterSubmit = () => {
-
-  const { quizId } = useParams()
+  const { quizId } = useParams();
 
   //location state data
-  const location = useLocation()
+  const location = useLocation();
 
   //fetching result
-  const { getQuizResult, quizResult } = useContext(CoursesData)
+  const { getQuizResult, quizResult } = useContext(CoursesData);
 
   //call
   useEffect(() => {
     if (quizId) {
-      getQuizResult({ quizId: quizId, attemptId: '' })
+      getQuizResult({ quizId: quizId, attemptId: "" });
     }
-
-  }, [quizId])
+  }, [quizId]);
 
   function closeFullscreen() {
-    if (document?.exitFullscreen) {
-      document?.exitFullscreen();
-    } else if (document.webkitExitFullscreen) {
-      /* Safari */
-      document?.webkitExitFullscreen();
-    } else if (document.msExitFullscreen) {
-      /* IE11 */
-      document?.msExitFullscreen();
+    if (document.fullscreenElement) {
+      if (document?.exitFullscreen) {
+        document?.exitFullscreen();
+      } else if (document.webkitExitFullscreen) {
+        /* Safari */
+        document?.webkitExitFullscreen();
+      } else if (document.msExitFullscreen) {
+        /* IE11 */
+        document?.msExitFullscreen();
+      }
     }
   }
   return (
@@ -42,21 +42,30 @@ const AfterSubmit = () => {
         <QuizHeader closeFullscreen={closeFullscreen} from="quiz-result" />
 
         <Wrapper>
-          {quizResult?.is_published ? <QuizResult quizResult={quizResult} /> :
+          {quizResult?.is_published ? (
+            <QuizResult quizResult={quizResult} />
+          ) : (
             <div className="aftersubmit_container">
               <div className="submit_box_mid">
                 <div>
-                  <p className="number_circle total">{quizResult?.summary?.noOfQues}</p>
+                  <p className="number_circle total">
+                    {quizResult?.summary?.noOfQues}
+                  </p>
                   <p className="total_text">Total</p>
                 </div>
                 <div>
                   {" "}
-                  <p className="number_circle attempt">{quizResult?.summary?.Attempted}</p>
+                  <p className="number_circle attempt">
+                    {quizResult?.summary?.Attempted}
+                  </p>
                   <p className="attempt_text">Attempted</p>
                 </div>
                 <div>
                   {" "}
-                  <p className="number_circle skip">{quizResult?.summary?.noOfQues - quizResult?.summary?.Attempted}</p>
+                  <p className="number_circle skip">
+                    {quizResult?.summary?.noOfQues -
+                      quizResult?.summary?.Attempted}
+                  </p>
                   <p className="skip_text">Skipped</p>
                 </div>
               </div>
@@ -67,7 +76,7 @@ const AfterSubmit = () => {
                 <p>Your result yet to publish.</p>
               </div>
             </div>
-          }
+          )}
         </Wrapper>
       </div>
     </>
