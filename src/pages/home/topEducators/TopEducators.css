@@ -39,15 +39,15 @@
 }
 
 .educators::-webkit-scrollbar {
-  width: 0.1rem;
+  width: 0.1rem !important;
 }
 
 .educators::-webkit-scrollbar-track {
-  background: transparent;
+  background: transparent !important;
 }
 
 .educators:-webkit-scrollbar-thumb {
-  background: transparent;
+  background: transparent !important;
 }
 
 .educator_profile {

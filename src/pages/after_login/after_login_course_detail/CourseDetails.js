@@ -24,7 +24,7 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
 import TeacherPopup from "../../../components/Teacher_Popup/TeacherPopup";
 import ReactPlayer from "react-player";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CancelIcon from "@mui/icons-material/Cancel";
@@ -64,7 +64,6 @@ const CourseDetails = ({ from, list }) => {
     // setStickyNav(false);
   }, []);
 
-
   const handleClick = (to) => {
     if (to == "forward" && count <= staff?.data?.length) {
       setSize(size - 150);
@@ -85,19 +84,18 @@ const CourseDetails = ({ from, list }) => {
     }
   };
 
-  const [showDemoVideo, setShowDemoVideo] = useState(false)
-  const [demoVideo, setDemoVideo] = useState('')
+  const [showDemoVideo, setShowDemoVideo] = useState(false);
+  const [demoVideo, setDemoVideo] = useState("");
 
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-
-  let title = 'Start preparing today '
+  let title = "Start preparing today ";
   return (
     <>
       <Toaster />
       {showShareModal && (
-        <div className="share_modal_details" style={{ position: 'fixed' }}>
+        <div className="share_modal_details" style={{ position: "fixed" }}>
           <CancelIcon
             className="share_modal_cancel"
             onClick={() => {
@@ -107,7 +105,8 @@ const CourseDetails = ({ from, list }) => {
           {/* <div className="text_share_modal">{showShareModalLink}</div> */}
           <div className="share_platforms">
             <div>
-              {" "}<WhatsappShareButton
+              {" "}
+              <WhatsappShareButton
                 url={showShareModalLink}
                 title={title}
                 separator=" : "
@@ -125,7 +124,7 @@ const CourseDetails = ({ from, list }) => {
                 separator=":"
                 className="Demo__some-network__share-button"
               >
-                <RiTwitterXFill className="link_share_icon " />   {" "}Twitter
+                <RiTwitterXFill className="link_share_icon " /> Twitter
               </TwitterShareButton>
             </div>
             <div>
@@ -141,25 +140,19 @@ const CourseDetails = ({ from, list }) => {
               </FacebookShareButton>
             </div>
             <div
-              style={{ cursor: 'pointer' }}
+              style={{ cursor: "pointer" }}
               onClick={() => {
                 navigator.clipboard.writeText(showShareModalLink);
                 toast.success("Copied");
-              }}>
+              }}
+            >
               {" "}
-
-              <ContentCopyIcon
-                className="refer_icon refer_copy_icon"
-
-
-              />
-              {" "}
-              Copy Link
+              <ContentCopyIcon className="refer_icon refer_copy_icon" /> Copy
+              Link
             </div>
           </div>
         </div>
       )}
-
 
       <div className="after_login_course_details_wrapper">
         <div className="after_login_course_details_container">
@@ -170,6 +163,7 @@ const CourseDetails = ({ from, list }) => {
                 <IoShareSocialOutline />
               </div> */}
             </div>
+
             <div className="course_details_tabs">
               <p
                 style={{
@@ -255,185 +249,207 @@ const CourseDetails = ({ from, list }) => {
               </p>
             </div>
           </div>
-
-          <div className="course_details_info" id="info-course-details">
-            <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>
-              Batch Info
-            </h2>
-            <p className="info_description">
-              <div
-                dangerouslySetInnerHTML={{ __html: course?.data?.description }}
-              />
-            </p>
-            <div className="course_details_data">
-              <div className="batch_start">
-                <div className="info_icon_container">
-                  {" "}
-                  <IoMdCalendar className="course_info_icon" />
-                </div>
-
-                <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Start on</p>
-                  <p>{course?.data?.startingDate}</p>
-                </p>
-              </div>
-              <div className="course_duration">
-                <div className="info_icon_container">
-                  {" "}
-                  <IoMdTime className="course_info_icon" />
-                </div>
-
-                <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Duration</p>
-                  <p>{course?.data?.validity} Months</p>
-                </p>
-              </div>
-              <div className="recorded_classes">
-                <div className="info_icon_container">
-                  {" "}
-                  <MdOutlineSubscriptions className="course_info_icon" />
-                </div>
-
-                <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Lectures</p>
-                  <p>{lectures?.batchLectures?.length ? lectures?.batchLectures?.length : 0}</p>
-                </p>
-              </div>
-              <div className="course_download">
-                <div className="info_icon_container">
-                  {" "}
-                  <a href={course?.data?.planner?.fileLoc == '' ? null : course?.data?.planner?.fileLoc}>   <MdOutlineDownloadForOffline className="course_info_icon" />
-                  </a>
-                </div>
-
-                <p className="course_para">
-                  <p style={{ color: "var(--textGray)" }}>Planner</p>
-                  <p>Download</p>
-                </p>
-              </div>
-            </div>
-          </div>
-
-          <div className="course_details_demo_videos">
-            <h2
-              style={{
-                borderBottom: "3px solid var(--secondaryColor)",
-                display: "table",
-                textAlign: "center",
-                margin: "0 auto",
-              }}
-            >
-              Free Demo Videos
-            </h2>
-
-            {showDemoVideo && (
-              <div className="demo-video-modal">
-                <CloseIcon
-                  className="demo-video-close-icon"
-                  onClick={() => {
-                    setShowDemoVideo(false);
+          <div className="course_detail_loweside">
+            <div className="course_details_info" id="info-course-details">
+              <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>
+                Batch Info
+              </h2>
+              <p className="info_description">
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: course?.data?.description,
                   }}
                 />
-                {demoVideo == '' ? <div className="demo_video"> Video Not Available</div> :
-                  <VideoPlayer link={demoVideo} type="Recorded" title='Demo Videos' />
-                  //  <ReactPlayer
-                  //   url={demoVideo}
-                  //   controls={false}
-                  //   width="100%"
-                  //   height="50vh"
-                  // />
-                }
+              </p>
+              <div className="course_details_data">
+                <div className="batch_start">
+                  <div className="info_icon_container">
+                    {" "}
+                    <IoMdCalendar className="course_info_icon" />
+                  </div>
+
+                  <p className="course_para">
+                    <p style={{ color: "var(--textGray)" }}>Start on</p>
+                    <p>{course?.data?.startingDate}</p>
+                  </p>
+                </div>
+                <div className="course_duration">
+                  <div className="info_icon_container">
+                    {" "}
+                    <IoMdTime className="course_info_icon" />
+                  </div>
+
+                  <p className="course_para">
+                    <p style={{ color: "var(--textGray)" }}>Duration</p>
+                    <p>{course?.data?.validity} Months</p>
+                  </p>
+                </div>
+                <div className="recorded_classes">
+                  <div className="info_icon_container">
+                    {" "}
+                    <MdOutlineSubscriptions className="course_info_icon" />
+                  </div>
+
+                  <p className="course_para">
+                    <p style={{ color: "var(--textGray)" }}>Lectures</p>
+                    <p>
+                      {lectures?.batchLectures?.length
+                        ? lectures?.batchLectures?.length
+                        : 0}
+                    </p>
+                  </p>
+                </div>
+                <div className="course_download">
+                  <div className="info_icon_container">
+                    {" "}
+                    <a
+                      href={
+                        course?.data?.planner?.fileLoc == ""
+                          ? null
+                          : course?.data?.planner?.fileLoc
+                      }
+                    >
+                      {" "}
+                      <MdOutlineDownloadForOffline className="course_info_icon" />
+                    </a>
+                  </div>
+
+                  <p className="course_para">
+                    <p style={{ color: "var(--textGray)" }}>Planner</p>
+                    <p>Download</p>
+                  </p>
+                </div>
               </div>
-            )}
-            <div className="free_demo_videos">
-              {course?.data?.demoVideo?.map((item, index) => {
-                return (
-                  <div
-                    className="free_demo_videos_container"
-                    key={index}
+            </div>
+
+            <div className="course_details_demo_videos">
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                  display: "table",
+                  textAlign: "center",
+                  margin: "0 auto",
+                }}
+              >
+                Free Demo Videos
+              </h2>
+
+              {showDemoVideo && (
+                <div className="demo-video-modal">
+                  <CloseIcon
+                    className="demo-video-close-icon"
                     onClick={() => {
-                      setDemoVideo(item);
-                      setShowDemoVideo(true);
+                      setShowDemoVideo(false);
                     }}
-                  >
-                    <div className="freedemo_left">
-                      <img
-                        src={playIcon}
-                        onClick={() => {
-                          // window.open(item?.demoVideo);
-                        }}
-                        style={{ cursor: "pointer" }}
-                        alt="playicon"
+                  />
+                  {
+                    demoVideo == "" ? (
+                      <div className="demo_video"> Video Not Available</div>
+                    ) : (
+                      <VideoPlayer
+                        link={demoVideo}
+                        type="Recorded"
+                        title="Demo Videos"
                       />
-                      <p>{course?.data?.batchName}</p>
-                      {/* <p>By: {item?.name}</p> */}
-                    </div>
-                    <div className="freedemo_right">
-                      {/* <img
+                    )
+                    //  <ReactPlayer
+                    //   url={demoVideo}
+                    //   controls={false}
+                    //   width="100%"
+                    //   height="50vh"
+                    // />
+                  }
+                </div>
+              )}
+              <div className="free_demo_videos">
+                {course?.data?.demoVideo?.map((item, index) => {
+                  return (
+                    <div
+                      className="free_demo_videos_container"
+                      key={index}
+                      onClick={() => {
+                        setDemoVideo(item);
+                        setShowDemoVideo(true);
+                      }}
+                    >
+                      <div className="freedemo_left">
+                        <img
+                          src={playIcon}
+                          onClick={() => {
+                            // window.open(item?.demoVideo);
+                          }}
+                          style={{ cursor: "pointer" }}
+                          alt="playicon"
+                        />
+                        <p>{course?.data?.batchName}</p>
+                        {/* <p>By: {item?.name}</p> */}
+                      </div>
+                      <div className="freedemo_right">
+                        {/* <img
                         style={{ height: "200px" }}
                         src={item?.profilePhoto}
                         alt="mam"
                       /> */}
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <div className="course_details_study" id="study-course-details">
-            <h2
-              style={{
-                borderBottom: "3px solid var(--secondaryColor)",
-                display: "table",
-                textAlign: "center",
-                margin: "0 auto",
-              }}
-            >
-              Study Materials
-            </h2>
-
-            <div className="study_container">
-              <div className="study_box">
-                <FaRegAddressCard className="study_box_icon" />
-                <p>Classes</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineRule className="study_box_icon" />
-                <p>Tests</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineNoteAlt className="study_box_icon" />
-                <p>Notes</p>
-              </div>
-              <div className="study_box">
-                <FaRegNoteSticky className="study_box_icon" />
-                <p>DPP’s</p>
-              </div>
-              <div className="study_box">
-                <MdOutlineCampaign className="study_box_icon" />
-                <p>Announcements</p>
+                  );
+                })}
               </div>
             </div>
-          </div>
 
-          <div
-            id="educators-course-details"
-            className="course_details_educators"
-            style={{ background: "white" }}
-          >
-            <h2
-              style={{
-                borderBottom: "3px solid var(--secondaryColor)",
-                display: "table",
-                textAlign: "center",
-                margin: "0 auto",
-              }}
+            <div className="course_details_study" id="study-course-details">
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                  display: "table",
+                  textAlign: "center",
+                  margin: "0 auto",
+                }}
+              >
+                Study Materials
+              </h2>
+
+              <div className="study_container">
+                <div className="study_box">
+                  <FaRegAddressCard className="study_box_icon" />
+                  <p>Classes</p>
+                </div>
+                <div className="study_box">
+                  <MdOutlineRule className="study_box_icon" />
+                  <p>Tests</p>
+                </div>
+                <div className="study_box">
+                  <MdOutlineNoteAlt className="study_box_icon" />
+                  <p>Notes</p>
+                </div>
+                <div className="study_box">
+                  <FaRegNoteSticky className="study_box_icon" />
+                  <p>DPP’s</p>
+                </div>
+                <div className="study_box">
+                  <MdOutlineCampaign className="study_box_icon" />
+                  <p>Announcements</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              id="educators-course-details"
+              className="course_details_educators"
+              style={{ background: "white" }}
             >
-              Top Educators
-            </h2>
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                  display: "table",
+                  textAlign: "center",
+                  margin: "0 auto",
+                }}
+              >
+                Top Educators
+              </h2>
 
-            {/* <div className="explore_heading_arrow_box">
+              {/* <div className="explore_heading_arrow_box">
                 <div>
                   <KeyboardArrowLeftIcon
                     fontSize="large"
@@ -449,60 +465,69 @@ const CourseDetails = ({ from, list }) => {
                 </div>
               </div> */}
 
-            <div
-              className="educators"
-              style={{ background: "white" }}
-              data-aos="fade-up"
-            >
-              {course?.data?.teachers?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 0.5s",
-                  }}
-                >
-                  <img src={item?.profilePhoto} alt="profile" />
-                  <div className="details">
-                    <p className="name">{item?.name}</p>
-                    {/* <p className="std_count">10 Selections</p> */}
-                    <p className="sub">
-                      {item?.subject.toString().split(",")[0]}
-                    </p>
+              <div
+                className="educators"
+                style={{ background: "white" }}
+                data-aos="fade-up"
+              >
+                {course?.data?.teachers?.map((item, index) => (
+                  <div
+                    className="educator_profile"
+                    key={index}
+                    style={{
+                      translate: `${size}px 0px`,
+                      transition: "all 0.5s",
+                    }}
+                  >
+                    <img src={item?.profilePhoto} alt="profile" />
+                    <div className="details">
+                      <p className="name">{item?.name}</p>
+                      {/* <p className="std_count">10 Selections</p> */}
+                      <p className="sub">
+                        {item?.subject.toString().split(",")[0]}
+                      </p>
 
-                    <button
-                      onClick={() => {
-                        setstaffData(item);
-                        setShowPopup(true);
-                      }}
-                    >
-                      View Details
-                    </button>
+                      <button
+                        onClick={() => {
+                          setstaffData(item);
+                          setShowPopup(true);
+                        }}
+                      >
+                        View Details
+                      </button>
+                    </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
 
-          <div className="course_details_faq" id="faq-course-details">
-            {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
+            <div className="course_details_faq" id="faq-course-details">
+              {course?.data?.faqs?.length > 0 && (
+                <Faq data={course?.data?.faqs} staticData={false} />
+              )}
+            </div>
           </div>
         </div>
 
         <div className="course_details_right_course">
           <div className="quality_course_box">
             <div className="course_box_upper">
-              <h1 style={{ textOverflow: 'ellipsis' }}>{course?.data?.batchName}</h1>
+              <h1 style={{ textOverflow: "ellipsis" }}>
+                {course?.data?.batchName}
+              </h1>
 
-              <div className="share_box_container" onClick={() => {
-                setShowShareModal(!showShareModal);
-                setShowShareModalLink(
-                  `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${batchSlug || "batch-name"
-                  }`
-                );
-              }}>
+              <div
+                className="share_box_container"
+                onClick={() => {
+                  setShowShareModal(!showShareModal);
+                  setShowShareModalLink(
+                    `${window.location.host}
+                  /${course?.data?.categoryDetails?.slug || "category"}/${
+                      batchSlug || "batch-name"
+                    }`
+                  );
+                }}
+              >
                 <IoShareSocialOutline />
               </div>
             </div>
