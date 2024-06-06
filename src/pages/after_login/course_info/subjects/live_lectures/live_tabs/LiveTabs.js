@@ -23,7 +23,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import ReplyIcon from "@mui/icons-material/Reply";
 import ReportIcon from "@mui/icons-material/Report";
 import PushPinIcon from "@mui/icons-material/PushPin";
-
+import { Cancel } from "@material-ui/icons";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -87,6 +87,7 @@ export default function LiveTabs({
   let count = 0
   // lectureComments ? lectureComments?.filter(i => i?.isPin)?.length() : ''
 
+  console.log(replyTo)
 
   return (
     <Box sx={{ width: "100%", padding: "20px" }}>
@@ -473,12 +474,17 @@ export default function LiveTabs({
                                         .getElementById("input-field")
                                         .focus();
                                       setCommentIdForReply(item?.id);
+                                      // console.log(item)
                                       setReplyTo({
                                         post: false,
                                         comment: true,
                                         replyComment: false,
                                         name: item?.user?.name,
                                       });
+                                      setShowMoreMenu({
+                                        id: "",
+                                        state: false,
+                                      })
                                     }}
                                   >
                                     <ReplyIcon /> <span>Reply</span>
@@ -626,6 +632,22 @@ export default function LiveTabs({
               ></p>
 
               <div className="inner_chat_lower">
+                {replyTo?.name !== "" && (
+                  <div className="to-box" style={{ top: '-23px', left: '60px' }}>
+                    {replyTo?.name}{" "}
+                    <Cancel
+                      onClick={() => {
+                        setReplyTo({
+                          post: true,
+                          comment: false,
+                          replyComment: false,
+                          name: "",
+                        });
+                      }}
+                      style={{ fontSize: "10px" }}
+                    />
+                  </div>
+                )}
                 <Avatar alt="Remy Sharp" src={avatarimg} />
                 <div className="chat_input_box">
                   <input

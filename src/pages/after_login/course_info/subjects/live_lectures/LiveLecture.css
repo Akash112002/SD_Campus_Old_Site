@@ -161,6 +161,7 @@
 }
 
 .inner_chat_lower {
+  position: relative;
   margin-top: 2rem;
   display: flex;
   align-items: center;
