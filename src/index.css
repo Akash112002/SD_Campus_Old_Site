@@ -102,6 +102,10 @@ body::-webkit-scrollbar {
   list-style: none;
 }
 
+li {
+  list-style-type: none;
+}
+
 /* h1 {
   font-weight: 500 !important;
 }
