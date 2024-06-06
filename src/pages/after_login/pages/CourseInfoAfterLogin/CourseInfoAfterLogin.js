@@ -12,7 +12,7 @@ import { useLocation } from "react-router-dom"
 const CourseInfoAfterLogin = () => {
 
     const location = useLocation()
-    console.log("location", location)
+
     const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
     return (
         <>

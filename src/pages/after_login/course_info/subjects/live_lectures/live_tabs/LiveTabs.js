@@ -24,6 +24,7 @@ import ReplyIcon from "@mui/icons-material/Reply";
 import ReportIcon from "@mui/icons-material/Report";
 import PushPinIcon from "@mui/icons-material/PushPin";
 
+
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
 
@@ -83,22 +84,8 @@ export default function LiveTabs({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
-  const [pinCommentCounts, setPinCommentCount] = React.useState(0)
-  React.useEffect(() => {
-
-    if (lectureComments) {
-      setPinCommentCount(0)
-      lectureComments?.map((item, index) => {
-
-        if (item?.isPin) {
-
-          setPinCommentCount(pinCommentCounts + 1)
-        }
-      })
-    }
-  }, [lectureComments])
-
+  let count = 0
+  // lectureComments ? lectureComments?.filter(i => i?.isPin)?.length() : ''
 
 
   return (
@@ -158,7 +145,7 @@ export default function LiveTabs({
           <div className="chat-box">
             <div className="inner_chat" style={{
               position: 'relative',
-              paddingTop: `${pinCommentCounts * 100}px`,
+              paddingTop: `${lectureComments?.filter(i => i?.isPin)?.length * 100}px`,
 
             }}>
               <div
@@ -173,7 +160,7 @@ export default function LiveTabs({
                 }}
               >
                 {lectureComments?.map((item, index) => {
-
+                  ++count
                   return (
                     <Stack
                       key={index}
@@ -189,8 +176,8 @@ export default function LiveTabs({
                         width: "100%",
                         color: details?.name == item?.user?.name ? "green" : "",
                         width: '90%',
-                        marginBottom: item?.isPin ? '1px solid #d3d3d3' : '',
-                        padding: item?.isPin && '10px'
+                        borderBottom: item?.isPin ? '1px solid #d3d3d3' : '',
+                        // padding: item?.isPin && '10px'
                       }}
                     >
                       <div>
@@ -212,7 +199,7 @@ export default function LiveTabs({
                               src={item?.user?.profilePhoto}
                               style={{ height: "20px", width: "20px" }}
                             />{" "}
-                            {item?.user?.name}  {item?.isPin && <span style={{ fontSize: '8px' }}> (Pinned)</span >}
+                            {item?.user?.name}  {item?.isPin && <span style={{ fontSize: '8px' }}><PushPinIcon sx={{ fontSize: 15 }} /></span >}
                           </div>
                           <p style={{ marginLeft: "30px", marginTop: "10px" }}>
                             {item?.comment}
