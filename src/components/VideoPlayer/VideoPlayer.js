@@ -19,6 +19,7 @@ import FullScreen from "@material-ui/icons/Fullscreen";
 import Popover from "@material-ui/core/Popover";
 import screenful from "screenfull";
 import Controls from "./components/Controls";
+import logo from '../../assets/logo.png'
 
 const useStyles = makeStyles((theme) => ({
   playerWrapper: {
@@ -352,7 +353,7 @@ function VideoPlayer({ link, type, title }) {
                   ? "400px"
                   : "620px"
                 : widthOfscreen < 787 ? '450px' : "600px",
-            borderRadius: '20px',
+            // borderRadius: '20px',
             overflow: 'hidden'
           }}
         >
@@ -383,7 +384,7 @@ function VideoPlayer({ link, type, title }) {
           />
 
           <Controls
-
+            logo={logo}
             type={type}
             title={title}
             ref={controlsRef}

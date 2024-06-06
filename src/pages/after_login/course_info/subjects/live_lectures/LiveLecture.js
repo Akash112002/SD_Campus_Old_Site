@@ -183,7 +183,7 @@ const LiveLecture = ({ subjectData, from }) => {
   return (
     <>
       <Toaster />
-      {from !== "after-login" && <Navbar />}
+      {/* {from !== "after-login" && <Navbar />} */}
       <div
         className="livelecture_wrapper"
         style={{

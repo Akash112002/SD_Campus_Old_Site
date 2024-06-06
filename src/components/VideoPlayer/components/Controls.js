@@ -118,6 +118,7 @@ function ValueLabelComponent(props) {
 const Controls = forwardRef(
   (
     {
+      logo,
       type,
       title,
       onSeek,
@@ -211,7 +212,7 @@ const Controls = forwardRef(
               }}
             >
               <Typography variant="h5" style={{ color: "#fff", display: 'flex', alignItems: 'center', gap: '10px', fontSize: widthOfscreen < 427 && '0.7rem' }}>
-                <Avatar sx={{ height: widthOfscreen < 427 ? '20px' : '30px', width: widthOfscreen < 427 ? '20px' : '30px' }} /> {title}
+                <Avatar src={logo} sx={{ height: widthOfscreen < 427 ? '20px' : '30px', width: widthOfscreen < 427 ? '20px' : '30px' }} /> {title}
               </Typography>
             </Grid>
             {/* <Grid item>

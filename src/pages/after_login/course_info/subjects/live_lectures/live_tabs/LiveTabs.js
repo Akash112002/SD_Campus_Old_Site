@@ -84,6 +84,23 @@ export default function LiveTabs({
     setValue(newValue);
   };
 
+  const [pinCommentCounts, setPinCommentCount] = React.useState(0)
+  React.useEffect(() => {
+
+    if (lectureComments) {
+      setPinCommentCount(0)
+      lectureComments?.map((item, index) => {
+
+        if (item?.isPin) {
+
+          setPinCommentCount(pinCommentCounts + 1)
+        }
+      })
+    }
+  }, [lectureComments])
+
+
+
   return (
     <Box sx={{ width: "100%", padding: "20px" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -139,7 +156,11 @@ export default function LiveTabs({
       <CustomTabPanel value={value} index={1}>
         {!isChatVisible && lectureDetails?.LiveOrRecorded == "Recorded" && (
           <div className="chat-box">
-            <div className="inner_chat">
+            <div className="inner_chat" style={{
+              position: 'relative',
+              paddingTop: `${pinCommentCounts * 100}px`,
+
+            }}>
               <div
                 id="comment-section"
                 style={{
@@ -148,9 +169,11 @@ export default function LiveTabs({
                   height: "40vh",
                   display: "flex",
                   flexDirection: "column",
+
                 }}
               >
                 {lectureComments?.map((item, index) => {
+
                   return (
                     <Stack
                       key={index}
@@ -161,8 +184,13 @@ export default function LiveTabs({
                       }
                       mb={2}
                       sx={{
+                        position: item?.isPin ? 'absolute' : '',
+                        top: '0px',
                         width: "100%",
                         color: details?.name == item?.user?.name ? "green" : "",
+                        width: '90%',
+                        marginBottom: item?.isPin ? '1px solid #d3d3d3' : '',
+                        padding: item?.isPin && '10px'
                       }}
                     >
                       <div>
@@ -184,11 +212,13 @@ export default function LiveTabs({
                               src={item?.user?.profilePhoto}
                               style={{ height: "20px", width: "20px" }}
                             />{" "}
-                            {item?.user?.name}
+                            {item?.user?.name}  {item?.isPin && <span style={{ fontSize: '8px' }}> (Pinned)</span >}
                           </div>
                           <p style={{ marginLeft: "30px", marginTop: "10px" }}>
                             {item?.comment}
                           </p>
+
+
                           {showMoreMenu?.state &&
                             showMoreMenu?.id == item?.id && (
                               <div
@@ -249,13 +279,13 @@ export default function LiveTabs({
                                   {details?.email.includes(
                                     "@sdempire.co.in"
                                   ) && (
-                                    <li
-                                      onClick={() => markCommentToPin(item?.id)}
-                                    >
-                                      <PushPinIcon />
-                                      <span>Pin Comment</span>
-                                    </li>
-                                  )}
+                                      <li
+                                        onClick={() => markCommentToPin(item?.id)}
+                                      >
+                                        <PushPinIcon />
+                                        <span>Pin Comment</span>
+                                      </li>
+                                    )}
                                 </ul>
                               </div>
                             )}
@@ -275,7 +305,7 @@ export default function LiveTabs({
                             }
                           />
                         </div>
-                        {item?.replies?.length > 0 &&
+                        {!item?.isPin && item?.replies?.length > 0 &&
                           item?.replies?.map((i, index2) => {
                             return (
                               <div
