@@ -53,7 +53,7 @@ export default function UseModal() {
             }
         }, 5000); // Delay of 5 seconds after closing the modal
     };
-    console.log(ctaBanner)
+
     return (
         <React.Fragment>
             {/* <Button variant="outlined" color="neutral" onClick={() => setOpen(true)}>

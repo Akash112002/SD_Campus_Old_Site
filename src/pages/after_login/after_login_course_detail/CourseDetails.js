@@ -32,6 +32,12 @@ import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
 import toast, { Toaster } from "react-hot-toast";
+import VideoPlayer from "../../../components/VideoPlayer/VideoPlayer";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+} from "react-share";
 
 const CourseDetails = ({ from, list }) => {
   const { batchSlug } = useParams();
@@ -86,7 +92,7 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
 
-
+  let title = 'Start preparing today '
   return (
     <>
       <Toaster />
@@ -101,28 +107,54 @@ const CourseDetails = ({ from, list }) => {
           {/* <div className="text_share_modal">{showShareModalLink}</div> */}
           <div className="share_platforms">
             <div>
-              {" "}
-              <FaWhatsappSquare className="link_share_icon share_wp" /> Whatsapp
+              {" "}<WhatsappShareButton
+                url={showShareModalLink}
+                title={title}
+                separator=" : "
+                className="Demo__some-network__share-button"
+              >
+                <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                Whatsapp
+              </WhatsappShareButton>
             </div>
             <div>
               {" "}
-              <RiTwitterXFill className="link_share_icon " /> Twitter
+              <TwitterShareButton
+                url={showShareModalLink}
+                title={title}
+                separator=":"
+                className="Demo__some-network__share-button"
+              >
+                <RiTwitterXFill className="link_share_icon " />   {" "}Twitter
+              </TwitterShareButton>
             </div>
             <div>
               {" "}
-              <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
-              Facebook
+              <FacebookShareButton
+                url={showShareModalLink}
+                title={title}
+                separator=":"
+                className="Demo__some-network__share-button"
+              >
+                <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                Facebook
+              </FacebookShareButton>
             </div>
-            <div>
+            <div
+              style={{ cursor: 'pointer' }}
+              onClick={() => {
+                navigator.clipboard.writeText(showShareModalLink);
+                toast.success("Copied");
+              }}>
               {" "}
-              Copy Link
+
               <ContentCopyIcon
                 className="refer_icon refer_copy_icon"
-                onClick={() => {
-                  navigator.clipboard.writeText(showShareModalLink);
-                  toast.success("Copied");
-                }}
+
+
               />
+              {" "}
+              Copy Link
             </div>
           </div>
         </div>
@@ -302,22 +334,25 @@ const CourseDetails = ({ from, list }) => {
                     setShowDemoVideo(false);
                   }}
                 />
-                {demoVideo == '' ? <div className="demo_video"> Video Not Available</div> : <ReactPlayer
-                  url={demoVideo}
-                  controls={false}
-                  width="100%"
-                  height="50vh"
-                />}
+                {demoVideo == '' ? <div className="demo_video"> Video Not Available</div> :
+                  <VideoPlayer link={demoVideo} type="Recorded" title='Demo Videos' />
+                  //  <ReactPlayer
+                  //   url={demoVideo}
+                  //   controls={false}
+                  //   width="100%"
+                  //   height="50vh"
+                  // />
+                }
               </div>
             )}
             <div className="free_demo_videos">
-              {course?.data?.teachers?.map((item, index) => {
+              {course?.data?.demoVideo?.map((item, index) => {
                 return (
                   <div
                     className="free_demo_videos_container"
                     key={index}
                     onClick={() => {
-                      setDemoVideo(item?.demoVideo);
+                      setDemoVideo(item);
                       setShowDemoVideo(true);
                     }}
                   >
@@ -331,14 +366,14 @@ const CourseDetails = ({ from, list }) => {
                         alt="playicon"
                       />
                       <p>{course?.data?.batchName}</p>
-                      <p>By: {item?.name}</p>
+                      {/* <p>By: {item?.name}</p> */}
                     </div>
                     <div className="freedemo_right">
-                      <img
+                      {/* <img
                         style={{ height: "200px" }}
                         src={item?.profilePhoto}
                         alt="mam"
-                      />
+                      /> */}
                     </div>
                   </div>
                 );
