@@ -145,7 +145,8 @@ export default function LiveTabs({
           <div className="chat-box">
             <div className="inner_chat" style={{
               position: 'relative',
-              paddingTop: `${lectureComments?.filter(i => i?.isPin)?.length * 100}px`,
+              // paddingTop: `${lectureComments?.filter(i => i?.isPin)?.length * 100}px`,
+              paddingTop: '10px'
 
             }}>
               <div
@@ -153,13 +154,15 @@ export default function LiveTabs({
                 style={{
                   overflowY: "scroll",
                   padding: "20px",
-                  height: "40vh",
+                  height: "70vh",
                   display: "flex",
                   flexDirection: "column",
+                  position: 'relative',
+
 
                 }}
               >
-                {lectureComments?.map((item, index) => {
+                <div style={{ position: 'sticky', top: 0, background: '#fff', zIndex: '99' }}> {lectureComments?.filter(i => i?.isPin)?.map((item, index) => {
                   ++count
                   return (
                     <Stack
@@ -171,12 +174,239 @@ export default function LiveTabs({
                       }
                       mb={2}
                       sx={{
-                        position: item?.isPin ? 'absolute' : '',
-                        top: '0px',
+                        // position: item?.isPin ? 'absolute' : '',
+                        // top: '0px',
                         width: "100%",
                         color: details?.name == item?.user?.name ? "green" : "",
                         width: '90%',
-                        borderBottom: item?.isPin ? '1px solid #d3d3d3' : '',
+                        // borderBottom: item?.isPin ? '1px solid #d3d3d3' : '',
+                        // padding: item?.isPin && '10px'
+                      }}
+                    >
+                      <div>
+                        <div
+                          className="msg-box msg-box-youtube"
+                          style={{
+                            position: "relative",
+                            marginTop: "10px",
+                            maxWidth: "100%",
+                          }}
+                        >
+                          <div
+                            className="from-to-box"
+                            style={{
+                              color: details?.name == item?.name ? "green" : "",
+                            }}
+                          >
+                            <Avatar
+                              src={item?.user?.profilePhoto}
+                              style={{ height: "20px", width: "20px" }}
+                            />{" "}
+                            {item?.user?.name}  {item?.isPin && <span style={{ fontSize: '8px' }}><PushPinIcon sx={{ fontSize: 15 }} /></span >}
+                          </div>
+                          <p style={{ marginLeft: "30px", marginTop: "10px" }}>
+                            {item?.comment}
+                          </p>
+
+
+                          {showMoreMenu?.state &&
+                            showMoreMenu?.id == item?.id && (
+                              <div
+                                className="comment-options"
+                                style={{
+                                  position: "absolute",
+                                  right: 0,
+                                  top: "60%",
+                                }}
+                              >
+                                <ul>
+                                  {details?.id == item?.user?.id && (
+                                    <li
+                                      style={{ color: "red" }}
+                                      onClick={() =>
+                                        deleteCommentForLecture({
+                                          commentId: item?.id,
+                                          lectureId: Id,
+                                        })
+                                      }
+                                    >
+                                      <DeleteIcon />
+                                      <span>Delete</span>
+                                    </li>
+                                  )}
+                                  {details?.id == item?.user?.id && (
+                                    <li>
+                                      <EditIcon />
+                                      <span>Edit</span>
+                                    </li>
+                                  )}
+                                  <li
+                                    onClick={() => {
+                                      document
+                                        .getElementById("input-field")
+                                        .focus();
+                                      setCommentIdForReply(item?.id);
+                                      setReplyTo({
+                                        post: false,
+                                        comment: true,
+                                        replyComment: false,
+                                        name: item?.user?.name,
+                                      });
+                                    }}
+                                  >
+                                    <ReplyIcon /> <span>Reply</span>
+                                  </li>
+                                  {details?.id !== item?.user?.id && (
+                                    <li
+                                      onClick={() =>
+                                        markCommentToReport(item?.id)
+                                      }
+                                    >
+                                      <ReportIcon />
+                                      <span>Report Comment</span>
+                                    </li>
+                                  )}
+                                  {details?.email.includes(
+                                    "@sdempire.co.in"
+                                  ) && (
+                                      <li
+                                        onClick={() => markCommentToPin(item?.id)}
+                                      >
+                                        <PushPinIcon />
+                                        <span>Pin Comment</span>
+                                      </li>
+                                    )}
+                                </ul>
+                              </div>
+                            )}
+                          <MoreVertIcon
+                            size="small"
+                            sx={{
+                              position: "absolute",
+                              cursor: "pointer",
+                              right: 0,
+                              top: "16px",
+                            }}
+                            onClick={() =>
+                              setShowMoreMenu({
+                                id: item?.id,
+                                state: !showMoreMenu?.state,
+                              })
+                            }
+                          />
+                        </div>
+                        {!item?.isPin && item?.replies?.length > 0 &&
+                          item?.replies?.map((i, index2) => {
+                            return (
+                              <div
+                                className="msg-box msg-box-youtube"
+                                key={index2}
+                                style={{
+                                  position: "relative",
+                                  marginLeft: "25px",
+                                  marginTop: "10px",
+                                  maxWidth: "100%",
+                                }}
+                              >
+                                <div
+                                  className="from-to-box"
+                                  style={{
+                                    color:
+                                      details?.name == i?.user?.name
+                                        ? "green"
+                                        : "",
+                                  }}
+                                >
+                                  <Avatar
+                                    src={i?.user?.profilePhoto}
+                                    style={{ height: "20px", width: "20px" }}
+                                  />{" "}
+                                  {i?.user?.name}
+                                </div>
+                                <p
+                                  style={{
+                                    marginLeft: "30px",
+                                    marginTop: "10px",
+                                  }}
+                                >
+                                  {i?.comment}
+                                </p>
+                                {showMoreMenu?.state &&
+                                  showMoreMenu?.id == i?.id && (
+                                    <div
+                                      className="comment-options"
+                                      style={{
+                                        position: "absolute",
+                                        right: 0,
+                                        top: "60%",
+                                      }}
+                                    >
+                                      <ul>
+                                        {details?.id == i?.user?.id && (
+                                          <li
+                                            style={{ color: "red" }}
+                                            onClick={() =>
+                                              deleteCommentForLecture({
+                                                commentId: i?.id,
+                                                lectureId: Id,
+                                              })
+                                            }
+                                          >
+                                            <DeleteIcon />
+                                            <span>Delete</span>
+                                          </li>
+                                        )}
+                                        {details?.id == i?.user?.id && (
+                                          <li>
+                                            <EditIcon />
+                                            <span>Edit</span>
+                                          </li>
+                                        )}
+                                        <li>
+                                          <ReplyIcon /> <span>Reply</span>
+                                        </li>
+                                      </ul>
+                                    </div>
+                                  )}
+                                <MoreVertIcon
+                                  size="small"
+                                  sx={{
+                                    position: "absolute",
+                                    cursor: "pointer",
+                                    right: 0,
+                                    top: "16px",
+                                  }}
+                                  onClick={() =>
+                                    setShowMoreMenu({
+                                      id: i?.id,
+                                      state: !showMoreMenu?.state,
+                                    })
+                                  }
+                                />
+                              </div>
+                            );
+                          })}
+                      </div>
+                    </Stack>
+                  );
+                })}</div>
+                {lectureComments?.filter(i => !i?.isPin)?.map((item, index) => {
+                  // ++count
+                  return (
+                    <Stack
+                      key={index}
+                      direction="row"
+                      alignItems="center"
+                      justifyContent={
+                        details?.name == item?.user?.name ? "" : ""
+                      }
+                      mb={2}
+                      sx={{
+
+                        width: "100%",
+                        color: details?.name == item?.user?.name ? "green" : "",
+                        width: '90%',
+                        // borderBottom: item?.isPin ? '1px solid #d3d3d3' : '',
                         // padding: item?.isPin && '10px'
                       }}
                     >
