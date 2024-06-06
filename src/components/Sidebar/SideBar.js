@@ -211,7 +211,7 @@ const SideBar = () => {
                     </Link>
                   </li>
 
-                  <li>{/* <LuArrowLeftFromLine className="left-icon" /> */}</li>
+                  {/* <li><LuArrowLeftFromLine className="left-icon" /></li> */}
                 </ul>{" "}
                 <li className="shrink-arrow">
                   <LuArrowLeftFromLine

@@ -129,27 +129,27 @@
 
 @media (max-width: 375px) {
   .not-open-responsive {
-    width: 50px !important;
+    width: 50px;
   }
 
   .open-responsive {
-    width: 80px !important;
+    width: 80px;
   }
 
   .closed-sidebar {
-    margin-left: 50px !important;
+    margin-left: 50px;
   }
 
   .open-sidebar {
-    margin-left: 80px !important;
+    margin-left: 80px;
   }
 
   .after_login_lower_container {
-    padding: 0px !important;
+    padding: 0px;
   }
 
   .frame_cont_category_page {
-    width: 180px !important;
+    width: 180px;
   }
 
   .after_login_lower_container {
@@ -182,15 +182,15 @@
   }
 
   .quality_courses {
-    padding: 0 !important;
+    padding: 0;
   }
 
   .banner > p > img {
-    height: 100px !important;
+    height: 100px;
   }
 
   .course_box_upper > h1 {
-    font-size: 0.7rem !important;
+    font-size: 0.7rem;
     text-overflow: ellipsis;
     /* overflow: hidden; */
   }
@@ -201,37 +201,37 @@
   }
 
   .quality_course_box {
-    width: 100% !important;
+    width: 100%;
   }
 
   .course_box_description > p {
-    font-size: 0.5rem !important;
+    font-size: 0.5rem;
   }
 
   .course_price {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .course_discount {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .course_price > span {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .quality_course_box > img {
-    height: 100px !important;
+    height: 100px;
   }
 
   .explore_now,
   .courses_btns > .buy_now {
-    width: 100% !important;
-    padding: 8px 10px !important;
+    width: 100%;
+    padding: 8px 10px;
   }
 
   .offering_courses_wrapper > div > h1 {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 
   .after_login_view_more {
@@ -239,31 +239,31 @@
   }
 
   .offering_courses_wrapper > div {
-    margin-bottom: 20px !important;
+    margin-bottom: 20px;
   }
 
   .today_classes > h1 {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
     text-align: center;
   }
 
   .class_descrip {
-    font-size: 0.7rem !important;
+    font-size: 0.7rem;
   }
 
   .refer_gift_container > p {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .refer_gift_container {
-    margin-bottom: 10px !important;
-    height: 30px !important;
-    font-size: 0.9rem !important;
-    width: 11rem !important;
+    margin-bottom: 10px;
+    height: 30px;
+    font-size: 0.9rem;
+    width: 11rem;
   }
 
   .shishak_refer_earn_upper {
-    padding: 1rem !important;
+    padding: 1rem;
   }
 
   .shishak_refer_earn_upper {
@@ -271,11 +271,11 @@
   }
 
   .refer_gift_container > h2 {
-    font-size: 1rem !important;
+    font-size: 1rem;
   }
 
   .shishak_upper_left > p {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 
   .shishak_upper_right > img {
@@ -284,122 +284,117 @@
 
   .home_code_copy,
   .home_invite {
-    font-size: 15px !important;
-    padding: 5px 8px !important;
-    height: 30px !important;
+    font-size: 15px;
+    padding: 5px 8px;
+    height: 30px;
   }
 
   .home_code_copy > p,
   .home_invite > p {
-    font-size: 8px !important;
+    font-size: 8px;
   }
 
   .home_share_icon {
-    display: none !important;
+    display: none;
   }
 
   .shishak_refer_earn_lower {
-    gap: 10px !important;
+    gap: 10px;
   }
 
   .after_login_channel_box {
-    width: 150px !important;
+    width: 150px;
   }
 
   .need_help_right_side > img {
-    display: none !important;
+    display: none;
   }
 
   .after_login_channel_box > h2 {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 
   .social_media {
-    overflow-x: scroll !important;
+    overflow-x: scroll;
   }
 
   .checkout_container {
-    flex-direction: column !important;
+    flex-direction: column;
   }
 
   .checkout_left {
-    width: 100% !important;
+    width: 100%;
   }
 
   .checkout_left_upper {
-    flex-direction: column !important;
+    flex-direction: column;
     gap: 10px;
-    padding: 0.4rem 0.8rem !important;
+    padding: 0.4rem 0.8rem;
   }
 
   .checkout_left_upper > h1 {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 
   .checkout_payment {
-    width: 100% !important;
+    width: 100%;
   }
 
   .checkout_payment_box > h2 {
-    font-size: 0.9rem !important;
+    font-size: 0.9rem;
   }
 
   .checkout_btn {
-    font-size: 0.8rem !important;
+    font-size: 0.8rem;
   }
 
   .checkout_payment_lower,
   .checkout_coupon_input > p {
-    font-size: 0.8rem !important;
+    font-size: 0.8rem;
   }
 
   .checkout_wrapper2 > p {
-    font-size: 0.7rem !important;
+    font-size: 0.7rem;
   }
 
   .after_login_course_details_container {
-    width: 100% !important;
-  }
-
-  .after_login_course_details_wrapper {
-    flex-direction: column-reverse !important;
-    padding: 0.3rem 0.6rem !important;
+    width: 100%;
   }
 
   .course_details_right_course {
-    position: static !important;
-    width: 100% !important;
+    position: static;
+    width: 100%;
   }
 
   .course_details_title > h1 {
-    font-size: 0.99rem !important;
-    width: 100% !important;
-    text-overflow: ellipsis !important;
+    font-size: 0.99rem;
+    width: 100%;
+    text-overflow: ellipsis;
   }
 
   .course_details_info > h2 {
-    font-size: 0.89rem !important;
+    font-size: 0.89rem;
   }
 
   .course_details_tabs > P {
-    font-size: 0.79rem !important;
+    font-size: 0.79rem;
     padding: 0%;
   }
 
   .course_details_tabs {
-    gap: 0 !important;
+    gap: 0;
   }
 
   .info_description > div > p {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .course_details_data {
-    flex-direction: column !important;
+    flex-direction: column;
   }
 
   .course_details_demo_videos > h2 {
-    font-size: 0.99rem !important;
+    font-size: 0.99rem;
   }
 
   .study_container {
@@ -407,19 +402,19 @@
   }
 
   .course_details_study > h2 {
-    font-size: 0.99rem !important;
+    font-size: 0.99rem;
   }
 
   #educators-course-details > h2 {
-    position: relative !important;
-    font-size: 0.99rem !important;
+    position: relative;
+    font-size: 0.99rem;
     z-index: 100;
-    margin-bottom: 20px !important;
+    margin-bottom: 20px;
   }
 
   .free_demo_videos_container {
-    width: 200px !important;
-    height: 150px !important;
+    width: 200px;
+    height: 150px;
 
     gap: 1rem;
 
@@ -427,58 +422,58 @@
   }
 
   .freedemo_left {
-    gap: 1rem !important;
+    gap: 1rem;
   }
 
   .freedemo_left > img {
-    width: 3rem !important;
+    width: 3rem;
   }
 
   .freedemo_right {
-    display: none !important;
+    display: none;
   }
 
   .demo-video-modal {
     left: 5%;
     top: 30%;
-    width: 300px !important;
-    height: 40vh !important;
+    width: 300px;
+    height: 40vh;
   }
 
   .demo-video-modal > div {
-    height: 35vh !important;
-    width: 200px !important;
+    height: 35vh;
+    width: 200px;
   }
 
   .feed_wrapper {
-    padding: 0 !important;
+    padding: 0;
   }
 
   .feed_post {
-    width: 200px !important;
+    width: 200px;
   }
 
   .feed_container {
-    padding-left: 20px !important;
-    padding-top: 20px !important;
-    place-items: start !important;
+    padding-left: 20px;
+    padding-top: 20px;
+    place-items: start;
   }
 
   .feed_icon {
-    font-size: 0.8rem !important;
+    font-size: 0.8rem;
   }
 
   .feed_post_upper > img {
-    width: 2rem !important;
+    width: 2rem;
   }
 
   .feed_post_upper > div > p {
-    font-size: 0.8rem !important;
+    font-size: 0.8rem;
   }
 
   .feed_poster_img > img {
     width: 100%;
-    height: 100px !important;
+    height: 100px;
   }
 
   .mid_lower_contents {
@@ -488,33 +483,33 @@
   .post_view,
   .post_likes,
   .post_comments {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .feed_post_upper,
   .mid_lower_contents,
   .feed_post_lower {
-    padding: 0.8rem !important;
+    padding: 0.8rem;
   }
 
   .avatar_container > div {
-    height: 20px !important;
-    width: 20px !important;
+    height: 20px;
+    width: 20px;
   }
 
   .user_cmnt_detail {
-    gap: 0px !important;
+    gap: 0px;
   }
 
   .feed_username {
-    font-size: 0.6rem !important;
+    font-size: 0.6rem;
   }
 
   .feed_cmnt_time {
-    font-size: 0.5rem !important;
+    font-size: 0.5rem;
   }
 
   .user_cmnts {
-    font-size: 0.8rem !important;
+    font-size: 0.8rem;
   }
 }
