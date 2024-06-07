@@ -88,6 +88,7 @@ import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
 import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
 import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
 import QuizResult from "./pages/after_login/course_info/result/QuizResult";
+import E_Book from "./pages/after_login/e-book/E_Book";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -145,8 +146,6 @@ const App = () => {
     }
   }
 
-
-
   return (
     <>
       <div style={{ width: "100%" }}>
@@ -189,7 +188,10 @@ const App = () => {
             element={<QuizDescription />}
           />
           <Route path="/quiz-page/:quizId/:batchSlug" element={<QuizPage />} />
-          <Route path="/quiz-result/:quizId/:batchSlug" element={<AfterSubmit />} />
+          <Route
+            path="/quiz-result/:quizId/:batchSlug"
+            element={<AfterSubmit />}
+          />
           <Route path="/404" element={<NotFound404 />} />
           <Route
             path="/live-lecture/:batchSlug/:hashId"
@@ -223,6 +225,7 @@ const App = () => {
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route path="/learning/e-book/:index" element={<E_Book />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
           <Route path="/learning/about-us/:index" element={<AboutUs />} />
           <Route path="/learning/contact-us/:index" element={<Contact />} />
