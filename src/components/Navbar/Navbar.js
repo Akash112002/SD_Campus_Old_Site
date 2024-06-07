@@ -14,8 +14,9 @@ import Typography from "@mui/material/Typography";
 import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
+import giftIcon from "../../assets/gift.png";
 
-const Navbar = ({ from }) => {
+const Navbar = ({ from, campaign }) => {
   const {
     getAllCategory,
     category,
@@ -39,8 +40,7 @@ const Navbar = ({ from }) => {
     const handleScroll = () => {
       const scrollTop = window.scrollY;
       if (scrollTop > 400) {
-        if (from == "courseDetails"
-        ) {
+        if (from == "courseDetails") {
           setIsScrolled(true);
         } else {
           setIsScrolled(false);
@@ -158,7 +158,6 @@ const Navbar = ({ from }) => {
     window.location.reload();
   };
 
-
   return (
     <>
       <nav className="navbar" style={{ position: !isScrolled ? "sticky" : "" }}>
@@ -177,12 +176,16 @@ const Navbar = ({ from }) => {
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
               category={category}
+              campaign={campaign}
             />
           </div>
         </div>
 
         <div className="right_section">
-          <div className="search_container" style={{ width: "230px", display: "none" }}>
+          <div
+            className="search_container"
+            style={{ width: "230px", display: "none" }}
+          >
             <div className={`search-box ${isExpanded ? "expanded" : ""}`}>
               <input
                 type="text"
@@ -203,6 +206,7 @@ const Navbar = ({ from }) => {
               <SearchIcon />
             </div>
           </div>
+
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
@@ -235,6 +239,12 @@ const Navbar = ({ from }) => {
               ))}
             </ul>
           </div>
+          <div className="gift_container">
+            <NavLink to='https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp' target="_blank">
+              <img src={giftIcon} alt="gifticon" height="28px" />
+            </NavLink>
+
+          </div>
           <NavLink
             to={
               token
@@ -244,18 +254,29 @@ const Navbar = ({ from }) => {
             target="_blank"
           >
             <div className="nav_store">
-              <MdOutlineShoppingCartCheckout className="store_icon" />
-              <span> Store</span>
+              <MdOutlineShoppingCartCheckout
+                className={campaign ? "camp_store_icon" : "store_icon "}
+              />
+              <span
+                className={campaign ? "camp_store_icon" : "store_icon "}
+                style={{ fontSize: "16px" }}
+              >
+                {" "}
+                Store
+              </span>
             </div>
           </NavLink>
 
           {!isLoggedIn && (
-            <div className="login_signup">
+            <div
+              className="login_signup"
+              style={{ background: campaign ? "rgba(10, 75, 122, 1)" : "" }}
+            >
               <NavLink
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Login/SignUp</p>
+                <p className="reg_btn">SignUp</p>
               </NavLink>
             </div>
           )}
@@ -264,6 +285,7 @@ const Navbar = ({ from }) => {
               <div
                 aria-describedby={id}
                 onClick={handleClick}
+                className="navbar-username"
                 style={{
                   cursor: "pointer",
                   display: "flex",
@@ -275,9 +297,13 @@ const Navbar = ({ from }) => {
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
+                  className=""
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                <p style={{ fontWeight: "600" }}>
+                <p
+                  style={{ fontWeight: "600" }}
+                  className="navbar-username-text"
+                >
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
                 </p>

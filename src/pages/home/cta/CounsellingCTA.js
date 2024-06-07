@@ -8,6 +8,7 @@ import cta1Image from "../../../assets/cta/uttam_batch_class_6th.png";
 import cta2Image from "../../../assets/cta/ujjwal_batch_class_9th.png";
 import { CoursesData } from '../../../context/courses/Courses';
 import Counselling from '../../course_details/components/counselling/Counselling';
+import './CTA.css'
 
 const ctaBanner = [
     { image: cta1Image, url: 'https://www.sdcampus.com/jnv-school/jnv-class-6th-one-year-program' },
@@ -16,17 +17,16 @@ const ctaBanner = [
 
 const STORAGE_KEY = 'modalsShownForCounselling';
 
-export default function CounsellingCTA() {
+export default function CounsellingCTA({ from }) {
     const [open, setOpen] = useState(false);
     const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
     // const { ctaBanner  } = useContext(CoursesData);
 
     useEffect(() => {
-
-        const modalsShown = localStorage.getItem(STORAGE_KEY);
-        const formSubmitted = localStorage.getItem('counsellingFormSubmitted');
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        const modalsShownForCounselling = localStorage.getItem(STORAGE_KEY);
         const timer = setTimeout(() => {
-            if (!modalsShown && !formSubmitted) {
+            if (!modalsShownForCounselling && !isLoggedIn) {
                 setOpen(true);
                 localStorage.setItem(STORAGE_KEY, 'true');
             }
@@ -63,16 +63,20 @@ export default function CounsellingCTA() {
                 sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}
             >
                 <Sheet
-                    variant="outlined"
+                    variant="soft"
+
+
                     sx={{
                         maxWidth: '100%',
                         borderRadius: 'md',
                         p: 3,
                         boxShadow: 'lg',
                         padding: '0px'
+                        , border: 'none',
+                        background: 'none', outline: 'none'
                     }}
                 >
-                    <ModalClose variant="plain" sx={{ m: 0 }} onClick={() => handleClose()} />
+                    <ModalClose variant='plain' className='counselling-modal-close' sx={{ m: 0, top: from == 'home-page' ? '30px' : '', }} onClick={() => handleClose()} />
                     <Counselling from='home-page' setOpen={setOpen} />
                 </Sheet>
             </Modal>

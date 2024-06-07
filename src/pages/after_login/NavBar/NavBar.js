@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import "./NavBar.css";
-import logo from "../../../assets/logo_store.png";
+import logo from "../../../assets/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
 import DropdownOption from ".././../../components/Dropdown_option/DropdownOption";
@@ -151,6 +151,7 @@ const NavBar = ({ from }) => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
+    navigate("/login");
   };
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
@@ -164,10 +165,12 @@ const NavBar = ({ from }) => {
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
         <div className="left_section">
-          {from !== 'after-login' && <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
-            <img src={hamburgerMenu} alt="hamburgermenu" />
-          </div>}
+          {from !== "after-login" && (
+            <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+              {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+              <img src={hamburgerMenu} alt="hamburgermenu" />
+            </div>
+          )}
           <div className="logo">
             <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
@@ -236,40 +239,58 @@ const NavBar = ({ from }) => {
               // ref={popupRef}
               >
                 <ul>
-                  {notifications?.length > 0 ? notifications?.map((item, index) => {
-                    return (<>
-                      <li key={index} style={{
-                        backgroundColor: item?.isRead ? "" : "#f5e6fe",
-                      }} onClick={() => {
-                        handleNotificationRead(item?.id)
-                      }}>
-                        <span style={{
+                  {notifications?.length > 0 ? (
+                    notifications?.map((item, index) => {
+                      return (
+                        <>
+                          <li
+                            key={index}
+                            style={{
+                              backgroundColor: item?.isRead ? "" : "#f5e6fe",
+                              borderLeft: item?.isRead
+                                ? ""
+                                : "2px solid var(--secondaryColor)",
+                            }}
+                            onClick={() => {
+                              handleNotificationRead(item?.id);
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontWeight: "600",
+                                marginBottom: "10px",
+                                display: "block",
+                              }}
+                              className="noti-ttile"
+                            >
+                              {item?.title}{" "}
+                            </span>
+
+                            <span className="noti-content">
+                              {" "}
+                              {item?.message} ({item?.createdAt})
+                            </span>
+                          </li>
+                        </>
+                      );
+                    })
+                  ) : (
+                    <li>
+                      <span
+                        style={{
                           fontWeight: 700,
                           marginBottom: "10px",
                           display: "block",
                         }}
-                          className="noti-ttile">{item?.title} </span>
+                        className="noti-ttile"
+                      >
+                        No Notifications{" "}
+                      </span>
 
-                        <span className="noti-content"> {item?.message} ({item?.createdAt})
-                        </span>
-                      </li>
-                    </>)
-                  }) : <li >
-                    <span style={{
-                      fontWeight: 700,
-                      marginBottom: "10px",
-                      display: "block",
-                    }}
-                      className="noti-ttile">No Notifications </span>
-
-                    <span className="noti-content">
-                    </span>
-                  </li>}
-
-
+                      <span className="noti-content"></span>
+                    </li>
+                  )}
                 </ul>
-
-
               </div>
             )}
           </div>
@@ -280,7 +301,7 @@ const NavBar = ({ from }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">Login/SignUp</p>
+                <p className="reg_btn">SignUp</p>
               </NavLink>
             </div>
           )}
@@ -341,7 +362,10 @@ const NavBar = ({ from }) => {
             >
               {isLoggedIn !== null && (
                 <>
-                  <Typography sx={{ p: 2, fontWeight: "500" }} className="name-dropdown">
+                  <Typography
+                    sx={{ p: 2, fontWeight: "500" }}
+                    className="name-dropdown"
+                  >
                     {name ? name.split(" ")[0] : "Me"}
                   </Typography>
                   <Typography
@@ -367,9 +391,10 @@ const NavBar = ({ from }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      if (from == 'after-login') { navigate("/learning/my-courses/1") }
-                      else {
-                        navigate("/my-courses")
+                      if (from == "after-login") {
+                        navigate("/learning/my-courses/1");
+                      } else {
+                        navigate("/my-courses");
                       }
                     }}
                   >

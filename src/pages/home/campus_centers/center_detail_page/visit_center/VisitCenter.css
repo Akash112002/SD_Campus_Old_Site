@@ -1,5 +1,5 @@
 .visitcenter_container {
-  background: #fdffab;
+  background: #f5e6fe;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -34,7 +34,6 @@
 }
 
 .center_benifits > p {
-  font-weight: 600;
   color: var(--textGray);
   width: 80%;
 }
@@ -50,6 +49,17 @@
 
 .center_benifits > img {
   width: 2.5rem;
+}
+
+.center_benifit_container > button {
+  background: var(--secondaryColor);
+  padding: 14px 1rem;
+  color: #fff;
+  outline: none;
+  border: none;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -68,12 +78,6 @@
 
   .center_benifit_container {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  }
-
-  .visit_left > h1 {
-    font-size: 1.8rem;
-    text-align: center;
-    font-weight: 600;
   }
 }
 
@@ -96,4 +100,7 @@
 }
 
 @media (max-width: 400px) {
+  .center_benifit_container > button {
+    width: 85%;
+  }
 }

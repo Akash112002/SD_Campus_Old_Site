@@ -1,6 +1,6 @@
 import React from "react";
 import "./VisitCenter.css";
-import visitCenter from "../../../../../assets/visitcenter.png";
+import visitCenter from "../../../../../assets/centers/center.png";
 import visit1 from "../../../../../assets/visit1.png";
 import visit2 from "../../../../../assets/visit2.png";
 import visit3 from "../../../../../assets/visit3.png";
@@ -29,6 +29,8 @@ const VisitCenter = () => {
               <img src={visit4} alt="visit1" />
               <p>Attend free special classes by top mentors</p>
             </div>
+
+            <button>Book A Counselling</button>
           </div>
         </div>
         <div className="visit_right">

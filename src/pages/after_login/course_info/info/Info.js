@@ -15,22 +15,20 @@ import TodayClasses from "../../home/today_classes/TodayClasses";
 import UpcomingClasses from "../../home/upcoming_classes/UpcomingClasses";
 import { UpcomingOutlined } from "@mui/icons-material";
 import { CoursesData } from "../../../../context/courses/Courses";
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
 
-
 const Info = ({ data, setShowShareModal, showShareModal }) => {
   const [expanded, setExpanded] = useState(false);
-  const { todayClasses, getTodayClasses } = useContext(CoursesData)
+  const { todayClasses, getTodayClasses } = useContext(CoursesData);
 
   useEffect(() => {
-
-    getTodayClasses()
-  }, [])
+    getTodayClasses();
+  }, []);
 
   const toggleAccordion = () => {
     setExpanded(!expanded);
@@ -41,13 +39,10 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
     navigate("/login");
   }
 
-
-
+  // console.log("new course data" + course?.data);
 
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-
-  console.log('data', data)
   return (
     <>
       <Toaster />
@@ -75,7 +70,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
               <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
               Facebook
             </div> */}
-            <div style={{ borderBottom: 'none' }}>
+            <div style={{ borderBottom: "none" }}>
               {" "}
               Copy Link
               <ContentCopyIcon
@@ -84,12 +79,14 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                  /${data?.categoryDetails?.slug || "category"}/${
+                      data?.slug || "batch-name"
                     }`
                   );
                   navigator.clipboard.writeText(`${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
-                    }`);
+                  /${data?.categoryDetails?.slug || "category"}/${
+                    data?.slug || "batch-name"
+                  }`);
                   toast.success("Copied");
                 }}
               />
@@ -103,58 +100,77 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
             <h2>Course Description</h2>
             <div className="laptop_btn">
               {" "}
-              {/* <button
-                style={{ display: "flex", alignItems: "center", gap: "5px" }}
-              > */}
-              {/* <MdOutlineFileDownload size={18} /> */}
-              {/* <a href={data?.planner?.fileLoc} download="My_File.pdf">
-                  {" "}
-                  Download Course Planner{" "}
-                </a> */}
-              {/* </button> */}
-              {!expanded ? <KeyboardArrowDownIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} /> : <KeyboardArrowUpIcon sx={{ color: '#b042f5' }} onClick={toggleAccordion} />}
+              {data?.planner?.fileLoc && data.planner.fileLoc != "" ? (
+                <button
+                  style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                >
+                  <MdOutlineFileDownload size={18} />
+                  <a
+                    href={data?.planner?.fileLoc}
+                    download={data?.planner?.fileLoc}
+                  >
+                    {" "}
+                    Download Course Planner{" "}
+                  </a>
+                </button>
+              ) : (
+                ""
+              )}
+              {!expanded ? (
+                <KeyboardArrowDownIcon
+                  sx={{ color: "#b042f5" }}
+                  onClick={toggleAccordion}
+                />
+              ) : (
+                <KeyboardArrowUpIcon
+                  sx={{ color: "#b042f5" }}
+                  onClick={toggleAccordion}
+                />
+              )}
             </div>
           </div>
 
-          {expanded && < div >
-            <p
-              style={{
-                border: "1px solid #efefef",
-                marginTop: "1rem",
-                marginBottom: "1rem",
-              }}
-            ></p>
+          {expanded && (
+            <div>
+              <p
+                style={{
+                  border: "1px solid #efefef",
+                  marginTop: "1rem",
+                  marginBottom: "1rem",
+                }}
+              ></p>
 
-            <div className="info_lower">
-              {/* <img src={data?.banner} alt="poster" /> */}
+              <div className="info_lower">
+                {/* <img src={data?.banner} alt="poster" /> */}
 
-              <div className="info_description">
-                <p>Start Date : {data?.startingDate}</p>
-                <p> Duration : {data?.duration} Days </p>
-                <p>Batch Details:</p>
+                <div className="info_description">
+                  <p>Start Date : {data?.startingDate}</p>
+                  <p> Duration : {data?.duration} Days </p>
+                  <p>Batch Details:</p>
 
-                <div
-                  className="course_description"
-                  dangerouslySetInnerHTML={{ __html: data?.description }}
-                />
-                <div className="phone_btn">
-                  <button
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "5px",
-                    }}
-                  >
-                    <MdOutlineFileDownload size={18} />
-                    <a href={data?.planner?.fileLoc} download="My_File.pdf">
-                      {" "}
-                      Download Course Planner{" "}
-                    </a>
-                  </button>
+                  <div
+                    className="course_description"
+                    dangerouslySetInnerHTML={{ __html: data?.description }}
+                  />
+                  <div className="phone_btn">
+                    <button
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "5px",
+                      }}
+                    >
+                      <MdOutlineFileDownload size={18} />
+                      <a href={data?.planner?.fileLoc} download="My_File.pdf">
+                        {" "}
+                        Download Course Planner{" "}
+                      </a>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>}
+          )}
         </div>
 
         <div>
@@ -165,7 +181,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
         <div>
           <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
         </div>
-      </div >
+      </div>
     </>
   );
 };

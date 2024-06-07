@@ -89,3 +89,13 @@
 .yes {
   color: var(--secondaryColor);
 }
+
+@media (max-width: 500px) {
+  .submit_box {
+    width: 100%;
+  }
+
+  .submit_box > h2 {
+    font-size: 1rem;
+  }
+}

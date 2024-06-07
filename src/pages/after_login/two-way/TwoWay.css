@@ -83,6 +83,7 @@
   background-color: rgba(211, 211, 211, 0.419);
   position: fixed;
   overflow: hidden;
+  z-index: 9;
 }
 
 .start-class-inner-div {

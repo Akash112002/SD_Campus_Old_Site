@@ -52,7 +52,7 @@
 }
 
 .newlogo>img {
-  width: 8rem;
+  width: 3rem;
 }
 
 .noti_icon {
@@ -100,30 +100,36 @@
 .noti-ttile {
   word-wrap: break-word;
   text-transform: capitalize;
+  font-size: 0.9rem;
 }
 
 .noti-content {
   word-wrap: break-word;
   color: var(--textGray);
   text-transform: capitalize;
-  font-size: 0.9rem;
+  font-size: 0.8rem;
 }
 
 .notification-dropdown li {
   padding: 8px 0;
   cursor: pointer;
-  padding: 15px;
+  padding: 10px 15px;
   margin-bottom: 10px;
   width: 100%;
   border-radius: 10px;
-  border-left: 2px solid var(--secondaryColor);
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  /* border-left: 2px solid var(--secondaryColor); */
+  box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
 }
 
 .notification-dropdown li:hover {
   background-color: #f0f0f0;
 }
 
+@media (max-width: 768px) {
+  .logo2>a>img {
+    width: 5rem;
+  }
+}
 
 .name-dropdown {
   display: none;

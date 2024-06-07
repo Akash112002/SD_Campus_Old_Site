@@ -4,20 +4,20 @@
 
 .mycourses {
   /* margin-top: 1.5rem; */
-  padding: 1rem;
 }
 
-.mycourses_wrapper>img {
+.mycourses_wrapper > img {
   width: 100%;
 }
 
-.mycourses>h1 {
+.mycourses > h1 {
   font-size: 1.5rem;
   font-weight: 600;
 }
 
 .youtube_free_courses {
-  padding: 2rem;
+  padding: 1rem;
+  margin-top: -3rem;
 }
 
 .mycourse_container {
@@ -27,7 +27,7 @@
   gap: 1rem 10px;
   justify-content: center;
   align-items: center; */
-  margin-top: 2rem;
+  margin-top: 1rem;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -53,7 +53,7 @@
   /* height:300px; */
 }
 
-.mycourses_box>img {
+.mycourses_box > img {
   max-height: 150px;
   width: 100%;
   object-fit: cover;
@@ -61,12 +61,12 @@
   border-radius: 10px;
 }
 
-.mycourse_description>h2 {
+.mycourse_description > h2 {
   font-size: 1.1rem;
   overflow-x: hidden;
 }
 
-.mycourses_box>div>button {
+.mycourses_box > div > button {
   outline: none;
   border: none;
   background: var(--secondaryColor);
@@ -87,9 +87,9 @@
   margin-top: 2rem;
 }
 
-.mycourse_description>p {
+.mycourse_description > p {
   display: flex;
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--textGray);
   font-weight: 600;
   margin-bottom: 5px;

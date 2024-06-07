@@ -2,14 +2,22 @@
   display: flex;
   justify-content: space-between;
   width: 100%;
+  color: var(--textGray);
 }
 
 .left_descrip,
 .right_descrip {
   display: flex;
   align-items: center;
-  gap: 4px;
-  font-size: 0.9rem;
+  justify-content: space-between;
+  gap: 1.5rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--textGray);
+}
+
+.faculty_icon {
+  width: 60px;
+  /* height: 120px; */
+  float: right;
 }

@@ -1,6 +1,6 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import login_bg from "../../../assets/login/login_pic.png";
-import logo from "../../../assets/login/logo.png";
+// import logo from "../../../assets/login/logo.png";
 import "./NameUpdate.css";
 import { Button, Typography } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
@@ -19,11 +19,12 @@ import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import login_logo from "../../../assets/logo_store.png";
+import logo from "../../../assets/logo.png";
 
 const NameUpdate = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
-
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
   const navigate = useNavigate();
   const { updateUserName } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
@@ -44,6 +45,11 @@ const NameUpdate = () => {
   const handleSubmit = () => {
     updateUserName(userDetails, ref);
   };
+  useEffect(() => {
+    if (!isLoggedIn) {
+      navigate('/login')
+    }
+  })
   // console.log(userDetails)
 
   return (
@@ -55,7 +61,7 @@ const NameUpdate = () => {
         <Toaster />
         <div className="login_right">
           <div className="login_right_img">
-            <img src={login_logo} alt="logo" />
+            <img src={logo} alt="logo" />
           </div>
           <Typography className="login_right_title">
             <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
@@ -73,7 +79,7 @@ const NameUpdate = () => {
                 type="text"
                 name="name"
                 onChange={(e) => handleChange(e)}
-                // label="number"
+              // label="number"
               />
             </FormControl>
           </div>

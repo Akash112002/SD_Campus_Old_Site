@@ -40,12 +40,13 @@ import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
+import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 const style = {
   position: "absolute",
-  top: "50%",
+  top: "40%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 550,
+  width: '100%',
   height: 380,
   // backgroundColor: "#fff",
   borderRadius: "10px",
@@ -90,7 +91,9 @@ const CategoryPage = ({ title, from }) => {
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
-    selectedCategoryId
+    selectedCategoryId,
+    getFAQs,
+    faq,
   } = useContext(CoursesData);
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -98,6 +101,7 @@ const CategoryPage = ({ title, from }) => {
   useEffect(() => {
     // console.log('hir')
     // getCourses(location?.state?.name);
+    getFAQs({ type: "category", id: selectedCategoryId });
     if (slug) {
       getCourses(slug, 8, "CategoryPage");
     }
@@ -106,6 +110,7 @@ const CategoryPage = ({ title, from }) => {
     getBanner(selectedCategoryId);
     getallYoutube(location?.state?.id);
   }, [slug]);
+  // console.log("FAQ IN CATEGORY", faq)
   const limit = 8;
   const handleTypeChange = (type) => {
     if (type == "free") {
@@ -145,7 +150,8 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  // console.log("efdgrvf", courses)
+  console.log("lecture title : " + lectTitle);
+
   return (
     <>
       <Modal
@@ -170,7 +176,8 @@ const CategoryPage = ({ title, from }) => {
             </div>
 
             <div className="playerDiv">
-              <ReactPlayer width={"100%"} height={300} url={demoLink} />
+              {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
+              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
             </div>
           </Container>
         </div>
@@ -232,7 +239,7 @@ const CategoryPage = ({ title, from }) => {
         />
       </HeadProvider>
 
-      {from !== 'after-login' && <Navbar />}
+      {from !== "after-login" && <Navbar />}
       <Toaster />
       {loading ? (
         <div
@@ -283,7 +290,9 @@ const CategoryPage = ({ title, from }) => {
             <Wrapper>
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
-                  <h1>Batches for {courses?.data?.batches[0]?.category?.title}</h1>
+                  <h1>
+                    Batches for {courses?.data?.batches[0]?.category?.title}
+                  </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
 
@@ -297,8 +306,7 @@ const CategoryPage = ({ title, from }) => {
                         </div>
                         <div className="option_box_lower">
                           <p>
-                            Watch free online classes by our best
-                            educators.{" "}
+                            Watch free online classes by our best educators.{" "}
                           </p>
                         </div>
                       </div>
@@ -421,20 +429,20 @@ const CategoryPage = ({ title, from }) => {
                       : paidCoursesData
                 }
                 slug={slug}
-                from={from == 'after-login' ? 'after-login' : "course"}
+                from={from == "after-login" ? "after-login" : "course"}
               />
             </Wrapper>
           </div>
-          {courses?.data?.faculty && courses?.data?.faculty.length > 0
-
-            && <div className="top_educators" id="educators">
+          {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
+            <div className="top_educators" id="educators">
               <Wrapper>
-                <TopEducators from="Course Details" list={courses?.data?.faculty} />
+                <TopEducators
+                  from="Course Details"
+                  list={courses?.data?.faculty}
+                />
               </Wrapper>
             </div>
-
-          }
-
+          )}
 
           <div>
             <Wrapper>
@@ -462,15 +470,12 @@ const CategoryPage = ({ title, from }) => {
                     key={index}
                     onClick={() => {
                       handleOpen();
-                      setlectTitle(item?.name);
+                      setlectTitle(item?.title);
                       setDemoLink(item?.video_url);
+                      console.log(item);
                     }}
                   >
-                    <img
-                      src={playbtn}
-                      alt="ytPoster"
-
-                    />
+                    <img src={playbtn} alt="ytPoster" />
                     {/* <div className="frame_cont_category_page">
                         <ReactPlayer
                           // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
@@ -508,7 +513,7 @@ const CategoryPage = ({ title, from }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq />
+              <Faq data={faq} staticData={false} />
             </Wrapper>
           </div>
         </div>

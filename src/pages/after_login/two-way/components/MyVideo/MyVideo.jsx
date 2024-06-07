@@ -6,10 +6,17 @@ import PictureInPictureAltIcon from '@mui/icons-material/PictureInPictureAlt';
 import PictureInPictureIcon from '@mui/icons-material/PictureInPicture';
 import CloseIcon from '@mui/icons-material/Close';
 import DragHandleIcon from '@mui/icons-material/DragHandle';
+import CameraAltRoundedIcon from '@mui/icons-material/CameraAltRounded';
+import NoPhotographyRoundedIcon from '@mui/icons-material/NoPhotographyRounded';
+import MicOffRoundedIcon from '@mui/icons-material/MicOffRounded';
+import MicRoundedIcon from '@mui/icons-material/MicRounded';
+import CallEndRoundedIcon from '@mui/icons-material/CallEndRounded';
 
-const MyVideo = ({ isProduceStart }) => {
+const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn, setIsCameraOn, isCameraOn, isMicOn, setIsMicOn, handleMicOff, handleMicOn }) => {
 
     const [isPipOn, setIsPipOn] = useState(false)
+    // const [isMicOn, setIsMicOn] = useState(true)
+    // const [isCameraOn, setIsCameraOn] = useState(true)
 
     const handleClick = async (id) => {
         const videoRef = document.getElementById(id)
@@ -46,6 +53,10 @@ const MyVideo = ({ isProduceStart }) => {
         }
     };
 
+    console.log('IsCamera On', isCameraOn)
+
+
+
     return (<>
         <Draggable>
             <div className='my-video-parent' style={{ display: !isProduceStart ? 'none' : '' }}>
@@ -53,6 +64,24 @@ const MyVideo = ({ isProduceStart }) => {
                     <button className='pip-exit-my-video' onClick={() => { handleClosePip('myVideo') }} ><PictureInPictureAltIcon style={{ color: 'white' }} /></button>}
                 <button className='stop-my-video' onClick={() => { document?.getElementById('stop-produce')?.click() }}><CloseIcon style={{ color: 'white' }} /></button>
                 <button className='drag' ><DragHandleIcon className='drag-icon' style={{ color: 'white' }} /></button>
+                {isCameraOn ? <button className='camera-on-off' ><CameraAltRoundedIcon onClick={() => {
+                    handleCameraOff()
+
+                    // setIsCameraOn(!isCameraOn)
+                }} className='drag-icon' style={{ color: 'white' }} /></button> :
+                    <button className='camera-on-off' ><NoPhotographyRoundedIcon onClick={() => {
+                        handleCameraOn()
+                        // setIsCameraOn(!isCameraOn`)
+                    }} className='drag-icon' style={{ color: 'white' }} /></button>}
+                {isMicOn ? <button className='mic-on-off' ><MicRoundedIcon onClick={() => {
+                    // setIsMicOn(!isMicOn)
+                    handleMicOff()
+                }} className='drag-icon' style={{ color: 'white' }} /></button> :
+                    <button className='mic-on-off' ><MicOffRoundedIcon onClick={() => {
+                        // setIsMicOn(!isMicOn)
+                        handleMicOn()
+                    }} className='drag-icon' style={{ color: 'white' }} /></button>}
+                <button className='call-end' ><CallEndRoundedIcon onClick={() => { document?.getElementById('stop-produce')?.click() }} className='drag-icon' style={{ color: 'red' }} /></button>
                 <video id='myVideo' autoPlay ></video>
             </div>
         </Draggable >

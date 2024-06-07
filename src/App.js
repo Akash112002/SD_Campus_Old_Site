@@ -83,6 +83,11 @@ import MyProfileAfterLogin from "./pages/after_login/pages/MyProfileAfterLogin/M
 import MyPurchaseAfterLogin from "./pages/after_login/pages/MyPurchaseAfterLogin/MyPurchaseAfterLogin";
 import TwoWay from "./pages/after_login/two-way/TwoWay";
 // import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
+import Campaign from "./pages/campaign/Campaign";
+import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
+import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
+import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
+import QuizResult from "./pages/after_login/course_info/result/QuizResult";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -99,7 +104,6 @@ const App = () => {
   useEffect(() => {
     TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
   }, []);
-
 
   const redirectionMap = {
     "/blogs": "/exams",
@@ -141,6 +145,8 @@ const App = () => {
     }
   }
 
+
+
   return (
     <>
       <div style={{ width: "100%" }}>
@@ -178,9 +184,12 @@ const App = () => {
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
 
-          <Route path="/quiz-description" element={<QuizDescription />} />
-          <Route path="/quiz-page/:quizId" element={<QuizPage />} />
-          <Route path="/after-submit" element={<AfterSubmit />} />
+          <Route
+            path="/quiz-description/:quizId/:batchSlug"
+            element={<QuizDescription />}
+          />
+          <Route path="/quiz-page/:quizId/:batchSlug" element={<QuizPage />} />
+          <Route path="/quiz-result/:quizId/:batchSlug" element={<AfterSubmit />} />
           <Route path="/404" element={<NotFound404 />} />
           <Route
             path="/live-lecture/:batchSlug/:hashId"
@@ -197,6 +206,13 @@ const App = () => {
           <Route path="/search/:searchtext" element={<SearchPage />} />
           <Route path="*" exact={true} element={<NotFound404 />} />
           <Route path="/search-page" element={<SearchPage />} />
+          <Route
+            path="/school-entrance-exams-coaching"
+            element={<Campaign />}
+          />
+          <Route path="/ugc-net-online-coaching" element={<CampaignPage2 />} />
+          <Route path="/competitive-exams-coaching" element={<Campaign3 />} />
+          <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
 
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
@@ -241,7 +257,7 @@ const App = () => {
           />
           <Route
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
-            element={<LiveLectureAfterLogin />}
+            element={<LiveLecture />}
           />
 
           <Route path="/course_details" element={<CourseDetails />} />
@@ -249,6 +265,10 @@ const App = () => {
             path="/learning/my-profile"
             element={<MyProfileAfterLogin />}
           />
+          {/* <Route
+            path="/learning/:slug"
+            element={<CategoryAfterLogin />}
+          /> */}
           <Route
             path="/learning/my-purchase"
             element={<MyPurchaseAfterLogin />}
@@ -257,8 +277,13 @@ const App = () => {
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
           />
-          <Route path="/live-class/:lectureId/:batchSlug" element={<TwoWay />} />
+          <Route
+            path="/live-class/:lectureId/:batchSlug"
+            element={<TwoWay />}
+          />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
+
+          <Route path="/quizresult" element={<QuizResult />} />
         </Routes>
 
         <Whatsapp />

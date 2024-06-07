@@ -128,7 +128,7 @@
 
 @media (max-width: 768px) {
   .counselling_leftside > h1 {
-    font-size: 1.5rem;
+    font-size: 1.3rem;
   }
   .counselling_leftside > p {
     font-size: 1rem;
@@ -144,7 +144,7 @@
   }
 
   .counselling_leftside {
-    width: 80%;
+    width: 90%;
     gap: 1rem;
   }
 
@@ -172,10 +172,14 @@
 
 @media (max-width: 550px) {
   .counselling_leftside > h1 {
-    font-size: 1.1rem;
+    font-size: 1.3rem;
+    text-align: center;
   }
   .counselling_leftside > p {
     font-size: 0.9rem;
+    text-align: center;
+    width: 80%;
+    margin: 0 auto;
   }
 
   .call_input_box {
@@ -224,10 +228,12 @@
 
 @media (max-width: 400px) {
   .counselling_leftside > h1 {
-    font-size: 1rem;
+    font-size: 1.2rem;
+    width: 100%;
   }
   .counselling_leftside > p {
     font-size: 0.8rem;
+    width: 100%;
   }
   .counselling_rightside > img {
     width: 14srem;

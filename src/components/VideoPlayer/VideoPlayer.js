@@ -19,12 +19,14 @@ import FullScreen from "@material-ui/icons/Fullscreen";
 import Popover from "@material-ui/core/Popover";
 import screenful from "screenfull";
 import Controls from "./components/Controls";
+import logo from '../../assets/logo.png'
 
 const useStyles = makeStyles((theme) => ({
   playerWrapper: {
-    width: "700px",
-    height: "50vh",
+    width: "100%",
+    height: "450px",
     position: "relative",
+
     // "&:hover": {
     //   "& $controlsWrapper": {
     //     visibility: "visible",
@@ -33,7 +35,7 @@ const useStyles = makeStyles((theme) => ({
   },
 
   controlsWrapper: {
-    visibility: "hidden",
+    visibility: "visible",
     position: "absolute",
     top: 0,
     left: 0,
@@ -163,7 +165,6 @@ function VideoPlayer({ link, type, title }) {
     playing: true,
     controls: false,
     light: false,
-
     muted: false,
     played: 0,
     duration: 0,
@@ -254,7 +255,7 @@ function VideoPlayer({ link, type, title }) {
   };
 
   const hanldeMouseLeave = () => {
-    controlsRef.current.style.visibility = "hidden";
+    controlsRef.current.style.visibility = "visible";
     count = 0;
   };
 
@@ -307,26 +308,57 @@ function VideoPlayer({ link, type, title }) {
   const elapsedTime =
     timeDisplayFormat == "normal"
       ? format(currentTime)
+
       : `-${format(duration - currentTime)}`;
 
   const totalDuration = format(duration);
+  const [widthOfscreen, setWidthOfScreen] = useState(window.innerWidth);
+  useEffect(() => {
+    const handleResize = () => {
+      setWidthOfScreen(window.innerWidth);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   return (
     <>
       {/* <AppBar position="fixed">
-                <Toolbar>
-                    <Typography>React Video Player</Typography>
-                </Toolbar>
-            </AppBar> */}
+        <Toolbar>
+          <Typography>React Video Player</Typography>
+        </Toolbar>
+      </AppBar> */}
       {/* <Toolbar /> */}
-      <Container maxWidth="md">
+      <Container
+        maxWidth={type == "Recorded" ? "" : ""}
+        // disableGutters={type == "Recorded" && widthOfscreen < 428}
+        // disableGutters={widthOfscreen < 428}
+        disableGutters={true}
+
+      >
         <div
+
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
           className={classes.playerWrapper}
+          style={{
+            height:
+              type == "Recorded"
+                ? widthOfscreen < 426
+                  ? "400px"
+                  : "620px"
+                : widthOfscreen < 787 ? '450px' : "600px",
+            // borderRadius: '20px',
+            overflow: 'hidden'
+          }}
         >
           <ReactPlayer
+
             ref={playerRef}
             width="100%"
             height="100%"
@@ -348,9 +380,11 @@ function VideoPlayer({ link, type, title }) {
                 },
               },
             }}
+            style={{ borderRadius: "20px" }}
           />
 
           <Controls
+            logo={logo}
             type={type}
             title={title}
             ref={controlsRef}
@@ -400,7 +434,7 @@ function VideoPlayer({ link, type, title }) {
             </Grid>
           ))}
         </Grid>
-        {/* <canvas ref={canvasRef} /> */}
+        <canvas ref={canvasRef} />
       </Container>
     </>
   );

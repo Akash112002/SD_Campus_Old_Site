@@ -6,11 +6,25 @@
 .quiz_header > .contentWrapper {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 3rem;
 }
 
-.arrow_icon {
+.arrow_icon_quiz {
   font-size: 25px;
   cursor: pointer;
   color: #000;
+}
+
+@media (max-width: 500px) {
+  .quiz_header h2 {
+    font-size: 1.2rem;
+  }
+
+  .quiz_header > .contentWrapper {
+    gap: 1.5rem;
+  }
+
+  .arrow_icon_quiz {
+    font-size: 20px;
+  }
 }
