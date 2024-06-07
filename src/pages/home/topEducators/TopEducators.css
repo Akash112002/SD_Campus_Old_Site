@@ -39,15 +39,15 @@
 }
 
 .educators::-webkit-scrollbar {
-  width: 0.1rem;
+  width: 0.1rem !important;
 }
 
 .educators::-webkit-scrollbar-track {
-  background: transparent;
+  background: transparent !important;
 }
 
 .educators:-webkit-scrollbar-thumb {
-  background: transparent;
+  background: transparent !important;
 }
 
 .educator_profile {
@@ -64,6 +64,12 @@
   -o-border-radius: 10px;
   background: #fff;
   box-shadow: 1px 2px 4px 3px rgba(0, 0, 0, 0.1);
+  margin-bottom: 1rem;
+  margin-top: 1.2rem;
+  margin-left: 5px;
+}
+.educator_profile:hover {
+  transform: translateY(-1.2rem);
 }
 
 .educator_profile > img {

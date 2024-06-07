@@ -107,6 +107,24 @@
   font-weight: 700;
 }
 
+.download_course_btn > button > a {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 8px 15px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--primaryColor);
+  border-radius: 5px;
+  -webkit-border-radius: 5px;
+  -moz-border-radius: 5px;
+  -ms-border-radius: 5px;
+  -o-border-radius: 5px;
+  border: 1px solid var(--secondaryColor);
+  background: #fff;
+  cursor: pointer;
+}
+
 .download_course_btn > button {
   display: flex;
   align-items: center;
@@ -120,8 +138,8 @@
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
-  border: 1px solid var(--primaryColor);
-  background: transparent;
+  border: 1px solid var(--secondaryColor);
+  background: #fff;
   cursor: pointer;
 }
 
@@ -209,6 +227,11 @@
   /* justify-content: space-between; */
   cursor: pointer;
   background: #fff;
+  transition: all 0.5s ease;
+}
+
+.option_box:hover {
+  transform: translateY(-1rem);
 }
 
 .option_box_icon {
@@ -352,8 +375,16 @@
   }
 
   .option_box {
-    width: 310px;
+    width: 300px;
     padding: 1rem;
-    margin-left: 1rem;
+    /* margin-left: 1rem; */
+  }
+
+  .option_box_icon {
+    font-size: 1.4rem;
+  }
+
+  .option_box_lower > p {
+    font-size: 0.9rem;
   }
 }

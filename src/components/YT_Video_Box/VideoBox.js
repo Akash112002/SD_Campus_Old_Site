@@ -12,24 +12,24 @@ const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
     getallYoutube();
   }, []);
 
-
-
   return (
     <>
-      <div className="top_educators_yt" data-aos="fade-right">
+      <div className="top_educators_yt" data-aos="fade-left">
         <div className="top_educators_yt_upper">
           <h1>{yt_title}</h1>
-          <NavLink to="./view-all">
-            {/* <p>{view}</p> */}
-          </NavLink>
+          <NavLink to="./view-all">{/* <p>{view}</p> */}</NavLink>
         </div>
 
         <div className="top_educators_yt_container">
           {youtube?.data?.map((item, index) => (
-            <div className="yt_box" key={index} onClick={() => {
-              // setShowDemoVideo(true)
-              // setDemoVideoLink(item?.video_url)
-            }}>
+            <div
+              className="yt_box"
+              key={index}
+              onClick={() => {
+                // setShowDemoVideo(true)
+                // setDemoVideoLink(item?.video_url)
+              }}
+            >
               {/* <img src={ytposter} alt="ytPoster" /> */}
               <div className="frame_cont_category_page">
                 {/* <img src='../../assets/YT/poster.png' style={{ width: '100%', height: '200px' }} /> */}
@@ -60,8 +60,8 @@ const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
                   allowfullscreen
                 ></iframe> */}
               </div>
-              <div className="yt_description" >
-                <h1 style={{ wordBreak: 'break-all' }}>{item.title}</h1>
+              <div className="yt_description">
+                <h1 style={{ wordBreak: "break-all" }}>{item.title}</h1>
 
                 {/* <p style={{ fontWeight: "500" }}>
                   By: <span className="primary_color">{item.owner}</span>

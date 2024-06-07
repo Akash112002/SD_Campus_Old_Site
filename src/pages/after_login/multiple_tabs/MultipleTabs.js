@@ -48,11 +48,19 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data, from, slug, setShowShareModal, showShareModal }) {
+export default function MultipleTabs({ data, test, from, slug, setShowShareModal, showShareModal }) {
   const [value, setValue] = React.useState(0);
   const handleChange = (event, newValue) => {
     setValue(newValue);
-  };
+  }
+
+  //handling test tab
+  React.useEffect(() => {
+
+    if (test) {
+      setValue(2)
+    }
+  }, [test])
 
   return (
     <>

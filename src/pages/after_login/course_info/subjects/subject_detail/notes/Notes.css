@@ -1,5 +1,10 @@
 .notes_wrapper {
-  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  box-shadow: 10px 10px 10px 10px rgba(0, 0, 0, 0.1);
+  border-bottom-left-radius: 20px 20px;
+  border-bottom-right-radius: 20px 20px;
+  background-color: #fff;
+  padding-bottom: 40px;
 }
 
 .pdf_download_container {
@@ -58,7 +63,7 @@
   text-overflow: ellipsis;
 }
 
-.pdf_right > img {
+.pdf_right>img {
   cursor: pointer;
 }
 

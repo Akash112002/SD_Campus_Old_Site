@@ -90,17 +90,19 @@
 
 .top_educators_yt_upper > h1 {
   font-weight: 600;
-  font-size: 1.7rem;
+  font-size: 1.4rem;
   margin-top: 1rem;
 }
 
 .top_educators_yt_container {
-  margin-top: 2rem;
+  padding: 1rem;
+
   display: flex;
   flex-wrap: wrap;
-  gap: 2rem;
-  margin-bottom: 2rem;
-  padding: 2rem;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  /* padding: 2rem; */
+  justify-content: flex-start;
 }
 
 .yt_box {
@@ -113,30 +115,39 @@
   -o-border-radius: 10px;
   cursor: pointer;
   position: relative;
-  width: 300px;
+  width: 260px;
+  height: 220px;
   background: #fff;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  transition: all 0.5s ease;
+}
+
+.yt_box:hover {
+  transform: scale(1.05);
 }
 
 .yt_box > img {
-  width: 100px;
-  height: 100px;
-  /* align-items: center; */
+  width: 7rem;
+  margin: 0 auto;
 }
 
 .yt_description {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: space-between;
 }
 
 .yt_description > h1 {
-  font-size: 1.1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   margin-top: 10px;
 }
 
 .yt_description > p {
   font-weight: 600;
+  color: var(--textGray);
 }
 
 .yt_play_btn {
@@ -147,7 +158,7 @@
 }
 
 .frame_cont_category_page {
-  width: 270px;
+  /* width: 270px; */
   border-radius: 10px;
   overflow: hidden;
   -webkit-border-radius: 10px;

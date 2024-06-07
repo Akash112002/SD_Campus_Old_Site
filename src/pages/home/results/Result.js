@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./Result.css";
-import resultImg from "../../../assets/kvs-result-1123x490.jpg";
+import resultImg from "../../../assets/sainik_school_result.png";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
@@ -18,7 +18,7 @@ const Result = () => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
-  const result_category = ["KVS PRT 2023"];
+  const result_category = ["SAINIK SCHOOL"];
 
   const handleDivClick = (index) => {
     setSelectedDiv(index);
@@ -28,17 +28,16 @@ const Result = () => {
     <>
       <div className="result_conatiner">
         <h1 data-aos="fade-up">
-          Academic Excellence :{" "}
-          <span className="primary_color">Our Results</span>
+          Our Inspiring Excellence:{" "}
+          <span className="primary_color">Our Inspired Results </span>
         </h1>
 
         <div className="category_conatiner">
           {result_category.map((item, index) => (
             <div key={index} className="category_item">
               <p
-                className={`selectable-p ${
-                  selectedDiv === index ? "selected-p" : ""
-                }`}
+                className={`selectable-p ${selectedDiv === index ? "selected-p" : ""
+                  }`}
                 onClick={() => handleDivClick(index)}
               >
                 {item}

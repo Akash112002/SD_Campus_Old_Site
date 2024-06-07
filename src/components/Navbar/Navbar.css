@@ -1,9 +1,9 @@
 .navbar {
   display: flex;
   width: 100%;
-  padding: 0.7rem;
+  padding: 0.7rem 6.5rem;
   align-items: center;
-  justify-content: space-around;
+  justify-content: space-between;
   background: #fff;
   top: 0;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
@@ -15,6 +15,13 @@
   cursor: pointer;
 }
 
+.camp_store_icon {
+  color: rgba(10, 75, 122, 1) !important;
+  animation: animateWord 1s ease-in-out infinite;
+  -webkit-animation: animateWord 1s ease-in-out infinite;
+  font-size: 1.1rem;
+}
+
 .navbar .title {
   font-size: 1rem;
   text-decoration: none;
@@ -24,6 +31,20 @@
 
 .navbar ul {
   display: flex;
+}
+
+.gift_container {
+  border: 1px solid #dfdfdf;
+  height: 45px;
+  width: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.gift_container > a > img {
+  width: 1.8rem;
 }
 
 .navbar ul li {
@@ -61,11 +82,28 @@
   gap: 1.5rem;
   align-items: center;
 }
+
 @media (max-width: 600px) {
   .right_section {
     display: contents;
   }
+
+  .gift_container > img {
+    height: 20px;
+    width: 20px;
+  }
 }
+
+@media (max-width: 345px) {
+  .navbar-username {
+    flex-direction: column !important;
+  }
+
+  .navbar-username-text {
+    font-size: 0.6rem !important;
+  }
+}
+
 .nav_store {
   display: flex;
   align-items: center;
@@ -75,7 +113,7 @@
 }
 
 .store_icon {
-  font-size: 1.3rem;
+  font-size: 1.4rem;
 }
 
 .search-container {
@@ -244,7 +282,7 @@
     font-size: 11px;
   }
 
-  nav {
+  .navbar {
     padding: 0.7rem 4rem;
   }
 
@@ -310,13 +348,8 @@
     width: 3rem;
   }
 
-  .gift {
-    display: flex;
-    height: 40px;
-    width: 40px;
-  }
-
   .navbar {
+    padding: 0.7rem;
     justify-content: space-between;
   }
 
@@ -354,6 +387,14 @@
   .search {
     display: none;
   }
+
+  .gift_container {
+    height: 40px;
+    width: 40px;
+  }
+  .gift_container > a > img {
+    width: 1.6rem;
+  }
 }
 
 @media (max-width: 400px) {
@@ -361,8 +402,8 @@
     padding: 12px 8px;
   }
 
-  .login_signup > p {
-    font-size: 9px;
+  .login_signup > a > p {
+    font-size: 12px;
   }
 
   .hamburger > img {
@@ -371,5 +412,17 @@
 
   .logo img {
     width: 2.6rem !important;
+  }
+  .left_section {
+    gap: 13px;
+  }
+}
+
+@media (max-width: 350px) {
+  .login_signup > a > p {
+    font-size: 9px;
+  }
+  .left_section {
+    gap: 8px;
   }
 }

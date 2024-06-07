@@ -5,7 +5,6 @@ import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
-import Wrapper from "../../../../components/Wrapper/Wrapper";
 
 const ViewMore = () => {
   const { setSidebarExpanded, isSidebarExpanded, getCourses, courses } =
@@ -26,7 +25,11 @@ const ViewMore = () => {
         {" "}
         <SideBar />
         <div
-          className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"}
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
           style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
         >
           <div className="view_more_wrapper">

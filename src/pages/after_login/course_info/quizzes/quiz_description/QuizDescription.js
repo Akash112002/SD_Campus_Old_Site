@@ -1,26 +1,242 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./QuizDescription.css";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
 import banner from "../../../../../assets/quizbanner.png";
 import quizIcon from "../../../../../assets/quizicon.png";
 import quizTimer from "../../../../../assets/quiztimer.png";
 import QuizHeader from "../quiz_header/QuizHeader";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
+import { CoursesData } from "../../../../../context/courses/Courses";
 
 const QuizDescription = () => {
+  //fetching quiz id from url
+  const { quizId, batchSlug } = useParams();
+
+
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.ctrlKey && event.shiftKey && event.key === 'I') {
+        event.preventDefault();
+        console.log('Ctrl + Shift + I pressed on Special Page');
+        // Custom behavior here
+      }
+    };
+
+    //stop accessing console
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    document.onkeydown = (e) => {
+      if (e.key === 123 || // F12
+        (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) || // Ctrl+Shift+I, Ctrl+Shift+J
+        (e.ctrlKey && e.key === 85) || // Ctrl+U
+        (e.ctrlKey && e.shiftKey && e.key === 67)) { // Ctrl+Shift+C
+        console.log('presses')
+        e.preventDefault();
+        return false;
+      }
+    };
+
+    window.addEventListener('devtools-opened', () => {
+      // alert('Developer tools are not allowed during the exam!');
+      // Optionally log out the user or take other actions
+      // window.location.href = '/logout';
+    });
+
+    window.addEventListener('devtools-closed', () => {
+      console.log('Developer tools closed');
+    });
+
+
+    // Attach the event listener
+    // document.addEventListener('keydown', handleKeyDown);
+
+    // Clean up the event listener on component unmount
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('contextmenu', (e) => e.preventDefault());
+      window.removeEventListener('devtools-opened', (e) => e.preventDefault());
+      window.removeEventListener('devtools-closed', (e) => e.preventDefault());
+    };
+  }, []);
+
+
+
+  let devtools = { open: false, orientation: undefined };
+  const threshold = 160;
+
+  const emitEvent = (isOpen) => {
+    window.dispatchEvent(new Event(isOpen ? 'devtools-opened' : 'devtools-closed'));
+  };
+
+  const detectDevTools = ({ emitEvents = true } = {}) => {
+    const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+    const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+    const orientation = window.innerWidth > window.innerHeight ? 'horizontal' : 'vertical';
+
+    if (!(heightThreshold && widthThreshold) &&
+      (widthThreshold || heightThreshold)) {
+      if ((!devtools.open || devtools.orientation !== orientation) && emitEvents) {
+        emitEvent(true);
+      }
+      devtools.open = true;
+      devtools.orientation = orientation;
+    } else {
+      if (devtools.open && emitEvents) {
+        emitEvent(false);
+      }
+      devtools.open = false;
+      devtools.orientation = undefined;
+    }
+  };
+
+  setInterval(detectDevTools, 500);
+
+
+
+  setInterval(() => {
+    if (!document.fullscreenElement) {
+      // openFullscreen()
+      setIsFullScreen(false)
+      // document.getElementById('full-screen').click()
+      // alert('Please return to fullscreen mode to continue the exam.');
+    }
+    else {
+      setIsFullScreen(true)
+    }
+  }, 1000);
+
+  function goFullscreen() {
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen();
+    } else if (document.documentElement.mozRequestFullScreen) { // Firefox
+      document.documentElement.mozRequestFullScreen();
+    } else if (document.documentElement.webkitRequestFullscreen) { // Chrome, Safari and Opera
+      document.documentElement.webkitRequestFullscreen();
+    } else if (document.documentElement.msRequestFullscreen) { // IE/Edge
+      document.documentElement.msRequestFullscreen();
+    }
+  }
+  document.addEventListener('DOMContentLoaded', goFullscreen);
+
+
+  //refersh confirmation
+  useEffect(() => {
+    const handleBeforeUnload = (event) => {
+      // Cancel the page reload event
+      event.preventDefault();
+      // Prompt the user for confirmation
+      const confirmationMessage = 'Are you sure you want to reload the page?';
+      event.returnValue = confirmationMessage; // Standard for most browsers
+      return confirmationMessage; // Required for legacy browsers
+    };
+
+    const handleUnload = () => {
+      // Action to perform when the page is reloaded after confirmation
+      console.log('Page reloaded after confirmation');
+
+    };
+
+    // Attach event listeners
+    window.addEventListener('beforeunload', handleBeforeUnload);
+    window.addEventListener('unload', handleUnload);
+
+    // Clean up event listeners on component unmount
+    return () => {
+      window.removeEventListener('beforeunload', handleBeforeUnload);
+      window.removeEventListener('unload', handleUnload);
+    };
+  }, []);
+  //full-screen
+  function openFullscreen() {
+    setIsFullScreen(true)
+    var elem = document.getElementById("root");
+    var doc = window.document;
+    var elem = doc.documentElement;
+
+    if (elem.requestFullscreen) {
+
+      elem.requestFullscreen();
+    } else if (elem.webkitRequestFullscreen) {
+      /* Safari */
+      elem.webkitRequestFullscreen();
+    } else if (elem.msRequestFullscreen) {
+      /* IE11 */
+      elem.msRequestFullscreen();
+    }
+  }
+
+  function closeFullscreen() {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.webkitExitFullscreen) {
+      /* Safari */
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      /* IE11 */
+      document.msExitFullscreen();
+    }
+  }
+
+  useEffect(() => {
+
+    if (!document.fullscreenElement) {
+      // openFullscreen();
+    } else {
+      // console.log('Ide')
+      // closeFullscreen();
+    }
+  }, [document.fullscreenElement]);
+
+  //preventing full screen off
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape" || event.key === "Esc") {
+        // onEscape();
+        event.preventDefault();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    // Cleanup event listener on component unmount
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  //useNavigate
+  const navigate = useNavigate();
+
+  //api-context
+  const { getQuizById, particularQuizDetails } = useContext(CoursesData);
+
+  useEffect(() => {
+    if (quizId) {
+      getQuizById(quizId);
+    }
+  }, [quizId]);
+
+  const [isFullScreen, setIsFullScreen] = useState(false)
   return (
     <>
-      <div className="quiz_desctip_wrapper">
-        <QuizHeader />
+      {!isFullScreen ? <div className="modal-full-screen"> <button id="full-screen" onClick={() => openFullscreen()}>Go Full screen</button>
+      </div> : <div className="quiz_desctip_wrapper" id='quiz'>
+        <QuizHeader title={particularQuizDetails?.quiz_title} closeFullscreen={closeFullscreen} batchSlug={batchSlug} />
+
         <Wrapper>
           <div className="quiz_descrip_container">
-            <img src={banner} alt="banner" />
+            <img src={particularQuizDetails?.quiz_banner} alt="banner" />
 
             <div className="quiz_descrip">
-              <h3 className="quiz_box_title"> Test Series Details</h3>
+              <h3 className="quiz_box_title">
+                {" "}
+
+                {particularQuizDetails?.quiz_title}
+              </h3>
               <p style={{ border: "1px solid gray" }}></p>
               <div className="quiz_descrip_mid">
-                <p>
+                {/* <p>
                   Price: 1999 (5,000)Start Date : 27 Nov 2023
                   <p> Duration : 3 Months</p> <p>Batch Details:</p>
                   <ol>
@@ -123,7 +339,12 @@ const QuizDescription = () => {
                       will be provided
                     </li>
                   </ol>
-                </p>
+                </p> */}
+                <div
+                  dangerouslySetInnerHTML={{
+                    __html: particularQuizDetails?.quiz_desc,
+                  }}
+                />
               </div>
 
               <p style={{ border: "1px solid gray" }}></p>
@@ -131,24 +352,38 @@ const QuizDescription = () => {
                 <div className="quiz_lower_left">
                   <div className="quiz_lower_left_box">
                     <img src={quizIcon} alt="quiz" />
-                    <p>10 Questions</p>
+                    <p>{particularQuizDetails?.no_ques} Questions</p>
                   </div>
                   <div className="quiz_lower_left_box">
                     {" "}
                     <img src={quizTimer} alt="quiz" />
-                    <p>45 Mins</p>
+                    <p>{particularQuizDetails?.quiz_duration} Mins</p>
+                  </div>
+                  <div className="quiz_lower_left_box">
+                    {" "}
+                    <img src={quizTimer} alt="quiz" />
+                    <p>{particularQuizDetails?.negativeMarks} Negative Marks</p>
                   </div>
                 </div>
-                <NavLink to="/quiz-page">
+                <div
+                  onClick={() => {
+                    navigate(`/quiz-page/${quizId}/${batchSlug}`, {
+                      state: {
+                        duration: particularQuizDetails?.quiz_duration,
+                      },
+                    });
+                    // attemptQuiz({ quizId: quizId, timeLeft: timeLeft, ans_res: ans_res })
+                  }}
+                >
                   <div className="quiz_lower_right">
                     <button>Continue</button>
                   </div>
-                </NavLink>
+                </div>
               </div>
             </div>
           </div>
         </Wrapper>
-      </div>
+      </div>}
     </>
   );
 };

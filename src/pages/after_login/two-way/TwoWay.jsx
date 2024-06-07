@@ -26,6 +26,9 @@ const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', 
 
 const TwoWay = () => {
 
+    const [isCameraOn, setIsCameraOn] = useState(false)
+    const [isMicOn, setIsMicOn] = useState(false)
+
 
     //FullScreen
     //Full Screen (f11)
@@ -212,11 +215,7 @@ const TwoWay = () => {
 
         getLeture();
     }, []);
-    // useEffect(() => {
-    //     joinRoom()
-    // }, [lectureDetails])
 
-    //getting local stream
     useEffect(() => {
         socket.on("connection-success", ({ socketId }) => { });
         getLectureById(lectureId, batchSlug)
@@ -242,24 +241,15 @@ const TwoWay = () => {
 
         audioParams = { track: stream.getAudioTracks()[0], ...audioParams };
         videoParams = { track: stream.getVideoTracks()[0], ...videoParams };
+        handleCameraOff()
+        handleMicOff()
         // createDevice()
         createSendTransport();
         // joinRoom()
     };
 
     const joinRoom = () => {
-        // //console.log('ONJECT', {
-        //     roomName: [lectureDetails?.roomDetails?.id ?? ""],
-        //     name: JSON.parse(localStorage.getItem("details"))?.name,
-        //     isAdmin: false,
-        //     // adminId: socket.id
-        //     roomId: lectureDetails?.roomDetails?.id ?? "",
-        //     userId: JSON.parse(localStorage.getItem("details"))?.id,
-        //     mentor: "mentor",
-        //     batch: "batch",
-        //     lectureId: lectureDetails._id,
-        //     role: "user",
-        // })
+
         socket.emit(
             "joinRoom",
             {
@@ -310,30 +300,13 @@ const TwoWay = () => {
                 console.warn("browser not supported");
         }
     }
-    // const createDevice = async () => {
-    //     try {
 
-    //         device = Device();
-    //         await device.load({
-    //             routerRtpCapabilities: rtpCapabilities
-    //         })
-
-    //         //console.log('DEVICE CREATED', device)
-    //         // createSendTransport()
-
-    //     } catch (error) {
-    //         //console.log(error)
-    //         if (error.name === 'UnsupportedError')
-    //             console.warn('browser not supported')
-    //     }
-    // }
 
     const createSendTransport = async () => {
         // createDevice()
         let capa;
         socket.emit("getRtpCapabilities", {}, async (data) => {
-            // //console.log("RTP", data?.rtpa);
-            // //console.log('co=ame here tooooo')
+
             device = new Device();
             await device.load({
                 // see getRtpCapabilities() below
@@ -485,13 +458,11 @@ const TwoWay = () => {
 
     const getProducers = () => {
         socket.emit("getProducers", "", (producerIds) => {
-            // //console.log("producerIds", producerIds);
-            // for each of the producer create a consumer
-            // producerIds.forEach(id => signalNewConsumerTransport(id))
+
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
-                        //console.log('cominggggggggggg')
+
                         setStreamStarted(true);
                         signalNewConsumerTransport(id.producer);
                     }
@@ -499,10 +470,13 @@ const TwoWay = () => {
         });
     };
     const signalNewConsumerTransport = async (remoteProducerId) => {
-        //console.log('signaling')
+
         //check if we are already consuming the remoteProducerId
-        // //console.log('remoteProducerId', remoteProducerId)
-        if (consumingTransports.includes(remoteProducerId)) return;
+
+        if (consumingTransports.includes(remoteProducerId)) {
+            console.log('Came in includes')
+            return
+        };
         consumingTransports.push(remoteProducerId);
 
         await socket.emit(
@@ -516,12 +490,11 @@ const TwoWay = () => {
                     //console.log(params.error);
                     return;
                 }
-                // //console.log(`PARAMS... ${params}`)
+
 
                 // consumerTransport
                 socket.emit("getRtpCapabilities", {}, async (data) => {
-                    // //console.log("RTP", data?.rtpa);
-                    //console.log('co=ame here tooooo')
+
                     device = new Device();
                     await device.load({
                         // see getRtpCapabilities() below
@@ -743,11 +716,12 @@ const TwoWay = () => {
         setStreamStarted(false);
         // //console.log("producerClosed");
         if (consumerTransports.length !== 0) {
+            console.log('came here after closing')
             const producerToClose = consumerTransports.find(
                 (transportData) => transportData.producerId === remoteProducerId
             );
-            producerToClose.consumerTransport.close();
-            producerToClose.consumer.close();
+            producerToClose?.consumerTransport.close();
+            producerToClose?.consumer.close();
             // setOnlyProducer(false)
 
             // remove the consumer transport from the list
@@ -763,7 +737,7 @@ const TwoWay = () => {
             }
         } else {
             // setOnlyProducer(true)
-            //console.log("no consmers to close");
+            console.log("no consmers to close");
         }
     });
     const curr_date = dayjs().format("DD-MM-YYYY HH:mm:ss");
@@ -896,9 +870,108 @@ const TwoWay = () => {
 
             // document?.getElementById('join-button').click()
         }
+        socket.on('controlling-camera', (data) => {
+            if (data?.cameraOn) {
+                handleCameraOn()
+            }
+            else {
+                handleCameraOff()
+            }
+        })
+        socket.on('controlling-mic', (data) => {
+            if (data?.micOn) {
+                handleMicOn()
+            }
+            else {
+                handleMicOff()
+            }
+        })
+
 
     }, [loadingForTwoWay])
     // //console.log('lecture details via api', lectureDetails?._id)
+
+
+
+    //camera toggle
+    const handleCameraOff = () => {
+        setIsCameraOn(false)
+
+        const audioTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'audio');
+
+        socket.emit('user-controls-status', ({ userId: socket.id, isCameraOn: false, isMicOn: audioTrack?.enabled, for: 'video', roomName: [lectureDetails?.roomDetails?.id ?? ""], roomid: lectureDetails?.roomDetails?.id ?? "", userid: JSON.parse(localStorage.getItem("details"))?.id, }))
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        videoTrack.enabled = false;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
+    const handleMicOff = () => {
+        setIsMicOn(false)
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        console.log("Mic off time camera", isCameraOn)
+        socket.emit('user-controls-status', ({ userId: socket.id, isCameraOn: videoTrack?.enabled, isMicOn: false, for: 'video', roomName: [lectureDetails?.roomDetails?.id ?? ""], roomid: lectureDetails?.roomDetails?.id ?? "", userid: JSON.parse(localStorage.getItem("details"))?.id, }))
+
+        const audioTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'audio');
+        audioTrack.enabled = false;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        // document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
+    const handleCameraOn = () => {
+        setIsCameraOn(true)
+
+        const audioTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'audio');
+
+        socket.emit('user-controls-status', ({ userId: socket.id, isCameraOn: true, isMicOn: audioTrack?.enabled, for: 'video', roomName: [lectureDetails?.roomDetails?.id ?? ""], roomid: lectureDetails?.roomDetails?.id ?? "", userid: JSON.parse(localStorage.getItem("details"))?.id, }))
+
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        videoTrack.enabled = true;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
+    const handleMicOn = () => {
+        setIsMicOn(true)
+
+        const videoTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'video');
+        socket.emit('user-controls-status', ({ userId: socket.id, isCameraOn: videoTrack?.enabled, isMicOn: true, for: 'video', roomName: [lectureDetails?.roomDetails?.id ?? ""], roomid: lectureDetails?.roomDetails?.id ?? "", userid: JSON.parse(localStorage.getItem("details"))?.id, }))
+
+        const audioTrack = document.getElementById('myVideo').srcObject.getTracks().find(track => track.kind === 'audio');
+        audioTrack.enabled = true;
+
+        // socket.emit('producer-paused', ({ videoProducerId: videoProducerId, videoStatus: true }))
+        // const localVideoContainer = document.getElementById('localVideoContainer')
+        // localVideoContainer
+        //     .removeChild(document.getElementById('localVideoThumbnail'))
+
+        // document.getElementById('myVideo').style.display = ''
+        // videoProducer.resume()
+        // console.log('VIDEO PRODUCER RESUME', videoProducer)
+        // socket.emit('producer-resume')
+    }
+
     return (
         <>
             <Toaster />
@@ -965,7 +1038,7 @@ const TwoWay = () => {
                         </div>
                     ) : (
                         <div className="two-way-left" >
-                            <TwoWayVideo isProduceStart={isProduceStart} onDoubleClickHandler={onDoubleClickHandler} />
+                            <TwoWayVideo handleMicOff={handleMicOff} handleMicOn={handleMicOn} isCameraOn={isCameraOn} setIsCameraOn={setIsCameraOn} isMicOn={isMicOn} setIsMicOn={setIsMicOn} isProduceStart={isProduceStart} onDoubleClickHandler={onDoubleClickHandler} handleCameraOff={handleCameraOff} handleCameraOn={handleCameraOn} />
                         </div>
                     )}
 

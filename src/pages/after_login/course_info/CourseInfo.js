@@ -9,7 +9,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import SideBar from "../../../components/Sidebar/SideBar";
 import { IoShareSocialOutline } from "react-icons/io5";
 
-const CourseInfo = ({ from }) => {
+const CourseInfo = ({ from, test }) => {
   const location = useLocation();
   const { getMyCoursesByBatchId, myCourseByBatchId, todayClasses, getTodayClasses } = useContext(CoursesData);
 
@@ -50,7 +50,7 @@ const CourseInfo = ({ from }) => {
             </div>
 
             <div className="multiple_tab_container">
-              <MultipleTabs data={myCourseByBatchId} from={from} slug={slug} showShareModal={showShareModal} setShowShareModal={setShowShareModal} />
+              <MultipleTabs test={test} data={myCourseByBatchId} from={from} slug={slug} showShareModal={showShareModal} setShowShareModal={setShowShareModal} />
             </div>
           </div>
         </div>

@@ -20,27 +20,9 @@ const SubjectDetails = ({ from }) => {
       {/* <SideBar /> */}
       <div className="sub_detail_wrapper">
         <Wrapper>
-          {/* <p style={{ fontWeight: "500", marginBottom: "1.5rem" }}>
-            <span style={{ cursor: 'pointer' }} onClick={() => {
-              if (from == 'after-login') { navigate('/learning') }
-              else {
-                navigate('/')
-              }
-            }}>Home</span> {">"}  <span style={{ cursor: 'pointer' }} onClick={() => {
-              if (from == 'after-login') { navigate('/learning/my-courses/0') }
-              else {
-                navigate('/my-courses')
-              }
-            }}>My Courses</span> {">"} <span style={{ cursor: 'pointer' }} onClick={() => {
-              if (from == 'after-login') { navigate(`/learning/my-courses/${location?.state?.batchSlug}`) }
-              else { navigate(`/my-courses/${location?.state?.batchSlug}`) }
-            }}>{location?.state?.batchName} </span>{">"}{" "}
-            <span className="primary_color">{location?.state?.subjectName}</span>
-          </p> */}
-
           <div className="sub_detail_container">
             <div className="tab_header">
-              <h1>{location?.state?.subjectName}</h1>
+              <h3>{location?.state?.subjectName}</h3>
               <div className="multiple_tab_container">
                 <SubjectTabs from={from} subjectData={location?.state} />
               </div>

@@ -12,14 +12,11 @@ import { CoursesData } from "../../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 
 const Wallet = () => {
-
-
   //wallet details
-  const { getRefaralTxn, walletDetails } = useContext(CoursesData)
+  const { getRefaralTxn, walletDetails } = useContext(CoursesData);
   useEffect(() => {
-    getRefaralTxn()
-  }, [])
-
+    getRefaralTxn();
+  }, []);
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -63,29 +60,33 @@ const Wallet = () => {
       amount: "+₹50",
     },
   ];
-  const { setSidebarExpanded, isSidebarExpanded, withdrawalRequest } = useContext(CoursesData)
+  const { setSidebarExpanded, isSidebarExpanded, withdrawalRequest } =
+    useContext(CoursesData);
 
-
-  const [upiId, setUpiId] = useState('')
-  const [amount, setAmount] = useState(0)
+  const [upiId, setUpiId] = useState("");
+  const [amount, setAmount] = useState(0);
 
   const handleWithdrawl = () => {
-
-
-    if (amount !== 0 && amount > 300 && amount < walletDetails?.walletAmount && upiId !== '') {
-      withdrawalRequest({ upiId, amount })
+    if (
+      amount !== 0 &&
+      amount > 300 &&
+      amount < walletDetails?.walletAmount &&
+      upiId !== ""
+    ) {
+      withdrawalRequest({ upiId, amount });
     } else {
       if (amount < 300) {
-        toast.error("Amount can't be less than 300")
-      } if (amount > walletDetails?.walletAmount) {
-        toast.error("Amount can't be greator than wallet amount")
+        toast.error("Amount can't be less than 300");
       }
-      if (upiId == '') {
-        toast.error("Upi Id can't be empty")
+      if (amount > walletDetails?.walletAmount) {
+        toast.error("Amount can't be greator than wallet amount");
+      }
+      if (upiId == "") {
+        toast.error("Upi Id can't be empty");
       }
       // toast.error('Enter correct details....')
     }
-  }
+  };
 
   return (
     <>
@@ -94,15 +95,28 @@ const Wallet = () => {
       <div>
         {" "}
         <SideBar />
-        <div className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"} style={{ marginLeft: isSidebarExpanded ? '270px' : '100px', }}>
-          <div className="wallet_wrapper" style={{ minHeight: '92vh' }}>
+        <div
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
+          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+        >
+          <div className="wallet_wrapper" style={{ minHeight: "92vh" }}>
             <div className="wallet_container">
-              <div className="wallet_balance">
+              <div className="wallet_balance" data-aos="fade-left">
                 <div className="wallet_left">
                   {" "}
                   <h1>₹ {walletDetails?.walletAmount}</h1>
                   <h2>Wallet balance</h2>
-                  {walletDetails?.walletAmount > 300 ? < button style={{ cursor: 'pointer' }} onClick={toggleModal}>Redeem Now</button> : 'Wallet amount should be greator than 300 for withdrawl'}
+                  {walletDetails?.walletAmount > 300 ? (
+                    <button style={{ cursor: "pointer" }} onClick={toggleModal}>
+                      Redeem Now
+                    </button>
+                  ) : (
+                    "Wallet amount should be greator than 300 for withdrawl"
+                  )}
                   {/* <div className="wallet_descrip">
                 <IoMdInformationCircleOutline className="wallet_info_icon"/>
                 <p>
@@ -115,20 +129,31 @@ const Wallet = () => {
               </div>
               {isOpen && (
                 <div className="modal-wrapper" onClick={handleOverlayClick}>
-                  <div className="modal-container">
+                  <div className="modal-container" data-aos="fade-left">
                     <button className="close-button" onClick={toggleModal}>
                       <IoClose />
                     </button>
                     <div className="wallet_modal_inputs">
-                      <input onChange={(e) => { setUpiId(e.target.value) }} placeholder="Entter UPI Id" />
-                      <input onChange={(e) => { setAmount(e.target.value) }} type="number" placeholder="Enter Amount" />
+                      <input
+                        onChange={(e) => {
+                          setUpiId(e.target.value);
+                        }}
+                        placeholder="Entter UPI Id"
+                      />
+                      <input
+                        onChange={(e) => {
+                          setAmount(e.target.value);
+                        }}
+                        type="number"
+                        placeholder="Enter Amount"
+                      />
                       <button onClick={() => handleWithdrawl()}>Submit</button>
                     </div>
                   </div>
                 </div>
               )}
 
-              <div className="help_friends_wrapper">
+              <div className="help_friends_wrapper" data-aos="fade-left">
                 <div className="help_friends">
                   <div className="help_friends_left">
                     {" "}
@@ -144,7 +169,7 @@ const Wallet = () => {
                 </div>
               </div>
 
-              <div className="transaction_wrapper">
+              <div className="transaction_wrapper" data-aos="fade-left">
                 <h2>Transaction History</h2>
                 <div className="transction_container">
                   {walletDetails?.transactions?.map((item, index) => (
@@ -152,12 +177,31 @@ const Wallet = () => {
                       <div className="transaction_left">
                         <img src={earnMoneyImg} alt="" />
                         <div>
-                          <p className="rewardtitle" style={{ color: item?.action == 'add' ? 'green' : 'red' }}>{item?.action == 'add' ? 'Reward Added' : 'Amount Withdrawl'}</p>
+                          <p
+                            className="rewardtitle"
+                            style={{
+                              color: item?.action == "add" ? "green" : "red",
+                            }}
+                          >
+                            {item?.action == "add"
+                              ? "Reward Added"
+                              : "Amount Withdrawl"}
+                          </p>
                           <p className="reward_via">Via {item?.reason}</p>
-                          <p className="reward_date">{item?.dateTime?.split(' ')[0]}</p>
+                          <p className="reward_date">
+                            {item?.dateTime?.split(" ")[0]}
+                          </p>
                         </div>
                       </div>
-                      <div className="transaction_right" style={{ color: item?.action == 'add' ? 'green' : 'red' }}>{item?.action == 'add' ? '+' : '-'}{item?.amount}</div>
+                      <div
+                        className="transaction_right"
+                        style={{
+                          color: item?.action == "add" ? "green" : "red",
+                        }}
+                      >
+                        {item?.action == "add" ? "+" : "-"}
+                        {item?.amount}
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -165,7 +209,7 @@ const Wallet = () => {
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

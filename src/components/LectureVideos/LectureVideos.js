@@ -5,120 +5,148 @@ import playbtn from "../../assets/YT/playbtn.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { GoClock } from "react-icons/go";
-import CryptoJS from 'crypto-js';
-import moment from 'moment';
+import CryptoJS from "crypto-js";
+import moment from "moment";
 import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
 
+function parseDate(dateString) {
+  const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
+  return new Date(year, month - 1, day, hour, minute, second);
+}
+
 const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   function formatDateTime(inputDateTimeString) {
     // var date = new Date(inputDateTimeString);
-    var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
+    var date = moment(inputDateTimeString, "DD-MM-YYYY HH:mm:ss").format(
+      "MMM Do YYYY, h:mm A"
+    );
     var options = {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: 'numeric',
-      hour12: true
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "numeric",
+      hour12: true,
     };
-    var formattedDate = date.toLocaleString('en-US', options);
+    var formattedDate = date.toLocaleString("en-US", options);
 
     // return formattedDate;
     return date;
   }
 
-
-
   const handleClick = (e, item) => {
     e.preventDefault();
+    const d = new Date();
+    const curr_date = new Date();
 
-    let currentDate = moment(new Date()).format("DD-MM-YYYY");
-    let dateTime = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("MMM Do YYYY, h:mm A")
-    let lectDate = moment(item?.starting_date, "DD-MM-YYYY HH:mm:ss").format("DD-MM-YYYY");
-    if (moment(currentDate, "DD-MM-YYYY").isBefore(moment(lectDate, "DD-MM-YYYY"))) {
-      e.preventDefault();
-      toast.error(`Class will start at ${dateTime}`)
+    const startDate = parseDate(item?.starting_date);
+    // const endDate = parseDate(item?.ending_date);
+
+    if (curr_date >= startDate) {
+      if (item?.lecture_type == "TWOWAY") {
+        window.open(`/live-class/${item?._id}/${batchSlug}`);
+        // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+      }
+
+      if (item?.lecture_type == "YT") {
+        let secretKey = "SDCAMPUS";
+        let hashKey = CryptoJS.AES.encrypt(
+          String(item?._id),
+          secretKey
+        ).toString();
+        const hasKeyText = CryptoJS.enc.Base64.stringify(
+          CryptoJS.enc.Utf8.parse(hashKey)
+        );
+        window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`);
+      }
+    } else if (curr_date <= startDate) {
+      toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
-
-      if (item?.lecture_type == 'TWOWAY') {
-        navigate(`/live-class/${item?._id}/${batchSlug}`, {
-          state: {
-            lectureDetails: item
-          }
-        })
-      }
-      else {
-
-
-        let secretKey = "SDCAMPUS"
-        let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-        const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-
-        // window.location.href = `/live-class/${item?._id}/${batchSlug}`
-        if (from == 'after-login') { window.location.href = `/learning/live-lecture/${batchSlug}/${hasKeyText}/1` }
-        else { window.location.href = `/live-lecture/${batchSlug}/${hasKeyText}` }
-      }
+      toast.error("Time exceeded..");
+      // window.open(`/live/${item?.commonName}`)
     }
+
     // currentDate = currentDate.getDate()
-  }
+  };
 
   return (
     <>
-      <div className="top_educators_yt" data-aos="fade-right">
+      <div className="top_educators_yt" data-aos="fade-left">
         <div className="top_educators_yt_container">
-          {lecturesOfBatch?.length !== 0 ? (lecturesOfBatch?.map((item, index) => {
-            //  const hash = SHA256(String(item.id));
-            let secretKey = "SDCAMPUS"
-            let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-            //  only alphanumeric key 
-            const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-            return (
+          {lecturesOfBatch?.length !== 0 ? (
+            lecturesOfBatch?.map((item, index) => {
+              let secretKey = "SDCAMPUS";
+              let hashKey = CryptoJS.AES.encrypt(
+                String(item?._id),
+                secretKey
+              ).toString();
+              const hasKeyText = CryptoJS.enc.Base64.stringify(
+                CryptoJS.enc.Utf8.parse(hashKey)
+              );
+              return (
+                <NavLink key={index} onClick={(e) => handleClick(e, item)}>
+                  <div className="yt_box" key={index}>
+                    {/* <img src={ytposter} alt="ytPoster" /> */}
+                    <div style={{ height: "40%" }}>
+                      <img
+                        src={playbtn}
+                        alt="playbtn"
+                        className="play_btn_lecture"
+                      />
+                      <img
+                        src={item?.teacher?.profilePhoto}
+                        alt="playbtn"
+                        className="faculty_icon"
+                      />
+                    </div>
+                    <div className="yt_description" style={{ height: "60%" }}>
+                      <h1 style={{ color: "#000" }}>
+                        {/* {item.lectureTitle
+                          ? item?.lectureTitle
+                          : item?.lecture_title} */}
 
-              <NavLink key={index} to={`/live-class/${lecturesOfBatch?._id}/${batchSlug}`} onClick={(e) => handleClick(e, item)}>
-                {/* // <NavLink key={index} to={from == 'after-login' ? `/learning/live-lecture/${batchSlug}/${hasKeyText}` : `/live-lecture/${batchSlug}/${hasKeyText}`} onClick={(e) => handleClick(e, item)}> */}
-                <div className="yt_box" key={index}>
-                  {/* <img src={ytposter} alt="ytPoster" /> */}
-                  <img src={playbtn} alt="playbtn" className="play_btn_lecture" />
-                  <div className="yt_description">
-                    <h1 style={{ color: "#000" }}>{item.lectureTitle ? item?.lectureTitle : item?.lecture_title}</h1>
+                        {item.lectureTitle?.slice(0, 65)}
+                        {item.lectureTitle?.length > 65 ? "..." : ""}
+                      </h1>
 
-                    <div className="descrip_mid">
-                      <div className="left_descrip">
-                        <IoCalendarOutline />{" "}
-                        <span>
-                          {" "}
-                          Start on{" "}
-                          <span style={{ color: "#000" }}>
-
-                            {formatDateTime(item?.starting_date)}
-
+                      <div className="descrip_mid">
+                        <div className="left_descrip">
+                          <span>
+                            <span style={{ color: "#000" }}>
+                              {formatDateTime(item?.starting_date)}{" "}
+                            </span>
                           </span>
-                        </span>
-
-                      </div>
-                      <div className="right_descrip">
-                        {/* <span>
+                          <span>
+                            By:{" "}
+                            <span style={{ color: "#000" }}>
+                              {item?.teacher?.name}{" "}
+                            </span>
+                          </span>
+                        </div>
+                        {/* <div className="right_descrip">
+                          <span>
                           {" "}
                           By : {" "}
                           <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                        </span> */}
-                        <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
+                        </span>
+                          <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
                           <GoClock /> {item?.duration} min.
                         </span>
-
+                        </div> */}
                       </div>
-                    </div>
-                    {/* 
+                      {/* 
                     <p>
                       By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
                     </p> */}
+                    </div>
                   </div>
-
-                </div>
-              </NavLink>
-            )
-          })) : <NotFound title='Lecture' />}
+                </NavLink>
+              );
+            })
+          ) : (
+            <NotFound title="Lecture" />
+          )}
         </div>
         {/* <Toaster /> */}
       </div>

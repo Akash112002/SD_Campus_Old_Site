@@ -6,7 +6,8 @@ import { BsInstagram, BsYoutube } from "react-icons/bs";
 import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
-import logo from "../../assets/logo_store.png";
+// import logo from "../../assets/logo_store.png";
+import logo from "../../assets/logo.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 import { NavLink } from "react-router-dom";
@@ -28,8 +29,8 @@ const Footer = () => {
             <div className="call_us">
               <h3>Call us for</h3>
               <p> Support & Counseling</p>
-              <NavLink to="tel:+917428394519">
-                <p>+91 7428394519</p>
+              <NavLink to="tel:+917428394524">
+                <p>+91 7428394524</p>
               </NavLink>
               <NavLink to="mailto:info@sdempire.co.in">
                 <p>info@sdempire.co.in</p>
@@ -65,7 +66,7 @@ const Footer = () => {
             </div>
             <div className="courses">
               <h3>Products</h3>
-              <NavLink to="/my-courses">
+              <NavLink to="https://www.sdcampus.com/learning">
                 <p>Live Classes</p>
               </NavLink>
               <NavLink to="https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
@@ -74,7 +75,7 @@ const Footer = () => {
               {/* <NavLink to="https://store.sdcampus.com/c/stationeries">
                 <p>Stationery Items</p>
               </NavLink> */}
-              <NavLink to="https://store.sdcampus.com/book">
+              <NavLink to="https://store.sdcampus.com/book?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
                 <p>Study Material</p>
               </NavLink>
             </div>
@@ -84,10 +85,10 @@ const Footer = () => {
               <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
               </NavLink>
-              <NavLink to="/sainik-school">
+              <NavLink to="/school-entrance-exams">
                 <p>Sainik School</p>
               </NavLink>
-              <NavLink to="/jnv-school">
+              <NavLink to="/school-entrance-exams">
                 <p>JNV School</p>
               </NavLink>
               {/* <NavLink to="">
@@ -104,7 +105,7 @@ const Footer = () => {
               </NavLink>
 
               <NavLink
-                to="https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share"
+                to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                 target="_blank"
               >
                 <img
@@ -128,35 +129,35 @@ const Footer = () => {
               <p>FOLLOW US</p>
               <div className="socials">
                 <a
-                  href="https://www.linkedin.com/company/sd-campus/"
+                  href="https://www.linkedin.com/company/sd-campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <FaLinkedin className="linkedin" />
                 </a>
                 <a
-                  href="https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
+                  href="https://twitter.com/SdCampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <FaXTwitter className="twitter" />
                 </a>
                 <a
-                  href="https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
+                  href="https://www.instagram.com/sd_campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <BsInstagram className="instagram" />
                 </a>
                 <a
-                  href="https://www.youtube.com/@teachingexamssdcampus"
+                  href="https://www.youtube.com/@teachingexamssdcampus?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
                   rel="noreferrer"
                 >
                   <BsYoutube className="youtube" />
                 </a>
                 <a
-                  href="https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
+                  href="https://www.facebook.com/sdcampus1?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
                   rel="noreferrer"
                 >
@@ -177,8 +178,7 @@ const Footer = () => {
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
             <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
-              Copyright &copy; {new Date().getFullYear()} SD Empire EdTech Pvt.
-              Ltd. All rights reserved.{" "}
+              Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH PRIVATE LIMITED All rights reserved.{" "}
             </p>
           </div>
         </Wrapper>

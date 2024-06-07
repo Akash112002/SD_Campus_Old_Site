@@ -40,7 +40,7 @@ const Home = ({ from, todayClasses }) => {
     setDropDownCategory,
     banner,
     getBanner,
-    selectedCategoryId
+    selectedCategoryId,
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -98,12 +98,15 @@ const Home = ({ from, todayClasses }) => {
 
   const referralCode = JSON.parse(localStorage?.getItem("details"));
 
-
-
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
   const navigate = useNavigate();
   useEffect(() => {
-    getCourses(dropdownCategory, 4, "CategoryPage");
-    getBanner(selectedCategoryId);
+    if (isLoggedIn) {
+      getCourses(dropdownCategory, 4, "CategoryPage");
+      getBanner(selectedCategoryId);
+    } else {
+      navigate("/login");
+    }
   }, [dropdownCategory]);
   return (
     <>
@@ -163,9 +166,9 @@ const Home = ({ from, todayClasses }) => {
             </div>
           </div>
         </div> */}
-        <TodayClasses todayClasses={todayClasses} />
+        {dropdownCategory == "" && <TodayClasses todayClasses={todayClasses} />}
 
-        <div className="offering_courses_wrapper">
+        <div className="offering_courses_wrapper" data-aos="fade-left">
           <div>
             <h1>
               Offering Courses{" "}
@@ -180,9 +183,10 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
+                    `/learning/home/${
+                      dropdownCategory == ""
+                        ? courses?.data?.batches?.[0]?.category?.slug
+                        : dropdownCategory
                     }/view-more/0`
                   )
                 }
@@ -200,71 +204,73 @@ const Home = ({ from, todayClasses }) => {
           </div>
         </div>
 
-        <div className="shishak_refer_earn">
-          <div className="shishak_refer_earn_container">
-            <div
-              className="shishak_refer_earn_upper"
-              style={{ background: "#fff" }}
-            >
-              <div className="shishak_upper_left">
-                <div
-                  className="refer_gift_container"
-                  style={{ marginBottom: "10px" }}
-                >
-                  <GoGift className="gift_icon" />
-                  <p>REFER AND EARN</p>
-                </div>
-                <h2>Learn Together. Earn Together</h2>
-                <p>
-                  Share app to your friends to learn and crack the exam For
-                  every successful referral win up to 21 INR & your friend will
-                  get 51 INR.
-                </p>
-              </div>
-              <div className="shishak_upper_right">
-                <img src={referCoin} alt="refercoin" />
-              </div>
-            </div>
-            <div className="shishak_refer_earn_lower home_refer_earn">
-              <div className="home_code_copy">
-                <p>{referralCode?.myReferralCode}</p>
-                <Tooltip title="Copy">
-                  <MdContentCopy
-                    onClick={() => {
-                      navigator.clipboard.writeText(
-                        referralCode?.myReferralCode
-                      );
-                      toast.success("Copied");
-                    }}
-                  />
-                </Tooltip>
-              </div>
-              <WhatsappShareButton
-                url={shareUrl}
-                title={title}
-                separator="Download Now : "
-                className="Demo__some-network__share-button"
+        {dropdownCategory == "" && (
+          <div className="shishak_refer_earn" data-aos="fade-left">
+            <div className="shishak_refer_earn_container">
+              <div
+                className="shishak_refer_earn_upper"
+                style={{ background: "#fff" }}
               >
-                <div className="home_invite">
-                  <FaWhatsapp className="refer_wp_icon refer_icon" />
-                  <p>Invite Your Friends</p>
+                <div className="shishak_upper_left">
+                  <div
+                    className="refer_gift_container"
+                    style={{ marginBottom: "10px" }}
+                  >
+                    <GoGift className="gift_icon" />
+                    <p>REFER AND EARN</p>
+                  </div>
+                  <h2>Learn Together. Earn Together</h2>
+                  <p>
+                    Share app to your friends to learn and crack the exam For
+                    every successful referral win up to 21 INR & your friend
+                    will get 51 INR.
+                  </p>
                 </div>
-              </WhatsappShareButton>
-              <div className="home_share_icon">
-                <IoShareSocialOutline />
+                <div className="shishak_upper_right">
+                  <img src={referCoin} alt="refercoin" />
+                </div>
+              </div>
+              <div className="shishak_refer_earn_lower home_refer_earn">
+                <div className="home_code_copy">
+                  <p>{referralCode?.myReferralCode}</p>
+                  <Tooltip title="Copy">
+                    <MdContentCopy
+                      onClick={() => {
+                        navigator.clipboard.writeText(
+                          referralCode?.myReferralCode
+                        );
+                        toast.success("Copied");
+                      }}
+                    />
+                  </Tooltip>
+                </div>
+                <WhatsappShareButton
+                  url={shareUrl}
+                  title={title}
+                  separator="Download Now : "
+                  className="Demo__some-network__share-button"
+                >
+                  <div className="home_invite">
+                    <FaWhatsapp className="refer_wp_icon refer_icon" />
+                    <p>Invite Your Friends</p>
+                  </div>
+                </WhatsappShareButton>
+                <div className="home_share_icon">
+                  <IoShareSocialOutline />
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
 
-        <div className="after_login_channel" data-aos="fade-up">
-          <div className="chanel_top_title" data-aos="fade-up">
+        <div className="after_login_channel">
+          <div className="chanel_top_title" data-aos="fade-left">
             <h2>SD Campus YouTube Channels</h2>
           </div>
 
           <p style={{ border: "1px solid #dfdfdf" }}></p>
 
-          <div className="after_login_channel_Container" data-aos="fade-up">
+          <div className="after_login_channel_Container" data-aos="fade-left">
             {yt_channel.map((item, index) => (
               <div
                 className="after_login_channel_box"
@@ -282,10 +288,10 @@ const Home = ({ from, todayClasses }) => {
           <div className="need_our_help" data-aos="fade-up">
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
-              <NavLink to="tel:+917428394519">
+              <NavLink to="tel:+917428394524">
                 <button className="call_button">
-                  <MdOutlineRingVolume className="help_icon" /> Call +91
-                  7428186291
+                  <MdOutlineRingVolume className="help_icon" /> Call
+                  +917428394524
                 </button>
               </NavLink>
 
@@ -293,7 +299,7 @@ const Home = ({ from, todayClasses }) => {
                 className="wp_button"
                 onClick={() =>
                   window.open(
-                    "https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0"
+                    "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
                   )
                 }
               >

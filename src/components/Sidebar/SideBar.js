@@ -42,13 +42,12 @@ const SideBar = () => {
   return (
     <>
       <div
-        className={`sidebar3 ${isSidebarExpanded ? "open open-responsive" : "not-open-responsive"}`}
-        style={{ width: isSidebarExpanded ? "270px" : "100px" }}
+        className={`sidebar3 ${
+          isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+        }`}
       >
-        {/* <div className="toggle-btn" onClick={toggleSidebar}>
-          {isSidebarExpanded ? <FaTimes /> : <FaBars />}
-        </div> */}
-
         <div className="sidebar-wrapper">
           {isSidebarExpanded && (
             <>
@@ -212,7 +211,7 @@ const SideBar = () => {
                     </Link>
                   </li>
 
-                  <li>{/* <LuArrowLeftFromLine className="left-icon" /> */}</li>
+                  {/* <li><LuArrowLeftFromLine className="left-icon" /></li> */}
                 </ul>{" "}
                 <li className="shrink-arrow">
                   <LuArrowLeftFromLine
