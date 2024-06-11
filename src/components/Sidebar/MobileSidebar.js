@@ -36,6 +36,7 @@ import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import FeedIcon from "@mui/icons-material/Feed";
 import CallIcon from "@mui/icons-material/Call";
 import InfoIcon from "@mui/icons-material/Info";
+import { useNavigate } from "react-router-dom";
 
 export default function MobileSidebar() {
   const [state, setState] = React.useState({
@@ -46,12 +47,17 @@ export default function MobileSidebar() {
   });
 
   const upper_menus = [
-    "Home",
-    "My Courses",
-    "E-Book",
-    "Test Series",
-    "Exams",
-    "Store",
+    { title: "Home", nav: '/learning/home/0' },
+    { title: "My Courses", nav: '/learning/my-courses/1' },
+    { title: "E-Book", nav: '/learning/e-book/3' },
+    { title: "Exams", nav: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" },
+    { title: "Test Series", nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" },
+    { title: "Store", nav: 'https://store.sdcampus.com/' },
+    { title: "Refer Earn", nav: '/learning/refer/7' },
+    { title: "Wallet", nav: '/learning/wallet/8' },
+    { title: "Feeds", nav: '/learning/feed/9' },
+    { title: "Contact US", nav: '/learning/contact-us/10' },
+    { title: "About US", nav: '/learning/about-us/11' },
   ];
 
   const lower_menus = [
@@ -73,6 +79,8 @@ export default function MobileSidebar() {
     setState({ ...state, [anchor]: open });
   };
 
+  const navigate = useNavigate()
+
   const list = (anchor) => (
     <Box
       sx={{ width: anchor === "top" || anchor === "bottom" ? "auto" : 250 }}
@@ -81,24 +89,37 @@ export default function MobileSidebar() {
       onKeyDown={toggleDrawer(anchor, false)}
     >
       <List>
-        {upper_menus.map((text, index) => (
-          <ListItem key={text} disablePadding>
+        {upper_menus.map((item, index) => (
+          <ListItem key={index} className='mobile-sidebar-nav' disablePadding onClick={() => {
+            if (item?.title == 'Exams' || item?.title == 'Test Series' || item?.title == 'Store') {
+              window.open(item?.nav)
+            } else { navigate(item?.nav) }
+          }}>
             <ListItemButton>
               <ListItemIcon>
                 {index === 0 && <HomeIcon />}
                 {index === 1 && <AutoStoriesIcon />}
                 {index === 2 && <LaptopChromebookIcon />}
-                {index === 3 && <StickyNote2Icon />}
-                {index === 4 && <PendingActionsIcon />}
+                {index === 3 && <PendingActionsIcon />}
+                {index === 4 && <StickyNote2Icon />}
                 {index === 5 && <LocalGroceryStoreIcon />}
+                {index === 6 && <LocalAtmIcon />}
+                {index === 7 && <AccountBalanceWalletIcon />}
+                {index === 8 && <FeedIcon />}
+                {index === 9 && <CallIcon />}
+                {index === 10 && <InfoIcon />}
               </ListItemIcon>
-              <ListItemText primary={text} />
+              <ListItemText primary={item?.title} />
+              <ListItemIcon>
+                {(item?.title == 'Exams' || item?.title == 'Test Series' || item?.title == 'Store') && <GoLinkExternal />}
+              </ListItemIcon>
+
             </ListItemButton>
           </ListItem>
         ))}
       </List>
-      <Divider />
-      <List>
+      {/* <Divider /> */}
+      {/* <List>
         {lower_menus.map((text, index) => (
           <ListItem key={text} disablePadding>
             <ListItemButton>
@@ -113,7 +134,7 @@ export default function MobileSidebar() {
             </ListItemButton>
           </ListItem>
         ))}
-      </List>
+      </List> */}
     </Box>
   );
 

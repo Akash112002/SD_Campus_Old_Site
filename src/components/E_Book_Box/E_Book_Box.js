@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import "./E_Book_Box.css";
 import ebookImg from "../../assets/ebook.png";
 import eyeBtn from "../../assets/eyebtn.png";
@@ -7,103 +7,52 @@ import { RiBook2Line } from "react-icons/ri";
 import { MdOutlineStar } from "react-icons/md";
 import { IoMdCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
+import { CircularProgress } from "@mui/material";
 
-const E_Book_Box = ({ from }) => {
+const E_Book_Box = ({ from, ebooks }) => {
   const navigate = useNavigate();
 
-  const ebook_details = [
-    {
-      title:
-        "SSC CHSL Combined Higher Secondary Level Examination Online Exam Guide: Ebook",
-      lang: "English",
-      chapter: "15",
-      rating: "4.5",
-      realPrice: "1999",
-      discountedPrice: "1000",
-      discount: "15",
-    },
-    {
-      title:
-        "SSC CHSL Combined Higher Secondary Level Examination Online Exam Guide: Ebook",
-      lang: "English",
-      chapter: "15",
-      rating: "4.5",
-      realPrice: "1999",
-      discountedPrice: "1000",
-      discount: "15",
-    },
-    {
-      title:
-        "SSC CHSL Combined Higher Secondary Level Examination Online Exam Guide: Ebook",
-      lang: "English",
-      chapter: "15",
-      rating: "4.5",
-      realPrice: "1999",
-      discountedPrice: "1000",
-      discount: "15",
-    },
-    {
-      title:
-        "SSC CHSL Combined Higher Secondary Level Examination Online Exam Guide: Ebook",
-      lang: "English",
-      chapter: "15",
-      rating: "4.5",
-      realPrice: "1999",
-      discountedPrice: "1000",
-      discount: "15",
-    },
-    {
-      title:
-        "SSC CHSL Combined Higher Secondary Level Examination Online Exam Guide: Ebook",
-      lang: "English",
-      chapter: "15",
-      rating: "4.5",
-      realPrice: "1999",
-      discountedPrice: "1000",
-      discount: "15",
-    },
-  ];
+  //loader
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    if (ebooks) {
+      setLoading(false)
+    }
+  }, [ebooks])
 
   return (
     <>
       <div className="ebook_box_wrapper">
         <div className="ebook_box_container">
-          {ebook_details.map((item, index) => (
+          {loading ? <div style={{ height: '70vh', display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%' }}><CircularProgress /></div> : ebooks?.ebooks?.map((item, index) => (
             <div className="e-book-box" key={index}>
               {" "}
               <div className="ebook_box_upper">
-                <img src={ebookImg} alt="ebookimg" />
+                <img src={item?.banner} alt="ebookimg" />
                 <img src={eyeBtn} alt="eyebtn" className="eye-btn" />
               </div>
               <div className="ebook_box_mid">
-                <h2>{item.title}</h2>
+                <h2>{item?.title}</h2>
                 <div className="book-tags">
                   <div>
                     {" "}
-                    <p>{item.lang}</p>
+                    <p>{item?.language == 'hi' ? 'Hindi' : item?.language == 'en' ? 'English' : 'Hindi/English'}</p>
                     <p>
                       <RiBook2Line />
-                      {item.chapter} Chapter
+                      {item?.chapterCount} Chapter
                     </p>
                   </div>
 
                   <div className="book-keys">
-                    <p>
-                      <PiLightbulbFilamentBold />
-                      <span>learning from anywhere, at any time</span>
-                    </p>
-                    <p>
-                      {" "}
-                      <PiLightbulbFilamentBold />
-                      <span>
-                        cost-effective alternative to traditional E-Book
-                      </span>
-                    </p>
-                    <p>
-                      {" "}
-                      <PiLightbulbFilamentBold />
-                      <span>personalized learning experiences</span>
-                    </p>
+                    {item?.keyFeatures?.length > 0 && item?.keyFeatures?.map((feature, index) => {
+                      return (<p key={index}>
+                        <PiLightbulbFilamentBold />
+                        <span>{feature}</span>
+                      </p>)
+                    })}
+
+
                   </div>
 
                   {from !== "myebook" && (
@@ -111,7 +60,7 @@ const E_Book_Box = ({ from }) => {
                       <div className="ebook-rating">
                         <div>
                           {" "}
-                          {item.rating} <MdOutlineStar /> |
+                          {item?.averageRating} <MdOutlineStar /> |
                         </div>
                         <div>
                           1000 <IoMdCheckmarkCircle />
@@ -119,12 +68,12 @@ const E_Book_Box = ({ from }) => {
                       </div>
                       <div className="price-dis-lower">
                         <p>
-                          ₹ 1000{" "}
+                          ₹ {item?.salePrice}{" "}
                           <span>
-                            <del> ₹ 2000</del>
+                            <del> ₹ {item?.regularPrice}</del>
                           </span>
                         </p>
-                        <p>(15% OFF)</p>
+                        <p>({((100 - ((item?.salePrice / item?.regularPrice) * 100))).toFixed(0)}% OFF)</p>
                       </div>
                     </div>
                   )}
@@ -135,7 +84,7 @@ const E_Book_Box = ({ from }) => {
                 <div className="ebook_box_lower">
                   <div className="ebook-btns">
                     <button
-                      onClick={() => navigate("/ebook-details")}
+                      onClick={() => navigate(`/ebook-details/${item?.slug}`)}
                       className="explore_now"
                     >
                       EXPLORE

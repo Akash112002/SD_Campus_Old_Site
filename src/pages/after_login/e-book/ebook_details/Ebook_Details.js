@@ -18,11 +18,68 @@ import ReviewModal from "../../../../components/Review_Modal/ReviewModal";
 import Faq from "../../../courses/asked_Ques/Faq";
 import { FaWhatsapp } from "react-icons/fa";
 import { MdOutlineRingVolume } from "react-icons/md";
-import { NavLink } from "react-router-dom";
+import { NavLink, useParams } from "react-router-dom";
 import support from "../../../../assets/support.png";
 import { IoMdArrowDropup } from "react-icons/io";
+import { CoursesData } from "../../../../context/courses/Courses";
+
+
+// Modal imports
+
+import Backdrop from '@mui/material/Backdrop';
+import Box from '@mui/material/Box';
+import Modal from '@mui/material/Modal';
+import Fade from '@mui/material/Fade';
+import Button from '@mui/material/Button';
+import Typography from '@mui/material/Typography';
+
+//share imports
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FaFacebookSquare } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
+import { FaWhatsappSquare } from "react-icons/fa";
+import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+} from "react-share";
+import toast, { Toaster } from "react-hot-toast";
+
+
+const style = {
+  position: 'absolute',
+  top: '50%',
+  left: '50%',
+  transform: 'translate(-50%, -50%)',
+  width: 550,
+  bgcolor: 'background.paper',
+  borderRadius: '5px',
+  outline: 'none',
+  // border: '2px solid #000',
+  boxShadow: 24,
+  p: 4,
+};
 
 const Ebook_Details = () => {
+
+  //fetching slug
+  const { slug } = useParams()
+
+  //context
+  const { getSpecficEbook, specificEbook } = useContext(CoursesData)
+
+
+  //calling api
+  useEffect(() => {
+
+    if (slug) {
+      getSpecficEbook({ slug: slug })
+    }
+  }, [slug])
+
+  console.log(specificEbook)
+
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
     description: true,
@@ -33,17 +90,102 @@ const Ebook_Details = () => {
   function toggleDropdown() {
     setIsOpen(!isOpen);
   }
+
+  //modal
+  const [open, setOpen] = React.useState(false);
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+
+
+  //share link
+
+  const title = "";
+  const shareUrl = window?.location.href
   return (
     <>
+      <Toaster />
       <div className="ebook_details_wrapper">
-        <EbookHeader />
+        <EbookHeader handleOpen={handleOpen} />
 
         <Wrapper>
+
+
+          {/* Modal Start */}
+          <Modal
+            aria-labelledby="transition-modal-title"
+            aria-describedby="transition-modal-description"
+            open={open}
+            onClose={handleClose}
+            closeAfterTransition
+            slots={{ backdrop: Backdrop }}
+            slotProps={{
+              backdrop: {
+                timeout: 500,
+              },
+            }}
+          >
+            <Fade in={open}>
+              <Box sx={style}>
+                <Typography mb={2} id="transition-modal-title" variant="h5" component="h2">
+                  Share
+                </Typography>
+                <div className="share_platforms" style={{ display: 'flex', flexDirection: 'row' }}>
+                  <div>
+                    {" "}
+                    <WhatsappShareButton
+                      url={shareUrl}
+                      title={title}
+                      separator="Download Now : "
+                      className="Demo__some-network__share-button"
+                    >
+                      <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                      Whatsapp
+                    </WhatsappShareButton>
+                  </div>
+                  <div>
+                    {" "}
+                    <TwitterShareButton
+                      url={shareUrl}
+                      title={title}
+                      separator=":"
+                      className="Demo__some-network__share-button"
+                    >
+                      <RiTwitterXFill className="link_share_icon " /> Twitter
+                    </TwitterShareButton>
+                  </div>
+                  <div>
+                    {" "}
+                    <FacebookShareButton
+                      url={shareUrl}
+                      title={title}
+                      separator=":"
+                      className="Demo__some-network__share-button"
+                    >
+                      <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                      Facebook
+                    </FacebookShareButton>
+                  </div>
+                  <div>
+                    {" "}
+                    Copy Link
+                    <ContentCopyIcon
+                      className="refer_icon refer_copy_icon"
+                      onClick={() => {
+                        navigator.clipboard.writeText(shareUrl);
+                        toast.success("Copied");
+                      }}
+                    />
+                  </div>
+                </div>
+              </Box>
+            </Fade>
+          </Modal>
+          {/* Modal End */}
           {" "}
           <div className="ebook_details_container">
             <div className="ebook_detail_left">
               <div className="ebook_img_container">
-                <img src={mainBookImg} alt="mainimg" />
+                <img src={specificEbook?.featuredImage} alt="mainimg" />
                 <div className="ebook_lower_img">
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
@@ -84,33 +226,12 @@ const Ebook_Details = () => {
                     <>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="ebook-descrip-lower">
-                        <p>
-                          The best faculties in India will cover the full
-                          syllabus of each subject General Awareness Reasoning
-                          Ability The best faculties in India will cover the
-                          full syllabus of each subject General Awareness
-                          Reasoning Ability The best faculties in India will
-                          cover the full syllabus of each subject General
-                          Awareness Reasoning Ability.
-                        </p>
-                        <p>
-                          The best faculties in India will cover the full
-                          syllabus of each subject General Awareness Reasoning
-                          Ability The best faculties in India will cover the
-                          full syllabus of each subject General Awareness
-                          Reasoning Ability The best faculties in India will
-                          cover the full syllabus of each subject General
-                          Awareness Reasoning Ability
-                        </p>
-                        <p>
-                          The best faculties in India will cover the full
-                          syllabus of each subject General Awareness Reasoning
-                          Ability The best faculties in India will cover the
-                          full syllabus of each subject General Awareness
-                          Reasoning Ability The best faculties in India will
-                          cover the full syllabus of each subject General
-                          Awareness Reasoning Ability
-                        </p>
+                        <div
+                          dangerouslySetInnerHTML={{
+                            __html: specificEbook?.description,
+                          }}
+                        />
+
 
                         <div className="ebook-facility">
                           <div>
@@ -167,33 +288,22 @@ const Ebook_Details = () => {
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="sample-pdf">
                         {" "}
-                        <div>
-                          <div>
-                            {" "}
-                            <MdOutlinePictureAsPdf className="pdf-icon" />
-                            <p>Sample Pages-1</p>
-                          </div>
 
-                          <MdOutlineRemoveRedEye className="pdf-icon" />
-                        </div>
-                        <p style={{ border: "1px solid #dfdfdf" }}></p>
-                        <div>
-                          <div>
-                            <MdOutlinePictureAsPdf className="pdf-icon" />
-                            <p>Sample Pages-1</p>
-                          </div>{" "}
-                          <MdOutlineRemoveRedEye className="pdf-icon" />
-                        </div>
-                        <p style={{ border: "1px solid #dfdfdf" }}></p>
-                        <div>
-                          {" "}
-                          <div>
-                            {" "}
-                            <MdOutlinePictureAsPdf className="pdf-icon" />
-                            <p>Sample Pages-1</p>
+
+                        {specificEbook?.samplePdfs.map((item, index) => {
+                          return (<><div key={index}>
+                            <div>
+                              {" "}
+                              <MdOutlinePictureAsPdf className="pdf-icon" />
+                              <p>{item?.name}</p>
+                            </div>
+
+                            <MdOutlineRemoveRedEye className="pdf-icon" />
                           </div>
-                          <MdOutlineRemoveRedEye className="pdf-icon" />
-                        </div>
+                            <p style={{ border: "1px solid #dfdfdf" }}></p>
+                          </>)
+                        })}
+
                       </div>
                     </>
                   )}
@@ -235,7 +345,7 @@ const Ebook_Details = () => {
                               <span
                                 style={{ fontSize: "35px", fontWeight: "500" }}
                               >
-                                111
+                                {specificEbook?.averageRating}
                               </span>
                               <AiFillStar
                                 size={30}
@@ -243,7 +353,7 @@ const Ebook_Details = () => {
                               />
                             </div>
                             <p className="rating_count">
-                              10 ratings & 5 {""}
+                              {specificEbook?.totalRatings} ratings & {specificEbook?.totalReviews} {""}
                               reviews
                             </p>
 

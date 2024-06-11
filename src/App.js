@@ -290,9 +290,10 @@ const App = () => {
 
           <Route path="/quizresult" element={<QuizResult />} />
 
-          <Route path="/ebook-details" element={<Ebook_Details />} />
+          <Route path="/ebook-details/:slug" element={<Ebook_Details />} />
 
           <Route path="/ebook-content" element={<Ebook_Content />} />
+
         </Routes>
 
         <Whatsapp />

@@ -111,6 +111,65 @@ export const CoursesDataContext = ({ children }) => {
   //notifications
   const [notifications, setNotifications] = useState();
 
+  //getEbooks
+  const [ebooks, setEbooks] = useState();
+  //getEbooks
+  const getEbooks = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getAllEbooks?page=${data?.page}&pageSize=${data?.size}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setEbooks(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const [specificEbook, setSpecificEbook] = useState();
+  //getEbooks
+  const getSpecficEbook = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getSpecficEbook?slug=${data?.slug}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setSpecificEbook(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   //getFAQs
   const [faq, setFaq] = useState();
   //getFAQs
@@ -2751,6 +2810,11 @@ export const CoursesDataContext = ({ children }) => {
     quizResult: quizResult,
     getleaderBoard: getleaderBoard,
     quizLeaderboard: quizLeaderboard,
+    getEbooks: getEbooks,
+    ebooks: ebooks,
+    getSpecficEbook: getSpecficEbook,
+    specificEbook: specificEbook,
+
   };
 
   return (

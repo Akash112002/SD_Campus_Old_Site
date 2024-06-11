@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./E_Book.css";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
@@ -8,7 +8,15 @@ import E_book_tabs from "./book_tabs/E_Book_tabs";
 const E_Book = () => {
   const [loader, setLoader] = useState(true);
 
-  const { isSidebarExpanded, loading } = useContext(CoursesData);
+  //context
+  const { isSidebarExpanded, ebooks, getEbooks } = useContext(CoursesData);
+
+  useEffect(() => {
+    getEbooks({ page: 1, size: 25 })
+  }, [])
+
+  console.log('EBooks', ebooks)
+
   return (
     <>
       <NavBar from="after-login" />
@@ -26,7 +34,7 @@ const E_Book = () => {
           {" "}
           <div className="ebook_wrapper">
             <div className="ebook_container">
-              <E_book_tabs />
+              <E_book_tabs ebooks={ebooks} />
             </div>
           </div>
         </div>

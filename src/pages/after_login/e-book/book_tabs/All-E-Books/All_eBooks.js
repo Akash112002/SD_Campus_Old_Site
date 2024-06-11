@@ -4,7 +4,7 @@ import "./All_ebooks.css";
 import { MdTune } from "react-icons/md";
 import { IoMdArrowDropdown } from "react-icons/io";
 
-const All_eBooks = () => {
+const All_eBooks = ({ ebooks }) => {
   const filter_options = ["PGT", "TGT", "DSSSB", "CTET", "UPTET"];
   return (
     <>
@@ -24,7 +24,7 @@ const All_eBooks = () => {
           </div>
           <div className="all_ebook_lower">
             {" "}
-            <E_Book_Box />
+            <E_Book_Box ebooks={ebooks} />
           </div>
         </div>
       </div>
