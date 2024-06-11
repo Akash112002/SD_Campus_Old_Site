@@ -17,6 +17,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Badge from "@mui/material/Badge";
 import Stack from "@mui/material/Stack";
+import MobileSidebar from "../../../components/Sidebar/MobileSidebar";
 
 const NavBar = ({ from }) => {
   const {
@@ -166,11 +167,19 @@ const NavBar = ({ from }) => {
         </div>
         <div className="left_section">
           {from !== "after-login" && (
-            <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+            <div
+              className="hamburger hamnew"
+              onClick={() => setOpenMenu(!menuOpen)}
+            >
               {/* <HiMenu style={{ fontSize: "35px" }} /> */}
               <img src={hamburgerMenu} alt="hamburgermenu" />
             </div>
           )}
+
+          <div className="mob-sidebar">
+            {" "}
+            <MobileSidebar />
+          </div>
           <div className="logo">
             <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
@@ -236,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (

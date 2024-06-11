@@ -1,9 +1,17 @@
 import React from "react";
+import E_Book_Box from "../../../../../components/E_Book_Box/E_Book_Box";
+import Empty_Ebook from "../../empty_ebook/Empty_Ebook";
 
 const My_eBooks = () => {
   return (
     <>
-      <div></div>My_eBooks
+      <div className="my_ebook_wrapper">
+        <div className="my_ebook_container">
+          <E_Book_Box from="myebook" />
+
+          {/* <Empty_Ebook /> */}
+        </div>
+      </div>
     </>
   );
 };

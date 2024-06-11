@@ -10,6 +10,32 @@ import ListItemIcon from "@mui/material/ListItemIcon";
 import ListItemText from "@mui/material/ListItemText";
 import InboxIcon from "@mui/icons-material/MoveToInbox";
 import MailIcon from "@mui/icons-material/Mail";
+import { MdOutlineMenuOpen } from "react-icons/md";
+import { GoHome } from "react-icons/go";
+import { GoLinkExternal } from "react-icons/go";
+import { MdOutlineAutoStories } from "react-icons/md";
+import { PiBookBookmark } from "react-icons/pi";
+import { MdRule } from "react-icons/md";
+import { GiBookshelf } from "react-icons/gi";
+import { RiFileUserLine } from "react-icons/ri";
+import { MdOutlineVilla } from "react-icons/md";
+import { MdOutlinePayments } from "react-icons/md";
+import { MdOutlineAccountBalanceWallet } from "react-icons/md";
+import { IoReceiptOutline } from "react-icons/io5";
+import { MdOutlinePhone } from "react-icons/md";
+import { MdOutlineErrorOutline } from "react-icons/md";
+import HomeIcon from "@mui/icons-material/Home";
+import LocalLibraryIcon from "@mui/icons-material/LocalLibrary";
+import AutoStoriesIcon from "@mui/icons-material/AutoStories";
+import StickyNote2Icon from "@mui/icons-material/StickyNote2";
+import LaptopChromebookIcon from "@mui/icons-material/LaptopChromebook";
+import PendingActionsIcon from "@mui/icons-material/PendingActions";
+import LocalGroceryStoreIcon from "@mui/icons-material/LocalGroceryStore";
+import LocalAtmIcon from "@mui/icons-material/LocalAtm";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
+import FeedIcon from "@mui/icons-material/Feed";
+import CallIcon from "@mui/icons-material/Call";
+import InfoIcon from "@mui/icons-material/Info";
 
 export default function MobileSidebar() {
   const [state, setState] = React.useState({
@@ -18,6 +44,23 @@ export default function MobileSidebar() {
     bottom: false,
     right: false,
   });
+
+  const upper_menus = [
+    "Home",
+    "My Courses",
+    "E-Book",
+    "Test Series",
+    "Exams",
+    "Store",
+  ];
+
+  const lower_menus = [
+    "Refer Earn",
+    "Wallet",
+    "Feeds",
+    "Contact US",
+    "About US",
+  ];
 
   const toggleDrawer = (anchor, open) => (event) => {
     if (
@@ -38,11 +81,16 @@ export default function MobileSidebar() {
       onKeyDown={toggleDrawer(anchor, false)}
     >
       <List>
-        {["Inbox", "Starred", "Send email", "Drafts"].map((text, index) => (
+        {upper_menus.map((text, index) => (
           <ListItem key={text} disablePadding>
             <ListItemButton>
               <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+                {index === 0 && <HomeIcon />}
+                {index === 1 && <AutoStoriesIcon />}
+                {index === 2 && <LaptopChromebookIcon />}
+                {index === 3 && <StickyNote2Icon />}
+                {index === 4 && <PendingActionsIcon />}
+                {index === 5 && <LocalGroceryStoreIcon />}
               </ListItemIcon>
               <ListItemText primary={text} />
             </ListItemButton>
@@ -51,11 +99,15 @@ export default function MobileSidebar() {
       </List>
       <Divider />
       <List>
-        {["All mail", "Trash", "Spam"].map((text, index) => (
+        {lower_menus.map((text, index) => (
           <ListItem key={text} disablePadding>
             <ListItemButton>
               <ListItemIcon>
-                {index % 2 === 0 ? <InboxIcon /> : <MailIcon />}
+                {index === 0 && <LocalAtmIcon />}
+                {index === 1 && <AccountBalanceWalletIcon />}
+                {index === 2 && <FeedIcon />}
+                {index === 3 && <CallIcon />}
+                {index === 4 && <InfoIcon />}
               </ListItemIcon>
               <ListItemText primary={text} />
             </ListItemButton>
@@ -69,7 +121,9 @@ export default function MobileSidebar() {
     <div>
       {["left"].map((anchor) => (
         <React.Fragment key={anchor}>
-          <Button onClick={toggleDrawer(anchor, true)}>{anchor}</Button>
+          <Button onClick={toggleDrawer(anchor, true)}>
+            <MdOutlineMenuOpen className="mob-sidebar-icon" />
+          </Button>
           <Drawer
             anchor={anchor}
             open={state[anchor]}

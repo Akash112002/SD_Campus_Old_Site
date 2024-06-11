@@ -8,8 +8,7 @@ import E_book_tabs from "./book_tabs/E_Book_tabs";
 const E_Book = () => {
   const [loader, setLoader] = useState(true);
 
-  const { getAllFeed, allFeed, isSidebarExpanded, likeOrRemoveLike, loading } =
-    useContext(CoursesData);
+  const { isSidebarExpanded, loading } = useContext(CoursesData);
   return (
     <>
       <NavBar from="after-login" />

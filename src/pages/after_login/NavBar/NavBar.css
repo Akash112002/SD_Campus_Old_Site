@@ -51,7 +51,7 @@
   font-size: 24px;
 }
 
-.newlogo>img {
+.newlogo > img {
   width: 3rem;
 }
 
@@ -60,7 +60,7 @@
   font-size: 1rem;
 }
 
-.menu_section>ul>li>.noti_icon {
+.menu_section > ul > li > .noti_icon {
   height: 50px;
   width: 50px;
   background: #f4e6fe;
@@ -125,9 +125,21 @@
   background-color: #f0f0f0;
 }
 
+.mob-sidebar {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .logo2>a>img {
+  .logo2 > a > img {
     width: 5rem;
+  }
+
+  .mob-sidebar {
+    display: flex;
+  }
+
+  .hamnew {
+    display: none;
   }
 }
 
@@ -137,20 +149,19 @@
 
 @media (max-width: 375px) {
   .navbar1 {
-    padding: 0.7rem 1.5rem;
+    padding: 10px 1rem;
   }
-
   .name-in-navbar {
     display: none;
   }
 
   .name-dropdown {
     display: block;
+    padding: 0px;
   }
 
   .after-login-name {
     flex-direction: column !important;
-    font-size: 12px;
   }
 
   .after-login-user-icon {

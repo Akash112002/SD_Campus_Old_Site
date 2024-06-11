@@ -1,0 +1,377 @@
+import React, { useContext, useEffect, useState } from "react";
+import "./Ebook_Details.css";
+import Wrapper from "../../../../components/Wrapper/Wrapper";
+import EbookHeader from "./header/EbookHeader";
+import mainBookImg from "../../../../assets/ebook_details/bookmainimg.png";
+import bookImg from "../../../../assets/ebook_details/booksimg.png";
+import { IoMdArrowDropdown } from "react-icons/io";
+import { MdOutlineMobileFriendly } from "react-icons/md";
+import { GiNotebook } from "react-icons/gi";
+import { MdHistoryEdu } from "react-icons/md";
+import { MdOutlineLocalLibrary } from "react-icons/md";
+import { MdOutlinePictureAsPdf } from "react-icons/md";
+import { MdOutlineRemoveRedEye } from "react-icons/md";
+import { FaAngleDown } from "react-icons/fa6";
+import { AiFillStar } from "react-icons/ai";
+import ProgressBar from "../../../../components/ProgressBar/ProgressBar";
+import ReviewModal from "../../../../components/Review_Modal/ReviewModal";
+import Faq from "../../../courses/asked_Ques/Faq";
+import { FaWhatsapp } from "react-icons/fa";
+import { MdOutlineRingVolume } from "react-icons/md";
+import { NavLink } from "react-router-dom";
+import support from "../../../../assets/support.png";
+import { IoMdArrowDropup } from "react-icons/io";
+
+const Ebook_Details = () => {
+  const [isOpen, setIsOpen] = useState(true);
+  const [dropdown, setDropdown] = useState({
+    description: true,
+    free_demo: true,
+    reviews: true,
+  });
+
+  function toggleDropdown() {
+    setIsOpen(!isOpen);
+  }
+  return (
+    <>
+      <div className="ebook_details_wrapper">
+        <EbookHeader />
+
+        <Wrapper>
+          {" "}
+          <div className="ebook_details_container">
+            <div className="ebook_detail_left">
+              <div className="ebook_img_container">
+                <img src={mainBookImg} alt="mainimg" />
+                <div className="ebook_lower_img">
+                  <img src={bookImg} alt="mainimg" />
+                  <img src={bookImg} alt="mainimg" />
+                  <img src={bookImg} alt="mainimg" />
+                  <img src={bookImg} alt="mainimg" />
+                  <img src={bookImg} alt="mainimg" />
+                  <img src={bookImg} alt="mainimg" />
+                </div>
+              </div>
+
+              <div className="ebook-left-btns">
+                <button className="preview-btn">Preview</button>
+                <button className="ebook-buy-btn">Buy Now</button>
+              </div>
+            </div>
+            <div className="ebook_detail_right">
+              <div className="ebook_detials">
+                <div className="ebook-descrip">
+                  <div
+                    className="ebook-descrip-header"
+                    onClick={() =>
+                      setDropdown((prev) => ({
+                        ...prev,
+                        description: !dropdown.description,
+                      }))
+                    }
+                  >
+                    <h2>Description</h2>
+
+                    {dropdown.description ? (
+                      <IoMdArrowDropup className="dropdown-icon" />
+                    ) : (
+                      <IoMdArrowDropdown className="dropdown-icon" />
+                    )}
+                  </div>
+
+                  {dropdown.description && (
+                    <>
+                      <p style={{ border: "1px solid #dfdfdf" }}></p>
+                      <div className="ebook-descrip-lower">
+                        <p>
+                          The best faculties in India will cover the full
+                          syllabus of each subject General Awareness Reasoning
+                          Ability The best faculties in India will cover the
+                          full syllabus of each subject General Awareness
+                          Reasoning Ability The best faculties in India will
+                          cover the full syllabus of each subject General
+                          Awareness Reasoning Ability.
+                        </p>
+                        <p>
+                          The best faculties in India will cover the full
+                          syllabus of each subject General Awareness Reasoning
+                          Ability The best faculties in India will cover the
+                          full syllabus of each subject General Awareness
+                          Reasoning Ability The best faculties in India will
+                          cover the full syllabus of each subject General
+                          Awareness Reasoning Ability
+                        </p>
+                        <p>
+                          The best faculties in India will cover the full
+                          syllabus of each subject General Awareness Reasoning
+                          Ability The best faculties in India will cover the
+                          full syllabus of each subject General Awareness
+                          Reasoning Ability The best faculties in India will
+                          cover the full syllabus of each subject General
+                          Awareness Reasoning Ability
+                        </p>
+
+                        <div className="ebook-facility">
+                          <div>
+                            <p className="ebook-fac-icon-container">
+                              <GiNotebook className="ebook-fac-icon" />
+                            </p>
+                            <p>Study Materials</p>
+                          </div>
+                          <div>
+                            <p className="ebook-fac-icon-container">
+                              <MdHistoryEdu className="ebook-fac-icon" />
+                            </p>
+                            <p>Latest Pattern</p>
+                          </div>
+                          <div>
+                            <p className="ebook-fac-icon-container">
+                              <MdOutlineLocalLibrary className="ebook-fac-icon" />
+                            </p>
+                            <p>Self Paced Learning</p>
+                          </div>
+                          <div>
+                            <p className="ebook-fac-icon-container">
+                              <MdOutlineMobileFriendly className="ebook-fac-icon" />
+                            </p>
+                            <p>Device Compatibility</p>
+                          </div>
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div className="free-demo-ebooks">
+                  <div
+                    className="ebook-descrip-header"
+                    onClick={() =>
+                      setDropdown((prev) => ({
+                        ...prev,
+                        free_demo: !dropdown.free_demo,
+                      }))
+                    }
+                  >
+                    <h2>Free Demo E-Books</h2>
+                    {dropdown.free_demo ? (
+                      <IoMdArrowDropup className="dropdown-icon" />
+                    ) : (
+                      <IoMdArrowDropdown className="dropdown-icon" />
+                    )}
+                  </div>
+
+                  {dropdown.free_demo && (
+                    <>
+                      {" "}
+                      <p style={{ border: "1px solid #dfdfdf" }}></p>
+                      <div className="sample-pdf">
+                        {" "}
+                        <div>
+                          <div>
+                            {" "}
+                            <MdOutlinePictureAsPdf className="pdf-icon" />
+                            <p>Sample Pages-1</p>
+                          </div>
+
+                          <MdOutlineRemoveRedEye className="pdf-icon" />
+                        </div>
+                        <p style={{ border: "1px solid #dfdfdf" }}></p>
+                        <div>
+                          <div>
+                            <MdOutlinePictureAsPdf className="pdf-icon" />
+                            <p>Sample Pages-1</p>
+                          </div>{" "}
+                          <MdOutlineRemoveRedEye className="pdf-icon" />
+                        </div>
+                        <p style={{ border: "1px solid #dfdfdf" }}></p>
+                        <div>
+                          {" "}
+                          <div>
+                            {" "}
+                            <MdOutlinePictureAsPdf className="pdf-icon" />
+                            <p>Sample Pages-1</p>
+                          </div>
+                          <MdOutlineRemoveRedEye className="pdf-icon" />
+                        </div>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div className="review_wrapper">
+                  <div
+                    className="review_title"
+                    onClick={() =>
+                      setDropdown((prev) => ({
+                        ...prev,
+                        reviews: !dropdown.reviews,
+                      }))
+                    }
+                  >
+                    {" "}
+                    <h1>All Reviews</h1>
+                    {dropdown.reviews ? (
+                      <IoMdArrowDropup className="dropdown-icon" />
+                    ) : (
+                      <IoMdArrowDropdown className="dropdown-icon" />
+                    )}
+                  </div>
+
+                  {dropdown.reviews && (
+                    <>
+                      <p style={{ border: "1px solid #dfdfdf" }}></p>
+                      <div className="review_upper">
+                        <div className="review_upper_leftside">
+                          <div className="review_rating">
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "5px",
+                                justifyContent: "center",
+                              }}
+                            >
+                              <span
+                                style={{ fontSize: "35px", fontWeight: "500" }}
+                              >
+                                111
+                              </span>
+                              <AiFillStar
+                                size={30}
+                                style={{ color: "var(--secondaryColor)" }}
+                              />
+                            </div>
+                            <p className="rating_count">
+                              10 ratings & 5 {""}
+                              reviews
+                            </p>
+
+                            <div className="rating_review-btn">
+                              {" "}
+                              <ReviewModal />
+                            </div>
+
+                            {/* <div className="review_upper_rightside mobileview">
+                    <ReviewModal productId={productBySlug?.data?.id} />
+                  </div> */}
+                          </div>
+                        </div>
+                        <div className="review_upper_rightside pcview">
+                          <div className="rating_bar">
+                            <p className="rating_bar_number">
+                              5 <AiFillStar size={22} />
+                              <span>
+                                <ProgressBar style={{ color: "red" }} />
+                              </span>
+                              5
+                            </p>
+                            <p className="rating_bar_number">
+                              4 <AiFillStar size={22} />
+                              <span>
+                                <ProgressBar />
+                              </span>
+                              4
+                            </p>
+                            <p className="rating_bar_number">
+                              3 <AiFillStar size={22} />
+                              <span>
+                                <ProgressBar />
+                              </span>
+                              3
+                            </p>
+                            <p className="rating_bar_number">
+                              2 <AiFillStar size={22} />
+                              <span>
+                                <ProgressBar />
+                              </span>
+                              2
+                            </p>{" "}
+                            <p className="rating_bar_number">
+                              &nbsp;1 <AiFillStar size={22} />
+                              <span>
+                                <ProgressBar />
+                              </span>
+                              1
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="review_lower">
+                        <div className="review_container">
+                          <span className="review_user">
+                            <img src="" /> akash
+                          </span>
+                          <div className="rev">
+                            <span className="review_rating_down">
+                              <AiFillStar />5
+                            </span>
+                            <span className="review">title</span>
+                          </div>
+
+                          <p className="review_comment">comment</p>
+                        </div>
+                        <div className="review_container">
+                          <span className="review_user">
+                            <img src="" /> akash
+                          </span>
+                          <div className="rev">
+                            <span className="review_rating_down">
+                              <AiFillStar />5
+                            </span>
+                            <span className="review">title</span>
+                          </div>
+
+                          <p className="review_comment">comment</p>
+                        </div>
+                        <p style={{ border: "1px solid #dfdfdf" }}></p>
+                        <p className="show-all-review">Show All Review</p>
+                      </div>
+                    </>
+                  )}
+                </div>
+
+                <div>
+                  <Faq />
+                </div>
+
+                <div>
+                  <div className="need_our_help ebook-help">
+                    <div className="need_help_left_side">
+                      <p>Need Our Help?</p>
+                      <NavLink to="tel:+917428394524">
+                        <button className="call_button">
+                          <MdOutlineRingVolume className="help_icon" /> Call
+                          +917428394524
+                        </button>
+                      </NavLink>
+
+                      <button
+                        className="wp_button"
+                        onClick={() =>
+                          window.open(
+                            "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
+                          )
+                        }
+                      >
+                        {" "}
+                        <FaWhatsapp className="help_icon" />
+                        Chat on WhatsApp
+                      </button>
+                    </div>
+                    <div className="need_help_right_side">
+                      <img src={support} alt="support" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Wrapper>
+      </div>
+    </>
+  );
+};
+
+export default Ebook_Details;

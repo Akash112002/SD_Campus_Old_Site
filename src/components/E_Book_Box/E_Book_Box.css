@@ -41,3 +41,92 @@
   width: 2.2rem;
   cursor: pointer;
 }
+
+.e-book-box:hover {
+  transform: scale(1.04);
+}
+
+.ebook-btns {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  gap: 10px;
+}
+
+.ebook-btns > .explore_now {
+  padding: 12px 39px;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  font-weight: 600;
+  background: #f5e6fe;
+  cursor: pointer;
+}
+
+.ebook-btns > .buy_now {
+  padding: 12px 39px;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  font-weight: 600;
+
+  background: var(--secondaryColor);
+  color: white;
+  cursor: pointer;
+}
+
+.ebook_box_mid {
+  padding: 10px;
+}
+
+.ebook_box_mid > h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.book-tags {
+  margin-top: 10px;
+}
+
+.book-tags > :first-child {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.book-tags > div > :nth-child(2) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* .book-tags > div > p {
+  border: 1px solid #eee;
+} */
+
+.myebook-btn {
+  padding: 10px;
+}
+.myebook-btn > button {
+  padding: 12px 39px;
+  outline: none;
+  border: none;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  font-weight: 600;
+  background: var(--secondaryColor);
+  color: white;
+  width: 100%;
+  cursor: pointer;
+}

@@ -1,0 +1,24 @@
+.ebook_header_container {
+  background: #fff;
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+}
+
+.ebook_header_left {
+  display: flex;
+  width: 100%;
+  gap: 2rem;
+  align-items: center;
+}
+
+.ebook-header-icon {
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.ebook_header_left > h1 {
+  font-size: 1.7rem;
+}

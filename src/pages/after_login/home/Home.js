@@ -8,7 +8,7 @@ import { IoMdTime } from "react-icons/io";
 import CourseExamBox from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
-import { FaWhatsapp, FaWhatsappSquare } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
 import referCoin from "../../../assets/coin1.png";
 import channel from "../../../assets/channel.png";

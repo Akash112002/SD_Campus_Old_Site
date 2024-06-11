@@ -8,4 +8,31 @@
 
 .all_ebook_upper {
   display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.filter-opt,
+.ebook-filter {
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 10px;
+  background: #fff;
+  border-radius: 20px;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--textGray);
+}
+
+.ebook-filter {
+  padding: 1rem;
+  border: 1px solid var(--secondaryColor);
+  color: var(--secondaryColor);
+}
+
+.all_ebook_lower {
+  margin-top: 1.5rem;
 }

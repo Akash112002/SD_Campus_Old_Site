@@ -127,6 +127,25 @@
   border-radius: 5px;
 }
 
+.mob-sidebar-icon {
+  font-size: 1.8rem;
+  color: #000;
+}
+
+.css-cveggr-MuiListItemIcon-root {
+  min-width: 40px !important;
+}
+
+@media (max-width: 500px) {
+  .sidebar3 {
+    display: none;
+  }
+
+  .after-login-mid {
+    margin-left: 0px !important;
+  }
+}
+
 @media (max-width: 375px) {
   .not-open-responsive {
     width: 50px;

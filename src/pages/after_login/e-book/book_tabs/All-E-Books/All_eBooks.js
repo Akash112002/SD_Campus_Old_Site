@@ -1,6 +1,8 @@
 import React from "react";
 import E_Book_Box from "../../../../../components/E_Book_Box/E_Book_Box";
 import "./All_ebooks.css";
+import { MdTune } from "react-icons/md";
+import { IoMdArrowDropdown } from "react-icons/io";
 
 const All_eBooks = () => {
   const filter_options = ["PGT", "TGT", "DSSSB", "CTET", "UPTET"];
@@ -10,9 +12,13 @@ const All_eBooks = () => {
         <div className="all_ebook_container">
           <div className="all_ebook_upper">
             <>
-              <p>FILTER</p>{" "}
+              <p className="ebook-filter">
+                <MdTune />
+                Filters
+                <IoMdArrowDropdown />
+              </p>{" "}
               {filter_options.map((item) => (
-                <p>{item}</p>
+                <p className="filter-opt">{item}</p>
               ))}
             </>
           </div>

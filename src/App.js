@@ -89,6 +89,8 @@ import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
 import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
 import QuizResult from "./pages/after_login/course_info/result/QuizResult";
 import E_Book from "./pages/after_login/e-book/E_Book";
+import Ebook_Details from "./pages/after_login/e-book/ebook_details/Ebook_Details";
+import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-content/Ebook_Content";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -287,6 +289,10 @@ const App = () => {
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
 
           <Route path="/quizresult" element={<QuizResult />} />
+
+          <Route path="/ebook-details" element={<Ebook_Details />} />
+
+          <Route path="/ebook-content" element={<Ebook_Content />} />
         </Routes>
 
         <Whatsapp />

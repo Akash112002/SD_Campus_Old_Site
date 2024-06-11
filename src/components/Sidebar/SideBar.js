@@ -25,8 +25,6 @@ import { LuArrowLeftFromLine } from "react-icons/lu";
 import { TbArrowLeftBar } from "react-icons/tb";
 import { PiNotebookDuotone } from "react-icons/pi";
 
-import MobileSidebar from "./MobileSidebar";
-
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
@@ -459,12 +457,6 @@ const SideBar = () => {
             )}
           </div>
         </div>
-      )}
-
-      {isSmallScreen && (
-        <>
-          <MobileSidebar />
-        </>
       )}
     </>
   );
