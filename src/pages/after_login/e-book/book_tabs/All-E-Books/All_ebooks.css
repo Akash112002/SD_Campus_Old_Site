@@ -1,5 +1,6 @@
 .all_ebook_wrapper {
   margin-top: 1rem;
+  min-height: 80vh;
 }
 
 .all_ebook_wrapper {
@@ -35,4 +36,36 @@
 
 .all_ebook_lower {
   margin-top: 1.5rem;
+}
+
+@media (max-width: 500px) {
+  .all_ebook_lower {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .all_ebook_upper {
+    gap: 10px;
+  }
+  .filter-opt,
+  .ebook-filter {
+    padding: 15px 1.5rem;
+    background: #fff;
+    border-radius: 15px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .filter-opt {
+    font-size: 0.7rem;
+  }
+
+  .ebook-filter {
+    padding: 14px;
+  }
 }

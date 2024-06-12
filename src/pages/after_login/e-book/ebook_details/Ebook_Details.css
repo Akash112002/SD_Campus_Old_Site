@@ -314,7 +314,7 @@
 .dropdown-icon {
   font-size: 1.4rem;
 }
-/* ------ rating responsive css ------ */
+/* ------ responsive css ------ */
 
 @media (max-width: 840px) {
   .review_upper {
@@ -365,6 +365,22 @@
   }
 }
 
+@media (max-width: 768px) {
+  .ebook_details_container {
+    flex-direction: column;
+  }
+
+  .ebook_detail_left,
+  .ebook_detail_right {
+    width: 100%;
+    padding: 10px;
+  }
+
+  .ebook_detail_right h2 {
+    font-size: 1.3rem;
+  }
+}
+
 @media (max-width: 650px) {
   .review_upper_leftside {
     width: 100%;
@@ -377,13 +393,37 @@
   }
 }
 
-@media (max-width: 550px) {
+@media (max-width: 500px) {
   .review_title > h1 {
     font-size: 1.5rem;
   }
 
   .review_header-icon {
     font-size: 1.1rem;
+  }
+
+  .preview-btn,
+  .ebook-buy-btn {
+    width: 50%;
+    padding: 12px;
+
+    font-size: 0.8rem;
+  }
+
+  .ebook_details_container {
+    gap: 10px;
+  }
+
+  .ebook_detail_right {
+    margin-top: 0px;
+  }
+
+  .ebook_detail_right h2 {
+    font-size: 1rem;
+  }
+
+  .dropdown-icon {
+    font-size: 1.2rem;
   }
 }
 

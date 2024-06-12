@@ -23,15 +23,14 @@ import support from "../../../../assets/support.png";
 import { IoMdArrowDropup } from "react-icons/io";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-
 // Modal imports
 
-import Backdrop from '@mui/material/Backdrop';
-import Box from '@mui/material/Box';
-import Modal from '@mui/material/Modal';
-import Fade from '@mui/material/Fade';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
+import Backdrop from "@mui/material/Backdrop";
+import Box from "@mui/material/Box";
+import Modal from "@mui/material/Modal";
+import Fade from "@mui/material/Fade";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 
 //share imports
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
@@ -46,39 +45,35 @@ import {
 } from "react-share";
 import toast, { Toaster } from "react-hot-toast";
 
-
 const style = {
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
   width: 550,
-  bgcolor: 'background.paper',
-  borderRadius: '5px',
-  outline: 'none',
+  bgcolor: "background.paper",
+  borderRadius: "5px",
+  outline: "none",
   // border: '2px solid #000',
   boxShadow: 24,
   p: 4,
 };
 
 const Ebook_Details = () => {
-
   //fetching slug
-  const { slug } = useParams()
+  const { slug } = useParams();
 
   //context
-  const { getSpecficEbook, specificEbook } = useContext(CoursesData)
-
+  const { getSpecficEbook, specificEbook } = useContext(CoursesData);
 
   //calling api
   useEffect(() => {
-
     if (slug) {
-      getSpecficEbook({ slug: slug })
+      getSpecficEbook({ slug: slug });
     }
-  }, [slug])
+  }, [slug]);
 
-  console.log(specificEbook)
+  console.log(specificEbook);
 
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
@@ -96,11 +91,10 @@ const Ebook_Details = () => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-
   //share link
 
   const title = "";
-  const shareUrl = window?.location.href
+  const shareUrl = window?.location.href;
   return (
     <>
       <Toaster />
@@ -108,8 +102,6 @@ const Ebook_Details = () => {
         <EbookHeader handleOpen={handleOpen} />
 
         <Wrapper>
-
-
           {/* Modal Start */}
           <Modal
             aria-labelledby="transition-modal-title"
@@ -126,10 +118,18 @@ const Ebook_Details = () => {
           >
             <Fade in={open}>
               <Box sx={style}>
-                <Typography mb={2} id="transition-modal-title" variant="h5" component="h2">
+                <Typography
+                  mb={2}
+                  id="transition-modal-title"
+                  variant="h5"
+                  component="h2"
+                >
                   Share
                 </Typography>
-                <div className="share_platforms" style={{ display: 'flex', flexDirection: 'row' }}>
+                <div
+                  className="share_platforms"
+                  style={{ display: "flex", flexDirection: "row" }}
+                >
                   <div>
                     {" "}
                     <WhatsappShareButton
@@ -180,8 +180,7 @@ const Ebook_Details = () => {
               </Box>
             </Fade>
           </Modal>
-          {/* Modal End */}
-          {" "}
+          {/* Modal End */}{" "}
           <div className="ebook_details_container">
             <div className="ebook_detail_left">
               <div className="ebook_img_container">
@@ -231,7 +230,6 @@ const Ebook_Details = () => {
                             __html: specificEbook?.description,
                           }}
                         />
-
 
                         <div className="ebook-facility">
                           <div>
@@ -288,22 +286,22 @@ const Ebook_Details = () => {
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="sample-pdf">
                         {" "}
-
-
                         {specificEbook?.samplePdfs.map((item, index) => {
-                          return (<><div key={index}>
-                            <div>
-                              {" "}
-                              <MdOutlinePictureAsPdf className="pdf-icon" />
-                              <p>{item?.name}</p>
-                            </div>
+                          return (
+                            <>
+                              <div key={index}>
+                                <div>
+                                  {" "}
+                                  <MdOutlinePictureAsPdf className="pdf-icon" />
+                                  <p>{item?.name}</p>
+                                </div>
 
-                            <MdOutlineRemoveRedEye className="pdf-icon" />
-                          </div>
-                            <p style={{ border: "1px solid #dfdfdf" }}></p>
-                          </>)
+                                <MdOutlineRemoveRedEye className="pdf-icon" />
+                              </div>
+                              <p style={{ border: "1px solid #dfdfdf" }}></p>
+                            </>
+                          );
                         })}
-
                       </div>
                     </>
                   )}
@@ -320,7 +318,7 @@ const Ebook_Details = () => {
                     }
                   >
                     {" "}
-                    <h1>All Reviews</h1>
+                    <h2>All Reviews</h2>
                     {dropdown.reviews ? (
                       <IoMdArrowDropup className="dropdown-icon" />
                     ) : (
@@ -353,7 +351,8 @@ const Ebook_Details = () => {
                               />
                             </div>
                             <p className="rating_count">
-                              {specificEbook?.totalRatings} ratings & {specificEbook?.totalReviews} {""}
+                              {specificEbook?.totalRatings} ratings &{" "}
+                              {specificEbook?.totalReviews} {""}
                               reviews
                             </p>
 

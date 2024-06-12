@@ -22,3 +22,24 @@
 .ebook_header_left > h1 {
   font-size: 1.7rem;
 }
+
+@media (max-width: 768px) {
+  .ebook_header_left > h1 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .ebook_header_left > h1 {
+    font-size: 0.7rem;
+  }
+
+  .ebook-header-icon {
+    font-size: 1rem;
+    cursor: pointer;
+  }
+
+  .ebook_header_left {
+    gap: 1rem;
+  }
+}

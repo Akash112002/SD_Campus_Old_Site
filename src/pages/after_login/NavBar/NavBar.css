@@ -147,10 +147,13 @@
   display: none;
 }
 
-@media (max-width: 375px) {
+@media (max-width: 500px) {
   .navbar1 {
     padding: 10px 1rem;
   }
+}
+
+@media (max-width: 375px) {
   .name-in-navbar {
     display: none;
   }
