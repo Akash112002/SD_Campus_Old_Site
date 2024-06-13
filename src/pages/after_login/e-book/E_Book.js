@@ -9,13 +9,13 @@ const E_Book = () => {
   const [loader, setLoader] = useState(true);
 
   //context
-  const { isSidebarExpanded, ebooks, getEbooks } = useContext(CoursesData);
+  const { isSidebarExpanded, ebooks, getEbooks, getMyEbooks, myEbook } = useContext(CoursesData);
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 })
+    getMyEbooks()
   }, [])
 
-  console.log('EBooks', ebooks)
 
   return (
     <>
@@ -34,7 +34,7 @@ const E_Book = () => {
           {" "}
           <div className="ebook_wrapper">
             <div className="ebook_container">
-              <E_book_tabs ebooks={ebooks} />
+              <E_book_tabs ebooks={ebooks} myEbook={myEbook} />
             </div>
           </div>
         </div>

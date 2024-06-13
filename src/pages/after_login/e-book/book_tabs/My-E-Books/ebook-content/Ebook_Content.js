@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Ebook_Content.css";
 import NavBar from "../../../../NavBar/NavBar";
 import SideBar from "../../../../../../components/Sidebar/SideBar";
@@ -8,11 +8,47 @@ import { IoShareSocialOutline } from "react-icons/io5";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { HiOutlineViewGrid } from "react-icons/hi";
 import { IoDocumentTextOutline } from "react-icons/io5";
-import { IoMdArrowDropdown } from "react-icons/io";
+import { IoMdArrowDropdown, IoMdArrowDropup, IoMdArrowUp } from "react-icons/io";
 import { IoBulbOutline } from "react-icons/io5";
+import { unstable_useViewTransitionState, useNavigate, useParams } from "react-router-dom";
+import { CircularProgress } from "@mui/material";
 
 const Ebook_Content = () => {
   const [loader, setLoader] = useState(true);
+
+
+  //context
+  const { getMyEbookById, myEbookById } = useContext(CoursesData)
+
+
+  //ebook id from params
+  const { ebookId } = useParams()
+
+
+  //states
+  const [loading, setLoading] = useState(true)
+  const [showDropDown, setShowDrpDown] = useState({ id: '', state: false })
+
+  //api call
+  useEffect(() => {
+
+    if (ebookId) {
+      getMyEbookById({ id: ebookId })
+    }
+
+
+  }, [ebookId])
+
+
+  //loading
+  useEffect(() => {
+
+    if (myEbookById) {
+      setLoading(false)
+    }
+
+
+  }, [myEbookById])
 
   const chapter_header = [
     {
@@ -48,14 +84,20 @@ const Ebook_Content = () => {
     },
   ];
 
-  const { isSidebarExpanded, loading } = useContext(CoursesData);
+  const { isSidebarExpanded } = useContext(CoursesData);
+
+  console.log('MyEBook', myEbookById)
+
+  //navigation
+  const navigate = useNavigate()
+  console.log(showDropDown)
 
   return (
     <>
       <NavBar />
       <div>
         <SideBar />
-        <div
+        {loading ? <div style={{ width: '100%', height: '60vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}><CircularProgress /></div> : <div
           className={
             isSidebarExpanded
               ? "after-login-mid open-sidebar"
@@ -69,15 +111,15 @@ const Ebook_Content = () => {
               <div className="ebook-content-header">
                 <div className="content-header-upper">
                   <div>
-                    <FaArrowLeftLong className="uppper-icon" />
-                    <h1>SHAKTI Batch for Sainik School E-books English</h1>
+                    <FaArrowLeftLong className="uppper-icon" onClick={() => { navigate(-1) }} />
+                    <h1>{myEbookById?.title}</h1>
                   </div>
                   <IoShareSocialOutline className="uppper-icon" />
                 </div>
                 <div className="content-header-lower">
                   <div>
                     <IoDocumentTextOutline className="conten-header-icon" />
-                    English
+                    {myEbookById?.language == 'en' ? 'English' : myEbookById?.language == 'hi' ? 'Hindi' : 'English/Hindi'}
                   </div>
                   <div>
                     <HiOutlineViewGrid className="conten-header-icon" />
@@ -89,22 +131,29 @@ const Ebook_Content = () => {
                   </div>
                 </div>
               </div>
-              {chapter_header.map((item, index) => (
-                <div className="ebook-sub" key={index}>
+              {myEbookById?.chapterWithTopics?.map((item, index) => (
+                <div className="ebook-sub" key={index} >
                   <div className="ebook-sub-upper">
                     <div>
-                      <h3>{item.book_name}</h3>
-                      <p>{item.chapters} Chapters </p>
+                      <h3>{item?.chapterTitle}</h3>
+                      <p>{item?.topic?.length} Chapters </p>
                     </div>
 
-                    <IoMdArrowDropdown />
+                    {(showDropDown?.state && showDropDown?.id == item?.chapterId) ? <IoMdArrowDropup onClick={(e) => {
+                      e.preventDefault()
+                      console.log('up')
+                      setShowDrpDown({ id: item?.chapterId, state: false })
+                    }} /> : <IoMdArrowDropdown onClick={(e) => {
+                      e.preventDefault()
+                      setShowDrpDown({ id: item?.chapterId, state: true })
+                    }} />}
                   </div>
 
                   <p style={{ border: "1px solid #dfdfdf" }}></p>
 
                   <div className="ebook-sub-lower">
-                    {chapters.map((item, index) => (
-                      <div className="lower-box" key={index}>
+                    {(showDropDown?.state && showDropDown?.id == item?.chapterId) && item?.topics?.map((i, index2) => (
+                      <div className="lower-box" key={index2} >
                         <div>
                           {" "}
                           <div className="lower-box-left">
@@ -112,17 +161,21 @@ const Ebook_Content = () => {
                               <IoBulbOutline className="chapter-icon" />
                             </div>
                             <div className="chap-left-detail">
-                              <h2>{item.title}</h2>
+                              <h2>{i?.topicTitle}</h2>
                               <p>
-                                <span>{item.pages} Pages</span> |{" "}
-                                <span>{item.size} </span>
+                                <span>10 Pages</span> |{" "}
+                                <span>{i?.details?.size} </span>
                               </p>
                             </div>
                           </div>
                           <div className="lower-box-right">
                             <MdOutlineRemoveRedEye
                               className="chapter-icon"
-                              style={{ cursor: "pointer" }}
+                              style={{ cursor: "pointer" }} onClick={(e) => {
+                                console.log('Hello')
+
+                                navigate(`/ebook-pdf/${ebookId}/${i?.topicId}`)
+                              }}
                             />
                           </div>
                         </div>
@@ -134,7 +187,7 @@ const Ebook_Content = () => {
                 </div>
               ))}
 
-              <div className="ebook-sub-upper">
+              {/* <div className="ebook-sub-upper">
                 <div>
                   <h3>Grammar</h3>
                   <p>10 Chapters </p>
@@ -150,10 +203,10 @@ const Ebook_Content = () => {
                 </div>
 
                 <IoMdArrowDropdown />
-              </div>
+              </div> */}
             </div>
           </div>
-        </div>
+        </div>}
       </div>
     </>
   );

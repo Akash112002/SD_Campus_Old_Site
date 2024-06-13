@@ -35,7 +35,7 @@ function a11yProps(index) {
   };
 }
 
-export default function E_book_tabs({ ebooks }) {
+export default function E_book_tabs({ ebooks, myEbook }) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
@@ -62,7 +62,7 @@ export default function E_book_tabs({ ebooks }) {
         <All_eBooks ebooks={ebooks} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <My_eBooks />
+        <My_eBooks ebooks={myEbook} />
       </CustomTabPanel>
     </Box>
   );

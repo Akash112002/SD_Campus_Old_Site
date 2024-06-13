@@ -29,17 +29,17 @@
   cursor: pointer;
 }
 
-.content-header-upper > div {
+.content-header-upper>div {
   display: flex;
   align-items: center;
   gap: 2rem;
 }
 
-.content-header-upper > div > h1 {
+.content-header-upper>div>h1 {
   font-size: 1.6rem;
 }
 
-.content-header-lower > div {
+.content-header-lower>div {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -68,13 +68,15 @@
   border-radius: 10px;
 }
 
-.ebook-sub-upper > div {
+.ebook-sub-upper>div {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.lower-box > div {
+.lower-box>div {
+  /* cursor: pointer; */
+
   padding: 10px 1rem;
   display: flex;
   justify-content: space-between;
@@ -97,12 +99,12 @@
   gap: 8px;
 }
 
-.chap-left-detail > p {
+.chap-left-detail>p {
   font-size: 0.8rem;
   color: var(--textGray);
 }
 
-.chap-left-detail > h2 {
+.chap-left-detail>h2 {
   font-size: 1.2rem;
   font-weight: 500;
 }

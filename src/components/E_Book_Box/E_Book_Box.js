@@ -21,6 +21,7 @@ const E_Book_Box = ({ from, ebooks }) => {
     }
   }, [ebooks]);
 
+  console.log('Ebooks', ebooks)
   return (
     <>
       <div className="ebook_box_wrapper">
@@ -38,8 +39,8 @@ const E_Book_Box = ({ from, ebooks }) => {
               <CircularProgress />
             </div>
           ) : (
-            // ebooks?.ebooks?.map((item, index) => (
-            ebooks?.map((item, index) => (
+            (from == 'myebook' ? ebooks : ebooks?.ebooks)?.map((item, index) => (
+              // ebooks?.map((item, index) => (
               <div className="e-book-box" key={index}>
                 {" "}
                 <div className="ebook_box_upper">
@@ -55,8 +56,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                         {item?.language == "hi"
                           ? "Hindi"
                           : item?.language == "en"
-                          ? "English"
-                          : "Hindi/English"}
+                            ? "English"
+                            : "Hindi/English"}
                       </p>
                       <p className="ebook-chap">
                         <RiBook2Line />
@@ -129,7 +130,7 @@ const E_Book_Box = ({ from, ebooks }) => {
                   </div>
                 ) : (
                   <div className="myebook-btn">
-                    <button onClick={() => navigate("/ebook-content")}>
+                    <button onClick={() => navigate(`/ebook-content/${item?.ebookId}`)}>
                       Read Now
                     </button>
                   </div>

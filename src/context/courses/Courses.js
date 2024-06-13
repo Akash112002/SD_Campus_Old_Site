@@ -170,6 +170,185 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [myEbook, setMyEbook] = useState();
+  //getEbooks
+  const getMyEbooks = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getMyEbooks`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setMyEbook(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const [myEbookById, setMyEbookById] = useState();
+  //getEbooks
+  const getMyEbookById = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getMyEbookById/${data?.id}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setMyEbookById(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const [ebookTopic, setMyEbookTopic] = useState();
+  //getEbooks
+  const getTopic = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook?topicId=${data?.topicId}&ebookId=${data?.ebookId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setMyEbookTopic(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //review post ebook
+  const postReviewForEbook = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/postReview`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success("Review Posted...");
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  //ebook payment
+  const ebook_initiate_payment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/ebook_initiate_payment`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success("Request Sent...");
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const verify_ebook_payment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/verify_ebook_payment?orderId=${details?.orderId}`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          toast.success("Request Sent...");
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
   //getFAQs
   const [faq, setFaq] = useState();
   //getFAQs
@@ -2814,6 +2993,15 @@ export const CoursesDataContext = ({ children }) => {
     ebooks: ebooks,
     getSpecficEbook: getSpecficEbook,
     specificEbook: specificEbook,
+    getMyEbooks: getMyEbooks,
+    myEbook: myEbook,
+    getMyEbookById: getMyEbookById,
+    myEbookById: myEbookById,
+    getTopic: getTopic,
+    ebookTopic: ebookTopic,
+    postReviewForEbook: postReviewForEbook,
+    verify_ebook_payment: verify_ebook_payment,
+    ebook_initiate_payment: ebook_initiate_payment,
 
   };
 

@@ -98,7 +98,7 @@ const All_eBooks = ({ ebooks }) => {
           </div>
           <div className="all_ebook_lower">
             {" "}
-            <E_Book_Box ebooks={dataa} />
+            <E_Book_Box ebooks={ebooks} />
           </div>
         </div>
       </div>

@@ -91,6 +91,7 @@ import QuizResult from "./pages/after_login/course_info/result/QuizResult";
 import E_Book from "./pages/after_login/e-book/E_Book";
 import Ebook_Details from "./pages/after_login/e-book/ebook_details/Ebook_Details";
 import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-content/Ebook_Content";
+import EbookPdf from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-pdf/EbookPdf";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -292,7 +293,8 @@ const App = () => {
 
           <Route path="/ebook-details/:slug" element={<Ebook_Details />} />
 
-          <Route path="/ebook-content" element={<Ebook_Content />} />
+          <Route path="/ebook-content/:ebookId" element={<Ebook_Content />} />
+          <Route path="/ebook-pdf/:ebookId/:topicId" element={<EbookPdf />} />
 
         </Routes>
 
