@@ -45,7 +45,7 @@ const RegisterDemo = ({ title }) => {
     fullName: "",
     phoneNumber: "",
     msg: "",
-    class: "",
+    standard: "",
     category: "6516a1a4955b5c9f71c9925d",
     utm_campaign: params.get("utm_source")
       ? params.get("utm_source")
@@ -73,7 +73,7 @@ const RegisterDemo = ({ title }) => {
         fullName: "",
         phoneNumber: "",
         msg: "",
-        class: "",
+        standard: "",
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
           : title,
@@ -126,8 +126,8 @@ const RegisterDemo = ({ title }) => {
             {/* <div> */}
 
             <select
-              name="class"
-              id="class"
+              name="standard"
+              id="standard"
               className="select-input"
               value={demoDetails?.class}
               required

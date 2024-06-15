@@ -57,7 +57,7 @@ const Counselling = ({ course, from, setOpen, title }) => {
     msg: "",
     category: null,
     utm_campaign: title,
-    class: "",
+    standard: "",
     utm_source: "",
     utm_medium: "",
   });
@@ -99,7 +99,7 @@ const Counselling = ({ course, from, setOpen, title }) => {
         phoneNumber: "",
         msg: "",
         category: null,
-        class: "",
+        standard: "",
         utm_campaign: title,
         utm_source: utm_source,
         utm_medium: utm_medium,
