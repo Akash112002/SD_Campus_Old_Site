@@ -184,7 +184,7 @@ const Ebook_Details = () => {
           </Modal>
           {/* Modal End */}{" "}
           <div className="ebook_details_container">
-            <div className="ebook_detail_left">
+            <div className="ebook_detail_left" data-aos="fade-left">
               <div className="ebook_img_container">
                 <img src={specificEbook?.featuredImage} alt="mainimg" />
                 <div className="ebook_lower_img">
@@ -204,7 +204,7 @@ const Ebook_Details = () => {
             </div>
             <div className="ebook_detail_right">
               <div className="ebook_detials">
-                <div className="ebook-descrip">
+                <div className="ebook-descrip" data-aos="fade-right">
                   <div
                     className="ebook-descrip-header"
                     onClick={() =>
@@ -264,7 +264,7 @@ const Ebook_Details = () => {
                   )}
                 </div>
 
-                <div className="free-demo-ebooks">
+                <div className="free-demo-ebooks" data-aos="fade-right">
                   <div
                     className="ebook-descrip-header"
                     onClick={() =>
@@ -309,7 +309,7 @@ const Ebook_Details = () => {
                   )}
                 </div>
 
-                <div className="review_wrapper">
+                <div className="review_wrapper" data-aos="fade-right">
                   <div
                     className="review_title"
                     onClick={() =>

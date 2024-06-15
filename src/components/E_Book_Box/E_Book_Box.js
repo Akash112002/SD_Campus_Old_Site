@@ -45,7 +45,16 @@ const E_Book_Box = ({ from, ebooks }) => {
                 {" "}
                 <div className="ebook_box_upper">
                   <img src={item?.banner} alt="ebookimg" />
-                  <img src={eyeBtn} alt="eyebtn" className="eye-btn" />
+                  <img
+                    src={eyeBtn}
+                    alt="eyebtn"
+                    className="eye-btn"
+                    onClick={() =>
+                      window.open(
+                        "https://d1mbj426mo5twu.cloudfront.net/lectureResource/ALL+IN+ONE+GUIDE+SAINIK+SCHOOL+CLASS+6+%28HINDI+MEDIUM%29/ALL+IN+ONE+GUIDE+SAINIK+SCHOOL+CLASS+6+%28HINDI+MEDIUM%29_1712659834.pdf"
+                      )
+                    }
+                  />
                 </div>
                 <div className="ebook_box_mid">
                   <h2>{item?.title}</h2>

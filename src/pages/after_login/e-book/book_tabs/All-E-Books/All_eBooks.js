@@ -84,7 +84,7 @@ const All_eBooks = ({ ebooks }) => {
     <>
       <div className="all_ebook_wrapper">
         <div className="all_ebook_container">
-          <div className="all_ebook_upper">
+          <div className="all_ebook_upper" data-aos="fade-left">
             <>
               <p className="ebook-filter">
                 <MdTune />
@@ -96,7 +96,7 @@ const All_eBooks = ({ ebooks }) => {
               ))}
             </>
           </div>
-          <div className="all_ebook_lower">
+          <div className="all_ebook_lower" data-aos="fade-up">
             {" "}
             <E_Book_Box ebooks={ebooks} />
           </div>
