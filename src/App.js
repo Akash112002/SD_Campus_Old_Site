@@ -92,6 +92,7 @@ import E_Book from "./pages/after_login/e-book/E_Book";
 import Ebook_Details from "./pages/after_login/e-book/ebook_details/Ebook_Details";
 import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-content/Ebook_Content";
 import EbookPdf from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-pdf/EbookPdf";
+import EbookCheckout from "./pages/after_login/e-book/e-book-checkout/EbookCheckout";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -282,6 +283,10 @@ const App = () => {
           <Route
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
+          />
+          <Route
+            path="/ebook/checkout/:ebookId"
+            element={<EbookCheckout />}
           />
           <Route
             path="/live-class/:lectureId/:batchSlug"

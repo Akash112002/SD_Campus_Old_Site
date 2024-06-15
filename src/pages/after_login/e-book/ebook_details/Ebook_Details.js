@@ -18,7 +18,7 @@ import ReviewModal from "../../../../components/Review_Modal/ReviewModal";
 import Faq from "../../../courses/asked_Ques/Faq";
 import { FaWhatsapp } from "react-icons/fa";
 import { MdOutlineRingVolume } from "react-icons/md";
-import { NavLink, useParams } from "react-router-dom";
+import { NavLink, useNavigate, useParams } from "react-router-dom";
 import support from "../../../../assets/support.png";
 import { IoMdArrowDropup } from "react-icons/io";
 import { CoursesData } from "../../../../context/courses/Courses";
@@ -73,7 +73,6 @@ const Ebook_Details = () => {
     }
   }, [slug]);
 
-  console.log(specificEbook);
 
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
@@ -95,6 +94,9 @@ const Ebook_Details = () => {
 
   const title = "";
   const shareUrl = window?.location.href;
+
+
+  const navigate = useNavigate()
   return (
     <>
       <Toaster />
@@ -197,7 +199,7 @@ const Ebook_Details = () => {
 
               <div className="ebook-left-btns">
                 <button className="preview-btn">Preview</button>
-                <button className="ebook-buy-btn">Buy Now</button>
+                <button className="ebook-buy-btn" onClick={() => navigate(`/ebook/checkout/${slug}`)}>Buy Now</button>
               </div>
             </div>
             <div className="ebook_detail_right">

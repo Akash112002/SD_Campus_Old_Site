@@ -125,7 +125,7 @@ const E_Book_Box = ({ from, ebooks }) => {
                       >
                         EXPLORE
                       </button>
-                      <button className="buy_now">BUY NOW</button>
+                      <button className="buy_now" onClick={() => navigate(`/ebook/checkout/${item?.slug}`)}>BUY NOW</button>
                     </div>
                   </div>
                 ) : (

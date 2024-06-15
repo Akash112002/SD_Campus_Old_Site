@@ -243,7 +243,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook?topicId=${data?.topicId}&ebookId=${data?.ebookId}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getTopic?topicId=${data?.topicId}&ebookId=${data?.ebookId}`,
         config
       )
       .then((res) => {
@@ -288,8 +288,9 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
-  //ebook payment
-  const ebook_initiate_payment = (details) => {
+  //
+  // const []
+  const ebook_initiate_payment = async (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -300,23 +301,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-    axios
+    const response = await axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/ebook_initiate_payment`,
         data,
         config
       )
-      .then((res) => {
-        if (!res?.data?.status) {
-          toast.error(res?.data?.msg);
-        }
-        if (res?.data?.status) {
+    console.log('response', response)
+    return response?.data?.data
 
-          toast.success("Request Sent...");
-        }
-        // setBanner(res?.data);
-      })
-      .catch((e) => toast.error("Not a user"));
   };
   const verify_ebook_payment = (details) => {
     const token = localStorage.getItem("token");
@@ -1684,6 +1677,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
+    console.log('in APi', details)
     const data = { ...details };
     axios
       .post(

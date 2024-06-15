@@ -3,6 +3,7 @@
   "version": "1.8.5",
   "private": true,
   "dependencies": {
+    "@cashfreepayments/cashfree-js": "^1.0.4",
     "@emotion/react": "^11.11.3",
     "@emotion/styled": "^11.11.0",
     "@material-ui/core": "^4.12.4",
@@ -34,6 +35,7 @@
     "mediasoup-client": "^3.7.7",
     "moment": "^2.30.1",
     "os-browserify": "^0.3.0",
+    "pspdfkit": "^2024.3.2",
     "react": "^18.2.0",
     "react-cache-buster": "^0.1.8",
     "react-circular-progressbar": "^2.1.0",

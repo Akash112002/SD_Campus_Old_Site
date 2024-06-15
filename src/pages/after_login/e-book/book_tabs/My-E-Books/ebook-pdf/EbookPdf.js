@@ -12,9 +12,11 @@ import { IoMdArrowDropdown, IoMdArrowDropup, IoMdArrowUp } from "react-icons/io"
 import { IoBulbOutline } from "react-icons/io5";
 import { unstable_useViewTransitionState, useNavigate, useParams } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
+import PDFViewer from "./Pdf/PDFViewer";
+import sample from '../../../../../../Sample_Document.pdf'
 
 const EbookPdf = () => {
-    const [loader, setLoader] = useState(true);
+
 
 
     //context
@@ -51,10 +53,11 @@ const EbookPdf = () => {
     }, [ebookTopic])
 
 
+    console.log(ebookTopic)
 
     const { isSidebarExpanded } = useContext(CoursesData);
 
-
+    const [document, setDocument] = useState(sample);
     //navigation
     const navigate = useNavigate()
 
@@ -73,7 +76,8 @@ const EbookPdf = () => {
                         style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
                     >
                         {" "}
-                        PDF
+                        {/* hello */}
+                        <PDFViewer document={sample} />
                     </div>}
             </div>
         </>
