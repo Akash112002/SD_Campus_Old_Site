@@ -41,12 +41,14 @@ import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
+import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
+import BookBox from "../../components/Book_box/BookBox";
 const style = {
   position: "absolute",
   top: "40%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: '100%',
+  width: "100%",
   height: 380,
   // backgroundColor: "#fff",
   borderRadius: "10px",
@@ -94,7 +96,14 @@ const CategoryPage = ({ title, from }) => {
     selectedCategoryId,
     getFAQs,
     faq,
+    ebooks,
+    getEbooks,
   } = useContext(CoursesData);
+
+  useEffect(() => {
+    getEbooks({ page: 1, size: 25 });
+  }, []);
+
   const location = useLocation();
   // console.log(courses?.data?.length)
   const navigate = useNavigate();
@@ -269,10 +278,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -425,14 +434,32 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
               />
             </Wrapper>
           </div>
+
+          <div className="related-exambook">
+            <Wrapper>
+              <div className="related-exambook-upper">
+                <h1>
+                   Realated{" "}
+                  <span style={{ color: "var(--secondaryColor)" }}>
+                    Exam Books
+                  </span>
+                </h1>
+                <p>View All</p>
+              </div>
+              <div className="related-exambook-lower">
+                <BookBox />
+              </div>
+            </Wrapper>
+          </div>
+
           {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
             <div className="top_educators" id="educators">
               <Wrapper>
@@ -443,6 +470,23 @@ const CategoryPage = ({ title, from }) => {
               </Wrapper>
             </div>
           )}
+
+          <div className="recomm-ebooks">
+            <Wrapper>
+              <div className="recomm-ebooks-upper">
+                <h1>
+                  Recommended{" "}
+                  <span style={{ color: "var(--secondaryColor)" }}>
+                    E-Books
+                  </span>
+                </h1>
+                <p>View All</p>
+              </div>
+              <div className="recomm-ebooks-lower">
+                <E_Book_Box ebooks={ebooks} />
+              </div>
+            </Wrapper>
+          </div>
 
           <div>
             <Wrapper>

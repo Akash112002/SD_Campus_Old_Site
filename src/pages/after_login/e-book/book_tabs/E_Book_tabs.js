@@ -54,7 +54,7 @@ export default function E_book_tabs({ ebooks, myEbook }) {
           variant="scrollable"
           scrollButtons="auto"
         >
-          <Tab label="All E-Books"  {...a11yProps(0)} />
+          <Tab label="All E-Books" {...a11yProps(0)} />
           <Tab label="My E-Books" {...a11yProps(1)} />
         </Tabs>
       </Box>

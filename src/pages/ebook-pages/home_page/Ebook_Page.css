@@ -1,0 +1,22 @@
+.category-ebook-container {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.category-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.category-header > h1 {
+  font-size: 1.8rem;
+}
+
+.category-header > p {
+  color: var(--secondaryColor);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
