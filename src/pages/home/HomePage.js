@@ -33,6 +33,7 @@ import FreeLearning from "./free_learning/FreeLearning";
 import UseModal from "./cta/BatchCTA";
 import USP from "./campus_USP/USP";
 import CounsellingCTA from "./cta/CounsellingCTA";
+import OnlinePrepare from "./online_prepration/OnlinePrepare";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -254,9 +255,14 @@ const HomePage = () => {
             <FreeLearning />
           </Wrapper>
         </section>
-        <section className="learn_section">
+        {/* <section className="learn_section">
           <Wrapper>
             <Learn />
+          </Wrapper>
+        </section> */}
+        <section className="lonline_preprtion">
+          <Wrapper>
+            <OnlinePrepare />
           </Wrapper>
         </section>
         <section className="testimonials_section">

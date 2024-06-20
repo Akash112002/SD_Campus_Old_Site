@@ -196,17 +196,17 @@ const NavBar = ({ from }) => {
         </div>
 
         <div className="right_section">
-          <div className="search_container" style={{ width: "230px" }}>
+          {/* <div className="search_container" style={{ width: "230px" }}>
             <div className="search-box">
               <input
                 type="text"
                 placeholder="Search..."
                 onChange={handleSearch}
-                // onClick={() => setIsOpen(!isOpen)}
+                onClick={() => setIsOpen(!isOpen)}
                 onKeyDown={handleKeyPress}
               />
             </div>
-            {/* <div
+            <div
               className={`search-iconn  ${isExpanded ? "expanded-icon " : ""}`}
               onClick={() => {
                 handleSearchClick();
@@ -215,8 +215,8 @@ const NavBar = ({ from }) => {
               }}
             >
               <SearchIcon />
-            </div> */}
-          </div>
+            </div>
+          </div> */}
 
           <div className="notification-dropdown-container">
             <div className="menu_section" onClick={toggleVisibility}>

@@ -1,0 +1,44 @@
+.online_prepare_container {
+  display: flex;
+  align-items: center;
+  background: #f2ecff;
+  justify-content: space-between;
+  border-radius: 10px;
+}
+
+.oline_prepare_left {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.oline_prepare_left > h1 {
+  font-size: 2rem;
+}
+
+.oline_prepare_left > img {
+  width: 10rem;
+}
+
+.oline_prepare_right {
+  padding: 0rem 3rem;
+}
+.oline_prepare_right > img {
+  width: 25rem;
+  margin-top: 3rem;
+}
+
+.online_keys {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.online_keys > p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.1rem;
+  color: var(--textGray);
+}

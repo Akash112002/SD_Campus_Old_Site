@@ -33,6 +33,9 @@ import CloseIcon from "@mui/icons-material/Close";
 import playbtn from "../../assets/YT/playbtn.png";
 import ReactPlayer from "react-player";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
+import BookBox from "../../components/Book_box/BookBox";
+import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
+import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -64,7 +67,14 @@ const CourseDetails = ({ from_after }) => {
     lectures,
     setStickyNav,
     freePurchaseCourses,
+    ebooks,
+    getEbooks,
   } = useContext(CoursesData);
+
+  useEffect(() => {
+    getEbooks({ page: 1, size: 25 });
+  }, []);
+
   const { Id, batchSlug } = useParams();
   //console.log(batchSlug)
   const location = useLocation();
@@ -101,7 +111,7 @@ const CourseDetails = ({ from_after }) => {
   };
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
-  console.log('Course Details', course?.data?.demoVideo)
+  console.log("Course Details", course?.data?.demoVideo);
   // console.log('Course Details', course?.data?.isEmi)
   // console.log('EMI Installment', emiInstallment)
   // console.log("RRR", lectures?.data?.faculty)
@@ -117,7 +127,7 @@ const CourseDetails = ({ from_after }) => {
     top: "40%",
     left: "50%",
     transform: "translate(-50%, -50%)",
-    width: '100%',
+    width: "100%",
     height: 380,
     // backgroundColor: "#fff",
     borderRadius: "20px",
@@ -125,7 +135,7 @@ const CourseDetails = ({ from_after }) => {
   };
   return (
     <>
-      {from_after !== 'after-login' && <Navbar from="courseDetails" />}
+      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -192,7 +202,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -236,8 +246,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -358,8 +369,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -368,7 +379,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -437,15 +448,49 @@ const CourseDetails = ({ from_after }) => {
       ) : (
         ""
       )} */}
-      {
-        course?.data?.teachers?.length > 0 ?
-          <div className="course_details_educators">
-            <Wrapper>
-              <TopEducators from="Course Details" list={lectures?.data?.faculty} />
-            </Wrapper>
+
+      <div className="related-exambook">
+        <Wrapper>
+          <div className="related-exambook-upper">
+            <h1>
+               Realated{" "}
+              <span style={{ color: "var(--secondaryColor)" }}>Exam Books</span>
+            </h1>
+            <p>View All</p>
           </div>
-          : ""
-      }
+          <div className="related-exambook-lower">
+            <BookBox />
+          </div>
+        </Wrapper>
+      </div>
+
+      {course?.data?.teachers?.length > 0 ? (
+        <div className="course_details_educators">
+          <Wrapper>
+            <TopEducators
+              from="Course Details"
+              list={lectures?.data?.faculty}
+            />
+          </Wrapper>
+        </div>
+      ) : (
+        ""
+      )}
+
+      <div className="recomm-ebooks">
+        <Wrapper>
+          <div className="recomm-ebooks-upper">
+            <h1>
+              Recommended{" "}
+              <span style={{ color: "var(--secondaryColor)" }}>E-Books</span>
+            </h1>
+            <p>View All</p>
+          </div>
+          <div className="recomm-ebooks-lower">
+            <E_Book_Box ebooks={ebooks} />
+          </div>
+        </Wrapper>
+      </div>
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">
@@ -502,11 +547,7 @@ const CourseDetails = ({ from_after }) => {
         </div>
       </Modal>
 
-      <div
-        className="top_educators_yt"
-        data-aos="fade-right"
-        id="liveclasses"
-      >
+      <div className="top_educators_yt" data-aos="fade-right" id="liveclasses">
         <Wrapper>
           <div className="top_educators_yt_upper">
             <h1>Demo Classes</h1>
@@ -518,14 +559,17 @@ const CourseDetails = ({ from_after }) => {
                 key={index}
                 onClick={() => {
                   handleOpen();
-                  setlectTitle('Demo viewo');
+                  setlectTitle("Demo viewo");
                   setDemoLink(item);
                 }}
               >
                 {/* <ReactPlayer width={'100%'} height={300} url={item} /> */}
                 <img src={playbtn} alt="ytPoster" />
                 <div className="yt_description">
-                  <h1 style={{ textAlign: 'center' }}>{"Demo video - "}{index + 1}</h1>
+                  <h1 style={{ textAlign: "center" }}>
+                    {"Demo video - "}
+                    {index + 1}
+                  </h1>
                 </div>
               </div>
             ))}
@@ -547,7 +591,9 @@ const CourseDetails = ({ from_after }) => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
+          {course?.data?.faqs?.length > 0 && (
+            <Faq data={course?.data?.faqs} staticData={false} />
+          )}
         </Wrapper>
       </div>
 
@@ -556,12 +602,6 @@ const CourseDetails = ({ from_after }) => {
           <Testimonial />
         </Wrapper>
       </div>
-
-      {/* <div className="india_top_educator_courses">
-        <Wrapper>
-          <India_TopEducators />
-        </Wrapper>
-      </div> */}
       <Footer />
     </>
   );

@@ -1,11 +1,9 @@
 import React from "react";
+import "./My_eBooks.css";
 import E_Book_Box from "../../../../../components/E_Book_Box/E_Book_Box";
 import Empty_Ebook from "../../empty_ebook/Empty_Ebook";
 
 const My_eBooks = ({ ebooks }) => {
-
-
-
   return (
     <>
       <div className="my_ebook_wrapper">

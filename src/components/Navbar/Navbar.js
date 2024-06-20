@@ -139,6 +139,10 @@ const Navbar = ({ from, campaign }) => {
       title: "Exams",
       path: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
+    {
+      title: "E-Book",
+      path: "/ebook-page",
+    },
   ];
 
   const navigate = useNavigate();
@@ -240,10 +244,12 @@ const Navbar = ({ from, campaign }) => {
             </ul>
           </div>
           <div className="gift_container">
-            <NavLink to='https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp' target="_blank">
+            <NavLink
+              to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              target="_blank"
+            >
               <img src={giftIcon} alt="gifticon" height="28px" />
             </NavLink>
-
           </div>
           <NavLink
             to={
