@@ -64,7 +64,7 @@ const Ebook_Details = () => {
   const { slug } = useParams();
 
   //context
-  const { getSpecficEbook, specificEbook } = useContext(CoursesData);
+  const { getSpecficEbook, specificEbook, postReviewForEbook } = useContext(CoursesData);
 
   //calling api
   useEffect(() => {
@@ -360,7 +360,7 @@ const Ebook_Details = () => {
 
                             <div className="rating_review-btn">
                               {" "}
-                              <ReviewModal />
+                              <ReviewModal postReviewForEbook={postReviewForEbook} />
                             </div>
 
                             {/* <div className="review_upper_rightside mobileview">

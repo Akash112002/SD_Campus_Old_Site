@@ -93,6 +93,7 @@ import Ebook_Details from "./pages/after_login/e-book/ebook_details/Ebook_Detail
 import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-content/Ebook_Content";
 import EbookPdf from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-pdf/EbookPdf";
 import EbookCheckout from "./pages/after_login/e-book/e-book-checkout/EbookCheckout";
+import OrderStatus from "./pages/order-status/OrderStatus";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -300,6 +301,10 @@ const App = () => {
 
           <Route path="/ebook-content/:ebookId" element={<Ebook_Content />} />
           <Route path="/ebook-pdf/:ebookId/:topicId" element={<EbookPdf />} />
+          <Route
+            path="/ordersstatus/:orderId/:userId"
+            element={<OrderStatus />}
+          />
 
         </Routes>
 

@@ -307,10 +307,11 @@ export const CoursesDataContext = ({ children }) => {
         data,
         config
       )
-    console.log('response', response)
+
     return response?.data?.data
 
   };
+  const [ebookPayment, setEbookPayment] = useState()
   const verify_ebook_payment = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -333,7 +334,11 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-
+          setEbookPayment(res?.data)
+          setTimeout(() => {
+            setVerifyCouponResponse('')
+            navigate('/');
+          }, 1000)
           toast.success("Request Sent...");
         }
         // setBanner(res?.data);
@@ -2996,6 +3001,7 @@ export const CoursesDataContext = ({ children }) => {
     postReviewForEbook: postReviewForEbook,
     verify_ebook_payment: verify_ebook_payment,
     ebook_initiate_payment: ebook_initiate_payment,
+    ebookPayment: ebookPayment,
 
   };
 

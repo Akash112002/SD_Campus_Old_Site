@@ -7,7 +7,7 @@ import Textarea from "@mui/joy/Textarea";
 import { CoursesData } from "../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 
-const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue }) => {
+const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue, postReviewForEbook }) => {
   const [open, setOpen] = useState(false);
 
   //title

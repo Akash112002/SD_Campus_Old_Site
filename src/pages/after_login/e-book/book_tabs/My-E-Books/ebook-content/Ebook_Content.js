@@ -50,47 +50,17 @@ const Ebook_Content = () => {
 
   }, [myEbookById])
 
-  const chapter_header = [
-    {
-      book_name: "Grammer",
-      chapters: "10",
-    },
-    {
-      book_name: "English",
-      chapters: "8",
-    },
-  ];
 
-  const chapters = [
-    {
-      title: "Sainik School E-books English : Chapter-1",
-      pages: "10",
-      size: "234.08 KB",
-    },
-    {
-      title: "Sainik School E-books English : Chapter-1",
-      pages: "10",
-      size: "234.08 KB",
-    },
-    {
-      title: "Sainik School E-books English : Chapter-1",
-      pages: "10",
-      size: "234.08 KB",
-    },
-    {
-      title: "Sainik School E-books English : Chapter-1",
-      pages: "10",
-      size: "234.08 KB",
-    },
-  ];
+
+
 
   const { isSidebarExpanded } = useContext(CoursesData);
 
-  console.log('MyEBook', myEbookById)
+
 
   //navigation
   const navigate = useNavigate()
-  console.log(showDropDown)
+
 
   return (
     <>
@@ -152,7 +122,7 @@ const Ebook_Content = () => {
                   <p style={{ border: "1px solid #dfdfdf" }}></p>
 
                   <div className="ebook-sub-lower">
-                    {(showDropDown?.state && showDropDown?.id == item?.chapterId) && item?.topics?.map((i, index2) => (
+                    {(index == 0 ? true : showDropDown?.state && showDropDown?.id == item?.chapterId) && item?.topics?.map((i, index2) => (
                       <div className="lower-box" key={index2} >
                         <div>
                           {" "}
