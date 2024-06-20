@@ -3,6 +3,8 @@ import "./Ebook_Page.css";
 import Navbar from "./Navbar/Navbar";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import Header from "./header/Header";
+import Footer from "../../../components/Footer/Footer";
+import { NavLink } from "react-router-dom";
 
 const Ebook_Page = () => {
   const filters = [
@@ -42,31 +44,40 @@ const Ebook_Page = () => {
               <div className="popular-ebooks-container">
                 <div className="category-header">
                   <h1>Popular E-Books</h1>
-                  <p>View All</p>
+                  <NavLink to="/view-all-ebooks">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
               </div>
               <div className="high-demanding-ebook-container">
                 <div className="category-header">
                   <h1>High Demanding E-Books</h1>
-                  <p>View All</p>
+                  <NavLink to="/view-all-ebooks">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
               </div>
               <div className="popular-ebooks-container">
                 <div className="category-header">
                   <h1>Popular E-Books</h1>
-                  <p>View All</p>
+                  <NavLink to="/view-all-ebooks">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
               </div>
               <div className="high-demanding-ebook-container">
                 <div className="category-header">
                   <h1>High Demanding E-Books</h1>
-                  <p>View All</p>
+                  <NavLink to="/view-all-ebooks">
+                    <p>View All</p>
+                  </NavLink>
                 </div>
               </div>
             </div>
           </div>
         </Wrapper>
       </div>
+      <Footer />
     </>
   );
 };

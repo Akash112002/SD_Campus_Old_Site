@@ -3,6 +3,7 @@
   display: flex;
   flex-direction: column;
   gap: 3rem;
+  margin-bottom: 2rem;
 }
 
 .category-header {
@@ -15,8 +16,23 @@
   font-size: 1.8rem;
 }
 
-.category-header > p {
+.category-header > a > p {
   color: var(--secondaryColor);
   font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.ebook-page-filter {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.ebook-page-filter > p {
+  background: #f2ecff;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  padding: 8px 15px;
   cursor: pointer;
 }

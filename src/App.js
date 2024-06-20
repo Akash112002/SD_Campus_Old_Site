@@ -94,6 +94,7 @@ import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook
 import EbookPdf from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-pdf/EbookPdf";
 import EbookCheckout from "./pages/after_login/e-book/e-book-checkout/EbookCheckout";
 import Ebook_Page from "./pages/ebook-pages/home_page/Ebook_Page";
+import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -299,6 +300,7 @@ const App = () => {
           <Route path="/ebook-content/:ebookId" element={<Ebook_Content />} />
           <Route path="/ebook-pdf/:ebookId/:topicId" element={<EbookPdf />} />
           <Route path="/ebook-page" element={<Ebook_Page />} />
+          <Route path="/view-all-ebooks" element={<ViewAllEbooks />} />
         </Routes>
 
         <Whatsapp />
