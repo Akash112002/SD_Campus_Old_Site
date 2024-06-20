@@ -95,6 +95,7 @@ const Header = ({ categoryId, from }) => {
     };
   }, []);
 
+  const [currentIndex, setCurrentIndex] = useState(-1)
   return (
     <>
       <div className="header_wrapper">
@@ -105,7 +106,8 @@ const Header = ({ categoryId, from }) => {
                 <div
                   className="cat_item"
                   // style={{ background: "red" }}
-                  onMouseEnter={() =>
+                  onMouseEnter={() => {
+                    setCurrentIndex(index)
                     toggleDropdown({
                       cat: {
                         icon: item.icon,
@@ -116,14 +118,19 @@ const Header = ({ categoryId, from }) => {
                       child: item.childCat,
                     })
                   }
+                  }
+                  onMouseLeave={() => {
+                    setCurrentIndex(-1)
+                  }}
                   onClick={() => setIsOpen(!isOpen)}
                   key={index}
                 >
                   {/* <img src={item?.icon} alt={item?.title} /> */}
                   <p
                     className="category_title"
-                    id="cat-item"
+                    id={`cat-item-${index}`}
                     onMouseLeave={() => {
+
                       function getPositionXY(element) {
                         let rect = document
                           .getElementById(`cat-item-${index}`)
@@ -169,7 +176,7 @@ const Header = ({ categoryId, from }) => {
                       <FaAngleDown />
                     )}
                   </p>
-                  {item?.title == currentChildCat?.cat?.title && (
+                  {index == currentIndex && (
                     <div
                       className="dropdown1"
                       style={{ right: coordinates && "0" }}
@@ -243,7 +250,7 @@ const Header = ({ categoryId, from }) => {
             style={{ border: "1px solid #dfdfdf" }}
             className="header_line"
           ></p>
-        </div>
+        </div >
 
         <div className="header_bottom">
           <div className="header_bottom_banner" style={{ cursor: "pointer" }}>
@@ -292,7 +299,7 @@ const Header = ({ categoryId, from }) => {
             )}
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };
