@@ -47,17 +47,23 @@ export default function MobileSidebar() {
   });
 
   const upper_menus = [
-    { title: "Home", nav: '/learning/home/0' },
-    { title: "My Courses", nav: '/learning/my-courses/1' },
-    { title: "E-Book", nav: '/learning/e-book/3' },
-    { title: "Exams", nav: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" },
-    { title: "Test Series", nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp" },
-    { title: "Store", nav: 'https://store.sdcampus.com/' },
-    { title: "Refer Earn", nav: '/learning/refer/7' },
-    { title: "Wallet", nav: '/learning/wallet/8' },
-    { title: "Feeds", nav: '/learning/feed/9' },
-    { title: "Contact US", nav: '/learning/contact-us/10' },
-    { title: "About US", nav: '/learning/about-us/11' },
+    { title: "Home", nav: "/learning/home/0" },
+    { title: "My Courses", nav: "/learning/my-courses/1" },
+    { title: "E-Book", nav: "/learning/e-book/3" },
+    {
+      title: "Exams",
+      nav: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
+    },
+    {
+      title: "Test Series",
+      nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
+    },
+    { title: "Store", nav: "https://store.sdcampus.com/" },
+    { title: "Refer Earn", nav: "/learning/refer/7" },
+    { title: "Wallet", nav: "/learning/wallet/8" },
+    { title: "Feeds", nav: "/learning/feed/9" },
+    { title: "Contact US", nav: "/learning/contact-us/10" },
+    { title: "About US", nav: "/learning/about-us/11" },
   ];
 
   const lower_menus = [
@@ -79,7 +85,7 @@ export default function MobileSidebar() {
     setState({ ...state, [anchor]: open });
   };
 
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const list = (anchor) => (
     <Box
@@ -90,11 +96,22 @@ export default function MobileSidebar() {
     >
       <List>
         {upper_menus.map((item, index) => (
-          <ListItem key={index} className='mobile-sidebar-nav' disablePadding onClick={() => {
-            if (item?.title == 'Exams' || item?.title == 'Test Series' || item?.title == 'Store') {
-              window.open(item?.nav)
-            } else { navigate(item?.nav) }
-          }}>
+          <ListItem
+            key={index}
+            className="mobile-sidebar-nav"
+            disablePadding
+            onClick={() => {
+              if (
+                item?.title == "Exams" ||
+                item?.title == "Test Series" ||
+                item?.title == "Store"
+              ) {
+                window.open(item?.nav);
+              } else {
+                navigate(item?.nav);
+              }
+            }}
+          >
             <ListItemButton>
               <ListItemIcon>
                 {index === 0 && <HomeIcon />}
@@ -109,11 +126,17 @@ export default function MobileSidebar() {
                 {index === 9 && <CallIcon />}
                 {index === 10 && <InfoIcon />}
               </ListItemIcon>
-              <ListItemText primary={item?.title} />
-              <ListItemIcon>
-                {(item?.title == 'Exams' || item?.title == 'Test Series' || item?.title == 'Store') && <GoLinkExternal />}
-              </ListItemIcon>
-
+              <span
+                style={{ display: "flex", alignItems: "center", gap: "10px" }}
+              >
+                {" "}
+                <ListItemText primary={item?.title} />
+                <ListItemIcon>
+                  {(item?.title == "Exams" ||
+                    item?.title == "Test Series" ||
+                    item?.title == "Store") && <GoLinkExternal />}
+                </ListItemIcon>
+              </span>
             </ListItemButton>
           </ListItem>
         ))}

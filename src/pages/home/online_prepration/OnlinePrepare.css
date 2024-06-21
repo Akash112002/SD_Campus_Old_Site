@@ -42,3 +42,21 @@
   font-size: 1.1rem;
   color: var(--textGray);
 }
+
+@media (max-width: 768px) {
+  .oline_prepare_right {
+    display: none;
+  }
+
+  .oline_prepare_left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .arrow-icon {
+    display: none;
+  }
+}

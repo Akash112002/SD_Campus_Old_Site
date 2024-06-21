@@ -31,7 +31,7 @@ const OnlinePrepare = () => {
             <img src={storeIcon} />
           </div>
 
-          <img src={arrrowIcon} />
+          <img className="arrow-icon" src={arrrowIcon} />
           <div className="oline_prepare_right">
             <img src={appImg} />
           </div>

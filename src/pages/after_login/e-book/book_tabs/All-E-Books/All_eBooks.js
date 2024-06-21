@@ -13,14 +13,17 @@ const All_eBooks = ({ ebooks }) => {
         <div className="all_ebook_container">
           <div className="all_ebook_upper" data-aos="fade-left">
             <>
-              <p className="ebook-filter">
-                <MdTune />
-                Filters
-                <IoMdArrowDropdown />
-              </p>{" "}
-              {filter_options.map((item) => (
-                <p className="filter-opt">{item}</p>
-              ))}
+              <div className="filter-container">
+                {" "}
+                <p className="ebook-filter">
+                  <MdTune />
+                  Filters
+                  <IoMdArrowDropdown />
+                </p>{" "}
+                {filter_options.map((item) => (
+                  <p className="filter-opt">{item}</p>
+                ))}
+              </div>
             </>
           </div>
           <div className="all_ebook_lower" data-aos="fade-up">

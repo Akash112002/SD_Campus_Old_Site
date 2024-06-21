@@ -27,6 +27,7 @@
   align-items: center;
   gap: 2rem;
   margin-top: 1rem;
+  flex-wrap: wrap;
 }
 
 .ebook-page-filter > p {
