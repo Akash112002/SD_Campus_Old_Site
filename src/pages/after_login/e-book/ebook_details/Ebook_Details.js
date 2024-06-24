@@ -64,14 +64,16 @@ const Ebook_Details = () => {
   const { slug } = useParams();
 
   //context
-  const { getSpecficEbook, specificEbook, postReviewForEbook } = useContext(CoursesData);
+  const { getSpecficEbook, specificEbook, postReviewForEbook, getEbookReview, ebookReviews } = useContext(CoursesData);
 
   //calling api
   useEffect(() => {
     if (slug) {
       getSpecficEbook({ slug: slug });
+      getEbookReview({ slug: slug, page: 1, pageSize: 25 })
     }
   }, [slug]);
+  console.log(ebookReviews)
 
 
   const [isOpen, setIsOpen] = useState(true);
@@ -97,6 +99,9 @@ const Ebook_Details = () => {
 
 
   const navigate = useNavigate()
+
+
+  const [modalOpen, setModalOpen] = useState(false)
   return (
     <>
       <Toaster />
@@ -360,7 +365,9 @@ const Ebook_Details = () => {
 
                             <div className="rating_review-btn">
                               {" "}
-                              <ReviewModal postReviewForEbook={postReviewForEbook} />
+                              <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} postReviewForEbook={postReviewForEbook} from='ebook' ebookId={specificEbook?.id} />
+
+                              <Button onClick={() => setModalOpen(true)} >Share review</Button>
                             </div>
 
                             {/* <div className="review_upper_rightside mobileview">

@@ -201,12 +201,10 @@ const EbookCheckout = () => {
                                 <span
                                     style={{ color: "var(--textGray)", cursor: "pointer" }}
                                     onClick={() => {
-                                        navigate(
-                                            // `/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}`
-                                        );
+                                        navigate('/learning/e-book/3'   );
                                     }}
                                 >
-                                    Course Details
+                                    Ebooks
                                 </span>{" "}
                                 {">"}{" "}
                                 <span

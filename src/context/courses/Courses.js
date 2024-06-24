@@ -288,6 +288,37 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
+  //getFAQs
+  const [ebookReviews, setEbookReviews] = useState();
+  //getFAQs
+  const getEbookReview = async (data) => {
+    // setLoading(true);
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getEbookReviews?slug=${data?.slug}&page=${data?.page}&pageSize=${data?.pageSize}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+          setEbookReviews(res?.data?.data);
+          // setLoading(false);
+        } else {
+          // toast.error('No Classes')
+          // navigate("/404");
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
   //
   // const []
   const ebook_initiate_payment = async (details) => {
@@ -3002,6 +3033,8 @@ export const CoursesDataContext = ({ children }) => {
     verify_ebook_payment: verify_ebook_payment,
     ebook_initiate_payment: ebook_initiate_payment,
     ebookPayment: ebookPayment,
+    getEbookReview: getEbookReview,
+    ebookReviews: ebookReviews,
 
   };
 
