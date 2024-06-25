@@ -8,44 +8,67 @@ import { AiFillStar } from "react-icons/ai";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import bookImg from "../../assets/book.png";
 import { CircularProgress } from "@mui/material";
+import { CoursesData } from "../../context/courses/Courses";
+import { useNavigate, useParams } from "react-router-dom";
 
-const BookBox = ({ ebooks }) => {
-  const book_detais = [
-    {
-      img: bookImg,
-      title: "Dsssb Tgt Samajik Vigyan All In One (Hindi Medium)",
-      tag: "DSSB",
-      realPrice: "4,999",
-      discountPrice: "3,299",
-      discount: "40",
-      rating: "5.0",
-    },
-    {
-      img: bookImg,
-      title: "Dsssb Tgt Samajik Vigyan All In One (Hindi Medium)",
-      tag: "DSSB",
-      realPrice: "4,999",
-      discountPrice: "3,299",
-      discount: "40",
-      rating: "5.0",
-    },
-    {
-      img: bookImg,
-      title: "Dsssb Tgt Samajik Vigyan All In One (Hindi Medium)",
-      tag: "DSSB",
-      realPrice: "4,999",
-      discountPrice: "3,299",
-      discount: "40",
-      rating: "5.0",
-    },
-  ];
+const BookBox = ({ books }) => {
+  //loading
   const [loading, setLoading] = useState(true)
-  console.log(ebooks)
+  console.log('Books', books)
+
+  //slug from url
+  const { slug, categorySlug, batchSlug } = useParams()
+
   useEffect(() => {
-    if (ebooks) {
+    if (books) {
       setLoading(false)
     }
-  }, [ebooks])
+  }, [books])
+
+
+  //navigate
+  const navigate = useNavigate()
+
+  const [addToCartChanged, setAddToCartChanged] = useState({ added: false, id: '' })
+  const [addToCartList, setAddToCartList] = useState([])
+
+  //handling add to cart
+  const handleAddToCart = (item) => {
+
+
+    setAddToCartChanged({ added: true, id: item.id })
+    setAddToCartList((prev) => [...prev, item.id])
+
+    if (localStorage.getItem('isLoggedIn')) {
+      window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+
+      // addToCart({ id, quantity: 1, ref });
+
+    }
+    else {
+      if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
+      if (categorySlug && batchSlug)
+        navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+    }
+  };
+  //handling Buy Now
+  const handleBuyNow = (item) => {
+
+    if (localStorage.getItem('isLoggedIn')) {
+      if (item?.isAddToCart) {
+        window.open(`http://localhost:3001/cart?token=${localStorage.getItem('token')}`)
+      }
+      else {
+        window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+      }
+    }
+    else {
+      if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
+      if (categorySlug && batchSlug)
+        navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+
+    }
+  };
   return (
     <>
       <div className="books_wrapper" data-aos="fade-right">
@@ -61,7 +84,7 @@ const BookBox = ({ ebooks }) => {
           >
             <CircularProgress />
           </div>
-        ) : ebooks?.ebooks?.length > 0 ? (ebooks?.ebooks?.map((item, index) => (
+        ) : books?.data1?.products?.length > 0 ? (books?.data1?.products?.map((item, index) => (
           <div key={index}>
             <div
               //   key={index + 1}
@@ -84,7 +107,7 @@ const BookBox = ({ ebooks }) => {
               />
 
               <div className="book_img__box">
-                <img src={item?.banner} alt="bookimg" />
+                <img src={item?.featuredImage} alt="bookimg" />
               </div>
 
               <div className="books_details">
@@ -138,11 +161,27 @@ const BookBox = ({ ebooks }) => {
                   </div>
                 </div>
                 <div className="book_box_btns">
-                  <button className="book_box_addtocart">
+
+                  <button className="book_box_addtocart" onClick={(e) => {
+                    if (e?.target.innerText == 'Go To Bag') {
+
+                      if (localStorage?.getItem('isLoggedIn')) {
+                        window.open(`http://localhost:3001/cart?token=${localStorage.getItem('token')}`)
+
+                      }
+
+                    }
+                    else {
+                      handleAddToCart(item)
+                    }
+                  }
+                  }>
                     <HiOutlineShoppingBag size={16} />
-                    Add To Cart
+                    {addToCartChanged?.added ? addToCartList?.includes(item?.id) ? 'Go To Bag' : item?.isAddToCart ? "Go To Bag" : "Add To Cart" : item?.isAddToCart ? "Go To Bag" : "Add To Cart"}
                   </button>
-                  <button className="book_box_buynow">Buy Now</button>
+                  <button className="book_box_buynow" onClick={() => {
+                    handleBuyNow(item)
+                  }}>Buy Now</button>
                 </div>
               </div>
             </div>

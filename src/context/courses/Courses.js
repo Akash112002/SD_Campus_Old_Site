@@ -111,6 +111,65 @@ export const CoursesDataContext = ({ children }) => {
   //notifications
   const [notifications, setNotifications] = useState();
 
+
+  //Store Products
+  const [storeProducts, setStoreProducts] = useState();
+
+
+  const getAllStoreProduct = async (category, run, page, pageSize) => {
+
+    let filter = "";
+    if (category) {
+      filter = category;
+    } else filter = "";
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    // const authToken = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InNkY2FtcHVzQHRyYW5kby5pbiIsInN0dWRlbnRJZCI6IjNjZjcwODYwLTZjMWMtMTFlZC04YjVlLWMxZjc4OTdkMzM5OCIsImlhdCI6MTcwMTE2MDczMCwiZXhwIjoxNzAxMzMzNTMwfQ.0YxN28TDawL-dV5tuo0buJRG6kXiaHqWsaVWmu3-jV8";
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ''}`,
+      },
+    };
+    if (run == "categoryFilter") {
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/store/getStoreProducts?limit=200&categorySlug=${filter}&page=${page}&pageSize=${pageSize}`,
+          config
+        )
+        .then((res) => {
+          if (res?.data?.status) {
+
+            setStoreProducts(res?.data);
+
+          }
+          else {
+            navigate('/404')
+          }
+
+          // console.log('line48', res?.data)
+        })
+        .catch((e) => console.log(e));
+    }
+    if (run !== "categoryFilter") {
+      axios
+        .get(
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/store/getStoreProducts`,
+          config
+        )
+        .then((res) => {
+
+          setStoreProducts(res?.data);
+          // console.log('line48', res?.data)
+        })
+        .catch((e) => console.log(e));
+    }
+    // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
+  };
+
+
+
+
   //getEbooks
   const [ebooks, setEbooks] = useState();
   //getEbooks
@@ -2194,7 +2253,7 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.setItem("currentCategoryId", "");
           localStorage.setItem("currentCategorySlug", "");
           localStorage.removeItem("isOtpAccess");
-          console.log('REF', ref)
+
           if (
             (res?.data?.data?.name == "Name") |
             (res?.data?.data?.name == "")
@@ -2204,7 +2263,7 @@ export const CoursesDataContext = ({ children }) => {
             if (ref == "null" || !ref) {
               navigate("/my-courses");
             } else {
-              console.log('came', ref)
+
               window.location.replace(ref);
             }
             // navigate('/my-courses')
@@ -3037,6 +3096,8 @@ export const CoursesDataContext = ({ children }) => {
     ebookPayment: ebookPayment,
     getEbookReview: getEbookReview,
     ebookReviews: ebookReviews,
+    getAllStoreProduct: getAllStoreProduct,
+    storeProducts: storeProducts,
 
   };
 

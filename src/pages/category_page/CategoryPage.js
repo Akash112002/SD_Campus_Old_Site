@@ -98,6 +98,8 @@ const CategoryPage = ({ title, from }) => {
     faq,
     ebooks,
     getEbooks,
+    storeProducts,
+    getAllStoreProduct
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -157,6 +159,9 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+  useEffect(() => {
+    if (slug) { getAllStoreProduct('category65', "categoryFilter", 1, 9); }
+  }, [slug])
 
 
   return (
@@ -441,7 +446,7 @@ const CategoryPage = ({ title, from }) => {
             </Wrapper>
           </div>
 
-          {ebooks?.ebooks?.length > 0 && < div className="related-exambook">
+          {storeProducts?.data1?.products?.length > 0 && < div className="related-exambook">
             <Wrapper>
               <div className="related-exambook-upper">
                 <h1>
@@ -453,7 +458,7 @@ const CategoryPage = ({ title, from }) => {
                 <p>View All</p>
               </div>
               <div className="related-exambook-lower">
-                <BookBox ebooks={ebooks} />
+                <BookBox books={storeProducts} />
               </div>
             </Wrapper>
           </div>}

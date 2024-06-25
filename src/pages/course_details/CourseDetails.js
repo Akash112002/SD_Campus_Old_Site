@@ -69,15 +69,17 @@ const CourseDetails = ({ from_after }) => {
     freePurchaseCourses,
     ebooks,
     getEbooks,
+    storeProducts,
+    getAllStoreProduct
   } = useContext(CoursesData);
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 });
   }, []);
 
-  console.log('Ebooks', ebooks)
-  const { Id, batchSlug } = useParams();
-  //console.log(batchSlug)
+  //slugs from url
+  const { Id, batchSlug, categorySlug } = useParams();
+
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
@@ -131,6 +133,15 @@ const CourseDetails = ({ from_after }) => {
     borderRadius: "20px",
     boxShadow: 24,
   };
+
+
+
+  //api call for products(Books)
+  useEffect(() => {
+    if (categorySlug) { getAllStoreProduct('category65', "categoryFilter", 1, 9); }
+
+  }, [categorySlug])
+
   return (
     <>
       {from_after !== "after-login" && <Navbar from="courseDetails" />}
@@ -446,7 +457,7 @@ const CourseDetails = ({ from_after }) => {
         ""
       )} */}
 
-      {ebooks?.ebooks?.length > 0 && <div className="related-exambook">
+      {storeProducts?.data1?.products?.length > 0 && <div className="related-exambook">
         <Wrapper>
           <div className="related-exambook-upper">
             <h1>
@@ -456,7 +467,7 @@ const CourseDetails = ({ from_after }) => {
             <p>View All</p>
           </div>
           <div className="related-exambook-lower">
-            <BookBox ebooks={ebooks} />
+            <BookBox books={storeProducts} />
           </div>
         </Wrapper>
       </div>}

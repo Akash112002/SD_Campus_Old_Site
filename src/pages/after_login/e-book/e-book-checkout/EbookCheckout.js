@@ -37,7 +37,6 @@ const EbookCheckout = () => {
     //context data
     const {
         verifyCouponResponse,
-        initiatePayment,
         freePurchaseCourses,
         ebook_initiate_payment,
         course,
