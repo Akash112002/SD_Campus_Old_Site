@@ -14,7 +14,7 @@ import { useNavigate, useParams } from "react-router-dom";
 const BookBox = ({ books }) => {
   //loading
   const [loading, setLoading] = useState(true)
-  console.log('Books', books)
+
 
   //slug from url
   const { slug, categorySlug, batchSlug } = useParams()
@@ -40,6 +40,7 @@ const BookBox = ({ books }) => {
     setAddToCartList((prev) => [...prev, item.id])
 
     if (localStorage.getItem('isLoggedIn')) {
+      // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
       window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
 
       // addToCart({ id, quantity: 1, ref });
@@ -57,9 +58,11 @@ const BookBox = ({ books }) => {
     if (localStorage.getItem('isLoggedIn')) {
       if (item?.isAddToCart) {
         window.open(`http://localhost:3001/cart?token=${localStorage.getItem('token')}`)
+        // window.open(`https://store.sdcampus.com/cart?token=${localStorage.getItem('token')}`)
       }
       else {
         window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+        // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
       }
     }
     else {
