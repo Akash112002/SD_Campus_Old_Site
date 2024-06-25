@@ -1,15 +1,14 @@
 .all_ebook_wrapper {
   margin-top: 1rem;
-  min-height: 80vh;
+  min-height: 85vh;
 }
 
 .all_ebook_wrapper {
   background: #f2ecff;
 }
 
-.all_ebook_upper {
+.filter-container {
   display: flex;
-  flex-wrap: wrap;
   gap: 1rem;
 }
 
@@ -57,6 +56,29 @@
     background: #fff;
     border-radius: 15px;
     font-size: 0.8rem;
+  }
+
+  .filter-container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1rem;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .filter-container::-webkit-scrollbar {
+    width: 0.1rem;
+  }
+
+  .filter-container::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .filter-container::-webkit-scrollbar-thumb {
+    background: transparent;
   }
 }
 

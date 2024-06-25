@@ -188,7 +188,7 @@
 
 .login_signup > a > p {
   font-size: 15px;
-  color: #fff;
+  color: #fff !important;
 }
 
 .hamburger {
