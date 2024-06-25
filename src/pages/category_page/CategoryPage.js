@@ -136,9 +136,7 @@ const CategoryPage = ({ title, from }) => {
       getCourses(slug, limit);
     }
   };
-  // console.log("YT", youtube)
 
-  // console.log("Cate", courses?.data[0])
 
   const settings = {
     infinite: true,
@@ -159,7 +157,7 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  console.log("lecture title : " + lectTitle);
+
 
   return (
     <>
@@ -278,10 +276,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -434,8 +432,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -443,11 +441,11 @@ const CategoryPage = ({ title, from }) => {
             </Wrapper>
           </div>
 
-          <div className="related-exambook">
+          {ebooks?.ebooks?.length > 0 && < div className="related-exambook">
             <Wrapper>
               <div className="related-exambook-upper">
                 <h1>
-                   Realated{" "}
+                  Realated{" "}
                   <span style={{ color: "var(--secondaryColor)" }}>
                     Exam Books
                   </span>
@@ -455,10 +453,10 @@ const CategoryPage = ({ title, from }) => {
                 <p>View All</p>
               </div>
               <div className="related-exambook-lower">
-                <BookBox />
+                <BookBox ebooks={ebooks} />
               </div>
             </Wrapper>
-          </div>
+          </div>}
 
           {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
             <div className="top_educators" id="educators">
@@ -471,7 +469,7 @@ const CategoryPage = ({ title, from }) => {
             </div>
           )}
 
-          <div className="recomm-ebooks">
+          {ebooks?.ebooks?.length > 0 && <div className="recomm-ebooks">
             <Wrapper>
               <div className="recomm-ebooks-upper">
                 <h1>
@@ -487,7 +485,7 @@ const CategoryPage = ({ title, from }) => {
               </div>
             </Wrapper>
           </div>
-
+          }
           <div>
             <Wrapper>
               <Testimonial />
@@ -560,7 +558,7 @@ const CategoryPage = ({ title, from }) => {
               <Faq data={faq} staticData={false} />
             </Wrapper>
           </div>
-        </div>
+        </div >
       )}
       <Footer />
     </>

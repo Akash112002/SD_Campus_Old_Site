@@ -7,8 +7,9 @@ import Favorite from "@mui/icons-material/Favorite";
 import { AiFillStar } from "react-icons/ai";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
 import bookImg from "../../assets/book.png";
+import { CircularProgress } from "@mui/material";
 
-const BookBox = () => {
+const BookBox = ({ ebooks }) => {
   const book_detais = [
     {
       img: bookImg,
@@ -38,19 +39,37 @@ const BookBox = () => {
       rating: "5.0",
     },
   ];
-
+  const [loading, setLoading] = useState(true)
+  console.log(ebooks)
+  useEffect(() => {
+    if (ebooks) {
+      setLoading(false)
+    }
+  }, [ebooks])
   return (
     <>
       <div className="books_wrapper" data-aos="fade-right">
-        {book_detais.map((item, index) => (
+        {loading ? (
+          <div
+            style={{
+              height: "70vh",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+            }}
+          >
+            <CircularProgress />
+          </div>
+        ) : ebooks?.ebooks?.length > 0 ? (ebooks?.ebooks?.map((item, index) => (
           <div key={index}>
             <div
               //   key={index + 1}
               className="book_box"
-              //   style={{
-              //     translate: `${size}px 0px`,
-              //     transition: "all 1s",
-              //   }}
+            //   style={{
+            //     translate: `${size}px 0px`,
+            //     transition: "all 1s",
+            //   }}
             >
               <Checkbox
                 icon={<FavoriteBorder />}
@@ -65,7 +84,7 @@ const BookBox = () => {
               />
 
               <div className="book_img__box">
-                <img src={item.img} alt="bookimg" />
+                <img src={item?.banner} alt="bookimg" />
               </div>
 
               <div className="books_details">
@@ -76,13 +95,19 @@ const BookBox = () => {
                       : item?.title}
                     ...
                   </p>
-                  <p className="book-tag">{item.tag}</p>
+                  {/* <p className="book-tag">{item.tag}</p> */}
+                  <p className="book-tag">Study</p>
                   <div className="price_details">
                     <p>
-                      ₹{item.discountPrice}
+                      ₹{item?.salePrice}
                       &nbsp;
                       <span className="disount_percentage">
-                        ({item.discount}% OFF)
+                        (
+                        {(
+                          100 -
+                          (item?.salePrice / item?.regularPrice) * 100
+                        ).toFixed(0)}
+                        % OFF)
                       </span>
                     </p>
                     <p>
@@ -93,13 +118,13 @@ const BookBox = () => {
                           fontSize: "14px",
                         }}
                       >
-                        M.R.P.: <del> ₹{item.realPrice}</del>
+                        M.R.P.: <del> ₹{item?.regularPrice}</del>
                       </span>
                     </p>
                     <span className="rating">
                       <AiFillStar />
 
-                      {item.rating}
+                      {item?.averageRating}
                     </span>
                     {/* {item?.badge} */}
                     <span
@@ -122,7 +147,7 @@ const BookBox = () => {
               </div>
             </div>
           </div>
-        ))}
+        ))) : 'No EBooks'}
       </div>
     </>
   );

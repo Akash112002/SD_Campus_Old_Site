@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "./E_Book_Box.css";
 import ebookImg from "../../assets/ebook.png";
 import eyeBtn from "../../assets/eyebtn.png";
-import { PiLightbulbFilamentBold } from "react-icons/pi";
+import { PiLightbulbFilamentBold, PiNotebookDuotone } from "react-icons/pi";
 import { RiBook2Line } from "react-icons/ri";
 import { MdOutlineStar } from "react-icons/md";
 import { IoMdCheckmarkCircle } from "react-icons/io";
@@ -23,7 +23,7 @@ const E_Book_Box = ({ from, ebooks }) => {
     }
   }, [ebooks]);
 
-  console.log("Ebooks", ebooks);
+
   return (
     <>
       <div className="ebook_box_wrapper">
@@ -47,7 +47,7 @@ const E_Book_Box = ({ from, ebooks }) => {
             >
               <CircularProgress />
             </div>
-          ) : (
+          ) : ((from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0) ?
             (from == "myebook" ? ebooks : ebooks?.ebooks)?.map(
               (item, index) => (
                 // ebooks?.map((item, index) => (
@@ -75,8 +75,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                           {item?.language == "hi"
                             ? "Hindi"
                             : item?.language == "en"
-                            ? "English"
-                            : "Hindi/English"}
+                              ? "English"
+                              : "Hindi/English"}
                         </p>
                         <p className="ebook-chap">
                           <RiBook2Line />
@@ -105,7 +105,7 @@ const E_Book_Box = ({ from, ebooks }) => {
                               <MdOutlineStar style={{ color: "#FCA120" }} /> |
                             </div>
                             <div>
-                              1000{" "}
+                              {item?.reviewCount}{" "}
                               <IoMdCheckmarkCircle
                                 style={{ color: "#00A566" }}
                               />
@@ -150,8 +150,12 @@ const E_Book_Box = ({ from, ebooks }) => {
                         </button>
                         <button
                           className="buy_now"
-                          onClick={() =>
-                            navigate(`/ebook/checkout/${item?.slug}`)
+                          onClick={() => {
+                            if (localStorage?.getItem('isLoggedIn')) { navigate(`/ebook/checkout/${item?.slug}`) }
+                            else {
+                              navigate((`/login?ref=${window.location.origin}/ebook/checkout/${item?.slug}`))
+                            }
+                          }
                           }
                         >
                           BUY NOW
@@ -171,7 +175,11 @@ const E_Book_Box = ({ from, ebooks }) => {
                   )}
                 </div>
               )
-            )
+            ) : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '40vh' }}>
+              <PiNotebookDuotone className="drawer_icon" />
+              <h4>No Ebooks</h4>
+
+            </div>
           )}
         </div>
       </div>

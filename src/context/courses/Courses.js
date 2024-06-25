@@ -369,7 +369,7 @@ export const CoursesDataContext = ({ children }) => {
           setTimeout(() => {
             setVerifyCouponResponse('')
             navigate('/');
-          }, 1000)
+          }, 1500)
           toast.success("Request Sent...");
         }
         // setBanner(res?.data);
@@ -2194,6 +2194,7 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.setItem("currentCategoryId", "");
           localStorage.setItem("currentCategorySlug", "");
           localStorage.removeItem("isOtpAccess");
+          console.log('REF', ref)
           if (
             (res?.data?.data?.name == "Name") |
             (res?.data?.data?.name == "")
@@ -2203,7 +2204,8 @@ export const CoursesDataContext = ({ children }) => {
             if (ref == "null" || !ref) {
               navigate("/my-courses");
             } else {
-              window?.location?.replace(ref);
+              console.log('came', ref)
+              window.location.replace(ref);
             }
             // navigate('/my-courses')
           }

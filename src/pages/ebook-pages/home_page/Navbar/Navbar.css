@@ -28,7 +28,7 @@ nav {
   gap: 0.5rem;
 }
 
-.nav_left_side > a > img {
+.nav_left_side>a>img {
   width: 3.5rem;
 }
 
@@ -39,7 +39,7 @@ nav {
   font-size: 0.9rem;
 }
 
-.nav_mid > .search_bar {
+.nav_mid>.search_bar {
   display: flex;
   align-items: center;
   background: #fff;
@@ -49,7 +49,7 @@ nav {
   border: 1px solid var(--secondaryColor);
 }
 
-.nav_mid > .search_bar > input {
+.nav_mid>.search_bar>input {
   border: none;
   outline: none;
   width: 100%;
@@ -80,7 +80,7 @@ nav {
   cursor: pointer;
 }
 
-.search_icon_container > .nav_icon {
+.search_icon_container>.nav_icon {
   color: #fff;
 }
 
@@ -105,9 +105,9 @@ nav {
   margin: auto;
 }
 
-.login_signup > a > p {
+.login_signup>a>p {
   font-size: 15px;
-  color: var(--secondaryColor);
+  /* color: var(--secondaryColor); */
 }
 
 .dropdown_menus .logout {
@@ -132,7 +132,7 @@ nav {
   padding: 10px;
 }
 
-.mobile_search_input > input {
+.mobile_search_input>input {
   width: 100% !important;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -188,7 +188,7 @@ nav {
   display: flex !important;
 }
 
-.menu-items > p {
+.menu-items>p {
   font-weight: 500;
   margin-bottom: 1.2rem;
   margin-top: 1rem;
@@ -221,7 +221,7 @@ nav {
   gap: 0.7rem;
 }
 
-.drop_down_nav_menu > p {
+.drop_down_nav_menu>p {
   font-weight: 600;
 }
 
@@ -234,7 +234,7 @@ nav {
     gap: 1.6rem;
   }
 
-  .nav_mid > .search_bar {
+  .nav_mid>.search_bar {
     width: 30rem;
     padding: 0px;
   }
@@ -248,7 +248,7 @@ nav {
 }
 
 @media (max-width: 980px) {
-  .nav_mid > .search_bar {
+  .nav_mid>.search_bar {
     width: 20rem;
   }
 
@@ -264,12 +264,12 @@ nav {
     justify-content: space-between;
   }
 
-  .nav_mid > .search_bar > input {
+  .nav_mid>.search_bar>input {
     padding: 6px 12px;
     font-size: 0.8rem;
   }
 
-  .nav_left_side > a > img {
+  .nav_left_side>a>img {
     width: 7rem;
   }
 }
@@ -283,7 +283,7 @@ nav {
     margin-left: 2rem;
   }
 
-  .nav_left_side > a > img {
+  .nav_left_side>a>img {
     width: 6rem;
     margin-left: 10px;
   }
@@ -309,7 +309,7 @@ nav {
     padding: 11px 13px;
   }
 
-  .login_signup > a > p {
+  .login_signup>a>p {
     font-size: 13px;
   }
 
@@ -323,16 +323,16 @@ nav {
 }
 
 @media (max-width: 550px) {
-  .nav_mid > .search_bar {
+  .nav_mid>.search_bar {
     display: none;
   }
 
-  .nav_mid > .search_bar > input {
+  .nav_mid>.search_bar>input {
     padding: 5px 10px;
     font-size: 0.6rem;
   }
 
-  .nav_left_side > a > img {
+  .nav_left_side>a>img {
     width: 5rem;
   }
 
@@ -359,7 +359,7 @@ nav {
     padding: 12px 8px;
   }
 
-  .login_signup > p {
+  .login_signup>p {
     font-size: 9px;
   }
 
@@ -367,7 +367,7 @@ nav {
     padding: 8px 10px;
   }
 
-  .login_signup > a > p {
+  .login_signup>a>p {
     font-size: 11px;
   }
 

@@ -201,7 +201,7 @@ const EbookCheckout = () => {
                                 <span
                                     style={{ color: "var(--textGray)", cursor: "pointer" }}
                                     onClick={() => {
-                                        navigate('/learning/e-book/3'   );
+                                        navigate('/learning/e-book/3');
                                     }}
                                 >
                                     Ebooks
