@@ -75,7 +75,7 @@
 .notification-dropdown {
   position: absolute;
   top: 35px;
-  left: -11rem;
+  left: -13rem;
   background-color: #fff;
   border: 1px solid #dfdfdf;
   border-radius: 10px;
@@ -163,6 +163,10 @@
 
   .notification-dropdown ul {
     width: 90%;
+  }
+
+  .notification-dropdown {
+    width: 17rem;
   }
 }
 
