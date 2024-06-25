@@ -4,6 +4,7 @@ import icon1 from "../../../../../assets/centers/icon1.png";
 import icon2 from "../../../../../assets/centers/icon2.png";
 import icon3 from "../../../../../assets/centers/icon3.png";
 import icon4 from "../../../../../assets/centers/icon4.png";
+import modes from "../../../../../assets/centers/modes.png";
 import method from "../../../../../assets/centers/method.png";
 
 export const Parents = () => {
@@ -37,6 +38,7 @@ export const Parents = () => {
         "Partnership with multiple loan partners such as  Bajaj, Propelld etc.",
       point2: "Flexible instalment options available",
       point3: "Payment modes",
+      img: modes,
       payment_method: method,
     },
   ];
@@ -61,7 +63,16 @@ export const Parents = () => {
               <h2>{item.title}</h2>
               <p>{item.point1}</p>
               <p>{item.point2}</p>
-              <p>{item.point3}</p>
+              <p>
+                {item.point3}
+                {/* {index === item.length - 1 && (
+                  <img
+                    src={item.payment_method}
+                    alt="paymentMethod"
+                    height="20px"
+                  />
+                )} */}
+              </p>
             </div>
           ))}
         </div>
