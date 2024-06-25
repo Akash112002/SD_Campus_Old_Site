@@ -96,6 +96,7 @@ import EbookCheckout from "./pages/after_login/e-book/e-book-checkout/EbookCheck
 import Ebook_Page from "./pages/ebook-pages/home_page/Ebook_Page";
 import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 import OrderStatus from "./pages/order-status/OrderStatus";
+import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
 
 // pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
@@ -189,7 +190,6 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
-
           <Route
             path="/quiz-description/:quizId/:batchSlug"
             element={<QuizDescription />}
@@ -204,9 +204,7 @@ const App = () => {
             path="/live-lecture/:batchSlug/:hashId"
             element={<LiveLecture />}
           />
-
           <Route path="/exams/:categorySlug" element={<JobPage />} />
-
           {/* <Route path="/sitemap" element={< />} /> */}
           <Route path="/my-profile" element={<MyProfile />} />
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
@@ -222,7 +220,6 @@ const App = () => {
           <Route path="/ugc-net-online-coaching" element={<CampaignPage2 />} />
           <Route path="/competitive-exams-coaching" element={<Campaign3 />} />
           <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
-
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
           <Route path="/learning/home/:index" element={<Adhayayan />} />
@@ -269,7 +266,6 @@ const App = () => {
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
             element={<LiveLecture />}
           />
-
           <Route path="/course_details" element={<CourseDetails />} />
           <Route
             path="/learning/my-profile"
@@ -293,19 +289,17 @@ const App = () => {
             element={<TwoWay />}
           />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
-
           <Route path="/quizresult" element={<QuizResult />} />
-
           <Route path="/ebook-details/:slug" element={<Ebook_Details />} />
-
           <Route path="/ebook-content/:ebookId" element={<Ebook_Content />} />
           <Route path="/ebook-pdf/:ebookId/:topicId" element={<EbookPdf />} />
           <Route path="/ebook-page" element={<Ebook_Page />} />
-          <Route path="/view-all-ebooks" element={<ViewAllEbooks />} />          <Route
+          <Route path="/view-all-ebooks" element={<ViewAllEbooks />} />{" "}
+          <Route
             path="/ordersstatus/:orderId/:userId"
             element={<OrderStatus />}
           />
-
+          <Route path="/all-reviews" element={<AllReviews />} />
         </Routes>
 
         <Whatsapp />

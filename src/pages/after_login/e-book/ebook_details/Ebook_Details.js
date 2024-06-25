@@ -64,17 +64,22 @@ const Ebook_Details = () => {
   const { slug } = useParams();
 
   //context
-  const { getSpecficEbook, specificEbook, postReviewForEbook, getEbookReview, ebookReviews } = useContext(CoursesData);
+  const {
+    getSpecficEbook,
+    specificEbook,
+    postReviewForEbook,
+    getEbookReview,
+    ebookReviews,
+  } = useContext(CoursesData);
 
   //calling api
   useEffect(() => {
     if (slug) {
       getSpecficEbook({ slug: slug });
-      getEbookReview({ slug: slug, page: 1, pageSize: 25 })
+      getEbookReview({ slug: slug, page: 1, pageSize: 25 });
     }
   }, [slug]);
-  console.log(ebookReviews)
-
+  console.log(ebookReviews);
 
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
@@ -97,11 +102,9 @@ const Ebook_Details = () => {
   const title = "";
   const shareUrl = window?.location.href;
 
+  const navigate = useNavigate();
 
-  const navigate = useNavigate()
-
-
-  const [modalOpen, setModalOpen] = useState(false)
+  const [modalOpen, setModalOpen] = useState(false);
   return (
     <>
       <Toaster />
@@ -110,7 +113,7 @@ const Ebook_Details = () => {
 
         <Wrapper>
           {/* Modal Start */}
-          <Modal
+          {/* <Modal
             aria-labelledby="transition-modal-title"
             aria-describedby="transition-modal-description"
             open={open}
@@ -186,7 +189,7 @@ const Ebook_Details = () => {
                 </div>
               </Box>
             </Fade>
-          </Modal>
+          </Modal> */}
           {/* Modal End */}{" "}
           <div className="ebook_details_container">
             <div className="ebook_detail_left" data-aos="fade-left">
@@ -204,7 +207,12 @@ const Ebook_Details = () => {
 
               <div className="ebook-left-btns">
                 <button className="preview-btn">Preview</button>
-                <button className="ebook-buy-btn" onClick={() => navigate(`/ebook/checkout/${slug}`)}>Buy Now</button>
+                <button
+                  className="ebook-buy-btn"
+                  onClick={() => navigate(`/ebook/checkout/${slug}`)}
+                >
+                  Buy Now
+                </button>
               </div>
             </div>
             <div className="ebook_detail_right">
@@ -232,10 +240,11 @@ const Ebook_Details = () => {
                     <>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="ebook-descrip-lower">
-                        <div
+                        <p
                           dangerouslySetInnerHTML={{
                             __html: specificEbook?.description,
                           }}
+                          style={{ lineHeight: "1.5rem" }}
                         />
 
                         <div className="ebook-facility">
@@ -300,7 +309,9 @@ const Ebook_Details = () => {
                                 <div>
                                   {" "}
                                   <MdOutlinePictureAsPdf className="pdf-icon" />
-                                  <p>{item?.name}</p>
+                                  <p className="sample-pdf-text">
+                                    {item?.name}
+                                  </p>
                                 </div>
 
                                 <MdOutlineRemoveRedEye className="pdf-icon" />
@@ -358,16 +369,23 @@ const Ebook_Details = () => {
                               />
                             </div>
                             <p className="rating_count">
-                              {specificEbook?.totalRatings} ratings &{" "}
+                              {specificEbook?.totalRatings} Ratings &{" "}
                               {specificEbook?.totalReviews} {""}
-                              reviews
+                              Reviews
                             </p>
 
                             <div className="rating_review-btn">
                               {" "}
-                              <ReviewModal modalOpen={modalOpen} setModalOpen={setModalOpen} postReviewForEbook={postReviewForEbook} from='ebook' ebookId={specificEbook?.id} />
-
-                              <Button onClick={() => setModalOpen(true)} >Share review</Button>
+                              <ReviewModal
+                                modalOpen={modalOpen}
+                                setModalOpen={setModalOpen}
+                                postReviewForEbook={postReviewForEbook}
+                                from="ebook"
+                                ebookId={specificEbook?.id}
+                              />
+                              <button onClick={() => setModalOpen(true)}>
+                                Share Review
+                              </button>
                             </div>
 
                             {/* <div className="review_upper_rightside mobileview">
@@ -444,7 +462,9 @@ const Ebook_Details = () => {
                           <p className="review_comment">comment</p>
                         </div>
                         <p style={{ border: "1px solid #dfdfdf" }}></p>
-                        <p className="show-all-review">Show All Review</p>
+                        <NavLink to="/all-reviews">
+                          <p className="show-all-review">Show All Review</p>
+                        </NavLink>
                       </div>
                     </>
                   )}

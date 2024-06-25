@@ -293,8 +293,9 @@ const Navbar = () => {
                         >
                           <NavLink to={`/login?ref=${window.location.href}`}>
                             <span
-                              className="primary_color login"
+                              className=" login"
                               onMouseEnter={handleHover}
+                              style={{ color: "#fff" }}
                             >
                               Login{" "}
                             </span>
@@ -303,6 +304,7 @@ const Navbar = () => {
                             size={18}
                             onClick={handleExamClick}
                             onMouseEnter={handleHover}
+                            style={{ color: "#fff" }}
                           />
                         </p>
                       </div>

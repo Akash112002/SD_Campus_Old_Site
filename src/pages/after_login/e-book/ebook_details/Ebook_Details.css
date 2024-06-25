@@ -10,6 +10,8 @@
 }
 .ebook_detail_left {
   width: 45%;
+  position: sticky;
+  top: 8.5%;
 }
 
 .ebook_detials {
@@ -45,7 +47,7 @@
 .ebook-descrip,
 .free-demo-ebooks {
   background: #fff;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
 .ebook-descrip-header {
@@ -314,6 +316,24 @@
 .dropdown-icon {
   font-size: 1.4rem;
 }
+
+.rating_review-btn > button {
+  padding: 13px 2rem;
+  margin-left: 10px;
+  font-size: 0.9rem;
+  background: var(--secondaryColor);
+  color: #fff;
+  border-radius: 3px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+
+.sample-pdf-text {
+  font-size: 0.9rem;
+  overflow: hidden;
+}
+
 /* ------ responsive css ------ */
 
 @media (max-width: 840px) {
@@ -378,6 +398,10 @@
 
   .ebook_detail_right h2 {
     font-size: 1.3rem;
+  }
+
+  .ebook_detail_left {
+    position: relative;
   }
 }
 

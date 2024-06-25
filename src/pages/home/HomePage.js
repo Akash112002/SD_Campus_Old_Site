@@ -34,6 +34,7 @@ import UseModal from "./cta/BatchCTA";
 import USP from "./campus_USP/USP";
 import CounsellingCTA from "./cta/CounsellingCTA";
 import OnlinePrepare from "./online_prepration/OnlinePrepare";
+import CounsilingPopup from "../../components/Counsiling_Popup/CounsilingPopup";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -191,7 +192,8 @@ const HomePage = () => {
 
         <section className="course_cta">
           <div>
-            <CounsellingCTA from="home-page" />
+            {/* <CounsellingCTA from="home-page" /> */}
+            <CounsilingPopup from="home-page" />
           </div>
         </section>
 

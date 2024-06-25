@@ -23,7 +23,6 @@ const E_Book_Box = ({ from, ebooks }) => {
     }
   }, [ebooks]);
 
-
   return (
     <>
       <div className="ebook_box_wrapper">
@@ -47,7 +46,9 @@ const E_Book_Box = ({ from, ebooks }) => {
             >
               <CircularProgress />
             </div>
-          ) : ((from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0) ?
+          ) : (
+              from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
+            ) ? (
             (from == "myebook" ? ebooks : ebooks?.ebooks)?.map(
               (item, index) => (
                 // ebooks?.map((item, index) => (
@@ -75,8 +76,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                           {item?.language == "hi"
                             ? "Hindi"
                             : item?.language == "en"
-                              ? "English"
-                              : "Hindi/English"}
+                            ? "English"
+                            : "Hindi/English"}
                         </p>
                         <p className="ebook-chap">
                           <RiBook2Line />
@@ -151,12 +152,14 @@ const E_Book_Box = ({ from, ebooks }) => {
                         <button
                           className="buy_now"
                           onClick={() => {
-                            if (localStorage?.getItem('isLoggedIn')) { navigate(`/ebook/checkout/${item?.slug}`) }
-                            else {
-                              navigate((`/login?ref=${window.location.origin}/ebook/checkout/${item?.slug}`))
+                            if (localStorage?.getItem("isLoggedIn")) {
+                              navigate(`/ebook/checkout/${item?.slug}`);
+                            } else {
+                              navigate(
+                                `/login?ref=${window.location.origin}/ebook/checkout/${item?.slug}`
+                              );
                             }
-                          }
-                          }
+                          }}
                         >
                           BUY NOW
                         </button>
@@ -175,10 +178,19 @@ const E_Book_Box = ({ from, ebooks }) => {
                   )}
                 </div>
               )
-            ) : <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '40vh' }}>
+            )
+          ) : (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "100%",
+                height: "40vh",
+              }}
+            >
               <PiNotebookDuotone className="drawer_icon" />
               <h4>No Ebooks</h4>
-
             </div>
           )}
         </div>
