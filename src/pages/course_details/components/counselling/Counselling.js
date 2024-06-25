@@ -4,12 +4,11 @@ import { BsArrowRight } from "react-icons/bs";
 import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useSearchParams } from "react-router-dom";
-import Cookies from "js-cookie"
+import Cookies from "js-cookie";
 
 const Counselling = ({ course, from, setOpen, title }) => {
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
   const { postCTA, getAllCategory, category } = useContext(CoursesData);
-
 
   const [searchParams, setSearchParams] = useSearchParams();
   let utm_campaign = searchParams.get("utm_campaign");
@@ -34,8 +33,6 @@ const Counselling = ({ course, from, setOpen, title }) => {
     } else {
       Cookies.set("utm_medium", "", { expires: 7 });
     }
-
-
   }, [utm_campaign, utm_source, utm_medium]);
 
   useEffect(() => {
@@ -91,7 +88,6 @@ const Counselling = ({ course, from, setOpen, title }) => {
         localStorage.setItem("counsellingFormSubmitted", true);
         setOpen(false);
       }
-
 
       postCTA(userDetails);
       setUserDetails({

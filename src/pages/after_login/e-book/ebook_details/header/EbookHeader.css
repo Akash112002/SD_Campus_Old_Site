@@ -1,3 +1,9 @@
+.ebook_header_wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+}
 .ebook_header_container {
   background: #fff;
   display: flex;
@@ -5,6 +11,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  position: relative;
 }
 
 .ebook_header_left {
@@ -21,6 +30,16 @@
 
 .ebook_header_left > h1 {
   font-size: 1.7rem;
+}
+
+.share-pop-container {
+  width: 10rem;
+  /* height: 20rem; */
+  color: #fff;
+  background: #000;
+  position: absolute;
+  right: 0;
+  bottom: 0;
 }
 
 @media (max-width: 768px) {
