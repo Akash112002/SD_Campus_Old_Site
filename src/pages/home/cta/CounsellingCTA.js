@@ -9,6 +9,7 @@ import cta2Image from "../../../assets/cta/ujjwal_batch_class_9th.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import Counselling from "../../course_details/components/counselling/Counselling";
 import "./CTA.css";
+import CounsilingPopup from "../../../components/Counsiling_Popup/CounsilingPopup";
 
 const ctaBanner = [
   {
@@ -47,6 +48,7 @@ export default function CounsellingCTA({ from }) {
     };
   }, []);
 
+  console.log('open', open)
   const clearLocalStorage = () => {
     localStorage.removeItem(STORAGE_KEY);
   };
@@ -86,7 +88,8 @@ export default function CounsellingCTA({ from }) {
             sx={{ m: 0, top: from == "home-page" ? "30px" : "" }}
             onClick={() => handleClose()}
           />
-          <Counselling from="home-page" setOpen={setOpen} />
+          {from = "home-page" && <CounsilingPopup from="home-page" setOpen={setOpen} />}
+          {/* <Counselling from="home-page" setOpen={setOpen} /> */}
         </Sheet>
       </Modal>
     </React.Fragment>

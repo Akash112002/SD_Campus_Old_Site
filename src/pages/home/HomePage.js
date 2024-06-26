@@ -38,7 +38,7 @@ import CounsilingPopup from "../../components/Counsiling_Popup/CounsilingPopup";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
-  // console.log('line22', selectedCategory)
+
 
   const {
     getCourses,
@@ -192,8 +192,8 @@ const HomePage = () => {
 
         <section className="course_cta">
           <div>
-            {/* <CounsellingCTA from="home-page" /> */}
-            <CounsilingPopup from="home-page" />
+            <CounsellingCTA from="home-page" />
+            {/* <CounsilingPopup from="home-page" /> */}
           </div>
         </section>
 
