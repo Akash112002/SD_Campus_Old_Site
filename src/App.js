@@ -98,12 +98,7 @@ import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 import OrderStatus from "./pages/order-status/OrderStatus";
 import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
 
-// pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-//   "pdfjs-dist/build/pdf.worker.min.js",
-//   import.meta.url
-// ).toString();
 
 const App = () => {
   useEffect(() => {

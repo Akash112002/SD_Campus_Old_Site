@@ -82,7 +82,7 @@ const MyVideo = ({ isProduceStart, handleCameraOff, handleCameraOn, setIsCameraO
                         handleMicOn()
                     }} className='drag-icon' style={{ color: 'white' }} /></button>}
                 <button className='call-end' ><CallEndRoundedIcon onClick={() => { document?.getElementById('stop-produce')?.click() }} className='drag-icon' style={{ color: 'red' }} /></button>
-                <video id='myVideo' autoPlay ></video>
+                <video id='myVideo' autoPlay muted></video>
             </div>
         </Draggable >
     </>)
