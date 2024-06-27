@@ -81,6 +81,9 @@
 
 .coun-popup-lower > input {
   padding: 10px;
+  outline: none;
+  border: none;
+  border-radius: 5px;
 }
 
 .coun-popup-upper > h2 {
@@ -92,4 +95,62 @@
   font-size: 0.8rem;
   color: var(--textGray);
   text-align: center;
+}
+
+@media (max-width: 768px) {
+  .coun-popup_wrapper {
+    width: 100%;
+  }
+
+  .coun-popup-right {
+    display: none;
+  }
+
+  .coun-popup-left {
+    width: 100%;
+  }
+
+  .coun-popup_container {
+    padding: 2rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .coun-popup_wrapper {
+    width: 25rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .coun-popup_wrapper {
+    width: 18rem;
+    height: 80%;
+  }
+
+  .coun-popup-upper > h1 {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+  }
+
+  .coun-popup-upper > h2 {
+    font-size: 1rem;
+    text-align: center;
+  }
+
+  .coun-popup_container {
+    padding: 15px;
+  }
+
+  .coun-popup-left {
+    gap: 1rem;
+  }
+
+  .star-img {
+    width: 4rem;
+  }
+
+  .coun-popup-lower > button {
+    padding: 10px;
+    font-size: 0.8rem;
+  }
 }

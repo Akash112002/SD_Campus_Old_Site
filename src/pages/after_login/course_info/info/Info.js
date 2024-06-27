@@ -104,7 +104,10 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 <button
                   style={{ display: "flex", alignItems: "center", gap: "5px" }}
                 >
-                  <MdOutlineFileDownload size={18} />
+                  <MdOutlineFileDownload
+                    size={18}
+                    style={{ color: "var(--secondaryColor)" }}
+                  />
                   <a
                     href={data?.planner?.fileLoc}
                     download={data?.planner?.fileLoc}

@@ -16,7 +16,7 @@
   gap: 1.5rem;
 }
 
-.center_upper>h1 {
+.center_upper > h1 {
   font-weight: 600;
   text-align: center;
 }
@@ -29,7 +29,7 @@
   gap: 2rem;
 }
 
-.center_keys>p {
+.center_keys > p {
   display: flex;
   align-items: flex-start;
   gap: 0.6rem;
@@ -37,11 +37,11 @@
   color: var(--textGray);
 }
 
-.center_img_container>img {
+.center_img_container > img {
   width: 100%;
 }
 
-.center_keys>a>button {
+.center_keys > a > button {
   padding: 0.6rem 1.5rem;
   display: flex;
   align-items: center;
@@ -61,7 +61,7 @@
   justify-content: center;
 }
 
-.center_lower>a>button {
+.center_lower > a > button {
   padding: 0.6rem 1.5rem;
   display: flex;
   align-items: center;
@@ -83,7 +83,7 @@
   position: relative;
 }
 
-.center_img_container>button {
+.center_img_container > button {
   padding: 10px 1.5rem;
   background: #fff;
   outline: none;
@@ -112,23 +112,29 @@
 
 @media (max-width: 500px) {
   .center_container {
-    flex-direction: column-reverse;
+    flex-direction: column;
+    padding: 10px;
+  }
+  .center_upper > h1 {
+    font-weight: 600;
+    text-align: center;
+    font-size: 1.4rem;
   }
 
   .know_more_btn {
     width: 170px;
   }
 
-  .center_mid>p {
-    font-size: 1.2rem;
+  .center_mid > p {
+    font-size: 1rem;
   }
 
-  .center_keys>a>button {
+  .center_keys > a > button {
     width: 100%;
     display: flex;
   }
 
-  .center_img_container>button {
+  .center_img_container > button {
     padding: 8px 1rem;
     background: #fff;
     outline: none;

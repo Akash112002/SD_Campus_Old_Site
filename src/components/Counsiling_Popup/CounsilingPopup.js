@@ -10,8 +10,6 @@ import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 
 const CounsilingPopup = ({ course, from, setOpen, title }) => {
-
-
   const { postCTA, getAllCategory, category } = useContext(CoursesData);
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -127,14 +125,20 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
               <h2>“Aapka Selection Humari Zimmedari”</h2>
             </div>
             <div className="coun-popup-lower">
-              <input type="text"
+              <input
+                type="text"
                 placeholder="Enter Full Name Here*"
                 value={userDetails.fullName}
                 name="fullName"
-                onChange={handleChange} />
-              <input type="number" placeholder="Enter Your Mobile No.*" value={userDetails.phoneNumber}
+                onChange={handleChange}
+              />
+              <input
+                type="number"
+                placeholder="Enter Your Mobile No.*"
+                value={userDetails.phoneNumber}
                 name="phoneNumber"
-                onChange={handleChange} />
+                onChange={handleChange}
+              />
               {/* <select>
                 <option>Select Course</option>
                 <option>POLICE</option>
@@ -158,7 +162,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
                 </select>
               )}
               <input
-
                 className="input_description"
                 placeholder="Tell Us what you Need..."
                 name="msg"
@@ -166,28 +169,29 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
                 onChange={handleChange}
               />
 
-              <button onClick={sendCTA}
-              >
+              <button onClick={sendCTA}>
                 Try Free Classes <FaArrowRightLong />
               </button>
 
               <p className="tnc">
                 By continuing , you agree to our
                 <span className="primary_color">
+                  {" "}
+                  &nbsp;
                   <u>Terms of service</u>
-                </span>
+                </span>{" "}
                 and
                 <span className="primary_color">
-                  <u>Privacy policy</u>
+                  &nbsp; <u>Privacy policy</u>
                 </span>
               </p>
             </div>
           </div>
           <div className="coun-popup-right">
             <img src={counsiling} alt="img" />
-            <IoMdClose className="coun-close-icon" />
+            {/* <IoMdClose className="coun-close-icon" /> */}
           </div>
-          {/* <img src={starImg} alt="starImg" className="star-img" /> */}
+          <img src={starImg} alt="starImg" className="star-img" />
         </div>
       </div>
     </>

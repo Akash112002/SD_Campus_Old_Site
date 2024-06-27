@@ -357,7 +357,7 @@
 .share_modal_details {
   position: fixed;
   height: 250px;
-  width: 220px;
+  width: 180px;
   border: 1px solid lightgray;
   border-radius: 10px;
   display: flex;
@@ -365,7 +365,7 @@
   justify-content: center;
   gap: 10px;
   right: 5%;
-  top: 20%;
+  top: 15%;
   z-index: 1000;
   background-color: white;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
