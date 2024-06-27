@@ -70,7 +70,7 @@ const CourseDetails = ({ from_after }) => {
     ebooks,
     getEbooks,
     storeProducts,
-    getAllStoreProduct
+    getAllStoreProduct,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -115,7 +115,6 @@ const CourseDetails = ({ from_after }) => {
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
 
-
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
   const [lectTitle, setlectTitle] = React.useState("");
@@ -134,13 +133,12 @@ const CourseDetails = ({ from_after }) => {
     boxShadow: 24,
   };
 
-
-
   //api call for products(Books)
   useEffect(() => {
-    if (categorySlug) { getAllStoreProduct('category65', "categoryFilter", 1, 9); }
-
-  }, [categorySlug])
+    if (categorySlug) {
+      getAllStoreProduct("category65", "categoryFilter", 1, 9);
+    }
+  }, [categorySlug]);
 
   return (
     <>
@@ -211,7 +209,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -255,8 +253,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -377,8 +376,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -387,7 +386,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -447,30 +446,24 @@ const CourseDetails = ({ from_after }) => {
         </Wrapper>
       </div>
 
-      {/* {localStorage.getItem("isLoggedIn") ? (
-        <div className="course_details_educators">
+      {storeProducts?.data1?.products?.length > 0 && (
+        <div className="related-exambook">
           <Wrapper>
-            <TopEducators from="Course Details" list={course?.data?.teachers} />
+            <div className="related-exambook-upper">
+              <h1>
+                Realated{" "}
+                <span style={{ color: "var(--secondaryColor)" }}>
+                  Exam Books
+                </span>
+              </h1>
+              <p>View All</p>
+            </div>
+            <div className="related-exambook-lower">
+              <BookBox books={storeProducts} />
+            </div>
           </Wrapper>
         </div>
-      ) : (
-        ""
-      )} */}
-
-      {storeProducts?.data1?.products?.length > 0 && <div className="related-exambook">
-        <Wrapper>
-          <div className="related-exambook-upper">
-            <h1>
-              Realated{" "}
-              <span style={{ color: "var(--secondaryColor)" }}>Exam Books</span>
-            </h1>
-            <p>View All</p>
-          </div>
-          <div className="related-exambook-lower">
-            <BookBox books={storeProducts} />
-          </div>
-        </Wrapper>
-      </div>}
+      )}
 
       {course?.data?.teachers?.length > 0 ? (
         <div className="course_details_educators">
@@ -485,20 +478,22 @@ const CourseDetails = ({ from_after }) => {
         ""
       )}
 
-      {ebooks?.ebooks?.length > 0 && <div className="recomm-ebooks">
-        <Wrapper>
-          <div className="recomm-ebooks-upper">
-            <h1>
-              Recommended{" "}
-              <span style={{ color: "var(--secondaryColor)" }}>E-Books</span>
-            </h1>
-            <p>View All</p>
-          </div>
-          <div className="recomm-ebooks-lower">
-            <E_Book_Box ebooks={ebooks} />
-          </div>
-        </Wrapper>
-      </div>}
+      {ebooks?.ebooks?.length > 0 && (
+        <div className="recomm-ebooks">
+          <Wrapper>
+            <div className="recomm-ebooks-upper">
+              <h1>
+                Recommended{" "}
+                <span style={{ color: "var(--secondaryColor)" }}>E-Books</span>
+              </h1>
+              <p>View All</p>
+            </div>
+            <div className="recomm-ebooks-lower">
+              <E_Book_Box ebooks={ebooks} />
+            </div>
+          </Wrapper>
+        </div>
+      )}
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">

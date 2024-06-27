@@ -16,7 +16,7 @@
 
 .keys {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-start !important;
   gap: 3rem;
 }
 
@@ -157,7 +157,6 @@
   .keys {
     flex-wrap: wrap;
     gap: 1rem;
-    justify-content: center;
     align-items: center;
   }
 
