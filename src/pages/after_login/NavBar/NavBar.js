@@ -245,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-                // ref={popupRef}
+              // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -334,10 +334,10 @@ const NavBar = ({ from }) => {
                   onClick={handleClick}
                   sx={{ fontSize: 30, cursor: "pointer" }}
                 />{" "}
-                {/* <p style={{ fontWeight: "600" }} className="name-in-navbar">
+                <p style={{ fontWeight: "600" }} className="name-in-navbar">
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}
-                </p> */}
+                </p>
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >

@@ -148,7 +148,8 @@ const EbookCheckout = () => {
         const data = {
             couponCode: couponCode,
             // link: item?.link,
-            linkWith: course?.data?.id,
+            // linkWith: course?.data?.id,
+            linkWith: specificEbook?.id,
             link: "batch",
         };
         if (couponCode !== "") {
@@ -161,6 +162,7 @@ const EbookCheckout = () => {
     const handleCouponInput = (e) => {
         setCouponCode(e.target.value);
     };
+    // console.log('Specific Ebook', specificEbook)
 
     return (
         <>

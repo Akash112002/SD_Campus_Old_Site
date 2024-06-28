@@ -47,7 +47,7 @@ const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue, postRe
 
   return (
     <>
-      <Toaster />
+      {/* <Toaster /> */}
       <div className="modal_wrapper">
         <Modal
           open={modalOpen}

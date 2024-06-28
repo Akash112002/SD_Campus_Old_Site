@@ -18,7 +18,7 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   let utm_medium = searchParams.get("utm_medium");
 
   // const { token } = useParams();
-  // console.log('TOKEN', token)
+  console.log('TOKEN', utm_campaign, utm_source, utm_medium)
   useEffect(() => {
     if (utm_campaign) {
       Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
@@ -41,15 +41,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
     getAllCategory();
   }, []);
 
-  useEffect(() => {
-    setUserDetails((prev) => ({
-      ...prev,
-      utm_campaign: course?.batchName || title,
-      utm_source: course?.batchName || utm_source,
-      utm_medium: utm_medium,
-    }));
-  }, []);
-
   const [userDetails, setUserDetails] = useState({
     fullName: "",
     phoneNumber: "",
@@ -61,6 +52,17 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
     utm_medium: "",
   });
 
+
+  useEffect(() => {
+    setUserDetails((prev) => ({
+      ...prev,
+      utm_campaign: course?.batchName || title || utm_campaign,
+      utm_source: course?.batchName || utm_source,
+      utm_medium: utm_medium,
+    }));
+  }, [utm_campaign, utm_source, utm_medium]);
+
+  console.log('User', userDetails)
   const handleChange = (e) => {
     const { name, value } = e.target;
     setUserDetails((prev) => ({ ...prev, [name]: value }));
@@ -91,6 +93,7 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
         setOpen(false);
       }
 
+      console.log(userDetails)
       postCTA(userDetails);
       setUserDetails({
         fullName: "",

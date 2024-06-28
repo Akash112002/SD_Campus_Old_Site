@@ -5,7 +5,7 @@ import { MdTune } from "react-icons/md";
 import { IoMdArrowDropdown } from "react-icons/io";
 import { CircularProgress } from "@mui/material";
 
-const All_eBooks = ({ ebooks }) => {
+const All_eBooks = ({ ebooks, setFilter }) => {
   const filter_options = ["PGT", "TGT", "DSSSB", "CTET", "UPTET"];
 
   return (

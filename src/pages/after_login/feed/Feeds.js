@@ -11,24 +11,33 @@ import { NavLink, useNavigate } from "react-router-dom";
 import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../context/courses/Courses";
-import { Avatar, CircularProgress } from "@mui/material";
+import { Avatar, CircularProgress, Stack } from "@mui/material";
 import toast, { Toaster } from "react-hot-toast";
+import Pagination from '@mui/material/Pagination';
 
 const Feeds = () => {
   //loader
   const [loader, setLoader] = useState(true);
 
+  //pagination
+  const [page, setPage] = React.useState(1);
+  const handleChange = (event, value) => {
+    setPage(value);
+  };
+
   //Context data
-  const { getAllFeed, allFeed, isSidebarExpanded, likeOrRemoveLike, loading } =
+  const { getAllFeed, allFeed, isSidebarExpanded, likeOrRemoveLike, } =
     useContext(CoursesData);
   useEffect(() => {
     //Feed Api
-    getAllFeed();
+    setLoader(true)
+    getAllFeed({ page: page, pageSize: 6 });
 
-    setTimeout(() => {
-      setLoader(false);
-    }, 1000);
-  }, []);
+
+  }, [page]);
+  console.log(allFeed)
+
+  useEffect(() => { if (allFeed) setLoader(false) }, [allFeed])
   const navigate = useNavigate();
 
   return (
@@ -45,13 +54,13 @@ const Feeds = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px", background: '#f5e6fe', paddingBottom: '20px' }}
         >
           {!loader ? (
             <div className="feed_wrapper">
               <div className="feed_container" data-aos="fade-left">
-                {allFeed?.length > 0 &&
-                  allFeed?.map((item, index) => (
+                {allFeed?.data1?.posts?.length > 0 &&
+                  allFeed?.data1?.posts?.map((item, index) => (
                     // <NavLink >
                     <div key={index} className="feed_post">
                       <div
@@ -69,7 +78,8 @@ const Feeds = () => {
                       <div className="feed_post_mid">
                         <div
                           className="feed_poster_img"
-                          onClick={() => {
+                          onClick={(e) => {
+                            e.stopPropagation()
                             navigate(`/learning/feed-details/${item?.id}`);
                           }}
                         >
@@ -105,7 +115,8 @@ const Feeds = () => {
                           </div>
                           <div
                             className="post_comments"
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.stopPropagation()
                               navigate(`/learning/feed-details/${item?.id}`);
                             }}
                           >
@@ -178,6 +189,7 @@ const Feeds = () => {
               <CircularProgress />
             </div>
           )}
+          <Pagination sx={{ width: '50%', margin: 'auto' }} count={Math.ceil(allFeed?.data1?.totalCounts / 6)} page={page} onChange={handleChange} />
         </div>
       </div>
     </>

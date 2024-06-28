@@ -178,15 +178,38 @@ export const CoursesDataContext = ({ children }) => {
 
     const token = localStorage.getItem("token");
     const authToken = token;
+    let param = {}
+    if (data?.page) {
+      param.page = data?.page
+    }
+    if (data?.size) {
+      param.pageSize = data?.size
+    }
+    if (data?.priceMin) {
+      param.priceMin = data?.priceMin
+    }
+    if (data?.priceMax) {
+      param.priceMax = data?.priceMax
+    }
+    if (data?.text) {
+      param.text = data?.text
+    }
+    if (data?.language) {
+      param.language = data?.language
+    }
     const config = {
       headers: {
         "content-type": "application/json",
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
+      params: {
+        ...param
+      }
     };
+
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getAllEbooks?page=${data?.page}&pageSize=${data?.size}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/getAllEbooks`,
         config
       )
       .then((res) => {
@@ -860,7 +883,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   //Feed API
-  const getAllFeed = async () => {
+  const getAllFeed = async (details) => {
     // setLoading(true);
 
     const token = localStorage.getItem("token");
@@ -873,12 +896,12 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getAllPosts`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getAllPosts?page=${details?.page}&pageSize=${details?.pageSize}`,
         config
       )
       .then((res) => {
         if (res.data.status) {
-          setAllFeed(res?.data?.data);
+          setAllFeed(res?.data);
           // setLoading(false);
         } else {
           navigate("/404");
@@ -912,7 +935,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const getCommentsByPostId = async (postId) => {
+  const getCommentsByPostId = async (details) => {
     setCommentsLoading(true);
 
     const token = localStorage.getItem("token");
@@ -925,7 +948,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getCommentsByPostId/${postId}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/community/getCommentsByPostId/${details?.postId}?page=${details?.page}&pageSize=${details?.pageSize}`,
         config
       )
       .then((res) => {
@@ -1095,7 +1118,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Added...");
-          getCommentsByPostId(details?.postId);
+          getCommentsByPostId({ postId: details?.postId });
         }
         // setBanner(res?.data);
       })
@@ -1156,7 +1179,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Added...");
-          getCommentsByPostId(details?.postId);
+          getCommentsByPostId({ postId: details?.postId });
         }
         // setBanner(res?.data);
       })
@@ -1219,7 +1242,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Deleted...");
-          getCommentsByPostId(details?.postId);
+          getCommentsByPostId({ postId: details?.postId });
         }
         // setBanner(res?.data);
       })
@@ -1281,7 +1304,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Deleted...");
-          getCommentsByPostId(details?.postId);
+          getCommentsByPostId({ postId: details?.postId });
         }
         // setBanner(res?.data);
       })
@@ -1773,6 +1796,15 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     console.log('in APi', details)
+    if (details.utm_campaign == "" || details.utm_campaign == null) {
+      details.utm_campaign = "direct_search";
+    }
+    if (details.utm_medium == "" || details.utm_medium == null) {
+      details.utm_medium = "direct_search";
+    }
+    if (details.utm_source == "" || details.utm_source == null) {
+      details.utm_source = "sdcampuswebsite";
+    }
     const data = { ...details };
     axios
       .post(

@@ -25,24 +25,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 
 // Modal imports
 
-import Backdrop from "@mui/material/Backdrop";
-import Box from "@mui/material/Box";
-import Modal from "@mui/material/Modal";
-import Fade from "@mui/material/Fade";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 
-//share imports
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import CancelIcon from "@mui/icons-material/Cancel";
-import { FaFacebookSquare } from "react-icons/fa";
-import { RiTwitterXFill } from "react-icons/ri";
-import { FaWhatsappSquare } from "react-icons/fa";
-import {
-  FacebookShareButton,
-  TwitterShareButton,
-  WhatsappShareButton,
-} from "react-share";
 import toast, { Toaster } from "react-hot-toast";
 
 const style = {
@@ -435,32 +418,23 @@ const Ebook_Details = () => {
                       </div>
 
                       <div className="review_lower">
-                        <div className="review_container">
-                          <span className="review_user">
-                            <img src="" /> akash
-                          </span>
-                          <div className="rev">
-                            <span className="review_rating_down">
-                              <AiFillStar />5
+                        {ebookReviews?.reviews?.map((item, index) => {
+                          return <div className="review_container">
+                            <span className="review_user">
+                              <img src={item?.user?.profilePhoto} /> {item?.user?.name}
                             </span>
-                            <span className="review">title</span>
-                          </div>
+                            <div className="rev">
+                              <span className="review_rating_down">
+                                <AiFillStar />{item?.rating}
+                              </span>
+                              {/* <span className="review">{item?.review}</span> */}
+                            </div>
 
-                          <p className="review_comment">comment</p>
-                        </div>
-                        <div className="review_container">
-                          <span className="review_user">
-                            <img src="" /> akash
-                          </span>
-                          <div className="rev">
-                            <span className="review_rating_down">
-                              <AiFillStar />5
-                            </span>
-                            <span className="review">title</span>
+                            <p className="review_comment">{item?.title}</p>
                           </div>
+                        })}
 
-                          <p className="review_comment">comment</p>
-                        </div>
+
                         <p style={{ border: "1px solid #dfdfdf" }}></p>
                         <NavLink to="/all-reviews">
                           <p className="show-all-review">Show All Review</p>

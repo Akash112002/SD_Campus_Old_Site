@@ -51,7 +51,7 @@ const Ebook_Content = () => {
   }, [myEbookById])
 
 
-
+  console.log(myEbookById)
 
 
   const { isSidebarExpanded } = useContext(CoursesData);
@@ -101,7 +101,7 @@ const Ebook_Content = () => {
                   </div>
                 </div>
               </div>
-              {myEbookById?.chapterWithTopics?.map((item, index) => (
+              {myEbookById?.chapterWithTopics?.length > 0 ? myEbookById?.chapterWithTopics?.map((item, index) => (
                 <div className="ebook-sub" key={index} >
                   <div className="ebook-sub-upper">
                     <div>
@@ -155,7 +155,13 @@ const Ebook_Content = () => {
                     ))}
                   </div>
                 </div>
-              ))}
+              )) : <div className="ebook-sub-upper">
+                <div>
+                  <h3 style={{ textAlign: 'center' }}>NO Chapters</h3>
+                  <p> </p>
+                </div>
+
+              </div>}
 
               {/* <div className="ebook-sub-upper">
                 <div>
