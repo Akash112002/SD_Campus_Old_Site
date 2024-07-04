@@ -8,10 +8,10 @@ import ShoppingBagOutlinedIcon from "@mui/icons-material/ShoppingBagOutlined";
 import { AiOutlineSearch } from "react-icons/ai";
 import { NavLink, useNavigate } from "react-router-dom";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
-import { toast } from "react-toastify";
+
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import "react-toastify/dist/ReactToastify.css";
+
 import Search_Popup from "../../../../components/Search_Popup/Search_Popup.js";
 import { Badge } from "@mui/material";
 import { FaCaretDown } from "react-icons/fa";
@@ -19,6 +19,7 @@ import { MdLogout } from "react-icons/md";
 import { FaRegUserCircle } from "react-icons/fa";
 import { FaRegUser } from "react-icons/fa";
 import AppRegistrationIcon from "@mui/icons-material/AppRegistration";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
   const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -158,20 +159,20 @@ const Navbar = () => {
                     setIsOpen(!isOpen);
                     setIsClicked(!isClicked);
                   }}
-                  // style={{
-                  //   border: isClicked
-                  //     ? "2px solid var(--primaryColor)"
-                  //     : "2px solid gray ",
-                  // }}
+                // style={{
+                //   border: isClicked
+                //     ? "2px solid var(--primaryColor)"
+                //     : "2px solid gray ",
+                // }}
                 >
                   <input
                     type="search"
                     placeholder="Search for Product"
                     name="search"
                     autoComplete="off"
-                    // onKeyDown={handleKeyPress}
-                    // onChange={(e) => handleSearchChange(e)}
-                    // onChange={(e) => setSearchText(e.target.value)}
+                  // onKeyDown={handleKeyPress}
+                  // onChange={(e) => handleSearchChange(e)}
+                  // onChange={(e) => setSearchText(e.target.value)}
                   />
                   <div className="search_icon_container">
                     {" "}
@@ -281,7 +282,7 @@ const Navbar = () => {
                     <div onClick={handleExamClick}>
                       <div
                         className="login_signup"
-                        // className="hover_menu"
+                      // className="hover_menu"
                       >
                         <p
                           style={{
@@ -485,7 +486,7 @@ const Navbar = () => {
                   type="search"
                   placeholder="Search for Product"
                   onKeyDown={handleKeyPress}
-                  //   onChange={(e) => handleSearchChange(e)}
+                //   onChange={(e) => handleSearchChange(e)}
                 />
               </div>
             </div>

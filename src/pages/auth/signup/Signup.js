@@ -18,8 +18,7 @@ import VisibilityOff from "@mui/icons-material/VisibilityOff";
 // import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate } from "react-router-dom";
 // import { StoreData } from "../../../context/Store";
-import { ToastContainer, toast } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
 import { GoogleLogin } from '@react-oauth/google';
 import axios from "axios";
 import { jwtDecode } from "jwt-decode";
