@@ -37,6 +37,57 @@
   margin-top: 1.5rem;
 }
 
+.booklist_filter_box {
+  margin-top: 1rem;
+  box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  width: 280px;
+  padding-bottom: 1rem;
+  background: #fff;
+}
+
+.booklist_filter_box > h3 {
+  padding: 15px;
+  background: var(--secondaryColor);
+  color: #fff;
+  border-radius: 6px 6px 0px 0px;
+}
+
+.booklist_filter_box > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+
+  align-items: center;
+}
+
+.filter_btns {
+  margin-top: 10px;
+}
+
+.filter-reset-btn,
+.filter-spply-btn {
+  cursor: pointer;
+}
+
+.filter-reset-btn {
+  border: none;
+  outline: none;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+.filter-spply-btn {
+  background: var(--secondaryColor);
+  color: #fff;
+  border: none;
+  outline: none;
+  padding: 10px 2.5rem;
+  border-radius: 5px;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 500px) {
   .all_ebook_lower {
     display: flex;
