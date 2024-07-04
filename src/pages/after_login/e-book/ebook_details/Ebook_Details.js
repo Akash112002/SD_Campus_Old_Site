@@ -22,11 +22,12 @@ import { NavLink, useNavigate, useParams } from "react-router-dom";
 import support from "../../../../assets/support.png";
 import { IoMdArrowDropup } from "react-icons/io";
 import { CoursesData } from "../../../../context/courses/Courses";
+import Pdf_Popup from "../../../../components/Pdf_Popup/Pdf_Popup";
 
 // Modal imports
 
-
 import toast, { Toaster } from "react-hot-toast";
+import NewAccordian from "../../../../components/Accordian/NewAccordian";
 
 const style = {
   position: "absolute",
@@ -42,7 +43,7 @@ const style = {
   p: 4,
 };
 
-const Ebook_Details = () => {
+const Ebook_Details = ({ from, ebooks }) => {
   //fetching slug
   const { slug } = useParams();
 
@@ -54,6 +55,14 @@ const Ebook_Details = () => {
     getEbookReview,
     ebookReviews,
   } = useContext(CoursesData);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (ebooks) {
+      setLoading(false);
+    }
+  }, [ebooks]);
 
   //calling api
   useEffect(() => {
@@ -175,6 +184,17 @@ const Ebook_Details = () => {
           </Modal> */}
           {/* Modal End */}{" "}
           <div className="ebook_details_container">
+            <Pdf_Popup
+              url={
+                from !== "myebook"
+                  ? ebooks
+                    ? ebooks?.ebooks[0]?.preview
+                    : ""
+                  : ""
+              }
+              open={open}
+              setOpen={setOpen}
+            />
             <div className="ebook_detail_left" data-aos="fade-left">
               <div className="ebook_img_container">
                 <img src={specificEbook?.featuredImage} alt="mainimg" />
@@ -189,7 +209,9 @@ const Ebook_Details = () => {
               </div>
 
               <div className="ebook-left-btns">
-                <button className="preview-btn">Preview</button>
+                <button className="preview-btn" onClick={() => setOpen(true)}>
+                  Preview
+                </button>
                 <button
                   className="ebook-buy-btn"
                   onClick={() => navigate(`/ebook/checkout/${slug}`)}
@@ -419,21 +441,24 @@ const Ebook_Details = () => {
 
                       <div className="review_lower">
                         {ebookReviews?.reviews?.map((item, index) => {
-                          return <div className="review_container">
-                            <span className="review_user">
-                              <img src={item?.user?.profilePhoto} /> {item?.user?.name}
-                            </span>
-                            <div className="rev">
-                              <span className="review_rating_down">
-                                <AiFillStar />{item?.rating}
+                          return (
+                            <div className="review_container">
+                              <span className="review_user">
+                                <img src={item?.user?.profilePhoto} />{" "}
+                                {item?.user?.name}
                               </span>
-                              {/* <span className="review">{item?.review}</span> */}
+                              <div className="rev">
+                                <span className="review_rating_down">
+                                  <AiFillStar />
+                                  {item?.rating}
+                                </span>
+                                {/* <span className="review">{item?.review}</span> */}
+                              </div>
+
+                              <p className="review_comment">{item?.title}</p>
                             </div>
-
-                            <p className="review_comment">{item?.title}</p>
-                          </div>
+                          );
                         })}
-
 
                         <p style={{ border: "1px solid #dfdfdf" }}></p>
                         <NavLink to="/all-reviews">
@@ -445,7 +470,7 @@ const Ebook_Details = () => {
                 </div>
 
                 <div>
-                  <Faq />
+                  <NewAccordian />
                 </div>
 
                 <div>
