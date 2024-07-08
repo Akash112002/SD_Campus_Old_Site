@@ -58,6 +58,9 @@ const Ebook_Details = ({ from, ebooks }) => {
 
   const [loading, setLoading] = useState(true);
 
+  //preview link
+  const [previewLink, setPreviewLink] = useState(false);
+
   useEffect(() => {
     if (ebooks) {
       setLoading(false);
@@ -71,7 +74,7 @@ const Ebook_Details = ({ from, ebooks }) => {
       getEbookReview({ slug: slug, page: 1, pageSize: 25 });
     }
   }, [slug]);
-  console.log(ebookReviews);
+
 
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
@@ -83,6 +86,14 @@ const Ebook_Details = ({ from, ebooks }) => {
   function toggleDropdown() {
     setIsOpen(!isOpen);
   }
+
+  //setting preview link
+  useEffect(() => {
+    if (specificEbook) {
+      setLoading(false)
+      setPreviewLink(specificEbook?.samplePdfs[0]?.fileLoc)
+    }
+  }, [specificEbook])
 
   //modal
   const [open, setOpen] = React.useState(false);
@@ -97,6 +108,10 @@ const Ebook_Details = ({ from, ebooks }) => {
   const navigate = useNavigate();
 
   const [modalOpen, setModalOpen] = useState(false);
+
+
+
+
   return (
     <>
       <Toaster />
@@ -187,10 +202,7 @@ const Ebook_Details = ({ from, ebooks }) => {
             <Pdf_Popup
               url={
                 from !== "myebook"
-                  ? ebooks
-                    ? ebooks?.ebooks[0]?.preview
-                    : ""
-                  : ""
+                  ? previewLink : ""
               }
               open={open}
               setOpen={setOpen}
@@ -319,7 +331,11 @@ const Ebook_Details = ({ from, ebooks }) => {
                                   </p>
                                 </div>
 
-                                <MdOutlineRemoveRedEye className="pdf-icon" />
+                                <MdOutlineRemoveRedEye className="pdf-icon" onClick={(e) => {
+                                  e.stopPropagation()
+                                  setPreviewLink(item?.fileLoc)
+                                  setOpen(true)
+                                }} />
                               </div>
                               <p style={{ border: "1px solid #dfdfdf" }}></p>
                             </>

@@ -35,6 +35,10 @@ import USP from "./campus_USP/USP";
 import CounsellingCTA from "./cta/CounsellingCTA";
 import OnlinePrepare from "./online_prepration/OnlinePrepare";
 import CounsilingPopup from "../../components/Counsiling_Popup/CounsilingPopup";
+import EmailNotifiPopup from '../../components/EmailPopup/EmailNotifiPopup'
+import AddEmailPopup from '../../components/EmailPopup/AddEmailPopup'
+import NamePopup from '../../components/NamePopup/NamePopup'
+import PushNoti from '../../components/NotificationPopup/PushNoti'
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -51,7 +55,10 @@ const HomePage = () => {
     setSelectedCategory,
     getSiteMap,
     getCTABanners,
+    showPopups,
+    setShowPopups, setDrawerOpen
   } = useContext(CoursesData);
+
 
   const details = JSON.parse(localStorage.getItem("details"));
   const isNameAdded = details?.name;
@@ -60,11 +67,11 @@ const HomePage = () => {
   const [updateName, setUpdateName] = useState(false);
   const [updateStream, setUpdateStream] = useState(false);
   useEffect(() => {
-    setTimeout(() => {
-      if (isNameAdded == "" || isNameAdded == "Name") {
-        setUpdateName(true);
-      }
-    }, 3000);
+    // setTimeout(() => {
+    //   if (isNameAdded == "" || isNameAdded == "Name") {
+    //     setUpdateName(true);
+    //   }
+    // }, 3000);
     setTimeout(() => {
       if (isStreamAdded?.length == 0) {
         setUpdateStream(true);
@@ -149,6 +156,15 @@ const HomePage = () => {
           setUpdateStream={setUpdateStream}
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
+
+        {/* Popups */}
+
+        <div className="email-notifi-home-page">
+          {showPopups?.email && <EmailNotifiPopup setShowPopups={setShowPopups} />}
+          {showPopups?.addEmail && <AddEmailPopup setShowPopups={setShowPopups} />}
+          {showPopups?.pushNotification && <PushNoti setShowPopups={setShowPopups} />}
+          {showPopups?.name && <NamePopup setShowPopups={setShowPopups} />}
+        </div>
 
         <section className="hero_section">
           <Banner banner={banner?.data} />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./E_Book_Box.css";
 import ebookImg from "../../assets/ebook.png";
 import eyeBtn from "../../assets/eyebtn.png";
@@ -9,15 +9,20 @@ import { IoMdCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
 import Pdf_Popup from "../Pdf_Popup/Pdf_Popup";
+import { CoursesData } from "../../context/courses/Courses";
 
 const E_Book_Box = ({ from, ebooks }) => {
   const navigate = useNavigate();
+
+  //Login drawer
+  const { setDrawerOpen } = useContext(CoursesData)
 
   //loader
   const [loading, setLoading] = useState(true);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    setLoading(true)
     if (ebooks) {
       setLoading(false);
     }
@@ -41,14 +46,15 @@ const E_Book_Box = ({ from, ebooks }) => {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: "100%",
+                width: "250%",
+
               }}
             >
               <CircularProgress />
             </div>
           ) : (
-              from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
-            ) ? (
+            from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
+          ) ? (
             (from == "myebook" ? ebooks : ebooks?.ebooks)?.map(
               (item, index) => (
                 // ebooks?.map((item, index) => (
@@ -76,8 +82,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                           {item?.language == "hi"
                             ? "Hindi"
                             : item?.language == "en"
-                            ? "English"
-                            : "Hindi/English"}
+                              ? "English"
+                              : "Hindi/English"}
                         </p>
                         <p className="ebook-chap">
                           <RiBook2Line />
@@ -155,9 +161,11 @@ const E_Book_Box = ({ from, ebooks }) => {
                             if (localStorage?.getItem("isLoggedIn")) {
                               navigate(`/ebook/checkout/${item?.slug}`);
                             } else {
-                              navigate(
-                                `/login?ref=${window.location.origin}/ebook/checkout/${item?.slug}`
-                              );
+
+                              setDrawerOpen(true)
+                              // navigate(
+                              //   `/login?ref=${window.location.origin}/ebook/checkout/${item?.slug}`
+                              // );
                             }
                           }}
                         >

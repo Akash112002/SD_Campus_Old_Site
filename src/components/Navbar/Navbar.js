@@ -15,6 +15,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
+import LoginDrawer from '../../pages/auth/loginDrawer/LoginDrawer'
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -273,6 +274,8 @@ const Navbar = ({ from, campaign }) => {
             </div>
           </NavLink>
 
+
+          <LoginDrawer />
           {!isLoggedIn && (
             <div
               className="login_signup"

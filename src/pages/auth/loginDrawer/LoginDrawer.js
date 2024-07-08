@@ -1,21 +1,12 @@
 import React, { useContext, useEffect, useState } from "react";
-import login_bg from "../../../assets/login/login_pic.png";
-import logo from "../../../assets/logo2.png";
 import "./LoginDrawer.css";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-import FormControl from "@mui/material/FormControl";
 import toast, { Toaster } from "react-hot-toast";
-import "react-toastify/dist/ReactToastify.css";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { StoreData } from "../../../context/Store";
-import CircularProgress from "@mui/material/CircularProgress";
 import Loader from "../../../components/Loader/Loader";
 import TagManager from "react-gtm-module";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import slideImg from "../../../assets/slide.png";
-
+// 
 import {
   Button,
   Drawer,
@@ -26,10 +17,11 @@ import {
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { AiOutlineEdit } from "react-icons/ai";
+import { CoursesData } from "../../../context/courses/Courses";
 
 const LoginDrawer = () => {
-  const { register, signup, loading, isDrawerOpen, setDrawerOpen } =
-    useContext(StoreData);
+  const { signup, isDrawerOpen, setDrawerOpen } =
+    useContext(CoursesData);
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
@@ -117,7 +109,7 @@ const LoginDrawer = () => {
     }
   }
 
-  const { verifyOtp, resendOtp } = useContext(StoreData);
+  const { verifyOtp, resendOtp } = useContext(CoursesData);
 
   const handleVerify = () => {
     if (otp.toString().length == 6) {
@@ -304,6 +296,7 @@ const LoginDrawer = () => {
               {view === "login" && (
                 <>
                   <img src={slideImg} alt="img" />
+                  {/* <img src='' alt="img" /> */}
 
                   <div className="login-wrapper-lower">
                     {" "}
@@ -371,6 +364,7 @@ const LoginDrawer = () => {
                 <>
                   <div className="otp-drawer-lower">
                     <img src={slideImg} alt="img" />
+                    {/* <img src='' alt="img" /> */}
                     <Typography variant="h5" gutterBottom>
                       Enter OTP
                     </Typography>
@@ -490,6 +484,7 @@ const LoginDrawer = () => {
                 <>
                   <div className="name-drawer-lower">
                     <img src={slideImg} alt="img" />{" "}
+                    {/* <img src='' alt="img" />{" "} */}
                     <Typography variant="h5" gutterBottom>
                       Enter Your Name
                     </Typography>

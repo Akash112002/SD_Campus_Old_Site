@@ -16,6 +16,9 @@ const BookBox = ({ books }) => {
   const [loading, setLoading] = useState(true)
 
 
+  //Login Drawer
+  const { setDrawerOpen } = useContext(CoursesData)
+
   //slug from url
   const { slug, categorySlug, batchSlug } = useParams()
 
@@ -47,9 +50,10 @@ const BookBox = ({ books }) => {
 
     }
     else {
-      if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
-      if (categorySlug && batchSlug)
-        navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+      // if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
+      // if (categorySlug && batchSlug)
+      //   navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+      setDrawerOpen(true)
     }
   };
   //handling Buy Now
@@ -66,9 +70,10 @@ const BookBox = ({ books }) => {
       }
     }
     else {
-      if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
-      if (categorySlug && batchSlug)
-        navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+      // if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
+      // if (categorySlug && batchSlug)
+      //   navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
+      setDrawerOpen(true)
 
     }
   };

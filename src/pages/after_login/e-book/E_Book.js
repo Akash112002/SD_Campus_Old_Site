@@ -9,7 +9,7 @@ const E_Book = () => {
   const [loader, setLoader] = useState(true);
 
   //context
-  const { isSidebarExpanded, ebooks, getEbooks, getMyEbooks, myEbook } = useContext(CoursesData);
+  const { isSidebarExpanded, ebooks, setEbooks, getEbooks, getMyEbooks, myEbook } = useContext(CoursesData);
 
 
   const [filter, setFilter] = useState({
@@ -18,8 +18,13 @@ const E_Book = () => {
     // priceMin: 100, priceMax: 111
   })
   useEffect(() => {
+    setEbooks(null)
     getEbooks({ page: 1, size: 25, ...filter })
+
+  }, [filter])
+  useEffect(() => {
     getMyEbooks()
+
   }, [])
 
 
@@ -40,7 +45,7 @@ const E_Book = () => {
           {" "}
           <div className="ebook_wrapper">
             <div className="ebook_container">
-              <E_book_tabs ebooks={ebooks} myEbook={myEbook} setFilter={setFilter} />
+              <E_book_tabs ebooks={ebooks} myEbook={myEbook} setFilter={setFilter} filter={filter} />
             </div>
           </div>
         </div>

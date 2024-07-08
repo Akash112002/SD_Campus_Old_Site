@@ -10,7 +10,7 @@ import { HiOutlineViewGrid } from "react-icons/hi";
 import { IoDocumentTextOutline } from "react-icons/io5";
 import { IoMdArrowDropdown, IoMdArrowDropup, IoMdArrowUp } from "react-icons/io";
 import { IoBulbOutline } from "react-icons/io5";
-import { unstable_useViewTransitionState, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { CircularProgress } from "@mui/material";
 
 const Ebook_Content = () => {
@@ -51,7 +51,6 @@ const Ebook_Content = () => {
   }, [myEbookById])
 
 
-  console.log(myEbookById)
 
 
   const { isSidebarExpanded } = useContext(CoursesData);
@@ -61,6 +60,9 @@ const Ebook_Content = () => {
   //navigation
   const navigate = useNavigate()
 
+  //dropdown
+  const [active, setActive] = useState(0)
+  console.log(active)
 
   return (
     <>
@@ -103,26 +105,30 @@ const Ebook_Content = () => {
               </div>
               {myEbookById?.chapterWithTopics?.length > 0 ? myEbookById?.chapterWithTopics?.map((item, index) => (
                 <div className="ebook-sub" key={index} >
-                  <div className="ebook-sub-upper">
+                  <div className="ebook-sub-upper" onClick={(e) => {
+                    e.preventDefault()
+                    console.log('up')
+                    console.log(active, index)
+                    console.log(active == index)
+                    if (index == active) {
+                      console.log('aaya idr')
+                      setActive(-1)
+                    } else setActive(index)
+
+                    // setShowDrpDown({ id: item?.chapterId, state: false })
+                  }}>
                     <div>
                       <h3>{item?.chapterTitle}</h3>
                       <p>{item?.topic?.length} Chapters </p>
                     </div>
 
-                    {(showDropDown?.state && showDropDown?.id == item?.chapterId) ? <IoMdArrowDropup onClick={(e) => {
-                      e.preventDefault()
-                      console.log('up')
-                      setShowDrpDown({ id: item?.chapterId, state: false })
-                    }} /> : <IoMdArrowDropdown onClick={(e) => {
-                      e.preventDefault()
-                      setShowDrpDown({ id: item?.chapterId, state: true })
-                    }} />}
+                    {(active == index) ? <IoMdArrowDropup /> : <IoMdArrowDropdown />}
                   </div>
 
                   <p style={{ border: "1px solid #dfdfdf" }}></p>
 
                   <div className="ebook-sub-lower">
-                    {(index == 0 ? true : showDropDown?.state && showDropDown?.id == item?.chapterId) && item?.topics?.map((i, index2) => (
+                    {(active == index) && item?.topics?.map((i, index2) => (
                       <div className="lower-box" key={index2} >
                         <div>
                           {" "}

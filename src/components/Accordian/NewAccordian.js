@@ -45,6 +45,7 @@ const NewAccordian = () => {
     }
   };
 
+  console.log("Active", active)
   return (
     <>
       <div className="container-fluid mt-5 mb-5">
@@ -58,6 +59,7 @@ const NewAccordian = () => {
                     <AccordionItem
                       key={index}
                       active={active}
+                      index={index}
                       handleToggle={handleToggle}
                       faq={faq}
                     />

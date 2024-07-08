@@ -1,13 +1,13 @@
 import React, { useContext, useState } from "react";
 import "./EmailPopup.css";
 import { IoMdClose } from "react-icons/io";
-import { StoreData } from "../../context/Store";
 import toast from "react-hot-toast";
 import { ElectricScooterTwoTone } from "@mui/icons-material";
+import { CoursesData } from "../../context/courses/Courses";
 
 const AddEmailPopup = ({ setShowPopups }) => {
   //context
-  const { updateUserProfile } = useContext(StoreData);
+  const { updateUserProfile } = useContext(CoursesData);
 
   //email state
   const [email, setEmail] = useState({ email: "" });

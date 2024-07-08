@@ -3,11 +3,13 @@
   height: 100vh;
   overflow: scroll;
 }
+
 .ebook_details_container {
   display: flex;
   align-items: flex-start;
   gap: 2rem;
 }
+
 .ebook_detail_left {
   width: 45%;
   position: sticky;
@@ -31,7 +33,7 @@
   border-radius: 10px;
 }
 
-.ebook_img_container > img {
+.ebook_img_container>img {
   width: 75%;
 }
 
@@ -44,6 +46,7 @@
   margin-top: 1rem;
   margin-bottom: 2rem;
 }
+
 .ebook-descrip,
 .free-demo-ebooks {
   background: #fff;
@@ -67,7 +70,7 @@
   padding-bottom: 2rem;
 }
 
-.ebook-descrip-lower > p {
+.ebook-descrip-lower>p {
   color: var(--textGray);
   line-height: 1.5rem;
 }
@@ -80,7 +83,8 @@
   margin-top: 1rem;
   gap: 2rem;
 }
-.ebook-facility > div {
+
+.ebook-facility>div {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -90,7 +94,7 @@
   font-size: 1.5rem;
 }
 
-.ebook-facility > div > p {
+.ebook-facility>div>p {
   color: var(--textGray);
 }
 
@@ -134,7 +138,7 @@
   color: #fff;
 }
 
-.sample-pdf > div {
+.sample-pdf>div {
   display: flex;
   align-items: center;
   padding: 1.2rem;
@@ -142,16 +146,17 @@
   width: 100%;
 }
 
-.sample-pdf > div > div {
+.sample-pdf>div>div {
   display: flex;
   align-items: center;
   gap: 1rem;
-  width: 100%;
+  width: 90%;
 }
 
 .pdf-icon {
   font-size: 1.4rem;
   color: var(--secondaryColor);
+  cursor: pointer;
 }
 
 /*---------- Rating css ---------*/
@@ -174,7 +179,7 @@
   cursor: pointer;
 }
 
-.review_title > h1 {
+.review_title>h1 {
   font-size: 1.7rem;
 }
 
@@ -209,7 +214,7 @@
   align-items: center;
 }
 
-.review_user > img {
+.review_user>img {
   width: 30px;
 }
 
@@ -317,7 +322,7 @@
   font-size: 1.4rem;
 }
 
-.rating_review-btn > button {
+.rating_review-btn>button {
   padding: 13px 2rem;
   margin-left: 10px;
   font-size: 0.9rem;
@@ -418,7 +423,7 @@
 }
 
 @media (max-width: 500px) {
-  .review_title > h1 {
+  .review_title>h1 {
     font-size: 1.5rem;
   }
 
@@ -452,7 +457,7 @@
 }
 
 @media (max-width: 350px) {
-  .review_title > h1 {
+  .review_title>h1 {
     font-size: 1.2rem;
   }
 

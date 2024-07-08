@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import E_Book_Box from "../../../../../components/E_Book_Box/E_Book_Box";
 import "./All_ebooks.css";
 import { MdTune } from "react-icons/md";
@@ -6,13 +6,33 @@ import { IoMdArrowDropdown } from "react-icons/io";
 import { CircularProgress } from "@mui/material";
 import { LuMinus, LuPlus } from "react-icons/lu";
 
-const All_eBooks = ({ ebooks, setFilter }) => {
-  const filter_options = ["PGT", "TGT", "DSSSB", "CTET", "UPTET"];
+const All_eBooks = ({ ebooks, setFilter, filter }) => {
+  const tagsArray = ["PGT", "TGT", "DSSSB", "CTET", "UPTET"];
 
   const [isOpen, setIsOpen] = useState(false);
 
+  const [show, setShow] = useState({ tags: false, price: false, language: false })
+
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
+  };
+
+  const modalRef = useRef();
+
+  useEffect(() => {
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isOpen]);
+
+  const handleClickOutside = (event) => {
+    if (modalRef.current && !modalRef.current.contains(event.target)) {
+      setIsOpen(false);
+    }
   };
 
   return (
@@ -21,7 +41,7 @@ const All_eBooks = ({ ebooks, setFilter }) => {
         <div className="all_ebook_container">
           <div className="all_ebook_upper" data-aos="fade-left">
             <>
-              <div className="filter-container">
+              <div className="filter-container" >
                 {" "}
                 <p className="ebook-filter" onClick={toggleDropdown}>
                   <MdTune />
@@ -30,240 +50,203 @@ const All_eBooks = ({ ebooks, setFilter }) => {
                 </p>{" "}
                 <div className="phone_filter">
                   {isOpen && (
-                    <div className="booklist_filter_box">
+                    <div className="booklist_filter_box" ref={modalRef}>
                       <h3>Filters</h3>
-                      <div
-                        // onClick={() => {
-                        //   if (categoryWithSub?.data?.subCategories?.length > 0)
-                        //     setShow((prev) => ({
-                        //       ...prev,
-                        //       subCategory: !show?.subCategory,
-                        //     }));
-                        // }}
-                        style={{ cursor: "pointer" }}
-                      >
-                        <p className="cat_title">
-                          {/* {categoryWithSub?.data?.category?.title} */}
-                          akash
-                        </p>
-                        <LuPlus />
-                        {/* {categoryWithSub?.data?.subCategories?.length > 0 &&
-                          (show?.subCategory ? <LuMinus /> : <LuPlus />)} */}
-                      </div>
-                      <p style={{ border: "1px solid #dfdfdf" }}></p>
-                      {/* {show?.subCategory &&
-                        (categoryWithSub?.data?.subCategories?.length > 0
-                          ? categoryWithSub?.data?.subCategories?.map(
-                              (item, index) => {
-                                return ( */}
-                      <>
-                        <div
-                        // key={index}
-                        // onClick={(e) => {
-                        //   e.preventDefault();
-                        //   navigate(`/c/${slug}/${item?.slug}`);
-                        // }}
-                        >
-                          <label>{/* {item?.title} */}akash 2</label>
-                          <input
-                            // id={`subcategory-${index}`}
-                            type="radio"
-                            name="subcategory"
-                            // checked={item?.slug === subCategorySlug}
-                          />
-                        </div>
-                      </>
-                      {/* );
-                              }
-                            )
-                          : "")} */}
+
+
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div
-                        // onClick={() => {
-                        //   setShow((prev) => ({
-                        //     ...prev,
-                        //     tags: !show?.tags,
-                        //   }));
-                        // }}
+                        onClick={() => {
+                          setShow((prev) => ({
+                            ...prev,
+                            tags: !show?.tags,
+                          }));
+                        }}
                         style={{ cursor: "pointer" }}
                       >
                         {" "}
                         <p className="cat_title">Tags</p>{" "}
-                        {/* {show?.tags ? <LuMinus /> : <LuPlus />} */}
-                        <LuPlus />
+                        {show?.tags ? <LuMinus /> : <LuPlus />}
+
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
-                      {/* {show?.tags && ( */}
-                      <>
-                        <div
-                        // onClick={() => {
-                        //   console.log("Hello");
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     tags: "All",
-                        //   }));
-                        // }}
-                        >
-                          <label>All</label>
-                          <input
-                            id={"all"}
-                            name="tags"
-                            type="radio"
+                      {show?.tags && (
+                        <>
+                          <div
+                            style={{ cursor: 'pointer' }}
+                            onClick={() => {
+
+                              setFilter((prev) => ({
+                                ...prev,
+                                text: null,
+                              }));
+                            }}
+                          >
+                            <label for="all">All</label>
+                            <input
+                              id={"all"}
+                              name="tags"
+                              type="radio"
                             // defaultChecked={true}
-                          />
-                        </div>
-                        {/* {tagsArray?.map((item, index) => {
-                          return ( */}
-                        <div
-                        // key={index}
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     tags: item?.key,
-                        //   }));
-                        // }}
-                        >
-                          {/* <label for={`tags-${index}`}>{item?.name}</label> */}
-                          <label>akashhhh</label>
-                          <input
-                            // id={`tags-${index}`}
-                            name="tags"
-                            type="radio"
-                          />
-                        </div>
-                        {/* );
-                        })} */}
-                      </>
-                      {/* // )} */}
+                            />
+                          </div>
+                          {tagsArray?.map((item, index) => {
+                            return (
+                              <div
+                                key={index}
+                                onClick={() => {
+                                  setFilter((prev) => ({
+                                    ...prev,
+                                    text: item,
+                                  }));
+                                }}
+                              >
+                                <label for={`tags-${index}`}>{item}</label>
+
+                                <input
+                                  id={`tags-${index}`}
+                                  name="tags"
+                                  type="radio"
+                                />
+                              </div>
+                            );
+                          })}
+                        </>
+                      )}
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div
-                        // onClick={() => {
-                        //   setShow((prev) => ({
-                        //     ...prev,
-                        //     price: !show?.price,
-                        //   }));
-                        // }}
+                        onClick={() => {
+                          setShow((prev) => ({
+                            ...prev,
+                            price: !show?.price,
+                          }));
+                        }}
                         style={{ cursor: "pointer" }}
                       >
                         <p className="cat_title"> Price</p>
-                        {/* {show?.price ? <LuMinus /> : <LuPlus />} */}
-                        <LuPlus />
+                        {show?.price ? <LuMinus /> : <LuPlus />}
+
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
-                      {/* {show?.price && ( */}
-                      <>
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     price: {
-                        //       price_min: 0,
-                        //       price_max: 999,
-                        //     },
-                        //   }));
-                        // }}
-                        >
-                          <label>0-999</label>
-                          <input type="radio" name="price" />
-                        </div>
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     price: {
-                        //       price_min: 999,
-                        //       price_max: 1999,
-                        //     },
-                        //   }));
-                        // }}
-                        >
-                          <label>999-1999</label>
-                          <input type="radio" name="price" />
-                        </div>
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     price: {
-                        //       price_min: 1999,
-                        //       price_max: 999999,
-                        //     },
-                        //   }));
-                        // }}
-                        >
-                          <label>1999+</label>
-                          <input type="radio" name="price" />
-                        </div>
-                      </>
-                      {/* // )} */}
+                      {show?.price && (
+                        <>
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+
+                                priceMin: 0,
+                                priceMax: 999,
+
+                              }));
+                            }}
+                          >
+                            <label for="0-999">0-999</label>
+                            <input id="0-999" type="radio" name="price" />
+                          </div>
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+
+                                priceMin: 999,
+                                priceMax: 1999,
+
+                              }));
+                            }}
+                          >
+                            <label for="999-1999">999-1999</label>
+                            <input id="999-1999" type="radio" name="price" />
+                          </div>
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+
+                                priceMin: 1999,
+                                priceMax: 999999,
+
+                              }));
+                            }}
+                          >
+                            <label for="1999+">1999+</label>
+                            <input id="1999+" type="radio" name="price" />
+                          </div>
+                        </>
+                      )}
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div
-                        // onClick={() => {
-                        //   setShow((prev) => ({
-                        //     ...prev,
-                        //     language: !show?.language,
-                        //   }));
-                        // }}
+                        onClick={() => {
+                          setShow((prev) => ({
+                            ...prev,
+                            language: !show?.language,
+                          }));
+                        }}
                         style={{ cursor: "pointer" }}
                       >
                         <p className="cat_title">Language</p>
-                        {/* {show?.language ? <LuMinus /> : <LuPlus />} */}
-                        <LuMinus />
+                        {show?.language ? <LuMinus /> : <LuPlus />}
+
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
-                      {/* {show?.language && ( */}
-                      <>
-                        {" "}
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     language: "en",
-                        //   }));
-                        // }}
-                        >
-                          <label>English</label>
-                          <input type="radio" name="language" />
-                        </div>
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     language: "hi",
-                        //   }));
-                        // }}
-                        >
-                          <label>Hindi</label>
-                          <input type="radio" name="language" />
-                        </div>
-                        <div
-                        // onClick={() => {
-                        //   setFilter((prev) => ({
-                        //     ...prev,
-                        //     language: "enhi",
-                        //   }));
-                        // }}
-                        >
-                          <label>English+Hindi</label>
-                          <input type="radio" name="language" />
-                        </div>
-                      </>
-                      {/* // )} */}
+                      {show?.language && (
+                        <>
+                          {" "}
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+                                language: "en",
+                              }));
+                            }}
+                          >
+                            <label for="en">English</label>
+                            <input id="en" type="radio" name="language" />
+                          </div>
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+                                language: "hi",
+                              }));
+                            }}
+                          >
+                            <label for='hi'>Hindi</label>
+                            <input id='hi' type="radio" name="language" />
+                          </div>
+                          <div
+                            onClick={() => {
+                              setFilter((prev) => ({
+                                ...prev,
+                                language: "enhi",
+                              }));
+                            }}
+                          >
+                            <label for='enhi'>English + Hindi</label>
+                            <input id='enhi' type="radio" name="language" />
+                          </div>
+                        </>
+                      )}
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div className="filter_btns">
                         <button
                           className="filter-reset-btn"
-                          // onClick={() => handleReset()}
+                          onClick={() => setFilter({})}
                         >
                           Reset
                         </button>
-                        <button className="filter-spply-btn">Apply</button>
+                        {/* <button className="filter-spply-btn">Apply</button> */}
                       </div>
                     </div>
                   )}
                 </div>
-                {filter_options.map((item) => (
-                  <p className="filter-opt">{item}</p>
+                {tagsArray.map((item) => (
+                  <p className="filter-opt" style={{ border: filter?.text == item && '1px solid #b042f5', color: filter?.text == item && '#b042f5 ' }} onClick={() => {
+                    setFilter((prev) => ({
+                      ...prev,
+                      text: item,
+                    }));
+                  }}>{item}</p>
                 ))}
               </div>
             </>
@@ -273,7 +256,7 @@ const All_eBooks = ({ ebooks, setFilter }) => {
             <E_Book_Box ebooks={ebooks} />
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

@@ -99,7 +99,8 @@ const CategoryPage = ({ title, from }) => {
     ebooks,
     getEbooks,
     storeProducts,
-    getAllStoreProduct
+    getAllStoreProduct,
+    setDrawerOpen
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -433,6 +434,7 @@ const CategoryPage = ({ title, from }) => {
           <div className="new_courses_container">
             <Wrapper>
               <Course_Exam_Box
+
                 courses={
                   filter == "all"
                     ? courses?.data?.batches

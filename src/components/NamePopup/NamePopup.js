@@ -1,12 +1,12 @@
 import React, { useContext, useState } from "react";
 import "../EmailPopup/EmailPopup.css";
 import { IoMdClose } from "react-icons/io";
-import { StoreData } from "../../context/Store";
 import toast from "react-hot-toast";
+import { CoursesData } from "../../context/courses/Courses";
 
 const NamePopup = ({ setShowPopups }) => {
   //context
-  const { updateUserName } = useContext(StoreData);
+  const { updateUserName } = useContext(CoursesData);
 
   //email state
   const [name, setName] = useState({ name: "" });

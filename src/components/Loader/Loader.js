@@ -1,9 +1,9 @@
 import React, { useContext } from "react";
-import { StoreData } from "../../context/Store";
 import { CircularProgress } from "@mui/material";
+import { CoursesData } from "../../context/courses/Courses";
 
 const Loader = () => {
-  const { loading } = useContext(StoreData);
+  const { loading } = useContext(CoursesData);
   return (
     <>
       {loading && (

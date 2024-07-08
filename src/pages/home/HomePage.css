@@ -99,3 +99,12 @@
 .home-scroll::-webkit-scrollbar-track {
   background: #f1f1f1 !important;
 }
+
+
+
+.email-notifi-home-page {
+  position: fixed;
+  right: 30px;
+  top: 50px;
+  z-index: 1000;
+}

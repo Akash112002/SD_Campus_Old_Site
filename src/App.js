@@ -97,6 +97,7 @@ import Ebook_Page from "./pages/ebook-pages/home_page/Ebook_Page";
 import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 import OrderStatus from "./pages/order-status/OrderStatus";
 import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
+import { CoursesData } from "./context/courses/Courses";
 
 
 
@@ -148,6 +149,49 @@ const App = () => {
       // result = true;
     }
   }
+
+
+  //email, name, notification popups
+  const { setShowPopups, showPopups } = useContext(CoursesData)
+
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const details = JSON.parse(localStorage.getItem("details"));
+  useEffect(() => {
+    if (isLoggedIn) {
+      {
+        setTimeout(() => {
+          if (
+            (details?.email == "user@gmail.com" ||
+              details?.email == "" ||
+              !details?.email) &&
+            !showPopups?.name
+          ) {
+
+
+            setShowPopups({
+              email: true,
+              addEmail: false,
+              name: false,
+              pushNotification: false,
+            });
+          } else if (
+            (details?.FullName == "Name" ||
+              details?.FullName == "" ||
+              details?.name == "Name" ||
+              details?.name == "") &&
+            !showPopups?.email
+          ) {
+            setShowPopups({
+              email: false,
+              addEmail: false,
+              name: true,
+              pushNotification: false,
+            });
+          }
+        }, 2000);
+      }
+    }
+  }, [isLoggedIn]);
 
   return (
     <>

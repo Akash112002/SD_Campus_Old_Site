@@ -27,6 +27,12 @@ export const CoursesDataContext = ({ children }) => {
 
   var previousPageURL = document.refrer;
 
+  //popups
+  const [showPopups, setShowPopups] = useState({ email: false, addEmail: false, name: false, pushNotification: false })
+
+  //sidebar login
+  const [isDrawerOpen, setDrawerOpen] = useState(false);
+
   const [courses, setCourses] = useState();
   const [course, setCourse] = useState();
   const [testSeries, setTestSeries] = useState();
@@ -2201,13 +2207,16 @@ export const CoursesDataContext = ({ children }) => {
             // toast.success('OTP Sent')
             // localStorage.setItem('isOtpAccess', true)
             setTimeout(() => {
-              navigate(`/otp?ref=${ref}`, {
-                state: {
-                  otp: res?.data?.msg,
-                  phone: details?.user_phone,
-                  from: "login",
-                },
-              });
+
+              if (from !== 'sidebar') {
+                navigate(`/otp?ref=${ref}`, {
+                  state: {
+                    otp: res?.data?.msg,
+                    phone: details?.user_phone,
+                    from: "login",
+                  },
+                });
+              }
             }, 2000);
 
             // navigate('/')
@@ -2257,7 +2266,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //verify OTP
-  const verifyOtp = (otp, ref) => {
+  const verifyOtp = (otp, ref, from = '') => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -2295,8 +2304,9 @@ export const CoursesDataContext = ({ children }) => {
             if (ref == "null" || !ref) {
               navigate("/my-courses");
             } else {
-
-              window.location.replace(ref);
+              if (from !== 'sidebar') window.location.replace(ref)
+              setDrawerOpen(false)
+              // window.location.replace(ref);
             }
             // navigate('/my-courses')
           }
@@ -2344,7 +2354,7 @@ export const CoursesDataContext = ({ children }) => {
           if (res?.data?.data?.isNew) {
             navigate(`/stream?ref=${ref}`);
           } else {
-            window.location.replace(ref);
+            // window.location.replace(ref);
             // navigate('/my-courses')
           }
         }
@@ -3114,6 +3124,7 @@ export const CoursesDataContext = ({ children }) => {
     quizLeaderboard: quizLeaderboard,
     getEbooks: getEbooks,
     ebooks: ebooks,
+    setEbooks,
     getSpecficEbook: getSpecficEbook,
     specificEbook: specificEbook,
     getMyEbooks: getMyEbooks,
@@ -3130,6 +3141,10 @@ export const CoursesDataContext = ({ children }) => {
     ebookReviews: ebookReviews,
     getAllStoreProduct: getAllStoreProduct,
     storeProducts: storeProducts,
+    setShowPopups,
+    showPopups,
+    setDrawerOpen,
+    isDrawerOpen
 
   };
 

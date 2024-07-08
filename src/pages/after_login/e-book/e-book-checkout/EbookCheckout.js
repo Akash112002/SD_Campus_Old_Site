@@ -11,6 +11,7 @@ import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
 import SideBar from "../../../../components/Sidebar/SideBar";
 import { load } from "@cashfreepayments/cashfree-js";
+import { CircularProgress } from "@mui/material";
 
 const EbookCheckout = () => {
 
@@ -62,6 +63,14 @@ const EbookCheckout = () => {
         }
     }, [ebookId]);
 
+    //loading 
+    const [loading, setLoading] = useState(false)
+    useEffect(() => {
+        if (specificEbook) {
+            setLoading(false)
+        }
+
+    }, [specificEbook])
 
     const [orderId, setOrderId] = useState();
 
@@ -110,21 +119,16 @@ const EbookCheckout = () => {
             try {
                 const response = await ebook_initiate_payment(dataForGenerate);
                 // debugger;
-                console.log(response);
+
                 let sessionId = response?.sessionId;
-                // console.log(sessionId);
-                // console.log(storeInitiatePaymentDetails);
-                // console.log(response?.orderId)
+
                 setOrderId(response?.orderId);
                 let checkoutOptions = {
                     paymentSessionId: sessionId,
                     redirectTarget: "_modal",
                 };
-                // console.log(checkoutOptions);
+                ;
                 cashfree.checkout(checkoutOptions).then((res) => {
-                    // console.log("payment initialized", res)
-                    // setShowLoader(false);
-                    // setPrice("ordered", 0);
 
                     // deleteProductFromCarts()
                 });
@@ -184,7 +188,20 @@ const EbookCheckout = () => {
                         style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
                     >
                         {" "}
-                        <div className="checkout_wrapper2">
+                        {loading ? (
+                            <div
+                                style={{
+                                    height: "70vh",
+                                    display: "flex",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    width: "100%",
+
+                                }}
+                            >
+                                <CircularProgress />
+                            </div>
+                        ) : (<div className="checkout_wrapper2">
                             {/* <p>
               {" "}
               Home {">"} Course Details {">"} Checkout
@@ -347,7 +364,7 @@ const EbookCheckout = () => {
                                     ))}
                                 </div>
                             </div>
-                        </div>
+                        </div>)}
                     </div>
                 </div>
             </>
