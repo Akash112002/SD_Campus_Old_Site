@@ -119,7 +119,9 @@ const CategoryPage = ({ title, from }) => {
     }
 
     // getAllTestSeries(slug);
-    getBanner(selectedCategoryId);
+    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+    else { getBanner(selectedCategoryId, 'WEB'); }
+
     getallYoutube(location?.state?.id);
   }, [slug]);
   // console.log("FAQ IN CATEGORY", faq)

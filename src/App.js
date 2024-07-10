@@ -48,7 +48,7 @@ import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
 import TagManager from "react-gtm-module";
-import { PdfPreview } from "./PDFViewer";
+
 // import { pdfjs } from "react-pdf";
 // import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
 import MyProfile from "./pages/my_profile/MyProfile";
@@ -101,7 +101,9 @@ import { CoursesData } from "./context/courses/Courses";
 
 
 
+
 const App = () => {
+
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
   }, []);
@@ -202,7 +204,7 @@ const App = () => {
             <Route key={from} path={from} exact />
           ))} */}
           {/* {redirectUrl && <Route render={() => window.location.replace(redirectUrl)} />} */}
-          <Route exact path="/pdfShow" element={<PdfPreview />} />
+          {/* <Route exact path="/pdfShow" element={<PdfPreview />} /> */}
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />

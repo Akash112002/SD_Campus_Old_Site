@@ -48,7 +48,7 @@ export default function CounsellingCTA({ from }) {
     };
   }, []);
 
-  console.log('open', open)
+
   const clearLocalStorage = () => {
     localStorage.removeItem(STORAGE_KEY);
   };

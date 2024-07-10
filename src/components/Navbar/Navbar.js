@@ -140,10 +140,10 @@ const Navbar = ({ from, campaign }) => {
       title: "Exams",
       path: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
-    {
-      title: "E-Book",
-      path: "/ebook-page",
-    },
+    // {
+    //   title: "E-Book",
+    //   path: "/ebook-page",
+    // },
   ];
 
   const navigate = useNavigate();

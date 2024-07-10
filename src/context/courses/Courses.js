@@ -1663,9 +1663,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const getBanner = async (categoryId) => {
+  const getBanner = async (categoryId, BannerType) => {
     let category = null;
-    if (categoryId) {
+    if (categoryId && categoryId !== '') {
       category = categoryId;
     } else {
       category = "";
@@ -1680,14 +1680,16 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner?category=${category}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getBanner?category=${category}&BannerType=${BannerType}`,
 
         config,
         {}
       )
       .then((res) => {
         if (res?.data?.data?.length == 0 && categoryId) {
-          getBanner();
+          if (window.innerWidth < 450) { getBanner('', 'APP'); }
+          else { getBanner('', 'WEB'); }
+
         } else {
           setBanner(res?.data);
         }

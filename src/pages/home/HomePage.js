@@ -78,12 +78,36 @@ const HomePage = () => {
       }
     }, 6000);
   }, []);
+
+
+  const [isSmallScreen, setIsSmallScreen] = useState(false)
+  useEffect(() => {
+    const handleResize = () => {
+
+      if (window.innerWidth <= 500) setIsSmallScreen(true)
+      else { setIsSmallScreen(false) }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+
   useEffect(() => {
     // setSelectedCategory("All");
     getAllCategory();
-    getBanner();
-    getCTABanners("home", "");
+
   }, []);
+  useEffect(() => {
+
+
+    if (window.innerWidth < 450) { getBanner('', 'APP'); }
+    else { getBanner('', 'WEB'); }
+    getCTABanners("home", "");
+  }, [isSmallScreen]);
 
   // console.log(selectedCategory)
   return (

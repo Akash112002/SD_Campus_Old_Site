@@ -103,7 +103,8 @@ const Home = ({ from, todayClasses }) => {
   useEffect(() => {
     if (isLoggedIn) {
       getCourses(dropdownCategory, 4, "CategoryPage");
-      getBanner(selectedCategoryId);
+      if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+      else { getBanner(selectedCategoryId, 'WEB'); }
     } else {
       navigate("/login");
     }
@@ -183,10 +184,9 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${
-                      dropdownCategory == ""
-                        ? courses?.data?.batches?.[0]?.category?.slug
-                        : dropdownCategory
+                    `/learning/home/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
                     }/view-more/0`
                   )
                 }

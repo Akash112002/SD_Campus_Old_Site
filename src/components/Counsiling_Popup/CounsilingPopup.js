@@ -17,8 +17,7 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   let utm_source = searchParams.get("utm_source");
   let utm_medium = searchParams.get("utm_medium");
 
-  // const { token } = useParams();
-  console.log('TOKEN', utm_campaign, utm_source, utm_medium)
+
   useEffect(() => {
     if (utm_campaign) {
       Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
@@ -62,7 +61,7 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
     }));
   }, [utm_campaign, utm_source, utm_medium]);
 
-  console.log('User', userDetails)
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setUserDetails((prev) => ({ ...prev, [name]: value }));
@@ -93,7 +92,7 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
         setOpen(false);
       }
 
-      console.log(userDetails)
+
       postCTA(userDetails);
       setUserDetails({
         fullName: "",
