@@ -19,7 +19,6 @@ import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
 import Cookies from "js-cookie";
-import { waitFor } from "@testing-library/react";
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {

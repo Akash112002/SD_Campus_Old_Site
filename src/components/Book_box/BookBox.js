@@ -44,12 +44,12 @@ const BookBox = ({ books }) => {
     setAddToCartList((prev) => [...prev, item.id]);
 
     if (localStorage.getItem("isLoggedIn")) {
-      // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
-      window.open(
-        `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
-          "token"
-        )}`
-      );
+      window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+      // window.open(
+      //   `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
+      //     "token"
+      //   )}`
+      // );
 
       // addToCart({ id, quantity: 1, ref });
     } else {
@@ -63,17 +63,17 @@ const BookBox = ({ books }) => {
   const handleBuyNow = (item) => {
     if (localStorage.getItem("isLoggedIn")) {
       if (item?.isAddToCart) {
-        window.open(
-          `http://localhost:3001/cart?token=${localStorage.getItem("token")}`
-        );
-        // window.open(`https://store.sdcampus.com/cart?token=${localStorage.getItem('token')}`)
+        // window.open(
+        //   `http://localhost:3001/cart?token=${localStorage.getItem("token")}`
+        // );
+        window.open(`https://store.sdcampus.com/cart?token=${localStorage.getItem('token')}`)
       } else {
-        window.open(
-          `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
-            "token"
-          )}`
-        );
-        // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+        // window.open(
+        //   `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
+        //     "token"
+        //   )}`
+        // );
+        window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
       }
     } else {
       // if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
@@ -103,10 +103,10 @@ const BookBox = ({ books }) => {
               <div
                 //   key={index + 1}
                 className="book_box"
-                //   style={{
-                //     translate: `${size}px 0px`,
-                //     transition: "all 1s",
-                //   }}
+              //   style={{
+              //     translate: `${size}px 0px`,
+              //     transition: "all 1s",
+              //   }}
               >
                 <Checkbox
                   icon={<FavoriteBorder />}
@@ -196,11 +196,11 @@ const BookBox = ({ books }) => {
                         ? addToCartList?.includes(item?.id)
                           ? "Go To Bag"
                           : item?.isAddToCart
-                          ? "Go To Bag"
-                          : "Add To Cart"
+                            ? "Go To Bag"
+                            : "Add To Cart"
                         : item?.isAddToCart
-                        ? "Go To Bag"
-                        : "Add To Cart"}
+                          ? "Go To Bag"
+                          : "Add To Cart"}
                     </button>
                     <button
                       className="book_box_buynow"
