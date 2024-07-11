@@ -73,6 +73,11 @@
   color: #fff;
   font-size: 0.9rem;
   cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.center_lower > a > button:hover {
+  transform: scale(1.05);
 }
 
 .explore_center_icon {

@@ -46,14 +46,14 @@
   background: #fff;
 }
 
-.booklist_filter_box>h3 {
+.booklist_filter_box > h3 {
   padding: 15px;
   background: var(--secondaryColor);
   color: #fff;
   border-radius: 6px 6px 0px 0px;
 }
 
-.booklist_filter_box>div {
+.booklist_filter_box > div {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -98,6 +98,12 @@
   top: 20px;
 }
 
+@media (max-width: 768px) {
+  .all_ebook_lower {
+    margin-top: 10px;
+  }
+}
+
 @media (max-width: 500px) {
   .all_ebook_lower {
     display: flex;
@@ -105,9 +111,6 @@
     justify-content: center;
     align-items: center;
   }
-}
-
-@media (max-width: 500px) {
   .all_ebook_upper {
     gap: 10px;
   }

@@ -309,3 +309,21 @@
     width: 100%;
   }
 }
+
+@media (max-width: 500px) {
+  .offering_courses_wrapper > div > h1 {
+    font-size: 1.1rem;
+    width: 80%;
+  }
+
+  .chanel_top_title {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 320px) {
+  .social_media > img {
+    width: 3rem;
+  }
+}

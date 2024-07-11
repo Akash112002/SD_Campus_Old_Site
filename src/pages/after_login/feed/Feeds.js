@@ -13,7 +13,8 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import { Avatar, CircularProgress, Stack } from "@mui/material";
 import toast, { Toaster } from "react-hot-toast";
-import Pagination from '@mui/material/Pagination';
+import Pagination from "@mui/material/Pagination";
+import Loader from "../../../components/Loader/Loader";
 
 const Feeds = () => {
   //loader
@@ -26,18 +27,18 @@ const Feeds = () => {
   };
 
   //Context data
-  const { getAllFeed, allFeed, isSidebarExpanded, likeOrRemoveLike, } =
+  const { getAllFeed, allFeed, isSidebarExpanded, likeOrRemoveLike } =
     useContext(CoursesData);
   useEffect(() => {
     //Feed Api
-    setLoader(true)
+    setLoader(true);
     getAllFeed({ page: page, pageSize: 6 });
-
-
   }, [page]);
-  console.log(allFeed)
+  console.log(allFeed);
 
-  useEffect(() => { if (allFeed) setLoader(false) }, [allFeed])
+  useEffect(() => {
+    if (allFeed) setLoader(false);
+  }, [allFeed]);
   const navigate = useNavigate();
 
   return (
@@ -54,7 +55,11 @@ const Feeds = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px", background: '#f5e6fe', paddingBottom: '20px' }}
+          style={{
+            marginLeft: isSidebarExpanded ? "270px" : "100px",
+            background: "#f5e6fe",
+            paddingBottom: "20px",
+          }}
         >
           {!loader ? (
             <div className="feed_wrapper">
@@ -79,7 +84,7 @@ const Feeds = () => {
                         <div
                           className="feed_poster_img"
                           onClick={(e) => {
-                            e.stopPropagation()
+                            e.stopPropagation();
                             navigate(`/learning/feed-details/${item?.id}`);
                           }}
                         >
@@ -116,7 +121,7 @@ const Feeds = () => {
                           <div
                             className="post_comments"
                             onClick={(e) => {
-                              e.stopPropagation()
+                              e.stopPropagation();
                               navigate(`/learning/feed-details/${item?.id}`);
                             }}
                           >
@@ -186,10 +191,15 @@ const Feeds = () => {
               }}
             >
               {" "}
-              <CircularProgress />
+              <Loader />
             </div>
           )}
-          <Pagination sx={{ width: '50%', margin: 'auto' }} count={Math.ceil(allFeed?.data1?.totalCounts / 6)} page={page} onChange={handleChange} />
+          <Pagination
+            sx={{ width: "50%", margin: "auto" }}
+            count={Math.ceil(allFeed?.data1?.totalCounts / 6)}
+            page={page}
+            onChange={handleChange}
+          />
         </div>
       </div>
     </>

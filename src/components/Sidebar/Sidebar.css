@@ -149,6 +149,12 @@
   }
 }
 
+@media (max-width: 500px) {
+  .social_media {
+    overflow-x: scroll;
+  }
+}
+
 @media (max-width: 375px) {
   .not-open-responsive {
     width: 50px;
@@ -334,10 +340,6 @@
 
   .after_login_channel_box > h2 {
     font-size: 0.9rem;
-  }
-
-  .social_media {
-    overflow-x: scroll;
   }
 
   .checkout_container {

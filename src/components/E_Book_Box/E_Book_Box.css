@@ -4,8 +4,8 @@
 .ebook_box_container {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 0fr));
+  gap: 1.5rem;
   justify-content: flex-start;
   align-items: center;
   padding: 10px 0px;
@@ -194,7 +194,8 @@
 
 @media (max-width: 380px) {
   .e-book-box {
-    width: 100%;
+    width: 90%;
+    margin: auto;
   }
 
   .myebook-btn {

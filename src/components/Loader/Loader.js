@@ -11,7 +11,7 @@ const Loader = () => {
           style={{
             position: "absolute",
             width: "100%",
-            background: "rgba(236,236,236,0.5)",
+            // background: "rgba(236,236,236,0.5)",
             height: "100%",
             display: "flex",
             alignItems: "center",

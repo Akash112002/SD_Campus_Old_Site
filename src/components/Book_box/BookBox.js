@@ -10,71 +10,75 @@ import bookImg from "../../assets/book.png";
 import { CircularProgress } from "@mui/material";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate, useParams } from "react-router-dom";
+import Loader from "../Loader/Loader";
 
 const BookBox = ({ books }) => {
   //loading
-  const [loading, setLoading] = useState(true)
-
+  const [loading, setLoading] = useState(true);
 
   //Login Drawer
-  const { setDrawerOpen } = useContext(CoursesData)
+  const { setDrawerOpen } = useContext(CoursesData);
 
   //slug from url
-  const { slug, categorySlug, batchSlug } = useParams()
+  const { slug, categorySlug, batchSlug } = useParams();
 
   useEffect(() => {
     if (books) {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [books])
-
+  }, [books]);
 
   //navigate
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-  const [addToCartChanged, setAddToCartChanged] = useState({ added: false, id: '' })
-  const [addToCartList, setAddToCartList] = useState([])
+  const [addToCartChanged, setAddToCartChanged] = useState({
+    added: false,
+    id: "",
+  });
+  const [addToCartList, setAddToCartList] = useState([]);
 
   //handling add to cart
   const handleAddToCart = (item) => {
+    setAddToCartChanged({ added: true, id: item.id });
+    setAddToCartList((prev) => [...prev, item.id]);
 
-
-    setAddToCartChanged({ added: true, id: item.id })
-    setAddToCartList((prev) => [...prev, item.id])
-
-    if (localStorage.getItem('isLoggedIn')) {
+    if (localStorage.getItem("isLoggedIn")) {
       // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
-      window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+      window.open(
+        `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
+          "token"
+        )}`
+      );
 
       // addToCart({ id, quantity: 1, ref });
-
-    }
-    else {
+    } else {
       // if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
       // if (categorySlug && batchSlug)
       //   navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
-      setDrawerOpen(true)
+      setDrawerOpen(true);
     }
   };
   //handling Buy Now
   const handleBuyNow = (item) => {
-
-    if (localStorage.getItem('isLoggedIn')) {
+    if (localStorage.getItem("isLoggedIn")) {
       if (item?.isAddToCart) {
-        window.open(`http://localhost:3001/cart?token=${localStorage.getItem('token')}`)
+        window.open(
+          `http://localhost:3001/cart?token=${localStorage.getItem("token")}`
+        );
         // window.open(`https://store.sdcampus.com/cart?token=${localStorage.getItem('token')}`)
-      }
-      else {
-        window.open(`http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem('token')}`)
+      } else {
+        window.open(
+          `http://localhost:3001/cart/${item?.id}?token=${localStorage.getItem(
+            "token"
+          )}`
+        );
         // window.open(`https://store.sdcampus.com/cart/${item?.id}?token=${localStorage.getItem('token')}`)
       }
-    }
-    else {
+    } else {
       // if (slug) { navigate(`/login?ref=${window.location.origin}/${slug}`) }
       // if (categorySlug && batchSlug)
       //   navigate(`/login?ref=${window.location.origin}/${categorySlug}/${batchSlug}`)
-      setDrawerOpen(true)
-
+      setDrawerOpen(true);
     }
   };
   return (
@@ -90,111 +94,129 @@ const BookBox = ({ books }) => {
               width: "100%",
             }}
           >
-            <CircularProgress />
+            <Loader />
           </div>
-        ) : books?.data1?.products?.length > 0 ? (books?.data1?.products?.map((item, index) => (
-          <div key={index}>
-            <div
-              //   key={index + 1}
-              className="book_box"
-            //   style={{
-            //     translate: `${size}px 0px`,
-            //     transition: "all 1s",
-            //   }}
-            >
-              <Checkbox
-                icon={<FavoriteBorder />}
-                checkedIcon={<Favorite />}
-                className="fav_icon"
-                sx={{
-                  "&.Mui-checked": {
-                    color: pink[600],
-                    cursor: "pointer",
-                  },
-                }}
-              />
+        ) : books?.data1?.products?.length > 0 ? (
+          books?.data1?.products?.map((item, index) => (
+            <div key={index}>
+              <div
+                //   key={index + 1}
+                className="book_box"
+                //   style={{
+                //     translate: `${size}px 0px`,
+                //     transition: "all 1s",
+                //   }}
+              >
+                <Checkbox
+                  icon={<FavoriteBorder />}
+                  checkedIcon={<Favorite />}
+                  className="fav_icon"
+                  sx={{
+                    "&.Mui-checked": {
+                      color: pink[600],
+                      cursor: "pointer",
+                    },
+                  }}
+                />
 
-              <div className="book_img__box">
-                <img src={item?.featuredImage} alt="bookimg" />
-              </div>
+                <div className="book_img__box">
+                  <img src={item?.featuredImage} alt="bookimg" />
+                </div>
 
-              <div className="books_details">
-                <div style={{ textDecoration: "none" }}>
-                  <p className="book_title">
-                    {item?.title.length > 25
-                      ? item?.title.slice(0, 25)
-                      : item?.title}
-                    ...
-                  </p>
-                  {/* <p className="book-tag">{item.tag}</p> */}
-                  <p className="book-tag">Study</p>
-                  <div className="price_details">
-                    <p>
-                      ₹{item?.salePrice}
-                      &nbsp;
-                      <span className="disount_percentage">
-                        (
-                        {(
-                          100 -
-                          (item?.salePrice / item?.regularPrice) * 100
-                        ).toFixed(0)}
-                        % OFF)
-                      </span>
+                <div className="books_details">
+                  <div style={{ textDecoration: "none" }}>
+                    <p className="book_title">
+                      {item?.title.length > 25
+                        ? item?.title.slice(0, 25)
+                        : item?.title}
+                      ...
                     </p>
-                    <p>
+                    {/* <p className="book-tag">{item.tag}</p> */}
+                    <p className="book-tag">Study</p>
+                    <div className="price_details">
+                      <p>
+                        ₹{item?.salePrice}
+                        &nbsp;
+                        <span className="disount_percentage">
+                          (
+                          {(
+                            100 -
+                            (item?.salePrice / item?.regularPrice) * 100
+                          ).toFixed(0)}
+                          % OFF)
+                        </span>
+                      </p>
+                      <p>
+                        <span
+                          style={{
+                            color: "#626262",
+                            fontWeight: "500",
+                            fontSize: "14px",
+                          }}
+                        >
+                          M.R.P.: <del> ₹{item?.regularPrice}</del>
+                        </span>
+                      </p>
+                      <span className="rating">
+                        <AiFillStar />
+
+                        {item?.averageRating}
+                      </span>
+                      {/* {item?.badge} */}
                       <span
+                        className="trending"
                         style={{
-                          color: "#626262",
-                          fontWeight: "500",
-                          fontSize: "14px",
+                          backgroundColor: "var(--secondaryColor)",
                         }}
                       >
-                        M.R.P.: <del> ₹{item?.regularPrice}</del>
+                        <p>BADGE</p>
                       </span>
-                    </p>
-                    <span className="rating">
-                      <AiFillStar />
-
-                      {item?.averageRating}
-                    </span>
-                    {/* {item?.badge} */}
-                    <span
-                      className="trending"
-                      style={{
-                        backgroundColor: "var(--secondaryColor)",
+                    </div>
+                  </div>
+                  <div className="book_box_btns">
+                    <button
+                      className="book_box_addtocart"
+                      onClick={(e) => {
+                        if (e?.target.innerText == "Go To Bag") {
+                          if (localStorage?.getItem("isLoggedIn")) {
+                            window.open(
+                              `http://localhost:3001/cart?token=${localStorage.getItem(
+                                "token"
+                              )}`
+                            );
+                          }
+                        } else {
+                          handleAddToCart(item);
+                        }
                       }}
                     >
-                      <p>BADGE</p>
-                    </span>
+                      <HiOutlineShoppingBag size={16} />
+                      {addToCartChanged?.added
+                        ? addToCartList?.includes(item?.id)
+                          ? "Go To Bag"
+                          : item?.isAddToCart
+                          ? "Go To Bag"
+                          : "Add To Cart"
+                        : item?.isAddToCart
+                        ? "Go To Bag"
+                        : "Add To Cart"}
+                    </button>
+                    <button
+                      className="book_box_buynow"
+                      onClick={() => {
+                        handleBuyNow(item);
+                      }}
+                    >
+                      Buy Now
+                    </button>
                   </div>
-                </div>
-                <div className="book_box_btns">
-
-                  <button className="book_box_addtocart" onClick={(e) => {
-                    if (e?.target.innerText == 'Go To Bag') {
-
-                      if (localStorage?.getItem('isLoggedIn')) {
-                        window.open(`http://localhost:3001/cart?token=${localStorage.getItem('token')}`)
-
-                      }
-
-                    }
-                    else {
-                      handleAddToCart(item)
-                    }
-                  }
-                  }>
-                    <HiOutlineShoppingBag size={16} />
-                    {addToCartChanged?.added ? addToCartList?.includes(item?.id) ? 'Go To Bag' : item?.isAddToCart ? "Go To Bag" : "Add To Cart" : item?.isAddToCart ? "Go To Bag" : "Add To Cart"}
-                  </button>
-                  <button className="book_box_buynow" onClick={() => {
-                    handleBuyNow(item)
-                  }}>Buy Now</button>
                 </div>
               </div>
             </div>
-          </div>
-        ))) : 'No EBooks'}
+          ))
+        ) : (
+          "No EBooks"
+        )}
       </div>
     </>
   );
