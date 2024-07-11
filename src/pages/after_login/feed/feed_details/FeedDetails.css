@@ -21,11 +21,11 @@
   width: 100%;
 } */
 
-.feed_details_upper_post>img {
+.feed_details_upper_post > img {
   width: 100%;
 }
 
-.feed_details_upper_post>h1 {
+.feed_details_upper_post > h1 {
   margin-top: 1rem;
 }
 
@@ -84,11 +84,11 @@
   gap: 5px;
 }
 
-.cmnt_name_container>p {
+.cmnt_name_container > p {
   font-weight: 600;
 }
 
-.cmnt_name_container>span {
+.cmnt_name_container > span {
   color: var(--textGray);
 }
 
@@ -147,7 +147,7 @@
   /* width: 100%; */
 }
 
-.input_box_container>input {
+.input_box_container > input {
   outline: none;
   border: none;
   padding: 15px;
@@ -198,14 +198,14 @@
   /* left: 10px; */
 }
 
-.edit-update>span {
+.edit-update > span {
   font-size: 15px;
   color: gray;
   padding: 5px 5px;
   /* border-radius: 10px; */
 }
 
-.edit-update>span:hover {
+.edit-update > span:hover {
   background-color: lightgray;
 }
 
@@ -225,9 +225,32 @@
   padding: 2px 5px;
 }
 
-
 .read-more {
   color: blue;
   cursor: pointer;
   margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .input_box_container {
+    width: 70%;
+  }
+  .lower_cmnt_box_container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .lower_cmnt_box_container {
+    justify-content: center;
+    gap: 10px;
+    padding: 13px;
+  }
+  .reply_cmnt_container {
+    gap: 5px;
+  }
+
+  .reply_cmnt {
+    margin-left: 2rem;
+  }
 }

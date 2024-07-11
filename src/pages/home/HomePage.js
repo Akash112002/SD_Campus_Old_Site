@@ -35,14 +35,13 @@ import USP from "./campus_USP/USP";
 import CounsellingCTA from "./cta/CounsellingCTA";
 import OnlinePrepare from "./online_prepration/OnlinePrepare";
 import CounsilingPopup from "../../components/Counsiling_Popup/CounsilingPopup";
-import EmailNotifiPopup from '../../components/EmailPopup/EmailNotifiPopup'
-import AddEmailPopup from '../../components/EmailPopup/AddEmailPopup'
-import NamePopup from '../../components/NamePopup/NamePopup'
-import PushNoti from '../../components/NotificationPopup/PushNoti'
+import EmailNotifiPopup from "../../components/EmailPopup/EmailNotifiPopup";
+import AddEmailPopup from "../../components/EmailPopup/AddEmailPopup";
+import NamePopup from "../../components/NamePopup/NamePopup";
+import PushNoti from "../../components/NotificationPopup/PushNoti";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
-
 
   const {
     getCourses,
@@ -56,9 +55,9 @@ const HomePage = () => {
     getSiteMap,
     getCTABanners,
     showPopups,
-    setShowPopups, setDrawerOpen
+    setShowPopups,
+    setDrawerOpen, selectedCategoryId
   } = useContext(CoursesData);
-
 
   const details = JSON.parse(localStorage.getItem("details"));
   const isNameAdded = details?.name;
@@ -104,8 +103,8 @@ const HomePage = () => {
   useEffect(() => {
 
 
-    if (window.innerWidth < 450) { getBanner('', 'APP'); }
-    else { getBanner('', 'WEB'); }
+    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+    else { getBanner(selectedCategoryId, 'WEB'); }
     getCTABanners("home", "");
   }, [isSmallScreen]);
 
@@ -184,9 +183,15 @@ const HomePage = () => {
         {/* Popups */}
 
         <div className="email-notifi-home-page">
-          {showPopups?.email && <EmailNotifiPopup setShowPopups={setShowPopups} />}
-          {showPopups?.addEmail && <AddEmailPopup setShowPopups={setShowPopups} />}
-          {showPopups?.pushNotification && <PushNoti setShowPopups={setShowPopups} />}
+          {showPopups?.email && (
+            <EmailNotifiPopup setShowPopups={setShowPopups} />
+          )}
+          {showPopups?.addEmail && (
+            <AddEmailPopup setShowPopups={setShowPopups} />
+          )}
+          {showPopups?.pushNotification && (
+            <PushNoti setShowPopups={setShowPopups} />
+          )}
           {showPopups?.name && <NamePopup setShowPopups={setShowPopups} />}
         </div>
 

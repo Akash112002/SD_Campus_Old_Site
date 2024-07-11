@@ -8,7 +8,7 @@ import { SlScreenSmartphone } from "react-icons/sl";
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import circleline from "../../../assets/circleline.png";
 import { Link, useNavigate } from "react-router-dom";
-import { TypeAnimation } from 'react-type-animation';
+
 const USP = () => {
   const navigate = useNavigate();
   const usp_keys = [

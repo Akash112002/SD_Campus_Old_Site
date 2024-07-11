@@ -36,6 +36,8 @@ import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import BookBox from "../../components/Book_box/BookBox";
 import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -70,7 +72,8 @@ const CourseDetails = ({ from_after }) => {
     ebooks,
     getEbooks,
     storeProducts,
-    getAllStoreProduct, setDrawerOpen
+    getAllStoreProduct,
+    setDrawerOpen,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -140,10 +143,10 @@ const CourseDetails = ({ from_after }) => {
 
   //api call for products(Books)
   useEffect(() => {
-    if (categorySlug) {
-      getAllStoreProduct("", "categoryFilter", 1, 9, 'teaching');
+    if (course) {
+      getAllStoreProduct("", "categoryFilter", 1, 9, course?.data?.stream);
     }
-  }, [categorySlug]);
+  }, [course]);
 
   return (
     <>
@@ -201,10 +204,11 @@ const CourseDetails = ({ from_after }) => {
         <Wrapper>
           <div className="course_details_upper_header">
             <div className="course_details_leftside">
-              <img
+              <LazyLoadImage
                 src={course?.data?.banner}
                 alt="detailbanner"
                 style={{ objectFit: "cover", width: "100%" }}
+                effect="blur"
               />
             </div>
             <div className="course_details_rightside">

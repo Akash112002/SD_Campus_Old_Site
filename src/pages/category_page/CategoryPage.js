@@ -43,6 +43,8 @@ import iconImg from "../../assets/exams.png";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import BookBox from "../../components/Book_box/BookBox";
+import NewAccordian from "../../components/Accordian/NewAccordian";
+import Loader from "../../components/Loader/Loader";
 const style = {
   position: "absolute",
   top: "40%",
@@ -100,7 +102,7 @@ const CategoryPage = ({ title, from }) => {
     getEbooks,
     storeProducts,
     getAllStoreProduct,
-    setDrawerOpen
+    setDrawerOpen,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -142,7 +144,6 @@ const CategoryPage = ({ title, from }) => {
     }
   };
 
-
   const settings = {
     infinite: true,
     autoplay: true,
@@ -163,8 +164,8 @@ const CategoryPage = ({ title, from }) => {
   const handleClose = () => setOpen(false);
 
   useEffect(() => {
-    if (slug) { getAllStoreProduct('', "categoryFilter", 1, 9, 'teaching'); }
-  }, [slug])
+    if (courses) { getAllStoreProduct('', "categoryFilter", 1, 9, courses?.data?.batches[0]?.category?.title); }
+  }, [courses])
 
 
   return (
@@ -266,7 +267,7 @@ const CategoryPage = ({ title, from }) => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary" />
+          <Loader />
         </div>
       ) : (
         <div className="railway_wrapper">
@@ -436,7 +437,6 @@ const CategoryPage = ({ title, from }) => {
           <div className="new_courses_container">
             <Wrapper>
               <Course_Exam_Box
-
                 courses={
                   filter == "all"
                     ? courses?.data?.batches
@@ -450,22 +450,24 @@ const CategoryPage = ({ title, from }) => {
             </Wrapper>
           </div>
 
-          {storeProducts?.data1?.products?.length > 0 && < div className="related-exambook">
-            <Wrapper>
-              <div className="related-exambook-upper">
-                <h1>
-                  Realated{" "}
-                  <span style={{ color: "var(--secondaryColor)" }}>
-                    Exam Books
-                  </span>
-                </h1>
-                <p>View All</p>
-              </div>
-              <div className="related-exambook-lower">
-                <BookBox books={storeProducts} />
-              </div>
-            </Wrapper>
-          </div>}
+          {storeProducts?.data1?.products?.length > 0 && (
+            <div className="related-exambook">
+              <Wrapper>
+                <div className="related-exambook-upper">
+                  <h1>
+                    Realated{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      Exam Books
+                    </span>
+                  </h1>
+                  <p>View All</p>
+                </div>
+                <div className="related-exambook-lower">
+                  <BookBox books={storeProducts} />
+                </div>
+              </Wrapper>
+            </div>
+          )}
 
           {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
             <div className="top_educators" id="educators">
@@ -478,23 +480,24 @@ const CategoryPage = ({ title, from }) => {
             </div>
           )}
 
-          {ebooks?.ebooks?.length > 0 && <div className="recomm-ebooks">
-            <Wrapper>
-              <div className="recomm-ebooks-upper">
-                <h1>
-                  Recommended{" "}
-                  <span style={{ color: "var(--secondaryColor)" }}>
-                    E-Books
-                  </span>
-                </h1>
-                <p>View All</p>
-              </div>
-              <div className="recomm-ebooks-lower">
-                <E_Book_Box ebooks={ebooks} />
-              </div>
-            </Wrapper>
-          </div>
-          }
+          {/* {ebooks?.ebooks?.length > 0 && (
+            <div className="recomm-ebooks">
+              <Wrapper>
+                <div className="recomm-ebooks-upper">
+                  <h1>
+                    Recommended{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      E-Books
+                    </span>
+                  </h1>
+                  <p>View All</p>
+                </div>
+                <div className="recomm-ebooks-lower">
+                  <E_Book_Box ebooks={ebooks} />
+                </div>
+              </Wrapper>
+            </div>
+          )} */}
           <div>
             <Wrapper>
               <Testimonial />
@@ -564,10 +567,11 @@ const CategoryPage = ({ title, from }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq data={faq} staticData={false} />
+              {/* <Faq data={faq} staticData={false} /> */}
+              <NewAccordian />
             </Wrapper>
           </div>
-        </div >
+        </div>
       )}
       <Footer />
     </>

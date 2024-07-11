@@ -1687,8 +1687,8 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res?.data?.data?.length == 0 && categoryId) {
-          if (window.innerWidth < 450) { getBanner('', 'APP'); }
-          else { getBanner('', 'WEB'); }
+          if (window.innerWidth < 450) { getBanner(categoryId, 'APP'); }
+          else { getBanner(categoryId, 'WEB'); }
 
         } else {
           setBanner(res?.data);

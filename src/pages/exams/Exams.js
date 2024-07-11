@@ -12,7 +12,7 @@ import ExamsBox from "../../components/Exams_Box/ExamsBox";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import BookCounselling from "../../components/Book_Counseling/BookCounseling";
 import Navbar from "../../components/Navbar/Navbar";
-
+import Loader from "../../components/Loader/Loader";
 
 const Exams = () => {
   const {
@@ -22,14 +22,14 @@ const Exams = () => {
     latestBlogs,
     categoryBlogs,
     courses,
-    getCourses
+    getCourses,
   } = useContext(CoursesData);
 
   useEffect(() => {
     getLatestBlogs(6);
     // getAllCategory();
     getBlogs();
-    getCourses('All', 8)
+    getCourses("All", 8);
     // getAllBlogs()
     // setItems(categoryBlogs.filter((item) => { return item.data.length > 0}));
   }, []);
@@ -51,7 +51,7 @@ const Exams = () => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary" />
+          <Loader />
         </div>
       ) : (
         <div>
