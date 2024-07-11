@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import "./NavBar.css";
-import logo from "../../../assets/logo.png";
+import logo from "../../../assets/campuslogo.jpg";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
 import DropdownOption from ".././../../components/Dropdown_option/DropdownOption";
@@ -245,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (

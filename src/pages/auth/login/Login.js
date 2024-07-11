@@ -20,7 +20,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import login_logo from "../../../assets/logo_store.png";
-import logo from "../../../assets/logo.png";
+import logo from "../../../assets/campuslogo.jpg";
 
 const Login = () => {
   const navigate = useNavigate();

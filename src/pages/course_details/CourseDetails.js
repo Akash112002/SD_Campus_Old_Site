@@ -37,6 +37,7 @@ import BookBox from "../../components/Book_box/BookBox";
 import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
 import { LazyLoadImage } from "react-lazy-load-image-component";
+import NewAccordian from "../../components/Accordian/NewAccordian";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -80,7 +81,7 @@ const CourseDetails = ({ from_after }) => {
     getEbooks({ page: 1, size: 25 });
   }, []);
 
-  console.log('Course', course)
+  console.log("Course", course);
 
   //slugs from url
   const { Id, batchSlug, categorySlug } = useParams();
@@ -218,7 +219,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -262,8 +263,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -384,8 +386,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -394,7 +396,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -602,9 +604,11 @@ const CourseDetails = ({ from_after }) => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          {course?.data?.faqs?.length > 0 && (
+          {/* {course?.data?.faqs?.length > 0 && (
             <Faq data={course?.data?.faqs} staticData={false} />
-          )}
+          )} */}
+
+          <NewAccordian />
         </Wrapper>
       </div>
 

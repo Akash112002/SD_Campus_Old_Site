@@ -53,6 +53,7 @@
 
 .newlogo > img {
   width: 3rem;
+  border-radius: 8px;
 }
 
 .noti_icon {

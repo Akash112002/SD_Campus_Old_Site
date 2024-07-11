@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Navbar.css";
-import logo from "../../assets/logo.png";
+import logo from "../../assets/campuslogo.jpg";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
@@ -15,7 +15,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
-import LoginDrawer from '../../pages/auth/loginDrawer/LoginDrawer'
+import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -273,7 +273,6 @@ const Navbar = ({ from, campaign }) => {
               </span>
             </div>
           </NavLink>
-
 
           <LoginDrawer />
           {!isLoggedIn && (

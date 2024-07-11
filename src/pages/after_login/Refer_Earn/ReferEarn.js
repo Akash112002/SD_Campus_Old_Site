@@ -64,7 +64,7 @@ const ReferEarn = () => {
               <div className="share_invite" data-aos="fade-left">
                 <div className="share_code_box">
                   <h2>Share Your Referral Code</h2>
-                  <p style={{ border: "1px solid white" }}></p>
+                  <p style={{ border: "1px solid #dfdfdf" }}></p>
                   <div className="share_lower">
                     <div className="share_code">
                       <p>{referralCode?.myReferralCode} </p>
