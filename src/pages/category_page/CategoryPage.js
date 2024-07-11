@@ -163,7 +163,7 @@ const CategoryPage = ({ title, from }) => {
   const handleClose = () => setOpen(false);
 
   useEffect(() => {
-    if (slug) { getAllStoreProduct('category65', "categoryFilter", 1, 9); }
+    if (slug) { getAllStoreProduct('', "categoryFilter", 1, 9, 'teaching'); }
   }, [slug])
 
 

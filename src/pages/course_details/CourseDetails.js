@@ -77,6 +77,8 @@ const CourseDetails = ({ from_after }) => {
     getEbooks({ page: 1, size: 25 });
   }, []);
 
+  console.log('Course', course)
+
   //slugs from url
   const { Id, batchSlug, categorySlug } = useParams();
 
@@ -139,7 +141,7 @@ const CourseDetails = ({ from_after }) => {
   //api call for products(Books)
   useEffect(() => {
     if (categorySlug) {
-      getAllStoreProduct("category65", "categoryFilter", 1, 9);
+      getAllStoreProduct("", "categoryFilter", 1, 9, 'teaching');
     }
   }, [categorySlug]);
 

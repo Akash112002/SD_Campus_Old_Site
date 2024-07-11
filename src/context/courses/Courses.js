@@ -122,7 +122,7 @@ export const CoursesDataContext = ({ children }) => {
   const [storeProducts, setStoreProducts] = useState();
 
 
-  const getAllStoreProduct = async (category, run, page, pageSize) => {
+  const getAllStoreProduct = async (category, run, page, pageSize, text) => {
 
     let filter = "";
     if (category) {
@@ -140,7 +140,7 @@ export const CoursesDataContext = ({ children }) => {
     if (run == "categoryFilter") {
       axios
         .get(
-          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/store/getStoreProducts?limit=200&categorySlug=${filter}&page=${page}&pageSize=${pageSize}`,
+          `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/store/getStoreProducts?limit=200&categorySlug=${filter}&page=${page}&pageSize=${pageSize}&text=${text}`,
           config
         )
         .then((res) => {
