@@ -36,6 +36,8 @@ import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import BookBox from "../../components/Book_box/BookBox";
 import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -70,7 +72,8 @@ const CourseDetails = ({ from_after }) => {
     ebooks,
     getEbooks,
     storeProducts,
-    getAllStoreProduct, setDrawerOpen
+    getAllStoreProduct,
+    setDrawerOpen,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -199,10 +202,11 @@ const CourseDetails = ({ from_after }) => {
         <Wrapper>
           <div className="course_details_upper_header">
             <div className="course_details_leftside">
-              <img
+              <LazyLoadImage
                 src={course?.data?.banner}
                 alt="detailbanner"
                 style={{ objectFit: "cover", width: "100%" }}
+                effect="blur"
               />
             </div>
             <div className="course_details_rightside">
@@ -212,7 +216,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -256,8 +260,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -378,8 +383,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -388,7 +393,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}

@@ -11,6 +11,7 @@ import { CircularProgress } from "@mui/material";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "../Loader/Loader";
+import { LazyLoadImage } from "react-lazy-load-image-component";
 
 const BookBox = ({ books }) => {
   //loading
@@ -120,7 +121,7 @@ const BookBox = ({ books }) => {
                 />
 
                 <div className="book_img__box">
-                  <img src={item?.featuredImage} alt="bookimg" />
+                  <LazyLoadImage src={item?.featuredImage} alt="bookimg" />
                 </div>
 
                 <div className="books_details">
