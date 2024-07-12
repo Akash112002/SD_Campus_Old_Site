@@ -37,7 +37,7 @@ export default function CounsellingCTA({ from }) {
         setOpen(true);
         localStorage.setItem(STORAGE_KEY, "true");
       }
-    }, 3000); // Delay of 3 seconds
+    }, 5000); // Delay of 5 sec
 
     // Clear STORAGE_KEY from localStorage when the component unmounts or the browser is closed
     window.addEventListener("beforeunload", clearLocalStorage);
@@ -47,7 +47,6 @@ export default function CounsellingCTA({ from }) {
       window.removeEventListener("beforeunload", clearLocalStorage);
     };
   }, []);
-
 
   const clearLocalStorage = () => {
     localStorage.removeItem(STORAGE_KEY);
@@ -88,7 +87,11 @@ export default function CounsellingCTA({ from }) {
             sx={{ m: 0, top: from == "home-page" ? "30px" : "" }}
             onClick={() => handleClose()}
           />
-          {from = "home-page" && <CounsilingPopup from="home-page" setOpen={setOpen} />}
+          {
+            (from = "home-page" && (
+              <CounsilingPopup from="home-page" setOpen={setOpen} />
+            ))
+          }
           {/* <Counselling from="home-page" setOpen={setOpen} /> */}
         </Sheet>
       </Modal>

@@ -74,7 +74,12 @@ const E_Book_Box = ({ from, ebooks }) => {
                     )}
                   </div>
                   <div className="ebook_box_mid">
-                    <h2>{item?.title}</h2>
+                    <h2>
+                      {item?.title.length > 50
+                        ? item?.title.slice(0, 50)
+                        : item?.title}
+                      ...
+                    </h2>
                     <div className="book-tags">
                       <div>
                         {" "}

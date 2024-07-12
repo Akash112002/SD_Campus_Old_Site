@@ -77,11 +77,11 @@ const CourseDetails = ({ from_after }) => {
     setDrawerOpen,
   } = useContext(CoursesData);
 
-  useEffect(() => {
-    getEbooks({ page: 1, size: 25 });
-  }, []);
+  // useEffect(() => {
+  //   getEbooks({ page: 1, size: 25 });
+  // }, []);
 
-  console.log("Course", course);
+  // console.log("Course", course);
 
   //slugs from url
   const { Id, batchSlug, categorySlug } = useParams();
@@ -487,7 +487,7 @@ const CourseDetails = ({ from_after }) => {
       ) : (
         ""
       )}
-
+      {/* 
       {ebooks?.ebooks?.length > 0 && (
         <div className="recomm-ebooks">
           <Wrapper>
@@ -503,7 +503,7 @@ const CourseDetails = ({ from_after }) => {
             </div>
           </Wrapper>
         </div>
-      )}
+      )} */}
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">
