@@ -7,7 +7,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { FaFacebookF } from "react-icons/fa";
 // import logo from "../../assets/logo_store.png";
-import logo from "../../assets/campuslogo.jpg";
+import logo from "../../assets/logo.png";
 import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 import { NavLink } from "react-router-dom";

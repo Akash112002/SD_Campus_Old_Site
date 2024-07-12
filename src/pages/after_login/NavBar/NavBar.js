@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState, useRef } from "react";
 import "./NavBar.css";
-import logo from "../../../assets/campuslogo.jpg";
+import logo from "../../../assets/logo.png";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
 import DropdownOption from ".././../../components/Dropdown_option/DropdownOption";
