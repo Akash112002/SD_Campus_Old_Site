@@ -95,7 +95,7 @@
 }
 
 .top_educators_yt_container {
-  padding: 1rem;
+  padding: 1rem 0rem;
 
   display: flex;
   flex-wrap: wrap;
@@ -215,6 +215,43 @@
 .option_box_upper {
   color: #000;
 }
+.related-exambook-upper,
+.recomm-ebooks-upper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.recomm-ebooks-upper > h1 {
+  font-size: 1.8rem;
+}
+
+.related-exambook-upper > h1 {
+  font-size: 1.8rem;
+}
+
+.related-exambook-upper > p {
+  font-size: 1.1rem;
+  color: var(--secondaryColor);
+  cursor: pointer;
+}
+.recomm-ebooks-upper > p {
+  font-size: 1.1rem;
+  color: var(--secondaryColor);
+  cursor: pointer;
+}
+
+.recomm-ebooks {
+  margin-top: 2rem;
+}
+
+.related-exambook {
+  margin-top: 2rem;
+}
+
+.related-exambook-lower {
+  padding: 0px 10px;
+}
 
 @media (max-width: 768px) {
   .category_upper > h2 {
@@ -232,7 +269,7 @@
 
   .top_educators_yt_container {
     align-items: center;
-    justify-content: center;
+    /* justify-content: center; */
   }
 
   .bottom_header_upper > h1 {

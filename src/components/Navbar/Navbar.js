@@ -15,6 +15,7 @@ import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
+import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -139,6 +140,10 @@ const Navbar = ({ from, campaign }) => {
       title: "Exams",
       path: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
+    // {
+    //   title: "E-Book",
+    //   path: "/ebook-page",
+    // },
   ];
 
   const navigate = useNavigate();
@@ -240,10 +245,12 @@ const Navbar = ({ from, campaign }) => {
             </ul>
           </div>
           <div className="gift_container">
-            <NavLink to='https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp' target="_blank">
+            <NavLink
+              to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              target="_blank"
+            >
               <img src={giftIcon} alt="gifticon" height="28px" />
             </NavLink>
-
           </div>
           <NavLink
             to={
@@ -267,6 +274,7 @@ const Navbar = ({ from, campaign }) => {
             </div>
           </NavLink>
 
+          <LoginDrawer />
           {!isLoggedIn && (
             <div
               className="login_signup"
@@ -274,9 +282,11 @@ const Navbar = ({ from, campaign }) => {
             >
               <NavLink
                 className="login_link"
-                to={`/login?ref=${window.location.href}`}
+                to={`/login?ref=${window.location.href}learning`}
               >
-                <p className="reg_btn">SignUp</p>
+                <p className="reg_btn " sty>
+                  SignUp
+                </p>
               </NavLink>
             </div>
           )}

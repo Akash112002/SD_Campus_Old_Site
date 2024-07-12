@@ -96,7 +96,7 @@ const CampaignPage2 = () => {
 
         <section className="course_cta">
           <div>
-            <CampaignCTA from="campaign" />
+            <CampaignCTA from="campaign" title='UGC NET Exams' />
           </div>
         </section>
 

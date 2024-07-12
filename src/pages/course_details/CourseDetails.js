@@ -33,6 +33,12 @@ import CloseIcon from "@mui/icons-material/Close";
 import playbtn from "../../assets/YT/playbtn.png";
 import ReactPlayer from "react-player";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
+import BookBox from "../../components/Book_box/BookBox";
+import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
+import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
+import { LazyLoadImage } from "react-lazy-load-image-component";
+import NewAccordian from "../../components/Accordian/NewAccordian";
+
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -64,9 +70,22 @@ const CourseDetails = ({ from_after }) => {
     lectures,
     setStickyNav,
     freePurchaseCourses,
+    ebooks,
+    getEbooks,
+    storeProducts,
+    getAllStoreProduct,
+    setDrawerOpen,
   } = useContext(CoursesData);
-  const { Id, batchSlug } = useParams();
-  //console.log(batchSlug)
+
+  useEffect(() => {
+    getEbooks({ page: 1, size: 25 });
+  }, []);
+
+  console.log("Course", course);
+
+  //slugs from url
+  const { Id, batchSlug, categorySlug } = useParams();
+
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(batchSlug);
@@ -81,7 +100,10 @@ const CourseDetails = ({ from_after }) => {
   const handleClickOpen = (from) => {
     if (localStorage.getItem("isLoggedIn")) {
       setOpen(true);
-    } else navigate(`/login?ref=${window.location.href}`);
+    } else {
+      setDrawerOpen(true);
+      // navigate(`/login?ref=${window.location.href}`);
+    }
   };
 
   // const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
@@ -101,10 +123,6 @@ const CourseDetails = ({ from_after }) => {
   };
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
-  console.log('Course Details', course?.data?.demoVideo)
-  // console.log('Course Details', course?.data?.isEmi)
-  // console.log('EMI Installment', emiInstallment)
-  // console.log("RRR", lectures?.data?.faculty)
 
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
@@ -117,15 +135,23 @@ const CourseDetails = ({ from_after }) => {
     top: "30%",
     left: "50%",
     transform: "translate(-50%, -50%)",
-    width: '100%',
+    width: "100%",
     height: 380,
     // backgroundColor: "#fff",
     borderRadius: "20px",
     boxShadow: 24,
   };
+
+  //api call for products(Books)
+  useEffect(() => {
+    if (course) {
+      getAllStoreProduct("", "categoryFilter", 1, 9, course?.data?.stream);
+    }
+  }, [course]);
+
   return (
     <>
-      {from_after !== 'after-login' && <Navbar from="courseDetails" />}
+      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -179,10 +205,11 @@ const CourseDetails = ({ from_after }) => {
         <Wrapper>
           <div className="course_details_upper_header">
             <div className="course_details_leftside">
-              <img
+              <LazyLoadImage
                 src={course?.data?.banner}
                 alt="detailbanner"
                 style={{ objectFit: "cover", width: "100%" }}
+                effect="blur"
               />
             </div>
             <div className="course_details_rightside">
@@ -192,7 +219,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
                   {(
@@ -236,8 +263,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -358,8 +386,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -368,7 +396,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -428,24 +456,54 @@ const CourseDetails = ({ from_after }) => {
         </Wrapper>
       </div>
 
-      {/* {localStorage.getItem("isLoggedIn") ? (
+      {storeProducts?.data1?.products?.length > 0 && (
+        <div className="related-exambook">
+          <Wrapper>
+            <div className="related-exambook-upper">
+              <h1>
+                Realated{" "}
+                <span style={{ color: "var(--secondaryColor)" }}>
+                  Exam Books
+                </span>
+              </h1>
+              <p>View All</p>
+            </div>
+            <div className="related-exambook-lower">
+              <BookBox books={storeProducts} />
+            </div>
+          </Wrapper>
+        </div>
+      )}
+
+      {course?.data?.teachers?.length > 0 ? (
         <div className="course_details_educators">
           <Wrapper>
-            <TopEducators from="Course Details" list={course?.data?.teachers} />
+            <TopEducators
+              from="Course Details"
+              list={lectures?.data?.faculty}
+            />
           </Wrapper>
         </div>
       ) : (
         ""
-      )} */}
-      {
-        course?.data?.teachers?.length > 0 ?
-          <div className="course_details_educators">
-            <Wrapper>
-              <TopEducators from="Course Details" list={lectures?.data?.faculty} />
-            </Wrapper>
-          </div>
-          : ""
-      }
+      )}
+
+      {ebooks?.ebooks?.length > 0 && (
+        <div className="recomm-ebooks">
+          <Wrapper>
+            <div className="recomm-ebooks-upper">
+              <h1>
+                Recommended{" "}
+                <span style={{ color: "var(--secondaryColor)" }}>E-Books</span>
+              </h1>
+              <p>View All</p>
+            </div>
+            <div className="recomm-ebooks-lower">
+              <E_Book_Box ebooks={ebooks} />
+            </div>
+          </Wrapper>
+        </div>
+      )}
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">
@@ -502,11 +560,7 @@ const CourseDetails = ({ from_after }) => {
         </div>
       </Modal>
 
-      <div
-        className="top_educators_yt"
-        data-aos="fade-right"
-        id="liveclasses"
-      >
+      <div className="top_educators_yt" data-aos="fade-right" id="liveclasses">
         <Wrapper>
           <div className="top_educators_yt_upper">
             <h1>Demo Classes</h1>
@@ -518,14 +572,17 @@ const CourseDetails = ({ from_after }) => {
                 key={index}
                 onClick={() => {
                   handleOpen();
-                  setlectTitle('Demo viewo');
+                  setlectTitle("Demo viewo");
                   setDemoLink(item);
                 }}
               >
                 {/* <ReactPlayer width={'100%'} height={300} url={item} /> */}
                 <img src={playbtn} alt="ytPoster" />
                 <div className="yt_description">
-                  <h1 style={{ textAlign: 'center' }}>{"Demo video - "}{index + 1}</h1>
+                  <h1 style={{ textAlign: "center" }}>
+                    {"Demo video - "}
+                    {index + 1}
+                  </h1>
                 </div>
               </div>
             ))}
@@ -547,7 +604,11 @@ const CourseDetails = ({ from_after }) => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          {course?.data?.faqs?.length > 0 && <Faq data={course?.data?.faqs} staticData={false} />}
+          {/* {course?.data?.faqs?.length > 0 && (
+            <Faq data={course?.data?.faqs} staticData={false} />
+          )} */}
+
+          <NewAccordian />
         </Wrapper>
       </div>
 
@@ -556,12 +617,6 @@ const CourseDetails = ({ from_after }) => {
           <Testimonial />
         </Wrapper>
       </div>
-
-      {/* <div className="india_top_educator_courses">
-        <Wrapper>
-          <India_TopEducators />
-        </Wrapper>
-      </div> */}
       <Footer />
     </>
   );

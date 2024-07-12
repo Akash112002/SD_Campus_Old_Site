@@ -14,6 +14,10 @@ import { MdOutlineLocalPhone } from "react-icons/md";
 import facility1 from "../../../../assets/centers/facility1.png";
 import facility2 from "../../../../assets/centers/facility2.png";
 import facility3 from "../../../../assets/centers/facility3.png";
+import facility4 from "../../../../assets/centers/facility4.png";
+import facility5 from "../../../../assets/centers/facility5.png";
+import facility6 from "../../../../assets/centers/facility6.png";
+
 import Faq from "../../../courses/asked_Ques/Faq";
 import { Parents } from "./parents/Parents";
 import BookCounselling from "../../../course_details/book_counselling/BookCounselling";
@@ -36,19 +40,19 @@ const CenterDetail = () => {
     },
     {
       title: "Added Benefits of Online Leaning",
-      img: facility3,
+      img: facility4,
     },
     {
       title: "High Tech And Equipped Library",
-      img: facility1,
+      img: facility3,
     },
     {
       title: "User-Friendly & Easy to use Digital Experience",
-      img: facility2,
+      img: facility5,
     },
     {
       title: "Regular attendance updates",
-      img: facility3,
+      img: facility6,
     },
   ];
   return (
@@ -60,14 +64,18 @@ const CenterDetail = () => {
             <div className="course_header_upper">
               <h1>
                 SD CAMPUS -{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>Ghaziabad</span>
+                <span style={{ color: "var(--secondaryColor)" }}>
+                  Ghaziabad
+                </span>
               </h1>
               <p>
                 <CiLocationOn className="header_icon" />
-                Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad, Uttar Pradesh 201005
+                Plot No-16, Block 7, Sector 5, Rajendra Nagar, Ghaziabad, Uttar
+                Pradesh 201005
               </p>
               <p>
-                <MdOutlineLocalPhone className="header_icon" /> <a href="tel:+917428186291">+917428186291</a>
+                <MdOutlineLocalPhone className="header_icon" />{" "}
+                <a href="tel:+917428186291">+917428186291</a>
               </p>
             </div>
             <div className="center_header_lower">

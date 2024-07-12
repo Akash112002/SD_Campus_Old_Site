@@ -12,7 +12,8 @@ import DOMPurify from "dompurify";
 import { Helmet } from "react-helmet-async";
 import Navbar from "../../components/Navbar/Navbar";
 import MetaTags from "../../components/MetaData/MetaTag";
-import { HeadProvider, Title, Link, Meta } from 'react-head';
+import { HeadProvider, Title, Link, Meta } from "react-head";
+import Loader from "../../components/Loader/Loader";
 const ExamsDetails = () => {
   const location = useLocation();
 
@@ -47,7 +48,10 @@ const ExamsDetails = () => {
         <Title>{blogById?.title}</Title>
         <Meta name="description" content={blogById?.excerptTitle} />
         <Meta name="keywords" content={blogById?.excerptTitle} />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
@@ -62,7 +66,6 @@ const ExamsDetails = () => {
         <Meta name="twitter:title" content={blogById?.title} />
         <Meta name="twitter:description" content={blogById?.excerptTitle} />
         <Meta name=" twitter:image" content={blogById?.featuredImage} />
-
       </HeadProvider>
 
       <Helmet>
@@ -70,54 +73,52 @@ const ExamsDetails = () => {
           {JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Article",
-            "headline": blogById?.title,
-            "description": blogById?.excerptTitle,
-            "datePublished": blogById?.createdAt,
-            "author": {
+            headline: blogById?.title,
+            description: blogById?.excerptTitle,
+            datePublished: blogById?.createdAt,
+            author: {
               "@type": "Person",
-              "name": "SD Campus Admin"
+              name: "SD Campus Admin",
             },
-            "publisher": {
+            publisher: {
               "@type": "Organization",
-              "name": "SD Campus",
-              "logo": {
+              name: "SD Campus",
+              logo: {
                 "@type": "ImageObject",
-                "url": blogById?.featuredImage
-              }
-            }
+                url: blogById?.featuredImage,
+              },
+            },
           })}
         </script>
 
         <script type="application/ld+json">
-          {
-            JSON.stringify({
-              "@context": "https://schema.org/",
-              "@type": "Organization",
-              "name": blogById?.title,
-              "url": window.location.href,
-              "logo": "https://www.sdcampus.com/logo.png",
-              "image": blogById?.featuredImage,
-              "email": "info@sdempire.co.in",
-              "description": blogById?.excerptTitle,
-              "address": {
-                "@type": "PostalAddress",
-                "postalCode": "201005",
-                "streetAddress": "Plot No-16, Block 7, Sector 5, Rajendra Nagar",
-                "addressCountry": "India",
-                "addressRegion": "Uttar Pradesh",
-                "addressLocality": "Ghaziabad"
-              },
-              "telephone": "7428394519",
-              "sameAs": [
-                "Facebook: https://www.facebook.com/sdcampus1",
-                "Instagram: https://www.instagram.com/sd_campus/",
-                "Youtube: https://www.youtube.com/@teachingexamssdcampus",
-                "Linkedin: https://www.linkedin.com/company/sd-campus/",
-                "Twitter: https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
-              ]
-            })}
+          {JSON.stringify({
+            "@context": "https://schema.org/",
+            "@type": "Organization",
+            name: blogById?.title,
+            url: window.location.href,
+            logo: "https://www.sdcampus.com/logo.png",
+            image: blogById?.featuredImage,
+            email: "info@sdempire.co.in",
+            description: blogById?.excerptTitle,
+            address: {
+              "@type": "PostalAddress",
+              postalCode: "201005",
+              streetAddress: "Plot No-16, Block 7, Sector 5, Rajendra Nagar",
+              addressCountry: "India",
+              addressRegion: "Uttar Pradesh",
+              addressLocality: "Ghaziabad",
+            },
+            telephone: "7428394519",
+            sameAs: [
+              "Facebook: https://www.facebook.com/sdcampus1",
+              "Instagram: https://www.instagram.com/sd_campus/",
+              "Youtube: https://www.youtube.com/@teachingexamssdcampus",
+              "Linkedin: https://www.linkedin.com/company/sd-campus/",
+              "Twitter: https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09",
+            ],
+          })}
         </script>
-
       </Helmet>
 
       {loading ? (
@@ -130,7 +131,7 @@ const ExamsDetails = () => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary" />
+          <Loader />
         </div>
       ) : (
         <div className="exam_details_wrapper">

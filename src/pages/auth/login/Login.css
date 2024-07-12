@@ -32,7 +32,7 @@
   -o-border-radius: 10px 0px 0px 10px;
 }
 
-.login_left>img {
+.login_left > img {
   height: 90%;
   position: absolute;
   left: 5%;
@@ -70,7 +70,7 @@
   margin-bottom: 2rem !important;
 }
 
-.login_right_input_container>p {
+.login_right_input_container > p {
   font-weight: 500;
   color: var(--textGray);
   text-align: center;
@@ -92,8 +92,9 @@
   gap: 20px;
 }
 
-.login_right_img>img {
+.login_right_img > img {
   width: 5rem;
+  border-radius: 8px;
   /* margin-bottom: 3rem; */
 }
 
@@ -140,7 +141,7 @@
 }
 
 @media (max-width: 1024px) {
-  .login_left>img {
+  .login_left > img {
     margin-left: 1rem;
     left: 2%;
     height: 75%;
@@ -169,7 +170,7 @@
     padding: 0 !important;
   }
 
-  .login_right_button_cont>button {
+  .login_right_button_cont > button {
     padding: 0 !important;
   }
 
@@ -183,7 +184,7 @@
     border-radius: 10px 10px 0px 0px;
   }
 
-  .login_right_img>img {
+  .login_right_img > img {
     width: 5rem !important;
     padding: 1rem;
     margin-top: 2rem;
@@ -198,7 +199,7 @@
     width: 100%;
   }
 
-  .login_right_input_container>p {
+  .login_right_input_container > p {
     font-size: 0.9rem;
   }
 
@@ -235,11 +236,11 @@
     width: 240px !important;
   }
 
-  .login_right_img>img {
+  .login_right_img > img {
     width: 5rem !important;
   }
 
-  .login_right_input_container>p {
+  .login_right_input_container > p {
     font-size: 0.8rem;
   }
 

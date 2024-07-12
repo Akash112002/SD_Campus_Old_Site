@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Banner.css";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
@@ -7,6 +7,7 @@ import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
+
 const Banner = ({ banner, from }) => {
   const settings = {
     infinite: true,
@@ -24,10 +25,14 @@ const Banner = ({ banner, from }) => {
 
   const { setSelectedCategory, setSelectedCategoryId, selectedCategoryId, setDropDownCategory, getBanner, dropdownCategory } = useContext(CoursesData)
   useEffect(() => {
+    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+    else { getBanner(selectedCategoryId, 'WEB'); }
 
-    getBanner(selectedCategoryId);
   }, [dropdownCategory]);
-  // console.log('banner', banner)
+
+
+
+
   return (
     <>
       <div>
@@ -82,7 +87,7 @@ const Banner = ({ banner, from }) => {
                     }
                     target={item.link === "link" ? "_blank" : "_self"}
                   >
-                    <img src={item.url} alt={item.title} />
+                    <img src={item?.url} alt={item.title} />
                   </p>
                 )}
               </div>

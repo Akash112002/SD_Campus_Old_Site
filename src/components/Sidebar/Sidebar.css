@@ -19,9 +19,11 @@
   width: 270px;
   transition: all 0.3s ease;
 }
+
 .open-responsive {
   transition: all 0.3s ease;
 }
+
 .not-open-responsive {
   transition: all 0.3s ease;
 }
@@ -32,6 +34,7 @@
   cursor: pointer;
   margin: 5px 30px;
 }
+
 .sidebar-container > ul {
   list-style-type: none;
   padding: 0;
@@ -127,6 +130,31 @@
   border-radius: 5px;
 }
 
+.mob-sidebar-icon {
+  font-size: 1.8rem;
+  color: #000;
+}
+
+.css-cveggr-MuiListItemIcon-root {
+  min-width: 40px !important;
+}
+
+@media (max-width: 768px) {
+  .sidebar3 {
+    display: none;
+  }
+
+  .after-login-mid {
+    margin-left: 0px !important;
+  }
+}
+
+@media (max-width: 500px) {
+  .social_media {
+    overflow-x: scroll;
+  }
+}
+
 @media (max-width: 375px) {
   .not-open-responsive {
     width: 50px;
@@ -200,9 +228,9 @@
     height: 20px;
   }
 
-  .quality_course_box {
+  /* .quality_course_box {
     width: 100%;
-  }
+  } */
 
   .course_box_description > p {
     font-size: 0.5rem;
@@ -312,10 +340,6 @@
 
   .after_login_channel_box > h2 {
     font-size: 0.9rem;
-  }
-
-  .social_media {
-    overflow-x: scroll;
   }
 
   .checkout_container {

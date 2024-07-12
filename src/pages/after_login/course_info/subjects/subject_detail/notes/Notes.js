@@ -23,9 +23,7 @@ import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
 import { pdfjs } from "react-pdf";
 
-
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
-
 
 const Notes = ({ subjectData }) => {
   const [open, setOpen] = useState(false);
@@ -117,13 +115,15 @@ const Notes = ({ subjectData }) => {
                                 className="close-button"
                                 onClick={closeModal}
                               />
-                              {resItem.file.fileLoc && resItem.file.fileLoc !== "" ? <Viewer
-                                fileUrl={resItem?.file?.fileLoc}
-                                plugins={[defaultLayoutPluginInstance]}
-                              /> : ""
-
-                              }
-
+                              {resItem.file.fileLoc &&
+                              resItem.file.fileLoc !== "" ? (
+                                <Viewer
+                                  fileUrl={resItem?.file?.fileLoc}
+                                  plugins={[defaultLayoutPluginInstance]}
+                                />
+                              ) : (
+                                ""
+                              )}
                             </div>
                           </div>
                         )}

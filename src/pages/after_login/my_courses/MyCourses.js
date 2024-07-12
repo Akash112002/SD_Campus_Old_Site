@@ -36,7 +36,8 @@ const MyCourses = ({ from }) => {
       // getCourses();
 
       getMyCourses();
-      getBanner();
+      if (window.innerWidth < 450) { getBanner('', 'APP'); }
+      else { getBanner('', 'WEB'); }
       getRecommendedCourses();
     } else {
       navigate("/login");

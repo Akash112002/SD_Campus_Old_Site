@@ -1,11 +1,11 @@
 .book_counselling_wrapper {
-  margin-top: 5rem;
+  margin-top: 3rem;
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   background: var(--secondaryColor);
-  padding: 0px 3rem;
+  padding: 0px 2rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -76,7 +76,7 @@
   outline: none;
   border: none;
   background: #ffb800;
-  padding: 10px 20px;
+  padding: 12px 20px;
   border-radius: 3px;
   -webkit-border-radius: 3px;
   -moz-border-radius: 3px;
@@ -98,6 +98,7 @@
 
 .or_contact {
   font-size: 12px;
+  margin-top: 3px;
 }
 
 @media (max-width: 920px) {

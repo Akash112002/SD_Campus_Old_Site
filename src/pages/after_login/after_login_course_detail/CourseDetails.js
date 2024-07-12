@@ -38,6 +38,7 @@ import {
   TwitterShareButton,
   WhatsappShareButton,
 } from "react-share";
+import NewAccordian from "../../../components/Accordian/NewAccordian";
 
 const CourseDetails = ({ from, list }) => {
   const { batchSlug } = useParams();
@@ -504,6 +505,7 @@ const CourseDetails = ({ from, list }) => {
             <div className="course_details_faq" id="faq-course-details">
               {course?.data?.faqs?.length > 0 && (
                 <Faq data={course?.data?.faqs} staticData={false} />
+                // <NewAccordian/>
               )}
             </div>
           </div>

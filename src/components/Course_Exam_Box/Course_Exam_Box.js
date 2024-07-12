@@ -21,7 +21,8 @@ import {
 
 const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const navigate = useNavigate();
-  const { freePurchaseCourses, loading } = useContext(CoursesData);
+  const { freePurchaseCourses, loading, setDrawerOpen } =
+    useContext(CoursesData);
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
@@ -269,7 +270,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                             }
                           } else {
                             navigate(
-                              `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                              setDrawerOpen(true)
+                              // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
                             );
                           }
                         }
@@ -437,7 +439,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           );
                         } else {
                           navigate(
-                            `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                            setDrawerOpen(true)
+                            // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
                           );
                         }
                       }
@@ -619,7 +622,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           );
                         } else {
                           navigate(
-                            `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
+                            setDrawerOpen(true)
+                            // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
                           );
                         }
                       }

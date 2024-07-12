@@ -29,7 +29,9 @@ const ViewAll = () => {
     getCourses(slug);
     getAllTestSeries(slug);
     setTimeout(() => {
-      getBanner(courses?.data?.batches ? courses?.data?.batches[0]?.category?.id : '')
+      if (window.innerWidth < 450) { getBanner(courses?.data?.batches ? courses?.data?.batches[0]?.category?.id : '', 'APP'); }
+      else { getBanner(courses?.data?.batches ? courses?.data?.batches[0]?.category?.id : '', 'WEB'); }
+
     }, 2000)
     // getBannner()
   }, []);

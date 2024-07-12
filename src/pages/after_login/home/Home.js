@@ -8,7 +8,7 @@ import { IoMdTime } from "react-icons/io";
 import CourseExamBox from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
-import { FaWhatsapp, FaWhatsappSquare } from "react-icons/fa";
+import { FaWhatsapp } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
 import referCoin from "../../../assets/coin1.png";
 import channel from "../../../assets/channel.png";
@@ -103,7 +103,8 @@ const Home = ({ from, todayClasses }) => {
   useEffect(() => {
     if (isLoggedIn) {
       getCourses(dropdownCategory, 4, "CategoryPage");
-      getBanner(selectedCategoryId);
+      if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+      else { getBanner(selectedCategoryId, 'WEB'); }
     } else {
       navigate("/login");
     }
@@ -183,10 +184,9 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${
-                      dropdownCategory == ""
-                        ? courses?.data?.batches?.[0]?.category?.slug
-                        : dropdownCategory
+                    `/learning/home/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
                     }/view-more/0`
                   )
                 }

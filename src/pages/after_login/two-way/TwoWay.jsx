@@ -19,10 +19,10 @@ let dayjs = require("dayjs");
 // const socket = io.connect("http://localhost:3003/mediasoup", {
 //     transports: ["websocket"],
 // });
-const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
-// const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
-//     transports: ["websocket"],
-// });
+// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
+    transports: ["websocket"],
+});
 
 const TwoWay = () => {
 
@@ -325,6 +325,7 @@ const TwoWay = () => {
                         return;
                     }
 
+
                     // creates a new WebRTC Transport to send media
                     // based on the server's producer transport params
                     // https://mediasoup.org/documentation/v3/mediasoup-client/api/#TransportOptions
@@ -459,6 +460,7 @@ const TwoWay = () => {
     const getProducers = () => {
         socket.emit("getProducers", "", (producerIds) => {
 
+            console.log('mine', producerIds)
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
@@ -704,8 +706,9 @@ const TwoWay = () => {
 
     // server informs the client of a new producer just joined
     socket.on("new-producer", ({ producerId, socketId, name, isAdmin }) => {
-        //console.log("new-producer", producerId, socketId, name, isAdmin);
+
         if (isAdmin) {
+
             setStreamStarted(true);
             signalNewConsumerTransport(producerId);
         }

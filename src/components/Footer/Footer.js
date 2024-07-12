@@ -22,8 +22,8 @@ const Footer = () => {
               <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
-                We ensures your comprehensive exam preparation for Defence, Sainik School, JNV
-                School and other competitive examinations.
+                We ensures your comprehensive exam preparation for Defence,
+                Sainik School, JNV School and other competitive examinations.
               </p>
             </div>
             <div className="call_us">
@@ -178,7 +178,8 @@ const Footer = () => {
             <hr style={{ background: "rgb(150, 3, 242)" }}></hr>
             <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
-              Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH PRIVATE LIMITED All rights reserved.{" "}
+              Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH
+              PRIVATE LIMITED All rights reserved.{" "}
             </p>
           </div>
         </Wrapper>

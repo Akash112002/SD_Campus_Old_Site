@@ -195,5 +195,67 @@
   font-size: 0.9rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 500px) {
+  .wallet_wrapper {
+    padding: 1rem;
+  }
+
+  .wallet_balance {
+    padding: 1.2rem 1.5rem;
+  }
+
+  .wallet_left {
+    gap: 12px;
+  }
+
+  .help_friends {
+    padding: 1rem;
+  }
+
+  .help_friends_left {
+    gap: 15px;
+    width: 90%;
+  }
+
+  .help_friends_left > h2 {
+    font-size: 1rem;
+  }
+
+  .help_friends_left > img {
+    width: 4rem;
+  }
+
+  .transaction_history_box {
+    padding: 1.3rem;
+  }
+
+  .transaction_left > img {
+    width: 3rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .transaction_left {
+    gap: 15px;
+  }
+
+  .wallet_left {
+    font-size: 0.8rem;
+  }
+
+  .wallet_balance > img {
+    width: 4rem;
+  }
+
+  .wallet_left > h1 {
+    font-size: 1.8rem;
+  }
+
+  .wallet_left > h2 {
+    font-size: 1.1rem;
+  }
+
+  .help_friends_left > h2 {
+    font-size: 0.9rem;
+  }
 }

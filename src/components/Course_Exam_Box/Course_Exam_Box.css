@@ -213,8 +213,9 @@
 
 .share_platforms {
   display: flex;
-  flex-direction: column;
+  flex-direction: column !important;
   gap: 1rem;
+  width: 8rem;
 }
 
 .share_platforms > div {
