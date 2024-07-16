@@ -12,6 +12,7 @@ import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Banner from "../home/banner/Banner";
 import { HeadProvider, Title, Link, Meta } from "react-head";
+import Loader from "../../components/Loader/Loader";
 
 const ViewAll = () => {
   const {
@@ -127,7 +128,7 @@ const ViewAll = () => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary" />
+          <Loader color="secondary" />
         </div>
       ) : (
         <div className="railway_wrapper">

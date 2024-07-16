@@ -25,7 +25,7 @@ const Explore = ({ category, setSelectedCategory }) => {
         style={{ position: "relative" }}
         data-aos="fade-up"
       >
-        <div className="explore_heading_arrow_box">
+        <div className="">
           <p className="explore_heading">
             Explore Exam Categories <br></br>
             <span>
