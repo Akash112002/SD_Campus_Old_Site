@@ -45,7 +45,7 @@ const NewAccordian = () => {
     }
   };
 
-  console.log("Active", active)
+
   return (
     <>
       <div className="container-fluid mt-5 mb-5">

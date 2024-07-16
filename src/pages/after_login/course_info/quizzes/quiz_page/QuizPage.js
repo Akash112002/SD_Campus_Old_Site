@@ -297,7 +297,7 @@ const QuizPage = () => {
       if (event.key === "Escape") {
         // onEscape();
         event.preventDefault();
-        console.log("I ll Not do anything");
+
       }
     };
 

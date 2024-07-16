@@ -460,7 +460,7 @@ const TwoWay = () => {
     const getProducers = () => {
         socket.emit("getProducers", "", (producerIds) => {
 
-            console.log('mine', producerIds)
+
             if (producerIds)
                 producerIds.forEach((id) => {
                     if (id?.isAdmin) {
@@ -476,7 +476,7 @@ const TwoWay = () => {
         //check if we are already consuming the remoteProducerId
 
         if (consumingTransports.includes(remoteProducerId)) {
-            console.log('Came in includes')
+
             return
         };
         consumingTransports.push(remoteProducerId);

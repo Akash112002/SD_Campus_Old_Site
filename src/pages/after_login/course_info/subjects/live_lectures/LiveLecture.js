@@ -143,7 +143,7 @@ const LiveLecture = ({ subjectData, from }) => {
     socket.on(
       "receive-message",
       (message, name, userIconUrl, batchName, batchId) => {
-        console.log(message, name, userIconUrl, batchName, batchId);
+
         arrivalMessage(message, name, userIconUrl, batchName, batchId);
         setNameOfUser(name);
         setIconIfUser(userIconUrl);

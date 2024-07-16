@@ -34,7 +34,7 @@ const Feeds = () => {
     setLoader(true);
     getAllFeed({ page: page, pageSize: 6 });
   }, [page]);
-  console.log(allFeed);
+
 
   useEffect(() => {
     if (allFeed) setLoader(false);

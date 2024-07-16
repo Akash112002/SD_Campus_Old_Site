@@ -132,28 +132,8 @@ const StepperBox = ({ coupon, course, from }) => {
 
 
     if (amount !== 0) {
-      console.log({
-        event: "begin_checkout",
-        coupon: verifyCouponResponse?.status
-          ? verifyCouponResponse?.data?.couponCode
-          : "",
-        paymentOption: 'online',
-        ecommerce: {
-          items: {
-            item_id: course.id,
-            item_name: course.batchName,
-            affiliation: course.categoryDetails.title,
 
-            discount: parseInt(course?.amount),
-            index: 0,
-            item_brand: "Book",
-            item_category: course.categoryDetails.title,
-            price: parseInt(course.amount),
-            quantity: 1,
-          }
 
-        },
-      })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -165,7 +145,7 @@ const StepperBox = ({ coupon, course, from }) => {
         paymentOption: 'online',
         ecommerce: {
           items: {
-            item_id: course.id,
+            item_id: course?._id ? course?._id : course?.id,
             item_name: course.title,
             affiliation: course.categoryDetails.title,
 
@@ -191,6 +171,17 @@ const StepperBox = ({ coupon, course, from }) => {
           payment_type: 'online' // Specify the type of payment method used
         },
       });
+      localStorage.setItem(
+        "cart",
+        JSON.stringify({
+          cart: course,
+          coupon: verifyCouponResponse?.status
+            ? verifyCouponResponse?.data?.couponCode
+            : "",
+          amount: course?.amount,
+          shippingCharges: 0,
+        })
+      );
       initiatePayment(dataForGenerate);
     }
     else {
@@ -204,29 +195,9 @@ const StepperBox = ({ coupon, course, from }) => {
 
   }
 
-  console.log({
-    event: "begin_checkout",
-    coupon: verifyCouponResponse?.status
-      ? verifyCouponResponse?.data?.couponCode
-      : "",
-    paymentOption: 'online',
-    ecommerce: {
-      items: {
-        item_id: course.id,
-        item_name: course.batchName,
-        affiliation: course.categoryDetails.title,
 
-        discount: parseInt(course?.amount),
-        index: 0,
-        item_brand: "Book",
-        item_category: course.categoryDetails.title,
-        price: parseInt(course.amount),
-        quantity: 1,
-      }
 
-    },
-  })
-  console.log('Co=>', course)
+
   return (
     <>
       <Box sx={{ width: "100%" }}>
