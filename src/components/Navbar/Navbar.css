@@ -13,6 +13,7 @@
 .logo img {
   width: 3.5rem;
   cursor: pointer;
+  border-radius: 8px;
 }
 
 .camp_store_icon {

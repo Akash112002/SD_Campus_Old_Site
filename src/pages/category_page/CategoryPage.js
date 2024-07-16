@@ -105,9 +105,9 @@ const CategoryPage = ({ title, from }) => {
     setDrawerOpen,
   } = useContext(CoursesData);
 
-  useEffect(() => {
-    getEbooks({ page: 1, size: 25 });
-  }, []);
+  // useEffect(() => {
+  //   getEbooks({ page: 1, size: 25 });
+  // }, []);
 
   const location = useLocation();
   // console.log(courses?.data?.length)
@@ -121,8 +121,11 @@ const CategoryPage = ({ title, from }) => {
     }
 
     // getAllTestSeries(slug);
-    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
-    else { getBanner(selectedCategoryId, 'WEB'); }
+    if (window.innerWidth < 450) {
+      getBanner(selectedCategoryId, "APP");
+    } else {
+      getBanner(selectedCategoryId, "WEB");
+    }
 
     getallYoutube(location?.state?.id);
   }, [slug]);
@@ -164,9 +167,16 @@ const CategoryPage = ({ title, from }) => {
   const handleClose = () => setOpen(false);
 
   useEffect(() => {
-    if (courses) { getAllStoreProduct('', "categoryFilter", 1, 9, courses?.data?.batches[0]?.category?.title); }
-  }, [courses])
-
+    if (courses) {
+      getAllStoreProduct(
+        "",
+        "categoryFilter",
+        1,
+        9,
+        courses?.data?.batches[0]?.category?.title
+      );
+    }
+  }, [courses]);
 
   return (
     <>
@@ -285,10 +295,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -367,7 +377,24 @@ const CategoryPage = ({ title, from }) => {
                 <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
                   Home
                 </span>{" "}
-                {">"}{" "}
+                <svg
+                  width="12"
+                  height="12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#arrow_svg__a)">
+                    <path
+                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                      fill="#757575"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="arrow_svg__a">
+                      <path fill="#fff" d="M0 0h12v12H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>
                 <span
                   className="primary_color"
                   style={{ textTransform: "capitalize" }}
@@ -441,8 +468,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}

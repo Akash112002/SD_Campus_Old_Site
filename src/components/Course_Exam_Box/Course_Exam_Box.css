@@ -2,7 +2,7 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 10px;
+  gap: 1rem;
   justify-content: flex-start;
   align-items: center;
   padding: 10px 0px;

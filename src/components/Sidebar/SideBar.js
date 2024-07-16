@@ -98,7 +98,7 @@ const SideBar = () => {
                       </Link>
                     </li>
 
-                    <li
+                    {/* <li
                       onClick={() => {
                         navigate("/learning/e-book/3");
                       }}
@@ -110,7 +110,7 @@ const SideBar = () => {
                           E-Book
                         </Tooltip>
                       </Link>
-                    </li>
+                    </li> */}
 
                     <li
                       onClick={() => {
@@ -287,7 +287,7 @@ const SideBar = () => {
                         </Link>
                       </Tooltip>
                     </li>
-                    <li
+                    {/* <li
                       onClick={() => {
                         navigate("/learning/e-book/3");
                       }}
@@ -300,7 +300,7 @@ const SideBar = () => {
                           <PiNotebookDuotone className="drawer_icon" />
                         </Link>
                       </Tooltip>
-                    </li>
+                    </li> */}
 
                     <li
                       onClick={() => {

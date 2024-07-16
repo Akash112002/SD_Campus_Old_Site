@@ -11,7 +11,11 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
 
   const [isOpen, setIsOpen] = useState(false);
 
-  const [show, setShow] = useState({ tags: false, price: false, language: false })
+  const [show, setShow] = useState({
+    tags: false,
+    price: false,
+    language: false,
+  });
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -21,11 +25,11 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
 
   useEffect(() => {
     if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
+      document.addEventListener("mousedown", handleClickOutside);
     }
 
     return () => {
-      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener("mousedown", handleClickOutside);
     };
   }, [isOpen]);
 
@@ -41,7 +45,7 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
         <div className="all_ebook_container">
           <div className="all_ebook_upper" data-aos="fade-left">
             <>
-              <div className="filter-container" >
+              <div className="filter-container">
                 {" "}
                 <p className="ebook-filter" onClick={toggleDropdown}>
                   <MdTune />
@@ -52,7 +56,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                   {isOpen && (
                     <div className="booklist_filter_box" ref={modalRef}>
                       <h3>Filters</h3>
-
 
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       <div
@@ -67,15 +70,13 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                         {" "}
                         <p className="cat_title">Tags</p>{" "}
                         {show?.tags ? <LuMinus /> : <LuPlus />}
-
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       {show?.tags && (
                         <>
                           <div
-                            style={{ cursor: 'pointer' }}
+                            style={{ cursor: "pointer" }}
                             onClick={() => {
-
                               setFilter((prev) => ({
                                 ...prev,
                                 text: null,
@@ -87,7 +88,7 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                               id={"all"}
                               name="tags"
                               type="radio"
-                            // defaultChecked={true}
+                              // defaultChecked={true}
                             />
                           </div>
                           {tagsArray?.map((item, index) => {
@@ -125,7 +126,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                       >
                         <p className="cat_title"> Price</p>
                         {show?.price ? <LuMinus /> : <LuPlus />}
-
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       {show?.price && (
@@ -137,7 +137,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
 
                                 priceMin: 0,
                                 priceMax: 999,
-
                               }));
                             }}
                           >
@@ -151,7 +150,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
 
                                 priceMin: 999,
                                 priceMax: 1999,
-
                               }));
                             }}
                           >
@@ -165,7 +163,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
 
                                 priceMin: 1999,
                                 priceMax: 999999,
-
                               }));
                             }}
                           >
@@ -186,7 +183,6 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                       >
                         <p className="cat_title">Language</p>
                         {show?.language ? <LuMinus /> : <LuPlus />}
-
                       </div>
                       <p style={{ border: "1px solid #dfdfdf" }}></p>
                       {show?.language && (
@@ -211,8 +207,8 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                               }));
                             }}
                           >
-                            <label for='hi'>Hindi</label>
-                            <input id='hi' type="radio" name="language" />
+                            <label for="hi">Hindi</label>
+                            <input id="hi" type="radio" name="language" />
                           </div>
                           <div
                             onClick={() => {
@@ -222,8 +218,8 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                               }));
                             }}
                           >
-                            <label for='enhi'>English + Hindi</label>
-                            <input id='enhi' type="radio" name="language" />
+                            <label for="enhi">English + Hindi</label>
+                            <input id="enhi" type="radio" name="language" />
                           </div>
                         </>
                       )}
@@ -240,14 +236,23 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                     </div>
                   )}
                 </div>
-                {tagsArray.map((item) => (
-                  <p className="filter-opt" style={{ border: filter?.text == item && '1px solid #b042f5', color: filter?.text == item && '#b042f5 ' }} onClick={() => {
-                    setFilter((prev) => ({
-                      ...prev,
-                      text: item,
-                    }));
-                  }}>{item}</p>
-                ))}
+                {/* {tagsArray.map((item) => (
+                  <p
+                    className="filter-opt"
+                    style={{
+                      border: filter?.text == item && "1px solid #b042f5",
+                      color: filter?.text == item && "#b042f5 ",
+                    }}
+                    onClick={() => {
+                      setFilter((prev) => ({
+                        ...prev,
+                        text: item,
+                      }));
+                    }}
+                  >
+                    {item}
+                  </p>
+                ))} */}
               </div>
             </>
           </div>
@@ -256,7 +261,7 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
             <E_Book_Box ebooks={ebooks} />
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

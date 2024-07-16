@@ -245,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (

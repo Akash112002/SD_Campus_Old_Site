@@ -311,6 +311,7 @@
   background: #f2ecff;
   padding: 1rem;
   border-radius: 0px 0px 10px 10px;
+  align-items: center;
 }
 
 .shishak_refer_earn_lower > div {
@@ -337,5 +338,48 @@
 
   .batches_box {
     width: 250px;
+  }
+}
+
+@media (max-width: 500px) {
+  .refer_gift_container {
+    padding: 10px;
+    width: 11rem;
+  }
+
+  .gift_icon {
+    font-size: 1.1rem;
+  }
+
+  .refer_gift_container > p {
+    font-size: 0.8rem;
+  }
+
+  .shishak_upper_left > h2 {
+    font-size: 1.1rem;
+  }
+  .shishak_upper_left > p {
+    font-size: 0.8rem;
+  }
+
+  .shishak_upper_right > img {
+    width: 8rem;
+  }
+
+  .home_share_icon {
+    height: 35px;
+    width: 35px;
+  }
+  .home_code_copy,
+  .home_invite {
+    padding: 5px 8px;
+  }
+
+  .shishak_refer_earn_upper {
+    justify-content: center;
+  }
+
+  .shishak_upper_left {
+    width: 100%;
   }
 }

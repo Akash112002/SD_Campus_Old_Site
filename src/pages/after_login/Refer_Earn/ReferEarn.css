@@ -51,7 +51,7 @@
 }
 
 .share_code_box > h2 {
-  padding: 1.2rem;
+  padding: 1rem;
   text-align: center;
   font-weight: 600;
   font-size: 1.3rem;
@@ -272,7 +272,7 @@
   }
 
   .share_code_box > h2 {
-    padding: 1rem;
+    padding: 12px;
     font-size: 1.2rem;
   }
 
@@ -286,7 +286,7 @@
   }
 
   .share_code {
-    width: 9rem;
+    width: 10rem;
   }
 
   .invite_box {
@@ -318,4 +318,96 @@
 }
 
 @media (max-width: 500px) {
+  .refer-earn_container {
+    gap: 2rem;
+  }
+  .refer-earn_wrapper {
+    padding: 14px;
+  }
+  .earn_cash > h1 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    width: 60%;
+  }
+  .earn_cash > img {
+    width: 4rem;
+  }
+
+  .earn_cash {
+    padding: 15px;
+  }
+
+  .share_code > p {
+    font-size: 0.7rem;
+  }
+
+  .share_code {
+    padding: 8px 5px;
+    gap: 5px;
+    width: 7rem;
+  }
+
+  .refer_copy_icon {
+    font-size: 0.8;
+  }
+
+  .css-i4bv87-MuiSvgIcon-root {
+    font-size: 1rem !important;
+  }
+
+  .invite_box {
+    gap: 5px;
+    width: 8rem;
+    padding: 8px 6px;
+  }
+
+  .invite_box > p {
+    font-size: 0.7rem;
+  }
+
+  .refer_wp_icon {
+    font-size: 0.9rem;
+  }
+
+  .share_lower {
+    padding: 10px;
+    gap: 5px;
+    justify-content: space-around;
+  }
+
+  .share_code_box {
+    height: 8rem;
+  }
+
+  .refer_share_icon {
+    font-size: 0.9rem;
+  }
+  .share_container {
+    height: 30px;
+    width: 30px;
+  }
+}
+
+@media (max-width: 350px) {
+  .earn_cash > h1 {
+    font-size: 1rem;
+    font-weight: 500;
+    width: 70%;
+  }
+  .earn_cash > img {
+    width: 3.5rem;
+  }
+
+  .how_it_works_lower {
+    padding: 15px 12px;
+  }
+
+  .how_it_works_lower > div > p {
+    font-size: 0.8rem;
+  }
+
+  .refer_t_c_text {
+    width: 100%;
+    font-size: 0.9rem;
+  }
 }
