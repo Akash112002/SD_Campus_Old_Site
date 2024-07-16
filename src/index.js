@@ -14,6 +14,13 @@ import { HeadProvider, Title, Link, Meta } from "react-head";
 import { Helmet } from "react-helmet";
 import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 import "react-lazy-load-image-component/src/effects/blur.css";
+import TagManager from "react-gtm-module";
+
+
+const tagManagerArgs = {
+  gtmId: "GTM-MMFGCKNV",
+};
+TagManager.initialize(tagManagerArgs);
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 <HeadProvider>

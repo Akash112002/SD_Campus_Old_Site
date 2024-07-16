@@ -17,6 +17,10 @@ const OrderStatus = () => {
         // setTimeout(() => { navigate('/orders') }, 2000)
 
     }, [])
+
+
+
+    
     return (
         <div style={{ width: '100%', height: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
             <img src='' alt='failed' style={{ height: '100px', width: '100px' }} />
