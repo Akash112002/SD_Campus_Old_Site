@@ -97,8 +97,7 @@
   border-radius: 8px;
   font-size: 0.9rem;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
-  transition: 0.2s all ease;
-  cursor: pointer;
+  transition: 0.3s all ease;
 }
 
 .circle_line {
@@ -137,7 +136,7 @@
 .usp_right_keys > p:hover {
   background: var(--secondaryColor);
   color: #fff;
-  transform: scale(1.06);
+  transform: scale(1.04);
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
 }
 
