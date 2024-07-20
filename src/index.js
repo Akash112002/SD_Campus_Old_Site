@@ -18,7 +18,7 @@ import TagManager from "react-gtm-module";
 
 
 const tagManagerArgs = {
-  gtmId: "GTM-MMFGCKNV",
+  gtmId: process.env.GTM_ID,
 };
 TagManager.initialize(tagManagerArgs);
 

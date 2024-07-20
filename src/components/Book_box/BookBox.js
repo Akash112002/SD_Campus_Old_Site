@@ -132,8 +132,7 @@ const BookBox = ({ books }) => {
                         : item?.title}
                       ...
                     </p>
-                    {/* <p className="book-tag">{item.tag}</p> */}
-                    <p className="book-tag">Study</p>
+                    <p className="book-tag">{item.tag}</p>
                     <div className="price_details">
                       <p>
                         ₹{item?.salePrice}
@@ -170,7 +169,7 @@ const BookBox = ({ books }) => {
                           backgroundColor: "var(--secondaryColor)",
                         }}
                       >
-                        <p>BADGE</p>
+                        <p>{item?.badge}</p>
                       </span>
                     </div>
                   </div>
@@ -181,7 +180,7 @@ const BookBox = ({ books }) => {
                         if (e?.target.innerText == "Go To Bag") {
                           if (localStorage?.getItem("isLoggedIn")) {
                             window.open(
-                              `http://localhost:3001/cart?token=${localStorage.getItem(
+                              `https://store.sdcampus.com/cart?token=${localStorage.getItem(
                                 "token"
                               )}`
                             );
