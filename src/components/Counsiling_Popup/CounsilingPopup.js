@@ -5,7 +5,7 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import starImg from "../../assets/star.png";
 import { IoMdClose } from "react-icons/io";
 import { CoursesData } from "../../context/courses/Courses";
-import { useSearchParams } from "react-router-dom";
+import { NavLink, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import toast from "react-hot-toast";
 
@@ -16,7 +16,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   let utm_campaign = searchParams.get("utm_campaign");
   let utm_source = searchParams.get("utm_source");
   let utm_medium = searchParams.get("utm_medium");
-
 
   useEffect(() => {
     if (utm_campaign) {
@@ -51,7 +50,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
     utm_medium: "",
   });
 
-
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
@@ -60,7 +58,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
       utm_medium: utm_medium,
     }));
   }, [utm_campaign, utm_source, utm_medium]);
-
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -91,7 +88,6 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
         localStorage.setItem("counsellingFormSubmitted", true);
         setOpen(false);
       }
-
 
       postCTA(userDetails);
       setUserDetails({
@@ -180,12 +176,16 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
                 <span className="primary_color">
                   {" "}
                   &nbsp;
-                  <u>Terms of service</u>
+                  <NavLink to="/terms-and-conditions">
+                    <u className="primary_color">Terms of service</u>
+                  </NavLink>
                 </span>{" "}
                 and
-                <span className="primary_color">
-                  &nbsp; <u>Privacy policy</u>
-                </span>
+                <NavLink to="/privacy-policy">
+                  <span className="primary_color">
+                    &nbsp; <u>Privacy policy</u>
+                  </span>
+                </NavLink>
               </p>
             </div>
           </div>

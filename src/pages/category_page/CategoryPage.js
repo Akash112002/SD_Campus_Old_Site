@@ -113,7 +113,7 @@ const CategoryPage = ({ title, from }) => {
   // console.log(courses?.data?.length)
   const navigate = useNavigate();
   useEffect(() => {
-    // console.log('hir')
+
     // getCourses(location?.state?.name);
     getFAQs({ type: "category", id: selectedCategoryId });
     if (slug) {
@@ -121,8 +121,11 @@ const CategoryPage = ({ title, from }) => {
     }
 
     // getAllTestSeries(slug);
-    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
-    else { getBanner(selectedCategoryId, 'WEB'); }
+    if (window.innerWidth < 450) {
+      getBanner(selectedCategoryId, "APP");
+    } else {
+      getBanner(selectedCategoryId, "WEB");
+    }
 
     getallYoutube(location?.state?.id);
   }, [slug]);
@@ -164,9 +167,16 @@ const CategoryPage = ({ title, from }) => {
   const handleClose = () => setOpen(false);
 
   useEffect(() => {
-    if (courses) { getAllStoreProduct('', "categoryFilter", 1, 9, courses?.data?.batches[0]?.category?.title); }
-  }, [courses])
-
+    if (courses) {
+      getAllStoreProduct(
+        "",
+        "categoryFilter",
+        1,
+        9,
+        courses?.data?.batches[0]?.category?.title
+      );
+    }
+  }, [courses]);
 
   return (
     <>
@@ -367,7 +377,24 @@ const CategoryPage = ({ title, from }) => {
                 <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
                   Home
                 </span>{" "}
-                {">"}{" "}
+                <svg
+                  width="12"
+                  height="12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#arrow_svg__a)">
+                    <path
+                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                      fill="#757575"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="arrow_svg__a">
+                      <path fill="#fff" d="M0 0h12v12H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>
                 <span
                   className="primary_color"
                   style={{ textTransform: "capitalize" }}
@@ -480,7 +507,7 @@ const CategoryPage = ({ title, from }) => {
             </div>
           )}
 
-          {/* {ebooks?.ebooks?.length > 0 && (
+          {ebooks?.ebooks?.length > 0 && (
             <div className="recomm-ebooks">
               <Wrapper>
                 <div className="recomm-ebooks-upper">
@@ -497,7 +524,7 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </Wrapper>
             </div>
-          )} */}
+          )}
           <div>
             <Wrapper>
               <Testimonial />

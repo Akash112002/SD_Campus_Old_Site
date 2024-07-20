@@ -75,7 +75,6 @@ const Ebook_Details = ({ from, ebooks }) => {
     }
   }, [slug]);
 
-
   const [isOpen, setIsOpen] = useState(true);
   const [dropdown, setDropdown] = useState({
     description: true,
@@ -90,10 +89,10 @@ const Ebook_Details = ({ from, ebooks }) => {
   //setting preview link
   useEffect(() => {
     if (specificEbook) {
-      setLoading(false)
-      setPreviewLink(specificEbook?.samplePdfs[0]?.fileLoc)
+      setLoading(false);
+      setPreviewLink(specificEbook?.samplePdfs[0]?.fileLoc);
     }
-  }, [specificEbook])
+  }, [specificEbook]);
 
   //modal
   const [open, setOpen] = React.useState(false);
@@ -108,9 +107,6 @@ const Ebook_Details = ({ from, ebooks }) => {
   const navigate = useNavigate();
 
   const [modalOpen, setModalOpen] = useState(false);
-
-
-
 
   return (
     <>
@@ -200,24 +196,21 @@ const Ebook_Details = ({ from, ebooks }) => {
           {/* Modal End */}{" "}
           <div className="ebook_details_container">
             <Pdf_Popup
-              url={
-                from !== "myebook"
-                  ? previewLink : ""
-              }
+              url={from !== "myebook" ? previewLink : ""}
               open={open}
               setOpen={setOpen}
             />
             <div className="ebook_detail_left" data-aos="fade-left">
               <div className="ebook_img_container">
                 <img src={specificEbook?.featuredImage} alt="mainimg" />
-                <div className="ebook_lower_img">
+                {/* <div className="ebook_lower_img">
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
-                </div>
+                </div> */}
               </div>
 
               <div className="ebook-left-btns">
@@ -331,11 +324,14 @@ const Ebook_Details = ({ from, ebooks }) => {
                                   </p>
                                 </div>
 
-                                <MdOutlineRemoveRedEye className="pdf-icon" onClick={(e) => {
-                                  e.stopPropagation()
-                                  setPreviewLink(item?.fileLoc)
-                                  setOpen(true)
-                                }} />
+                                <MdOutlineRemoveRedEye
+                                  className="pdf-icon"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setPreviewLink(item?.fileLoc);
+                                    setOpen(true);
+                                  }}
+                                />
                               </div>
                               <p style={{ border: "1px solid #dfdfdf" }}></p>
                             </>

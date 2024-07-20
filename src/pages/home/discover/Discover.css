@@ -1,11 +1,11 @@
 .explore_heading_arrow_box {
-  display: flex;
-  justify-content: space-around;
+  /* display: flex;
+  justify-content: space-around; */
 }
 
 .explore_left_icon {
   position: absolute;
-  right: 4rem;
+  right: 3rem;
   border: 1px solid var(--dimBlack);
   border-radius: 50%;
   cursor: pointer;
@@ -15,7 +15,7 @@
 
 .explore_right_icon {
   position: absolute;
-  right: 2rem;
+  right: 1rem;
   border: 1px solid var(--dimBlack);
   border-radius: 50%;
   cursor: pointer;

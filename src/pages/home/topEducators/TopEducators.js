@@ -47,26 +47,24 @@ const TopEducators = ({ from, list }) => {
         {from !== "Course Details" && (
           <>
             {" "}
-            <div>
+            <div className="top-educator-icon">
               <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}>
                 {" "}
                 India's Top <span className="primary_color">Educators</span> To
                 Learn From{" "}
               </h1>
-              <div className="explore_heading_arrow_box">
-                <div>
-                  <KeyboardArrowLeftIcon
-                    fontSize="large"
-                    onClick={() => handleClick("backward")}
-                    className="explore_left_icon"
-                  />
+              <div className="top-educator-icon-btn">
+                <KeyboardArrowLeftIcon
+                  fontSize="large"
+                  onClick={() => handleClick("backward")}
+                  className="explore_left_icon"
+                />
 
-                  <KeyboardArrowRightIcon
-                    fontSize="large"
-                    className="explore_right_icon"
-                    onClick={() => handleClick("forward")}
-                  />
-                </div>
+                <KeyboardArrowRightIcon
+                  fontSize="large"
+                  className="explore_right_icon"
+                  onClick={() => handleClick("forward")}
+                />
               </div>
             </div>
             <div

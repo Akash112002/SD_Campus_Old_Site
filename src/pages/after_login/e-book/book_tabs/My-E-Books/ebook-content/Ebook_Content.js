@@ -62,7 +62,7 @@ const Ebook_Content = () => {
 
   //dropdown
   const [active, setActive] = useState(0)
-  console.log(active)
+
 
   return (
     <>
@@ -107,11 +107,9 @@ const Ebook_Content = () => {
                 <div className="ebook-sub" key={index} >
                   <div className="ebook-sub-upper" onClick={(e) => {
                     e.preventDefault()
-                    console.log('up')
-                    console.log(active, index)
-                    console.log(active == index)
+
                     if (index == active) {
-                      console.log('aaya idr')
+
                       setActive(-1)
                     } else setActive(index)
 
@@ -148,7 +146,7 @@ const Ebook_Content = () => {
                             <MdOutlineRemoveRedEye
                               className="chapter-icon"
                               style={{ cursor: "pointer" }} onClick={(e) => {
-                                console.log('Hello')
+
 
                                 navigate(`/ebook-pdf/${ebookId}/${i?.topicId}`)
                               }}

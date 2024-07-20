@@ -19,6 +19,8 @@ import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
 import Cookies from "js-cookie";
+import { pushToDataLayer } from '../../gtm/gtm'
+
 const history = createBrowserHistory();
 export const CoursesData = createContext();
 export const CoursesDataContext = ({ children }) => {
@@ -767,7 +769,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //quiz-submission
   const attemptQuiz = (details) => {
-    console.log()
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -1365,6 +1367,37 @@ export const CoursesDataContext = ({ children }) => {
           if (from == "CategoryPage" && res?.data?.status == false) {
             navigate("/404");
           } else {
+            if (stream !== '') {
+
+              pushToDataLayer({
+                ecommerce: null,  // Clear the previous ecommerce object.
+              });
+              pushToDataLayer({
+                event: "view_item_list",
+                ecommerce: {
+                  item_list_id: res?.data?.data?.batches?.category?.id,
+                  item_list_name: res?.data?.data?.batches?.category?.title,
+                  items: res?.data?.data?.batches?.map((item) => {
+                    return {
+                      item_id: item.id,
+                      item_name: item.batchName,
+                      affiliation: item.category.title,
+                      coupon: "",
+                      discount: 0,
+                      index: 0,
+                      item_category: item.category.title,
+
+                      item_list_id: item?.category?.id,
+                      item_list_name: item?.category?.title,
+                      item_brand: "Book",
+
+                      price: parseInt(item.salePrice),
+                      quantity: 1
+                    }
+                  })
+                }
+              });
+            }
             setCourses(res?.data);
             setLoading(false);
           }
@@ -1392,6 +1425,32 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res?.data?.status) {
+          if (slug) {
+
+            pushToDataLayer({
+              ecommerce: null,  // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "view_item",
+              ecommerce: {
+                currency: "INR",
+                value: parseInt(res?.data?.data?.amount),
+                items: {
+                  item_id: res?.data?.data?.id,
+                  item_name: res?.data?.data?.batchName,
+                  affiliation: res?.data?.data?.categoryDetails.title,
+                  coupon: "",
+                  discount: parseInt(res?.data?.data?.discount),
+                  index: 0,
+                  item_brand: "Book",
+                  item_category: res?.data?.data?.categoryDetails.title,
+                  price: parseInt(res?.data?.salePrice),
+                  quantity: 1
+                }
+
+              }
+            });
+          }
           setCourse(res?.data);
           setSelectedPlan(res?.data?.data?.emiOptions[0]);
         } else {
@@ -2032,6 +2091,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //Payment Gateway
   const initiatePayment = async (details) => {
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -2042,6 +2102,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = details;
 
+
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
@@ -2049,7 +2110,10 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
+        localStorage.setItem('orderId', res?.data?.orderId);
+
         setInitiatePaymnetDetails(res?.data);
+
         setVerifyCouponResponse("");
         window.location.href = res?.data?.data?.paymentUrl;
       })

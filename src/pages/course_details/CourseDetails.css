@@ -74,7 +74,7 @@
   align-items: flex-start;
 }
 
-.course_details_leftside > img {
+.course_details_leftside > span > img {
   width: 100%;
   border-radius: 10px;
   -webkit-border-radius: 10px;
