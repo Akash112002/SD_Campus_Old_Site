@@ -67,7 +67,6 @@ const EbookPdf = () => {
     }, [ebookTopic])
 
 
-    console.log(ebookTopic)
 
     const { isSidebarExpanded } = useContext(CoursesData);
 
@@ -105,7 +104,7 @@ const EbookPdf = () => {
 
             // Prevent F12 key and Ctrl+Shift+I (Chrome & Firefox)
             window.addEventListener('keydown', function (event) {
-                console.log(event)
+               
                 if (
                     event.key === 'F12' ||
                     (event.ctrlKey && event.shiftKey && event.key === 'I')

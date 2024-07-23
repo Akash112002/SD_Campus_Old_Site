@@ -101,6 +101,9 @@ const BookBox = ({ books }) => {
           books?.data1?.products?.map((item, index) => (
             <div key={index}>
               <div
+                onClick={() => {
+                  window.open(`https://store.sdcampus.com/p/${item?.slug}`)
+                }}
                 //   key={index + 1}
                 className="book_box"
               //   style={{

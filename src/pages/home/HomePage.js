@@ -39,6 +39,7 @@ import EmailNotifiPopup from "../../components/EmailPopup/EmailNotifiPopup";
 import AddEmailPopup from "../../components/EmailPopup/AddEmailPopup";
 import NamePopup from "../../components/NamePopup/NamePopup";
 import PushNoti from "../../components/NotificationPopup/PushNoti";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -109,6 +110,37 @@ const HomePage = () => {
   }, [isSmallScreen]);
 
   // console.log(selectedCategory)
+
+  //page event
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+      console.log({
+        event: "view_page",
+        page: 'Home Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Home Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+    }
+  }, [])
   return (
     <>
       <div className="home-scroll">

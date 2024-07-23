@@ -16,6 +16,7 @@ import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
 import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -218,7 +219,25 @@ const Navbar = ({ from, campaign }) => {
                 <React.Fragment key={index}>
                   {item.title === "Store" && "Search" ? (
                     <>
-                      <li className="mobile_li">
+                      <li className="mobile_li" onClick={() => {
+                        console.log({
+                          event: "view_store",
+                          ecommerce: {
+
+
+                          },
+                        })
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event: "view_store",
+                          ecommerce: {
+
+
+                          },
+                        });
+                      }}>
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
@@ -233,8 +252,26 @@ const Navbar = ({ from, campaign }) => {
                       </li>
                     </>
                   ) : (
-                    <li key={index}>
-                      <div>{item?.icon ? item.icon : null}</div>
+                    <li key={index} onClick={() => {
+                      console.log({
+                        event: item?.title == 'Test Series' ? "view_test_series" : 'view_exams',
+                        ecommerce: {
+
+
+                        },
+                      })
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: item?.title == 'Test Series' ? "view_test_series" : 'view_exams',
+                        ecommerce: {
+
+
+                        },
+                      });
+                    }}>
+                      <div >{item?.icon ? item.icon : null}</div>
                       <NavLink className="title" to={item.path} target="_blank">
                         {item.title}
                       </NavLink>
@@ -249,7 +286,25 @@ const Navbar = ({ from, campaign }) => {
               to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
               target="_blank"
             >
-              <img src={giftIcon} alt="gifticon" height="28px" />
+              <img src={giftIcon} alt="gifticon" height="28px" onClick={() => {
+                console.log({
+                  event: "view_application",
+                  ecommerce: {
+
+
+                  },
+                })
+                pushToDataLayer({
+                  ecommerce: null, // Clear the previous ecommerce object.
+                });
+                pushToDataLayer({
+                  event: "view_application",
+                  ecommerce: {
+
+
+                  },
+                });
+              }} />
             </NavLink>
           </div>
           <NavLink
@@ -260,7 +315,25 @@ const Navbar = ({ from, campaign }) => {
             }
             target="_blank"
           >
-            <div className="nav_store">
+            <div className="nav_store" onClick={() => {
+              console.log({
+                event: "view_store",
+                ecommerce: {
+
+
+                },
+              })
+              pushToDataLayer({
+                ecommerce: null, // Clear the previous ecommerce object.
+              });
+              pushToDataLayer({
+                event: "view_store",
+                ecommerce: {
+
+
+                },
+              });
+            }}>
               <MdOutlineShoppingCartCheckout
                 className={campaign ? "camp_store_icon" : "store_icon "}
               />
@@ -359,7 +432,26 @@ const Navbar = ({ from, campaign }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/learning/my-profile")}
+                    onClick={() => {
+                      console.log({
+                        event: "view_my_profile",
+                        ecommerce: {
+
+
+                        },
+                      })
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "view_my_profile",
+                        ecommerce: {
+
+
+                        },
+                      });
+                      navigate("/learning/my-profile")
+                    }}
                   >
                     My Profile
                   </Typography>
@@ -369,7 +461,26 @@ const Navbar = ({ from, campaign }) => {
                       fontWeight: "500",
                       cursor: "pointer",
                     }}
-                    onClick={() => navigate("/learning/my-courses/1")}
+                    onClick={() => {
+                      console.log({
+                        event: "view_my_courses",
+                        ecommerce: {
+
+
+                        },
+                      })
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "view_my_courses",
+                        ecommerce: {
+
+
+                        },
+                      });
+                      navigate("/learning/my-courses/1")
+                    }}
                   >
                     My Courses
                   </Typography>
@@ -386,7 +497,7 @@ const Navbar = ({ from, campaign }) => {
             <Search_Popup searchResult={searchResult} />
           </div>
         )}
-      </nav>
+      </nav >
     </>
   );
 };

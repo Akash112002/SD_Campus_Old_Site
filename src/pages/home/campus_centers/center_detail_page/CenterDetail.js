@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import "./CenterDetail.css";
 import Navbar from "../../../../components/Navbar/Navbar";
 import Footer from "../../../../components/Footer/Footer";
@@ -27,8 +27,54 @@ import header3 from "../../../../assets/centers/header3.png";
 import header4 from "../../../../assets/centers/header4.png";
 import Address from "./address/Address";
 import { IoIosPlayCircle } from "react-icons/io";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const CenterDetail = () => {
+
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+      console.log({
+        event: "view_page",
+        page: 'Offline Center',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Offline Center',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+      console.log({
+        event: "view_offline_centres",
+        // current_stream_id: item?.id,
+
+
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_offline_centres",
+        page: 'Home Page',
+        // current_stream_id: item?.id,
+
+      });
+    }
+  }, [])
   const whySD = [
     {
       title: "Top Educator From The India ",

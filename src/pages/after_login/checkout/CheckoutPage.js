@@ -49,13 +49,13 @@ const CheckoutPage = () => {
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
             ? parseFloat(course?.data?.discount) -
-              parseFloat(
-                course?.data?.discount *
-                  (verifyCouponResponse?.data?.couponValue / 100)
-              )
+            parseFloat(
+              course?.data?.discount *
+              (verifyCouponResponse?.data?.couponValue / 100)
+            )
             : parseFloat(
-                course?.data?.discount - verifyCouponResponse?.data?.couponValue
-              );
+              course?.data?.discount - verifyCouponResponse?.data?.couponValue
+            );
       } else {
         amount = parseFloat(course?.data?.discount);
       }
@@ -115,6 +115,19 @@ const CheckoutPage = () => {
   };
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
+
+  console.log('Coupon', verifyCouponResponse?.data?.couponType ==
+    "percentage"
+  )
+
+  console.log('OFF', verifyCouponResponse?.data?.couponType ==
+    "percentage"
+    ? (course?.discount *
+      verifyCouponResponse?.data?.couponValue) /
+    100
+    : verifyCouponResponse?.data?.couponValue)
+
+  console.log('Course', course)
   return (
     <>
       <>
@@ -208,7 +221,7 @@ const CheckoutPage = () => {
                             <p>
                               EXTRA{" "}
                               {verifyCouponResponse?.data?.couponType ==
-                              "percentage"
+                                "percentage"
                                 ? `${verifyCouponResponse?.data?.couponValue}%`
                                 : `₹${verifyCouponResponse?.data?.couponValue}`}{" "}
                               OFF APPLIED
@@ -216,10 +229,10 @@ const CheckoutPage = () => {
                             <p style={{ color: "green " }}>
                               - ₹{" "}
                               {verifyCouponResponse?.data?.couponType ==
-                              "percentage"
-                                ? (course?.discount *
-                                    verifyCouponResponse?.data?.couponValue) /
-                                  100
+                                "percentage"
+                                ? (course?.data?.discount *
+                                  verifyCouponResponse?.data?.couponValue) /
+                                100
                                 : verifyCouponResponse?.data?.couponValue}
                             </p>
                           </div>
@@ -239,20 +252,20 @@ const CheckoutPage = () => {
                           {(verifyCouponResponse
                             ? verifyCouponResponse?.status
                             : verifyCouponResponse || couponReset) && (
-                            <p onClick={handleVerifyCouponCode}>Apply</p>
-                          )}
+                              <p onClick={handleVerifyCouponCode}>Apply</p>
+                            )}
                           {(verifyCouponResponse
                             ? verifyCouponResponse?.status
                             : verifyCouponResponse || !couponReset) && (
-                            <CancelIcon
-                              style={{ cursor: "pointer" }}
-                              onClick={() => {
-                                setCouponReset(true);
-                                setVerifyCouponResponse("");
-                                setCouponCode("");
-                              }}
-                            />
-                          )}
+                              <CancelIcon
+                                style={{ cursor: "pointer" }}
+                                onClick={() => {
+                                  setCouponReset(true);
+                                  setVerifyCouponResponse("");
+                                  setCouponCode("");
+                                }}
+                              />
+                            )}
                         </div>
 
                         <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -264,27 +277,27 @@ const CheckoutPage = () => {
                               ? verifyCouponResponse?.data?.couponType ==
                                 "percentage"
                                 ? (
-                                    course?.data?.discount -
-                                    (course?.data?.discount *
-                                      verifyCouponResponse?.data?.couponValue) /
-                                      100
-                                  ).toFixed(2)
+                                  course?.data?.discount -
+                                  (course?.data?.discount *
+                                    verifyCouponResponse?.data?.couponValue) /
+                                  100
+                                ).toFixed(2)
                                 : course?.data?.discount -
-                                  verifyCouponResponse?.data?.couponValue
+                                verifyCouponResponse?.data?.couponValue
                               : course?.data?.discount) < 0
                               ? 0
                               : verifyCouponResponse?.status
-                              ? verifyCouponResponse?.data?.couponType ==
-                                "percentage"
-                                ? (
+                                ? verifyCouponResponse?.data?.couponType ==
+                                  "percentage"
+                                  ? (
                                     course?.data?.discount -
                                     (course?.data?.discount *
                                       verifyCouponResponse?.data?.couponValue) /
-                                      100
+                                    100
                                   ).toFixed(2)
-                                : course?.data?.discount -
+                                  : course?.data?.discount -
                                   verifyCouponResponse?.data?.couponValue
-                              : course?.data?.discount}
+                                : course?.data?.discount}
                           </p>
                         </div>
                         <button

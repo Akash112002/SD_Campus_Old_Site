@@ -2,12 +2,40 @@ import React, { useState } from "react";
 import "./Channel.css";
 import { MdOutlineTouchApp } from "react-icons/md";
 import channel from "../../../assets/channel.png";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const Channel = () => {
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribeClick = (subscribeLink) => () => {
+  const handleSubscribeClick = (subscribeLink, item) => () => {
     // console.log(subscribeLink);
+    console.log({
+      event: "view_youtube_channels",
+      channel_name: item?.title,
+      channel_subs: item?.subs,
+      channel_videos: item?.videos,
+
+      ecommerce: {
+
+
+      },
+    })
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+
+
+      event: "view_youtube_channels",
+      channel_name: item?.title,
+      channel_subs: item?.subs,
+      channel_videos: item?.videos,
+
+      ecommerce: {
+
+
+      },
+    });
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);
@@ -85,7 +113,7 @@ const Channel = () => {
             <div
               className="channel_box"
               key={index}
-              onClick={handleSubscribeClick(item.subLink)}
+              onClick={handleSubscribeClick(item.subLink, item)}
             >
               <img src={item.img} alt="" />
               <h2>{item.title}</h2>

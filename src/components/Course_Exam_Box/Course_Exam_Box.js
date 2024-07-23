@@ -25,71 +25,14 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
     useContext(CoursesData);
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
+  const [index, setIndex] = useState("");
 
   const title = "";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
 
   return (
-    <div className="quality_courses">
-      {showShareModal && (
-        <div className="share_modal">
-          <CancelIcon
-            className="share_modal_cancel"
-            onClick={() => {
-              setShowShareModal(false);
-            }}
-          />
-          {/* <div className="text_share_modal">{showShareModalLink}</div> */}
-          <div className="share_platforms">
-            <div>
-              {" "}
-              <WhatsappShareButton
-                url={showShareModalLink}
-                title={title}
-                separator="Download Now : "
-                className="Demo__some-network__share-button"
-              >
-                <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
-                Whatsapp
-              </WhatsappShareButton>
-            </div>
-            <div>
-              {" "}
-              <TwitterShareButton
-                url={showShareModalLink}
-                title={title}
-                separator=":"
-                className="Demo__some-network__share-button"
-              >
-                <RiTwitterXFill className="link_share_icon " /> Twitter
-              </TwitterShareButton>
-            </div>
-            <div>
-              {" "}
-              <FacebookShareButton
-                url={showShareModalLink}
-                title={title}
-                separator=":"
-                className="Demo__some-network__share-button"
-              >
-                <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
-                Facebook
-              </FacebookShareButton>
-            </div>
-            <div>
-              {" "}
-              Copy Link
-              <ContentCopyIcon
-                className="refer_icon refer_copy_icon"
-                onClick={() => {
-                  navigator.clipboard.writeText(showShareModalLink);
-                  toast.success("Copied");
-                }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
+    <div className="quality_courses" >
+
 
       {loading}
 
@@ -97,8 +40,67 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
         (from !== "myCourses" ? (
           !loading ? (
             courses?.length > 0 ? (
-              courses?.map((item, index) => (
-                <div className="quality_course_box" key={index}>
+              courses?.map((item, idx) => (
+                <div className="quality_course_box" key={idx} style={{ position: 'relative' }}>
+                  {showShareModal && idx == index && (
+                    <div className="share_modal" style={{}}>
+                      <CancelIcon
+                        className="share_modal_cancel"
+                        onClick={() => {
+                          setShowShareModal(false);
+                        }}
+                      />
+                      {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+                      <div className="share_platforms">
+                        <div>
+                          {" "}
+                          <WhatsappShareButton
+                            url={showShareModalLink}
+                            title={title}
+                            separator="Download Now : "
+                            className="Demo__some-network__share-button"
+                          >
+                            <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                            Whatsapp
+                          </WhatsappShareButton>
+                        </div>
+                        <div>
+                          {" "}
+                          <TwitterShareButton
+                            url={showShareModalLink}
+                            title={title}
+                            separator=":"
+                            className="Demo__some-network__share-button"
+                          >
+                            <RiTwitterXFill className="link_share_icon " /> Twitter
+                          </TwitterShareButton>
+                        </div>
+                        <div>
+                          {" "}
+                          <FacebookShareButton
+                            url={showShareModalLink}
+                            title={title}
+                            separator=":"
+                            className="Demo__some-network__share-button"
+                          >
+                            <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                            Facebook
+                          </FacebookShareButton>
+                        </div>
+                        <div>
+                          {" "}
+                          Copy Link
+                          <ContentCopyIcon
+                            className="refer_icon refer_copy_icon"
+                            onClick={() => {
+                              navigator.clipboard.writeText(showShareModalLink);
+                              toast.success("Copied");
+                            }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
                   <div className="course_box_upper">
                     <h1>
                       {item.batchName?.slice(0, 28)}
@@ -108,12 +110,11 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                     <div
                       className="share_box_container"
                       onClick={() => {
+                        setIndex(idx)
                         setShowShareModal(true);
                         setShowShareModalLink(
-                          `${window.location.host}${
-                            from == "after-login" ? "" : ""
-                          }/${item?.category?.slug || "category"}/${
-                            item?.batchSlug || "batch-name"
+                          `${window.location.host}${from == "after-login" ? "" : ""
+                          }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
                           }`
                         );
                       }}
@@ -202,10 +203,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           100
                         ).toFixed(0) > 0
                           ? (
-                              ((item?.realPrice - item?.salePrice) /
-                                item?.realPrice) *
-                              100
-                            ).toFixed(0) + "% OFF"
+                            ((item?.realPrice - item?.salePrice) /
+                              item?.realPrice) *
+                            100
+                          ).toFixed(0) + "% OFF"
                           : "Free"}
                       </p>
                     </p>
@@ -225,8 +226,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       onClick={() => {
                         if (from !== "test") {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -253,16 +253,13 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                             } else {
                               if (from == "after-login") {
                                 navigate(
-                                  `/learning/${item?.category?.slug}/${
-                                    item?.batchSlug || "batch-name"
+                                  `/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"
                                   }/checkout`
                                 );
                               } else {
                                 navigate(
-                                  `${
-                                    from == "after-login" ? "/learning" : ""
-                                  }/${item?.category?.slug || "category"}/${
-                                    item?.batchSlug || "batch-name"
+                                  `${from == "after-login" ? "/learning" : ""
+                                  }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
                                   }`,
                                   { state: { id: item?.id, payModal: true } }
                                 );
@@ -328,8 +325,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
           )
         ) : from === "myCourses" && courses?.length !== 0 ? (
           !loading ? (
-            courses?.map((item, index) => (
-              <div className="quality_course_box" key={index}>
+            courses?.map((item, idx) => (
+              <div className="quality_course_box" key={idx}>
+
                 <img
                   src={item.banner}
                   alt="posterImg"
@@ -415,8 +413,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -432,8 +429,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.batchSlug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
@@ -598,8 +594,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           // }, 1500);
                         } else {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id } }
                           );
@@ -615,8 +610,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       if (from !== "test") {
                         if (localStorage.getItem("isLoggedIn")) {
                           navigate(
-                            `${from == "after-login" ? "/learning" : ""}/${
-                              item?.category?.slug || "category"
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                             }/${item?.slug || "batch-name"}`,
                             { state: { id: item?.id, payModal: true } }
                           );
