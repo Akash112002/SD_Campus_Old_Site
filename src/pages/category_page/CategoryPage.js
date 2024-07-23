@@ -45,6 +45,7 @@ import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import BookBox from "../../components/Book_box/BookBox";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import Loader from "../../components/Loader/Loader";
+import { pushToDataLayer } from "../../gtm/gtm";
 const style = {
   position: "absolute",
   top: "40%",
@@ -177,6 +178,36 @@ const CategoryPage = ({ title, from }) => {
       );
     }
   }, [courses]);
+
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+      console.log({
+        event: "view_page",
+        page: 'Category Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Category Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+    }
+  }, [])
 
   return (
     <>
