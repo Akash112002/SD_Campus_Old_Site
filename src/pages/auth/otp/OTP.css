@@ -20,8 +20,7 @@
 }
 
 .otp_left {
-  background: linear-gradient(rgba(103, 61, 230, 100),
-      rgba(226, 225, 254, 100));
+  background: var(--secondaryColor);
   width: 35%;
   display: flex;
   justify-content: center;
@@ -33,7 +32,7 @@
   -o-border-radius: 10px 0px 0px 10px;
 }
 
-.otp_left>img {
+.otp_left > img {
   height: 90%;
   margin-left: 2rem;
   position: absolute;
@@ -190,7 +189,7 @@
     justify-content: center;
   }
 
-  .otp_right_img>img {
+  .otp_right_img > img {
     width: 10rem;
   }
 

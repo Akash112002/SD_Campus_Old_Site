@@ -23,7 +23,7 @@ const ctaBanner = [
 
 const STORAGE_KEY = "modalsShownForCounselling";
 
-export default function CampaignCTA({ from }) {
+export default function CampaignCTA({ from, title }) {
   const [open, setOpen] = useState(false);
   const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
   // const { ctaBanner  } = useContext(CoursesData);
@@ -81,7 +81,7 @@ export default function CampaignCTA({ from }) {
             }}
             onClick={() => handleClose()}
           />
-          <Counselling from={from} setOpen={setOpen} />
+          <Counselling from={from} setOpen={setOpen} title={title} />
         </Sheet>
       </Modal>
     </React.Fragment>

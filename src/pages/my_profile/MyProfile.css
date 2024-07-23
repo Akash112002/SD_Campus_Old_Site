@@ -28,7 +28,6 @@
 }
 
 .profile_upload_icon {
-  width: 9rem;
   height: 9rem;
   border-radius: 50%;
 }
@@ -68,7 +67,7 @@
 .lower_descrip {
   font-weight: 400;
   color: var(--textGray);
-  font-size: 0.9rem;
+  font-size: 0.9rem !important;
   margin-top: 5px;
 }
 
@@ -79,7 +78,7 @@
 
 @media (max-width: 550px) {
   .profile_upload_icon {
-    width: 7rem;
+    height: 7rem;
   }
 
   .camera_icon {
@@ -95,5 +94,17 @@
 @media (max-width: 450px) {
   .profile_lower {
     padding: 10px;
+  }
+
+  .my_profile_container {
+    margin-top: 1rem;
+  }
+
+  .profile_icon {
+    font-size: 1.5rem;
+  }
+
+  .lower_profile_mid > p {
+    font-size: 14px;
   }
 }

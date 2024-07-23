@@ -18,7 +18,7 @@ const QuizDescription = () => {
     const handleKeyDown = (event) => {
       if (event.ctrlKey && event.shiftKey && event.key === 'I') {
         event.preventDefault();
-        console.log('Ctrl + Shift + I pressed on Special Page');
+
         // Custom behavior here
       }
     };
@@ -31,7 +31,7 @@ const QuizDescription = () => {
         (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) || // Ctrl+Shift+I, Ctrl+Shift+J
         (e.ctrlKey && e.key === 85) || // Ctrl+U
         (e.ctrlKey && e.shiftKey && e.key === 67)) { // Ctrl+Shift+C
-        console.log('presses')
+
         e.preventDefault();
         return false;
       }

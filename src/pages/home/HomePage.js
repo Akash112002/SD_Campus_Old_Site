@@ -33,10 +33,16 @@ import FreeLearning from "./free_learning/FreeLearning";
 import UseModal from "./cta/BatchCTA";
 import USP from "./campus_USP/USP";
 import CounsellingCTA from "./cta/CounsellingCTA";
+import OnlinePrepare from "./online_prepration/OnlinePrepare";
+import CounsilingPopup from "../../components/Counsiling_Popup/CounsilingPopup";
+import EmailNotifiPopup from "../../components/EmailPopup/EmailNotifiPopup";
+import AddEmailPopup from "../../components/EmailPopup/AddEmailPopup";
+import NamePopup from "../../components/NamePopup/NamePopup";
+import PushNoti from "../../components/NotificationPopup/PushNoti";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
-  // console.log('line22', selectedCategory)
 
   const {
     getCourses,
@@ -49,6 +55,9 @@ const HomePage = () => {
     setSelectedCategory,
     getSiteMap,
     getCTABanners,
+    showPopups,
+    setShowPopups,
+    setDrawerOpen, selectedCategoryId
   } = useContext(CoursesData);
 
   const details = JSON.parse(localStorage.getItem("details"));
@@ -58,25 +67,80 @@ const HomePage = () => {
   const [updateName, setUpdateName] = useState(false);
   const [updateStream, setUpdateStream] = useState(false);
   useEffect(() => {
-    setTimeout(() => {
-      if (isNameAdded == "" || isNameAdded == "Name") {
-        setUpdateName(true);
-      }
-    }, 3000);
+    // setTimeout(() => {
+    //   if (isNameAdded == "" || isNameAdded == "Name") {
+    //     setUpdateName(true);
+    //   }
+    // }, 3000);
     setTimeout(() => {
       if (isStreamAdded?.length == 0) {
         setUpdateStream(true);
       }
     }, 6000);
   }, []);
+
+
+  const [isSmallScreen, setIsSmallScreen] = useState(false)
+  useEffect(() => {
+    const handleResize = () => {
+
+      if (window.innerWidth <= 500) setIsSmallScreen(true)
+      else { setIsSmallScreen(false) }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+
   useEffect(() => {
     // setSelectedCategory("All");
     getAllCategory();
-    getBanner();
-    getCTABanners("home", "");
+
   }, []);
+  useEffect(() => {
+
+
+    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
+    else { getBanner(selectedCategoryId, 'WEB'); }
+    getCTABanners("home", "");
+  }, [isSmallScreen]);
 
   // console.log(selectedCategory)
+
+  //page event
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+      console.log({
+        event: "view_page",
+        page: 'Home Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Home Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+    }
+  }, [])
   return (
     <>
       <div className="home-scroll">
@@ -148,6 +212,21 @@ const HomePage = () => {
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
 
+        {/* Popups */}
+
+        <div className="email-notifi-home-page">
+          {showPopups?.email && (
+            <EmailNotifiPopup setShowPopups={setShowPopups} />
+          )}
+          {showPopups?.addEmail && (
+            <AddEmailPopup setShowPopups={setShowPopups} />
+          )}
+          {showPopups?.pushNotification && (
+            <PushNoti setShowPopups={setShowPopups} />
+          )}
+          {showPopups?.name && <NamePopup setShowPopups={setShowPopups} />}
+        </div>
+
         <section className="hero_section">
           <Banner banner={banner?.data} />
         </section>
@@ -191,6 +270,7 @@ const HomePage = () => {
         <section className="course_cta">
           <div>
             <CounsellingCTA from="home-page" />
+            {/* <CounsilingPopup from="home-page" /> */}
           </div>
         </section>
 
@@ -254,9 +334,14 @@ const HomePage = () => {
             <FreeLearning />
           </Wrapper>
         </section>
-        <section className="learn_section">
+        {/* <section className="learn_section">
           <Wrapper>
             <Learn />
+          </Wrapper>
+        </section> */}
+        <section className="lonline_preprtion">
+          <Wrapper>
+            <OnlinePrepare />
           </Wrapper>
         </section>
         <section className="testimonials_section">

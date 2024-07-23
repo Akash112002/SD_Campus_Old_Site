@@ -3,6 +3,7 @@ import "./BookCounselling.css";
 import counselling from "../../../assets/counselling.png";
 import { FiPhoneCall } from "react-icons/fi";
 import { CoursesData } from "../../../context/courses/Courses";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const BookCounselling = () => {
   const [ctaNumber, setCtaNumber] = useState();
@@ -16,6 +17,16 @@ const BookCounselling = () => {
       utm_medium: '',
       phoneNumber: ctaNumber
     });
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "book_counselling",
+      counselling_number: ctaNumber,
+
+
+    });
+
   };
   return (
     <>

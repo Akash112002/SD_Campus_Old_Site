@@ -309,3 +309,34 @@
     width: 100%;
   }
 }
+
+@media (max-width: 500px) {
+  .offering_courses_wrapper > div > h1 {
+    font-size: 1rem;
+    width: 75%;
+  }
+
+  .chanel_top_title {
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  .after_login_view_more {
+    font-weight: 500;
+    font-size: 0.7rem;
+  }
+
+  .social_media {
+    gap: 15px;
+  }
+
+  .today_classes > h1 {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 320px) {
+  .social_media > img {
+    width: 3rem;
+  }
+}

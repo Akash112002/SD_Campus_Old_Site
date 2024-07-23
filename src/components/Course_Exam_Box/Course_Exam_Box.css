@@ -2,7 +2,7 @@
   width: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 10px;
+  gap: 1rem;
   justify-content: flex-start;
   align-items: center;
   padding: 10px 0px;
@@ -21,7 +21,7 @@
 }
 
 .quality_course_box:hover {
-  transform: scale(1.04);
+  transform: scale(1.03);
 }
 
 .course_box_upper {
@@ -32,17 +32,17 @@
   padding: 6px 15px;
 }
 
-.course_box_upper > h1 {
+.course_box_upper>h1 {
   font-size: 0.9rem !important;
   font-weight: 700;
   width: 80%;
 }
 
-.quality_course_box > img {
+.quality_course_box>img {
   width: 100%;
   padding: 7px;
   object-fit: fill;
-  border-radius: 15px;
+  border-radius: 10px;
 }
 
 .share_box_container {
@@ -67,7 +67,7 @@
   padding: 10px;
 }
 
-.course_box_description > p {
+.course_box_description>p {
   display: flex;
   font-size: 0.8rem;
   color: var(--textGray);
@@ -90,7 +90,7 @@
   font-weight: 600;
 }
 
-.course_price > span {
+.course_price>span {
   font-size: 0.9rem;
   color: var(--textGray);
 }
@@ -108,7 +108,7 @@
   gap: 10px;
 }
 
-.courses_btns > .explore_now {
+.courses_btns>.explore_now {
   padding: 12px 39px;
   outline: none;
   border: none;
@@ -122,7 +122,7 @@
   cursor: pointer;
 }
 
-.courses_btns > .buy_now {
+.courses_btns>.buy_now {
   padding: 12px 39px;
   outline: none;
   border: none;
@@ -181,10 +181,11 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  left: 30%;
+  left: 25%;
   top: 10%;
   background-color: white;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  z-index: 100;
 }
 
 .share_modal_wrapper {
@@ -213,11 +214,12 @@
 
 .share_platforms {
   display: flex;
-  flex-direction: column;
+  flex-direction: column !important;
   gap: 1rem;
+  width: 8rem;
 }
 
-.share_platforms > div {
+.share_platforms>div {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -235,4 +237,10 @@
 
 .quality_courses {
   position: relative;
+}
+
+@media (max-width: 400px) {
+  .quality_course_box {
+    width: 280px;
+  }
 }

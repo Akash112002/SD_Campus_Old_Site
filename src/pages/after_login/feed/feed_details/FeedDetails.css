@@ -224,3 +224,33 @@
   cursor: pointer;
   padding: 2px 5px;
 }
+
+.read-more {
+  color: blue;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+@media (max-width: 768px) {
+  .input_box_container {
+    width: 70%;
+  }
+  .lower_cmnt_box_container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 500px) {
+  .lower_cmnt_box_container {
+    justify-content: center;
+    gap: 10px;
+    padding: 13px;
+  }
+  .reply_cmnt_container {
+    gap: 5px;
+  }
+
+  .reply_cmnt {
+    margin-left: 2rem;
+  }
+}

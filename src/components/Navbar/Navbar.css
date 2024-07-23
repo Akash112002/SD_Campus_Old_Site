@@ -13,6 +13,7 @@
 .logo img {
   width: 3.5rem;
   cursor: pointer;
+  border-radius: 8px;
 }
 
 .camp_store_icon {
@@ -188,7 +189,7 @@
 
 .login_signup > a > p {
   font-size: 15px;
-  color: #fff;
+  color: #fff !important;
 }
 
 .hamburger {
@@ -389,11 +390,12 @@
   }
 
   .gift_container {
-    height: 40px;
-    width: 40px;
+    height: 36px;
+    width: 36px;
   }
   .gift_container > a > img {
-    width: 1.6rem;
+    width: 1.4rem;
+    height: 1.4rem;
   }
 }
 

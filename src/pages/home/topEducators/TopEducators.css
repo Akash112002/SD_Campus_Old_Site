@@ -14,9 +14,17 @@
   text-transform: capitalize;
 }
 
+.top-educator-icon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+
 .keys {
   display: flex;
-  align-items: flex-start;
+  align-items: flex-start !important;
   gap: 3rem;
 }
 
@@ -157,7 +165,6 @@
   .keys {
     flex-wrap: wrap;
     gap: 1rem;
-    justify-content: center;
     align-items: center;
   }
 

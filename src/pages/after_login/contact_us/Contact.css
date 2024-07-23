@@ -3,7 +3,7 @@
   justify-content: center;
   flex-direction: column;
   align-items: center;
-  height: 91vh;
+  min-height: 91vh;
   background: #f5e6fe;
 }
 
@@ -47,4 +47,34 @@
 
 .contact_box > p {
   font-size: 1.1rem;
+}
+
+@media (max-width: 768px) {
+  .contactus_wrapper {
+    height: 100%;
+  }
+}
+
+@media (max-width: 500px) {
+  .contact_box {
+    width: 300px;
+  }
+
+  .contactus_wrapper > h1 {
+    font-size: 1.3rem;
+  }
+
+  .contact_mail_icon {
+    font-size: 2.5rem;
+    color: var(--secondaryColor);
+  }
+
+  .contact_box > img {
+    width: 3rem;
+    cursor: pointer;
+  }
+
+  .contact_box > p {
+    font-size: 0.9rem;
+  }
 }

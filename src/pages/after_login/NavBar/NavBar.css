@@ -51,8 +51,9 @@
   font-size: 24px;
 }
 
-.newlogo>img {
+.newlogo > img {
   width: 3rem;
+  border-radius: 8px;
 }
 
 .noti_icon {
@@ -60,7 +61,7 @@
   font-size: 1rem;
 }
 
-.menu_section>ul>li>.noti_icon {
+.menu_section > ul > li > .noti_icon {
   height: 50px;
   width: 50px;
   background: #f4e6fe;
@@ -75,7 +76,7 @@
 .notification-dropdown {
   position: absolute;
   top: 35px;
-  left: -11rem;
+  left: -13rem;
   background-color: #fff;
   border: 1px solid #dfdfdf;
   border-radius: 10px;
@@ -125,9 +126,21 @@
   background-color: #f0f0f0;
 }
 
+.mob-sidebar {
+  display: none;
+}
+
 @media (max-width: 768px) {
-  .logo2>a>img {
+  .logo2 > a > img {
     width: 5rem;
+  }
+
+  .mob-sidebar {
+    display: flex;
+  }
+
+  .hamnew {
+    display: none;
   }
 }
 
@@ -135,22 +148,41 @@
   display: none;
 }
 
-@media (max-width: 375px) {
+@media (max-width: 500px) {
   .navbar1 {
-    padding: 0.7rem 1.5rem;
+    padding: 10px 1rem;
   }
 
   .name-in-navbar {
     display: none;
   }
 
+  .css-1e6y48t-MuiButtonBase-root-MuiButton-root {
+    min-width: 0px !important;
+    padding: 0px !important;
+  }
+
+  .notification-dropdown ul {
+    width: 90%;
+  }
+
+  .notification-dropdown {
+    width: 18.5rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .name-in-navbar {
+    display: none;
+  }
+
   .name-dropdown {
     display: block;
+    padding: 0px;
   }
 
   .after-login-name {
     flex-direction: column !important;
-    font-size: 12px;
   }
 
   .after-login-user-icon {

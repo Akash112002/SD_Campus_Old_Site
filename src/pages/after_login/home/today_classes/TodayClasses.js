@@ -6,6 +6,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import CryptoJS from "crypto-js";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 let dayjs = require("dayjs");
 var isBetween = require("dayjs/plugin/isBetween");
@@ -25,7 +26,19 @@ const TodayClasses = ({ todayClasses }) => {
 
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "view_today_class",
 
+      // current_stream_id: item?.id,
+
+
+      item: { ...item }
+
+
+    });
     if (curr_date >= startDate && curr_date < endDate) {
       if (item?.lecture_type == "TWOWAY") {
         window.open(

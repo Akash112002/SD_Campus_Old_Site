@@ -5,6 +5,7 @@ import tab from "../../../assets/tabview.png";
 import phone from "../../../assets/phoneview.png";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 import Slider from "react-slick";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const WhySD = () => {
   const videoUrls = [
@@ -56,8 +57,27 @@ const WhySD = () => {
             {videoUrls?.map((item, index) => {
               return (
                 <div className="banner" key={index}>
-                  <div className="frame_cont">
+                  <div className="frame_cont"
+                    onClick={() => {
+
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+
+
+                        event: "view_demo_video",
+                        demo_video_url: item,
+
+                        ecommerce: {
+
+
+                        },
+                      });
+                    }}
+                  >
                     <iframe
+
                       id="frame"
                       src={item}
                       title="YouTube video player"
@@ -74,7 +94,7 @@ const WhySD = () => {
             {/* <img src={tab} alt="" className="float_device tablet" />
             <img src={phone} alt="" className="float_device phone" /> */}
           </div>
-        </div>
+        </div >
         <div className="right_side" data-aos="fade-up">
           <div className="sd_detail">
             <h1>
@@ -123,7 +143,7 @@ const WhySD = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 };

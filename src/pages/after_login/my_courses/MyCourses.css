@@ -98,7 +98,6 @@
 
 @media (max-width: 375px) {
   .after-login-mycourses-tab {
-    font-size: 10px !important;
-    width: 50px !important;
+    font-size: 14px !important;
   }
 }

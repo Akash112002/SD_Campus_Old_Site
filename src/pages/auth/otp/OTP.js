@@ -9,6 +9,7 @@ import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../context/courses/Courses";
+import Loader from "../../../components/Loader/Loader";
 
 let correctOTP = 123456;
 const OTP = () => {
@@ -25,38 +26,29 @@ const OTP = () => {
     return () => clearInterval(timer);
   }, [counter]);
 
-
   // const [otpError, setOtpError] = useState(null);
   // const otpBoxReference = useRef([]);
 
   function handleChange(e) {
-
     setOtp(e.target.value);
-
   }
 
   function handleBackspaceAndEnter(e) {
-
     if (e.key === "Enter") {
-      console.log()
-      if (otp.toString().length == 6) { handleVerify() }
-      else {
-        toast.error('Enter 6 digit otp')
+      console.log();
+      if (otp.toString().length == 6) {
+        handleVerify();
+      } else {
+        toast.error("Enter 6 digit otp");
       }
-
     }
-
   }
 
   useEffect(() => {
     if (location?.state?.from !== "login") {
       navigate("/404");
     }
-
   }, []);
-
-
-
 
   // console.log('seconds', seconds)
 
@@ -65,16 +57,15 @@ const OTP = () => {
   const location = useLocation();
 
   const handleVerify = () => {
-
-    if (otp.toString().length == 6) { verifyOtp(otp, ref); }
-    else {
-      toast.error('Enter 6 digit otp')
+    if (otp.toString().length == 6) {
+      verifyOtp(otp, ref);
+    } else {
+      toast.error("Enter 6 digit otp");
     }
-
   };
   const handleResend = () => {
     resendOtp(location?.state?.phone, ref);
-    setCounter(30)
+    setCounter(30);
   };
 
   const navigate = useNavigate();
@@ -93,7 +84,7 @@ const OTP = () => {
               justifyContent: "center",
             }}
           >
-            <CircularProgress />
+            <Loader />
           </div>
         )}
         <Toaster />
@@ -121,8 +112,13 @@ const OTP = () => {
             Enter OTP
           </Typography>
           <div className="otp_right_input_container">
-            <input type='number' className="otp_input_box" placeholder="Enter OTP..." onChange={(e) => handleChange(e)}
-              onKeyUp={(e) => handleBackspaceAndEnter(e)} />
+            <input
+              type="number"
+              className="otp_input_box"
+              placeholder="Enter OTP..."
+              onChange={(e) => handleChange(e)}
+              onKeyUp={(e) => handleBackspaceAndEnter(e)}
+            />
             {/*  */}
             {/* {otp.map((digit, index) => (
               <input
@@ -147,12 +143,12 @@ const OTP = () => {
           </div>
           <div className="otp_right_register">
             <p>
-              <span2 style={{ fontWeight: "500", fontSize: '12px' }}>
+              <span2 style={{ fontWeight: "500", fontSize: "12px" }}>
                 {" "}
                 {location?.state?.otp}{" "}
               </span2>
               <span
-                style={{ cursor: "pointer", fontSize: '12px' }}
+                style={{ cursor: "pointer", fontSize: "12px" }}
                 onClick={() => {
                   navigate(`/login?ref=${ref}`);
                 }}
@@ -163,7 +159,6 @@ const OTP = () => {
             </p>
           </div>
           <div className="otp_right_button_cont">
-
             <Button className="otp_right_button" onClick={handleVerify}>
               Verify
             </Button>
@@ -172,18 +167,21 @@ const OTP = () => {
             <p>
               Did not recieve the code?{" "}
               <span
-                style={{ cursor: "pointer", color: counter !== 0 ? 'gray' : '' }}
+                style={{
+                  cursor: "pointer",
+                  color: counter !== 0 ? "gray" : "",
+                }}
                 onClick={() => {
-                  if (counter == 0) { handleResend() } else {
-                    toast.error(`Wait ${counter} sec for resend otp`)
+                  if (counter == 0) {
+                    handleResend();
+                  } else {
+                    toast.error(`Wait ${counter} sec for resend otp`);
                   }
-                }
-                }
+                }}
               >
                 {" "}
-                Resend OTP {counter !== 0 ? `(${counter}) ` : ''}
+                Resend OTP {counter !== 0 ? `(${counter}) ` : ""}
               </span>
-
             </p>
           </div>
         </div>

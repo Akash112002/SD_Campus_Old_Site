@@ -105,7 +105,7 @@ const Campaign3 = () => {
 
         <section className="course_cta">
           <div>
-            <CampaignCTA from="campaign" />
+            <CampaignCTA from="campaign" title='Competitive Exam' />
           </div>
         </section>
         <div>

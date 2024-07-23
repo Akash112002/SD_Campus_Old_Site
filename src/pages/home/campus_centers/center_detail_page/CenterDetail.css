@@ -252,4 +252,8 @@
     padding: 9px 13px;
     font-size: 0.7rem;
   }
+
+  .sd_container_box {
+    width: 90%;
+  }
 }

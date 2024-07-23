@@ -29,7 +29,7 @@ const Educators = ({ from, list }) => {
   return (
     <>
       <div>
-        <div className="explore_heading_arrow_box">
+        <div className="">
           <KeyboardArrowLeftIcon
             fontSize="large"
             onClick={() => handleClick("backward")}
@@ -46,71 +46,71 @@ const Educators = ({ from, list }) => {
         <div className="educators" style={{ marginTop: "3rem" }}>
           {from !== "Course Details"
             ? staff?.data?.map((item, index) => (
-              <div
-                className="educator_profile"
-                key={index}
-                style={{
-                  translate: `${size}px 0px`,
-                  transition: "all 1s",
-                }}
-              >
-                <img src={item.profilePhoto} alt="profile" />
-                <div className="details">
-                  <p className="name">
-                    {item.name ? item?.name : item?.FullName}
-                  </p>
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 1s",
+                  }}
+                >
+                  <img src={item.profilePhoto} alt="profile" />
+                  <div className="details">
+                    <p className="name">
+                      {item.name ? item?.name : item?.FullName}
+                    </p>
 
-                  <button
-                    onClick={() => {
-                      setstaffData(item);
-                      setShowPopup(true);
-                    }}
-                  >
-                    View Details
-                  </button>
-                  {/* <p className="std_count">10 Selections</p>
+                    <button
+                      onClick={() => {
+                        setstaffData(item);
+                        setShowPopup(true);
+                      }}
+                    >
+                      View Details
+                    </button>
+                    {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+                  </div>
                 </div>
-              </div>
-            ))
+              ))
             : list?.map((item, index) => (
-              <div
-                className="educator_profile"
-                key={index}
-                style={{
-                  translate: `${size}px 0px`,
-                  transition: "all 1s",
-                }}
-              >
-                <img
-                  src={item.profilePhoto}
-                  alt="profile"
-                  style={{ height: "10rem" }}
-                />
-                <div className="details">
-                  <p className="name">
-                    {item.name ? item?.name : item?.FullName}
-                  </p>
+                <div
+                  className="educator_profile"
+                  key={index}
+                  style={{
+                    translate: `${size}px 0px`,
+                    transition: "all 1s",
+                  }}
+                >
+                  <img
+                    src={item.profilePhoto}
+                    alt="profile"
+                    style={{ height: "10rem" }}
+                  />
+                  <div className="details">
+                    <p className="name">
+                      {item.name ? item?.name : item?.FullName}
+                    </p>
 
-                  <button
-                    onClick={() => {
-                      setstaffData(item);
-                      setShowPopup(true);
-                    }}
-                  >
-                    View Details
-                  </button>
-                  {/* <p className="std_count">10 Selections</p>
+                    <button
+                      onClick={() => {
+                        setstaffData(item);
+                        setShowPopup(true);
+                      }}
+                    >
+                      View Details
+                    </button>
+                    {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
         </div>
       </div>
 

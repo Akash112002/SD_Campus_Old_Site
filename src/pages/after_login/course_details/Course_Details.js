@@ -5,6 +5,7 @@ import banner from "../../../assets/poster1.png";
 import TopEducators from "../../home/topEducators/TopEducators";
 import Faq from "../../courses/asked_Ques/Faq";
 import Testimonial from "../../home/testimonial/Testimonial";
+import NewAccordian from "../../../components/Accordian/NewAccordian";
 
 const Course_Details = () => {
   return (
@@ -123,7 +124,7 @@ const Course_Details = () => {
         </section>
 
         <div style={{ marginTop: "1rem", padding: "1rem" }}>
-          <Faq />
+          <NewAccordian />
         </div>
 
         <div style={{ marginTop: "1rem", padding: "1rem" }}>

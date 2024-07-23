@@ -2,12 +2,40 @@ import React, { useState } from "react";
 import "./Channel.css";
 import { MdOutlineTouchApp } from "react-icons/md";
 import channel from "../../../assets/channel.png";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const Channel = () => {
   const [subscribed, setSubscribed] = useState(false);
 
-  const handleSubscribeClick = (subscribeLink) => () => {
+  const handleSubscribeClick = (subscribeLink, item) => () => {
     // console.log(subscribeLink);
+    console.log({
+      event: "view_youtube_channels",
+      channel_name: item?.title,
+      channel_subs: item?.subs,
+      channel_videos: item?.videos,
+
+      ecommerce: {
+
+
+      },
+    })
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+
+
+      event: "view_youtube_channels",
+      channel_name: item?.title,
+      channel_subs: item?.subs,
+      channel_videos: item?.videos,
+
+      ecommerce: {
+
+
+      },
+    });
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);
@@ -17,7 +45,7 @@ const Channel = () => {
 
   const yt_channel = [
     {
-      img: "https://yt3.googleusercontent.com/SVSWQ6Vtnmg5wln74I43yIBwaQq8dhJExplH7ePGvpNMEqKx6OA8rSD49hXSeIbA1MAv5-coMA=s176-c-k-c0x00ffffff-no-rj",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Teaching Exams",
       subs: "165K+",
       videos: "7.5K",
@@ -27,7 +55,7 @@ const Channel = () => {
         "https://www.youtube.com/channel/UC1o9hfvby_ns1sJIKEq9LFQ?sub_confirmation=1",
     },
     {
-      img: channel,
+      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png',
       title: "SD Campus",
       subs: "32.1K+ ",
       videos: "1.3K",
@@ -35,28 +63,28 @@ const Channel = () => {
         "https://www.youtube.com/channel/UCXi36lfrMGc3oH-OFC_1EtA?sub_confirmation=1",
     },
     {
-      img: "https://yt3.googleusercontent.com/fRyVlJbo2Hf5SS1qcMQxjyW6ur0j8JCnJuyE7F27OJdTC_EUMmE9a36iPeUnvTWxggAZK9e8sA=s176-c-k-c0x00ffffff-no-rj-mo",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_store_logo_1721484971.jpg",
       title: "SD Store",
       subs: "6K+",
       videos: "200+",
       subLink: "https://www.youtube.com/@sdstore_official",
     },
     {
-      img: "https://yt3.googleusercontent.com/XCpTneh6aOlmNgGnQ8yE6Vm5Jecw6Wxpk4MSr1qjCRfjBwmH3r-Usy1wLSwQpV2fzU86tNamIA=s176-c-k-c0x00ffffff-no-rj-mo",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Sainik School",
       subs: "6K+",
       videos: "500+",
       subLink: "https://www.youtube.com/@sdsainikschool",
     },
     {
-      img: "https://yt3.googleusercontent.com/kVMPgnqJwGSs3-uHg7-vYaBY6DzjX_kHAs49kDY8sfistL49vizgOzX2MC0UiWlz4ylRRR_jgAw=s176-c-k-c0x00ffffff-no-rj-mo",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD JNV School",
       subs: "3K+",
       videos: "230+",
       subLink: "https://www.youtube.com/@SDJNVST",
     },
     {
-      img: "https://yt3.googleusercontent.com/tte7JH5Z1klaALh-mH1I1phMIUqDBoVMW6DIaZDaG1uaqkAd8at0wni3FtZXgCeBd7mDc8V_PZY=s176-c-k-c0x00ffffff-no-rj-mo",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
       title: "SD Study Abroad",
       subs: "1.5K+",
       videos: "120+",
@@ -85,7 +113,7 @@ const Channel = () => {
             <div
               className="channel_box"
               key={index}
-              onClick={handleSubscribeClick(item.subLink)}
+              onClick={handleSubscribeClick(item.subLink, item)}
             >
               <img src={item.img} alt="" />
               <h2>{item.title}</h2>

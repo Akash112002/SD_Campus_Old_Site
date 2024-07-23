@@ -41,12 +41,17 @@ import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import iconImg from "../../assets/exams.png";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
+import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
+import BookBox from "../../components/Book_box/BookBox";
+import NewAccordian from "../../components/Accordian/NewAccordian";
+import Loader from "../../components/Loader/Loader";
+import { pushToDataLayer } from "../../gtm/gtm";
 const style = {
   position: "absolute",
   top: "40%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: '100%',
+  width: "100%",
   height: 380,
   // backgroundColor: "#fff",
   borderRadius: "10px",
@@ -94,12 +99,22 @@ const CategoryPage = ({ title, from }) => {
     selectedCategoryId,
     getFAQs,
     faq,
+    ebooks,
+    getEbooks,
+    storeProducts,
+    getAllStoreProduct,
+    setDrawerOpen,
   } = useContext(CoursesData);
+
+  useEffect(() => {
+    getEbooks({ page: 1, size: 25 });
+  }, []);
+
   const location = useLocation();
   // console.log(courses?.data?.length)
   const navigate = useNavigate();
   useEffect(() => {
-    // console.log('hir')
+
     // getCourses(location?.state?.name);
     getFAQs({ type: "category", id: selectedCategoryId });
     if (slug) {
@@ -107,7 +122,12 @@ const CategoryPage = ({ title, from }) => {
     }
 
     // getAllTestSeries(slug);
-    getBanner(selectedCategoryId);
+    if (window.innerWidth < 450) {
+      getBanner(selectedCategoryId, "APP");
+    } else {
+      getBanner(selectedCategoryId, "WEB");
+    }
+
     getallYoutube(location?.state?.id);
   }, [slug]);
   // console.log("FAQ IN CATEGORY", faq)
@@ -127,9 +147,6 @@ const CategoryPage = ({ title, from }) => {
       getCourses(slug, limit);
     }
   };
-  // console.log("YT", youtube)
-
-  // console.log("Cate", courses?.data[0])
 
   const settings = {
     infinite: true,
@@ -150,8 +167,39 @@ const CategoryPage = ({ title, from }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  console.log("lecture title : " + lectTitle);
+  useEffect(() => {
+    if (courses) {
+      getAllStoreProduct(
+        "",
+        "categoryFilter",
+        1,
+        9,
+        courses?.data?.batches[0]?.category?.title
+      );
+    }
+  }, [courses]);
 
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Category Page',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+    }
+  }, [])
+  console.log(storeProducts)
   return (
     <>
       <Modal
@@ -251,7 +299,7 @@ const CategoryPage = ({ title, from }) => {
           }}
         >
           {" "}
-          <CircularProgress color="secondary" />
+          <Loader />
         </div>
       ) : (
         <div className="railway_wrapper">
@@ -351,7 +399,24 @@ const CategoryPage = ({ title, from }) => {
                 <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
                   Home
                 </span>{" "}
-                {">"}{" "}
+                <svg
+                  width="12"
+                  height="12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#arrow_svg__a)">
+                    <path
+                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                      fill="#757575"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="arrow_svg__a">
+                      <path fill="#fff" d="M0 0h12v12H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>
                 <span
                   className="primary_color"
                   style={{ textTransform: "capitalize" }}
@@ -433,6 +498,26 @@ const CategoryPage = ({ title, from }) => {
               />
             </Wrapper>
           </div>
+
+          {storeProducts?.data1?.products?.length > 0 && (
+            <div className="related-exambook">
+              <Wrapper>
+                <div className="related-exambook-upper">
+                  <h1>
+                    Realated{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      Exam Books
+                    </span>
+                  </h1>
+                  <p onClick={() => { window.open(`https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`) }}>View All</p>
+                </div>
+                <div className="related-exambook-lower">
+                  <BookBox books={storeProducts} />
+                </div>
+              </Wrapper>
+            </div>
+          )}
+
           {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
             <div className="top_educators" id="educators">
               <Wrapper>
@@ -444,6 +529,24 @@ const CategoryPage = ({ title, from }) => {
             </div>
           )}
 
+          {/* {ebooks?.ebooks?.length > 0 && (
+            <div className="recomm-ebooks">
+              <Wrapper>
+                <div className="recomm-ebooks-upper">
+                  <h3>
+                    Recommended{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      E-Books
+                    </span>
+                  </h3>
+                  <p>View All</p>
+                </div>
+                <div className="recomm-ebooks-lower">
+                  <E_Book_Box ebooks={ebooks} />
+                </div>
+              </Wrapper>
+            </div>
+          )} */}
           <div>
             <Wrapper>
               <Testimonial />
@@ -469,10 +572,20 @@ const CategoryPage = ({ title, from }) => {
                     className="yt_box"
                     key={index}
                     onClick={() => {
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "share_batch",
+                        video_url: item?.video_url,
+                        video_title: item?.title,
+
+                      });
+
                       handleOpen();
                       setlectTitle(item?.title);
                       setDemoLink(item?.video_url);
-                      console.log(item);
+                      // console.log(item);
                     }}
                   >
                     <img src={playbtn} alt="ytPoster" />
@@ -513,7 +626,8 @@ const CategoryPage = ({ title, from }) => {
           <div style={{ marginBottom: "2rem", paddingTop: "10px" }}>
             <Wrapper>
               {" "}
-              <Faq data={faq} staticData={false} />
+              {/* <Faq data={faq} staticData={false} /> */}
+              <NewAccordian />
             </Wrapper>
           </div>
         </div>

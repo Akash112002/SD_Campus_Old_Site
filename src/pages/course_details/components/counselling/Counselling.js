@@ -3,10 +3,38 @@ import React, { useContext, useEffect, useState } from "react";
 import { BsArrowRight } from "react-icons/bs";
 import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../../context/courses/Courses";
+import { useSearchParams } from "react-router-dom";
+import Cookies from "js-cookie";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
-const Counselling = ({ course, from, setOpen }) => {
+const Counselling = ({ course, from, setOpen, title }) => {
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
   const { postCTA, getAllCategory, category } = useContext(CoursesData);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  let utm_campaign = searchParams.get("utm_campaign");
+  let utm_source = searchParams.get("utm_source");
+  let utm_medium = searchParams.get("utm_medium");
+
+  // const { token } = useParams();
+  // console.log('TOKEN', token)
+  useEffect(() => {
+    if (utm_campaign) {
+      Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
+    } else {
+      Cookies.set("utm_campaign", "", { expires: 7 });
+    }
+    if (utm_source) {
+      Cookies.set("utm_source", utm_source, { expires: 7 });
+    } else {
+      Cookies.set("utm_source", "", { expires: 7 });
+    }
+    if (utm_medium) {
+      Cookies.set("utm_medium", utm_medium, { expires: 7 });
+    } else {
+      Cookies.set("utm_medium", "", { expires: 7 });
+    }
+  }, [utm_campaign, utm_source, utm_medium]);
 
   useEffect(() => {
     getAllCategory();
@@ -15,9 +43,9 @@ const Counselling = ({ course, from, setOpen }) => {
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
-      utm_campaign: course?.batchName || "direct_search",
-      utm_source: course?.batchName || "sdcampus_website",
-      utm_medium: "sdcampus_website",
+      utm_campaign: course?.batchName || title,
+      utm_source: course?.batchName || utm_source,
+      utm_medium: utm_medium,
     }));
   }, []);
 
@@ -25,9 +53,9 @@ const Counselling = ({ course, from, setOpen }) => {
     fullName: "",
     phoneNumber: "",
     msg: "",
-    category: "",
-    utm_campaign: "",
-    class: "",
+    category: null,
+    utm_campaign: title,
+    standard: "",
     utm_source: "",
     utm_medium: "",
   });
@@ -48,14 +76,14 @@ const Counselling = ({ course, from, setOpen }) => {
       utm_source,
       utm_medium,
     } = userDetails;
-    // console.log("UU", userDetails, course,)
+
     if (
       fullName.trim() !== "" &&
       phoneNumber.trim() !== "" &&
       msg.trim() !== "" &&
-      utm_campaign.trim() !== "" &&
-      utm_medium.trim() !== "" &&
-      utm_source.trim() !== ""
+      utm_campaign?.trim() !== "" &&
+      utm_medium?.trim() !== "" &&
+      utm_source?.trim() !== ""
     ) {
       if (from == "home-page" || from == "campaign") {
         localStorage.setItem("counsellingFormSubmitted", true);
@@ -63,15 +91,26 @@ const Counselling = ({ course, from, setOpen }) => {
       }
 
       postCTA(userDetails);
+
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "book_counselling",
+        counselling_number: phoneNumber,
+        name: fullName,
+
+
+      });
       setUserDetails({
         fullName: "",
         phoneNumber: "",
         msg: "",
-        category: "",
-        class: "",
-        utm_campaign: "direct",
-        utm_source: "sdcampus_website",
-        utm_medium: "sdcampus_website",
+        category: null,
+        standard: "",
+        utm_campaign: title,
+        utm_source: utm_source,
+        utm_medium: utm_medium,
       });
     } else {
       toast.error("Fill all the required details");
