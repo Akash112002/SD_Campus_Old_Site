@@ -274,7 +274,7 @@
   }
 
   .explore_heading {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
   }
 
   .explore_category_btn > p {
@@ -292,6 +292,9 @@
 }
 
 @media (max-width: 350px) {
+  .explore_heading > span {
+    font-size: 0.8rem;
+  }
   .explore_course_box {
     width: 300px;
   }

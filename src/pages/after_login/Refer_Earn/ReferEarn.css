@@ -27,6 +27,10 @@
   width: 55%;
 }
 
+.earn_cash > img {
+  width: 7rem;
+}
+
 .share_invite {
   display: flex;
   align-items: center;
@@ -249,13 +253,17 @@
     padding: 1rem 1.5rem;
   }
 
+  .refer-earn_container {
+    gap: 1.5rem;
+  }
+
   .earn_cash > h1 {
     font-size: 1.3rem;
     width: 60%;
   }
 
   .earn_cash > img {
-    width: 5rem;
+    width: 6rem;
   }
 
   .share_invite {
@@ -318,14 +326,11 @@
 }
 
 @media (max-width: 500px) {
-  .refer-earn_container {
-    gap: 2rem;
-  }
   .refer-earn_wrapper {
     padding: 14px;
   }
   .earn_cash > h1 {
-    font-size: 1.1rem;
+    font-size: 1rem;
     font-weight: 500;
     width: 60%;
   }
@@ -390,12 +395,12 @@
 
 @media (max-width: 350px) {
   .earn_cash > h1 {
-    font-size: 1rem;
+    font-size: 0.9rem;
     font-weight: 500;
     width: 70%;
   }
   .earn_cash > img {
-    width: 3.5rem;
+    width: 3rem;
   }
 
   .how_it_works_lower {

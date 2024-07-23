@@ -52,4 +52,12 @@
   .tab_header > h1 {
     font-size: 1.2rem;
   }
+
+  .tab_header_upper > h1 {
+    font-size: 1.3rem;
+  }
+
+  .contentWrapper {
+    padding: 0px;
+  }
 }

@@ -7,7 +7,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1rem;
+  /* margin-top: 1rem; */
   margin-bottom: 1rem;
 }
 
@@ -62,5 +62,8 @@
 @media (max-width: 500px) {
   .top_educators_yt_upper > h1 {
     font-size: 1.2rem;
+  }
+  .MuiSelect-select {
+    font-size: 12px !important;
   }
 }

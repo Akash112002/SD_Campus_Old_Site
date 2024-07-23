@@ -194,6 +194,11 @@
 .reward_via {
   font-size: 0.9rem;
 }
+@media (max-width: 768px) {
+  .wallet_container {
+    gap: 1.5rem;
+  }
+}
 
 @media (max-width: 500px) {
   .wallet_wrapper {
@@ -201,7 +206,7 @@
   }
 
   .wallet_balance {
-    padding: 1.2rem 1.5rem;
+    padding: 1rem 1.2rem;
   }
 
   .wallet_left {

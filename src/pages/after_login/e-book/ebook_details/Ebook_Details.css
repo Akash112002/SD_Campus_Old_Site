@@ -394,6 +394,7 @@
 @media (max-width: 768px) {
   .ebook_details_container {
     flex-direction: column;
+    gap: 0;
   }
 
   .ebook_detail_left,
@@ -442,6 +443,9 @@
 
   .ebook_details_container {
     gap: 10px;
+  }
+  .ebook_img_container {
+    margin-top: 0;
   }
 
   .ebook_detail_right {

@@ -1,10 +1,9 @@
 .notes_wrapper {
-  padding-top: 1.5rem;
-  box-shadow: 10px 10px 10px 10px rgba(0, 0, 0, 0.1);
+  padding: 2rem 10px;
+  box-shadow: 1px 3px 10px 3px rgba(0, 0, 0, 0.2);
   border-bottom-left-radius: 20px 20px;
   border-bottom-right-radius: 20px 20px;
   background-color: #fff;
-  padding-bottom: 40px;
 }
 
 .pdf_download_container {
@@ -51,6 +50,7 @@
   width: 100%;
   justify-content: space-between;
   padding: 20px 25px;
+  align-items: center;
 }
 
 .pdf_left {
@@ -63,7 +63,12 @@
   text-overflow: ellipsis;
 }
 
-.pdf_right>img {
+.pdf_left > img {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.pdf_right > img {
   cursor: pointer;
 }
 
