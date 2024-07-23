@@ -465,7 +465,7 @@ const CourseDetails = ({ from_after }) => {
                   Exam Books
                 </span>
               </h1>
-              <p>View All</p>
+              {/* <p>View All</p> */}
             </div>
             <div className="related-exambook-lower">
               <BookBox books={storeProducts} />
