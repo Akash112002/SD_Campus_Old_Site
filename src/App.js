@@ -103,6 +103,33 @@ const App = () => {
     Aos.init({ duration: 1000, once: true });
   }, []);
 
+  useEffect(() => {
+    TagManager.initialize({ gtmId: "GTM-TL7L7THB" });
+  }, []);
+
+  const redirectionMap = {
+    "/blogs": "/exams",
+    "/courses": "/",
+    "/exam_info": "/exams",
+    "/zfowysg37270betidm72m": "/",
+    "/vjkrnwa31182xetidm37i.htm": "/",
+    "/product/jnv/": "/",
+    "/vakdzno8926xetidm81i": "/",
+    "/chandigarh-jbt-teacher-salary": "/other-teaching-exams",
+    "/all-courses/": "/",
+    "/product/nda-prabal/": "/defence-online-coaching",
+    // Add more redirections based on your provided data
+  };
+
+  const [redirectUrl, setRedirectUrl] = useState(null);
+
+  useEffect(() => {
+    const currentPath = window.location.pathname;
+    const redirectPath = redirectionMap[currentPath];
+    if (redirectPath) {
+      setRedirectUrl(redirectPath);
+    }
+  }, []);
   if (localStorage.getItem("token")) {
     let token = localStorage.getItem("token");
     let decodedToken = jwtDecode(token ? token : "");

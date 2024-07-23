@@ -183,16 +183,7 @@ const CategoryPage = ({ title, from }) => {
   let first = false;
   useEffect(() => {
     if (!first) {
-      console.log({
-        event: "view_page",
-        page: 'Category Page',
-        // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
-      })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -208,7 +199,7 @@ const CategoryPage = ({ title, from }) => {
       });
     }
   }, [])
-
+  console.log(storeProducts)
   return (
     <>
       <Modal
@@ -518,7 +509,7 @@ const CategoryPage = ({ title, from }) => {
                       Exam Books
                     </span>
                   </h1>
-                  {/* <p>View All</p> */}
+                  <p onClick={() => { window.open(`https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`) }}>View All</p>
                 </div>
                 <div className="related-exambook-lower">
                   <BookBox books={storeProducts} />
@@ -581,10 +572,20 @@ const CategoryPage = ({ title, from }) => {
                     className="yt_box"
                     key={index}
                     onClick={() => {
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "share_batch",
+                        video_url: item?.video_url,
+                        video_title: item?.title,
+
+                      });
+
                       handleOpen();
                       setlectTitle(item?.title);
                       setDemoLink(item?.video_url);
-                      console.log(item);
+                      // console.log(item);
                     }}
                   >
                     <img src={playbtn} alt="ytPoster" />

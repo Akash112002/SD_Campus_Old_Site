@@ -38,6 +38,7 @@ import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import NewAccordian from "../../components/Accordian/NewAccordian";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -148,6 +149,36 @@ const CourseDetails = ({ from_after }) => {
       getAllStoreProduct("", "categoryFilter", 1, 9, course?.data?.stream);
     }
   }, [course]);
+
+
+  let first = false;
+  useEffect(() => {
+    if (!first) {
+      console.log({
+        event: "view_page",
+        page: 'Batch details',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      })
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "view_page",
+        page: 'Batch details',
+        // current_stream_id: item?.id,
+
+        ecommerce: {
+
+
+        },
+      });
+    }
+  }, [])
 
   return (
     <>
@@ -465,7 +496,7 @@ const CourseDetails = ({ from_after }) => {
                   Exam Books
                 </span>
               </h1>
-              {/* <p>View All</p> */}
+              <p onClick={() => { window.open(`https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`) }}>View All</p>
             </div>
             <div className="related-exambook-lower">
               <BookBox books={storeProducts} />
@@ -570,6 +601,29 @@ const CourseDetails = ({ from_after }) => {
                 className="yt_box"
                 key={index}
                 onClick={() => {
+                  console.log({
+                    event: "view_demo_video",
+                    demo_video_url: item,
+
+                    ecommerce: {
+
+
+                    },
+                  })
+                  pushToDataLayer({
+                    ecommerce: null, // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+
+
+                    event: "view_demo_video",
+                    demo_video_url: item,
+
+                    ecommerce: {
+
+
+                    },
+                  });
                   handleOpen();
                   setlectTitle("Demo viewo");
                   setDemoLink(item);

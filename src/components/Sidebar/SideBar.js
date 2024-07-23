@@ -24,6 +24,7 @@ import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { TbArrowLeftBar } from "react-icons/tb";
 import { PiNotebookDuotone } from "react-icons/pi";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -54,15 +55,34 @@ const SideBar = () => {
   }, []);
 
   const navigate = useNavigate();
+  const setPage = (page) => {
+
+
+
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "view_page",
+      page: page,
+      // current_stream_id: item?.id,
+
+      ecommerce: {
+
+
+      },
+    });
+
+
+  }
   return (
     <>
       {!isSmallScreen && (
         <div
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -73,6 +93,7 @@ const SideBar = () => {
                     <li
                       // style={{ color: index == 0 ? '#b042f5' : '#000' }}
                       onClick={() => {
+                        setPage('Home')
                         navigate("/learning/home/0");
                       }}
                     >
@@ -86,6 +107,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('My Courses')
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -114,6 +136,7 @@ const SideBar = () => {
 
                     <li
                       onClick={() => {
+                        setPage('Test Series')
                         window.open(
                           "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -129,6 +152,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Exams')
                         window.open(
                           "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -144,6 +168,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Store')
                         window.open("https://store.sdcampus.com/");
                       }}
                     >
@@ -179,6 +204,7 @@ const SideBar = () => {
           </li> */}
                     <li
                       onClick={() => {
+                        setPage('Refer and Earn')
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -192,6 +218,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Wallet')
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -205,6 +232,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Feed')
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -217,6 +245,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Contact Us')
                         navigate("/learning/contact-us/10");
                       }}
                     >
@@ -230,6 +259,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('About Us')
                         navigate("/learning/about-us/11");
                       }}
                     >
@@ -260,6 +290,7 @@ const SideBar = () => {
                   <ul className="sidebar-icons">
                     <li
                       onClick={() => {
+                        setPage('Home')
                         navigate("/learning/home/0");
                       }}
                     >
@@ -275,6 +306,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('My Courses')
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -304,6 +336,7 @@ const SideBar = () => {
 
                     <li
                       onClick={() => {
+                        setPage('Test Series')
                         window.open(
                           "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -321,6 +354,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Exams')
                         window.open(
                           "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -338,6 +372,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Store')
                         window.open("https://store.sdcampus.com/");
                       }}
                     >
@@ -375,6 +410,7 @@ const SideBar = () => {
           </li> */}
                     <li
                       onClick={() => {
+                        setPage('Refer And Earn')
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -390,6 +426,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Wallet')
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -405,6 +442,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Feed')
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -418,6 +456,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('Contact Us')
                         navigate("/learning/contact-us/10");
                       }}
                     >
@@ -433,6 +472,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
+                        setPage('About Us')
                         navigate("/learning/about-us/11");
                       }}
                     >

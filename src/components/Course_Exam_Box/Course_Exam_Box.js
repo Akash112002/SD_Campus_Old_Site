@@ -18,6 +18,7 @@ import {
   TwitterShareButton,
   WhatsappShareButton,
 } from "react-share";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const navigate = useNavigate();
@@ -111,6 +112,15 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       className="share_box_container"
                       onClick={() => {
                         setIndex(idx)
+
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event: "share_batch",
+
+                        });
+
                         setShowShareModal(true);
                         setShowShareModalLink(
                           `${window.location.host}${from == "after-login" ? "" : ""
@@ -283,9 +293,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
               <NotFound title={"Course"} />
             )
           ) : (
-            [1, 2, 3, 4].map(() => {
+            [1, 2, 3, 4].map((i) => {
               return (
-                <Stack direction="column">
+                <Stack direction="column" key={i}>
                   <Skeleton variant="rounded" width={210} height={200} />
                   <Skeleton
                     variant="text"
@@ -451,9 +461,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
             <NotFound title={"New Courses"} />
           )
         ) : (
-          [1, 2, 3, 4].map(() => {
+          [1, 2, 3, 4].map((i) => {
             return (
-              <Stack direction="column">
+              <Stack direction="column" key={i}>
                 <Skeleton variant="rounded" width={210} height={200} />
                 <Skeleton
                   variant="text"
@@ -632,9 +642,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
             <NotFound title={"New Courses"} />
           )
         ) : (
-          [1, 2, 3, 4].map(() => {
+          [1, 2, 3, 4].map((i) => {
             return (
-              <Stack direction="column">
+              <Stack direction="column" key={i}>
                 <Skeleton variant="rounded" width={210} height={200} />
                 <Skeleton
                   variant="text"

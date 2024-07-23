@@ -8,7 +8,7 @@ import { CoursesData } from '../../context/courses/Courses'
 
 const OrderStatus = () => {
 
-    console.log('Came')
+
     const navigate = useNavigate();
     const { orderId, userId } = useParams();
     const { verify_ebook_payment, ebookPayment } = useContext(CoursesData);

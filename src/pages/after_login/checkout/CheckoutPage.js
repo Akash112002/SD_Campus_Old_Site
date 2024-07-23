@@ -116,18 +116,7 @@ const CheckoutPage = () => {
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
 
-  console.log('Coupon', verifyCouponResponse?.data?.couponType ==
-    "percentage"
-  )
 
-  console.log('OFF', verifyCouponResponse?.data?.couponType ==
-    "percentage"
-    ? (course?.discount *
-      verifyCouponResponse?.data?.couponValue) /
-    100
-    : verifyCouponResponse?.data?.couponValue)
-
-  console.log('Course', course)
   return (
     <>
       <>

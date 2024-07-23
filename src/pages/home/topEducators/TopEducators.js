@@ -116,17 +116,15 @@ const TopEducators = ({ from, list }) => {
 
                   <button
                     onClick={() => {
-                      console.log('Item', item)
-                      console.log({
-                        event: "view_faculty",
-                        faculty_name: item?.FullName,
-                        faculty_subject: item?.subject,
-                      })
+
+
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
                       pushToDataLayer({
                         event: "view_faculty",
+                        faculty_name: item?.FullName,
+                        faculty_subject: item?.subject,
 
                       });
                       setstaffData(item);
@@ -170,6 +168,15 @@ const TopEducators = ({ from, list }) => {
                 </p> */}
                   <button
                     onClick={() => {
+
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "view_faculty",
+                        faculty_name: item?.name ? item?.name : item?.FullName,
+                        faculty_subject: item?.subject,
+                      });
                       setstaffData(item);
                       setShowPopup(true);
                     }}

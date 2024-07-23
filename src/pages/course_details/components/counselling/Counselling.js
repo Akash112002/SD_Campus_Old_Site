@@ -5,6 +5,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const Counselling = ({ course, from, setOpen, title }) => {
   const strippedString = course?.description.replace(/(<([^>]+)>)/gi, "");
@@ -90,6 +91,17 @@ const Counselling = ({ course, from, setOpen, title }) => {
       }
 
       postCTA(userDetails);
+
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "book_counselling",
+        counselling_number: phoneNumber,
+        name: fullName,
+
+
+      });
       setUserDetails({
         fullName: "",
         phoneNumber: "",

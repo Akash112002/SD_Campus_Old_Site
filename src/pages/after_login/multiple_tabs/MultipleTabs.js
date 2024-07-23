@@ -10,6 +10,7 @@ import Subjects from "../course_info/subjects/Subjects";
 import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 function CustomTabPanel(props) {
   const navigate = useNavigate();
@@ -54,6 +55,18 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
     setValue(newValue);
   }
 
+  React.useEffect(() => {
+    pushToDataLayer({
+      ecommerce: null,  // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "select_purchased_batch_tab",
+      active_purchased_batch_tab: value == 0 ? 'Info' : value == 1 ? 'Lectures' : value == 2 ? 'Tests' : 'Announcements'
+
+
+
+    });
+  }, [value])
   //handling test tab
   React.useEffect(() => {
 

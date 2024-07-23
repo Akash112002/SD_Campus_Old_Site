@@ -1861,7 +1861,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    console.log('in APi', details)
+
     if (details.utm_campaign == "" || details.utm_campaign == null) {
       details.utm_campaign = "direct_search";
     }
@@ -2638,6 +2638,28 @@ export const CoursesDataContext = ({ children }) => {
         // setBlog(res?.data?.data);
 
         setMyCourseByBatchId(res?.data?.data);
+        console.log(res?.data?.data);
+
+        pushToDataLayer({
+          ecommerce: null,  // Clear the previous ecommerce object.
+        });
+        pushToDataLayer({
+          event: "view_purchased_batch",
+
+
+          items: {
+            item_id: res?.data?.data?.batchId,
+            item_name: res?.data?.data?.batchName,
+            affiliation: res?.data?.data?.categoryDetails.title,
+            startingDate: res?.data?.data?.startingDate,
+
+
+            item_category: res?.data?.data?.categoryDetails.title,
+
+          }
+
+
+        });
         setLoading(false);
       })
       .catch((e) => console.log(e));

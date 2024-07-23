@@ -59,15 +59,7 @@ const WhySD = () => {
                 <div className="banner" key={index}>
                   <div className="frame_cont"
                     onClick={() => {
-                      console.log({
-                        event: "view_demo_video",
-                        demo_video_url: item,
 
-                        ecommerce: {
-
-
-                        },
-                      })
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });

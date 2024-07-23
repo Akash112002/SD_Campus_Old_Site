@@ -8,6 +8,8 @@ import PaidCourses from "./After_login_courses/PaidCourses";
 import AllCourses from "./After_login_courses/AllCourses";
 import FreeCourses from "./After_login_courses/FreeCourses";
 import '../../pages/after_login/my_courses/MyCourses.css'
+import { pushToDataLayer } from "../../gtm/gtm";
+import { Calculate } from "@mui/icons-material";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -48,6 +50,18 @@ export default function AfterLoginTabs({ from }) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+  React.useEffect(() => {
+
+    if (value) {
+      pushToDataLayer({
+        ecommerce: null,  // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "select_batch_type",
+        active_batch_type: value == 0 ? 'Paid Courses' : 'Free Courses'
+      });
+    }
+  }, [value])
 
   return (
     <Box sx={{ width: "100%" }}>

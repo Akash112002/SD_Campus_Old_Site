@@ -220,13 +220,7 @@ const Navbar = ({ from, campaign }) => {
                   {item.title === "Store" && "Search" ? (
                     <>
                       <li className="mobile_li" onClick={() => {
-                        console.log({
-                          event: "view_store",
-                          ecommerce: {
 
-
-                          },
-                        })
                         pushToDataLayer({
                           ecommerce: null, // Clear the previous ecommerce object.
                         });
@@ -253,13 +247,7 @@ const Navbar = ({ from, campaign }) => {
                     </>
                   ) : (
                     <li key={index} onClick={() => {
-                      console.log({
-                        event: item?.title == 'Test Series' ? "view_test_series" : 'view_exams',
-                        ecommerce: {
 
-
-                        },
-                      })
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
@@ -287,13 +275,7 @@ const Navbar = ({ from, campaign }) => {
               target="_blank"
             >
               <img src={giftIcon} alt="gifticon" height="28px" onClick={() => {
-                console.log({
-                  event: "view_application",
-                  ecommerce: {
 
-
-                  },
-                })
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
                 });
@@ -316,13 +298,7 @@ const Navbar = ({ from, campaign }) => {
             target="_blank"
           >
             <div className="nav_store" onClick={() => {
-              console.log({
-                event: "view_store",
-                ecommerce: {
 
-
-                },
-              })
               pushToDataLayer({
                 ecommerce: null, // Clear the previous ecommerce object.
               });
@@ -433,13 +409,7 @@ const Navbar = ({ from, campaign }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      console.log({
-                        event: "view_my_profile",
-                        ecommerce: {
 
-
-                        },
-                      })
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
@@ -462,13 +432,7 @@ const Navbar = ({ from, campaign }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-                      console.log({
-                        event: "view_my_courses",
-                        ecommerce: {
 
-
-                        },
-                      })
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });

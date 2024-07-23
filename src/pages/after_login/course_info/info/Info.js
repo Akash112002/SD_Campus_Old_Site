@@ -21,6 +21,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const Info = ({ data, setShowShareModal, showShareModal }) => {
   const [expanded, setExpanded] = useState(false);
@@ -31,6 +32,16 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
   }, []);
 
   const toggleAccordion = () => {
+    pushToDataLayer({
+      ecommerce: null,  // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "view_course_description",
+      batchName: data?.batchName
+
+
+
+    });
     setExpanded(!expanded);
   };
 
@@ -38,8 +49,6 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
   if (!localStorage.getItem("isLoggedIn")) {
     navigate("/login");
   }
-
-  // console.log("new course data" + course?.data);
 
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
@@ -79,14 +88,12 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${
-                      data?.slug || "batch-name"
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
                     }`
                   );
                   navigator.clipboard.writeText(`${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${
-                    data?.slug || "batch-name"
-                  }`);
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                    }`);
                   toast.success("Copied");
                 }}
               />
@@ -102,6 +109,18 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
               {" "}
               {data?.planner?.fileLoc && data.planner.fileLoc != "" ? (
                 <button
+                  onClick={() => {
+                    pushToDataLayer({
+                      ecommerce: null,  // Clear the previous ecommerce object.
+                    });
+                    pushToDataLayer({
+                      event: "download_course_planner",
+                      batchName: data?.batchName
+
+
+
+                    });
+                  }}
                   style={{ display: "flex", alignItems: "center", gap: "5px" }}
                 >
                   <MdOutlineFileDownload
@@ -109,6 +128,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                     style={{ color: "var(--secondaryColor)" }}
                   />
                   <a
+
                     href={data?.planner?.fileLoc}
                     download={data?.planner?.fileLoc}
                   >

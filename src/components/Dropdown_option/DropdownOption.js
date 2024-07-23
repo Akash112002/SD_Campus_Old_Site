@@ -58,16 +58,7 @@ const DropdownOption = ({
                   // to={`/category/${item?.name}`}
                   style={{ cursor: "pointer" }}
                   onClick={() => {
-                    console.log({
-                      event: "select_stream",
-                      current_stream: item?.name,
-                      current_stream_id: item?.id,
 
-                      ecommerce: {
-
-
-                      },
-                    })
                     pushToDataLayer({
                       ecommerce: null, // Clear the previous ecommerce object.
                     });

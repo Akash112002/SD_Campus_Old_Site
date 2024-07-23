@@ -28,6 +28,7 @@ import { useNavigate } from "react-router-dom";
 
 import TodayClasses from "./today_classes/TodayClasses";
 import Banner from "../../home/banner/Banner";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
@@ -44,6 +45,15 @@ const Home = ({ from, todayClasses }) => {
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
+
+    pushToDataLayer({
+      ecommerce: null,  // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "view_youtube_channels",
+      subscribeLink: subscribeLink
+    });
+
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
       setSubscribed(true);
@@ -256,6 +266,7 @@ const Home = ({ from, todayClasses }) => {
                   title={title}
                   separator="Download Now : "
                   className="Demo__some-network__share-button"
+
                 >
                   <div className="home_invite">
                     <FaWhatsapp className="refer_wp_icon refer_icon" />
@@ -296,7 +307,17 @@ const Home = ({ from, todayClasses }) => {
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
               <NavLink to="tel:+917428394524">
-                <button className="call_button">
+                <button className="call_button"
+                  onClick={() => {
+
+                    pushToDataLayer({
+                      ecommerce: null,  // Clear the previous ecommerce object.
+                    });
+                    pushToDataLayer({
+                      event: "contact_support",
+                      medium: 'Phone'
+                    });
+                  }}>
                   <MdOutlineRingVolume className="help_icon" /> Call
                   +917428394524
                 </button>
@@ -304,10 +325,19 @@ const Home = ({ from, todayClasses }) => {
 
               <button
                 className="wp_button"
-                onClick={() =>
+                onClick={() => {
+
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "contact_support",
+                    medium: 'Whatsapp'
+                  });
                   window.open(
                     "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
                   )
+                }
                 }
               >
                 {" "}
@@ -327,6 +357,13 @@ const Home = ({ from, todayClasses }) => {
                 src={facebook}
                 alt=""
                 onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_social_media",
+                    medium: 'FB'
+                  });
                   window.open(
                     "https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
                   );
@@ -336,6 +373,13 @@ const Home = ({ from, todayClasses }) => {
                 src={instagram}
                 alt=""
                 onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_social_media",
+                    medium: 'insta'
+                  });
                   window.open(
                     "https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
                   );
@@ -345,6 +389,13 @@ const Home = ({ from, todayClasses }) => {
                 src={linkedin}
                 alt=""
                 onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_social_media",
+                    medium: 'Linkedin'
+                  });
                   window.open("https://www.linkedin.com/company/sd-campus/");
                 }}
               />
@@ -352,6 +403,13 @@ const Home = ({ from, todayClasses }) => {
                 src={telegram}
                 alt=""
                 onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_social_media",
+                    medium: 'Telegram'
+                  });
                   window.open("");
                 }}
               />
@@ -359,6 +417,13 @@ const Home = ({ from, todayClasses }) => {
                 src={twitter}
                 alt=""
                 onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null,  // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_social_media",
+                    medium: 'Twitter'
+                  });
                   window.open(
                     "https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
                   );
