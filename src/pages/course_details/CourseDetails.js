@@ -487,7 +487,7 @@ const CourseDetails = ({ from_after }) => {
         ""
       )}
 
-      {ebooks?.ebooks?.length > 0 && (
+      {/* {ebooks?.ebooks?.length > 0 && (
         <div className="recomm-ebooks">
           <Wrapper>
             <div className="recomm-ebooks-upper">
@@ -502,7 +502,7 @@ const CourseDetails = ({ from_after }) => {
             </div>
           </Wrapper>
         </div>
-      )}
+      )} */}
 
       {course?.data?.isEmi && (
         <div className="emi_plan_section" id="emi">

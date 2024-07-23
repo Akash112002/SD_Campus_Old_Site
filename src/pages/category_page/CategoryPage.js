@@ -538,7 +538,7 @@ const CategoryPage = ({ title, from }) => {
             </div>
           )}
 
-          {ebooks?.ebooks?.length > 0 && (
+          {/* {ebooks?.ebooks?.length > 0 && (
             <div className="recomm-ebooks">
               <Wrapper>
                 <div className="recomm-ebooks-upper">
@@ -555,7 +555,7 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </Wrapper>
             </div>
-          )}
+          )} */}
           <div>
             <Wrapper>
               <Testimonial />
