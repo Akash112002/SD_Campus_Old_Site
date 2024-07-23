@@ -48,9 +48,6 @@ import JobPage from "./pages/exams/job_particular_page/JobPage";
 import NotFound404 from "./pages/404/NotFound";
 import NameUpdate from "./pages/auth/name/NameUpdate";
 import TagManager from "react-gtm-module";
-import { PdfPreview } from "./PDFViewer";
-// import { pdfjs } from "react-pdf";
-// import pdfjsWorker from "pdfjs-dist/build/pdf.worker.entry";
 import MyProfile from "./pages/my_profile/MyProfile";
 import EmptyPurchase from "./pages/empty_purchase/EmptyPurchase";
 import MyPurchase from "./pages/my_purchase/MyPurchase";
@@ -60,7 +57,6 @@ import SearchPage from "./pages/search_page/SearchPage";
 import AfterLogin from "./pages/after_login/AfterLogin";
 import Course_Details from "./pages/after_login/course_details/Course_Details";
 import FeedDetails from "./pages/after_login/feed/feed_details/FeedDetails";
-// import Adhyayan from "./pages/after_login/pages/Adhyayan/Adhyayan";
 import CourseInfoAfterLogin from "./pages/after_login/pages/CourseInfoAfterLogin/CourseInfoAfterLogin";
 import SubjectDetailsAfterLogin from "./pages/after_login/pages/SubjectDetails/SubjectDetailsAfterLogin";
 import MyCoursesAfterLogin from "./pages/after_login/pages/MyCoursesAfterLogin/MyCoursesAfterLogin";
@@ -82,21 +78,27 @@ import CheckoutPage from "./pages/after_login/checkout/CheckoutPage";
 import MyProfileAfterLogin from "./pages/after_login/pages/MyProfileAfterLogin/MyProfileAfterLogin";
 import MyPurchaseAfterLogin from "./pages/after_login/pages/MyPurchaseAfterLogin/MyPurchaseAfterLogin";
 import TwoWay from "./pages/after_login/two-way/TwoWay";
-// import CourseDetails from "./pages/after_login/after_login_course_detail/CourseDetails";
 import Campaign from "./pages/campaign/Campaign";
 import CampaignPage2 from "./pages/campaign/ugc_net_exam/CampaignPage2";
 import Campaign3 from "./pages/campaign/competitive_exam/Campaign3";
 import Campaign4 from "./pages/campaign/teachers_exam/Campaign4";
 import QuizResult from "./pages/after_login/course_info/result/QuizResult";
+import E_Book from "./pages/after_login/e-book/E_Book";
+import Ebook_Details from "./pages/after_login/e-book/ebook_details/Ebook_Details";
+import Ebook_Content from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-content/Ebook_Content";
+import EbookPdf from "./pages/after_login/e-book/book_tabs/My-E-Books/ebook-pdf/EbookPdf";
+import EbookCheckout from "./pages/after_login/e-book/e-book-checkout/EbookCheckout";
+import Ebook_Page from "./pages/ebook-pages/home_page/Ebook_Page";
+import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
+import OrderStatus from "./pages/order-status/OrderStatus";
+import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
+import { CoursesData } from "./context/courses/Courses";
 
-// pdfjs.GlobalWorkerOptions.workerSrc = pdfjsWorker;
 
-// pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-//   "pdfjs-dist/build/pdf.worker.min.js",
-//   import.meta.url
-// ).toString();
+
 
 const App = () => {
+
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
   }, []);
@@ -146,6 +148,47 @@ const App = () => {
   }
 
 
+  //email, name, notification popups
+  const { setShowPopups, showPopups } = useContext(CoursesData)
+
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  const details = JSON.parse(localStorage.getItem("details"));
+  useEffect(() => {
+    if (isLoggedIn) {
+      {
+        setTimeout(() => {
+          if (
+            (details?.email == "user@gmail.com" ||
+              details?.email == "" ||
+              !details?.email) &&
+            !showPopups?.name
+          ) {
+
+
+            setShowPopups({
+              email: true,
+              addEmail: false,
+              name: false,
+              pushNotification: false,
+            });
+          } else if (
+            (details?.FullName == "Name" ||
+              details?.FullName == "" ||
+              details?.name == "Name" ||
+              details?.name == "") &&
+            !showPopups?.email
+          ) {
+            setShowPopups({
+              email: false,
+              addEmail: false,
+              name: true,
+              pushNotification: false,
+            });
+          }
+        }, 2000);
+      }
+    }
+  }, [isLoggedIn]);
 
   return (
     <>
@@ -156,7 +199,7 @@ const App = () => {
             <Route key={from} path={from} exact />
           ))} */}
           {/* {redirectUrl && <Route render={() => window.location.replace(redirectUrl)} />} */}
-          <Route exact path="/pdfShow" element={<PdfPreview />} />
+          {/* <Route exact path="/pdfShow" element={<PdfPreview />} /> */}
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />
@@ -183,21 +226,21 @@ const App = () => {
           <Route path="/my-courses" element={<MyCourses />} />
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
-
           <Route
             path="/quiz-description/:quizId/:batchSlug"
             element={<QuizDescription />}
           />
           <Route path="/quiz-page/:quizId/:batchSlug" element={<QuizPage />} />
-          <Route path="/quiz-result/:quizId/:batchSlug" element={<AfterSubmit />} />
+          <Route
+            path="/quiz-result/:quizId/:batchSlug"
+            element={<AfterSubmit />}
+          />
           <Route path="/404" element={<NotFound404 />} />
           <Route
             path="/live-lecture/:batchSlug/:hashId"
             element={<LiveLecture />}
           />
-
           <Route path="/exams/:categorySlug" element={<JobPage />} />
-
           {/* <Route path="/sitemap" element={< />} /> */}
           <Route path="/my-profile" element={<MyProfile />} />
           <Route path="/empty-purchase" element={<EmptyPurchase />} />
@@ -213,7 +256,6 @@ const App = () => {
           <Route path="/ugc-net-online-coaching" element={<CampaignPage2 />} />
           <Route path="/competitive-exams-coaching" element={<Campaign3 />} />
           <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
-
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
           <Route path="/learning/home/:index" element={<Adhayayan />} />
@@ -223,6 +265,7 @@ const App = () => {
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route path="/learning/e-book/:index" element={<E_Book />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
           <Route path="/learning/about-us/:index" element={<AboutUs />} />
           <Route path="/learning/contact-us/:index" element={<Contact />} />
@@ -259,7 +302,6 @@ const App = () => {
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
             element={<LiveLecture />}
           />
-
           <Route path="/course_details" element={<CourseDetails />} />
           <Route
             path="/learning/my-profile"
@@ -277,16 +319,26 @@ const App = () => {
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
           />
+          <Route path="/ebook/checkout/:ebookId" element={<EbookCheckout />} />
           <Route
             path="/live-class/:lectureId/:batchSlug"
             element={<TwoWay />}
           />
           {/* <Route path="/two-way" element={<TwoWay />} /> */}
-
           <Route path="/quizresult" element={<QuizResult />} />
+          <Route path="/ebook-details/:slug" element={<Ebook_Details />} />
+          <Route path="/ebook-content/:ebookId" element={<Ebook_Content />} />
+          <Route path="/ebook-pdf/:ebookId/:topicId" element={<EbookPdf />} />
+          <Route path="/ebook-page" element={<Ebook_Page />} />
+          <Route path="/view-all-ebooks" element={<ViewAllEbooks />} />{" "}
+          <Route
+            path="/ordersstatus/:orderId/:userId"
+            element={<OrderStatus />}
+          />
+          <Route path="/all-reviews" element={<AllReviews />} />
         </Routes>
 
-        <Whatsapp />
+        {/* <Whatsapp /> */}
       </div>
     </>
   );

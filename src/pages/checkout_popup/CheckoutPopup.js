@@ -58,6 +58,10 @@ const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment }
   const { getCoupons, coupon, initiatePayment, freePurchaseCourses } = useContext(CoursesData);
 
   useEffect(() => {
+
+  }, [])
+
+  useEffect(() => {
     getCoupons();
   }, []);
   // console.log(coupon)

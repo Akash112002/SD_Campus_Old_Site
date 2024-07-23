@@ -9,6 +9,7 @@ import CryptoJS from "crypto-js";
 import moment from "moment";
 import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 function parseDate(dateString) {
   const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
@@ -36,6 +37,9 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   }
 
   const handleClick = (e, item) => {
+
+    console.log('item', item)
+
     e.preventDefault();
     const d = new Date();
     const curr_date = new Date();
@@ -43,6 +47,20 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     const startDate = parseDate(item?.starting_date);
     // const endDate = parseDate(item?.ending_date);
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "view_lecture",
+
+      lecture_title: item?.lectureTitle,
+      lecture_type: item?.lecture_type
+      // current_stream_id: item?.id,
+
+
+
+
+    });
     if (curr_date >= startDate) {
       if (item?.lecture_type == "TWOWAY") {
         window.open(`/live-class/${item?._id}/${batchSlug}`);

@@ -5,6 +5,7 @@ import science from "../../../../assets/subjects/science.png";
 import hindi from "../../../../assets/subjects/hindi.png";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const Subjects = ({ batchId, batchSlug, data, from }) => {
   const { getSubjectOfBatch, subjectOfBatch } = useContext(CoursesData)
@@ -99,6 +100,20 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
                 })
               }
               else {
+
+                pushToDataLayer({
+                  ecommerce: null, // Clear the previous ecommerce object.
+                });
+                pushToDataLayer({
+                  event: "view_subject",
+                  batchName: data?.batchName,
+                  subjectName: item?.title
+                  // current_stream_id: item?.id,
+
+
+
+
+                });
                 navigate('/subject-details', {
                   state: {
                     batchId: batchId,

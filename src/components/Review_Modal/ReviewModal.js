@@ -7,7 +7,7 @@ import Textarea from "@mui/joy/Textarea";
 import { CoursesData } from "../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 
-const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue }) => {
+const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue, postReviewForEbook, from, ebookId }) => {
   const [open, setOpen] = useState(false);
 
   //title
@@ -26,12 +26,17 @@ const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue }) => {
 
     if (title !== '' && reviewData?.rating !== 0) {
 
-      postRating({ title: title, lectureId: lectureDetails?._id, rating: (reviewData?.rating).toString() })
+      if (from !== 'ebook') { postRating({ title: title, lectureId: lectureDetails?._id, rating: (reviewData?.rating).toString() }) }
+      else {
+        postReviewForEbook({ ebookId: ebookId, title: title, rating: (reviewData?.rating).toString() })
+      }
       setReviewData(0)
       setModalOpen(false)
-      setTimeout(() => {
-        setValue(0)
-      }, 1000)
+      if (from !== 'ebook') {
+        setTimeout(() => {
+          setValue(0)
+        }, 1000)
+      }
 
     }
     else {
@@ -42,7 +47,7 @@ const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue }) => {
 
   return (
     <>
-      <Toaster />
+      {/* <Toaster /> */}
       <div className="modal_wrapper">
         <Modal
           open={modalOpen}

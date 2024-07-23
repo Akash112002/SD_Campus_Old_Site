@@ -25,6 +25,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 import { Tooltip } from "@mui/material";
 import { WhatsappShareButton } from "react-share";
+import NewAccordian from "../../../components/Accordian/NewAccordian";
 
 const Shishak = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
@@ -56,7 +57,11 @@ const Shishak = () => {
         {" "}
         <SideBar />
         <div
-          className={isSidebarExpanded ? "after-login-mid open-sidebar" : "after-login-mid closed-sidebar"}
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
           style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
         >
           {" "}
@@ -282,7 +287,7 @@ const Shishak = () => {
               </div>
 
               <div className="shishak_faq">
-                <Faq />
+                <NewAccordian />
               </div>
 
               <div className="subscription_lower"></div>

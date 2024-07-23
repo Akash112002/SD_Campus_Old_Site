@@ -87,7 +87,6 @@ export default function LiveTabs({
   let count = 0
   // lectureComments ? lectureComments?.filter(i => i?.isPin)?.length() : ''
 
-  console.log(replyTo)
 
   return (
     <Box sx={{ width: "100%", padding: "20px" }}>

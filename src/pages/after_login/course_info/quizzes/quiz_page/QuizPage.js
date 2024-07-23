@@ -23,7 +23,7 @@ const QuizPage = () => {
     const handleKeyDown = (event) => {
       if (event.ctrlKey && event.shiftKey && event.key === "I") {
         event.preventDefault();
-        console.log("Ctrl + Shift + I pressed on Special Page");
+
         // Custom behavior here
       }
     };
@@ -279,7 +279,7 @@ const QuizPage = () => {
 
   //automatically-submit
   useEffect(() => {
-    console.log("time", time);
+
     if (time?.seconds == 0 && time?.minutes == 0 && time?.hours == 0) {
       document?.getElementById("submit-quiz")?.click();
       attemptQuiz({ quizId: quizId, timeLeft: 0, ans_res: ans_res });
@@ -297,7 +297,7 @@ const QuizPage = () => {
       if (event.key === "Escape") {
         // onEscape();
         event.preventDefault();
-        console.log("I ll Not do anything");
+
       }
     };
 

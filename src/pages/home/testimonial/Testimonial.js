@@ -21,9 +21,9 @@ const Testimonial = () => {
           <span style={{ marginRight: "10px" }}>━━━ </span>
           TESTIMONIAL
         </p> */}
-        <h1 data-aos="fade-up">
+        {testimonial?.data?.length > 0 && < h1 data-aos="fade-up">
           What Our Students <span>Say?</span>
-        </h1>
+        </h1>}
         <div className="testimmonial_card_conatiner" data-aos="fade-up">
           {testimonial?.data?.map((item, index) => (
             <div key={index} className="testimonial_box_wrapper">
@@ -62,7 +62,7 @@ const Testimonial = () => {
             </div>
           ))}
         </div>
-      </div>
+      </div >
     </>
   );
 };

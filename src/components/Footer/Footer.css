@@ -4,7 +4,7 @@ footer {
   width: 100%;
 }
 
-.descrip>p {
+.descrip > p {
   font-size: 15px;
   color: var(--primaryColor);
   line-height: 20px;
@@ -26,19 +26,19 @@ footer {
   gap: 2rem;
 }
 
-.upper_left>p {
+.upper_left > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
 }
 
-.upper_right>p {
+.upper_right > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
 }
 
-.upper_right>a>p {
+.upper_right > a > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
@@ -56,7 +56,7 @@ footer {
   align-items: center;
 }
 
-.socials>a {
+.socials > a {
   border: 1px solid var(--primaryColor);
   padding: 7px;
   display: flex;
@@ -85,8 +85,9 @@ footer {
   gap: 1rem;
 }
 
-.descrip>img {
+.descrip > img {
   width: 4rem;
+  border-radius: 8px;
 }
 
 .call_us,
@@ -99,33 +100,33 @@ footer {
   gap: 0.8rem;
 }
 
-.call_us>h3,
-.company>h3,
-.courses>h3,
-.other_courses>h3,
-.policies>h3 {
+.call_us > h3,
+.company > h3,
+.courses > h3,
+.other_courses > h3,
+.policies > h3 {
   color: var(--primaryColor);
   font-size: 17px;
 }
 
-.call_us>p,
-.company>a>p,
-.courses>a>p,
-.other_courses>a>p,
-.policies>a>p {
+.call_us > p,
+.company > a > p,
+.courses > a > p,
+.other_courses > a > p,
+.policies > a > p {
   color: #000;
   font-size: 15px;
   font-weight: 500;
 }
 
 @media (max-width: 940px) {
-  .upper_left>p {
+  .upper_left > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right>p {
+  .upper_right > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
@@ -169,39 +170,29 @@ footer {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .descrip>img {
+  .descrip > img {
     width: 4rem;
   }
 
-  .call_us>h3,
-  .company>h3,
-  .courses>h3,
-  .other_courses>h3,
-  .policies>h3 {
+  .call_us > h3,
+  .company > h3,
+  .courses > h3,
+  .other_courses > h3,
+  .policies > h3 {
     font-size: 16px;
   }
 
-  .call_us>p,
-  .company>a>p,
-  .courses>a>p,
-  .other_courses>a>p,
-  .policies>a>p {
+  .call_us > p,
+  .company > a > p,
+  .courses > a > p,
+  .other_courses > a > p,
+  .policies > a > p {
     font-size: 14px;
   }
 
-  .descrip>p {
+  .descrip > p {
     font-size: 15px;
   }
-}
-
-@media (max-width: 400px) {
-  /* .footer {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    margin: 0 auto;
-  } */
 }
 
 .copyright {
@@ -209,9 +200,9 @@ footer {
   color: var(--secondaryColor);
 }
 
-.copyright>p {
+.copyright > p {
   font-weight: 200;
-  /* padding-top: 10px; */
+  font-size: 0.9rem;
 }
 
 @media (max-width: 320px) {

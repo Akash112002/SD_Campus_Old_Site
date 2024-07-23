@@ -17,6 +17,7 @@ import { FaBars, FaTimes } from "react-icons/fa";
 import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Badge from "@mui/material/Badge";
 import Stack from "@mui/material/Stack";
+import MobileSidebar from "../../../components/Sidebar/MobileSidebar";
 
 const NavBar = ({ from }) => {
   const {
@@ -166,11 +167,19 @@ const NavBar = ({ from }) => {
         </div>
         <div className="left_section">
           {from !== "after-login" && (
-            <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
+            <div
+              className="hamburger hamnew"
+              onClick={() => setOpenMenu(!menuOpen)}
+            >
               {/* <HiMenu style={{ fontSize: "35px" }} /> */}
               <img src={hamburgerMenu} alt="hamburgermenu" />
             </div>
           )}
+
+          <div className="mob-sidebar">
+            {" "}
+            <MobileSidebar />
+          </div>
           <div className="logo">
             <NavLink className="title newlogo" to="/">
               <img src={logo} alt="logo"></img>
@@ -187,17 +196,17 @@ const NavBar = ({ from }) => {
         </div>
 
         <div className="right_section">
-          <div className="search_container" style={{ width: "230px" }}>
+          {/* <div className="search_container" style={{ width: "230px" }}>
             <div className="search-box">
               <input
                 type="text"
                 placeholder="Search..."
                 onChange={handleSearch}
-                // onClick={() => setIsOpen(!isOpen)}
+                onClick={() => setIsOpen(!isOpen)}
                 onKeyDown={handleKeyPress}
               />
             </div>
-            {/* <div
+            <div
               className={`search-iconn  ${isExpanded ? "expanded-icon " : ""}`}
               onClick={() => {
                 handleSearchClick();
@@ -206,8 +215,8 @@ const NavBar = ({ from }) => {
               }}
             >
               <SearchIcon />
-            </div> */}
-          </div>
+            </div>
+          </div> */}
 
           <div className="notification-dropdown-container">
             <div className="menu_section" onClick={toggleVisibility}>
@@ -236,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (

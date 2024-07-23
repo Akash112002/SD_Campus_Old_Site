@@ -6,6 +6,7 @@
   box-sizing: border-box;
   font-family: "Gilroy", sans-serif;
   font-family: "Gilroy", sans-serif;
+  overflow-x: none;
 }
 
 :root {

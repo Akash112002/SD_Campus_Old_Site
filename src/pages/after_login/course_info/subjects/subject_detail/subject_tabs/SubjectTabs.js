@@ -9,6 +9,7 @@ import Notes from "../notes/Notes";
 import DPP from "../dpp/DPP";
 import LectureVideos from "../lectures/Lectures";
 import { useNavigate } from "react-router-dom";
+import { pushToDataLayer } from "../../../../../../gtm/gtm";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -52,6 +53,19 @@ export default function SubjectTabs({ subjectData, from }) {
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+  React.useEffect(() => {
+    pushToDataLayer({
+      ecommerce: null,  // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "select_lecture_tab",
+      active_lecture_tab: value == 0 ? 'Lecture Videos' : value == 1 ? 'Notes' : 'DPP'
+
+
+
+    });
+  }, [value])
   return (
     <>
       <div>
