@@ -67,6 +67,7 @@ const WhySD = () => {
 
 
                         event: "view_demo_video",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         demo_video_url: item,
 
                         ecommerce: {

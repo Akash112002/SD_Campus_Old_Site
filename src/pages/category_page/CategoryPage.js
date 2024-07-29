@@ -190,6 +190,7 @@ const CategoryPage = ({ title, from }) => {
       pushToDataLayer({
         event: "view_page",
         page: 'Category Page',
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         // current_stream_id: item?.id,
 
         ecommerce: {
@@ -577,6 +578,7 @@ const CategoryPage = ({ title, from }) => {
                       });
                       pushToDataLayer({
                         event: "share_batch",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         video_url: item?.video_url,
                         video_title: item?.title,
 

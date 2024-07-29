@@ -1368,12 +1368,10 @@ export const CoursesDataContext = ({ children }) => {
             navigate("/404");
           } else {
             if (stream !== '') {
-
-              pushToDataLayer({
-                ecommerce: null,  // Clear the previous ecommerce object.
-              });
-              pushToDataLayer({
+              console.log('res', res?.data?.data?.batches)
+              console.log({
                 event: "view_item_list",
+                isLoggedIn: localStorage?.getItem('isLoggedIn'),
                 ecommerce: {
                   item_list_id: res?.data?.data?.batches?.category?.id,
                   item_list_name: res?.data?.data?.batches?.category?.title,
@@ -1391,7 +1389,37 @@ export const CoursesDataContext = ({ children }) => {
                       item_list_name: item?.category?.title,
                       item_brand: "Book",
 
-                      price: parseInt(item.salePrice),
+                      price: parseInt(item.discount),
+                      quantity: 1
+                    }
+                  })
+                }
+              })
+
+              pushToDataLayer({
+                ecommerce: null,  // Clear the previous ecommerce object.
+              });
+              pushToDataLayer({
+                event: "view_item_list",
+                isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                ecommerce: {
+                  item_list_id: res?.data?.data?.batches?.category?.id,
+                  item_list_name: res?.data?.data?.batches?.category?.title,
+                  items: res?.data?.data?.batches?.map((item) => {
+                    return {
+                      item_id: item.id,
+                      item_name: item.batchName,
+                      affiliation: item.category.title,
+                      coupon: "",
+                      discount: 0,
+                      index: 0,
+                      item_category: item.category.title,
+
+                      item_list_id: item?.category?.id,
+                      item_list_name: item?.category?.title,
+                      item_brand: "Book",
+
+                      price: parseInt(item.discount),
                       quantity: 1
                     }
                   })
@@ -1426,25 +1454,48 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           if (slug) {
+            console.log({
+              event: "view_item",
+              isLoggedIn: localStorage?.getItem('isLoggedIn'),
+              ecommerce: {
+                currency: "INR",
+                value: parseInt(res?.data?.data?.discount),
+                items: {
+                  item_id: res?.data?.data?.id,
+                  item_name: res?.data?.data?.batchName,
+                  affiliation: res?.data?.data?.categoryDetails.title,
+                  coupon: "",
+                  discount: parseInt(res?.data?.data?.discount) - parseInt(res?.data?.data?.discount),
+                  index: 0,
+                  item_brand: "Book",
+                  item_category: res?.data?.data?.categoryDetails.title,
+                  price: parseInt(res?.data?.data?.discount),
+                  quantity: 1
+                }
+
+              }
+            })
 
             pushToDataLayer({
               ecommerce: null,  // Clear the previous ecommerce object.
             });
             pushToDataLayer({
               event: "view_item",
+              isLoggedIn: localStorage?.getItem('isLoggedIn'),
               ecommerce: {
                 currency: "INR",
-                value: parseInt(res?.data?.data?.amount),
+                isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                value: parseInt(res?.data?.data?.discount),
                 items: {
                   item_id: res?.data?.data?.id,
                   item_name: res?.data?.data?.batchName,
                   affiliation: res?.data?.data?.categoryDetails.title,
                   coupon: "",
-                  discount: parseInt(res?.data?.data?.discount),
+                  discount: parseInt(res?.data?.data?.discount) - parseInt(res?.data?.data?.discount),
                   index: 0,
                   item_brand: "Book",
                   item_category: res?.data?.data?.categoryDetails.title,
-                  price: parseInt(res?.data?.salePrice),
+                  price: parseInt(res?.data?.data?.discount),
                   quantity: 1
                 }
 
@@ -2269,6 +2320,23 @@ export const CoursesDataContext = ({ children }) => {
             toast.success(
               res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
             );
+            console.log({
+              event: "verify_otp",
+              user_info: {
+                ...data
+              }
+
+            })
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "verify_otp",
+              user_info: {
+                ...data
+              }
+
+            });
             // toast.success('OTP Sent')
             // localStorage.setItem('isOtpAccess', true)
             setTimeout(() => {
@@ -2354,6 +2422,25 @@ export const CoursesDataContext = ({ children }) => {
           toast.success(res?.data?.msg);
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
+          console.log({
+            event: "verify_otp",
+            user_info: {
+              otp: otp,
+              token: res?.data?.data?.token
+            }
+
+          })
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "verify_otp",
+            user_info: {
+              otp: otp,
+              token: res?.data?.data?.token
+            }
+
+          });
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("currentCategoryName", "");
           localStorage.setItem("currentCategoryId", "");
@@ -2645,7 +2732,7 @@ export const CoursesDataContext = ({ children }) => {
         });
         pushToDataLayer({
           event: "view_purchased_batch",
-
+          isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
           items: {
             item_id: res?.data?.data?.batchId,

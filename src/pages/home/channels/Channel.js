@@ -27,6 +27,7 @@ const Channel = () => {
 
 
       event: "view_youtube_channels",
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
       channel_name: item?.title,
       channel_subs: item?.subs,
       channel_videos: item?.videos,

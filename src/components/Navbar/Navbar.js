@@ -226,6 +226,7 @@ const Navbar = ({ from, campaign }) => {
                         });
                         pushToDataLayer({
                           event: "view_store",
+                          isLoggedIn: localStorage?.getItem('isLoggedIn'),
                           ecommerce: {
 
 
@@ -253,6 +254,7 @@ const Navbar = ({ from, campaign }) => {
                       });
                       pushToDataLayer({
                         event: item?.title == 'Test Series' ? "view_test_series" : 'view_exams',
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         ecommerce: {
 
 
@@ -281,6 +283,7 @@ const Navbar = ({ from, campaign }) => {
                 });
                 pushToDataLayer({
                   event: "view_application",
+                  isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   ecommerce: {
 
 
@@ -304,6 +307,7 @@ const Navbar = ({ from, campaign }) => {
               });
               pushToDataLayer({
                 event: "view_store",
+                isLoggedIn: localStorage?.getItem('isLoggedIn'),
                 ecommerce: {
 
 
@@ -415,6 +419,7 @@ const Navbar = ({ from, campaign }) => {
                       });
                       pushToDataLayer({
                         event: "view_my_profile",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         ecommerce: {
 
 
@@ -438,6 +443,7 @@ const Navbar = ({ from, campaign }) => {
                       });
                       pushToDataLayer({
                         event: "view_my_courses",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         ecommerce: {
 
 

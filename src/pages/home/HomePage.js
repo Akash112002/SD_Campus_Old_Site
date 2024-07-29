@@ -132,6 +132,7 @@ const HomePage = () => {
       pushToDataLayer({
         event: "view_page",
         page: 'Home Page',
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         // current_stream_id: item?.id,
 
         ecommerce: {

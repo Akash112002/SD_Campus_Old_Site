@@ -51,14 +51,20 @@ const Banner = ({ banner, from }) => {
                         localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
                         localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
                         localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
-                        navigate(`/learning/${item.link === "batch"
-                          ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
-                          : item.link === "category"
-                            ? `${item.categoryDetails?.slug}`
-                            : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
-                          }`)
+                        console.log('item', item)
+                        if (item?.link == 'batch' || item?.link == 'category') {
+                          navigate(`/learning/${item.link === "batch"
+                            ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                            : item.link === "category"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                                ? `${item.linkWith}`
+                                : "#"
+                            }`)
+                        }
+                        else {
+                          window.open(item?.linkWith)
+                        }
                       } else {
                         setSelectedCategory(item?.categoryDetails?.title);
                         setSelectedCategoryId(item?.categoryDetails?.id)

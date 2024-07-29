@@ -186,7 +186,7 @@ const Controls = forwardRef(
 
     return (
       <div ref={ref} className={classes.controlsWrapper} onClick={() => {
-        console.log('Clicked in controls')
+       
       }}>
         <Grid
           container

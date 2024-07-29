@@ -51,7 +51,8 @@ const Home = ({ from, todayClasses }) => {
     });
     pushToDataLayer({
       event: "view_youtube_channels",
-      subscribeLink: subscribeLink
+      subscribeLink: subscribeLink,
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
     });
 
     if (!subscribed) {
@@ -315,7 +316,8 @@ const Home = ({ from, todayClasses }) => {
                     });
                     pushToDataLayer({
                       event: "contact_support",
-                      medium: 'Phone'
+                      medium: 'Phone',
+                      isLoggedIn: localStorage?.getItem('isLoggedIn'),
                     });
                   }}>
                   <MdOutlineRingVolume className="help_icon" /> Call
@@ -332,7 +334,8 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "contact_support",
-                    medium: 'Whatsapp'
+                    medium: 'Whatsapp',
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   });
                   window.open(
                     "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
@@ -362,7 +365,8 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'FB'
+                    medium: 'FB',
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   });
                   window.open(
                     "https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
@@ -378,7 +382,8 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'insta'
+                    medium: 'instagram',
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   });
                   window.open(
                     "https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
@@ -394,7 +399,8 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'Linkedin'
+                    medium: 'Linkedin',
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   });
                   window.open("https://www.linkedin.com/company/sd-campus/");
                 }}
@@ -408,7 +414,8 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'Telegram'
+                    medium: 'Telegram',
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   });
                   window.open("");
                 }}
@@ -422,6 +429,7 @@ const Home = ({ from, todayClasses }) => {
                   });
                   pushToDataLayer({
                     event: "view_social_media",
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                     medium: 'Twitter'
                   });
                   window.open(

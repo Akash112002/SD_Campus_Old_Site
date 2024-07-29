@@ -123,6 +123,7 @@ const TopEducators = ({ from, list }) => {
                       });
                       pushToDataLayer({
                         event: "view_faculty",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         faculty_name: item?.FullName,
                         faculty_subject: item?.subject,
 
@@ -174,6 +175,7 @@ const TopEducators = ({ from, list }) => {
                       });
                       pushToDataLayer({
                         event: "view_faculty",
+                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
                         faculty_name: item?.name ? item?.name : item?.FullName,
                         faculty_subject: item?.subject,
                       });

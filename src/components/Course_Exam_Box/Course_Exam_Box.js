@@ -118,6 +118,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         });
                         pushToDataLayer({
                           event: "share_batch",
+                          isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
                         });
 

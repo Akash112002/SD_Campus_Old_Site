@@ -51,6 +51,7 @@ const CenterDetail = () => {
       pushToDataLayer({
         event: "view_page",
         page: 'Offline Center',
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         // current_stream_id: item?.id,
 
         ecommerce: {
@@ -70,6 +71,7 @@ const CenterDetail = () => {
       pushToDataLayer({
         event: "view_offline_centres",
         page: 'Home Page',
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         // current_stream_id: item?.id,
 
       });

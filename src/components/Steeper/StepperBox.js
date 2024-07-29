@@ -139,6 +139,7 @@ const StepperBox = ({ coupon, course, from }) => {
       });
       pushToDataLayer({
         event: "begin_checkout",
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         coupon: verifyCouponResponse?.status
           ? verifyCouponResponse?.data?.couponCode
           : "",
@@ -167,6 +168,7 @@ const StepperBox = ({ coupon, course, from }) => {
       });
       pushToDataLayer({
         event: "add_payment_info",
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         ecommerce: {
           payment_type: 'online' // Specify the type of payment method used
         },

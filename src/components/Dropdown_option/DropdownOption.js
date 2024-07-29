@@ -64,6 +64,7 @@ const DropdownOption = ({
                     });
                     pushToDataLayer({
                       event: "select_stream",
+                      isLoggedIn: localStorage?.getItem('isLoggedIn'),
                       current_stream: item?.name,
                       current_stream_id: item?.id,
 

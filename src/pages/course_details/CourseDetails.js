@@ -170,6 +170,7 @@ const CourseDetails = ({ from_after }) => {
       pushToDataLayer({
         event: "view_page",
         page: 'Batch details',
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         // current_stream_id: item?.id,
 
         ecommerce: {
@@ -615,7 +616,7 @@ const CourseDetails = ({ from_after }) => {
                   });
                   pushToDataLayer({
 
-
+                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
                     event: "view_demo_video",
                     demo_video_url: item,
 
