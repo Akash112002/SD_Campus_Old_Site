@@ -2320,18 +2320,12 @@ export const CoursesDataContext = ({ children }) => {
             toast.success(
               res?.data?.msg !== "" ? res?.data?.msg : "Successfully registered"
             );
-            console.log({
-              event: "verify_otp",
-              user_info: {
-                ...data
-              }
 
-            })
             pushToDataLayer({
               ecommerce: null, // Clear the previous ecommerce object.
             });
             pushToDataLayer({
-              event: "verify_otp",
+              event: "signup",
               user_info: {
                 ...data
               }
@@ -2422,14 +2416,7 @@ export const CoursesDataContext = ({ children }) => {
           toast.success(res?.data?.msg);
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
-          console.log({
-            event: "verify_otp",
-            user_info: {
-              otp: otp,
-              token: res?.data?.data?.token
-            }
 
-          })
           pushToDataLayer({
             ecommerce: null, // Clear the previous ecommerce object.
           });

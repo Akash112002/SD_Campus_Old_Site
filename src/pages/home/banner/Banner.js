@@ -45,14 +45,15 @@ const Banner = ({ banner, from }) => {
                   <p
                     onClick={() => {
                       if (from == 'after-login') {
-                        setSelectedCategory(item?.categoryDetails?.title);
-                        setSelectedCategoryId(item?.categoryDetails?.id)
-                        setDropDownCategory(item?.categoryDetails?.slug)
-                        localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
-                        localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
-                        localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
-                        console.log('item', item)
                         if (item?.link == 'batch' || item?.link == 'category') {
+                          setSelectedCategory(item?.categoryDetails?.title);
+                          setSelectedCategoryId(item?.categoryDetails?.id)
+                          setDropDownCategory(item?.categoryDetails?.slug)
+                          localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
+                          localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
+                          localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
+
+
                           navigate(`/learning/${item.link === "batch"
                             ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                             : item.link === "category"
@@ -63,23 +64,32 @@ const Banner = ({ banner, from }) => {
                             }`)
                         }
                         else {
-                          window.open(item?.linkWith)
+                          if (item?.linkWith !== '') {
+                            window.open(item?.linkWith)
+                          }
                         }
                       } else {
-                        setSelectedCategory(item?.categoryDetails?.title);
-                        setSelectedCategoryId(item?.categoryDetails?.id)
-                        setDropDownCategory(item?.categoryDetails?.slug)
-                        localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
-                        localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
-                        localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
-                        navigate(`/${item.link === "batch"
-                          ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
-                          : item.link === "category"
-                            ? `${item.categoryDetails?.slug}`
-                            : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
-                          }`)
+                        if (item?.link == 'batch' || item?.link == 'category') {
+                          setSelectedCategory(item?.categoryDetails?.title);
+                          setSelectedCategoryId(item?.categoryDetails?.id)
+                          setDropDownCategory(item?.categoryDetails?.slug)
+                          localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
+                          localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
+                          localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
+
+                          navigate(`/${item.link === "batch"
+                            ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                            : item.link === "category"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                                ? `${item.linkWith}`
+                                : "#"
+                            }`)
+                        }
+                        else {
+                          if (item?.linkWith !== '') { window.open(item?.linkWith) }
+                        }
+
                       }
                     }}
                     href={
@@ -95,13 +105,14 @@ const Banner = ({ banner, from }) => {
                   >
                     <img src={item?.url} alt={item.title} />
                   </p>
-                )}
+                )
+                }
               </div>
 
             );
           })}
-        </Slider>
-      </div>
+        </Slider >
+      </div >
     </>
   );
 };
