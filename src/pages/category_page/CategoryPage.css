@@ -167,6 +167,10 @@
   -o-border-radius: 10px;
 }
 
+.frame_cont_category_page > div > div > img {
+  width: 100%;
+}
+
 .book_counselling_category {
   margin-bottom: 2rem;
 }

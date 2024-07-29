@@ -6,7 +6,7 @@ import Loader from "../../../components/Loader/Loader";
 import TagManager from "react-gtm-module";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import slideImg from "../../../assets/slide.png";
-// 
+//
 import {
   Button,
   Drawer,
@@ -20,8 +20,7 @@ import { AiOutlineEdit } from "react-icons/ai";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const LoginDrawer = () => {
-  const { signup, isDrawerOpen, setDrawerOpen } =
-    useContext(CoursesData);
+  const { signup, isDrawerOpen, setDrawerOpen } = useContext(CoursesData);
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
@@ -198,7 +197,7 @@ const LoginDrawer = () => {
       {/* {loading && <div style={{ position: 'absolute', width: '100%', background: 'rgba(236,236,236,0.5)', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <CircularProgress />
       </div>} */}
-      <Loader />
+      {/* <Loader /> */}
       {/* <div className="login_wrapper">
         <div className="login_main_container">
           <div className="login_left">

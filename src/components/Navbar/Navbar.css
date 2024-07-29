@@ -392,6 +392,7 @@
   .gift_container {
     height: 36px;
     width: 36px;
+    display: none;
   }
   .gift_container > a > img {
     width: 1.4rem;

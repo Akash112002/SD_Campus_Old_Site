@@ -123,7 +123,7 @@ nav {
 
 .mobile_search {
   position: absolute;
-  top: 90%;
+  top: 100%;
   left: 0;
   z-index: 150;
   padding: 1rem;
