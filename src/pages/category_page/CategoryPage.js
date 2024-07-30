@@ -332,7 +332,7 @@ const CategoryPage = ({ title, from }) => {
                   );
                 })}
               </Slider>
-              <SubCategory />
+              {/* <SubCategory /> */}
             </div>
           </div>
 
