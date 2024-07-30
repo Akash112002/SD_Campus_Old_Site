@@ -114,7 +114,6 @@ const CategoryPage = ({ title, from }) => {
   // console.log(courses?.data?.length)
   const navigate = useNavigate();
   useEffect(() => {
-
     // getCourses(location?.state?.name);
     getFAQs({ type: "category", id: selectedCategoryId });
     if (slug) {
@@ -318,10 +317,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -491,8 +490,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}

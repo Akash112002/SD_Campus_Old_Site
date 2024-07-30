@@ -31,8 +31,9 @@
 }
 
 .tab_header_upper > h1 {
-  font-size: 1.6rem;
+  font-size: 1.5rem;
   font-weight: 600;
+  width: 80%;
 }
 
 .tab_header_share_icon {

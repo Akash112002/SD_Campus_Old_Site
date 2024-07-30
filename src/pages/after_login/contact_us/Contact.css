@@ -58,6 +58,7 @@
 @media (max-width: 500px) {
   .contact_box {
     width: 300px;
+    margin-top: 1rem;
   }
 
   .contactus_wrapper > h1 {
