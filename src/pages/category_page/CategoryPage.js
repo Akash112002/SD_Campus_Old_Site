@@ -46,6 +46,7 @@ import BookBox from "../../components/Book_box/BookBox";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import Loader from "../../components/Loader/Loader";
 import { pushToDataLayer } from "../../gtm/gtm";
+import SubCategory from "../../components/SubCategory/SubCategory";
 const style = {
   position: "absolute",
   top: "40%",
@@ -306,7 +307,7 @@ const CategoryPage = ({ title, from }) => {
           <div className="category_banner">
             {" "}
             {/* <img src={poster1} alt="banner" /> */}
-            <div>
+            <div style={{ position: 'relative' }}>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
                   return (
@@ -317,10 +318,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -331,6 +332,7 @@ const CategoryPage = ({ title, from }) => {
                   );
                 })}
               </Slider>
+              <SubCategory />
             </div>
           </div>
 
@@ -343,6 +345,7 @@ const CategoryPage = ({ title, from }) => {
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
+
 
                 <div className="bottom_header_lower">
                   <div className="course_details_option_container">
@@ -490,8 +493,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
