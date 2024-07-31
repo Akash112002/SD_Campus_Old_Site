@@ -120,7 +120,7 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (isLoggedIn) {
-      console.log(dropdownCategory)
+      
       getCourses(dropdownCategory, 4, "CategoryPage");
       if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
       else { getBanner(selectedCategoryId, 'WEB'); }
