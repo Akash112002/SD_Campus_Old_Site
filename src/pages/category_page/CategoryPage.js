@@ -179,28 +179,23 @@ const CategoryPage = ({ title, from }) => {
     }
   }, [courses]);
 
-
   let first = false;
   useEffect(() => {
     if (!first) {
-
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "view_page",
-        page: 'Category Page',
-        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        page: "Category Page",
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
+        ecommerce: {},
       });
     }
-  }, [])
-  console.log(storeProducts)
+  }, []);
+  console.log(storeProducts);
   return (
     <>
       <Modal
@@ -307,7 +302,7 @@ const CategoryPage = ({ title, from }) => {
           <div className="category_banner">
             {" "}
             {/* <img src={poster1} alt="banner" /> */}
-            <div style={{ position: 'relative' }}>
+            <div style={{ position: "relative" }}>
               <Slider {...settings}>
                 {banner?.data?.map((item, index) => {
                   return (
@@ -318,10 +313,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -332,12 +327,43 @@ const CategoryPage = ({ title, from }) => {
                   );
                 })}
               </Slider>
-              {/* <SubCategory /> */}
             </div>
           </div>
 
           <div className="bottom_header_wrapper">
             <Wrapper>
+              {" "}
+              <p style={{ marginBottom: "1rem" }}>
+                <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
+                  Home
+                </span>{" "}
+                <svg
+                  width="12"
+                  height="12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#arrow_svg__a)">
+                    <path
+                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                      fill="#757575"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="arrow_svg__a">
+                      <path fill="#fff" d="M0 0h12v12H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>
+                <span
+                  className="primary_color"
+                  style={{ textTransform: "capitalize" }}
+                >
+                  {courses?.data?.batches?.length !== 0
+                    ? courses?.data?.batches[0]?.category?.title
+                    : slug}
+                </span>
+              </p>
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
                   <h1>
@@ -345,7 +371,6 @@ const CategoryPage = ({ title, from }) => {
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
-
 
                 <div className="bottom_header_lower">
                   <div className="course_details_option_container">
@@ -393,43 +418,15 @@ const CategoryPage = ({ title, from }) => {
                   </div>
                 </div>
               </div>
+              <div className="sub-category-wrapper">
+                {" "}
+                <SubCategory />
+              </div>
             </Wrapper>
           </div>
 
           <div className="category_upper_part">
             <Wrapper>
-              <p>
-                <span sx={{ cursor: "pointer" }} onClick={() => navigate("/")}>
-                  Home
-                </span>{" "}
-                <svg
-                  width="12"
-                  height="12"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <g clipPath="url(#arrow_svg__a)">
-                    <path
-                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
-                      fill="#757575"
-                    ></path>
-                  </g>
-                  <defs>
-                    <clipPath id="arrow_svg__a">
-                      <path fill="#fff" d="M0 0h12v12H0z"></path>
-                    </clipPath>
-                  </defs>
-                </svg>
-                <span
-                  className="primary_color"
-                  style={{ textTransform: "capitalize" }}
-                >
-                  {courses?.data?.batches?.length !== 0
-                    ? courses?.data?.batches[0]?.category?.title
-                    : slug}
-                </span>
-              </p>
-
               <div className="search_sort">
                 {/* <Typography>Filter</Typography> */}
                 <Select sx={{ height: "25px", width: "100px" }} value={filter}>
@@ -493,8 +490,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -512,7 +509,15 @@ const CategoryPage = ({ title, from }) => {
                       Exam Books
                     </span>
                   </h1>
-                  <p onClick={() => { window.open(`https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`) }}>View All</p>
+                  <p
+                    onClick={() => {
+                      window.open(
+                        `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                      );
+                    }}
+                  >
+                    View All
+                  </p>
                 </div>
                 <div className="related-exambook-lower">
                   <BookBox books={storeProducts} />
@@ -580,10 +585,9 @@ const CategoryPage = ({ title, from }) => {
                       });
                       pushToDataLayer({
                         event: "share_batch",
-                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
                         video_url: item?.video_url,
                         video_title: item?.title,
-
                       });
 
                       handleOpen();
