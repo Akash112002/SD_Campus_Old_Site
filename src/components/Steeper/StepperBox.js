@@ -189,7 +189,7 @@ const StepperBox = ({ coupon, course, from }) => {
     else {
       freePurchaseCourses(course?.id)
       setTimeout(() => {
-        navigate('/my-courses')
+        navigate('/learning/my-courses')
       }, 1500)
     }
 

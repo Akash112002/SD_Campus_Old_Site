@@ -1348,6 +1348,7 @@ export const CoursesDataContext = ({ children }) => {
   const getCourses = async (stream, limit, from) => {
     setLoading(true);
     stream = stream === "All" ? "" : stream;
+    if (!stream) stream = ''
     if (!limit) limit = 100;
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2441,7 +2442,7 @@ export const CoursesDataContext = ({ children }) => {
             navigate(`/name?ref=${ref}`);
           } else {
             if (ref == "null" || !ref) {
-              navigate("/my-courses");
+              navigate("/learning/my-courses/1");
             } else {
               if (from !== 'sidebar') window.location.replace(ref)
               setDrawerOpen(false)

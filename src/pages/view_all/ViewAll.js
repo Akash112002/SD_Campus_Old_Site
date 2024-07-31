@@ -236,8 +236,8 @@ const ViewAll = () => {
                     filter == "all"
                       ? courses?.data?.batches
                       : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                        ? freeCoursesData
+                        : paidCoursesData
                   }
                   slug={slug}
                   from="course"

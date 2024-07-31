@@ -245,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-                // ref={popupRef}
+              // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -403,7 +403,7 @@ const NavBar = ({ from }) => {
                       if (from == "after-login") {
                         navigate("/learning/my-courses/1");
                       } else {
-                        navigate("/my-courses");
+                        navigate("/learning/my-courses");
                       }
                     }}
                   >

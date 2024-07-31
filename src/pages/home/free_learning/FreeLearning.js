@@ -31,7 +31,7 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
+              navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}`);
             }}
           >
             <div className="icon_bg">
@@ -57,7 +57,7 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
+              navigate(`/login?ref=${window.location.host}/learning/${window?.location?.pathname}`);
             }}
           >
             <div className="icon_bg">

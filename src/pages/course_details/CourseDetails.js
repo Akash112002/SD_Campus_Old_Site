@@ -357,7 +357,7 @@ const CourseDetails = ({ from_after }) => {
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
-                        navigate("/my-courses");
+                        navigate("/learning/my-courses/1");
                       }, 1500);
                     } else {
                       setFrom("");

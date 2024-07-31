@@ -223,7 +223,7 @@ const App = () => {
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
           <Route path="/stream" element={<Stream />} />
-          <Route path="/my-courses" element={<MyCourses />} />
+          {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
           <Route
