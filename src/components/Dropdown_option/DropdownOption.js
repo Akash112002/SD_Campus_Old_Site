@@ -5,6 +5,11 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import { selectClasses } from "@mui/material";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { FaAngleRight } from "react-icons/fa6";
+import img1 from "../../assets/img1.png";
+import img2 from "../../assets/img2.png";
+import img3 from "../../assets/img3.png";
+import img4 from "../../assets/img4.png";
 
 const DropdownOption = ({
   selectedCategory,
@@ -14,6 +19,8 @@ const DropdownOption = ({
   campaign,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
+
+  const submenu = ["BPSC", "UTET", "JBT", "BPSC TRE", "UPTET"];
 
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
@@ -42,8 +49,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-            selectedCategory !== "All" &&
-            selectedCategory !== null
+          selectedCategory !== "All" &&
+          selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -58,20 +65,16 @@ const DropdownOption = ({
                   // to={`/category/${item?.name}`}
                   style={{ cursor: "pointer" }}
                   onClick={() => {
-
                     pushToDataLayer({
                       ecommerce: null, // Clear the previous ecommerce object.
                     });
                     pushToDataLayer({
                       event: "select_stream",
-                      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                      isLoggedIn: localStorage?.getItem("isLoggedIn"),
                       current_stream: item?.name,
                       current_stream_id: item?.id,
 
-                      ecommerce: {
-
-
-                      },
+                      ecommerce: {},
                     });
 
                     setSelectedCategory(item?.name);
@@ -85,7 +88,9 @@ const DropdownOption = ({
                       setSelectedCategoryId(item?.id);
                       setDropDownCategory(item?.slug);
                       navigate(
-                        `/learning/${item?.slug !== "" ? item?.slug : "category"}`,
+                        `/learning/${
+                          item?.slug !== "" ? item?.slug : "category"
+                        }`,
                         { state: { id: item?.id, name: item?.name } }
                       );
                     } else {
@@ -100,6 +105,90 @@ const DropdownOption = ({
                 </div>
               );
             })}
+
+            {/* <div className="explore-container">
+              {" "}
+              <div className="explore_left">
+                <div className="explore-left-inner">
+                  <div>
+                    {" "}
+                    <img src={img1} alt="img" />
+                  </div>
+                  <div className="explore-mid">
+                    <h2>Teachers Exams</h2>
+                    <p>BPSC,UTET,DSSSB,</p>
+                  </div>
+                  <div>
+                    <FaAngleRight className="explore-icon" />
+                  </div>
+                </div>
+                <p
+                  style={{
+                    border: "1px solid var(--secondaryColor)",
+                    opacity: "50%",
+                  }}
+                ></p>
+                <div className="explore-left-inner">
+                  <div>
+                    {" "}
+                    <img src={img2} alt="img" />
+                  </div>
+                  <div className="explore-mid">
+                    <h2>School Entrance Exams </h2>
+                    <p>BPSC,UTET,DSSSB,</p>
+                  </div>
+                  <div>
+                    <FaAngleRight className="explore-icon" />
+                  </div>
+                </div>
+                <p
+                  style={{
+                    border: "1px solid var(--secondaryColor)",
+                    opacity: "50%",
+                  }}
+                ></p>
+
+                <div className="explore-left-inner">
+                  <div>
+                    {" "}
+                    <img src={img3} alt="img" />
+                  </div>
+                  <div className="explore-mid">
+                    <h2>UGC NET Exams</h2>
+                    <p>BPSC,UTET,DSSSB,</p>
+                  </div>
+                  <div>
+                    <FaAngleRight className="explore-icon" />
+                  </div>
+                </div>
+                <p
+                  style={{
+                    border: "1px solid var(--secondaryColor)",
+                    opacity: "50%",
+                  }}
+                ></p>
+                <div className="explore-left-inner">
+                  <div>
+                    {" "}
+                    <img src={img4} alt="img" />
+                  </div>
+                  <div className="explore-mid">
+                    <h2>competitive Exams</h2>
+                    <p>BPSC,UTET,DSSSB,</p>
+                  </div>
+                  <div>
+                    <FaAngleRight className="explore-icon" />
+                  </div>
+                </div>
+              </div>
+              <div className="explore_right">
+                <div className="explore-right-inner">
+                  {submenu.map((item, index) => (
+                    <p key={index}>{item}</p>
+                  ))}
+                </div>
+              </div>
+            </div> */}
           </div>
         )}
       </div>
