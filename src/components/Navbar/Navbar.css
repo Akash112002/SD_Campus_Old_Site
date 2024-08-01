@@ -331,18 +331,19 @@
   .navbar ul li {
     width: 100%;
     padding: 5px 30px;
-    margin-top: 1rem;
+    /* margin-top: 1rem; */
     border-top: 1px solid #dadada;
     display: flex;
     align-items: center;
   }
 
-  .mobile_li > div {
+  /* .mobile_li > div {
     margin-left: 1rem;
-  }
+  } */
 
   .navbar ul li a {
-    font-size: 1rem !important;
+    /* font-size: 1rem !important; */
+    padding: 10px 0px;
   }
 
   .logo img {
@@ -362,6 +363,7 @@
   .mobile_search {
     display: flex;
     align-items: center;
+    display: none;
   }
 
   .mobile_search > input {

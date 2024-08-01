@@ -7,7 +7,6 @@ import { MdOutlineReceiptLong } from "react-icons/md";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 
-
 const FreeLearning = () => {
   const navigate = useNavigate();
   return (
@@ -17,9 +16,9 @@ const FreeLearning = () => {
         <div className="free_learning_container" data-aos="fade-up">
           <div
             className="free_learning_box"
-            onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
-            }}
+            // onClick={() => {
+            //   navigate(`/login?ref=${window.location.href}`);
+            // }}
           >
             <div className="icon_bg">
               <MdOutlineAutoStories className="free_learn_icon" />
@@ -30,9 +29,11 @@ const FreeLearning = () => {
           </div>
           <div
             className="free_learning_box"
-            onClick={() => {
-              navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}`);
-            }}
+            // onClick={() => {
+            //   navigate(
+            //     `/login?ref=${window.location.origin}/learning${window?.location?.pathname}`
+            //   );
+            // }}
           >
             <div className="icon_bg">
               <MdOutlineCastForEducation className="free_learn_icon" />
@@ -43,9 +44,9 @@ const FreeLearning = () => {
           </div>
           <div
             className="free_learning_box"
-            onClick={() => {
-              window.location.href = "https://store.sdcampus.com";
-            }}
+            // onClick={() => {
+            //   window.location.href = "https://store.sdcampus.com";
+            // }}
           >
             <div className="icon_bg">
               <RiBookMarkLine className="free_learn_icon" />
@@ -56,9 +57,11 @@ const FreeLearning = () => {
           </div>
           <div
             className="free_learning_box"
-            onClick={() => {
-              navigate(`/login?ref=${window.location.host}/learning/${window?.location?.pathname}`);
-            }}
+            // onClick={() => {
+            //   navigate(
+            //     `/login?ref=${window.location.host}/learning/${window?.location?.pathname}`
+            //   );
+            // }}
           >
             <div className="icon_bg">
               <MdOutlineReceiptLong className="free_learn_icon" />
