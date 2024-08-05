@@ -49,8 +49,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-          selectedCategory !== "All" &&
-          selectedCategory !== null
+            selectedCategory !== "All" &&
+            selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -58,7 +58,7 @@ const DropdownOption = ({
         {isOpen && (
           <div className="dropdown-content">
             {/* <NavLink to="/railway">Railway </NavLink> */}
-            {category?.data?.map((item, index) => {
+            {/* {category?.data?.map((item, index) => {
               return (
                 <div
                   key={index}
@@ -104,9 +104,9 @@ const DropdownOption = ({
                   {item?.name}
                 </div>
               );
-            })}
+            })} */}
 
-            {/* <div className="explore-container">
+            <div className="explore-container">
               {" "}
               <div className="explore_left">
                 <div className="explore-left-inner">
@@ -188,7 +188,7 @@ const DropdownOption = ({
                   ))}
                 </div>
               </div>
-            </div> */}
+            </div>
           </div>
         )}
       </div>
