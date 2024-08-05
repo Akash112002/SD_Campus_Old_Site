@@ -411,7 +411,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                          Math.ceil(postComments?.comments?.count / 10) ? (
+                            Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {
@@ -423,7 +423,7 @@ const FeedDetails = () => {
                                 }
                               }}
                             >
-                              Read more....
+                              Load more....
                             </p>
                           ) : (
                             page != 1 && (
