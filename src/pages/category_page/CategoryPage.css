@@ -8,8 +8,6 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 1rem;
-  margin-bottom: 1rem;
-  position: relative;
 }
 
 .category_upper_part > p {
@@ -36,6 +34,7 @@
 .category_upper {
   display: flex;
   justify-content: space-between;
+  align-items: center;
 }
 
 /* .category_educators {
@@ -269,9 +268,30 @@
   margin-top: 2rem;
 }
 
+.category_upper {
+  padding-bottom: 10px;
+}
+
 .related-exambook-lower {
   padding: 0px 10px;
 }
+
+.new-courses-upper-container-fixed {
+  position: sticky;
+  top: 9%;
+  z-index: 999;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+  border-top: 1px solid #f5e6fe;
+  padding: 0px 10px;
+}
+
+/* @media (max-width: 1500px) {
+  .new-courses-upper-container-fixed {
+    top: 9%;
+  }
+} */
 
 @media (max-width: 768px) {
   .related-exambook-upper > h1 {
@@ -297,8 +317,12 @@
   }
 
   .bottom_header_upper > h1 {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
     width: 50%;
+  }
+
+  .new-courses-upper-container-fixed {
+    top: 9%;
   }
 }
 
@@ -311,6 +335,18 @@
     display: none;
   }
 
+  .new-courses-upper-container-fixed {
+    top: 8.5%;
+  }
+
+  .category_upper > h2 {
+    font-size: 0.9rem;
+  }
+
+  .category_upper > div > p {
+    font-size: 0.8rem;
+  }
+
   .disappear-btn-2 {
     display: flex;
     justify-content: center;
@@ -320,8 +356,16 @@
   }
 
   .bottom_header_upper > h1 {
-    font-size: 1.4rem;
+    font-size: 1.2rem;
     width: 100%;
     text-align: center;
+  }
+
+  .category_upper_part > .contentWrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 1rem;
+    align-items: flex-end;
   }
 }

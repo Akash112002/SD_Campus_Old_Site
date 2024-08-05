@@ -59,7 +59,7 @@
 }
 
 .educator_profile {
-  width: 300px !important;
+  width: 270px !important;
   display: flex;
   padding: 13px;
   flex-direction: column;
@@ -70,11 +70,11 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  background: #fff;
   box-shadow: 1px 2px 4px 3px rgba(0, 0, 0, 0.1);
   margin-bottom: 1rem;
   margin-top: 1.2rem;
   margin-left: 5px;
+  background: #fff;
 }
 .educator_profile:hover {
   transform: translateY(-1.2rem);
@@ -119,6 +119,7 @@
 .details .name {
   font-size: 16px;
   font-weight: 600;
+  text-wrap: wrap;
 }
 
 .details .std_count {

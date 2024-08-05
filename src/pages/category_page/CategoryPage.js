@@ -111,6 +111,27 @@ const CategoryPage = ({ title, from }) => {
     getEbooks({ page: 1, size: 25 });
   }, []);
 
+  const [isFixed, setIsFixed] = useState(false);
+
+  // console.log(isAddToCart?.isAddToCart)
+  useEffect(() => {
+    // setButtonText(isAddToCart?.isAddToCart ? 'Go To Bag' : 'Add To Cart')
+    const handleScroll = () => {
+      const scrollPosition = window.scrollY;
+      const threshold = 860;
+      const slideDown = 1800;
+
+      setIsFixed(scrollPosition > threshold);
+
+      if (scrollPosition > slideDown) {
+        setIsFixed(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
   const location = useLocation();
   // console.log(courses?.data?.length)
   const navigate = useNavigate();
@@ -418,71 +439,81 @@ const CategoryPage = ({ title, from }) => {
                   </div>
                 </div>
               </div>
-              <div className="sub-category-wrapper">
-                {" "}
-                <SubCategory />
-              </div>
-            </Wrapper>
-          </div>
-
-          <div className="category_upper_part">
-            <Wrapper>
-              <div className="search_sort">
-                {/* <Typography>Filter</Typography> */}
-                <Select sx={{ height: "25px", width: "100px" }} value={filter}>
-                  <MenuItem value="all" onClick={() => handleTypeChange("all")}>
-                    All
-                  </MenuItem>
-                  <MenuItem
-                    value="free"
-                    onClick={() => {
-                      handleTypeChange("free");
-                    }}
-                  >
-                    Free Courses
-                  </MenuItem>
-                  <MenuItem
-                    value="paid"
-                    onClick={() => handleTypeChange("paid")}
-                  >
-                    Paid Courses
-                  </MenuItem>
-                </Select>
-              </div>
             </Wrapper>
           </div>
 
           <div
-            className="new_courses_for_you"
-            data-aos="fade-right"
-            id="batches"
+            className={`new-courses-upper-container ${
+              isFixed ? "new-courses-upper-container-fixed" : ""
+            }`}
           >
-            <Wrapper>
-              <div className="category_upper">
-                {" "}
-                <h2>
-                  New Courses <span className="primary_color">For You</span>
-                </h2>
-                {courses?.data?.batches?.length > 0 && (
-                  <div
-                    to="./view-all"
-                    onClick={() => {
-                      navigate("./view-all", {
-                        state: {
-                          data: courses,
-                          slug: slug,
-                          name: location?.state?.name,
-                          from: "course",
-                        },
-                      });
-                    }}
+            {" "}
+            <div className="category_upper_part">
+              <Wrapper>
+                <div className="search_sort">
+                  {/* <Typography>Filter</Typography> */}
+                  <Select
+                    sx={{ height: "25px", width: "100px" }}
+                    value={filter}
                   >
-                    <p>View All</p>
-                  </div>
-                )}
-              </div>
-            </Wrapper>
+                    <MenuItem
+                      value="all"
+                      onClick={() => handleTypeChange("all")}
+                    >
+                      All
+                    </MenuItem>
+                    <MenuItem
+                      value="free"
+                      onClick={() => {
+                        handleTypeChange("free");
+                      }}
+                    >
+                      Free Courses
+                    </MenuItem>
+                    <MenuItem
+                      value="paid"
+                      onClick={() => handleTypeChange("paid")}
+                    >
+                      Paid Courses
+                    </MenuItem>
+                  </Select>
+                </div>{" "}
+                <SubCategory />
+              </Wrapper>
+            </div>{" "}
+            <div
+              className="new_courses_for_you"
+              data-aos="fade-right"
+              id="batches"
+            >
+              <Wrapper>
+                <div className="category_upper">
+                  {" "}
+                  <h2>
+                    New Courses <span className="primary_color">For You</span>
+                  </h2>
+                  {courses?.data?.batches?.length > 0 && (
+                    <div
+                      to="./view-all"
+                      onClick={() => {
+                        navigate("./view-all", {
+                          state: {
+                            data: courses,
+                            slug: slug,
+                            name: location?.state?.name,
+                            from: "course",
+                          },
+                        });
+                      }}
+                    >
+                      <p>View All</p>
+                    </div>
+                  )}
+                </div>
+              </Wrapper>
+            </div>
           </div>
+
           <div className="new_courses_container">
             <Wrapper>
               <Course_Exam_Box

@@ -11,6 +11,8 @@ import ListItemText from "@mui/material/ListItemText";
 import InboxIcon from "@mui/icons-material/MoveToInbox";
 import MailIcon from "@mui/icons-material/Mail";
 import { MdOutlineMenuOpen } from "react-icons/md";
+import { RiMenu2Fill } from "react-icons/ri";
+
 import { GoHome } from "react-icons/go";
 import { GoLinkExternal } from "react-icons/go";
 import { MdOutlineAutoStories } from "react-icons/md";
@@ -166,7 +168,7 @@ export default function MobileSidebar() {
       {["left"].map((anchor) => (
         <React.Fragment key={anchor}>
           <Button onClick={toggleDrawer(anchor, true)}>
-            <MdOutlineMenuOpen className="mob-sidebar-icon" />
+            <RiMenu2Fill className="mob-sidebar-icon" />
           </Button>
           <Drawer
             anchor={anchor}

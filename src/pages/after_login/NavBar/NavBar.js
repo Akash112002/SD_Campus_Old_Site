@@ -245,7 +245,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -267,7 +267,7 @@ const NavBar = ({ from }) => {
                             <span
                               style={{
                                 fontWeight: "600",
-                                marginBottom: "10px",
+
                                 display: "block",
                               }}
                               className="noti-ttile"
@@ -288,7 +288,7 @@ const NavBar = ({ from }) => {
                       <span
                         style={{
                           fontWeight: 700,
-                          marginBottom: "10px",
+
                           display: "block",
                         }}
                         className="noti-ttile"

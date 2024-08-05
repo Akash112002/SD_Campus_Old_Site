@@ -6,7 +6,7 @@
   justify-content: space-between;
   background: #fff;
   top: 0;
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   z-index: 150;
 }
 
@@ -102,6 +102,7 @@
   word-wrap: break-word;
   text-transform: capitalize;
   font-size: 0.9rem;
+  margin-bottom: 10px;
 }
 
 .noti-content {
@@ -163,17 +164,30 @@
   }
 
   .notification-dropdown ul {
-    width: 90%;
+    width: 95%;
   }
 
   .notification-dropdown {
-    width: 18.5rem;
+    width: 18rem;
   }
 }
 
 @media (max-width: 375px) {
   .name-in-navbar {
     display: none;
+  }
+
+  .noti-ttile {
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+  }
+
+  .notification-dropdown li {
+    padding: 8px 12px;
+  }
+
+  .noti-content {
+    font-size: 0.7rem;
   }
 
   .name-dropdown {
