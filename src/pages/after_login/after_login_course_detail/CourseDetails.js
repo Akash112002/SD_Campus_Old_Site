@@ -252,7 +252,11 @@ const CourseDetails = ({ from, list }) => {
           </div>
           <div className="course_detail_loweside">
             <div className="course_details_info" id="info-course-details">
-              <h2 style={{ borderBottom: "3px solid var(--secondaryColor)" }}>
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                }}
+              >
                 Batch Info
               </h2>
               <p className="info_description">
@@ -466,11 +470,7 @@ const CourseDetails = ({ from, list }) => {
                 </div>
               </div> */}
 
-              <div
-                className="educators"
-                style={{ background: "white" }}
-                data-aos="fade-up"
-              >
+              <div className="educators afterlogin-educators">
                 {course?.data?.teachers?.map((item, index) => (
                   <div
                     className="educator_profile"
@@ -504,15 +504,15 @@ const CourseDetails = ({ from, list }) => {
 
             <div className="course_details_faq" id="faq-course-details">
               {course?.data?.faqs?.length > 0 && (
-                <Faq data={course?.data?.faqs} staticData={false} />
-                // <NewAccordian/>
+                // <Faq data={course?.data?.faqs} staticData={false} />
+                <NewAccordian data={course?.data?.faqs} staticData={false} />
               )}
             </div>
           </div>
         </div>
 
         <div className="course_details_right_course">
-          <div className="quality_course_box">
+          <div className="quality_course_box ">
             <div className="course_box_upper">
               <h1 style={{ textOverflow: "ellipsis" }}>
                 {course?.data?.batchName}

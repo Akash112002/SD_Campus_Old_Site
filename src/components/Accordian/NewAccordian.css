@@ -102,7 +102,16 @@ a:focus {
   }
   .rc-accordion-body p {
     font-size: 12px;
-
     line-height: 16px;
+  }
+
+  .faq-title {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .faq-title {
+    font-size: 1.2rem;
   }
 }

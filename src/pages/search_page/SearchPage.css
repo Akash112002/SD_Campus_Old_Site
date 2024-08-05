@@ -50,10 +50,6 @@ select option:hover {
     flex-direction: column;
   }
 
-  .search_sort {
-    margin-top: 0.5rem;
-  }
-
   select > option {
     font-size: 0.9rem;
   }
