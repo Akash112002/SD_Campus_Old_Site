@@ -47,6 +47,7 @@ import NewAccordian from "../../components/Accordian/NewAccordian";
 import Loader from "../../components/Loader/Loader";
 import { pushToDataLayer } from "../../gtm/gtm";
 import SubCategory from "../../components/SubCategory/SubCategory";
+import CategoryTabs from "../../components/Category_Tabs/CategoryTabs";
 const style = {
   position: "absolute",
   top: "40%",
@@ -439,6 +440,16 @@ const CategoryPage = ({ title, from }) => {
                   </div>
                 </div>
               </div>
+              <div className="bottom-category-container">
+                {" "}
+                <SubCategory />
+                {/* <CategoryTabs /> */}
+                <div className="filter-category filter-cat-laptop-view">
+                  <p>All Courses</p>
+                  <p>Free Courses</p>
+                  <p>Paid Courses</p>
+                </div>
+              </div>
             </Wrapper>
           </div>
 
@@ -450,8 +461,13 @@ const CategoryPage = ({ title, from }) => {
             {" "}
             <div className="category_upper_part">
               <Wrapper>
-                <div className="search_sort">
-                  {/* <Typography>Filter</Typography> */}
+                <div className="filter-category filter-cat-tab-view">
+                  <p>All Courses</p>
+                  <p>Free Courses</p>
+                  <p>Paid Courses</p>
+                </div>
+                {/* <div className="search_sort">
+                
                   <Select
                     sx={{ height: "25px", width: "100px" }}
                     value={filter}
@@ -477,8 +493,7 @@ const CategoryPage = ({ title, from }) => {
                       Paid Courses
                     </MenuItem>
                   </Select>
-                </div>{" "}
-                <SubCategory />
+                </div>{" "} */}
               </Wrapper>
             </div>{" "}
             <div
