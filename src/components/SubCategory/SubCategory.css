@@ -11,13 +11,17 @@
   /* box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1); */
   background: #fff;
   transition: all 0.4s;
+  overflow-x: scroll;
 }
 
-.sub_cat_parent > div {
+.sub_cat_parent>div {
   flex: 1;
   height: 100%;
   width: 100%;
-  padding: 13px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* padding: 13px 10px; */
   text-align: center;
   cursor: pointer;
   transition: all 0.4s;
@@ -28,6 +32,16 @@
   color: var(--primaryColor);
   border-bottom: 3px solid var(--primaryColor);
   border-radius: 2px;
+}
+
+.tab-p {
+  font-size: 0.9rem;
+  width: 100%;
+
+}
+
+.sub_cat_parent>div:hover {
+  background-color: #b042f50f;
 }
 
 @media (max-width: 768px) {
@@ -51,7 +65,7 @@
     border-radius: 3px;
   }
 
-  .sub_cat_parent > div {
+  .sub_cat_parent>div {
     padding: 12px 5px;
   }
 

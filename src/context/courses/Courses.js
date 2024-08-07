@@ -1360,7 +1360,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?stream=${stream}&limit=${limit}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?category=${stream}&limit=${limit}`,
         config
       )
       .then((res) => {

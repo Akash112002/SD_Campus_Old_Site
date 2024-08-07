@@ -83,8 +83,9 @@ const CustomNextArrow = (props) => {
 };
 
 const CategoryPage = ({ title, from }) => {
-  const { slug } = useParams();
+  const { slug, subCategorySlug } = useParams();
   const {
+    getAllCategory,
     getAllTestSeries,
     testSeries,
     getCourses,
@@ -106,11 +107,28 @@ const CategoryPage = ({ title, from }) => {
     storeProducts,
     getAllStoreProduct,
     setDrawerOpen,
+    category
   } = useContext(CoursesData);
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 });
   }, []);
+  useEffect(() => {
+    getAllCategory();
+  }, [slug]);
+
+  const [currentCategory, setCurrentCategory] = useState()
+  useEffect(() => {
+    if (category) {
+      category?.data?.map((item) => {
+        if (item?.slug == slug) {
+          setCurrentCategory(item)
+        }
+      })
+
+    }
+  }, [category])
+
 
   const [isFixed, setIsFixed] = useState(false);
 
@@ -139,8 +157,12 @@ const CategoryPage = ({ title, from }) => {
   useEffect(() => {
     // getCourses(location?.state?.name);
     getFAQs({ type: "category", id: selectedCategoryId });
-    if (slug) {
+    if (slug && !subCategorySlug) {
       getCourses(slug, 8, "CategoryPage");
+    }
+    else if (subCategorySlug) {
+      getCourses(subCategorySlug, 8, "CategoryPage");
+
     }
 
     // getAllTestSeries(slug);
@@ -151,7 +173,7 @@ const CategoryPage = ({ title, from }) => {
     }
 
     getallYoutube(location?.state?.id);
-  }, [slug]);
+  }, [slug, subCategorySlug]);
   // console.log("FAQ IN CATEGORY", faq)
   const limit = 8;
   const handleTypeChange = (type) => {
@@ -200,6 +222,7 @@ const CategoryPage = ({ title, from }) => {
       );
     }
   }, [courses]);
+
 
   let first = false;
   useEffect(() => {
@@ -307,7 +330,7 @@ const CategoryPage = ({ title, from }) => {
 
       {from !== "after-login" && <Navbar />}
       <Toaster />
-      {loading ? (
+      {false ? (
         <div
           style={{
             minHeight: "90vh",
@@ -335,10 +358,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -381,9 +404,10 @@ const CategoryPage = ({ title, from }) => {
                   className="primary_color"
                   style={{ textTransform: "capitalize" }}
                 >
-                  {courses?.data?.batches?.length !== 0
+                  {/* {courses?.data?.batches?.length !== 0
                     ? courses?.data?.batches[0]?.category?.title
-                    : slug}
+                    : slug} */}
+                  {currentCategory?.name}
                 </span>
               </p>
               <div className="bottom_header_container">
@@ -442,29 +466,34 @@ const CategoryPage = ({ title, from }) => {
               </div>
               <div className="bottom-category-container">
                 {" "}
-                <SubCategory />
+                <SubCategory
+                  data={currentCategory}
+                />
                 {/* <CategoryTabs /> */}
                 <div className="filter-category filter-cat-laptop-view">
-                  <p>All Courses</p>
-                  <p>Free Courses</p>
-                  <p>Paid Courses</p>
+                  <p onClick={() => handleTypeChange("all")} className={filter == 'all' ? "active-filter" : ''}>All Courses</p>
+                  <p onClick={() => {
+                    handleTypeChange("free");
+                  }} className={filter == 'free' ? "active-filter" : ''}>Free Courses</p>
+                  <p onClick={() => handleTypeChange("paid")} className={filter == 'paid' ? "active-filter" : ''}>Paid Courses</p>
                 </div>
               </div>
             </Wrapper>
-          </div>
+          </div >
 
           <div
-            className={`new-courses-upper-container ${
-              isFixed ? "new-courses-upper-container-fixed" : ""
-            }`}
+            className={`new-courses-upper-container ${isFixed ? "new-courses-upper-container-fixed" : ""
+              }`}
           >
             {" "}
             <div className="category_upper_part">
               <Wrapper>
                 <div className="filter-category filter-cat-tab-view">
-                  <p>All Courses</p>
-                  <p>Free Courses</p>
-                  <p>Paid Courses</p>
+                  <p onClick={() => handleTypeChange("all")}>All Courses</p>
+                  <p onClick={() => {
+                    handleTypeChange("free");
+                  }}>Free Courses</p>
+                  <p onClick={() => handleTypeChange("paid")}>Paid Courses</p>
                 </div>
                 {/* <div className="search_sort">
                 
@@ -509,16 +538,28 @@ const CategoryPage = ({ title, from }) => {
                   </h2>
                   {courses?.data?.batches?.length > 0 && (
                     <div
-                      to="./view-all"
+                      // to="./view-all"
                       onClick={() => {
-                        navigate("./view-all", {
-                          state: {
-                            data: courses,
-                            slug: slug,
-                            name: location?.state?.name,
-                            from: "course",
-                          },
-                        });
+                        if (slug && !subCategorySlug) {
+                          navigate("./view-all", {
+                            state: {
+                              data: courses,
+                              slug: slug,
+                              name: currentCategory?.name,
+                              from: "course",
+                            },
+                          });
+                        }
+                        else if (subCategorySlug) {
+                          navigate("./view-all", {
+                            state: {
+                              data: courses,
+                              slug: subCategorySlug,
+                              name: currentCategory?.name,
+                              from: "course",
+                            },
+                          });
+                        }
                       }}
                     >
                       <p>View All</p>
@@ -527,7 +568,7 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </Wrapper>
             </div>
-          </div>
+          </div >
 
           <div className="new_courses_container">
             <Wrapper>
@@ -536,8 +577,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -545,43 +586,47 @@ const CategoryPage = ({ title, from }) => {
             </Wrapper>
           </div>
 
-          {storeProducts?.data1?.products?.length > 0 && (
-            <div className="related-exambook">
-              <Wrapper>
-                <div className="related-exambook-upper">
-                  <h1>
-                    Realated{" "}
-                    <span style={{ color: "var(--secondaryColor)" }}>
-                      Exam Books
-                    </span>
-                  </h1>
-                  <p
-                    onClick={() => {
-                      window.open(
-                        `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
-                      );
-                    }}
-                  >
-                    View All
-                  </p>
-                </div>
-                <div className="related-exambook-lower">
-                  <BookBox books={storeProducts} />
-                </div>
-              </Wrapper>
-            </div>
-          )}
+          {
+            storeProducts?.data1?.products?.length > 0 && (
+              <div className="related-exambook">
+                <Wrapper>
+                  <div className="related-exambook-upper">
+                    <h1>
+                      Realated{" "}
+                      <span style={{ color: "var(--secondaryColor)" }}>
+                        Exam Books
+                      </span>
+                    </h1>
+                    <p
+                      onClick={() => {
+                        window.open(
+                          `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                        );
+                      }}
+                    >
+                      View All
+                    </p>
+                  </div>
+                  <div className="related-exambook-lower">
+                    <BookBox books={storeProducts} />
+                  </div>
+                </Wrapper>
+              </div>
+            )
+          }
 
-          {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
-            <div className="top_educators" id="educators">
-              <Wrapper>
-                <TopEducators
-                  from="Course Details"
-                  list={courses?.data?.faculty}
-                />
-              </Wrapper>
-            </div>
-          )}
+          {
+            courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
+              <div className="top_educators" id="educators">
+                <Wrapper>
+                  <TopEducators
+                    from="Course Details"
+                    list={courses?.data?.faculty}
+                  />
+                </Wrapper>
+              </div>
+            )
+          }
 
           {/* {ebooks?.ebooks?.length > 0 && (
             <div className="recomm-ebooks">
@@ -684,7 +729,7 @@ const CategoryPage = ({ title, from }) => {
               <NewAccordian />
             </Wrapper>
           </div>
-        </div>
+        </div >
       )}
       <Footer />
     </>

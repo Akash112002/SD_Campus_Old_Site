@@ -207,7 +207,9 @@ const App = () => {
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route path="/:slug" element={<CategoryPage />} />
-          <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
+          <Route path="/:slug/:subCategorySlug" element={<CategoryPage />} />
+          {/* <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} /> */}
+          <Route path="/batch/:batchSlug" element={<CourseDetails />} />
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about-us" element={<About />} />
@@ -222,6 +224,7 @@ const App = () => {
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
+          <Route path="/:slug/:subCategorySlug/view-all" element={<ViewAll />} />
           <Route path="/stream" element={<Stream />} />
           {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />

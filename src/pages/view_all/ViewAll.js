@@ -31,6 +31,7 @@ const ViewAll = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
+
   const { slug } = useParams();
   useEffect(() => {
     getCourses(slug);
@@ -72,6 +73,7 @@ const ViewAll = () => {
     courses?.data?.batches[0]?.category.title +
     " : " +
     courses?.data?.batches[0]?.batchName;
+
   return (
     <>
       <HeadProvider>
@@ -178,9 +180,10 @@ const ViewAll = () => {
                     })
                   }
                 >
-                  {courses?.data?.batches?.length !== 0
+                  {/* {courses?.data?.batches?.length !== 0
                     ? courses?.data?.batches[0]?.category?.title
-                    : slug}
+                    : slug} */}
+                  {location?.state?.name}
                 </span>
                 {"  "}
                 {/* {">"}{" "}
