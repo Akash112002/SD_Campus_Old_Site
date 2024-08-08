@@ -36,7 +36,6 @@
 
 .details_batch_amount {
   padding: 0.7rem;
-  border: 1px solid var(--secondaryColor);
   color: green;
   font-weight: 800;
   display: block;
@@ -188,10 +187,6 @@
   cursor: pointer;
 }
 
-.course_details_option_wrapper {
-  margin-top: 4rem;
-}
-
 .course_details_option_container {
   width: 100%;
   display: grid;
@@ -204,9 +199,7 @@
 .option_box {
   width: 410px;
   height: 130px;
-  /* box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2); */
-  box-shadow: rgba(0, 0, 0, 0.1) 0px 10px 15px -3px,
-    rgba(0, 0, 0, 0.05) 0px 4px 6px -2px;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;

@@ -87,7 +87,7 @@ const CourseDetails = ({ from_after }) => {
   //slugs from url
   const { Id, subCategorySlug, slug } = useParams();
 
-  console.log("Bacth Slug", subCategorySlug)
+  console.log("Bacth Slug", subCategorySlug);
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(subCategorySlug);
@@ -151,36 +151,29 @@ const CourseDetails = ({ from_after }) => {
     }
   }, [course]);
 
-
   let first = false;
   useEffect(() => {
     if (!first) {
       console.log({
         event: "view_page",
-        page: 'Batch details',
+        page: "Batch details",
         // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
-      })
+        ecommerce: {},
+      });
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "view_page",
-        page: 'Batch details',
-        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        page: "Batch details",
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
+        ecommerce: {},
       });
     }
-  }, [])
+  }, []);
 
   return (
     <>
@@ -252,15 +245,25 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+              parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
-                  ₹{course?.data?.discount} <del>₹{course?.data?.amount}</del>{" "}
-                  {(
-                    ((course?.data?.amount - course?.data?.discount) /
-                      course?.data?.amount) *
-                    100
-                  ).toFixed(0)}
-                  % OFF
+                  <span style={{ color: "var(--dimBlack)" }}>
+                    {" "}
+                    ₹{course?.data?.discount}{" "}
+                  </span>
+                  <del style={{ color: "var(--textGray)" }}>
+                    ₹{course?.data?.amount}
+                  </del>{" "}
+                  <br />
+                  <span>
+                    {" "}
+                    {(
+                      ((course?.data?.amount - course?.data?.discount) /
+                        course?.data?.amount) *
+                      100
+                    ).toFixed(0)}
+                    % OFF
+                  </span>
                 </span>
               ) : (
                 <span className="details_batch_amount">Free</span>
@@ -296,8 +299,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -418,8 +422,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -428,7 +432,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                    course?.data?.planner?.fileLoc != "" ? (
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -469,7 +473,7 @@ const CourseDetails = ({ from_after }) => {
         </Wrapper>
       </div>
 
-      <div className="discount_banner">
+      {/* <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
             emiInstallment={emiInstallment}
@@ -480,7 +484,7 @@ const CourseDetails = ({ from_after }) => {
             from={from}
           />
         </Wrapper>
-      </div>
+      </div> */}
 
       <div className="course_description" id="course_desc">
         <Wrapper>
@@ -498,7 +502,15 @@ const CourseDetails = ({ from_after }) => {
                   Exam Books
                 </span>
               </h1>
-              <p onClick={() => { window.open(`https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`) }}>View All</p>
+              <p
+                onClick={() => {
+                  window.open(
+                    `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                  );
+                }}
+              >
+                View All
+              </p>
             </div>
             <div className="related-exambook-lower">
               <BookBox books={storeProducts} />
@@ -607,24 +619,17 @@ const CourseDetails = ({ from_after }) => {
                     event: "view_demo_video",
                     demo_video_url: item,
 
-                    ecommerce: {
-
-
-                    },
-                  })
+                    ecommerce: {},
+                  });
                   pushToDataLayer({
                     ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
-
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                     event: "view_demo_video",
                     demo_video_url: item,
 
-                    ecommerce: {
-
-
-                    },
+                    ecommerce: {},
                   });
                   handleOpen();
                   setlectTitle("Demo viewo");
