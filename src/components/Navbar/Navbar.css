@@ -85,10 +85,6 @@
 }
 
 @media (max-width: 600px) {
-  .right_section {
-    display: contents;
-  }
-
   .gift_container > img {
     height: 20px;
     width: 20px;

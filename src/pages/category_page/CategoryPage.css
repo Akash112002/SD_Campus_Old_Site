@@ -7,44 +7,15 @@
   margin-top: 1rem;
 }
 
-/* .category_upper_part > .contentWrapper {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
-} */
-
 .category_upper_part > p {
   font-weight: 500;
 }
-
-.search_sort {
-  /* position: absolute; */
-}
-
-/* .search_sort>select {
-  padding: 8px 15px;
-  font-weight: 500;
-  outline: none;
-  cursor: pointer;
-  font-size: 1rem;
-}
-
-.search_sort option {
-  font-weight: 500;
-  cursor: pointer;
-} */
 
 .category_upper {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
-
-/* .category_educators {
-  background: #f2ecff;
-  margin-top: 2rem;
-} */
 
 .category_upper > h2 {
   font-weight: 600;
@@ -61,10 +32,6 @@
   margin-top: 1rem;
   margin-bottom: 1rem;
 }
-
-/* .new_courses_for_you {
-  margin-top: 3rem;
-} */
 
 .mock_test_box_container {
   margin-top: 1rem;
@@ -99,12 +66,10 @@
 
 .top_educators_yt_container {
   padding: 1rem 10px;
-
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
   margin-bottom: 1rem;
-  /* padding: 2rem; */
   justify-content: flex-start;
 }
 
@@ -162,7 +127,6 @@
 }
 
 .frame_cont_category_page {
-  /* width: 270px; */
   border-radius: 10px;
   overflow: hidden;
   -webkit-border-radius: 10px;
@@ -377,17 +341,6 @@
     display: flex !important;
   }
 
-  /* .filter-category {
-    width: 35%;
-    padding: 0px 5px;
-    gap: 4px;
-  }
-
-  .filter-category > p {
-    padding: 0.4rem 10px;
-    font-size: 0.7rem;
-  } */
-
   .related-exambook-upper > h1 {
     font-size: 1.2rem;
   }
@@ -407,7 +360,6 @@
 
   .top_educators_yt_container {
     align-items: center;
-    /* justify-content: center; */
   }
 
   .bottom_header_upper > h1 {
@@ -427,7 +379,6 @@
 
   .filter-category {
     width: 100%;
-    /* justify-content: center; */
     gap: 10px;
   }
 
