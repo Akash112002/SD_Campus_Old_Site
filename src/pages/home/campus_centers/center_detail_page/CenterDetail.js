@@ -30,53 +30,45 @@ import { IoIosPlayCircle } from "react-icons/io";
 import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const CenterDetail = () => {
-
-
   let first = false;
   useEffect(() => {
     if (!first) {
-      console.log({
-        event: "view_page",
-        page: 'Offline Center',
-        // current_stream_id: item?.id,
+      // console.log({
+      //   event: "view_page",
+      //   page: 'Offline Center',
+      //   // current_stream_id: item?.id,
 
-        ecommerce: {
+      //   ecommerce: {
 
-
-        },
-      })
+      //   },
+      // })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "view_page",
-        page: 'Offline Center',
-        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        page: "Offline Center",
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
+        ecommerce: {},
       });
-      console.log({
-        event: "view_offline_centres",
-        // current_stream_id: item?.id,
+      // console.log({
+      //   event: "view_offline_centres",
+      //   // current_stream_id: item?.id,
 
-
-      })
+      // })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "view_offline_centres",
-        page: 'Home Page',
-        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        page: "Home Page",
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         // current_stream_id: item?.id,
-
       });
     }
-  }, [])
+  }, []);
   const whySD = [
     {
       title: "Top Educator From The India ",

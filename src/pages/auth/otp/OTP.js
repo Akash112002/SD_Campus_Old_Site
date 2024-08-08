@@ -35,7 +35,6 @@ const OTP = () => {
 
   function handleBackspaceAndEnter(e) {
     if (e.key === "Enter") {
-      console.log();
       if (otp.toString().length == 6) {
         handleVerify();
       } else {

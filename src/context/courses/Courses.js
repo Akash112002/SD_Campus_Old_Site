@@ -19,7 +19,7 @@ import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import { createBrowserHistory } from "history";
 import Cookies from "js-cookie";
-import { pushToDataLayer } from '../../gtm/gtm'
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const history = createBrowserHistory();
 export const CoursesData = createContext();
@@ -29,7 +29,12 @@ export const CoursesDataContext = ({ children }) => {
   var previousPageURL = document.refrer;
 
   //popups
-  const [showPopups, setShowPopups] = useState({ email: false, addEmail: false, name: false, pushNotification: false })
+  const [showPopups, setShowPopups] = useState({
+    email: false,
+    addEmail: false,
+    name: false,
+    pushNotification: false,
+  });
 
   //sidebar login
   const [isDrawerOpen, setDrawerOpen] = useState(false);
@@ -118,13 +123,10 @@ export const CoursesDataContext = ({ children }) => {
   //notifications
   const [notifications, setNotifications] = useState();
 
-
   //Store Products
   const [storeProducts, setStoreProducts] = useState();
 
-
   const getAllStoreProduct = async (category, run, page, pageSize, text) => {
-
     let filter = "";
     if (category) {
       filter = category;
@@ -135,7 +137,7 @@ export const CoursesDataContext = ({ children }) => {
     const config = {
       headers: {
         "content-type": "application/json",
-        Authorization: `Bearer ${authToken ? authToken : ''}`,
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
     if (run == "categoryFilter") {
@@ -146,12 +148,9 @@ export const CoursesDataContext = ({ children }) => {
         )
         .then((res) => {
           if (res?.data?.status) {
-
             setStoreProducts(res?.data);
-
-          }
-          else {
-            navigate('/404')
+          } else {
+            navigate("/404");
           }
 
           // console.log('line48', res?.data)
@@ -165,7 +164,6 @@ export const CoursesDataContext = ({ children }) => {
           config
         )
         .then((res) => {
-
           setStoreProducts(res?.data);
           // console.log('line48', res?.data)
         })
@@ -173,9 +171,6 @@ export const CoursesDataContext = ({ children }) => {
     }
     // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
   };
-
-
-
 
   //getEbooks
   const [ebooks, setEbooks] = useState();
@@ -185,24 +180,24 @@ export const CoursesDataContext = ({ children }) => {
 
     const token = localStorage.getItem("token");
     const authToken = token;
-    let param = {}
+    let param = {};
     if (data?.page) {
-      param.page = data?.page
+      param.page = data?.page;
     }
     if (data?.size) {
-      param.pageSize = data?.size
+      param.pageSize = data?.size;
     }
     if (data?.priceMin) {
-      param.priceMin = data?.priceMin
+      param.priceMin = data?.priceMin;
     }
     if (data?.priceMax) {
-      param.priceMax = data?.priceMax
+      param.priceMax = data?.priceMax;
     }
     if (data?.text) {
-      param.text = data?.text
+      param.text = data?.text;
     }
     if (data?.language) {
-      param.language = data?.language
+      param.language = data?.language;
     }
     const config = {
       headers: {
@@ -210,8 +205,8 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
       params: {
-        ...param
-      }
+        ...param,
+      },
     };
 
     axios
@@ -369,7 +364,6 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-
           toast.success("Review Posted...");
         }
         // setBanner(res?.data);
@@ -421,17 +415,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
-    const response = await axios
-      .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/ebook_initiate_payment`,
-        data,
-        config
-      )
+    const response = await axios.post(
+      `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/ebook/ebook_initiate_payment`,
+      data,
+      config
+    );
 
-    return response?.data?.data
-
+    return response?.data?.data;
   };
-  const [ebookPayment, setEbookPayment] = useState()
+  const [ebookPayment, setEbookPayment] = useState();
   const verify_ebook_payment = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -454,18 +446,17 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          setEbookPayment(res?.data)
+          setEbookPayment(res?.data);
           setTimeout(() => {
-            setVerifyCouponResponse('')
-            navigate('/');
-          }, 1500)
+            setVerifyCouponResponse("");
+            navigate("/");
+          }, 1500);
           toast.success("Request Sent...");
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-
 
   //getFAQs
   const [faq, setFaq] = useState();
@@ -652,7 +643,6 @@ export const CoursesDataContext = ({ children }) => {
   const getQuizById = async (quizId) => {
     // setLoading(true);
 
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -769,7 +759,6 @@ export const CoursesDataContext = ({ children }) => {
 
   //quiz-submission
   const attemptQuiz = (details) => {
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -791,9 +780,8 @@ export const CoursesDataContext = ({ children }) => {
           toast.error(res?.data?.msg);
         }
         if (res?.data?.status) {
-          getQuizResult({ quizId: res?.data?.data?.quizId, attemptId: '' })
+          getQuizResult({ quizId: res?.data?.data?.quizId, attemptId: "" });
           toast.success("Quiz Submitted..");
-
         }
         // setBanner(res?.data);
       })
@@ -968,7 +956,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [lectureComments, setLectureComments] = useState([])
+  const [lectureComments, setLectureComments] = useState([]);
   const getCommentsByLectureId = async (lectureId) => {
     // setCommentsLoading(true);
 
@@ -1018,7 +1006,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-          toast.success("Comment reported")
+          toast.success("Comment reported");
           // getNotification();
           // getAllFeed()
         }
@@ -1050,7 +1038,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-          toast.success("Comment Pinned")
+          toast.success("Comment Pinned");
           // getNotification();
           // getAllFeed()
         }
@@ -1060,7 +1048,6 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-
 
   const likeOrRemoveLike = (postId) => {
     const token = localStorage.getItem("token");
@@ -1099,7 +1086,6 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-
 
   //post
   const replyToComments = (details) => {
@@ -1217,13 +1203,12 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Added...");
-          getCommentsByLectureId(details?.lectureId)
+          getCommentsByLectureId(details?.lectureId);
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-
 
   //post
   const deleteComment = (details) => {
@@ -1348,7 +1333,7 @@ export const CoursesDataContext = ({ children }) => {
   const getCourses = async (stream, limit, from, subCategorySlug) => {
     setLoading(true);
     stream = stream === "All" ? "" : stream;
-    if (!stream) stream = ''
+    if (!stream) stream = "";
     if (!limit) limit = 100;
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -1360,7 +1345,11 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
+        }&limit=${limit}`,
         config
       )
       .then((res) => {
@@ -1368,11 +1357,11 @@ export const CoursesDataContext = ({ children }) => {
           if (from == "CategoryPage" && res?.data?.status == false) {
             navigate("/404");
           } else {
-            if (stream !== '') {
-              console.log('res', res?.data?.data?.batches)
+            if (stream !== "") {
+              // console.log('res', res?.data?.data?.batches)
               console.log({
                 event: "view_item_list",
-                isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                isLoggedIn: localStorage?.getItem("isLoggedIn"),
                 ecommerce: {
                   item_list_id: res?.data?.data?.batches?.category?.id,
                   item_list_name: res?.data?.data?.batches?.category?.title,
@@ -1391,18 +1380,18 @@ export const CoursesDataContext = ({ children }) => {
                       item_brand: "Book",
 
                       price: parseInt(item.discount),
-                      quantity: 1
-                    }
-                  })
-                }
-              })
+                      quantity: 1,
+                    };
+                  }),
+                },
+              });
 
               pushToDataLayer({
-                ecommerce: null,  // Clear the previous ecommerce object.
+                ecommerce: null, // Clear the previous ecommerce object.
               });
               pushToDataLayer({
                 event: "view_item_list",
-                isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                isLoggedIn: localStorage?.getItem("isLoggedIn"),
                 ecommerce: {
                   item_list_id: res?.data?.data?.batches?.category?.id,
                   item_list_name: res?.data?.data?.batches?.category?.title,
@@ -1421,17 +1410,17 @@ export const CoursesDataContext = ({ children }) => {
                       item_brand: "Book",
 
                       price: parseInt(item.discount),
-                      quantity: 1
-                    }
-                  })
-                }
+                      quantity: 1,
+                    };
+                  }),
+                },
               });
             }
             setCourses(res?.data);
             setLoading(false);
           }
         } else {
-          console.log(res?.data)
+          // console.log(res?.data)
           setCourses(res?.data);
           // navigate(`/batch/${subCategorySlug}`);
           // navigate("/404");
@@ -1458,52 +1447,53 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           if (slug) {
-            console.log({
-              event: "view_item",
-              isLoggedIn: localStorage?.getItem('isLoggedIn'),
-              ecommerce: {
-                currency: "INR",
-                value: parseInt(res?.data?.data?.discount),
-                items: {
-                  item_id: res?.data?.data?.id,
-                  item_name: res?.data?.data?.batchName,
-                  affiliation: res?.data?.data?.categoryDetails.title,
-                  coupon: "",
-                  discount: parseInt(res?.data?.data?.discount) - parseInt(res?.data?.data?.discount),
-                  index: 0,
-                  item_brand: "Book",
-                  item_category: res?.data?.data?.categoryDetails.title,
-                  price: parseInt(res?.data?.data?.discount),
-                  quantity: 1
-                }
+            // console.log({
+            //   event: "view_item",
+            //   isLoggedIn: localStorage?.getItem('isLoggedIn'),
+            //   ecommerce: {
+            //     currency: "INR",
+            //     value: parseInt(res?.data?.data?.discount),
+            //     items: {
+            //       item_id: res?.data?.data?.id,
+            //       item_name: res?.data?.data?.batchName,
+            //       affiliation: res?.data?.data?.categoryDetails.title,
+            //       coupon: "",
+            //       discount: parseInt(res?.data?.data?.discount) - parseInt(res?.data?.data?.discount),
+            //       index: 0,
+            //       item_brand: "Book",
+            //       item_category: res?.data?.data?.categoryDetails.title,
+            //       price: parseInt(res?.data?.data?.discount),
+            //       quantity: 1
+            //     }
 
-              }
-            })
+            //   }
+            // })
 
             pushToDataLayer({
-              ecommerce: null,  // Clear the previous ecommerce object.
+              ecommerce: null, // Clear the previous ecommerce object.
             });
             pushToDataLayer({
               event: "view_item",
-              isLoggedIn: localStorage?.getItem('isLoggedIn'),
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
               ecommerce: {
                 currency: "INR",
-                isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                isLoggedIn: localStorage?.getItem("isLoggedIn"),
                 value: parseInt(res?.data?.data?.discount),
                 items: {
                   item_id: res?.data?.data?.id,
                   item_name: res?.data?.data?.batchName,
                   affiliation: res?.data?.data?.categoryDetails.title,
                   coupon: "",
-                  discount: parseInt(res?.data?.data?.discount) - parseInt(res?.data?.data?.discount),
+                  discount:
+                    parseInt(res?.data?.data?.discount) -
+                    parseInt(res?.data?.data?.discount),
                   index: 0,
                   item_brand: "Book",
                   item_category: res?.data?.data?.categoryDetails.title,
                   price: parseInt(res?.data?.data?.discount),
-                  quantity: 1
-                }
-
-              }
+                  quantity: 1,
+                },
+              },
             });
           }
           setCourse(res?.data);
@@ -1778,7 +1768,7 @@ export const CoursesDataContext = ({ children }) => {
   };
   const getBanner = async (categoryId, BannerType) => {
     let category = null;
-    if (categoryId && categoryId !== '') {
+    if (categoryId && categoryId !== "") {
       category = categoryId;
     } else {
       category = "";
@@ -1800,9 +1790,11 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res?.data?.data?.length == 0 && categoryId) {
-          if (window.innerWidth < 450) { getBanner(categoryId, 'APP'); }
-          else { getBanner(categoryId, 'WEB'); }
-
+          if (window.innerWidth < 450) {
+            getBanner(categoryId, "APP");
+          } else {
+            getBanner(categoryId, "WEB");
+          }
         } else {
           setBanner(res?.data);
         }
@@ -1935,11 +1927,9 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
-        }
-        else {
-          toast.error(res?.data?.msg)
+        } else {
+          toast.error(res?.data?.msg);
         }
         // setBanner(res?.data);
         // alert(res?.data?.msg)
@@ -2146,7 +2136,6 @@ export const CoursesDataContext = ({ children }) => {
 
   //Payment Gateway
   const initiatePayment = async (details) => {
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -2157,7 +2146,6 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = details;
 
-
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
@@ -2165,7 +2153,7 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        localStorage.setItem('orderId', res?.data?.orderId);
+        localStorage.setItem("orderId", res?.data?.orderId);
 
         setInitiatePaymnetDetails(res?.data);
 
@@ -2331,15 +2319,13 @@ export const CoursesDataContext = ({ children }) => {
             pushToDataLayer({
               event: "signup",
               user_info: {
-                ...data
-              }
-
+                ...data,
+              },
             });
             // toast.success('OTP Sent')
             // localStorage.setItem('isOtpAccess', true)
             setTimeout(() => {
-
-              if (from !== 'sidebar') {
+              if (from !== "sidebar") {
                 navigate(`/otp?ref=${ref}`, {
                   state: {
                     otp: res?.data?.msg,
@@ -2397,7 +2383,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //verify OTP
-  const verifyOtp = (otp, ref, from = '') => {
+  const verifyOtp = (otp, ref, from = "") => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -2428,9 +2414,8 @@ export const CoursesDataContext = ({ children }) => {
             event: "verify_otp",
             user_info: {
               otp: otp,
-              token: res?.data?.data?.token
-            }
-
+              token: res?.data?.data?.token,
+            },
           });
           localStorage.setItem("isLoggedIn", true);
           localStorage.setItem("currentCategoryName", "");
@@ -2447,8 +2432,8 @@ export const CoursesDataContext = ({ children }) => {
             if (ref == "null" || !ref) {
               navigate("/learning/my-courses/1");
             } else {
-              if (from !== 'sidebar') window.location.replace(ref)
-              setDrawerOpen(false)
+              if (from !== "sidebar") window.location.replace(ref);
+              setDrawerOpen(false);
               // window.location.replace(ref);
             }
             // navigate('/my-courses')
@@ -2716,14 +2701,14 @@ export const CoursesDataContext = ({ children }) => {
         // setBlog(res?.data?.data);
 
         setMyCourseByBatchId(res?.data?.data);
-        console.log(res?.data?.data);
+        // console.log(res?.data?.data);
 
         pushToDataLayer({
-          ecommerce: null,  // Clear the previous ecommerce object.
+          ecommerce: null, // Clear the previous ecommerce object.
         });
         pushToDataLayer({
           event: "view_purchased_batch",
-          isLoggedIn: localStorage?.getItem('isLoggedIn'),
+          isLoggedIn: localStorage?.getItem("isLoggedIn"),
 
           items: {
             item_id: res?.data?.data?.batchId,
@@ -2731,12 +2716,8 @@ export const CoursesDataContext = ({ children }) => {
             affiliation: res?.data?.data?.categoryDetails.title,
             startingDate: res?.data?.data?.startingDate,
 
-
             item_category: res?.data?.data?.categoryDetails.title,
-
-          }
-
-
+          },
         });
         setLoading(false);
       })
@@ -2930,7 +2911,11 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
+        }&limit=${limit}`,
         config
       )
       .then((res) => {
@@ -2954,7 +2939,11 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
+        }&limit=${limit}`,
         config
       )
       .then((res) => {
@@ -3309,8 +3298,7 @@ export const CoursesDataContext = ({ children }) => {
     setShowPopups,
     showPopups,
     setDrawerOpen,
-    isDrawerOpen
-
+    isDrawerOpen,
   };
 
   return (

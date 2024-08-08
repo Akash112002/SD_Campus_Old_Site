@@ -9,33 +9,27 @@ const Channel = () => {
 
   const handleSubscribeClick = (subscribeLink, item) => () => {
     // console.log(subscribeLink);
-    console.log({
-      event: "view_youtube_channels",
-      channel_name: item?.title,
-      channel_subs: item?.subs,
-      channel_videos: item?.videos,
+    // console.log({
+    //   event: "view_youtube_channels",
+    //   channel_name: item?.title,
+    //   channel_subs: item?.subs,
+    //   channel_videos: item?.videos,
 
-      ecommerce: {
+    //   ecommerce: {
 
-
-      },
-    })
+    //   },
+    // })
     pushToDataLayer({
       ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
-
-
       event: "view_youtube_channels",
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
       channel_name: item?.title,
       channel_subs: item?.subs,
       channel_videos: item?.videos,
 
-      ecommerce: {
-
-
-      },
+      ecommerce: {},
     });
     if (!subscribed) {
       // Perform any additional actions if needed when the user subscribes
@@ -56,7 +50,7 @@ const Channel = () => {
         "https://www.youtube.com/channel/UC1o9hfvby_ns1sJIKEq9LFQ?sub_confirmation=1",
     },
     {
-      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png',
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Campus",
       subs: "32.1K+ ",
       videos: "1.3K",

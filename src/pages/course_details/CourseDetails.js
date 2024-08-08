@@ -87,7 +87,7 @@ const CourseDetails = ({ from_after }) => {
   //slugs from url
   const { Id, subCategorySlug, slug } = useParams();
 
-  console.log("Bacth Slug", subCategorySlug);
+  // console.log("Bacth Slug", subCategorySlug);
   const location = useLocation();
   useEffect(() => {
     getBatchDetailsById(subCategorySlug);
@@ -154,13 +154,13 @@ const CourseDetails = ({ from_after }) => {
   let first = false;
   useEffect(() => {
     if (!first) {
-      console.log({
-        event: "view_page",
-        page: "Batch details",
-        // current_stream_id: item?.id,
+      // console.log({
+      //   event: "view_page",
+      //   page: "Batch details",
+      //   // current_stream_id: item?.id,
 
-        ecommerce: {},
-      });
+      //   ecommerce: {},
+      // });
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -618,12 +618,12 @@ const CourseDetails = ({ from_after }) => {
                 className="yt_box"
                 key={index}
                 onClick={() => {
-                  console.log({
-                    event: "view_demo_video",
-                    demo_video_url: item,
+                  // console.log({
+                  //   event: "view_demo_video",
+                  //   demo_video_url: item,
 
-                    ecommerce: {},
-                  });
+                  //   ecommerce: {},
+                  // });
                   pushToDataLayer({
                     ecommerce: null, // Clear the previous ecommerce object.
                   });

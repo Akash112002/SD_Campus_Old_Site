@@ -187,7 +187,7 @@ const CategoryPage = ({ title, from }) => {
       getCourses(slug, limit, "CategoryPage", subCategorySlug);
     }
   };
-  console.log("Courses=>", courses);
+  // console.log("Courses=>", courses);
 
   const settings = {
     infinite: true,
