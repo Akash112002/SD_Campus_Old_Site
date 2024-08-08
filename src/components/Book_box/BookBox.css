@@ -171,8 +171,8 @@
     -ms-border-radius: 15px 0px 15px 0px;
     -o-border-radius: 15px 0px 15px 0px; */
   font-size: 14px;
-  left: -3%;
-  top: -1%;
+  left: 0%;
+  top: 0%;
   text-transform: capitalize;
   opacity: 1;
 }

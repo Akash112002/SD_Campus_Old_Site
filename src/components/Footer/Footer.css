@@ -68,6 +68,12 @@ footer {
   -ms-border-radius: 50%;
   -o-border-radius: 50%;
   color: var(--primaryColor);
+  transition: all 0.3s ease;
+}
+
+.socials > a:hover {
+  background: var(--secondaryColor);
+  color: #fff;
 }
 
 .footer_down {
