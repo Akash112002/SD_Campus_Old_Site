@@ -180,11 +180,11 @@ const CategoryPage = ({ title, from }) => {
     if (type == "free") {
       setFilter("free");
 
-      getFreeCourses(slug, limit);
+      getFreeCourses(slug, limit, subCategorySlug);
     }
     if (type == "paid") {
       setFilter("paid");
-      getPaidCourses(slug, limit);
+      getPaidCourses(slug, limit, subCategorySlug);
     }
     if (type == "all") {
       setFilter("all");
@@ -490,11 +490,11 @@ const CategoryPage = ({ title, from }) => {
             <div className="category_upper_part">
               <Wrapper>
                 <div className="filter-category filter-cat-tab-view">
-                  <p onClick={() => handleTypeChange("all")}>All Courses</p>
+                  <p onClick={() => handleTypeChange("all")} className={filter == 'all' ? "active-filter" : ''}>All Courses</p>
                   <p onClick={() => {
                     handleTypeChange("free");
-                  }}>Free Courses</p>
-                  <p onClick={() => handleTypeChange("paid")}>Paid Courses</p>
+                  }} className={filter == 'free' ? "active-filter" : ''}>Free Courses</p>
+                  <p onClick={() => handleTypeChange("paid")} className={filter == 'paid' ? "active-filter" : ''}>Paid Courses</p>
                 </div>
                 {/* <div className="search_sort">
                 

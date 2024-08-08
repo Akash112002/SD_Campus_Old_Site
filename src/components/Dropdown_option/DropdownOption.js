@@ -57,6 +57,7 @@ const DropdownOption = ({
     data: "",
     show: false,
   });
+  console.log(subCategoryShow?.data?.id)
 
   const navigate = useNavigate();
   return (
@@ -74,8 +75,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-          selectedCategory !== "All" &&
-          selectedCategory !== null
+            selectedCategory !== "All" &&
+            selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -138,6 +139,7 @@ const DropdownOption = ({
               {" "}
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {category?.data?.map?.((item, index) => {
+                  console.log('Itemn', item)
                   return (
                     <>
                       <div className="category_list_inner" key={index}>
@@ -193,10 +195,9 @@ const DropdownOption = ({
                                     setSelectedCategoryId(item?.id);
                                     setDropDownCategory(item?.slug);
                                     navigate(
-                                      `/learning/${
-                                        item?.slug !== ""
-                                          ? item?.slug
-                                          : "category"
+                                      `/learning/${item?.slug !== ""
+                                        ? item?.slug
+                                        : "category"
                                       }`,
                                       {
                                         state: {
@@ -207,10 +208,9 @@ const DropdownOption = ({
                                     );
                                   } else {
                                     navigate(
-                                      `/${
-                                        item?.slug !== ""
-                                          ? item?.slug
-                                          : "category"
+                                      `/${item?.slug !== ""
+                                        ? item?.slug
+                                        : "category"
                                       }`,
                                       {
                                         state: {
@@ -229,7 +229,7 @@ const DropdownOption = ({
 
                             {item?.subCategories?.length > 0 && (
                               <div>
-                                {show ? (
+                                {(show && subCategoryShow?.data?.id == item?.id) ? (
                                   <FaAngleDown className="explore-icon" />
                                 ) : (
                                   <FaAngleRight className="explore-icon" />
@@ -246,14 +246,14 @@ const DropdownOption = ({
                         </div> */}
 
                           {item?.subCategories?.length > 0 &&
-                            window?.innerWidth < 500 && (
+                            window?.innerWidth < 500 && subCategoryShow?.data?.id == item?.id && (
                               <div>
                                 {" "}
                                 <div
                                   className="explore-right-inner-phone"
                                   style={{
                                     height: show
-                                      ? contentEl.current.scrollHeight + 20
+                                      ? contentEl?.current?.scrollHeight + 20
                                       : "0px",
                                     overflow: "hidden",
                                     padding: show ? "10px" : "0px",
@@ -302,31 +302,21 @@ const DropdownOption = ({
                                               setSelectedCategoryId(item?.id);
                                               setDropDownCategory(item?.slug);
                                               navigate(
-                                                `/learning/${
-                                                  item?.slug !== ""
-                                                    ? item?.slug
-                                                    : "category"
+                                                `/learning/${subCategoryShow?.data?.slug !== ""
+                                                  ? subCategoryShow?.data?.slug
+                                                  : "category"
+                                                }/${item?.slug !== "" ? item?.slug : "category"
                                                 }`,
-                                                {
-                                                  state: {
-                                                    id: item?.id,
-                                                    name: item?.name,
-                                                  },
-                                                }
+                                                { state: { id: item?.id, name: item?.name } }
                                               );
                                             } else {
                                               navigate(
-                                                `/${
-                                                  item?.slug !== ""
-                                                    ? item?.slug
-                                                    : "category"
+                                                `/${subCategoryShow?.data?.slug !== ""
+                                                  ? subCategoryShow?.data?.slug
+                                                  : "category"
+                                                }/${item?.slug !== "" ? item?.slug : "category"
                                                 }`,
-                                                {
-                                                  state: {
-                                                    id: item?.id,
-                                                    name: item?.name,
-                                                  },
-                                                }
+                                                { state: { id: item?.id, name: item?.name } }
                                               );
                                             }
                                           }}
@@ -403,23 +393,19 @@ const DropdownOption = ({
                                   subCategoryShow?.data?.slug
                                 );
                                 navigate(
-                                  `/learning/${
-                                    subCategoryShow?.data?.slug !== ""
-                                      ? subCategoryShow?.data?.slug
-                                      : "category"
-                                  }/${
-                                    item?.slug !== "" ? item?.slug : "category"
+                                  `/learning/${subCategoryShow?.data?.slug !== ""
+                                    ? subCategoryShow?.data?.slug
+                                    : "category"
+                                  }/${item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
                               } else {
                                 navigate(
-                                  `/${
-                                    subCategoryShow?.data?.slug !== ""
-                                      ? subCategoryShow?.data?.slug
-                                      : "category"
-                                  }/${
-                                    item?.slug !== "" ? item?.slug : "category"
+                                  `/${subCategoryShow?.data?.slug !== ""
+                                    ? subCategoryShow?.data?.slug
+                                    : "category"
+                                  }/${item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );

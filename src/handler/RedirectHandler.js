@@ -17,9 +17,10 @@ function RedirectHandler() {
     const [showComponent, setShowComponent] = useState(null); // State to determine which component to show
 
     useEffect(() => {
+        setShowComponent(null)
         // Simulate a condition check (e.g., fetching data or checking props)
         const checkCondition = async () => {
-            setShowComponent(null)
+
 
             if (slug && !subCategorySlug) {
                 getCourses(slug, 8, "CategoryPage");
@@ -34,6 +35,7 @@ function RedirectHandler() {
         checkCondition(); // Call the condition check function
     }, [categorySlug, batchSlug, slug, subCategorySlug]); // Run once on mount
     useEffect(() => {
+        setShowComponent(null)
         // Simulate a condition check (e.g., fetching data or checking props)
         if (courses) {
             if (courses?.status) {

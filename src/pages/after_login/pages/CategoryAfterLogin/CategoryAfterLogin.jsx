@@ -4,7 +4,7 @@ import NavBar from "../../NavBar/NavBar";
 import SideBar from "../../../../components/Sidebar/SideBar";
 import CategoryPage from "../../../category_page/CategoryPage";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
-import { useNavigate, useParams } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import './CategoryAfterLogin.css'
 
 
@@ -30,6 +30,8 @@ const CategoryAfterLogin = () => {
         }
     }, [slug, subCategorySlug, dropdownCategory])
 
+    const location = useLocation()
+
     return (
         <>
             <NavBar from='after-login' />
@@ -41,11 +43,12 @@ const CategoryAfterLogin = () => {
                         <div>
                             <h1>
                                 Offering Courses{" "}
-                                {dropdownCategory !== ""
+                                {location?.state?.name}
+                                {/* {dropdownCategory !== ""
                                     ? courses?.data?.batches
                                         ? `for ${courses?.data?.batches?.[0]?.category?.title}`
                                         : ""
-                                    : ""}{" "}
+                                    : ""}{" "} */}
                             </h1>
                             {/* <div>
                                 <p

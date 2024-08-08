@@ -2917,7 +2917,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const getPaidCourses = async (stream, limit) => {
+  const getPaidCourses = async (stream, limit, subCategorySlug) => {
     // setLoading(true)
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2930,7 +2930,7 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?stream=${stream}&limit=${limit}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
         config
       )
       .then((res) => {
@@ -2941,7 +2941,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const getFreeCourses = async (stream, limit) => {
+  const getFreeCourses = async (stream, limit, subCategorySlug) => {
     // setLoading(true)
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2954,7 +2954,7 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?stream=${stream}&limit=${limit}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
         config
       )
       .then((res) => {
