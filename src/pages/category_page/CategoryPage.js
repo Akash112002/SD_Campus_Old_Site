@@ -161,7 +161,7 @@ const CategoryPage = ({ title, from }) => {
       getCourses(slug, 8, "CategoryPage");
     }
     else if (subCategorySlug) {
-      getCourses(subCategorySlug, 8, "CategoryPage");
+      getCourses(slug, 8, "CategoryPage", subCategorySlug);
 
     }
 
@@ -188,9 +188,10 @@ const CategoryPage = ({ title, from }) => {
     }
     if (type == "all") {
       setFilter("all");
-      getCourses(slug, limit);
+      getCourses(slug, limit, "CategoryPage", subCategorySlug);
     }
   };
+  console.log('Courses=>', courses)
 
   const settings = {
     infinite: true,
@@ -240,7 +241,7 @@ const CategoryPage = ({ title, from }) => {
       });
     }
   }, []);
-  console.log(storeProducts);
+
   return (
     <>
       <Modal

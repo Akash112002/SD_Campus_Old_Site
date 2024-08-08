@@ -1345,7 +1345,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const getCourses = async (stream, limit, from) => {
+  const getCourses = async (stream, limit, from, subCategorySlug) => {
     setLoading(true);
     stream = stream === "All" ? "" : stream;
     if (!stream) stream = ''
@@ -1360,7 +1360,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?category=${stream}&limit=${limit}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ''}&limit=${limit}`,
         config
       )
       .then((res) => {
@@ -1431,7 +1431,10 @@ export const CoursesDataContext = ({ children }) => {
             setLoading(false);
           }
         } else {
-          navigate("/404");
+          console.log(res?.data)
+          setCourses(res?.data);
+          // navigate(`/batch/${subCategorySlug}`);
+          // navigate("/404");
         }
       })
       .catch((e) => console.log(e));

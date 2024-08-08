@@ -85,12 +85,13 @@ const CourseDetails = ({ from_after }) => {
   // console.log("Course", course);
 
   //slugs from url
-  const { Id, batchSlug, categorySlug } = useParams();
+  const { Id, subCategorySlug, slug } = useParams();
 
+  console.log("Bacth Slug", subCategorySlug)
   const location = useLocation();
   useEffect(() => {
-    getBatchDetailsById(batchSlug);
-    getLecturesByBatchId(batchSlug);
+    getBatchDetailsById(subCategorySlug);
+    getLecturesByBatchId(subCategorySlug);
     setStickyNav(false);
   }, []);
 
@@ -557,7 +558,7 @@ const CourseDetails = ({ from_after }) => {
       {/* {
         lectures?.data?.batchLectures?.length > 0 ? <div className="free_live_classess">
           <Wrapper>
-            <FreeLive Id={location?.state?.batchSlug} />
+            <FreeLive Id={location?.state?.subCategorySlug} />
           </Wrapper>
         </div> : ""
       } */}

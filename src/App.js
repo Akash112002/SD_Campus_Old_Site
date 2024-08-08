@@ -93,6 +93,7 @@ import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 import OrderStatus from "./pages/order-status/OrderStatus";
 import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
 import { CoursesData } from "./context/courses/Courses";
+import RedirectHandler from "./handler/RedirectHandler";
 
 
 
@@ -207,9 +208,9 @@ const App = () => {
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route path="/:slug" element={<CategoryPage />} />
-          <Route path="/:slug/:subCategorySlug" element={<CategoryPage />} />
-          {/* <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} /> */}
-          <Route path="/batch/:batchSlug" element={<CourseDetails />} />
+          <Route path="/:slug/:subCategorySlug" element={<RedirectHandler />} />
+          {/* <Route path="/:categorySlug/:batchSlug" element={<RedirectHandler />} /> */}
+          {/* <Route path="/batch/:batchSlug" element={<CourseDetails />} /> */}
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about-us" element={<About />} />
