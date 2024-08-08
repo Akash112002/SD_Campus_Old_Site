@@ -41,7 +41,7 @@ import {
 import NewAccordian from "../../../components/Accordian/NewAccordian";
 
 const CourseDetails = ({ from, list }) => {
-  const { batchSlug } = useParams();
+  const { subCategorySlug } = useParams();
   const {
     getBatchDetailsById,
     course,
@@ -58,10 +58,10 @@ const CourseDetails = ({ from, list }) => {
 
   useEffect(() => {
     //batch-details
-    getBatchDetailsById(batchSlug);
-    getLecturesByBatchId(batchSlug);
+    getBatchDetailsById(subCategorySlug);
+    getLecturesByBatchId(subCategorySlug);
     getAllStaff();
-    // getLecturesByBatchId(batchSlug);
+    // getLecturesByBatchId(subCategorySlug);
     // setStickyNav(false);
   }, []);
 
@@ -524,8 +524,7 @@ const CourseDetails = ({ from, list }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${
-                      batchSlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
                     }`
                   );
                 }}
@@ -600,7 +599,7 @@ const CourseDetails = ({ from, list }) => {
                 className="buy_now"
                 onClick={() => {
                   navigate(
-                    `/learning/${course?.data?.categoryDetails?.slug}/${batchSlug}/checkout`
+                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`
                   );
                 }}
               >

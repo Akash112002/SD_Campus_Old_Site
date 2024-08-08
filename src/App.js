@@ -94,6 +94,7 @@ import OrderStatus from "./pages/order-status/OrderStatus";
 import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
 import { CoursesData } from "./context/courses/Courses";
 import RedirectHandler from "./handler/RedirectHandler";
+import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
 
 
 
@@ -279,10 +280,12 @@ const App = () => {
             element={<Privacy_Policy />}
           />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
-          <Route
+          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
+          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
+          {/* <Route
             path="/learning/:categorySlug/:batchSlug"
             element={<CourseDetailsAfterLogin />}
-          />
+          /> */}
           <Route
             path="/learning/subject-details"
             element={<SubjectDetailsAfterLogin />}

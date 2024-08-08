@@ -12,7 +12,7 @@ import './CategoryAfterLogin.css'
 const CategoryAfterLogin = () => {
     const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData)
     const navigate = useNavigate()
-    const { slug } = useParams()
+    const { slug, subCategorySlug } = useParams()
     const {
         dropdownCategory,
         getCourses,
@@ -21,10 +21,14 @@ const CategoryAfterLogin = () => {
 
 
     useEffect(() => {
-        if (slug) {
-            getCourses(slug)
+        if (slug && !subCategorySlug) {
+            getCourses(slug, 8, "CategoryPage");
         }
-    }, [slug, dropdownCategory])
+        else if (subCategorySlug) {
+            getCourses(slug, 8, "CategoryPage", subCategorySlug);
+
+        }
+    }, [slug, subCategorySlug, dropdownCategory])
 
     return (
         <>
