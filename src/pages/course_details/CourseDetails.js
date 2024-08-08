@@ -247,7 +247,9 @@ const CourseDetails = ({ from_after }) => {
               {parseInt(course?.data?.discount) > 0 &&
               parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
-                  <span style={{ color: "var(--dimBlack)" }}>
+                  <span
+                    style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
+                  >
                     {" "}
                     ₹{course?.data?.discount}{" "}
                   </span>
@@ -257,12 +259,13 @@ const CourseDetails = ({ from_after }) => {
                   <br />
                   <span>
                     {" "}
+                    (
                     {(
                       ((course?.data?.amount - course?.data?.discount) /
                         course?.data?.amount) *
                       100
                     ).toFixed(0)}
-                    % OFF
+                    % OFF)
                   </span>
                 </span>
               ) : (

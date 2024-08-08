@@ -1,7 +1,7 @@
 .navbar1 {
   display: flex;
   width: 100%;
-  padding: 0.7rem 3rem;
+  padding: 0.8rem 6rem;
   align-items: center;
   justify-content: space-between;
   background: #fff;
@@ -131,6 +131,12 @@
   display: none;
 }
 
+.left_section2 {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
 @media (max-width: 768px) {
   .logo2 > a > img {
     width: 5rem;
@@ -143,6 +149,14 @@
   .hamnew {
     display: none;
   }
+  .navbar1 {
+    padding: 0.8rem 0rem;
+  }
+  .left_section2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
 }
 
 .name-dropdown {
@@ -151,7 +165,7 @@
 
 @media (max-width: 500px) {
   .navbar1 {
-    padding: 10px 1rem;
+    padding: 0.7rem 5px;
   }
 
   .name-in-navbar {

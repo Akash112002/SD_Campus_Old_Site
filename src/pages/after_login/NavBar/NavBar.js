@@ -165,7 +165,7 @@ const NavBar = ({ from }) => {
         <div className="sidebar-toggle-button" onClick={toggleSidebar}>
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
-        <div className="left_section">
+        <div className="left_section2">
           {from !== "after-login" && (
             <div
               className="hamburger hamnew"

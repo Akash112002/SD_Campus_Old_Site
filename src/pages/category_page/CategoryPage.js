@@ -107,7 +107,7 @@ const CategoryPage = ({ title, from }) => {
     storeProducts,
     getAllStoreProduct,
     setDrawerOpen,
-    category
+    category,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -117,18 +117,16 @@ const CategoryPage = ({ title, from }) => {
     getAllCategory();
   }, [slug]);
 
-  const [currentCategory, setCurrentCategory] = useState()
+  const [currentCategory, setCurrentCategory] = useState();
   useEffect(() => {
     if (category) {
       category?.data?.map((item) => {
         if (item?.slug == slug) {
-          setCurrentCategory(item)
+          setCurrentCategory(item);
         }
-      })
-
+      });
     }
-  }, [category])
-
+  }, [category]);
 
   const [isFixed, setIsFixed] = useState(false);
 
@@ -159,10 +157,8 @@ const CategoryPage = ({ title, from }) => {
     getFAQs({ type: "category", id: selectedCategoryId });
     if (slug && !subCategorySlug) {
       getCourses(slug, 8, "CategoryPage");
-    }
-    else if (subCategorySlug) {
+    } else if (subCategorySlug) {
       getCourses(slug, 8, "CategoryPage", subCategorySlug);
-
     }
 
     // getAllTestSeries(slug);
@@ -191,7 +187,7 @@ const CategoryPage = ({ title, from }) => {
       getCourses(slug, limit, "CategoryPage", subCategorySlug);
     }
   };
-  console.log('Courses=>', courses)
+  console.log("Courses=>", courses);
 
   const settings = {
     infinite: true,
@@ -223,7 +219,6 @@ const CategoryPage = ({ title, from }) => {
       );
     }
   }, [courses]);
-
 
   let first = false;
   useEffect(() => {
@@ -359,10 +354,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -465,36 +460,69 @@ const CategoryPage = ({ title, from }) => {
                   </div>
                 </div>
               </div>
-              <div className="bottom-category-container">
+              <div
+                className={`${
+                  isFixed ? "bottom-category-fix" : "bottom-category-container"
+                }`}
+              >
                 {" "}
-                <SubCategory
-                  data={currentCategory}
-                />
+                <SubCategory data={currentCategory} />
                 {/* <CategoryTabs /> */}
                 <div className="filter-category filter-cat-laptop-view">
-                  <p onClick={() => handleTypeChange("all")} className={filter == 'all' ? "active-filter" : ''}>All Courses</p>
-                  <p onClick={() => {
-                    handleTypeChange("free");
-                  }} className={filter == 'free' ? "active-filter" : ''}>Free Courses</p>
-                  <p onClick={() => handleTypeChange("paid")} className={filter == 'paid' ? "active-filter" : ''}>Paid Courses</p>
+                  <p
+                    onClick={() => handleTypeChange("all")}
+                    className={filter == "all" ? "active-filter" : ""}
+                  >
+                    All Courses
+                  </p>
+                  <p
+                    onClick={() => {
+                      handleTypeChange("free");
+                    }}
+                    className={filter == "free" ? "active-filter" : ""}
+                  >
+                    Free Courses
+                  </p>
+                  <p
+                    onClick={() => handleTypeChange("paid")}
+                    className={filter == "paid" ? "active-filter" : ""}
+                  >
+                    Paid Courses
+                  </p>
                 </div>
               </div>
             </Wrapper>
-          </div >
+          </div>
 
           <div
-            className={`new-courses-upper-container ${isFixed ? "new-courses-upper-container-fixed" : ""
-              }`}
+            className={`new-courses-upper-container ${
+              isFixed ? "new-courses-upper-container-fixed" : ""
+            }`}
           >
             {" "}
             <div className="category_upper_part">
               <Wrapper>
                 <div className="filter-category filter-cat-tab-view">
-                  <p onClick={() => handleTypeChange("all")} className={filter == 'all' ? "active-filter" : ''}>All Courses</p>
-                  <p onClick={() => {
-                    handleTypeChange("free");
-                  }} className={filter == 'free' ? "active-filter" : ''}>Free Courses</p>
-                  <p onClick={() => handleTypeChange("paid")} className={filter == 'paid' ? "active-filter" : ''}>Paid Courses</p>
+                  <p
+                    onClick={() => handleTypeChange("all")}
+                    className={filter == "all" ? "active-filter" : ""}
+                  >
+                    All Courses
+                  </p>
+                  <p
+                    onClick={() => {
+                      handleTypeChange("free");
+                    }}
+                    className={filter == "free" ? "active-filter" : ""}
+                  >
+                    Free Courses
+                  </p>
+                  <p
+                    onClick={() => handleTypeChange("paid")}
+                    className={filter == "paid" ? "active-filter" : ""}
+                  >
+                    Paid Courses
+                  </p>
                 </div>
                 {/* <div className="search_sort">
                 
@@ -550,8 +578,7 @@ const CategoryPage = ({ title, from }) => {
                               from: "course",
                             },
                           });
-                        }
-                        else if (subCategorySlug) {
+                        } else if (subCategorySlug) {
                           navigate("./view-all", {
                             state: {
                               data: courses,
@@ -569,7 +596,7 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </Wrapper>
             </div>
-          </div >
+          </div>
 
           <div className="new_courses_container">
             <Wrapper>
@@ -578,8 +605,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -587,47 +614,43 @@ const CategoryPage = ({ title, from }) => {
             </Wrapper>
           </div>
 
-          {
-            storeProducts?.data1?.products?.length > 0 && (
-              <div className="related-exambook">
-                <Wrapper>
-                  <div className="related-exambook-upper">
-                    <h1>
-                      Realated{" "}
-                      <span style={{ color: "var(--secondaryColor)" }}>
-                        Exam Books
-                      </span>
-                    </h1>
-                    <p
-                      onClick={() => {
-                        window.open(
-                          `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
-                        );
-                      }}
-                    >
-                      View All
-                    </p>
-                  </div>
-                  <div className="related-exambook-lower">
-                    <BookBox books={storeProducts} />
-                  </div>
-                </Wrapper>
-              </div>
-            )
-          }
+          {storeProducts?.data1?.products?.length > 0 && (
+            <div className="related-exambook">
+              <Wrapper>
+                <div className="related-exambook-upper">
+                  <h1>
+                    Realated{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      Exam Books
+                    </span>
+                  </h1>
+                  <p
+                    onClick={() => {
+                      window.open(
+                        `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                      );
+                    }}
+                  >
+                    View All
+                  </p>
+                </div>
+                <div className="related-exambook-lower">
+                  <BookBox books={storeProducts} />
+                </div>
+              </Wrapper>
+            </div>
+          )}
 
-          {
-            courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
-              <div className="top_educators" id="educators">
-                <Wrapper>
-                  <TopEducators
-                    from="Course Details"
-                    list={courses?.data?.faculty}
-                  />
-                </Wrapper>
-              </div>
-            )
-          }
+          {courses?.data?.faculty && courses?.data?.faculty.length > 0 && (
+            <div className="top_educators" id="educators">
+              <Wrapper>
+                <TopEducators
+                  from="Course Details"
+                  list={courses?.data?.faculty}
+                />
+              </Wrapper>
+            </div>
+          )}
 
           {/* {ebooks?.ebooks?.length > 0 && (
             <div className="recomm-ebooks">
@@ -730,7 +753,7 @@ const CategoryPage = ({ title, from }) => {
               <NewAccordian />
             </Wrapper>
           </div>
-        </div >
+        </div>
       )}
       <Footer />
     </>

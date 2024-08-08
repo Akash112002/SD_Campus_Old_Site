@@ -285,17 +285,21 @@
   padding: 0px 10px;
 }
 
-/* 
-.new-courses-upper-container-fixed {
-  position: sticky;
+.bottom-category-fix {
+  position: fixed;
   top: 9%;
-  z-index: 999;
+  left: 0;
+  z-index: 99;
   width: 100%;
   background: #fff;
   box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.1);
   border-top: 1px solid #f5e6fe;
   padding: 0px 10px;
-} */
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  z-index: 9999;
+}
 
 .bottom-category-container {
   display: flex;
@@ -312,7 +316,6 @@
   padding: 0px 10px;
   margin-left: 10px;
   gap: 10px;
-  margin-bottom: 8px;
 }
 
 .filter-category > p {
