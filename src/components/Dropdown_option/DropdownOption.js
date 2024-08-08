@@ -52,10 +52,11 @@ const DropdownOption = ({
     // setSelectedCategory('')
   }, []);
 
-
   //sub-category show state
-  const [subCategoryShow, setSubCategoryShow] = useState({ data: '', show: false })
-
+  const [subCategoryShow, setSubCategoryShow] = useState({
+    data: "",
+    show: false,
+  });
 
   const navigate = useNavigate();
   return (
@@ -73,8 +74,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-            selectedCategory !== "All" &&
-            selectedCategory !== null
+          selectedCategory !== "All" &&
+          selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -130,29 +131,242 @@ const DropdownOption = ({
               );
             })} */}
 
-            <div className="explore-container" onMouseLeave={() => setSubCategoryShow({ data: '', show: false })}>
+            <div
+              className="explore-container"
+              onMouseLeave={() => setSubCategoryShow({ data: "", show: false })}
+            >
               {" "}
-              <div style={{ display: 'flex', flexDirection: 'column' }}
-              >
+              <div style={{ display: "flex", flexDirection: "column" }}>
                 {category?.data?.map?.((item, index) => {
-
-                  return <>
-                    <div className="category_list_inner" key={index}>
-                      <div className="explore_left" onMouseEnter={() => setSubCategoryShow({ data: item, show: true })}
-
-
-                      >
+                  return (
+                    <>
+                      <div className="category_list_inner" key={index}>
                         <div
-                          className="explore-left-inner"
-                          onClick={() => setShow(!show)}
+                          className="explore_left"
+                          onMouseEnter={() =>
+                            setSubCategoryShow({ data: item, show: true })
+                          }
                         >
-                          <div>
-                            {" "}
+                          <div
+                            className="explore-left-inner"
+                            onClick={() => setShow(!show)}
+                          >
                             <div>
                               {" "}
-                              <img src={img1} alt="img" />
+                              <div>
+                                {" "}
+                                <img src={img1} alt="img" />
+                              </div>
+                              <div
+                                className="explore-mid"
+                                onClick={() => {
+                                  pushToDataLayer({
+                                    ecommerce: null, // Clear the previous ecommerce object.
+                                  });
+                                  pushToDataLayer({
+                                    event: "select_stream",
+                                    isLoggedIn:
+                                      localStorage?.getItem("isLoggedIn"),
+                                    current_stream: item?.name,
+                                    current_stream_id: item?.id,
+
+                                    ecommerce: {},
+                                  });
+
+                                  setSelectedCategory(item?.name);
+                                  setSelectedCategoryId(item?.id);
+                                  setDropDownCategory(item?.slug);
+                                  toggleDropdown();
+                                  localStorage.setItem(
+                                    "currentCategoryName",
+                                    item?.name
+                                  );
+                                  localStorage.setItem(
+                                    "currentCategoryId",
+                                    item?.id
+                                  );
+                                  localStorage.setItem(
+                                    "currentCategorySlug",
+                                    item?.slug
+                                  );
+                                  if (from == "after-login") {
+                                    setSelectedCategoryId(item?.id);
+                                    setDropDownCategory(item?.slug);
+                                    navigate(
+                                      `/learning/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
+                                      }`,
+                                      {
+                                        state: {
+                                          id: item?.id,
+                                          name: item?.name,
+                                        },
+                                      }
+                                    );
+                                  } else {
+                                    navigate(
+                                      `/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
+                                      }`,
+                                      {
+                                        state: {
+                                          id: item?.id,
+                                          name: item?.name,
+                                        },
+                                      }
+                                    );
+                                  }
+                                }}
+                              >
+                                <h2>{item?.name}</h2>
+                                {/* <p>{item?.subCategories?.length > 0 && item?.subCategories?.map((subCat) => `${subCat?.title}, `)} </p> */}
+                              </div>
                             </div>
-                            <div className="explore-mid" onClick={() => {
+
+                            {item?.subCategories?.length > 0 && (
+                              <div>
+                                {show ? (
+                                  <FaAngleDown className="explore-icon" />
+                                ) : (
+                                  <FaAngleRight className="explore-icon" />
+                                )}
+                              </div>
+                            )}
+                          </div>
+                          {/* <div className="explore_right">
+                          <div className="explore-right-inner">
+                            {submenu.map((item, index) => (
+                              <p key={index}>{item}</p>
+                            ))}
+                          </div>
+                        </div> */}
+
+                          {item?.subCategories?.length > 0 &&
+                            window?.innerWidth < 500 && (
+                              <div>
+                                {" "}
+                                <div
+                                  className="explore-right-inner-phone"
+                                  style={{
+                                    height: show
+                                      ? contentEl.current.scrollHeight + 20
+                                      : "0px",
+                                    overflow: "hidden",
+                                    padding: show ? "10px" : "0px",
+                                  }}
+                                  ref={contentEl}
+                                >
+                                  {item?.subCategories?.length > 0 &&
+                                    item?.subCategories?.map((i, idx) => {
+                                      return (
+                                        <p
+                                          key={idx}
+                                          onClick={(e) => {
+                                            e.preventDefault();
+                                            pushToDataLayer({
+                                              ecommerce: null, // Clear the previous ecommerce object.
+                                            });
+                                            pushToDataLayer({
+                                              event: "select_stream",
+                                              isLoggedIn:
+                                                localStorage?.getItem(
+                                                  "isLoggedIn"
+                                                ),
+                                              current_stream: item?.name,
+                                              current_stream_id: item?.id,
+
+                                              ecommerce: {},
+                                            });
+
+                                            setSelectedCategory(item?.name);
+                                            setSelectedCategoryId(item?.id);
+                                            setDropDownCategory(item?.slug);
+                                            toggleDropdown();
+                                            localStorage.setItem(
+                                              "currentCategoryName",
+                                              item?.name
+                                            );
+                                            localStorage.setItem(
+                                              "currentCategoryId",
+                                              item?.id
+                                            );
+                                            localStorage.setItem(
+                                              "currentCategorySlug",
+                                              item?.slug
+                                            );
+                                            if (from == "after-login") {
+                                              setSelectedCategoryId(item?.id);
+                                              setDropDownCategory(item?.slug);
+                                              navigate(
+                                                `/learning/${
+                                                  item?.slug !== ""
+                                                    ? item?.slug
+                                                    : "category"
+                                                }`,
+                                                {
+                                                  state: {
+                                                    id: item?.id,
+                                                    name: item?.name,
+                                                  },
+                                                }
+                                              );
+                                            } else {
+                                              navigate(
+                                                `/${
+                                                  item?.slug !== ""
+                                                    ? item?.slug
+                                                    : "category"
+                                                }`,
+                                                {
+                                                  state: {
+                                                    id: item?.id,
+                                                    name: item?.name,
+                                                  },
+                                                }
+                                              );
+                                            }
+                                          }}
+                                        >
+                                          {i?.title}
+                                        </p>
+                                      );
+                                    })}
+                                </div>
+                              </div>
+                            )}
+
+                          <p
+                            style={{
+                              border: "1px solid #dfdfdf",
+                            }}
+                          ></p>
+                        </div>
+                      </div>
+                    </>
+                  );
+                })}
+              </div>
+              {subCategoryShow?.data?.subCategories?.length > 0 &&
+                window?.innerWidth > 500 && (
+                  <div
+                    className="explore_right"
+                    style={{
+                      display: subCategoryShow?.show ? "block" : "none",
+                    }}
+                    onMouseEnter={() =>
+                      setSubCategoryShow((prev) => ({ ...prev }))
+                    }
+                  >
+                    <div className="explore-right-inner">
+                      {subCategoryShow?.data?.subCategories?.map(
+                        (item, index) => (
+                          <p
+                            key={index}
+                            onClick={() => {
                               pushToDataLayer({
                                 ecommerce: null, // Clear the previous ecommerce object.
                               });
@@ -165,183 +379,64 @@ const DropdownOption = ({
                                 ecommerce: {},
                               });
 
-                              setSelectedCategory(item?.name);
-                              setSelectedCategoryId(item?.id);
-                              setDropDownCategory(item?.slug);
-                              toggleDropdown();
-                              localStorage.setItem("currentCategoryName", item?.name);
-                              localStorage.setItem("currentCategoryId", item?.id);
-                              localStorage.setItem("currentCategorySlug", item?.slug);
+                              setSelectedCategory(subCategoryShow?.data?.name);
+                              setSelectedCategoryId(subCategoryShow?.data?.id);
+                              setDropDownCategory(subCategoryShow?.data?.slug);
+
+                              localStorage.setItem(
+                                "currentCategoryName",
+                                subCategoryShow?.data?.name
+                              );
+                              localStorage.setItem(
+                                "currentCategoryId",
+                                subCategoryShow?.data?.id
+                              );
+                              localStorage.setItem(
+                                "currentCategorySlug",
+                                subCategoryShow?.data?.slug
+                              );
                               if (from == "after-login") {
-                                setSelectedCategoryId(item?.id);
-                                setDropDownCategory(item?.slug);
+                                setSelectedCategoryId(
+                                  subCategoryShow?.data?.id
+                                );
+                                setDropDownCategory(
+                                  subCategoryShow?.data?.slug
+                                );
                                 navigate(
-                                  `/learning/${item?.slug !== "" ? item?.slug : "category"
+                                  `/learning/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
                               } else {
                                 navigate(
-                                  `/${item?.slug !== "" ? item?.slug : "category"}`,
+                                  `/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
+                                  }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
                               }
-                            }}>
-                              <h2>{item?.name}</h2>
-                              {/* <p>{item?.subCategories?.length > 0 && item?.subCategories?.map((subCat) => `${subCat?.title}, `)} </p> */}
-                            </div>
-                          </div>
-
-                          {item?.subCategories?.length > 0 && <div>
-                            {show ? (
-                              <FaAngleDown className="explore-icon" />
-                            ) : (
-                              <FaAngleRight className="explore-icon" />
-                            )}
-                          </div>}
-                        </div>
-                        {/* <div className="explore_right">
-                          <div className="explore-right-inner">
-                            {submenu.map((item, index) => (
-                              <p key={index}>{item}</p>
-                            ))}
-                          </div>
-                        </div> */}
-
-                        {item?.subCategories?.length > 0 && window?.innerWidth < 500 && <div>
-                          {" "}
-                          <div
-                            className="explore-right-inner-phone"
-                            style={{
-                              height: show
-                                ? contentEl.current.scrollHeight + 20
-                                : "0px",
-                              overflow: "hidden",
-                              padding: show ? "10px" : "0px",
                             }}
-                            ref={contentEl}
                           >
-                            {item?.subCategories?.length > 0 && item?.subCategories?.map((i, idx) => {
-                              return <p key={idx}
-                                onClick={(e) => {
-                                  e.preventDefault()
-                                  pushToDataLayer({
-                                    ecommerce: null, // Clear the previous ecommerce object.
-                                  });
-                                  pushToDataLayer({
-                                    event: "select_stream",
-                                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                                    current_stream: item?.name,
-                                    current_stream_id: item?.id,
-
-                                    ecommerce: {},
-                                  });
-
-                                  setSelectedCategory(item?.name);
-                                  setSelectedCategoryId(item?.id);
-                                  setDropDownCategory(item?.slug);
-                                  toggleDropdown();
-                                  localStorage.setItem("currentCategoryName", item?.name);
-                                  localStorage.setItem("currentCategoryId", item?.id);
-                                  localStorage.setItem("currentCategorySlug", item?.slug);
-                                  if (from == "after-login") {
-                                    setSelectedCategoryId(item?.id);
-                                    setDropDownCategory(item?.slug);
-                                    navigate(
-                                      `/learning/${item?.slug !== "" ? item?.slug : "category"
-                                      }`,
-                                      { state: { id: item?.id, name: item?.name } }
-                                    );
-                                  } else {
-                                    navigate(
-                                      `/${item?.slug !== "" ? item?.slug : "category"}`,
-                                      { state: { id: item?.id, name: item?.name } }
-                                    );
-                                  }
-                                }}
-                              >{i?.title}</p>
-                            }
-                            )}
-                          </div>
-                        </div>}
-
-
-                        <p
-                          style={{
-                            border: "1px solid #dfdfdf",
-                            opacity: "50%",
-                          }}
-                        ></p>
-
-                        <p
-                          style={{
-                            border: "1px solid #dfdfdf",
-                            opacity: "50%",
-                          }}
-                        ></p>
-
-
-
-                      </div>
-
-                    </div >
-                  </>
-                })}
-              </div>
-              {subCategoryShow?.data?.subCategories?.length > 0 && window?.innerWidth > 500 && <div className="explore_right" style={{ display: subCategoryShow?.show ? 'block' : 'none' }}
-                onMouseEnter={() => setSubCategoryShow((prev) => ({ ...prev }))}
-
-
-              >
-                <div className="explore-right-inner" >
-                  {subCategoryShow?.data?.subCategories?.map((item, index) => (
-                    <p key={index} onClick={() => {
-
-                      pushToDataLayer({
-                        ecommerce: null, // Clear the previous ecommerce object.
-                      });
-                      pushToDataLayer({
-                        event: "select_stream",
-                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                        current_stream: item?.name,
-                        current_stream_id: item?.id,
-
-                        ecommerce: {},
-                      });
-
-                      setSelectedCategory(subCategoryShow?.data?.name);
-                      setSelectedCategoryId(subCategoryShow?.data?.id);
-                      setDropDownCategory(subCategoryShow?.data?.slug);
-
-                      localStorage.setItem("currentCategoryName", subCategoryShow?.data?.name);
-                      localStorage.setItem("currentCategoryId", subCategoryShow?.data?.id);
-                      localStorage.setItem("currentCategorySlug", subCategoryShow?.data?.slug);
-                      if (from == "after-login") {
-                        setSelectedCategoryId(subCategoryShow?.data?.id);
-                        setDropDownCategory(subCategoryShow?.data?.slug);
-                        navigate(
-                          `/learning/${subCategoryShow?.data?.slug !== "" ? subCategoryShow?.data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
-                          }`,
-                          { state: { id: item?.id, name: item?.name } }
-                        );
-                      } else {
-                        navigate(
-                          `/${subCategoryShow?.data?.slug !== "" ? subCategoryShow?.data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
-                          }`,
-                          { state: { id: item?.id, name: item?.name } }
-                        );
-                      }
-                    }}>{item?.title}</p>
-                  ))}
-                </div>
-              </div>}
-
-
-
+                            {item?.title}
+                          </p>
+                        )
+                      )}
+                    </div>
+                  </div>
+                )}
             </div>
           </div>
         )}
-      </div >
+      </div>
     </>
   );
 };

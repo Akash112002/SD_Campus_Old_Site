@@ -6,13 +6,12 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import { CoursesData } from "../../context/courses/Courses";
 
 const SubCategory = ({ data, from }) => {
-
-
   //slugs
   const { slug, subCategorySlug } = useParams();
 
   //context data
-  const { setSelectedCategory, setSelectedCategoryId, setDropDownCategory } = useContext(CoursesData)
+  const { setSelectedCategory, setSelectedCategoryId, setDropDownCategory } =
+    useContext(CoursesData);
 
   //active index
   const [index, setIndex] = useState(-1);
@@ -61,10 +60,8 @@ const SubCategory = ({ data, from }) => {
     };
   }, []);
 
-
   //setting default
   useEffect(() => {
-
     if (data) {
       setSelectedCategory(data?.name);
       setSelectedCategoryId(data?.id);
@@ -74,17 +71,17 @@ const SubCategory = ({ data, from }) => {
       localStorage.setItem("currentCategoryId", data?.id);
       localStorage.setItem("currentCategorySlug", data?.slug);
     }
-  }, [data])
+  }, [data]);
 
   //setting active subCategory
   useEffect(() => {
     if (subCategorySlug) {
-      setIndex(subCategorySlug)
+      setIndex(subCategorySlug);
     }
-  }, [subCategorySlug])
+  }, [subCategorySlug]);
 
   //navigation
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <>
       {data?.subCategories?.length > 0 && (
@@ -121,13 +118,14 @@ const SubCategory = ({ data, from }) => {
                   { state: { id: data?.id, name: data?.name } }
                 );
               } else {
-                navigate(
-                  `/${data?.slug !== "" ? data?.slug : "category"}`,
-                  { state: { id: data?.id, name: data?.name } }
-                );
+                navigate(`/${data?.slug !== "" ? data?.slug : "category"}`, {
+                  state: { id: data?.id, name: data?.name },
+                });
               }
             }}
-          >   <p className="tab-p" >All</p>
+          >
+            {" "}
+            <p className="tab-p">All</p>
           </div>
           {data?.subCategories?.map((item, idx) => {
             return (
@@ -158,13 +156,15 @@ const SubCategory = ({ data, from }) => {
                     setSelectedCategoryId(data?.id);
                     setDropDownCategory(data?.slug);
                     navigate(
-                      `/learning/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
-                      }`,
+                      `/learning/${
+                        data?.slug !== "" ? data?.slug : "category"
+                      }/${item?.slug !== "" ? item?.slug : "category"}`,
                       { state: { id: item?.id, name: item?.name } }
                     );
                   } else {
                     navigate(
-                      `/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
+                      `/${data?.slug !== "" ? data?.slug : "category"}/${
+                        item?.slug !== "" ? item?.slug : "category"
                       }`,
                       { state: { id: item?.id, name: item?.name } }
                     );
@@ -175,7 +175,7 @@ const SubCategory = ({ data, from }) => {
               </div>
             );
           })}
-        </div >
+        </div>
       )}
     </>
   );

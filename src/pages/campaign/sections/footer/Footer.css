@@ -4,7 +4,7 @@
   width: 100%;
 }
 
-.descrip3>p {
+.descrip3 > p {
   font-size: 15px;
   color: rgba(72, 101, 129, 1);
   line-height: 25px;
@@ -27,19 +27,19 @@
   gap: 2rem;
 }
 
-.upper_left2>p {
+.upper_left2 > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
 }
 
-.upper_right2>p {
+.upper_right2 > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
 }
 
-.upper_right2>a>p {
+.upper_right2 > a > p {
   font-weight: 600;
   color: rgba(10, 75, 122, 1);
   font-size: 15px;
@@ -57,7 +57,7 @@
   align-items: center;
 }
 
-.socials2>a {
+.socials2 > a {
   border: 1px solid rgba(10, 75, 122, 1);
   padding: 7px;
   display: flex;
@@ -86,7 +86,7 @@
   gap: 1rem;
 }
 
-.descrip3>img {
+.descrip3 > img {
   width: 5rem;
   margin-top: -1.5rem;
 }
@@ -101,26 +101,26 @@
   gap: 0.8rem;
 }
 
-.call_us2>h3,
-.company2>h3,
-.footer_courses2>h3,
-.other_courses2>h3,
-.policies2>h3 {
+.call_us2 > h3,
+.company2 > h3,
+.footer_courses2 > h3,
+.other_courses2 > h3,
+.policies2 > h3 {
   color: rgba(10, 75, 122, 1);
   font-size: 17px;
 }
 
-.call_us2>p,
-.company2>a>p,
-.footer_courses2>a>p,
-.other_courses2>a>p,
-.policies2>a>p {
+.call_us2 > p,
+.company2 > a > p,
+.footer_courses2 > a > p,
+.other_courses2 > a > p,
+.policies2 > a > p {
   color: rgba(72, 101, 129, 1);
   font-size: 15px;
   font-weight: 500;
 }
 
-.upper_right2>a>button {
+.upper_right2 > a > button {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -134,13 +134,13 @@
 }
 
 @media (max-width: 940px) {
-  .upper_left2>p {
+  .upper_left2 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right2>p {
+  .upper_right2 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
@@ -184,27 +184,27 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .descrip3>img {
+  .descrip3 > img {
     width: 5rem;
   }
 
-  .call_us2>h3,
-  .company2>h3,
-  .footer_courses2>h3,
-  .other_courses2>h3,
-  .policies2>h3 {
+  .call_us2 > h3,
+  .company2 > h3,
+  .footer_courses2 > h3,
+  .other_courses2 > h3,
+  .policies2 > h3 {
     font-size: 16px;
   }
 
-  .call_us2>p,
-  .company2>a>p,
-  .footer_courses2>a>p,
-  .other_courses2>a>p,
-  .policies2>a>p {
+  .call_us2 > p,
+  .company2 > a > p,
+  .footer_courses2 > a > p,
+  .other_courses2 > a > p,
+  .policies2 > a > p {
     font-size: 14px;
   }
 
-  .descrip3>p {
+  .descrip3 > p {
     font-size: 15px;
   }
 }
