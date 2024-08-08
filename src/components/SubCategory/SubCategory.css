@@ -28,6 +28,7 @@
   text-align: center;
   cursor: pointer;
   transition: all 0.4s;
+  margin-right: 1rem;
 }
 
 .active_sub_cat {
@@ -54,6 +55,10 @@
 
   .tab-p {
     font-size: 0.9rem;
+  }
+
+  .sub_cat_parent > div {
+    margin-right: 0px;
   }
 }
 
