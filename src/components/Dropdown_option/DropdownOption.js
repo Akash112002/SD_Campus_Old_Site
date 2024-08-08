@@ -229,7 +229,7 @@ const DropdownOption = ({
 
                             {item?.subCategories?.length > 0 && (
                               <div>
-                                {(show && subCategoryShow?.data?.id == item?.id) ? (
+                                {((show && window.innerWidth > 500) && subCategoryShow?.data?.id == item?.id) ? (
                                   <FaAngleDown className="explore-icon" />
                                 ) : (
                                   <FaAngleRight className="explore-icon" />
