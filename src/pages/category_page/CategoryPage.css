@@ -268,14 +268,15 @@
 .bottom-category-container {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   margin-top: 2rem;
   margin-bottom: -2.2rem;
 }
 
 .filter-category {
   display: flex;
-  justify-content: space-between;
+  margin-bottom: 5px;
+  margin-top: 5px;
   width: 35%;
   padding: 0px 10px;
   margin-left: 10px;
@@ -339,6 +340,7 @@
 
   .filter-cat-tab-view {
     display: flex !important;
+    justify-content: flex-end;
   }
 
   .related-exambook-upper > h1 {
