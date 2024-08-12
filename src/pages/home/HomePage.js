@@ -207,11 +207,12 @@ const HomePage = () => {
           setUpdateStream={setUpdateStream}
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
-        {/* <CategoryPopup /> */}
+
 
         {/* Popups */}
 
         <div className="email-notifi-home-page">
+          {showPopups?.category && <CategoryPopup setShowPopups={setShowPopups} />}
           {showPopups?.email && (
             <EmailNotifiPopup setShowPopups={setShowPopups} />
           )}

@@ -39,32 +39,7 @@ const StreamUpdate = ({ updateStream, setUpdateStream }) => {
 
     const [searchParams, setSearchParams] = useSearchParams();
     const refer = searchParams.get('refer')
-    const stream = [
-        {
-            title: "Police Exam",
-            img: police,
-        },
-        {
-            title: "SSC Exam",
-            img: ssc,
-        },
-        {
-            title: "Teacher Exam",
-            img: teacher,
-        },
-        {
-            title: "Entrance Exam",
-            img: entrance,
-        },
-        {
-            title: "Civil Exam",
-            img: civil,
-        },
-        {
-            title: "Railway Exam",
-            img: railway,
-        },
-    ];
+
     const { updateUserStream, updateUserlanguage, getAllCategory, category } = useContext(CoursesData);
     const handleOpen = () => setUpdateStream(true);
     const handleClose = () => setUpdateStream(false);

@@ -163,11 +163,12 @@ const App = () => {
             (details?.email == "user@gmail.com" ||
               details?.email == "" ||
               !details?.email) &&
-            !showPopups?.name
+            !showPopups?.name && !showPopups?.category
           ) {
 
 
             setShowPopups({
+              category: false,
               email: true,
               addEmail: false,
               name: false,
@@ -178,15 +179,31 @@ const App = () => {
               details?.FullName == "" ||
               details?.name == "Name" ||
               details?.name == "") &&
-            !showPopups?.email
+            !showPopups?.email && !showPopups?.category
           ) {
             setShowPopups({
+              category: false,
               email: false,
               addEmail: false,
               name: true,
               pushNotification: false,
             });
+          } else if (
+            (details?.stream == "" ||
+              details?.stream == []
+
+            ) &&
+            !showPopups?.email && !showPopups?.name
+          ) {
+            setShowPopups({
+              category: true,
+              email: false,
+              addEmail: false,
+              name: false,
+              pushNotification: false,
+            });
           }
+
         }, 2000);
       }
     }

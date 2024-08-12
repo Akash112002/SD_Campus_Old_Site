@@ -1,35 +1,37 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "../EmailPopup/EmailPopup.css";
 import { IoMdClose } from "react-icons/io";
+import '../CategoryPopup/CategoryPopup.css'
+import { CoursesData } from "../../context/courses/Courses";
 
-const CategoryPopup = () => {
-  const categoryList = [
-    {
-      index: 0,
-      title: "All",
-    },
-    {
-      index: 1,
-      title: "Category 1",
-    },
-    {
-      index: 2,
-      title: "Category 1",
-    },
-    {
-      index: 3,
-      title: "Category 1",
-    },
-    {
-      index: 4,
-      title: "Category 1",
-    },
-  ];
+const CategoryPopup = ({ setShowPopups }) => {
+
+  //context data
+  const { getAllCategory, category, updateUserStream } = useContext(CoursesData)
+
+  //selected category stream
+  const [selectedStream, setSelectedStream] = useState()
+
+  //api call
+  useEffect(() => {
+    getAllCategory();
+  }, [])
+
+  //setting category
+  const handleStreamList = (data) => {
+    setSelectedStream(data?.name)
+
+  }
+
+  //handle confirm
+  const handleConfirm = () => {
+    updateUserStream(selectedStream);
+  }
   return (
     <>
       {" "}
       <div
-        className="emailnoti-wrapper"
+        className="emailnoti-wrapper "
         data-aos="fade-left"
         data-aos-offset="500"
         data-aos-duration="500"
@@ -39,33 +41,52 @@ const CategoryPopup = () => {
             <h1>Choose Your Category</h1>
             <IoMdClose
               className="noti-close-icon"
-              //   onClick={() =>
-              //     setShowPopups({
-              //       email: false,
-              //       addEmail: false,
-              //       name: false,
-              //       pushNotification: false,
-              //     })
-              //   }
+            //   onClick={() =>
+            //     setShowPopups({
+            //       email: false,
+            //       addEmail: false,
+            //       name: false,
+            //       pushNotification: false,
+            //     })
+            //   }
             />
           </div>
           <div className="emailnoti-lower">
             {/* <img src={emailIcon} alt="icon" /> */}
             <div className="category-list">
-              {categoryList.map((item, index) => (
-                <p key={index}>{item.title}</p>
-              ))}
+              {category?.data?.map((item, index) => {
+                console.log(selectedStream)
+                console.log(item?.name)
+                console.log(item?.name == selectedStream)
+                return (
+                  <p onClick={() => {
+                    handleStreamList(item);
+                  }} key={index}
+                    className={`${item?.name == selectedStream ? 'selected-stream' : ''}`}
+                  >{item?.name}</p>
+                )
+              })}
             </div>
             <button
               className="addemail-btn"
-              //   onClick={() =>
-              //     setShowPopups({
-              //       email: false,
-              //       addEmail: true,
-              //       name: false,
-              //       pushNotification: false,
-              //     })
-              //   }
+              onClick={() => {
+                handleConfirm()
+                setShowPopups({
+                  category: false,
+                  email: false,
+                  addEmail: true,
+                  name: false,
+                  pushNotification: false,
+                })
+              }}
+            //   onClick={() =>
+            //     setShowPopups({
+            //       email: false,
+            //       addEmail: true,
+            //       name: false,
+            //       pushNotification: false,
+            //     })
+            //   }
             >
               CONFIRM
             </button>

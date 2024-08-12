@@ -30,6 +30,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //popups
   const [showPopups, setShowPopups] = useState({
+    category: false,
     email: false,
     addEmail: false,
     name: false,
@@ -1345,10 +1346,8 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -2911,10 +2910,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -2939,10 +2936,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
