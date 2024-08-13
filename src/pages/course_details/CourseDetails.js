@@ -39,6 +39,8 @@ import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { IoMdTime } from "react-icons/io";
+import { MdOutlineLiveTv } from "react-icons/md";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -175,6 +177,7 @@ const CourseDetails = ({ from_after }) => {
     }
   }, []);
 
+
   return (
     <>
       {from_after !== "after-login" && <Navbar from="courseDetails" />}
@@ -245,7 +248,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-              parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   <span
                     style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -253,7 +256,7 @@ const CourseDetails = ({ from_after }) => {
                     {" "}
                     ₹{course?.data?.discount}{" "}
                   </span>
-                  <del style={{ color: "var(--textGray)" }}>
+                  <del style={{ color: "var(--textGray)", fontSize: '10px' }}>
                     ₹{course?.data?.amount}
                   </del>{" "}
                   <br />
@@ -302,9 +305,8 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <div className="batch_educator">
@@ -318,8 +320,10 @@ const CourseDetails = ({ from_after }) => {
                     gap: "5px",
                   }}
                 >
-                  <p style={{ color: "var(--textGray)" }}>Batch Starts On</p>
-                  <p>{course?.data?.startingDate}</p>
+                  <p style={{
+                    color: "var(--textGray)", fontSize: '10px'
+                  }}>Batch Starts On</p>
+                  < p style={{ color: "var(--primaryColor)", fontSize: '10px', fontWeight: 600 }}>{course?.data?.startingDate}</p>
                 </div>
               </div>
               <div className="batch_educator">
@@ -333,10 +337,65 @@ const CourseDetails = ({ from_after }) => {
                     gap: "5px",
                   }}
                 >
-                  <p style={{ color: "var(--textGray)" }}>Educators</p>
-                  <p>{course?.data?.teachers[0]?.name}</p>
+                  <p style={{
+                    color: "var(--textGray)", fontSize: '10px'
+                  }}>Educators</p>
+                  < p style={{ color: 'var(--primaryColor)', fontSize: '10px', fontWeight: 600 }}>{course?.data?.teachers[0]?.name}</p>
                 </div>
               </div>
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <IoMdTime className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
+                >
+                  <p style={{
+                    color: "var(--textGray)", fontSize: '10px'
+                  }}>Duration</p>
+                  < p style={{ color: "var(--primaryColor)", fontSize: '10px', fontWeight: 600 }}>{course?.data?.duration}</p>
+                </div>
+              </div >
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <MdOutlineLiveTv className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
+                >
+                  <p style={{
+                    color: "var(--textGray)", fontSize: '10px'
+                  }}>Live Lectures</p>
+                  < p style={{ color: "var(--primaryColor)", fontSize: '10px', fontWeight: 600 }}>20 hr</p>
+                </div>
+              </div >
+              <div className="batch_educator">
+                <div className="batch_educator_container">
+                  <MdOutlineLiveTv className="course_detail_icon" />
+                </div>
+                <div
+                  style={{
+
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px",
+                  }}
+                >
+                  <p style={{
+                    color: "var(--textGray)", fontSize: '10px'
+                  }}>Recorded Lectures</p>
+                  < p style={{ color: "var(--primaryColor)", fontSize: '10px', fontWeight: 600 }}>20 hr</p>
+                </div>
+              </div >
               {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                 {" "}
                 <div className="batch_educator">
@@ -350,13 +409,13 @@ const CourseDetails = ({ from_after }) => {
                       gap: "5px",
                     }}
                   >
-                    <p style={{ color: "var(--textGray)" }}>EMI option available</p>
+                    <p style={{ color: "var(--textGray)",fontSize:'12px' }}>EMI option available</p>
                     <p className="btn_emi_view_details" id="see_emi_option">View details</p>
                   </div>
                 </div>
 
               </span>} */}
-            </div>
+            </div >
             <div className="course_details_lower_right">
               <div>
                 {" "}
@@ -397,9 +456,9 @@ const CourseDetails = ({ from_after }) => {
                 </ShareButton>
               </div> */}
             </div>
-          </div>
-        </Wrapper>
-      </div>
+          </div >
+        </Wrapper >
+      </div >
 
       <div className="course_details_option_wrapper">
         <Wrapper>
@@ -425,8 +484,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                    ? "Hindi"
-                    : "English & Hindi"}
+                      ? "Hindi"
+                      : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -435,7 +494,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -495,45 +554,49 @@ const CourseDetails = ({ from_after }) => {
         </Wrapper>
       </div>
 
-      {storeProducts?.data1?.products?.length > 0 && (
-        <div className="related-exambook">
-          <Wrapper>
-            <div className="related-exambook-upper">
-              <h1>
-                Realated{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>
-                  Exam Books
-                </span>
-              </h1>
-              <p
-                onClick={() => {
-                  window.open(
-                    `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
-                  );
-                }}
-              >
-                View All
-              </p>
-            </div>
-            <div className="related-exambook-lower">
-              <BookBox books={storeProducts} />
-            </div>
-          </Wrapper>
-        </div>
-      )}
+      {
+        storeProducts?.data1?.products?.length > 0 && (
+          <div className="related-exambook">
+            <Wrapper>
+              <div className="related-exambook-upper">
+                <h1>
+                  Realated{" "}
+                  <span style={{ color: "var(--secondaryColor)" }}>
+                    Exam Books
+                  </span>
+                </h1>
+                <p
+                  onClick={() => {
+                    window.open(
+                      `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                    );
+                  }}
+                >
+                  View All
+                </p>
+              </div>
+              <div className="related-exambook-lower">
+                <BookBox books={storeProducts} />
+              </div>
+            </Wrapper>
+          </div>
+        )
+      }
 
-      {course?.data?.teachers?.length > 0 ? (
-        <div className="course_details_educators">
-          <Wrapper>
-            <TopEducators
-              from="Course Details"
-              list={lectures?.data?.faculty}
-            />
-          </Wrapper>
-        </div>
-      ) : (
-        ""
-      )}
+      {
+        course?.data?.teachers?.length > 0 ? (
+          <div className="course_details_educators">
+            <Wrapper>
+              <TopEducators
+                from="Course Details"
+                list={lectures?.data?.faculty}
+              />
+            </Wrapper>
+          </div>
+        ) : (
+          ""
+        )
+      }
 
       {/* {ebooks?.ebooks?.length > 0 && (
         <div className="recomm-ebooks">
@@ -552,24 +615,26 @@ const CourseDetails = ({ from_after }) => {
         </div>
       )} */}
 
-      {course?.data?.isEmi && (
-        <div className="emi_plan_section" id="emi">
-          <Wrapper>
-            <EMI_Plan
-              id="see_emi_option"
-              course={course}
-              // course={course?.data}
-              // payModal={location?.state?.payModal}
-              handleClickScrollForCallback={handleClickScrollForCallback}
-              setEmiInstallment={setEmiInstallment}
-              setFrom={setFrom}
-              setOpen={setOpen}
-              open={open}
-              handleClickOpen={handleClickOpen}
-            />
-          </Wrapper>
-        </div>
-      )}
+      {
+        course?.data?.isEmi && (
+          <div className="emi_plan_section" id="emi">
+            <Wrapper>
+              <EMI_Plan
+                id="see_emi_option"
+                course={course}
+                // course={course?.data}
+                // payModal={location?.state?.payModal}
+                handleClickScrollForCallback={handleClickScrollForCallback}
+                setEmiInstallment={setEmiInstallment}
+                setFrom={setFrom}
+                setOpen={setOpen}
+                open={open}
+                handleClickOpen={handleClickOpen}
+              />
+            </Wrapper>
+          </div>
+        )
+      }
       {/* {
         lectures?.data?.batchLectures?.length > 0 ? <div className="free_live_classess">
           <Wrapper>
