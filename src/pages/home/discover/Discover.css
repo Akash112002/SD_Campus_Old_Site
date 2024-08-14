@@ -130,7 +130,6 @@
   flex-direction: column;
   gap: 0.5rem;
   font-weight: 600;
-  padding: 1rem;
   width: 70%;
 }
 
@@ -306,7 +305,7 @@
   }
 
   .explore_course_right > h2 {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .explore_course_right > p {

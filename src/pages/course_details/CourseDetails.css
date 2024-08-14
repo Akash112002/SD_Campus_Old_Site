@@ -35,7 +35,7 @@
 }
 
 .details_batch_amount {
-  padding: 0.7rem;
+  padding: 0.2px;
   color: green;
   font-weight: 800;
   display: block;
@@ -156,7 +156,7 @@
   background-color: #ffffff;
   padding: 8px 10px;
   border-radius: 6px;
-  box-shadow: 1px 2px 6px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1);
 }
 
 .batch-edu-details {
@@ -339,6 +339,9 @@
   .course_details_header_para {
     width: 100%;
   }
+  .course_header_fix {
+    display: block;
+  }
 }
 
 @media (max-width: 500px) {
@@ -349,6 +352,7 @@
 
   .course_details_upper_header {
     padding: 20px 10px;
+    gap: 1rem;
   }
 
   .bottom_header_container {
@@ -400,12 +404,8 @@
 
   .batch_educator {
     gap: 0.2rem;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #ffffff;
+
     padding: 5px;
-    border-radius: 6px;
-    box-shadow: 1px 2px 6px 1px rgba(0, 0, 0, 0.1);
   }
 
   .batch-edu-details {

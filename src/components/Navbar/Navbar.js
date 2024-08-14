@@ -17,6 +17,7 @@ import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
 import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { RiMenu2Line } from "react-icons/ri";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -169,8 +170,7 @@ const Navbar = ({ from, campaign }) => {
       <nav className="navbar" style={{ position: !isScrolled ? "sticky" : "" }}>
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
-            <img src={hamburgerMenu} alt="hamburgermenu" />
+            <RiMenu2Line className="hamburger-icon" />
           </div>
           <div className="logo">
             <NavLink className="title" to="/">
@@ -339,9 +339,7 @@ const Navbar = ({ from, campaign }) => {
                 // to={`/login?ref=${window.location.href}`}
                 to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}`}
               >
-                <p className="reg_btn ">
-                  SignUp
-                </p>
+                <p className="reg_btn ">SignUp</p>
               </NavLink>
             </div>
           )}
