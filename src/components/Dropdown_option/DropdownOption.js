@@ -44,6 +44,7 @@ const DropdownOption = ({
   const toggleDropdown = () => {
     setIsOpen(!isOpen);
   };
+  console.log(isOpen);
 
   const { setDropDownCategory, setSelectedCategoryId } =
     useContext(CoursesData);
@@ -57,7 +58,6 @@ const DropdownOption = ({
     data: "",
     show: false,
   });
-
 
   const navigate = useNavigate();
   return (
@@ -75,8 +75,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-            selectedCategory !== "All" &&
-            selectedCategory !== null
+          selectedCategory !== "All" &&
+          selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -134,19 +134,24 @@ const DropdownOption = ({
 
             <div
               className="explore-container"
-              onMouseLeave={() => { if (window.innerWidth > 500) { setSubCategoryShow({ data: "", show: false }) } }}
+              onMouseLeave={() => {
+                if (window.innerWidth > 500) {
+                  setSubCategoryShow({ data: "", show: false });
+                }
+              }}
             >
               {" "}
               <div style={{ display: "flex", flexDirection: "column" }}>
                 {category?.data?.map?.((item, index) => {
-
                   return (
                     <>
                       <div className="category_list_inner" key={index}>
                         <div
                           className="explore_left"
-                          onMouseEnter={() => { if (window.innerWidth > 500) setSubCategoryShow({ data: item, show: true }) }
-                          }
+                          onMouseEnter={() => {
+                            if (window.innerWidth > 500)
+                              setSubCategoryShow({ data: item, show: true });
+                          }}
                         >
                           <div
                             className="explore-left-inner"
@@ -194,9 +199,10 @@ const DropdownOption = ({
                                     setSelectedCategoryId(item?.id);
                                     setDropDownCategory(item?.slug);
                                     navigate(
-                                      `/learning/${item?.slug !== ""
-                                        ? item?.slug
-                                        : "category"
+                                      `/learning/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
                                       }`,
                                       {
                                         state: {
@@ -207,9 +213,10 @@ const DropdownOption = ({
                                     );
                                   } else {
                                     navigate(
-                                      `/${item?.slug !== ""
-                                        ? item?.slug
-                                        : "category"
+                                      `/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
                                       }`,
                                       {
                                         state: {
@@ -229,11 +236,29 @@ const DropdownOption = ({
                             {item?.subCategories?.length > 0 && (
                               <div>
                                 {show &&
-                                  window.innerWidth < 500 &&
-                                  subCategoryShow?.data?.id == item?.id ? (
-                                  <FaAngleDown className="explore-icon" onClick={() => { if (window.innerWidth < 500) setSubCategoryShow({ data: '', show: false }) }} />
+                                window.innerWidth < 500 &&
+                                subCategoryShow?.data?.id == item?.id ? (
+                                  <FaAngleDown
+                                    className="explore-icon"
+                                    onClick={() => {
+                                      if (window.innerWidth < 500)
+                                        setSubCategoryShow({
+                                          data: "",
+                                          show: false,
+                                        });
+                                    }}
+                                  />
                                 ) : (
-                                  <FaAngleRight className="explore-icon" onClick={() => { if (window.innerWidth < 500) setSubCategoryShow({ data: item, show: true }) }} />
+                                  <FaAngleRight
+                                    className="explore-icon"
+                                    onClick={() => {
+                                      if (window.innerWidth < 500)
+                                        setSubCategoryShow({
+                                          data: item,
+                                          show: true,
+                                        });
+                                    }}
+                                  />
                                 )}
                               </div>
                             )}
@@ -273,16 +298,25 @@ const DropdownOption = ({
                                             });
                                             pushToDataLayer({
                                               event: "select_stream",
-                                              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                                              isLoggedIn:
+                                                localStorage?.getItem(
+                                                  "isLoggedIn"
+                                                ),
                                               current_stream: item?.name,
                                               current_stream_id: item?.id,
 
                                               ecommerce: {},
                                             });
 
-                                            setSelectedCategory(subCategoryShow?.data?.name);
-                                            setSelectedCategoryId(subCategoryShow?.data?.id);
-                                            setDropDownCategory(subCategoryShow?.data?.slug);
+                                            setSelectedCategory(
+                                              subCategoryShow?.data?.name
+                                            );
+                                            setSelectedCategoryId(
+                                              subCategoryShow?.data?.id
+                                            );
+                                            setDropDownCategory(
+                                              subCategoryShow?.data?.slug
+                                            );
 
                                             localStorage.setItem(
                                               "currentCategoryName",
@@ -304,21 +338,43 @@ const DropdownOption = ({
                                                 subCategoryShow?.data?.slug
                                               );
                                               navigate(
-                                                `/learning/${subCategoryShow?.data?.slug !== ""
-                                                  ? subCategoryShow?.data?.slug
-                                                  : "category"
-                                                }/${item?.slug !== "" ? item?.slug : "category"
+                                                `/learning/${
+                                                  subCategoryShow?.data
+                                                    ?.slug !== ""
+                                                    ? subCategoryShow?.data
+                                                        ?.slug
+                                                    : "category"
+                                                }/${
+                                                  item?.slug !== ""
+                                                    ? item?.slug
+                                                    : "category"
                                                 }`,
-                                                { state: { id: item?.id, name: item?.name } }
+                                                {
+                                                  state: {
+                                                    id: item?.id,
+                                                    name: item?.name,
+                                                  },
+                                                }
                                               );
                                             } else {
                                               navigate(
-                                                `/${subCategoryShow?.data?.slug !== ""
-                                                  ? subCategoryShow?.data?.slug
-                                                  : "category"
-                                                }/${i?.slug !== "" ? i?.slug : "category"
+                                                `/${
+                                                  subCategoryShow?.data
+                                                    ?.slug !== ""
+                                                    ? subCategoryShow?.data
+                                                        ?.slug
+                                                    : "category"
+                                                }/${
+                                                  i?.slug !== ""
+                                                    ? i?.slug
+                                                    : "category"
                                                 }`,
-                                                { state: { id: i?.id, name: i?.name } }
+                                                {
+                                                  state: {
+                                                    id: i?.id,
+                                                    name: i?.name,
+                                                  },
+                                                }
                                               );
                                             }
                                           }}
@@ -349,8 +405,10 @@ const DropdownOption = ({
                     style={{
                       display: subCategoryShow?.show ? "block" : "none",
                     }}
-                    onMouseEnter={() => { if (window.innerWidth > 500) setSubCategoryShow((prev) => ({ ...prev })) }
-                    }
+                    onMouseEnter={() => {
+                      if (window.innerWidth > 500)
+                        setSubCategoryShow((prev) => ({ ...prev }));
+                    }}
                   >
                     <div className="explore-right-inner">
                       {subCategoryShow?.data?.subCategories?.map(
@@ -394,19 +452,23 @@ const DropdownOption = ({
                                   subCategoryShow?.data?.slug
                                 );
                                 navigate(
-                                  `/learning/${subCategoryShow?.data?.slug !== ""
-                                    ? subCategoryShow?.data?.slug
-                                    : "category"
-                                  }/${item?.slug !== "" ? item?.slug : "category"
+                                  `/learning/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
                               } else {
                                 navigate(
-                                  `/${subCategoryShow?.data?.slug !== ""
-                                    ? subCategoryShow?.data?.slug
-                                    : "category"
-                                  }/${item?.slug !== "" ? item?.slug : "category"
+                                  `/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
