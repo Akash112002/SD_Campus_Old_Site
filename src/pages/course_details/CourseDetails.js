@@ -178,6 +178,7 @@ const CourseDetails = ({ from_after }) => {
     }
   }, []);
 
+
   return (
     <>
       {from_after !== "after-login" && <Navbar from="courseDetails" />}
@@ -248,7 +249,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-              parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   <span
                     style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -305,16 +306,15 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <Tooltip
                 // title="Batch Timing"
                 title={
                   <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                    Batch Timing
+                    Batch Starts
                   </span>
                 }
                 placement="top"
@@ -350,8 +350,17 @@ const CourseDetails = ({ from_after }) => {
                   <div className="batch-edu-details">
                     <p>Educator</p>
                     <p className="batch-edu-lower">
-                      {course?.data?.teachers[0]?.name}
+                      {course?.data?.teachers[0]?.name},  <span className="more-teachers" onClick={() => {
+                        const element = document.getElementById(
+                          "more-teacher"
+                        );
+                        if (element) {
+                          element.scrollIntoView({ behavior: "smooth" });
+
+                        }
+                      }}>More...</span>
                     </p>
+
                   </div>
                 </div>
               </Tooltip>
@@ -372,12 +381,13 @@ const CourseDetails = ({ from_after }) => {
                   </div>
                   <div className="batch-edu-details">
                     <p>Duration</p>
-                    <p className="batch-edu-lower">{course?.data?.duration}</p>
+                    <p className="batch-edu-lower">{course?.data?.validity} months</p>
                   </div>
                 </div>
               </Tooltip>
 
-              <Tooltip
+
+              {course?.data?.isLive == 'live' ? <Tooltip
                 title={
                   <span style={{ fontSize: "0.875rem", color: "#fff" }}>
                     Live Classes & Their Recordings
@@ -393,12 +403,10 @@ const CourseDetails = ({ from_after }) => {
                   </div>
                   <div className="batch-edu-details">
                     <p>Live Lectures</p>
-                    <p className="batch-edu-lower">20 hr</p>
+                    {/* <p className="batch-edu-lower">20 hr</p> */}
                   </div>
                 </div>
-              </Tooltip>
-
-              <Tooltip
+              </Tooltip> : course?.data?.isLive == 'recorded' ? <Tooltip
                 title={
                   <span style={{ fontSize: "0.875rem", color: "#fff" }}>
                     Recorderd Leatures
@@ -413,10 +421,52 @@ const CourseDetails = ({ from_after }) => {
                   </div>
                   <div className="batch-edu-details">
                     <p>Recorded Lectures</p>
-                    <p className="batch-edu-lower">20 hr</p>
+                    {/* <p className="batch-edu-lower">20 hr</p> */}
                   </div>
                 </div>
-              </Tooltip>
+              </Tooltip> : course?.data?.isLive == 'both' && <>
+                <Tooltip
+                  title={
+                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                      Live Classes & Their Recordings
+                    </span>
+                  }
+                  placement="top"
+                  arrow
+                >
+                  {" "}
+                  <div className="batch_educator">
+                    <div className="batch_educator_container">
+                      <MdOutlineLiveTv className="course_detail_icon" />
+                    </div>
+                    <div className="batch-edu-details">
+                      <p>Live Lectures</p>
+                      {/* <p className="batch-edu-lower">20 hr</p> */}
+                    </div>
+                  </div>
+                </Tooltip>
+                <Tooltip
+                  title={
+                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                      Recorderd Leatures
+                    </span>
+                  }
+                  placement="top"
+                  arrow
+                >
+                  <div className="batch_educator">
+                    <div className="batch_educator_container">
+                      <MdOutlineLiveTv className="course_detail_icon" />
+                    </div>
+                    <div className="batch-edu-details">
+                      <p>Recorded Lectures</p>
+                      {/* <p className="batch-edu-lower">20 hr</p> */}
+                    </div>
+                  </div>
+                </Tooltip> </>}
+
+
+
 
               {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                 {" "}
@@ -506,8 +556,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                    ? "Hindi"
-                    : "English & Hindi"}
+                      ? "Hindi"
+                      : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -516,7 +566,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -604,7 +654,7 @@ const CourseDetails = ({ from_after }) => {
       )}
 
       {course?.data?.teachers?.length > 0 ? (
-        <div className="course_details_educators">
+        <div className="course_details_educators" id='more-teacher'>
           <Wrapper>
             <TopEducators
               from="Course Details"
