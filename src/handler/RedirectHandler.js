@@ -34,6 +34,7 @@ function RedirectHandler() {
         }
         checkCondition(); // Call the condition check function
     }, [categorySlug, batchSlug, slug, subCategorySlug]); // Run once on mount
+
     useEffect(() => {
         setShowComponent(null)
         // Simulate a condition check (e.g., fetching data or checking props)
