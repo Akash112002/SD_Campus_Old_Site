@@ -41,6 +41,7 @@ import NewAccordian from "../../components/Accordian/NewAccordian";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { IoMdTime } from "react-icons/io";
 import { MdOutlineLiveTv } from "react-icons/md";
+import Tooltip from "@mui/material/Tooltip";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -309,55 +310,73 @@ const CourseDetails = ({ from_after }) => {
             }`}
           >
             <div className="course_details_lower_left">
-              <div className="batch_educator">
-                <div className="batch_educator_container">
-                  <FaRegCalendarAlt className="course_detail_icon" />
+              <Tooltip title="Batch Timing" placement="top">
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <FaRegCalendarAlt className="course_detail_icon" />
+                  </div>
+                  <div className="batch-edu-details">
+                    <p>Batch Starts On</p>
+                    <p className="batch-edu-lower">
+                      {course?.data?.startingDate}
+                    </p>
+                  </div>
                 </div>
-                <div className="batch-edu-details">
-                  <p>Batch Starts On</p>
-                  <p className="batch-edu-lower">
-                    {course?.data?.startingDate}
-                  </p>
+              </Tooltip>
+
+              <Tooltip title="Top Educators" placement="top">
+                {" "}
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <MdOutlineAssignmentInd className="course_detail_icon" />
+                  </div>
+                  <div className="batch-edu-details">
+                    <p>Educator</p>
+                    <p className="batch-edu-lower">
+                      {course?.data?.teachers[0]?.name}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="batch_educator">
-                <div className="batch_educator_container">
-                  <MdOutlineAssignmentInd className="course_detail_icon" />
+              </Tooltip>
+
+              <Tooltip title="Class Duration" placement="top">
+                {" "}
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <IoMdTime className="course_detail_icon" />
+                  </div>
+                  <div className="batch-edu-details">
+                    <p>Duration</p>
+                    <p className="batch-edu-lower">{course?.data?.duration}</p>
+                  </div>
                 </div>
-                <div className="batch-edu-details">
-                  <p>Educator</p>
-                  <p className="batch-edu-lower">
-                    {course?.data?.teachers[0]?.name}
-                  </p>
+              </Tooltip>
+
+              <Tooltip title="Live Classes & Their Recordings" placement="top">
+                {" "}
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <MdOutlineLiveTv className="course_detail_icon" />
+                  </div>
+                  <div className="batch-edu-details">
+                    <p>Live Lectures</p>
+                    <p className="batch-edu-lower">20 hr</p>
+                  </div>
                 </div>
-              </div>
-              <div className="batch_educator">
-                <div className="batch_educator_container">
-                  <IoMdTime className="course_detail_icon" />
+              </Tooltip>
+
+              <Tooltip title="Recorderd Leatures" placement="top">
+                <div className="batch_educator">
+                  <div className="batch_educator_container">
+                    <MdOutlineLiveTv className="course_detail_icon" />
+                  </div>
+                  <div className="batch-edu-details">
+                    <p>Recorded Lectures</p>
+                    <p className="batch-edu-lower">20 hr</p>
+                  </div>
                 </div>
-                <div className="batch-edu-details">
-                  <p>Duration</p>
-                  <p className="batch-edu-lower">{course?.data?.duration}</p>
-                </div>
-              </div>
-              <div className="batch_educator">
-                <div className="batch_educator_container">
-                  <MdOutlineLiveTv className="course_detail_icon" />
-                </div>
-                <div className="batch-edu-details">
-                  <p>Live Lectures</p>
-                  <p className="batch-edu-lower">20 hr</p>
-                </div>
-              </div>
-              <div className="batch_educator">
-                <div className="batch_educator_container">
-                  <MdOutlineLiveTv className="course_detail_icon" />
-                </div>
-                <div className="batch-edu-details">
-                  <p>Recorded Lectures</p>
-                  <p className="batch-edu-lower">20 hr</p>
-                </div>
-              </div>
+              </Tooltip>
+
               {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                 {" "}
                 <div className="batch_educator">

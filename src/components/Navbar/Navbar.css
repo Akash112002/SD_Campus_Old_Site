@@ -89,6 +89,9 @@
     height: 20px;
     width: 20px;
   }
+  .right_section {
+    gap: 5px;
+  }
 }
 
 @media (max-width: 345px) {
