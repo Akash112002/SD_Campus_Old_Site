@@ -108,6 +108,10 @@ a:focus {
   .faq-title {
     font-size: 1.4rem;
   }
+
+  .card {
+    padding: 0px;
+  }
 }
 
 @media (max-width: 350px) {

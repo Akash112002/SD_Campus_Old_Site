@@ -11,9 +11,13 @@
 }
 
 .logo img {
-  width: 3.5rem;
+  width: 3.2rem;
   cursor: pointer;
   border-radius: 8px;
+}
+
+.hamburger-icon {
+  font-size: 1.8rem;
 }
 
 .camp_store_icon {
@@ -379,10 +383,6 @@
   .navbar ul.open {
     display: flex;
   }
-
-  .hamburger > img {
-    width: 1.8rem;
-  }
 }
 
 @media (max-width: 500px) {
@@ -410,15 +410,15 @@
     font-size: 12px;
   }
 
-  .hamburger > img {
-    width: 1.6rem !important;
-  }
-
   .logo img {
     width: 2.6rem !important;
   }
   .left_section {
     gap: 13px;
+  }
+
+  .hamburger-icon {
+    font-size: 1.5rem;
   }
 }
 

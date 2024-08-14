@@ -310,7 +310,16 @@ const CourseDetails = ({ from_after }) => {
             }`}
           >
             <div className="course_details_lower_left">
-              <Tooltip title="Batch Timing" placement="top">
+              <Tooltip
+                // title="Batch Timing"
+                title={
+                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                    Batch Timing
+                  </span>
+                }
+                placement="top"
+                arrow
+              >
                 <div className="batch_educator">
                   <div className="batch_educator_container">
                     <FaRegCalendarAlt className="course_detail_icon" />
@@ -324,7 +333,15 @@ const CourseDetails = ({ from_after }) => {
                 </div>
               </Tooltip>
 
-              <Tooltip title="Top Educators" placement="top">
+              <Tooltip
+                title={
+                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                    Top Educators
+                  </span>
+                }
+                placement="top"
+                arrow
+              >
                 {" "}
                 <div className="batch_educator">
                   <div className="batch_educator_container">
@@ -339,7 +356,15 @@ const CourseDetails = ({ from_after }) => {
                 </div>
               </Tooltip>
 
-              <Tooltip title="Class Duration" placement="top">
+              <Tooltip
+                title={
+                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                    Class Duration
+                  </span>
+                }
+                placement="top"
+                arrow
+              >
                 {" "}
                 <div className="batch_educator">
                   <div className="batch_educator_container">
@@ -352,7 +377,15 @@ const CourseDetails = ({ from_after }) => {
                 </div>
               </Tooltip>
 
-              <Tooltip title="Live Classes & Their Recordings" placement="top">
+              <Tooltip
+                title={
+                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                    Live Classes & Their Recordings
+                  </span>
+                }
+                placement="top"
+                arrow
+              >
                 {" "}
                 <div className="batch_educator">
                   <div className="batch_educator_container">
@@ -365,7 +398,15 @@ const CourseDetails = ({ from_after }) => {
                 </div>
               </Tooltip>
 
-              <Tooltip title="Recorderd Leatures" placement="top">
+              <Tooltip
+                title={
+                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                    Recorderd Leatures
+                  </span>
+                }
+                placement="top"
+                arrow
+              >
                 <div className="batch_educator">
                   <div className="batch_educator_container">
                     <MdOutlineLiveTv className="course_detail_icon" />

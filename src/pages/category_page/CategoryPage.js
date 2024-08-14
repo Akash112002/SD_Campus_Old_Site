@@ -409,7 +409,10 @@ const CategoryPage = ({ title, from }) => {
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
                   <h1>
-                    Batches for {courses?.data?.batches[0]?.category?.title}
+                    Batches for{" "}
+                    <span style={{ color: "var(--secondaryColor)" }}>
+                      {courses?.data?.batches[0]?.category?.title}
+                    </span>
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>

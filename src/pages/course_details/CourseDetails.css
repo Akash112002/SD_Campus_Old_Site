@@ -35,7 +35,7 @@
 }
 
 .details_batch_amount {
-  padding: 0.7rem;
+  padding: 0.2px;
   color: green;
   font-weight: 800;
   display: block;
@@ -352,6 +352,7 @@
 
   .course_details_upper_header {
     padding: 20px 10px;
+    gap: 1rem;
   }
 
   .bottom_header_container {
