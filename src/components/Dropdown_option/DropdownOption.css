@@ -93,6 +93,7 @@
   cursor: pointer;
   width: 100%;
   padding: 0px 10px;
+  height: 70px;
 }
 
 .explore-left-inner > div {
@@ -197,6 +198,10 @@
 
   .explore-mid > p {
     font-size: 0.7rem;
+  }
+
+  .explore-left-inner {
+    height: 55px;
   }
 
   .explore-icon {
