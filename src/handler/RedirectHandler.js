@@ -51,7 +51,7 @@ function RedirectHandler() {
 
 
     // Check if batchSlug is provided
-    console.log('ShowComponent', showComponent)
+
     return (
         <div>
             {showComponent === 'ComponentA' && <CategoryPage />}

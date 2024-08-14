@@ -117,13 +117,7 @@ const HomePage = () => {
   let first = false;
   useEffect(() => {
     if (!first) {
-      console.log({
-        event: "view_page",
-        page: "Home Page",
-        // current_stream_id: item?.id,
 
-        ecommerce: {},
-      });
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });

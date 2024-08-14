@@ -156,7 +156,7 @@ const DropdownOption = ({
                               {" "}
                               <div>
                                 {" "}
-                                <img src={img1} alt="img" />
+                                <img src={item?.banner} alt="img" />
                               </div>
                               <div
                                 className="explore-mid"
@@ -323,7 +323,7 @@ const DropdownOption = ({
                                             }
                                           }}
                                         >
-                                          {i?.title}jhv
+                                          {i?.title}
                                         </p>
                                       );
                                     })}
