@@ -174,7 +174,14 @@ const FeedDetails = () => {
                       <Avatar src={postData?.author?.profileIcon} />
                       <div>
                         <p>{postData?.author?.name}</p>
-                        <p>{postData?.createdAt}</p>
+                        <p
+                          style={{
+                            color: "var(--textGray)",
+                            fontSize: "0.9rem",
+                          }}
+                        >
+                          {postData?.createdAt}
+                        </p>
                       </div>
                     </div>
 
@@ -254,7 +261,14 @@ const FeedDetails = () => {
                                         >
                                           {item?.user?.name} .{" "}
                                         </p>{" "}
-                                        <pspan>{item?.createdAt}</pspan>
+                                        <span
+                                          style={{
+                                            color: "var(--textGray)",
+                                            fontSize: "0.9rem",
+                                          }}
+                                        >
+                                          {item?.createdAt}
+                                        </span>
                                       </div>
 
                                       <p className="user_main_cmnt">
@@ -411,7 +425,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                            Math.ceil(postComments?.comments?.count / 10) ? (
+                          Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {

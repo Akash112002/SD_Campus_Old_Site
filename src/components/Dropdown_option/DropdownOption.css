@@ -205,7 +205,7 @@
   }
 
   .explore-icon {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
 
   .explore-right-inner > p {
@@ -231,19 +231,20 @@
   }
 
   .explore-right-inner-phone > p {
-    padding: 5px 1rem;
+    padding: 0px 6px;
     border-radius: 4px;
     cursor: pointer;
     font-size: 0.8rem;
     color: var(--textGray);
     width: 48%;
-    font-size: 0.7rem;
+    font-size: 9px;
     height: 35px;
     display: flex;
     justify-content: center;
     align-items: center;
     box-shadow: 1px 2px 6px 1px rgba(0, 0, 0, 0.1);
     background: #fff;
+    text-align: center;
   }
 }
 
@@ -257,11 +258,11 @@
   }
 
   .dropdown-content {
-    width: 70%;
+    width: 75%;
   }
 
   .explore-mid > h2 {
-    font-size: 0.8rem;
+    font-size: 12px;
   }
 
   .explore-mid > p {

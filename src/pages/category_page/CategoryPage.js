@@ -137,8 +137,8 @@ const CategoryPage = ({ title, from }) => {
     // setButtonText(isAddToCart?.isAddToCart ? 'Go To Bag' : 'Add To Cart')
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-      const threshold = 860;
-      const slideDown = 1800;
+      const threshold = 600;
+      const slideDown = 1100;
 
       setIsFixed(scrollPosition > threshold);
 

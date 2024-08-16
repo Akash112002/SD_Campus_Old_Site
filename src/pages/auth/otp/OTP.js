@@ -97,9 +97,8 @@ const OTP = () => {
               alt="otp"
               style={{
                 objectFit: "cover",
-                height: "200px",
-                width: "100%",
-                marginTop: "50px",
+
+                marginTop: "20px",
               }}
             />
           </div>

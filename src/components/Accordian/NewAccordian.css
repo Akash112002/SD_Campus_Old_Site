@@ -25,7 +25,6 @@ a:focus {
   /* color: #475f7b; */
   overflow: hidden;
   padding: 1rem;
-  margin-top: 2rem;
   mix-blend-mode: 2rem;
 }
 .rc-accordion-toggle {
