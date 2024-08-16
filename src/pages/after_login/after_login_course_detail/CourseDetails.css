@@ -303,6 +303,10 @@
   justify-content: center;
 }
 
+.afterlogin-educators {
+  margin-top: 1.5rem;
+}
+
 .demo-video-close-icon {
   cursor: pointer;
   position: absolute;
