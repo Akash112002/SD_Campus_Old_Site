@@ -1,6 +1,6 @@
 // RedirectHandler.js
 import React, { useContext, useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useLocation, useParams } from 'react-router-dom';
 
 import CourseDetails from '../pages/course_details/CourseDetails';
 import CategoryPage from '../pages/category_page/CategoryPage';
@@ -52,12 +52,16 @@ function RedirectHandler() {
 
     // Check if batchSlug is provided
 
+    const location = useLocation()
+    console.log('Location', location)
+
     return (
         <div>
-            {showComponent === 'ComponentA' && <CategoryPage />}
-            {showComponent === 'ComponentB' && <CourseDetails />}
-            {showComponent === null && <Loader />} {/* Show loading state until condition is met */}
-        </div>
+            {location?.state?.from == 'sub' ? <CategoryPage from={location?.state?.from} /> :
+                <>    <> {showComponent === 'ComponentA' && <CategoryPage from={location?.state?.from} />}</>
+                    <>{showComponent === 'ComponentB' && <CourseDetails />}</>
+                    <> {showComponent === null && <Loader />}</></>} {/* Show loading state until condition is met */}
+        </div >
     );
 }
 

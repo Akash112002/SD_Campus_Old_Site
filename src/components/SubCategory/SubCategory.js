@@ -156,17 +156,15 @@ const SubCategory = ({ data, from }) => {
                     setSelectedCategoryId(data?.id);
                     setDropDownCategory(data?.slug);
                     navigate(
-                      `/learning/${
-                        data?.slug !== "" ? data?.slug : "category"
+                      `/learning/${data?.slug !== "" ? data?.slug : "category"
                       }/${item?.slug !== "" ? item?.slug : "category"}`,
                       { state: { id: item?.id, name: item?.name } }
                     );
                   } else {
                     navigate(
-                      `/${data?.slug !== "" ? data?.slug : "category"}/${
-                        item?.slug !== "" ? item?.slug : "category"
+                      `/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
                       }`,
-                      { state: { id: item?.id, name: item?.name } }
+                      { state: { id: item?.id, name: item?.title, from: 'sub' } }
                     );
                   }
                 }}

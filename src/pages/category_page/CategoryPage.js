@@ -48,6 +48,7 @@ import Loader from "../../components/Loader/Loader";
 import { pushToDataLayer } from "../../gtm/gtm";
 import SubCategory from "../../components/SubCategory/SubCategory";
 import CategoryTabs from "../../components/Category_Tabs/CategoryTabs";
+import { stringify } from "postcss";
 const style = {
   position: "absolute",
   top: "40%",
@@ -108,6 +109,7 @@ const CategoryPage = ({ title, from }) => {
     getAllStoreProduct,
     setDrawerOpen,
     category,
+    setSelectedCategory, setSelectedCategoryId, setDropDownCategory
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -237,6 +239,20 @@ const CategoryPage = ({ title, from }) => {
     }
   }, []);
 
+
+
+  useEffect(() => {
+    const element = document.getElementById("sub-cat-cont");
+    console.log('element  ', element)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+
+  }, [slug, subCategorySlug])
+
+
+
+
   return (
     <>
       <Modal
@@ -354,10 +370,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -397,21 +413,86 @@ const CategoryPage = ({ title, from }) => {
                   </defs>
                 </svg>
                 <span
-                  className="primary_color"
-                  style={{ textTransform: "capitalize" }}
+                  className={`${from == 'sub' ? '' : 'primary_color'}`}
+                  style={{ textTransform: "capitalize", cursor: 'pointer' }}
+                  onClick={() => {
+                    // setIndex(-1);
+
+                    pushToDataLayer({
+                      ecommerce: null, // Clear the previous ecommerce object.
+                    });
+                    pushToDataLayer({
+                      event: "select_stream",
+                      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                      current_stream: currentCategory?.name,
+                      current_stream_id: currentCategory?.id,
+
+                      ecommerce: {},
+                    });
+
+                    setSelectedCategory(currentCategory?.name);
+                    setSelectedCategoryId(currentCategory?.id);
+                    setDropDownCategory(currentCategory?.slug);
+
+                    localStorage.setItem("currentCategoryName", currentCategory?.name);
+                    localStorage.setItem("currentCategoryId", currentCategory?.id);
+                    localStorage.setItem("currentCategorySlug", currentCategory?.slug);
+                    if (from == "after-login") {
+                      setSelectedCategoryId(currentCategory?.id);
+                      setDropDownCategory(currentCategory?.slug);
+                      navigate(
+                        `/learning/${currentCategory?.slug !== "" ? currentCategory?.slug : "category"}`,
+                        { state: { id: currentCategory?.id, name: currentCategory?.name } }
+                      );
+                    } else {
+                      navigate(`/${currentCategory?.slug !== "" ? currentCategory?.slug : "category"}`, {
+                        state: { id: currentCategory?.id, name: currentCategory?.name },
+                      });
+                    }
+                  }}
                 >
                   {/* {courses?.data?.batches?.length !== 0
                     ? courses?.data?.batches[0]?.category?.title
                     : slug} */}
                   {currentCategory?.name}
                 </span>
+                {from == 'sub' && <svg
+                  width="12"
+                  height="12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clipPath="url(#arrow_svg__a)">
+                    <path
+                      d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                      fill="#757575"
+                    ></path>
+                  </g>
+                  <defs>
+                    <clipPath id="arrow_svg__a">
+                      <path fill="#fff" d="M0 0h12v12H0z"></path>
+                    </clipPath>
+                  </defs>
+                </svg>}
+                {from == 'sub' && <span
+                  className="primary_color"
+                  style={{ textTransform: "capitalize" }}
+                >
+                  {/* {courses?.data?.batches?.length !== 0
+                    ? courses?.data?.batches[0]?.category?.title
+                    : slug} */}
+                  {from !== 'sub' ? courses?.data?.batches[0]?.category?.title : currentCategory?.subCategories?.filter(i => location?.state?.name == i.title ? i.title : ''
+                  )?.[0]?.title}
+                </span>}
               </p>
+              <span id='sub-cat-cont'></span>
               <div className="bottom_header_container">
                 <div className="bottom_header_upper ">
                   <h1>
                     Batches for{" "}
                     <span style={{ color: "var(--secondaryColor)" }}>
-                      {courses?.data?.batches[0]?.category?.title}
+                      {from !== 'sub' ? courses?.data?.batches[0]?.category?.title : currentCategory?.subCategories?.filter(i => location?.state?.name == i.title ? i.title : ''
+                      )?.[0]?.title}
                     </span>
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
@@ -462,11 +543,13 @@ const CategoryPage = ({ title, from }) => {
                     <button>Explore Now</button>
                   </div>
                 </div>
+
               </div>
+
               <div
-                className={`${
-                  isFixed ? "bottom-category-fix" : "bottom-category-container"
-                }`}
+                className={`${isFixed ? "bottom-category-fix" : "bottom-category-container"
+                  }`}
+
               >
                 {" "}
                 <SubCategory data={currentCategory} />
@@ -498,9 +581,8 @@ const CategoryPage = ({ title, from }) => {
           </div>
 
           <div
-            className={`new-courses-upper-container ${
-              isFixed ? "new-courses-upper-container-fixed" : ""
-            }`}
+            className={`new-courses-upper-container ${isFixed ? "new-courses-upper-container-fixed" : ""
+              }`}
           >
             {" "}
             <div className="category_upper_part">
@@ -608,8 +690,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -756,7 +838,7 @@ const CategoryPage = ({ title, from }) => {
               <NewAccordian />
             </Wrapper>
           </div>
-        </div>
+        </div >
       )}
       <Footer />
     </>
