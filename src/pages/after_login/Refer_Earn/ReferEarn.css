@@ -1,12 +1,13 @@
 .refer-earn_wrapper {
   padding: 1.5rem;
   background: #f5e6fe;
+  min-height: 92vh;
 }
 
 .refer-earn_container {
   display: flex;
   flex-direction: column;
-  gap: 3rem;
+  gap: 2rem;
 }
 
 .earn_cash {

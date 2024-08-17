@@ -22,6 +22,7 @@ const BookCounselling = () => {
     });
     pushToDataLayer({
       event: "book_counselling",
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
       counselling_number: ctaNumber,
 
 

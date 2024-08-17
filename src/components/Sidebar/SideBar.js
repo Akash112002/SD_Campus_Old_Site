@@ -64,6 +64,7 @@ const SideBar = () => {
     });
     pushToDataLayer({
       event: "view_page",
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
       page: page,
       // current_stream_id: item?.id,
 

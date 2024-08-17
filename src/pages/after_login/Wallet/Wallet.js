@@ -103,7 +103,7 @@ const Wallet = () => {
           }
           style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
         >
-          <div className="wallet_wrapper" style={{ minHeight: "92vh" }}>
+          <div className="wallet_wrapper">
             <div className="wallet_container">
               <div className="wallet_balance" data-aos="fade-left">
                 <div className="wallet_left">

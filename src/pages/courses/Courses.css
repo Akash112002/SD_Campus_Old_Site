@@ -17,7 +17,7 @@
   gap: 1.5rem;
 }
 
-.key_points>p {
+.key_points > p {
   display: flex;
   align-items: center;
   gap: 0.4rem;
@@ -36,7 +36,7 @@
   gap: 3rem;
 }
 
-.courses_left_side>h1 {
+.courses_left_side > h1 {
   font-size: 1.9rem;
   font-weight: 600;
 }
@@ -86,7 +86,7 @@
   font-weight: 600;
 }
 
-.course_right_side>img {
+.course_right_side > img {
   width: 100%;
 }
 
@@ -97,7 +97,6 @@
 
 .FAQ_Section {
   width: 100%;
-  margin-top: 5rem;
 }
 
 .exam_prepration {
@@ -121,7 +120,7 @@
     margin-bottom: 5rem;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     position: absolute;
     width: 50%;
     margin-top: 1.5rem;
@@ -147,7 +146,7 @@
     font-size: 0.8rem;
   }
 
-  .exams_upper_side>img {
+  .exams_upper_side > img {
     width: 3rem;
   }
 
@@ -168,7 +167,7 @@
     margin-bottom: 5rem;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     position: absolute;
     width: 60%;
   }
@@ -197,7 +196,7 @@
     font-size: 0.8rem;
   }
 
-  .exams_upper_side>img {
+  .exams_upper_side > img {
     width: 3rem;
   }
 
@@ -211,7 +210,7 @@
     position: relative;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     width: 40%;
     margin-top: 20px;
     top: 80px;
@@ -222,11 +221,11 @@
     gap: 1rem;
   }
 
-  .key_points>p {
+  .key_points > p {
     font-size: 0.8rem;
   }
 
-  .course_right_side>img {
+  .course_right_side > img {
     width: 100%;
     margin-top: -2rem;
   }
@@ -235,7 +234,7 @@
     gap: 2rem;
   }
 
-  .courses_left_side>h1 {
+  .courses_left_side > h1 {
     font-size: 1.4rem;
 
     font-weight: 600;
@@ -275,7 +274,7 @@
     gap: 0.7rem;
   }
 
-  .key_points>p {
+  .key_points > p {
     font-size: 0.7rem;
   }
 

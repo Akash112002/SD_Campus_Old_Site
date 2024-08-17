@@ -93,6 +93,8 @@ import ViewAllEbooks from "./pages/ebook-pages/view_all/ViewAllEbooks";
 import OrderStatus from "./pages/order-status/OrderStatus";
 import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/AllReviews";
 import { CoursesData } from "./context/courses/Courses";
+import RedirectHandler from "./handler/RedirectHandler";
+import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
 
 
 
@@ -161,11 +163,12 @@ const App = () => {
             (details?.email == "user@gmail.com" ||
               details?.email == "" ||
               !details?.email) &&
-            !showPopups?.name
+            !showPopups?.name && !showPopups?.category
           ) {
 
 
             setShowPopups({
+              category: false,
               email: true,
               addEmail: false,
               name: false,
@@ -176,15 +179,31 @@ const App = () => {
               details?.FullName == "" ||
               details?.name == "Name" ||
               details?.name == "") &&
-            !showPopups?.email
+            !showPopups?.email && !showPopups?.category
           ) {
             setShowPopups({
+              category: false,
               email: false,
               addEmail: false,
               name: true,
               pushNotification: false,
             });
+          } else if (
+            (details?.stream == "" ||
+              details?.stream == []
+
+            ) &&
+            !showPopups?.email && !showPopups?.name
+          ) {
+            setShowPopups({
+              category: true,
+              email: false,
+              addEmail: false,
+              name: false,
+              pushNotification: false,
+            });
           }
+
         }, 2000);
       }
     }
@@ -207,7 +226,9 @@ const App = () => {
           <Route exact path="/referral" element={<Referral />} />
           <Route exact path="/resetPassword" element={<ResetPassword />} />
           <Route path="/:slug" element={<CategoryPage />} />
-          <Route path="/:categorySlug/:batchSlug" element={<CourseDetails />} />
+          <Route path="/:slug/:subCategorySlug" element={<RedirectHandler />} />
+          {/* <Route path="/:categorySlug/:batchSlug" element={<RedirectHandler />} /> */}
+          {/* <Route path="/batch/:batchSlug" element={<CourseDetails />} /> */}
           <Route path="/pyq" element={<PreviousYearPapers />} />
           <Route path="/current_affair" element={<CurrentAffair />} />
           <Route path="/about-us" element={<About />} />
@@ -222,8 +243,9 @@ const App = () => {
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
+          <Route path="/:slug/:subCategorySlug/view-all" element={<ViewAll />} />
           <Route path="/stream" element={<Stream />} />
-          <Route path="/my-courses" element={<MyCourses />} />
+          {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
           <Route
@@ -275,10 +297,12 @@ const App = () => {
             element={<Privacy_Policy />}
           />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
-          <Route
+          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
+          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
+          {/* <Route
             path="/learning/:categorySlug/:batchSlug"
             element={<CourseDetailsAfterLogin />}
-          />
+          /> */}
           <Route
             path="/learning/subject-details"
             element={<SubjectDetailsAfterLogin />}

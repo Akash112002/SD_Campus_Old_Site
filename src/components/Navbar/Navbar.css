@@ -6,14 +6,18 @@
   justify-content: space-between;
   background: #fff;
   top: 0;
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   z-index: 150;
 }
 
 .logo img {
-  width: 3.5rem;
+  width: 3.2rem;
   cursor: pointer;
   border-radius: 8px;
+}
+
+.hamburger-icon {
+  font-size: 1.8rem;
 }
 
 .camp_store_icon {
@@ -85,13 +89,12 @@
 }
 
 @media (max-width: 600px) {
-  .right_section {
-    display: contents;
-  }
-
   .gift_container > img {
     height: 20px;
     width: 20px;
+  }
+  .right_section {
+    gap: 5px;
   }
 }
 
@@ -331,18 +334,19 @@
   .navbar ul li {
     width: 100%;
     padding: 5px 30px;
-    margin-top: 1rem;
+    /* margin-top: 1rem; */
     border-top: 1px solid #dadada;
     display: flex;
     align-items: center;
   }
 
-  .mobile_li > div {
+  /* .mobile_li > div {
     margin-left: 1rem;
-  }
+  } */
 
   .navbar ul li a {
-    font-size: 1rem !important;
+    /* font-size: 1rem !important; */
+    padding: 10px 0px;
   }
 
   .logo img {
@@ -362,6 +366,7 @@
   .mobile_search {
     display: flex;
     align-items: center;
+    display: none;
   }
 
   .mobile_search > input {
@@ -378,10 +383,6 @@
   .navbar ul.open {
     display: flex;
   }
-
-  .hamburger > img {
-    width: 1.8rem;
-  }
 }
 
 @media (max-width: 500px) {
@@ -392,6 +393,7 @@
   .gift_container {
     height: 36px;
     width: 36px;
+    display: none;
   }
   .gift_container > a > img {
     width: 1.4rem;
@@ -408,15 +410,15 @@
     font-size: 12px;
   }
 
-  .hamburger > img {
-    width: 1.6rem !important;
-  }
-
   .logo img {
     width: 2.6rem !important;
   }
   .left_section {
     gap: 13px;
+  }
+
+  .hamburger-icon {
+    font-size: 1.5rem;
   }
 }
 

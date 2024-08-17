@@ -111,7 +111,8 @@ const CheckoutPage = () => {
   };
   const [couponCode, setCouponCode] = useState("");
   const handleCouponInput = (e) => {
-    setCouponCode(e.target.value);
+    const { value } = e.target;
+    setCouponCode(value?.toUpperCase());
   };
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);

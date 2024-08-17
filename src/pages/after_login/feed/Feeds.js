@@ -35,7 +35,6 @@ const Feeds = () => {
     getAllFeed({ page: page, pageSize: 6 });
   }, [page]);
 
-
   useEffect(() => {
     if (allFeed) setLoader(false);
   }, [allFeed]);
@@ -152,6 +151,7 @@ const Feeds = () => {
                                     <Avatar
                                       alt="Remy Sharp"
                                       src={item2?.user?.profileIcon}
+                                      sx={{ width: 35, height: 35 }}
                                     />
                                   </div>
 
@@ -174,7 +174,9 @@ const Feeds = () => {
                             );
                           })
                       ) : (
-                        <div className="feed_post_lower">No Comments...</div>
+                        <div className="feed_post_lower no-cmnts">
+                          No Comments...
+                        </div>
                       )}
                     </div>
                     // </NavLink>

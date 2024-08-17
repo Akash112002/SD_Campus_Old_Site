@@ -38,8 +38,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
 
   const handleClick = (e, item) => {
 
-    console.log('item', item)
-
     e.preventDefault();
     const d = new Date();
     const curr_date = new Date();
@@ -52,6 +50,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     });
     pushToDataLayer({
       event: "view_lecture",
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
       lecture_title: item?.lectureTitle,
       lecture_type: item?.lecture_type

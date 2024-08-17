@@ -34,7 +34,6 @@ const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
               <div className="frame_cont_category_page">
                 {/* <img src='../../assets/YT/poster.png' style={{ width: '100%', height: '200px' }} /> */}
                 <ReactPlayer
-                  // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
                   url={item?.video_url}
                   light={true}
                   playing
@@ -43,11 +42,11 @@ const VideoBox = ({ yt_title, view, setShowDemoVideo, setDemoVideoLink }) => {
                   playIcon={
                     <img src={playbtn} alt="playbtn" className="yt_play_btn" />
                   }
-                  config={{
-                    youtube: {
-                      playerVars: { poster: "../../assets/YT/poster.png" },
-                    },
-                  }}
+                  // config={{
+                  //   youtube: {
+                  //     playerVars: { poster: "../../assets/YT/poster.png" },
+                  //   },
+                  // }}
                 />
 
                 {/* <iframe

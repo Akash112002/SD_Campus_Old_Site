@@ -107,7 +107,8 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
                 pushToDataLayer({
                   event: "view_subject",
                   batchName: data?.batchName,
-                  subjectName: item?.title
+                  subjectName: item?.title,
+                  isLoggedIn: localStorage?.getItem('isLoggedIn'),
                   // current_stream_id: item?.id,
 
 

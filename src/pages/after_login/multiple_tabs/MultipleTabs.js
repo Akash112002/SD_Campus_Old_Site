@@ -61,7 +61,8 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
     });
     pushToDataLayer({
       event: "select_purchased_batch_tab",
-      active_purchased_batch_tab: value == 0 ? 'Info' : value == 1 ? 'Lectures' : value == 2 ? 'Tests' : 'Announcements'
+      active_purchased_batch_tab: value == 0 ? 'Info' : value == 1 ? 'Lectures' : value == 2 ? 'Tests' : 'Announcements',
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
 
 

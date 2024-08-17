@@ -1,9 +1,6 @@
 .mycourses_wrapper {
   background: #f2ecff;
-}
-
-.mycourses {
-  /* margin-top: 1.5rem; */
+  min-height: 90vh;
 }
 
 .mycourses_wrapper > img {

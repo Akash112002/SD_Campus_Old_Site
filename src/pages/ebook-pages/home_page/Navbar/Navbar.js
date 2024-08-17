@@ -292,7 +292,7 @@ const Navbar = () => {
                             color: "var(--primaryColor)",
                           }}
                         >
-                          <NavLink to={`/login?ref=${window.location.href}`}>
+                          <NavLink to={`/login?ref=${window.location.origin}/learning${window?.location?.pathname}`}>
                             <span
                               className=" login"
                               onMouseEnter={handleHover}
@@ -331,7 +331,7 @@ const Navbar = () => {
                               {/* <p>New User?</p> */}
                               <AppRegistrationIcon />
                               <NavLink
-                                to={`/login?ref=${window.location.href}`}
+                                to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}`}
                               >
                                 <p
                                   className="primary_color "

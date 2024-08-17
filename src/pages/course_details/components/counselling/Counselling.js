@@ -97,6 +97,7 @@ const Counselling = ({ course, from, setOpen, title }) => {
       });
       pushToDataLayer({
         event: "book_counselling",
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
         counselling_number: phoneNumber,
         name: fullName,
 

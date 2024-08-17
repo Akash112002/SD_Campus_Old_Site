@@ -1,25 +1,20 @@
-.explore_heading_arrow_box {
-  /* display: flex;
-  justify-content: space-around; */
-}
-
 .explore_left_icon {
   position: absolute;
-  right: 3rem;
-  border: 1px solid var(--dimBlack);
+  right: 1.5rem;
+  border: 1px solid var(--secondaryColor);
   border-radius: 50%;
   cursor: pointer;
   margin-right: 20px;
-  color: var(--textGray) !important;
+  color: var(--secondaryColor) !important;
 }
 
 .explore_right_icon {
   position: absolute;
-  right: 1rem;
-  border: 1px solid var(--dimBlack);
+  right: 0;
+  border: 1px solid var(--secondaryColor);
   border-radius: 50%;
   cursor: pointer;
-  color: var(--textGray) !important;
+  color: var(--secondaryColor) !important;
 }
 
 .___cat__tags {
@@ -135,7 +130,6 @@
   flex-direction: column;
   gap: 0.5rem;
   font-weight: 600;
-  padding: 1rem;
   width: 70%;
 }
 
@@ -311,7 +305,7 @@
   }
 
   .explore_course_right > h2 {
-    font-size: 1.1rem;
+    font-size: 1rem;
   }
 
   .explore_course_right > p {

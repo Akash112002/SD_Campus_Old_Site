@@ -16,10 +16,10 @@ import { CircularProgress } from "@mui/material";
 let dayjs = require("dayjs");
 
 //Socket Connection with mediasoup
-const socket = io.connect("http://localhost:3003/mediasoup", {
-    transports: ["websocket"],
-});
-// const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
+// const socket = io.connect("http://localhost:3003/mediasoup", {
+//     transports: ["websocket"],
+// });
+const socket = io.connect('https://twoway-backend-prod.sdcampus.com/mediasoup', { transports: ['websocket'] });
 // const socket = io.connect("https://two-way.sdcampus.com/mediasoup", {
 //     transports: ["websocket"],
 // });

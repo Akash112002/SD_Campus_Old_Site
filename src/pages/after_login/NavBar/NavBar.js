@@ -165,7 +165,7 @@ const NavBar = ({ from }) => {
         <div className="sidebar-toggle-button" onClick={toggleSidebar}>
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
-        <div className="left_section">
+        <div className="left_section2">
           {from !== "after-login" && (
             <div
               className="hamburger hamnew"
@@ -267,7 +267,7 @@ const NavBar = ({ from }) => {
                             <span
                               style={{
                                 fontWeight: "600",
-                                marginBottom: "10px",
+
                                 display: "block",
                               }}
                               className="noti-ttile"
@@ -288,7 +288,7 @@ const NavBar = ({ from }) => {
                       <span
                         style={{
                           fontWeight: 700,
-                          marginBottom: "10px",
+
                           display: "block",
                         }}
                         className="noti-ttile"
@@ -403,7 +403,7 @@ const NavBar = ({ from }) => {
                       if (from == "after-login") {
                         navigate("/learning/my-courses/1");
                       } else {
-                        navigate("/my-courses");
+                        navigate("/learning/my-courses");
                       }
                     }}
                   >

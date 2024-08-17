@@ -7,7 +7,6 @@ import { MdOutlineReceiptLong } from "react-icons/md";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
 
-
 const FreeLearning = () => {
   const navigate = useNavigate();
   return (
@@ -18,7 +17,8 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
+              if (!localStorage?.getItem('isLoggedIn')) { navigate(`/login?ref=${window.location.href}`); }
+
             }}
           >
             <div className="icon_bg">
@@ -31,7 +31,11 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
+              if (!localStorage?.getItem("isLoggedIn")) {
+                navigate(
+                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}`
+                );
+              }
             }}
           >
             <div className="icon_bg">
@@ -57,7 +61,11 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              navigate(`/login?ref=${window.location.href}`);
+              if (!localStorage?.getItem("isLoggedIn")) {
+                navigate(
+                  `/login?ref=${window.location.host}/learning/${window?.location?.pathname}`
+                );
+              }
             }}
           >
             <div className="icon_bg">

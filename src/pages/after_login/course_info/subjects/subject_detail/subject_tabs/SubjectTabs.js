@@ -60,7 +60,8 @@ export default function SubjectTabs({ subjectData, from }) {
     });
     pushToDataLayer({
       event: "select_lecture_tab",
-      active_lecture_tab: value == 0 ? 'Lecture Videos' : value == 1 ? 'Notes' : 'DPP'
+      active_lecture_tab: value == 0 ? 'Lecture Videos' : value == 1 ? 'Notes' : 'DPP',
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
 
 

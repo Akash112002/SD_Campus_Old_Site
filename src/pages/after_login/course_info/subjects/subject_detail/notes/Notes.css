@@ -1,6 +1,6 @@
 .notes_wrapper {
   padding: 2rem 10px;
-  box-shadow: 1px 3px 10px 3px rgba(0, 0, 0, 0.2);
+  box-shadow: 1px 3px 10px 3px rgba(0, 0, 0, 0.1);
   border-bottom-left-radius: 20px 20px;
   border-bottom-right-radius: 20px 20px;
   background-color: #fff;
@@ -61,6 +61,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  align-items: center;
 }
 
 .pdf_left > img {
