@@ -105,6 +105,7 @@ const CourseDetails = ({ from_after }) => {
   const [open, setOpen] = useState(payModal ? payModal : false);
   const handleClickOpen = (from) => {
     if (localStorage.getItem("isLoggedIn")) {
+
       setOpen(true);
     } else {
       setDrawerOpen(true);
@@ -249,7 +250,7 @@ const CourseDetails = ({ from_after }) => {
                 For {course?.data?.categoryDetails?.title}
               </span>
               {parseInt(course?.data?.discount) > 0 &&
-              parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                 <span className="details_batch_amount">
                   <span
                     style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -306,9 +307,8 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               <Tooltip
@@ -567,8 +567,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                    ? "Hindi"
-                    : "English & Hindi"}
+                      ? "Hindi"
+                      : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -577,7 +577,7 @@ const CourseDetails = ({ from_after }) => {
                 <p>Planner</p>
                 <div className="download_course_btn">
                   {localStorage.getItem("isLoggedIn") &&
-                  course?.data?.planner?.fileLoc != "" ? (
+                    course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -618,7 +618,7 @@ const CourseDetails = ({ from_after }) => {
         </Wrapper>
       </div>
 
-      {/* <div className="discount_banner">
+      <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
             emiInstallment={emiInstallment}
@@ -629,7 +629,7 @@ const CourseDetails = ({ from_after }) => {
             from={from}
           />
         </Wrapper>
-      </div> */}
+      </div>
 
       <div className="course_description" id="course_desc">
         <Wrapper>
