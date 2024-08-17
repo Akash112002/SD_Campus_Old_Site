@@ -1,6 +1,7 @@
 .wallet_wrapper {
   padding: 1.5rem;
   background: #f5e6fe;
+  min-height: 92vh;
 }
 
 .modal-wrapper {

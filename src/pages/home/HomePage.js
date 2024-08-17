@@ -40,6 +40,7 @@ import AddEmailPopup from "../../components/EmailPopup/AddEmailPopup";
 import NamePopup from "../../components/NamePopup/NamePopup";
 import PushNoti from "../../components/NotificationPopup/PushNoti";
 import { pushToDataLayer } from "../../gtm/gtm";
+import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -57,7 +58,8 @@ const HomePage = () => {
     getCTABanners,
     showPopups,
     setShowPopups,
-    setDrawerOpen, selectedCategoryId
+    setDrawerOpen,
+    selectedCategoryId,
   } = useContext(CoursesData);
 
   const details = JSON.parse(localStorage.getItem("details"));
@@ -79,13 +81,13 @@ const HomePage = () => {
     }, 6000);
   }, []);
 
-
-  const [isSmallScreen, setIsSmallScreen] = useState(false)
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
   useEffect(() => {
     const handleResize = () => {
-
-      if (window.innerWidth <= 500) setIsSmallScreen(true)
-      else { setIsSmallScreen(false) }
+      if (window.innerWidth <= 500) setIsSmallScreen(true);
+      else {
+        setIsSmallScreen(false);
+      }
     };
 
     window.addEventListener("resize", handleResize);
@@ -95,17 +97,16 @@ const HomePage = () => {
     };
   }, []);
 
-
   useEffect(() => {
     // setSelectedCategory("All");
     getAllCategory();
-
   }, []);
   useEffect(() => {
-
-
-    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
-    else { getBanner(selectedCategoryId, 'WEB'); }
+    if (window.innerWidth < 450) {
+      getBanner(selectedCategoryId, "APP");
+    } else {
+      getBanner(selectedCategoryId, "WEB");
+    }
     getCTABanners("home", "");
   }, [isSmallScreen]);
 
@@ -116,31 +117,20 @@ const HomePage = () => {
   let first = false;
   useEffect(() => {
     if (!first) {
-      console.log({
-        event: "view_page",
-        page: 'Home Page',
-        // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
-      })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "view_page",
-        page: 'Home Page',
+        page: "Home Page",
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         // current_stream_id: item?.id,
 
-        ecommerce: {
-
-
-        },
+        ecommerce: {},
       });
     }
-  }, [])
+  }, []);
   return (
     <>
       <div className="home-scroll">
@@ -212,9 +202,11 @@ const HomePage = () => {
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
 
+
         {/* Popups */}
 
         <div className="email-notifi-home-page">
+          {showPopups?.category && <CategoryPopup setShowPopups={setShowPopups} />}
           {showPopups?.email && (
             <EmailNotifiPopup setShowPopups={setShowPopups} />
           )}

@@ -47,51 +47,51 @@ const NameUpdate = () => {
   };
   useEffect(() => {
     if (!isLoggedIn) {
-      navigate('/login')
+      navigate("/login");
     }
-  })
+  });
   // console.log(userDetails)
 
   return (
     <div className="name_update_wrapper">
       <div className="name_update_container">
-        <div className="login_left">
+        <div className="nameupdate_left">
           <img src={login_bg} />
         </div>
         <Toaster />
-        <div className="login_right">
-          <div className="login_right_img">
+        <div className="nameupdate_right">
+          <div className="nameupdate_right_img">
             <img src={logo} alt="logo" />
           </div>
-          <Typography className="login_right_title">
+          <Typography className="nameupdate_right_title">
             <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
               Welcome to
             </span>{" "}
             <br />
             <span>SD Campus</span>
           </Typography>
-          <div className="login_right_input_container">
+          <div className="nameupdate_right_input_container">
             <p>Please enter your name </p>
             <FormControl variant="outlined" className="email_input_conatiner">
               <InputLabel style={{ width: "20rem" }}>Name</InputLabel>
               <OutlinedInput
-                className="login_input_email"
+                className="nameupdate_input_email"
                 type="text"
                 name="name"
                 onChange={(e) => handleChange(e)}
-              // label="number"
+                // label="number"
               />
             </FormControl>
           </div>
-          {/* <p className="login_forgetPassword">Forgot Password?</p> */}
-          <div className="login_right_button_cont">
-            <Button className="login_right_btn" onClick={handleSubmit}>
+          {/* <p className="nameupdate_forgetPassword">Forgot Password?</p> */}
+          <div className="nameupdate_right_button_cont">
+            <Button className="nameupdate_right_btn" onClick={handleSubmit}>
               Update
             </Button>
           </div>
           <p
             style={{ paddingTop: "10px", margin: "0px 10px 0px 10px" }}
-            className="login_bottom_text"
+            className="nameupdate_bottom_text"
           >
             By signing up, you agree to our{" "}
             <a

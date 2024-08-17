@@ -28,7 +28,7 @@ const QualityCourse = () => {
             <div className="get_started_btn">
               <button
                 onClick={() => {
-                  navigate(`/login?ref=${window.location.href}`);
+                  if (!localStorage?.getItem('isLoggedIn')) { navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}`); }
                 }}
                 className="btn-three"
               >

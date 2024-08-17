@@ -1,5 +1,5 @@
 .courses_description_wrapper {
-  margin-top: 5rem;
+  margin-top: 2rem;
 }
 .courses_description_container {
   display: flex;
@@ -23,7 +23,7 @@
 .course_description_left > .course_description {
   margin-top: 2rem;
   font-size: 1.1rem;
-  box-shadow: 0px 0px 4px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 0px 0px 8px 1px rgba(113, 112, 112, 0.1);
   border-radius: 5px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;

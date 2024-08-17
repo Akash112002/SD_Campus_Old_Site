@@ -31,6 +31,7 @@ const TodayClasses = ({ todayClasses }) => {
     });
     pushToDataLayer({
       event: "view_today_class",
+      isLoggedIn: localStorage?.getItem('isLoggedIn'),
 
       // current_stream_id: item?.id,
 

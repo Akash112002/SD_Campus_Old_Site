@@ -17,6 +17,7 @@ import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
 import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { RiMenu2Line } from "react-icons/ri";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -169,8 +170,7 @@ const Navbar = ({ from, campaign }) => {
       <nav className="navbar" style={{ position: !isScrolled ? "sticky" : "" }}>
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            {/* <HiMenu style={{ fontSize: "35px" }} /> */}
-            <img src={hamburgerMenu} alt="hamburgermenu" />
+            <RiMenu2Line className="hamburger-icon" />
           </div>
           <div className="logo">
             <NavLink className="title" to="/">
@@ -219,19 +219,19 @@ const Navbar = ({ from, campaign }) => {
                 <React.Fragment key={index}>
                   {item.title === "Store" && "Search" ? (
                     <>
-                      <li className="mobile_li" onClick={() => {
-
-                        pushToDataLayer({
-                          ecommerce: null, // Clear the previous ecommerce object.
-                        });
-                        pushToDataLayer({
-                          event: "view_store",
-                          ecommerce: {
-
-
-                          },
-                        });
-                      }}>
+                      <li
+                        className="mobile_li"
+                        onClick={() => {
+                          pushToDataLayer({
+                            ecommerce: null, // Clear the previous ecommerce object.
+                          });
+                          pushToDataLayer({
+                            event: "view_store",
+                            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                            ecommerce: {},
+                          });
+                        }}
+                      >
                         <div className="store_icon">
                           {item?.icon ? item.icon : null}
                         </div>
@@ -239,27 +239,30 @@ const Navbar = ({ from, campaign }) => {
                           {item.title}
                         </NavLink>
                       </li>
-                      <li>
+                      {/* <li className="mobile_search-container" >
                         <div className="mobile_search">
                           <input type="text" placeholder="Search here..." />
                         </div>
-                      </li>
+                      </li> */}
                     </>
                   ) : (
-                    <li key={index} onClick={() => {
-
-                      pushToDataLayer({
-                        ecommerce: null, // Clear the previous ecommerce object.
-                      });
-                      pushToDataLayer({
-                        event: item?.title == 'Test Series' ? "view_test_series" : 'view_exams',
-                        ecommerce: {
-
-
-                        },
-                      });
-                    }}>
-                      <div >{item?.icon ? item.icon : null}</div>
+                    <li
+                      key={index}
+                      onClick={() => {
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event:
+                            item?.title == "Test Series"
+                              ? "view_test_series"
+                              : "view_exams",
+                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                          ecommerce: {},
+                        });
+                      }}
+                    >
+                      <div>{item?.icon ? item.icon : null}</div>
                       <NavLink className="title" to={item.path} target="_blank">
                         {item.title}
                       </NavLink>
@@ -274,19 +277,21 @@ const Navbar = ({ from, campaign }) => {
               to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
               target="_blank"
             >
-              <img src={giftIcon} alt="gifticon" height="28px" onClick={() => {
-
-                pushToDataLayer({
-                  ecommerce: null, // Clear the previous ecommerce object.
-                });
-                pushToDataLayer({
-                  event: "view_application",
-                  ecommerce: {
-
-
-                  },
-                });
-              }} />
+              <img
+                src={giftIcon}
+                alt="gifticon"
+                height="28px"
+                onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null, // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_application",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                    ecommerce: {},
+                  });
+                }}
+              />
             </NavLink>
           </div>
           <NavLink
@@ -297,19 +302,19 @@ const Navbar = ({ from, campaign }) => {
             }
             target="_blank"
           >
-            <div className="nav_store" onClick={() => {
-
-              pushToDataLayer({
-                ecommerce: null, // Clear the previous ecommerce object.
-              });
-              pushToDataLayer({
-                event: "view_store",
-                ecommerce: {
-
-
-                },
-              });
-            }}>
+            <div
+              className="nav_store"
+              onClick={() => {
+                pushToDataLayer({
+                  ecommerce: null, // Clear the previous ecommerce object.
+                });
+                pushToDataLayer({
+                  event: "view_store",
+                  isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                  ecommerce: {},
+                });
+              }}
+            >
               <MdOutlineShoppingCartCheckout
                 className={campaign ? "camp_store_icon" : "store_icon "}
               />
@@ -331,11 +336,10 @@ const Navbar = ({ from, campaign }) => {
             >
               <NavLink
                 className="login_link"
-                to={`/login?ref=${window.location.href}learning`}
+                // to={`/login?ref=${window.location.href}`}
+                to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}`}
               >
-                <p className="reg_btn " sty>
-                  SignUp
-                </p>
+                <p className="reg_btn ">SignUp</p>
               </NavLink>
             </div>
           )}
@@ -409,18 +413,15 @@ const Navbar = ({ from, campaign }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
                       pushToDataLayer({
                         event: "view_my_profile",
-                        ecommerce: {
-
-
-                        },
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                        ecommerce: {},
                       });
-                      navigate("/learning/my-profile")
+                      navigate("/learning/my-profile");
                     }}
                   >
                     My Profile
@@ -432,18 +433,15 @@ const Navbar = ({ from, campaign }) => {
                       cursor: "pointer",
                     }}
                     onClick={() => {
-
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
                       pushToDataLayer({
                         event: "view_my_courses",
-                        ecommerce: {
-
-
-                        },
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                        ecommerce: {},
                       });
-                      navigate("/learning/my-courses/1")
+                      navigate("/learning/my-courses/1");
                     }}
                   >
                     My Courses
@@ -461,7 +459,7 @@ const Navbar = ({ from, campaign }) => {
             <Search_Popup searchResult={searchResult} />
           </div>
         )}
-      </nav >
+      </nav>
     </>
   );
 };

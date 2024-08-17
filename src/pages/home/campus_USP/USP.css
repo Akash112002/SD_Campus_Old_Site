@@ -167,6 +167,12 @@
   }
 }
 
+@media (max-width: 1100px) {
+  .twoway {
+    right: -35%;
+  }
+}
+
 @media (max-width: 768px) {
   .circle_line {
     position: absolute;

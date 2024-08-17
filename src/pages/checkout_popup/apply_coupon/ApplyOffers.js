@@ -50,7 +50,9 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
   };
   const [couponCode, setCouponCode] = useState("");
   const handleCouponInput = (e) => {
-    setCouponCode(e.target.value);
+    const value = e.target.value;
+
+    setCouponCode(value.toUpperCase());
   };
   // console.log('emiInstall', emiInstallment)
   return (
@@ -169,6 +171,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                     type="text"
                     className="coupon_input"
                     placeholder="Have Coupon Code?"
+                    value={couponCode}
                     onChange={handleCouponInput}
                   />
                   <span

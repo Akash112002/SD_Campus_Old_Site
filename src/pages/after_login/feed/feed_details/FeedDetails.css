@@ -23,6 +23,7 @@
 
 .feed_details_upper_post > img {
   width: 100%;
+  border-radius: 5px;
 }
 
 .feed_details_upper_post > h1 {
@@ -30,7 +31,7 @@
 }
 
 .feed_details_upper_post {
-  padding: 2rem;
+  padding: 1.5rem;
 }
 
 .user_detail_container {
@@ -47,8 +48,8 @@
 .feed_post_content {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  padding: 2rem;
+  gap: 1rem;
+  padding: 1.5rem;
 }
 
 .feed_post_content {
@@ -252,5 +253,24 @@
 
   .reply_cmnt {
     margin-left: 2rem;
+  }
+
+  .feed_details_upper_post {
+    padding: 12px;
+  }
+  .feed_details_upper_post > h1 {
+    font-size: 1.3rem;
+  }
+
+  .user_detail_cmnt,
+  .feed_post_content {
+    padding: 12px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 350px) {
+  .feed_details_upper_post > h1 {
+    font-size: 1.1rem;
   }
 }

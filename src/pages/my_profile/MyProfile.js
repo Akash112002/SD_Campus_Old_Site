@@ -140,7 +140,7 @@ const MyProfile = ({ from }) => {
                   <div className="lower_profile_mid">
                     <p>Personal Information</p>
                     <p className="lower_descrip">
-                      Edit Phone, Email, Profile Name,Address
+                      Edit Phone, Email, Profile Name, Address
                     </p>
                   </div>
                 </div>

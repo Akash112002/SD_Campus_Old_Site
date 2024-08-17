@@ -359,6 +359,11 @@
     gap: 1rem;
   }
 
+  .enroll_emi_button {
+    padding: 8px;
+    font-size: 0.8rem;
+  }
+
   .emi_left_slider > img {
     width: 100%;
   }

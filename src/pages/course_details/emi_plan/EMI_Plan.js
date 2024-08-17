@@ -254,7 +254,7 @@ const EMI_Plan = ({
                       onClick={() => {
                         if (course?.data?.amount == 0) {
                           setTimeout(() => {
-                            navigate("/my-courses");
+                            navigate("/learning/my-courses/1");
                           }, 1500);
                         } else {
                           if (selectedPlan == "") {

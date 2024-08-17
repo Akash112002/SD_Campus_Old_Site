@@ -53,6 +53,12 @@ const AddEmailPopup = ({ setShowPopups }) => {
     if (email?.email !== "") {
       if (checkEmail(email.email)) {
         updateUserProfile(email);
+        setShowPopups({
+          email: false,
+          addEmail: false,
+          name: false,
+          pushNotification: false,
+        })
       } else {
         toast.error("Enter a valid Mail");
       }
