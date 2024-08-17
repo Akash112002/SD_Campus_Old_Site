@@ -1,6 +1,6 @@
 {
   "name": "sdcampus-website",
-  "version": "1.8.9",
+  "version": "1.9.0",
   "private": true,
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.4",
