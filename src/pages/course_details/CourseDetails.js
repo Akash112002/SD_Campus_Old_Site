@@ -105,7 +105,7 @@ const CourseDetails = ({ from_after }) => {
   const [open, setOpen] = useState(payModal ? payModal : false);
   const handleClickOpen = (from) => {
     if (localStorage.getItem("isLoggedIn")) {
-      console.log('hello')
+
       setOpen(true);
     } else {
       setDrawerOpen(true);
