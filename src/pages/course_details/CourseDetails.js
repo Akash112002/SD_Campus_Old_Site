@@ -105,7 +105,6 @@ const CourseDetails = ({ from_after }) => {
   const [open, setOpen] = useState(payModal ? payModal : false);
   const handleClickOpen = (from) => {
     if (localStorage.getItem("isLoggedIn")) {
-
       setOpen(true);
     } else {
       setDrawerOpen(true);
@@ -132,7 +131,7 @@ const CourseDetails = ({ from_after }) => {
   const [emiInstallment, setEmiInstallment] = useState(0);
 
   //validity
-  const [selectedValidity, setSelectedValidity] = useState({})
+  const [selectedValidity, setSelectedValidity] = useState({});
 
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
@@ -183,22 +182,20 @@ const CourseDetails = ({ from_after }) => {
     }
   }, []);
 
-
-
   //validity
   useEffect(() => {
     if (course) {
-      if (course?.data?.validities?.length > 0) { setSelectedValidity(course?.data?.validities[0]) }
-      else {
+      if (course?.data?.validities?.length > 0) {
+        setSelectedValidity(course?.data?.validities[0]);
+      } else {
         setSelectedValidity({
-          id: course?.data?.id
-          ,
+          id: course?.data?.id,
           salePrice: course?.data?.discount,
           regularPrice: course?.data?.amount,
-        })
+        });
       }
     }
-  }, [course])
+  }, [course]);
 
   return (
     <>
@@ -265,39 +262,172 @@ const CourseDetails = ({ from_after }) => {
             </div>
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
-
               <span className="details_batch">
                 For {course?.data?.categoryDetails?.title}
               </span>
-              {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
-                <span className="details_batch_amount">
-                  <span
-                    style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
+              <div className="course-detail-facility">
+                {" "}
+                <Tooltip
+                  // title="Batch Timing"
+                  title={
+                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                      Batch Starts
+                    </span>
+                  }
+                  placement="top"
+                  arrow
+                >
+                  <div className="batch_educator">
+                    <div className="batch_educator_container">
+                      <FaRegCalendarAlt className="course_detail_icon" />
+                    </div>
+                    <div className="batch-edu-details">
+                      <p>Batch Starts On</p>
+                      <p className="batch-edu-lower">
+                        {course?.data?.startingDate}
+                      </p>
+                    </div>
+                  </div>
+                </Tooltip>
+                <Tooltip
+                  title={
+                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                      Top Educators
+                    </span>
+                  }
+                  placement="top"
+                  arrow
+                >
+                  {" "}
+                  <div className="batch_educator">
+                    <div className="batch_educator_container">
+                      <MdOutlineAssignmentInd className="course_detail_icon" />
+                    </div>
+                    <div className="batch-edu-details">
+                      <p>Educator</p>
+                      <p className="batch-edu-lower">
+                        {course?.data?.teachers[0]?.name},{" "}
+                        <span
+                          className="more-teachers"
+                          onClick={() => {
+                            const element =
+                              document.getElementById("more-teacher");
+                            if (element) {
+                              element.scrollIntoView({ behavior: "smooth" });
+                            }
+                          }}
+                        >
+                          More...
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                </Tooltip>
+                <Tooltip
+                  title={
+                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                      Class Duration
+                    </span>
+                  }
+                  placement="top"
+                  arrow
+                >
+                  {" "}
+                  <div className="batch_educator">
+                    <div className="batch_educator_container">
+                      <IoMdTime className="course_detail_icon" />
+                    </div>
+                    <div className="batch-edu-details">
+                      <p>Duration</p>
+                      <p className="batch-edu-lower">
+                        {course?.data?.validity} months
+                      </p>
+                    </div>
+                  </div>
+                </Tooltip>{" "}
+                {course?.data?.isLive == "live" ? (
+                  <Tooltip
+                    title={
+                      <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                        Live Classes & Their Recordings
+                      </span>
+                    }
+                    placement="top"
+                    arrow
                   >
                     {" "}
-                    ₹{selectedValidity?.salePrice}{" "}
-                    {/* ₹{course?.data?.discount}{" "} */}
-                  </span>
-                  <del style={{ color: "var(--textGray)", fontSize: "14px" }}>
-                    ₹{selectedValidity?.regularPrice}
-                    {/* ₹{course?.data?.amount} */}
-                  </del>{" "}
-                  <br />
-                  <span>
-                    {" "}
-                    (
-                    {(
-                      ((selectedValidity?.regularPrice - selectedValidity?.salePrice) /
-                        selectedValidity?.regularPrice) *
-                      100
-                    ).toFixed(0)}
-                    % OFF)
-                  </span>
-                </span>
-              ) : (
-                <span className="details_batch_amount">Free</span>
-              )}
+                    <div className="batch_educator">
+                      <div className="batch_educator_container">
+                        <FaChromecast className="course_detail_icon" />
+                      </div>
+                      <div className="batch-edu-details">
+                        <p>Live Lectures</p>
+                      </div>
+                    </div>
+                  </Tooltip>
+                ) : course?.data?.isLive == "recorded" ? (
+                  <Tooltip
+                    title={
+                      <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                        Recorderd Leatures
+                      </span>
+                    }
+                    placement="top"
+                    arrow
+                  >
+                    <div className="batch_educator">
+                      <div className="batch_educator_container">
+                        <MdOutlineLiveTv className="course_detail_icon" />
+                      </div>
+                      <div className="batch-edu-details">
+                        <p>Recorded Lectures</p>
+                      </div>
+                    </div>
+                  </Tooltip>
+                ) : (
+                  course?.data?.isLive == "both" && (
+                    <>
+                      <Tooltip
+                        title={
+                          <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                            Live Classes & Their Recordings
+                          </span>
+                        }
+                        placement="top"
+                        arrow
+                      >
+                        {" "}
+                        <div className="batch_educator">
+                          <div className="batch_educator_container">
+                            <FaChromecast className="course_detail_icon" />
+                          </div>
+                          <div className="batch-edu-details">
+                            <p>Live Lectures</p>
+                          </div>
+                        </div>
+                      </Tooltip>
+                      <Tooltip
+                        title={
+                          <span style={{ fontSize: "0.875rem", color: "#fff" }}>
+                            Recorderd Leatures
+                          </span>
+                        }
+                        placement="top"
+                        arrow
+                      >
+                        <div className="batch_educator">
+                          <div className="batch_educator_container">
+                            <MdOutlineLiveTv className="course_detail_icon" />
+                          </div>
+                          <div className="batch-edu-details">
+                            <p>Recorded Lectures</p>
+                          </div>
+                        </div>
+                      </Tooltip>
+                    </>
+                  )
+                )}
+              </div>
 
               <p className="course_details_header_para">
                 {/* <span>
@@ -333,178 +463,23 @@ const CourseDetails = ({ from_after }) => {
               }`}
           >
             <div className="course_details_lower_left">
-              {
-                course?.data?.validities?.map((item, index) => {
-                  return <p className="validity" key={index} onClick={() => { setSelectedValidity(item) }}>{item?.month}Months</p>
-                })
-              }
-              {/* <Tooltip
-                // title="Batch Timing"
-                title={
-                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                    Batch Starts
-                  </span>
-                }
-                placement="top"
-                arrow
-              >
-                <div className="batch_educator">
-                  <div className="batch_educator_container">
-                    <FaRegCalendarAlt className="course_detail_icon" />
-                  </div>
-                  <div className="batch-edu-details">
-                    <p>Batch Starts On</p>
-                    <p className="batch-edu-lower">
-                      {course?.data?.startingDate}
-                    </p>
-                  </div>
-                </div>
-              </Tooltip>
-
-              <Tooltip
-                title={
-                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                    Top Educators
-                  </span>
-                }
-                placement="top"
-                arrow
-              >
+              <h2>Select Your Validity</h2>
+              <div>
                 {" "}
-                <div className="batch_educator">
-                  <div className="batch_educator_container">
-                    <MdOutlineAssignmentInd className="course_detail_icon" />
-                  </div>
-                  <div className="batch-edu-details">
-                    <p>Educator</p>
-                    <p className="batch-edu-lower">
-                      {course?.data?.teachers[0]?.name},{" "}
-                      <span
-                        className="more-teachers"
-                        onClick={() => {
-                          const element =
-                            document.getElementById("more-teacher");
-                          if (element) {
-                            element.scrollIntoView({ behavior: "smooth" });
-                          }
-                        }}
-                      >
-                        More...
-                      </span>
-                    </p>
-                  </div>
-                </div>
-              </Tooltip>
-
-              <Tooltip
-                title={
-                  <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                    Class Duration
-                  </span>
-                }
-                placement="top"
-                arrow
-              >
-                {" "}
-                <div className="batch_educator">
-                  <div className="batch_educator_container">
-                    <IoMdTime className="course_detail_icon" />
-                  </div>
-                  <div className="batch-edu-details">
-                    <p>Duration</p>
-                    <p className="batch-edu-lower">
-                      {course?.data?.validity} months
-                    </p>
-                  </div>
-                </div>
-              </Tooltip> */}
-
-              {/* {course?.data?.isLive == "live" ? (
-                <Tooltip
-                  title={
-                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                      Live Classes & Their Recordings
-                    </span>
-                  }
-                  placement="top"
-                  arrow
-                >
-                  {" "}
-                  <div className="batch_educator">
-                    <div className="batch_educator_container">
-                      <FaChromecast className="course_detail_icon" />
-                    </div>
-                    <div className="batch-edu-details">
-                      <p>Live Lectures</p>
-                      
-                    </div>
-                  </div>
-                </Tooltip>
-              ) : course?.data?.isLive == "recorded" ? (
-                <Tooltip
-                  title={
-                    <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                      Recorderd Leatures
-                    </span>
-                  }
-                  placement="top"
-                  arrow
-                >
-                  <div className="batch_educator">
-                    <div className="batch_educator_container">
-                      <MdOutlineLiveTv className="course_detail_icon" />
-                    </div>
-                    <div className="batch-edu-details">
-                      <p>Recorded Lectures</p>
-
-                    </div>
-                  </div>
-                </Tooltip>
-              ) : (
-                course?.data?.isLive == "both" && (
-                  <>
-                    <Tooltip
-                      title={
-                        <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                          Live Classes & Their Recordings
-                        </span>
-                      }
-                      placement="top"
-                      arrow
+                {course?.data?.validities?.map((item, index) => {
+                  return (
+                    <p
+                      className="validity"
+                      key={index}
+                      onClick={() => {
+                        setSelectedValidity(item);
+                      }}
                     >
-                      {" "}
-                      <div className="batch_educator">
-                        <div className="batch_educator_container">
-                          <FaChromecast className="course_detail_icon" />
-                        </div>
-                        <div className="batch-edu-details">
-                          <p>Live Lectures</p>
-
-                        </div>
-                      </div>
-                    </Tooltip>
-                    <Tooltip
-                      title={
-                        <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                          Recorderd Leatures
-                        </span>
-                      }
-                      placement="top"
-                      arrow
-                    >
-                      <div className="batch_educator">
-                        <div className="batch_educator_container">
-                          <MdOutlineLiveTv className="course_detail_icon" />
-                        </div>
-                        <div className="batch-edu-details">
-                          <p>Recorded Lectures</p>
-
-                        </div>
-                      </div>
-                    </Tooltip>{" "}
-                  </>
-                )
-              )} */}
+                      {item?.month} Months
+                    </p>
+                  );
+                })}
+              </div>
 
               {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                 {" "}
@@ -527,6 +502,41 @@ const CourseDetails = ({ from_after }) => {
               </span>} */}
             </div>
             <div className="course_details_lower_right">
+              <div>
+                {" "}
+                {parseInt(course?.data?.discount) > 0 &&
+                  parseInt(course?.data?.amount) > 0 ? (
+                  <span className="details_batch_amount">
+                    <span
+                      style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
+                    >
+                      {" "}
+                      ₹{selectedValidity?.salePrice}{" "}
+                      {/* ₹{course?.data?.discount}{" "} */}
+                    </span>
+                    &nbsp;
+                    <del style={{ color: "var(--textGray)", fontSize: "1rem" }}>
+                      ₹{selectedValidity?.regularPrice}
+                      {/* ₹{course?.data?.amount} */}
+                    </del>{" "}
+                    <br />
+                    <span>
+                      {" "}
+                      (
+                      {(
+                        ((selectedValidity?.regularPrice -
+                          selectedValidity?.salePrice) /
+                          selectedValidity?.regularPrice) *
+                        100
+                      ).toFixed(0)}
+                      % OFF)
+                    </span>
+                  </span>
+                ) : (
+                  <span className="details_batch_amount">Free</span>
+                )}
+              </div>
+
               <div>
                 {" "}
                 <button
@@ -650,7 +660,6 @@ const CourseDetails = ({ from_after }) => {
           <DiscountBanner
             emiInstallment={emiInstallment}
             course={course?.data}
-
             selectedValidity={selectedValidity}
             payModal={location?.state?.payModal}
             setOpen={setOpen}

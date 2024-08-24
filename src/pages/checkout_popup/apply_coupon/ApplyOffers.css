@@ -149,6 +149,16 @@
 
 .validity {
   color: var(--secondaryColor);
+  padding: 10px 2rem;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 1px solid #eee;
+  transition: 0.3s all ease;
+}
+.validity:hover {
+  background: var(--secondaryColor);
+  color: #fff;
 }
 
 .payable_amount {
