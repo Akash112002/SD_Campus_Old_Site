@@ -188,7 +188,15 @@ const CourseDetails = ({ from_after }) => {
   //validity
   useEffect(() => {
     if (course) {
-      setSelectedValidity(course?.data?.validities[0])
+      if (course?.data?.validities?.length > 0) { setSelectedValidity(course?.data?.validities[0]) }
+      else {
+        setSelectedValidity({
+          id: course?.data?.id
+          ,
+          salePrice: course?.data?.discount,
+          regularPrice: course?.data?.amount,
+        })
+      }
     }
   }, [course])
 

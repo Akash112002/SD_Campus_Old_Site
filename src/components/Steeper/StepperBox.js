@@ -11,6 +11,7 @@ import Payment from "../../pages/checkout_popup/payments/Payment"; import { Cour
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { data } from "autoprefixer";
 
 const steps = ["Apply Offers", "Payments"];
 
@@ -184,7 +185,8 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
           shippingCharges: 0,
         })
       );
-      initiatePayment(dataForGenerate);
+      console.log(dataForGenerate)
+      // initiatePayment(dataForGenerate);
     }
     else {
       freePurchaseCourses(course?.id)
