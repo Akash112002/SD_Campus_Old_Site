@@ -53,7 +53,7 @@ function RedirectHandler() {
     // Check if batchSlug is provided
 
     const location = useLocation()
-    console.log('Location', location)
+  
 
     return (
         <div>

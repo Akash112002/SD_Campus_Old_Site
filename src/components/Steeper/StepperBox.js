@@ -14,7 +14,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 
 const steps = ["Apply Offers", "Payments"];
 
-const StepperBox = ({ coupon, course, from }) => {
+const StepperBox = ({ coupon, course, from, selectedValidity }) => {
 
 
   const [activeStep, setActiveStep] = React.useState(0);
@@ -101,11 +101,11 @@ const StepperBox = ({ coupon, course, from }) => {
 
 
       if (verifyCouponResponse?.status) {
-        amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(course?.discount) - parseFloat(course?.discount * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(course?.discount - verifyCouponResponse?.data?.couponValue)
+        amount = verifyCouponResponse?.data?.couponType == 'percentage' ? parseFloat(selectedValidity?.salePrice) - parseFloat(selectedValidity?.salePrice * (verifyCouponResponse?.data?.couponValue / 100)) : parseFloat(selectedValidity?.salePrice - verifyCouponResponse?.data?.couponValue)
 
       }
       else {
-        amount = parseFloat(course?.discount)
+        amount = parseFloat(selectedValidity?.salePrice)
       }
     }
     else {
@@ -117,7 +117,7 @@ const StepperBox = ({ coupon, course, from }) => {
 
 
     const dataForGenerate = {
-      batchId: course?.id,
+      batchId: selectedValidity?.id,
       totalAmount: amount?.toFixed(2),
       isEmi: from !== 'emi' ? false : true,
       noOfInstallments: from !== 'emi' ? '' : selectedPlan,
@@ -150,11 +150,11 @@ const StepperBox = ({ coupon, course, from }) => {
             item_name: course.title,
             affiliation: course.categoryDetails.title,
 
-            discount: parseInt(course?.amount),
+            discount: parseInt(selectedValidity?.regularPrice - selectedValidity?.salePrice),
             index: 0,
             item_brand: "Book",
             item_category: course.categoryDetails.title,
-            price: parseInt(course.amount),
+            price: parseInt(selectedValidity?.salePrice),
             quantity: 1,
           }
 
@@ -180,7 +180,7 @@ const StepperBox = ({ coupon, course, from }) => {
           coupon: verifyCouponResponse?.status
             ? verifyCouponResponse?.data?.couponCode
             : "",
-          amount: course?.amount,
+          amount: selectedValidity?.salePrice,
           shippingCharges: 0,
         })
       );
@@ -232,7 +232,7 @@ const StepperBox = ({ coupon, course, from }) => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} from={from} emiInstallment={emiInstallment} />}
+              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} selectedValidity={selectedValidity} from={from} emiInstallment={emiInstallment} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>

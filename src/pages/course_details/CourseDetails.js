@@ -131,6 +131,9 @@ const CourseDetails = ({ from_after }) => {
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
 
+  //validity
+  const [selectedValidity, setSelectedValidity] = useState({})
+
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
   const [lectTitle, setlectTitle] = React.useState("");
@@ -179,6 +182,15 @@ const CourseDetails = ({ from_after }) => {
       });
     }
   }, []);
+
+
+
+  //validity
+  useEffect(() => {
+    if (course) {
+      setSelectedValidity(course?.data?.validities[0])
+    }
+  }, [course])
 
   return (
     <>
@@ -256,18 +268,20 @@ const CourseDetails = ({ from_after }) => {
                     style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
                   >
                     {" "}
-                    ₹{course?.data?.discount}{" "}
+                    ₹{selectedValidity?.salePrice}{" "}
+                    {/* ₹{course?.data?.discount}{" "} */}
                   </span>
                   <del style={{ color: "var(--textGray)", fontSize: "14px" }}>
-                    ₹{course?.data?.amount}
+                    ₹{selectedValidity?.regularPrice}
+                    {/* ₹{course?.data?.amount} */}
                   </del>{" "}
                   <br />
                   <span>
                     {" "}
                     (
                     {(
-                      ((course?.data?.amount - course?.data?.discount) /
-                        course?.data?.amount) *
+                      ((selectedValidity?.regularPrice - selectedValidity?.salePrice) /
+                        selectedValidity?.regularPrice) *
                       100
                     ).toFixed(0)}
                     % OFF)
@@ -311,7 +325,12 @@ const CourseDetails = ({ from_after }) => {
               }`}
           >
             <div className="course_details_lower_left">
-              <Tooltip
+              {
+                course?.data?.validities?.map((item, index) => {
+                  return <p className="validity" key={index} onClick={() => { setSelectedValidity(item) }}>{item?.month}Months</p>
+                })
+              }
+              {/* <Tooltip
                 // title="Batch Timing"
                 title={
                   <span style={{ fontSize: "0.875rem", color: "#fff" }}>
@@ -390,9 +409,9 @@ const CourseDetails = ({ from_after }) => {
                     </p>
                   </div>
                 </div>
-              </Tooltip>
+              </Tooltip> */}
 
-              {course?.data?.isLive == "live" ? (
+              {/* {course?.data?.isLive == "live" ? (
                 <Tooltip
                   title={
                     <span style={{ fontSize: "0.875rem", color: "#fff" }}>
@@ -409,7 +428,7 @@ const CourseDetails = ({ from_after }) => {
                     </div>
                     <div className="batch-edu-details">
                       <p>Live Lectures</p>
-                      {/* <p className="batch-edu-lower">20 hr</p> */}
+                      
                     </div>
                   </div>
                 </Tooltip>
@@ -429,7 +448,7 @@ const CourseDetails = ({ from_after }) => {
                     </div>
                     <div className="batch-edu-details">
                       <p>Recorded Lectures</p>
-                      {/* <p className="batch-edu-lower">20 hr</p> */}
+
                     </div>
                   </div>
                 </Tooltip>
@@ -452,7 +471,7 @@ const CourseDetails = ({ from_after }) => {
                         </div>
                         <div className="batch-edu-details">
                           <p>Live Lectures</p>
-                          {/* <p className="batch-edu-lower">20 hr</p> */}
+
                         </div>
                       </div>
                     </Tooltip>
@@ -471,13 +490,13 @@ const CourseDetails = ({ from_after }) => {
                         </div>
                         <div className="batch-edu-details">
                           <p>Recorded Lectures</p>
-                          {/* <p className="batch-edu-lower">20 hr</p> */}
+
                         </div>
                       </div>
                     </Tooltip>{" "}
                   </>
                 )
-              )}
+              )} */}
 
               {/* {course?.data?.isEmi && <span onClick={() => handleClickScroll()}>
                 {" "}
@@ -623,6 +642,8 @@ const CourseDetails = ({ from_after }) => {
           <DiscountBanner
             emiInstallment={emiInstallment}
             course={course?.data}
+
+            selectedValidity={selectedValidity}
             payModal={location?.state?.payModal}
             setOpen={setOpen}
             open={open}
