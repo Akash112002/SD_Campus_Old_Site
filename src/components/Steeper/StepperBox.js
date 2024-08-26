@@ -118,7 +118,8 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
 
 
     const dataForGenerate = {
-      batchId: selectedValidity?.id,
+      batchId: course?.id,
+      validityId: selectedValidity?.id ?? '',
       totalAmount: amount?.toFixed(2),
       isEmi: from !== 'emi' ? false : true,
       noOfInstallments: from !== 'emi' ? '' : selectedPlan,
