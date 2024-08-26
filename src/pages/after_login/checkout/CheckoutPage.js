@@ -42,6 +42,8 @@ const CheckoutPage = () => {
     getBatchDetailsById(batchSlug);
   }, []);
 
+
+  const location = useLocation()
   const makePayment = () => {
     let amount;
     if (from !== "emi") {
@@ -67,7 +69,7 @@ const CheckoutPage = () => {
       ? verifyCouponResponse?.data?.id
       : null;
 
-    const dataForGenerate = {
+    let dataForGenerate = {
       batchId: course?.data?.id,
       totalAmount: amount?.toFixed(2),
       isEmi: from !== "emi" ? false : true,
@@ -80,6 +82,9 @@ const CheckoutPage = () => {
       // totalAmount: 1.1,
       couponId: CouponId,
     };
+    if (location?.state?.selectedValidity) {
+      dataForGenerate.validityId = location?.state?.selectedValidity?.id
+    }
 
     if (amount !== 0) {
       initiatePayment(dataForGenerate);

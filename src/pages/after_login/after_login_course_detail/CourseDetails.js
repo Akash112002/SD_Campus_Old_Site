@@ -599,7 +599,12 @@ const CourseDetails = ({ from, list }) => {
                 className="buy_now"
                 onClick={() => {
                   navigate(
-                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`
+                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`,
+                    {
+                      state: {
+                        selectValidity: course?.data?.validity[course?.data?.validity?.length - 1]
+                      }
+                    }
                   );
                 }}
               >
