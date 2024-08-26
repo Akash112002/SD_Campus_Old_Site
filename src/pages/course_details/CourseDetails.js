@@ -191,9 +191,10 @@ const CourseDetails = ({ from_after }) => {
         if (location?.state?.selectedValidity) {
           setSelectedValidity(location?.state?.selectedValidity)
         }
-      } else {
+      }
+      else {
         setSelectedValidity({
-          id: course?.data?.id,
+          id: '',
           salePrice: course?.data?.discount,
           regularPrice: course?.data?.amount,
         });

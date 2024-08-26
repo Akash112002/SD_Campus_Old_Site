@@ -117,9 +117,9 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
     let CouponId = verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null
 
 
-    const dataForGenerate = {
+    let dataForGenerate = {
       batchId: course?.id,
-      validityId: selectedValidity?.id ?? '',
+      // validityId: selectedValidity?.id ?? '',
       totalAmount: amount?.toFixed(2),
       isEmi: from !== 'emi' ? false : true,
       noOfInstallments: from !== 'emi' ? '' : selectedPlan,
@@ -131,6 +131,9 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
       // totalAmount: 1.1,
       couponId: CouponId,
     };
+    if (selectedValidity?.id !== '') {
+      dataForGenerate.validityId = selectedValidity?.id
+    }
 
 
     if (amount !== 0) {

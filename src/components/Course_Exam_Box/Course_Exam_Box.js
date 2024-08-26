@@ -414,17 +414,17 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 fontSize: "17px",
                               }}
                             >
-                              ₹{item.validity[item?.validity?.length -1]?.salePrice}{" "}
+                              ₹{item.validity[item?.validity?.length - 1]?.salePrice}{" "}
                             </span>
                             <span>
-                              <del> ₹{item.validity[item?.validity?.length -1]?.regularPrice}</del>
+                              <del> ₹{item.validity[item?.validity?.length - 1]?.regularPrice}</del>
                             </span>
                           </p>
                         )}
                         <p className="course_discount">
                           {(
-                            ((item.validity[item?.validity?.length -1]?.regularPrice - item.validity[item?.validity?.length -1]?.salePrice) /
-                            item.validity[item?.validity?.length -1]?.regularPrice) *
+                            ((item.validity[item?.validity?.length - 1]?.regularPrice - item.validity[item?.validity?.length - 1]?.salePrice) /
+                              item.validity[item?.validity?.length - 1]?.regularPrice) *
                             100
                           ).toFixed(0)}
                           % OFF
