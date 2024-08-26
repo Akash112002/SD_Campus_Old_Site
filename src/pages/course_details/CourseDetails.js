@@ -89,7 +89,7 @@ const CourseDetails = ({ from_after }) => {
   // console.log("Course", course);
 
   //slugs from url
-  const { Id, subCategorySlug, slug } = useParams();
+  const { Id, subCategorySlug, slug, } = useParams();
 
   // console.log("Bacth Slug", subCategorySlug);
   const location = useLocation();
@@ -130,8 +130,6 @@ const CourseDetails = ({ from_after }) => {
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
 
-  //validity
-  const [selectedValidity, setSelectedValidity] = useState({});
 
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
@@ -183,10 +181,16 @@ const CourseDetails = ({ from_after }) => {
   }, []);
 
   //validity
+
+  const [selectedValidity, setSelectedValidity] = useState({});
+
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-        setSelectedValidity(course?.data?.validities[0]);
+        setSelectedValidity(course?.data?.validities[course?.data?.validities?.length - 1]);
+        if (location?.state?.selectedValidity) {
+          setSelectedValidity(location?.state?.selectedValidity)
+        }
       } else {
         setSelectedValidity({
           id: course?.data?.id,
@@ -471,6 +475,7 @@ const CourseDetails = ({ from_after }) => {
                     <p
                       className="validity"
                       key={index}
+                      style={{ background: item?.id == selectedValidity?.id && 'var(--primaryColor)', color: item?.id == selectedValidity?.id && 'white' }}
                       onClick={() => {
                         setSelectedValidity(item);
                       }}

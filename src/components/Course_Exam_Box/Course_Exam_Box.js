@@ -31,6 +31,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
   const title = "";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
 
+
+
   return (
     <div style={{ width: "100%" }}>
       {courses?.length > 0 ? (
@@ -269,6 +271,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           onClick={() => {
                             if (from !== "test") {
                               if (localStorage.getItem("isLoggedIn")) {
+                                console.log(item)
+
                                 if (item?.salePrice === "0") {
                                   freePurchaseCourses(item?.id);
                                   // toast.success("Course Purchased Successfully!");
@@ -287,7 +291,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                       }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
                                       }`,
                                       {
-                                        state: { id: item?.id, payModal: true },
+                                        state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] },
                                       }
                                     );
                                   }
@@ -456,10 +460,12 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         onClick={() => {
                           if (from !== "test") {
                             if (localStorage.getItem("isLoggedIn")) {
+
+
                               navigate(
                                 `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                                 }/${item?.batchSlug || "batch-name"}`,
-                                { state: { id: item?.id, payModal: true } }
+                                { state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] } }
                               );
                             } else {
                               navigate(
@@ -705,8 +711,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
         </div>
       ) : (
         <NotFound title="Courses" />
-      )}{" "}
-    </div>
+      )
+      }{" "}
+    </div >
   );
 };
 

@@ -126,7 +126,7 @@ const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoup
               <img src={course?.banner} alt="poster" />
               <span className="order_description">
                 <p>{course?.batchName}</p>
-                <p className="validity">(Validity {course?.validity} Months)</p>
+                <p className="validity">(Validity {selectedValidity?.month} Months)</p>
                 <p className="payable_price">
                   ₹ {selectedValidity?.salePrice} only{" "}
                   <span style={{ color: "#D9D9D9", fontSize: "11px" }}>
