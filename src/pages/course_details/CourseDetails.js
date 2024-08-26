@@ -468,7 +468,7 @@ const CourseDetails = ({ from_after }) => {
               }`}
           >
             <div className="course_details_lower_left">
-              <h2>Select Your Validity</h2>
+              {course?.data?.validities?.length > 0 && <h2>Select Your Validity</h2>}
               <div>
                 {" "}
                 {course?.data?.validities?.map((item, index) => {
