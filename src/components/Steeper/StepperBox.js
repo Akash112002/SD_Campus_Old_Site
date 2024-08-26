@@ -186,8 +186,8 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
           shippingCharges: 0,
         })
       );
-      console.log(dataForGenerate)
-      // initiatePayment(dataForGenerate);
+      // console.log(dataForGenerate)
+      initiatePayment(dataForGenerate);
     }
     else {
       freePurchaseCourses(course?.id)
