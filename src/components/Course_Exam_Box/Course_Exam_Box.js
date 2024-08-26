@@ -212,10 +212,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   fontSize: "17px",
                                 }}
                               >
-                                 { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.salePrice} ` :  `₹${item.discount} ` } 
+                                 { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.salePrice} ` :  `₹${item.salePrice} ` } 
                               </span>
                               <span>
-                                 <del> { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.regularPrice} ` :  `₹${item.charges} ` }  </del>
+                                 <del> { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.regularPrice} ` :  `₹${item.realPrice} ` }  </del>
                               </span>
                             </p>
                           )}
