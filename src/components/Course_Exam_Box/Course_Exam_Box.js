@@ -212,10 +212,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   fontSize: "17px",
                                 }}
                               >
-                                 { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.salePrice} ` :  `₹${item.salePrice} ` } 
+                                {item?.validity?.length > 0 ? `₹${item.validity[item?.validity?.length - 1]?.salePrice} ` : `₹${item.salePrice} `}
                               </span>
                               <span>
-                                 <del> { item?.validity?.length > 0 ?  `₹${item.validity[item?.validity?.length - 1]?.regularPrice} ` :  `₹${item.realPrice} ` }  </del>
+                                <del> {item?.validity?.length > 0 ? `₹${item.validity[item?.validity?.length - 1]?.regularPrice} ` : `₹${item.realPrice} `}  </del>
                               </span>
                             </p>
                           )}
@@ -283,7 +283,10 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   if (from == "after-login") {
                                     navigate(
                                       `/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"
-                                      }/checkout`
+                                      }/checkout`,
+                                      {
+                                        state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] ? item?.validity[item?.validity?.length - 1] : { id: '', salePrice: item?.salePrice, regularPrice: item?.realPrice } },
+                                      }
                                     );
                                   } else {
                                     navigate(
@@ -465,7 +468,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                               navigate(
                                 `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                                 }/${item?.batchSlug || "batch-name"}`,
-                                { state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] } }
+                                { state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] ? item?.validity[item?.validity?.length - 1] : { id: '', salePrice: item?.salePrice, regularPrice: item?.realPrice } } }
                               );
                             } else {
                               navigate(

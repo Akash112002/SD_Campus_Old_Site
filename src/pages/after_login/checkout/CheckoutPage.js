@@ -44,22 +44,23 @@ const CheckoutPage = () => {
 
 
   const location = useLocation()
+
   const makePayment = () => {
     let amount;
     if (from !== "emi") {
       if (verifyCouponResponse?.status) {
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
-            ? parseFloat(course?.data?.discount) -
+            ? parseFloat(location?.state?.selectedValidity?.salePrice) -
             parseFloat(
-              course?.data?.discount *
+              location?.state?.selectedValidity?.salePrice *
               (verifyCouponResponse?.data?.couponValue / 100)
             )
             : parseFloat(
-              course?.data?.discount - verifyCouponResponse?.data?.couponValue
+              location?.state?.selectedValidity?.salePrice - verifyCouponResponse?.data?.couponValue
             );
       } else {
-        amount = parseFloat(course?.data?.discount);
+        amount = parseFloat(location?.state?.selectedValidity?.salePrice);
       }
     } else {
       amount = emiInstallment;
@@ -85,7 +86,7 @@ const CheckoutPage = () => {
     if (location?.state?.selectedValidity) {
       dataForGenerate.validityId = location?.state?.selectedValidity?.id
     }
-
+    // console.log(dataForGenerate)
     if (amount !== 0) {
       initiatePayment(dataForGenerate);
     } else {
@@ -180,7 +181,8 @@ const CheckoutPage = () => {
                 <div className="checkout_left">
                   <div className="checkout_left_upper">
                     <h1>{course?.data?.batchName}</h1>
-                    <p>₹ {course?.data?.discount}</p>
+                    {/* <p>₹ {location?.state?.selectedValidity?.salePrice}</p> */}
+                    <p>₹ {location?.state?.selectedValidity?.salePrice}</p>
                   </div>
 
                   {/* <div className="checkbox_container">
@@ -197,7 +199,7 @@ const CheckoutPage = () => {
                         <div className="checkout_product_amount">
                           <p>Product Amount</p>
                           <p style={{ color: "#000" }}>
-                            ₹ {course?.data?.discount}
+                            ₹ {location?.state?.selectedValidity?.salePrice}
                           </p>
                         </div>
                         {verifyCouponResponse?.status && couponReset && (
@@ -225,7 +227,7 @@ const CheckoutPage = () => {
                               - ₹{" "}
                               {verifyCouponResponse?.data?.couponType ==
                                 "percentage"
-                                ? (course?.data?.discount *
+                                ? (location?.state?.selectedValidity?.salePrice *
                                   verifyCouponResponse?.data?.couponValue) /
                                 100
                                 : verifyCouponResponse?.data?.couponValue}
@@ -272,27 +274,27 @@ const CheckoutPage = () => {
                               ? verifyCouponResponse?.data?.couponType ==
                                 "percentage"
                                 ? (
-                                  course?.data?.discount -
-                                  (course?.data?.discount *
+                                  location?.state?.selectedValidity?.salePrice -
+                                  (location?.state?.selectedValidity?.salePrice *
                                     verifyCouponResponse?.data?.couponValue) /
                                   100
                                 ).toFixed(2)
-                                : course?.data?.discount -
+                                : location?.state?.selectedValidity?.salePrice -
                                 verifyCouponResponse?.data?.couponValue
-                              : course?.data?.discount) < 0
+                              : location?.state?.selectedValidity?.salePrice) < 0
                               ? 0
                               : verifyCouponResponse?.status
                                 ? verifyCouponResponse?.data?.couponType ==
                                   "percentage"
                                   ? (
-                                    course?.data?.discount -
-                                    (course?.data?.discount *
+                                    location?.state?.selectedValidity?.salePrice -
+                                    (location?.state?.selectedValidity?.salePrice *
                                       verifyCouponResponse?.data?.couponValue) /
                                     100
                                   ).toFixed(2)
-                                  : course?.data?.discount -
+                                  : location?.state?.selectedValidity?.salePrice -
                                   verifyCouponResponse?.data?.couponValue
-                                : course?.data?.discount}
+                                : location?.state?.selectedValidity?.salePrice}
                           </p>
                         </div>
                         <button
