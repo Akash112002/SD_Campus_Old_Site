@@ -75,6 +75,8 @@ const CourseDetails = ({ from, list }) => {
     }
   };
 
+  const validity = ["6", "12", "18", "24"];
+
   const navigate = useNavigate();
 
   const [activeSection, setActiveSection] = useState("info");
@@ -186,6 +188,27 @@ const CourseDetails = ({ from, list }) => {
                 }}
               >
                 Info
+              </p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "study" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "50px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById(
+                    "study-course-details"
+                  );
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("study");
+                  }
+                }}
+              >
+                Validity
               </p>
               <p
                 style={{
@@ -324,6 +347,21 @@ const CourseDetails = ({ from, list }) => {
                     <p>Download</p>
                   </p>
                 </div>
+              </div>
+            </div>
+            <div className="course_details_info">
+              {" "}
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                }}
+              >
+                Select Your Validity
+              </h2>
+              <div className="validity-container">
+                {validity.map((item, index) => (
+                  <p key={index}>{item} Months</p>
+                ))}
               </div>
             </div>
 
@@ -524,7 +562,8 @@ const CourseDetails = ({ from, list }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${
+                      subCategorySlug || "batch-name"
                     }`
                   );
                 }}
@@ -602,8 +641,11 @@ const CourseDetails = ({ from, list }) => {
                     `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`,
                     {
                       state: {
-                        selectValidity: course?.data?.validity[course?.data?.validity?.length - 1]
-                      }
+                        selectValidity:
+                          course?.data?.validity[
+                            course?.data?.validity?.length - 1
+                          ],
+                      },
                     }
                   );
                 }}
