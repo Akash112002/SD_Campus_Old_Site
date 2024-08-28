@@ -267,9 +267,27 @@ const CourseDetails = ({ from_after }) => {
             </div>
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
+              <div style={{ display : 'flex' , justifyContent : 'space-around'}}>
+                 
+                <p className="details_batch">
+                   <span>Target For - </span>
+                  
+                  { course?.data?.subCategories?.map((item) => {
+                    return (
+                      <span>
+                        { item?.title} , 
+                      </span>
+                    )
+                  })}
+
+                </p>
+              
               <span className="details_batch">
-                For {course?.data?.categoryDetails?.title}
+                {course?.data?.batchId}
               </span>
+
+              </div>
+             
               <div className="course-detail-facility">
                 {" "}
                 <Tooltip
@@ -619,7 +637,6 @@ const CourseDetails = ({ from_after }) => {
               <div className="option_box_upper">
                 <p>Planner</p>
                 <div className="download_course_btn">
-                  {localStorage.getItem("isLoggedIn") &&
                     course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
@@ -642,7 +659,7 @@ const CourseDetails = ({ from_after }) => {
                       <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
                       Contact to Support
                     </button>
-                  )}
+                  )
                 </div>
                 {/* <div className="download_course_btn">
                   <button>
