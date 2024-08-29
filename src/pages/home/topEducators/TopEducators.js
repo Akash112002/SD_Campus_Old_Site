@@ -34,37 +34,74 @@ const TopEducators = ({ from, list }) => {
   // console.log('stafdf', staff)
   return (
     <>
-      <div className="top_educators_wrapper">
+      <div
+        className="top_educators_wrapper"
+        style={{ background: from === "campaign2" ? "var(--campPrimary)" : "" }}
+      >
         {from == "Course Details" && (
           <>
             {" "}
             <h1 data-aos="fade-up">
               {" "}
-              India's Top <span className="primary_color">Educators</span> To
-              Learn From
+              India's Top{" "}
+              <span
+                style={{
+                  color: from === "campaign2" ? "var(--campSecondary)" : "red",
+                }}
+              >
+                Educators
+              </span>{" "}
+              To Learn From
             </h1>
           </>
         )}
         {from !== "Course Details" && (
           <>
             {" "}
-            <div className="top-educator-icon">
+            <div
+              className="top-educator-icon"
+              style={{
+                color: from === "campaign2" ? "#fff" : "#000",
+              }}
+            >
               <h1 style={{ paddingTop: "1rem", marginTop: "2rem" }}>
                 {" "}
-                India's Top <span className="primary_color">Educators</span> To
-                Learn From{" "}
+                India's Top{" "}
+                <span
+                  style={{
+                    color:
+                      from === "campaign2"
+                        ? "var(--campSecondary)"
+                        : "var(--secondaryColor)",
+                  }}
+                >
+                  Educators
+                </span>{" "}
+                To Learn From{" "}
               </h1>
               <div className="top-educator-icon-btn">
                 <KeyboardArrowLeftIcon
                   fontSize="large"
                   onClick={() => handleClick("backward")}
                   className="explore_left_icon"
+                  style={{
+                    color:
+                      from === "campaign2" ? "var(--campSecondary)" : "#9603f2",
+                    borderColor:
+                      from === "campaign2" ? "var(--campSecondary)" : "#9603f2",
+                  }}
                 />
 
                 <KeyboardArrowRightIcon
                   fontSize="large"
                   className="explore_right_icon"
                   onClick={() => handleClick("forward")}
+                  style={{
+                    color:
+                      from === "campaign2" ? "var(--campSecondary)" : "#9603f2",
+                    borderColor:
+                      from === "campaign2" ? "var(--campSecondary)" : "#9603f2",
+                  }}
                 />
               </div>
             </div>
@@ -76,17 +113,44 @@ const TopEducators = ({ from, list }) => {
               }}
             >
               {" "}
-              <div className="keys" data-aos="fade-up">
+              <div
+                className="keys"
+                data-aos="fade-up"
+                style={{
+                  color: from === "campaign2" ? "#fff" : "#000",
+                }}
+              >
                 <p>
-                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  <TaskAltIcon
+                    style={{
+                      color:
+                        from === "campaign2"
+                          ? "var(--campSecondary)"
+                          : "#9603f2",
+                    }}
+                  />
                   Result Driven Faculties
                 </p>
                 <p>
-                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  <TaskAltIcon
+                    style={{
+                      color:
+                        from === "campaign2"
+                          ? "var(--campSecondary)"
+                          : "#9603f2",
+                    }}
+                  />
                   Vast Experience of Teaching
                 </p>
                 <p>
-                  <TaskAltIcon style={{ color: "  #9603f2" }} />
+                  <TaskAltIcon
+                    style={{
+                      color:
+                        from === "campaign2"
+                          ? "var(--campSecondary)"
+                          : "#9603f2",
+                    }}
+                  />
                   Magical Style of Teaching
                 </p>
               </div>
@@ -107,7 +171,15 @@ const TopEducators = ({ from, list }) => {
                   }}
                 >
                   <img src={item?.profilePhoto} alt="profile" />
-                  <div className="details">
+                  <div
+                    className="details"
+                    style={{
+                      background:
+                        from === "campaign2"
+                          ? "var(--campSecondary)"
+                          : "#9603f2",
+                    }}
+                  >
                     <p className="name">{item?.FullName}</p>
                     {/* <p className="std_count">10 Selections</p> */}
                     <p className="sub">

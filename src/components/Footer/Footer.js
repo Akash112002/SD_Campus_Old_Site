@@ -12,12 +12,22 @@ import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 import { NavLink } from "react-router-dom";
 
-const Footer = () => {
+const Footer = ({ from }) => {
   return (
     <>
-      <footer>
+      <footer
+        style={{
+          background: from === "campaign2" ? "var(--campPrimary)" : "#f4e6fe;",
+          color: from === "campaign2" ? "#ffff" : "#000;",
+        }}
+      >
         <Wrapper>
-          <div className="footer_down">
+          <div
+            className="footer_down"
+            style={{
+              color: from === "campaign2" ? "#ffff" : "#000;",
+            }}
+          >
             <div className="descrip">
               <img src={logo} alt="logo" />
               <p>
@@ -26,21 +36,43 @@ const Footer = () => {
                 Sainik School, JNV School and other competitive examinations.
               </p>
             </div>
-            <div className="call_us">
+            <div
+              className="call_us"
+              style={{
+                color: from === "campaign2" ? "#ffff" : "#000;",
+              }}
+            >
               <h3>Call us for</h3>
               <p> Support & Counseling</p>
               <NavLink to="tel:+917428394524">
-                <p>+91 7428394524</p>
+                <p
+                  style={{
+                    color: from === "campaign2" ? "#ffff" : "#000;",
+                  }}
+                >
+                  +91 7428394524
+                </p>
               </NavLink>
               <NavLink to="mailto:info@sdempire.co.in">
-                <p>info@sdempire.co.in</p>
+                <p
+                  style={{
+                    color: from === "campaign2" ? "#ffff" : "#000;",
+                  }}
+                >
+                  info@sdempire.co.in
+                </p>
               </NavLink>
               {/* <p> <a href="tel:+917428394519">+91 7428394519</a></p> */}
               {/* <p><a href="mailto:info@sdempire.co.in">info@sdempire.co.in</a></p> */}
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
             </div>
 
-            <div className="company">
+            <div
+              className="company"
+              style={{
+                color: from === "campaign2" ? "#ffff" : "#000;",
+              }}
+            >
               <h3>Company</h3>
               <NavLink to="/">
                 <p>Home</p>
@@ -64,7 +96,13 @@ const Footer = () => {
                 <p>Online Support</p>
               </NavLink> */}
             </div>
-            <div className="courses">
+            <div
+              className="courses"
+              style={{
+                background:
+                  from === "campaign2" ? "var(--campPrimary)" : "#f4e6fe;",
+              }}
+            >
               <h3>Products</h3>
               <NavLink to="https://www.sdcampus.com/learning">
                 <p>Live Classes</p>
@@ -80,7 +118,12 @@ const Footer = () => {
               </NavLink>
             </div>
 
-            <div className="other_courses">
+            <div
+              className="other_courses"
+              style={{
+                color: from === "campaign2" ? "#ffff" : "#000;",
+              }}
+            >
               <h3>Latest Online Coaching</h3>
               <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
@@ -95,7 +138,12 @@ const Footer = () => {
                 <p>NVS Online</p>
               </NavLink> */}
             </div>
-            <div className="policies">
+            <div
+              className="policies"
+              style={{
+                color: from === "campaign2" ? "#ffff" : "#000;",
+              }}
+            >
               <h3>Policies</h3>
               <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
@@ -176,11 +224,13 @@ const Footer = () => {
           </div>
           <div className="copyright">
             <p style={{ border: "1px solid var(--secondaryColor)" }}></p>
-            <p style={{ textAlign: "center", paddingTop: "5px" }}>
+            {/* <p style={{ textAlign: "center", paddingTop: "5px" 
+                // color: from === "campaign2" ? "#ffff" : "#000;",
+              }} >
               {" "}
               Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH
               PRIVATE LIMITED All rights reserved.{" "}
-            </p>
+            </p> */}
           </div>
         </Wrapper>
       </footer>

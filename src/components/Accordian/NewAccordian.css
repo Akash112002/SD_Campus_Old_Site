@@ -12,7 +12,7 @@ a:focus {
   font-size: 1.8rem;
   padding: 10px;
   color: #000;
-  font-weight: 500;
+  font-weight: 600;
   margin-bottom: 1rem;
 }
 
@@ -38,7 +38,7 @@ a:focus {
 }
 
 .rc-accordion-toggle.active {
-  background-color: #f2ecff;
+  /* background-color: #f2ecff; */
   color: #000;
 }
 
@@ -60,7 +60,6 @@ a:focus {
   font-size: 18px;
   position: relative;
   margin-bottom: 0;
-  /* color: #475f7b; */
   transition: 0.3s;
 }
 .rc-accordion-toggle.active .rc-accordion-title {

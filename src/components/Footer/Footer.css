@@ -6,7 +6,7 @@ footer {
 
 .descrip > p {
   font-size: 15px;
-  color: var(--primaryColor);
+  /* color: var(--primaryColor); */
   line-height: 20px;
 }
 
@@ -120,7 +120,7 @@ footer {
 .courses > a > p,
 .other_courses > a > p,
 .policies > a > p {
-  color: #000;
+  /* color: #000; */
   font-size: 15px;
   font-weight: 500;
 }
