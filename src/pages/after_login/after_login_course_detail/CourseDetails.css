@@ -329,6 +329,29 @@
   align-items: center;
   gap: 10px;
 }
+.validity-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.validity-container > p {
+  padding: 15px 3rem;
+  border: 1px solid #dfdfdf;
+  color: var(--textGray);
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s all ease;
+}
+
+.validity-container > p:hover {
+  background: var(--secondaryColor);
+  color: #fff;
+}
 
 @media (max-width: 1040px) {
   .course_details_data > div {
@@ -362,6 +385,10 @@
   .afterlogin-educators {
     margin-top: 1rem;
   }
+
+  .validity-container > p {
+    padding: 12px 2rem;
+  }
 }
 
 @media (max-width: 550px) {
@@ -384,6 +411,14 @@
     padding: 15px;
   }
 
+  .validity-container {
+    justify-content: flex-start;
+  }
+
+  .validity-container > p {
+    padding: 10px 1.5rem;
+    font-size: 0.9rem;
+  }
   .study_container {
     flex-wrap: wrap;
 

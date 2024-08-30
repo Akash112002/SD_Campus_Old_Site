@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
 
-const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment }) => {
+const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity }) => {
   const [isFixed, setIsFixed] = useState(false);
 
   // console.log('IN DISCOUNT ', emiInstallment)
@@ -48,7 +48,7 @@ const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment 
 
         </div> */}
         <div className="discount_right">
-          <CheckoutPopup course={course} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />
+          <CheckoutPopup course={course} selectedValidity={selectedValidity} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />
         </div>
       </div>
     </>

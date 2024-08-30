@@ -362,7 +362,7 @@ const App = () => {
           <Route path="/all-reviews" element={<AllReviews />} />
         </Routes>
 
-        {/* <Whatsapp /> */}
+        <Whatsapp />
       </div>
     </>
   );
