@@ -32,7 +32,6 @@ const CampaignPage = () => {
           </Wrapper>
         </div>
         <Batches />
-
         <Testimonials />
         <div>
           <Wrapper>

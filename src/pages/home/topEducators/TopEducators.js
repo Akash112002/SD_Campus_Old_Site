@@ -46,7 +46,10 @@ const TopEducators = ({ from, list }) => {
               India's Top{" "}
               <span
                 style={{
-                  color: from === "campaign2" ? "var(--campSecondary)" : "red",
+                  color:
+                    from === "campaign2"
+                      ? "var(--campSecondary)"
+                      : "var(--secondaryColor)",
                 }}
               >
                 Educators

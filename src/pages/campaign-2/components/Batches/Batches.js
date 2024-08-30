@@ -21,7 +21,7 @@ const Batches = () => {
               </button>
             </div>
             <div className="batches-lower">
-              <CourseExamBox />
+              <CourseExamBox from="campaign2" />
             </div>
             <button className="phone-view-btn ">Explore More</button>
           </div>

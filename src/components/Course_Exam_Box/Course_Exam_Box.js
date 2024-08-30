@@ -785,7 +785,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
             ))}
         </div>
       ) : (
-        <NotFound title="Courses" from="campaign2" />
+        <NotFound title="Courses" from={from} />
       )}{" "}
     </div>
   );
