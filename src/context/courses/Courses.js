@@ -1358,33 +1358,6 @@ export const CoursesDataContext = ({ children }) => {
           } else {
             if (stream !== "") {
               // console.log('res', res?.data?.data?.batches)
-              console.log({
-                event: "view_item_list",
-                isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                ecommerce: {
-                  item_list_id: res?.data?.data?.batches?.category?.id,
-                  item_list_name: res?.data?.data?.batches?.category?.title,
-                  items: res?.data?.data?.batches?.map((item) => {
-                    return {
-                      item_id: item.id,
-                      item_name: item.batchName,
-                      affiliation: item.category.title,
-                      coupon: "",
-                      discount: 0,
-                      index: 0,
-                      item_category: item.category.title,
-
-                      item_list_id: item?.category?.id,
-                      item_list_name: item?.category?.title,
-                      item_brand: "Book",
-
-                      price: parseInt(item.discount),
-                      quantity: 1,
-                    };
-                  }),
-                },
-              });
-
               pushToDataLayer({
                 ecommerce: null, // Clear the previous ecommerce object.
               });

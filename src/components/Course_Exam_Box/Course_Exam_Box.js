@@ -30,7 +30,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
 
   const title = "";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
-
+  // console.log('HHH', courses)
 
 
   return (
@@ -48,7 +48,15 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                     <div
                       className="quality_course_box"
                       key={idx}
-                      style={{ position: "relative" }}
+                      style={{ position: "relative", cursor: 'pointer' }} onClick={() => {
+                        if (from !== "test") {
+                          navigate(
+                            `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
+                            }/${item?.batchSlug || "batch-name"}`,
+                            { state: { id: item?.id } }
+                          );
+                        }
+                      }}
                     >
                       {showShareModal && idx == index && (
                         <div className="share_modal" style={{}}>
@@ -158,7 +166,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         >
                           <MdOutlineTrackChanges /> Targeted Batch for{" "}
                           {/* {item?.category?.title} */}
-                          { (item?.categories?.reduce((acc , curr) => acc + curr.title + ", " , ""))?.substring(0 , 17)+'...'}
+                          {(item?.categories?.reduce((acc, curr) => acc + curr.title + ", ", ""))?.substring(0, 17) + '...'}
                         </p>
                         <p>
                           <span
@@ -273,7 +281,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           onClick={() => {
                             if (from !== "test") {
                               if (localStorage.getItem("isLoggedIn")) {
-                                console.log(item)
+                                // console.log(item)
 
                                 if (item?.salePrice === "0") {
                                   freePurchaseCourses(item?.id);

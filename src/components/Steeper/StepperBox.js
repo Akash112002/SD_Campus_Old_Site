@@ -238,7 +238,9 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
             </React.Fragment>
           ) : (
             <React.Fragment>
-              {activeStep === 0 && <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon} course={course} selectedValidity={selectedValidity} from={from} emiInstallment={emiInstallment} />}
+              {activeStep === 0 &&
+                <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon}
+                  course={course} selectedValidity={selectedValidity} from={from} emiInstallment={emiInstallment} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>

@@ -51,7 +51,7 @@ function RedirectHandlerAfterlogin() {
     // console.log  
 
     // Check if batchSlug is provided
-    console.log('ShowComponent', showComponent)
+    // console.log('ShowComponent', showComponent)
     return (
         <div>
             {showComponent === 'ComponentA' && <CategoryAfterLogin />}

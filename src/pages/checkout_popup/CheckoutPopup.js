@@ -28,7 +28,10 @@ function SimpleDialog(props) {
       </div>
 
       <div className="popup_wrapper">
-        <StepperBox coupon={props?.coupon} selectedValidity={props?.selectedValidity} course={props?.course} makePayment={props?.makePayment} from={props?.from} emiInstallment={props.emiInstallment} />
+        <StepperBox coupon={props?.coupon}
+          selectedValidity={props?.selectedValidity} course={props?.course}
+          makePayment={props?.makePayment} from={props?.from}
+          emiInstallment={props.emiInstallment} />
       </div>
     </Dialog>
   );
