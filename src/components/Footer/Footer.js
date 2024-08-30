@@ -12,23 +12,13 @@ import playstore from "../../assets/playstore.png";
 import appstore from "../../assets/appstore.png";
 import { NavLink } from "react-router-dom";
 
-const Footer = ({ from }) => {
+const Footer = () => {
   return (
     <>
-      <footer
-        style={{
-          background: from === "campaign2" ? "var(--campPrimary)" : "#f4e6fe;",
-          color: from === "campaign2" ? "#ffff" : "#000;",
-        }}
-      >
+      <footer className="main-footer">
         <Wrapper>
-          <div
-            className="footer_down"
-            style={{
-              color: from === "campaign2" ? "#ffff" : "#000;",
-            }}
-          >
-            <div className="descrip">
+          <div className="footer_down1">
+            <div className="descrip1">
               <img src={logo} alt="logo" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
@@ -36,43 +26,21 @@ const Footer = ({ from }) => {
                 Sainik School, JNV School and other competitive examinations.
               </p>
             </div>
-            <div
-              className="call_us"
-              style={{
-                color: from === "campaign2" ? "#ffff" : "#000;",
-              }}
-            >
+            <div className="call_us1">
               <h3>Call us for</h3>
               <p> Support & Counseling</p>
               <NavLink to="tel:+917428394524">
-                <p
-                  style={{
-                    color: from === "campaign2" ? "#ffff" : "#000;",
-                  }}
-                >
-                  +91 7428394524
-                </p>
+                <p>+91 7428394524</p>
               </NavLink>
               <NavLink to="mailto:info@sdempire.co.in">
-                <p
-                  style={{
-                    color: from === "campaign2" ? "#ffff" : "#000;",
-                  }}
-                >
-                  info@sdempire.co.in
-                </p>
+                <p>info@sdempire.co.in</p>
               </NavLink>
               {/* <p> <a href="tel:+917428394519">+91 7428394519</a></p> */}
               {/* <p><a href="mailto:info@sdempire.co.in">info@sdempire.co.in</a></p> */}
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
             </div>
 
-            <div
-              className="company"
-              style={{
-                color: from === "campaign2" ? "#ffff" : "#000;",
-              }}
-            >
+            <div className="company1">
               <h3>Company</h3>
               <NavLink to="/">
                 <p>Home</p>
@@ -96,13 +64,7 @@ const Footer = ({ from }) => {
                 <p>Online Support</p>
               </NavLink> */}
             </div>
-            <div
-              className="courses"
-              style={{
-                background:
-                  from === "campaign2" ? "var(--campPrimary)" : "#f4e6fe;",
-              }}
-            >
+            <div className="courses1">
               <h3>Products</h3>
               <NavLink to="https://www.sdcampus.com/learning">
                 <p>Live Classes</p>
@@ -118,12 +80,7 @@ const Footer = ({ from }) => {
               </NavLink>
             </div>
 
-            <div
-              className="other_courses"
-              style={{
-                color: from === "campaign2" ? "#ffff" : "#000;",
-              }}
-            >
+            <div className="other_courses1">
               <h3>Latest Online Coaching</h3>
               <NavLink to="/tet-online-coaching">
                 <p>Teaching Online</p>
@@ -138,12 +95,7 @@ const Footer = ({ from }) => {
                 <p>NVS Online</p>
               </NavLink> */}
             </div>
-            <div
-              className="policies"
-              style={{
-                color: from === "campaign2" ? "#ffff" : "#000;",
-              }}
-            >
+            <div className="policies1">
               <h3>Policies</h3>
               <NavLink to="/terms-and-conditions">
                 <p>Terms & Conditions</p>
@@ -172,10 +124,10 @@ const Footer = ({ from }) => {
               /> */}
             </div>
           </div>
-          <div className="upper_part">
-            <div className="upper_left">
+          <div className="upper_part1">
+            <div className="upper_left1">
               <p>FOLLOW US</p>
-              <div className="socials">
+              <div className="socials1">
                 <a
                   href="https://www.linkedin.com/company/sd-campus/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                   target="_blank"
@@ -213,7 +165,7 @@ const Footer = ({ from }) => {
                 </a>
               </div>
             </div>
-            <div className="upper_right">
+            <div className="upper_right1">
               <p>INSTANT SUPPORT</p>
 
               <NavLink to="https://api.whatsapp.com/send/?phone=7428394519&text&type=phone_number&app_absent=0">
@@ -222,15 +174,13 @@ const Footer = ({ from }) => {
               </NavLink>
             </div>
           </div>
-          <div className="copyright">
+          <div className="copyright1">
             <p style={{ border: "1px solid var(--secondaryColor)" }}></p>
-            {/* <p style={{ textAlign: "center", paddingTop: "5px" 
-                // color: from === "campaign2" ? "#ffff" : "#000;",
-              }} >
+            <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
               Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH
               PRIVATE LIMITED All rights reserved.{" "}
-            </p> */}
+            </p>
           </div>
         </Wrapper>
       </footer>

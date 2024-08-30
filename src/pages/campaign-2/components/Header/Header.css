@@ -3,7 +3,7 @@
   margin-bottom: 2rem;
 }
 .header-container {
-  padding: 2rem 0rem;
+  /* padding: 2rem 0rem; */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -17,11 +17,18 @@
 .camp-header-left {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 10px;
   width: 55%;
 }
 
-.camp-header-left > h1 {
+.camp-header-left-upper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 2rem 0rem;
+}
+
+.camp-header-left-upper > h1 {
   color: #fff;
   text-transform: uppercase;
 }
@@ -66,8 +73,14 @@
 
 .header-facilities-container > img {
   /* width: 50rem;s */
-  width: 100%;
-  margin-top: -3rem;
+  width: 90%;
+
+  margin: 0 auto;
+  margin-top: 1rem;
+}
+
+.group-phone {
+  display: none;
 }
 
 .camp-header-right {
@@ -123,4 +136,75 @@ select {
   font-size: 0.9rem;
   color: #ff0060;
   font-weight: bold;
+}
+
+@media (max-width: 768px) {
+  .camp-header-right {
+    width: 45%;
+  }
+
+  .group-laptop {
+    display: none;
+  }
+
+  .group-phone {
+    display: flex;
+    width: 90%;
+    margin: 0 auto;
+    margin-top: 2rem;
+  }
+
+  .camp-header-left-upper > h1 {
+    font-size: 1.6rem;
+  }
+  .camp-header-left-upper {
+    padding: 1.2rem 0px;
+  }
+  .header-facilities {
+    gap: 0.8rem;
+  }
+  .header-form-box {
+    margin-top: 1rem;
+  }
+  .camp-header-left {
+    width: 45%;
+  }
+}
+@media (max-width: 550px) {
+  .header-container {
+    flex-direction: column;
+  }
+
+  .camp-header-left {
+    width: 100%;
+  }
+
+  .camp-header-left-upper > h1 {
+    font-size: 1.4rem;
+  }
+  .camp-header-right {
+    width: 90%;
+  }
+
+  .header-facilities div span {
+    height: 40px;
+    width: 40px;
+    padding: 10px;
+  }
+
+  .header-facilities div {
+    gap: 10px;
+    width: 16rem;
+  }
+
+  .header-facilities div span > img {
+    width: 1.1rem;
+  }
+
+  .header-facilities div p {
+    font-size: 0.8rem;
+  }
+  .header-form-box > h1 {
+    font-size: 1.4rem;
+  }
 }

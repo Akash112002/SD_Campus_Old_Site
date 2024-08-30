@@ -5,37 +5,6 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { MdOutlineSupportAgent } from "react-icons/md";
 
 const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [openSearchInput, setOpenSearchInput] = useState(false);
-  const [isClicked, setIsClicked] = useState(false);
-
-  const [showTooltip, setShowTooltip] = useState(false);
-  const [shake, setShake] = useState(false);
-
-  // for tooltip
-  useEffect(() => {
-    const showTimer = setTimeout(() => {
-      setShowTooltip(true);
-      setShake(true);
-    }, 3000);
-
-    const shakeInterval = setInterval(() => {
-      setShake(true);
-      setTimeout(() => setShake(false), 800);
-    }, 5000);
-
-    const hideTimer = setTimeout(() => {
-      setShowTooltip(false);
-      clearInterval(shakeInterval);
-    }, 15000);
-
-    return () => {
-      clearTimeout(showTimer);
-      clearTimeout(hideTimer);
-      clearInterval(shakeInterval);
-    };
-  }, []);
-
   // for sticky navbar ------------ ///
 
   const [isSticky, setIsSticky] = useState(false);
@@ -62,7 +31,7 @@ const Navbar = () => {
     <>
       <div>
         <div
-          className={isSticky ? "sticky" : "nav_wrapper"}
+          className={isSticky ? "sticky" : "nav_wrapper navnew"}
           style={{ background: "#fff" }}
         >
           <Wrapper>

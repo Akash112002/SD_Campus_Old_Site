@@ -50,3 +50,24 @@
   width: 100%;
   border-radius: 8px;
 }
+
+@media (max-width: 768px) {
+  .examprepration-right {
+    display: none;
+  }
+  .examprepration-left {
+    width: 100%;
+  }
+}
+
+@media (max-width: 550px) {
+  .examprepration-left > h1 {
+    font-size: 1.4rem;
+  }
+  .examprepration-left {
+    gap: 1.5rem;
+  }
+  .examprepration-left > button {
+    width: 100%;
+  }
+}

@@ -7,8 +7,7 @@ import TopEducators from "../../pages/home/topEducators/TopEducators";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import ExamPrepration from "./components/ExamPrepration/ExamPrepration";
 import CourseOffering from "./components/CourseOffering/CourseOffering";
-import Footer from "../../components/Footer/Footer";
-import Accordian from "../../components/Accordian/Accordian";
+import Footer from "./components/Footer/Footer";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import Batches from "./components/Batches/Batches";
 import Testimonials from "./components/Testimonials/Testimonials";
@@ -41,7 +40,7 @@ const CampaignPage = () => {
           </Wrapper>{" "}
         </div>
 
-        <Footer from="campaign2" />
+        <Footer />
       </div>
     </>
   );

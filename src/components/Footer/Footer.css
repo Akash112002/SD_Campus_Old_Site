@@ -1,16 +1,16 @@
-footer {
+.main-footer {
   background: #f4e6fe;
   padding: 1rem;
   width: 100%;
 }
 
-.descrip > p {
+.descrip1 > p {
   font-size: 15px;
-  /* color: var(--primaryColor); */
+  color: var(--primaryColor);
   line-height: 20px;
 }
 
-.upper_part {
+.upper_part1 {
   display: flex;
   width: 100%;
   align-items: center;
@@ -18,45 +18,45 @@ footer {
   margin-top: 2rem;
 }
 
-.upper_left,
-.upper_right {
+.upper_left1,
+.upper_right1 {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 2rem;
 }
 
-.upper_left > p {
+.upper_left1 > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
 }
 
-.upper_right > p {
+.upper_right1 > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
 }
 
-.upper_right > a > p {
+.upper_right1 > a > p {
   font-weight: 600;
   color: var(--primaryColor);
   font-size: 15px;
 }
 
-.upper_right .whatsapp {
+.upper_right1 .whatsapp {
   font-size: 25px !important;
   color: #55d66f;
   cursor: pointer;
 }
 
-.socials {
+.socials1 {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
-.socials > a {
+.socials1 > a {
   border: 1px solid var(--primaryColor);
   padding: 7px;
   display: flex;
@@ -71,12 +71,12 @@ footer {
   transition: all 0.3s ease;
 }
 
-.socials > a:hover {
+.socials1 > a:hover {
   background: var(--secondaryColor);
   color: #fff;
 }
 
-.footer_down {
+.footer_down1 {
   width: 100%;
   margin-top: 4rem;
   display: grid;
@@ -84,79 +84,79 @@ footer {
   gap: 2rem;
 }
 
-.footer_down .descrip {
+.footer_down1 .descrip1 {
   display: flex;
   flex-direction: column;
   /* align-items: center; */
   gap: 1rem;
 }
 
-.descrip > img {
+.descrip1 > img {
   width: 4rem;
   border-radius: 8px;
 }
 
-.call_us,
-.company,
-.courses,
-.other_courses,
-.policies {
+.call_us1,
+.company1,
+.courses1,
+.other_courses1,
+.policies1 {
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
 }
 
-.call_us > h3,
-.company > h3,
-.courses > h3,
-.other_courses > h3,
-.policies > h3 {
+.call_us1 > h3,
+.company1 > h3,
+.courses1 > h3,
+.other_courses1 > h3,
+.policies1 > h3 {
   color: var(--primaryColor);
   font-size: 17px;
 }
 
-.call_us > p,
-.company > a > p,
-.courses > a > p,
-.other_courses > a > p,
-.policies > a > p {
-  /* color: #000; */
+.call_us1 > p,
+.company1 > a > p,
+.courses1 > a > p,
+.other_courses1 > a > p,
+.policies1 > a > p {
+  color: #000;
   font-size: 15px;
   font-weight: 500;
 }
 
 @media (max-width: 940px) {
-  .upper_left > p {
+  .upper_left1 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right > p {
+  .upper_right1 > p {
     font-weight: 600;
     color: var(--primaryColor);
     font-size: 14px;
   }
 
-  .upper_right .whatsapp {
+  .upper_right1 .whatsapp {
     font-size: 22px !important;
     color: #55d66f;
   }
 
-  .socials {
+  .socials1 {
     gap: 0.8rem;
   }
 
-  .footer_down {
+  .footer_down1 {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .upper_left,
-  .upper_right {
+  .upper_left1,
+  .upper_right1 {
     gap: 1rem;
   }
 
-  .upper_part {
+  .upper_part1 {
     display: flex;
     align-items: center;
     flex-direction: column;
@@ -167,52 +167,52 @@ footer {
 }
 
 @media (max-width: 480px) {
-  .upper_left {
+  .upper_left1 {
     display: flex;
     flex-direction: column;
   }
 
-  .footer_down {
+  .footer_down1 {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .descrip > img {
+  .descrip1 > img {
     width: 4rem;
   }
 
-  .call_us > h3,
-  .company > h3,
-  .courses > h3,
-  .other_courses > h3,
-  .policies > h3 {
+  .call_us1 > h3,
+  .company1 > h3,
+  .courses1 > h3,
+  .other_courses1 > h3,
+  .policies1 > h3 {
     font-size: 16px;
   }
 
-  .call_us > p,
-  .company > a > p,
-  .courses > a > p,
-  .other_courses > a > p,
-  .policies > a > p {
+  .call_us1 > p,
+  .company1 > a > p,
+  .courses1 > a > p,
+  .other_courses1 > a > p,
+  .policies1 > a > p {
     font-size: 14px;
   }
 
-  .descrip > p {
+  .descrip1 > p {
     font-size: 15px;
   }
 }
 
-.copyright {
+.copyright1 {
   padding: 10px 0px 5px 0px;
   color: var(--secondaryColor);
 }
 
-.copyright > p {
+.copyright1 > p {
   font-weight: 200;
   font-size: 0.9rem;
 }
 
 @media (max-width: 320px) {
-  .footer_down {
+  .footer_down1 {
     display: flex;
     flex-direction: column;
   }

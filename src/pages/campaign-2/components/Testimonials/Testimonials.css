@@ -1,0 +1,194 @@
+.camp-testi-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 2rem 0rem;
+}
+
+.camp-testi-container::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.camp-testi-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.camp-testi-container::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+.camp-testi-box {
+  background: #ebffcf;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: relative;
+}
+
+.camp-testi-left-upper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.camp-testi-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 60%;
+  border-radius: 10px 10px 0px 0px;
+}
+
+.camp-testi-left-lower {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.camp-testi-left-lower > div > h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.camp-testi-left-lower > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.camp-testi-left-lower > img {
+  width: 5rem;
+}
+
+.camp-testi-right {
+  width: 25%;
+}
+
+.camp-testi-right > img {
+  width: 100%;
+}
+
+.testi-descrip {
+  margin-top: 10px;
+  line-height: 2rem;
+  font-size: 1.2rem;
+  color: var(--textPrimary);
+  /* white-space: pre-wrap; */
+  overflow: auto;
+}
+
+.testi-text {
+  color: var(--campSecondary);
+  font-size: 0.9rem;
+}
+
+.heart-icon {
+  font-size: 1.4rem;
+  color: var(--campSecondary);
+}
+
+.testi-quote > img {
+  width: 3rem;
+}
+
+.upper-quote {
+  top: -3.5%;
+  position: absolute;
+}
+
+.lower-quote {
+  bottom: -4%;
+  right: 40%;
+  position: absolute;
+}
+
+.testi-star-icon {
+  font-size: 1.7rem;
+  color: #fca120;
+}
+
+@media (max-width: 768px) {
+  .testi-descrip {
+    margin-top: 0px;
+    line-height: 1.6rem;
+    font-size: 1rem;
+  }
+  .camp-testi-right {
+    display: none;
+  }
+  .camp-testi-left-upper > h1 {
+    font-size: 1.6rem;
+  }
+
+  .camp-testi-box {
+    width: 30rem;
+  }
+  .lower-quote {
+    right: 5%;
+  }
+  .camp-testi-left {
+    width: 100%;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .camp-testi-left-lower {
+    gap: 8px;
+  }
+
+  .testi-descrip {
+    white-space: pre-wrap;
+  }
+
+  .camp-testi-left-lower > img {
+    width: 5rem;
+  }
+
+  .testi-text {
+    font-size: 0.7rem;
+  }
+
+  .camp-testi-left-upper > h1 {
+    font-size: 1.5rem;
+  }
+
+  .heart-icon {
+    font-size: 1.2rem;
+  }
+
+  .testi-quote > img {
+    width: 2rem;
+  }
+
+  .upper-quote {
+    top: -2.5%;
+    position: absolute;
+  }
+
+  .lower-quote {
+    bottom: -2%;
+  }
+
+  .testi-star-icon {
+    font-size: 1.2rem;
+  }
+
+  .camp-testi-left-lower > div > h2 {
+    gap: 8px;
+    font-size: 1.1rem;
+  }
+
+  .camp-testi-left-lower > img {
+    width: 3rem;
+  }
+}
+
+@media (max-width: 350px) {
+}

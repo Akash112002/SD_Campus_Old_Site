@@ -49,3 +49,26 @@
   width: 1.2rem;
   width: 1rem;
 }
+
+@media (max-width: 768px) {
+  .alert-header {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 550px) {
+  .top-nav-btn-wrapper {
+    font-size: 0.6rem;
+  }
+  .top-nav-btn-wrapper > button {
+    padding: 8px;
+    border-radius: 3px;
+    font-size: 0.6rem;
+  }
+
+  .alert_msg > p {
+    font-size: 0.8rem;
+  }
+}

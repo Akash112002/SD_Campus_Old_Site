@@ -14,17 +14,21 @@ const Header = () => {
         <Wrapper>
           <div className="header-container">
             <div className="camp-header-left">
-              <p className="successs">
-                <span style={{ color: "var(--campSecondary)" }}>───</span>{" "}
-                #SuccesForFuture
-              </p>
-              <h1>
-                Step into{" "}
-                <span style={{ color: "var(--campSecondary)" }}>
-                  Bihar Civil Services
-                </span>{" "}
-                with SD Campus by Your Side!
-              </h1>
+              <div className="camp-header-left-upper">
+                {" "}
+                <p className="successs">
+                  <span style={{ color: "var(--campSecondary)" }}>───</span>{" "}
+                  #SuccesForFuture
+                </p>
+                <h1>
+                  Step into{" "}
+                  <span style={{ color: "var(--campSecondary)" }}>
+                    Bihar Civil Services
+                  </span>{" "}
+                  with SD Campus by Your Side!
+                </h1>
+              </div>
+
               <div className="header-facilities-container">
                 <div className="header-facilities">
                   {" "}
@@ -58,7 +62,7 @@ const Header = () => {
                     <p>Test Performance Analysis</p>
                   </div>
                 </div>{" "}
-                <img src={teachers} alt="teachers" />
+                <img src={teachers} alt="teachers" className="group-laptop " />
               </div>
             </div>
             <div className="camp-header-right">
@@ -91,6 +95,7 @@ const Header = () => {
               </div>
             </div>
           </div>
+          <img src={teachers} alt="teachers" className=" group-phone " />
         </Wrapper>
       </div>
     </>
