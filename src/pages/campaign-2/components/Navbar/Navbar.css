@@ -50,6 +50,7 @@
   border-radius: 5px;
   cursor: pointer;
   font-weight: bold;
+  background: var(--campSecondary);
 }
 
 @media (max-width: 768px) {
