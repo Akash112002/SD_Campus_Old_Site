@@ -44,6 +44,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
               !loading ? (
                 courses?.length > 0 ? (
                   courses?.map((item, idx) => (
+                    // console.log( '47' , item) , 
                     <div
                       className="quality_course_box"
                       key={idx}
@@ -156,7 +157,8 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                           }}
                         >
                           <MdOutlineTrackChanges /> Targeted Batch for{" "}
-                          {item?.category?.title}
+                          {/* {item?.category?.title} */}
+                          { (item?.categories?.reduce((acc , curr) => acc + curr.title + ", " , ""))?.substring(0 , 17)+'...'}
                         </p>
                         <p>
                           <span
