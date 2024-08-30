@@ -137,8 +137,8 @@ const CategoryPage = ({ title, from }) => {
     // setButtonText(isAddToCart?.isAddToCart ? 'Go To Bag' : 'Add To Cart')
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
-      const threshold = 600;
-      const slideDown = 1100;
+      const threshold = 860;
+      const slideDown = 1800;
 
       setIsFixed(scrollPosition > threshold);
 
@@ -243,7 +243,7 @@ const CategoryPage = ({ title, from }) => {
 
   useEffect(() => {
     const element = document.getElementById("sub-cat-cont");
-    console.log('element  ', element)
+   
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }

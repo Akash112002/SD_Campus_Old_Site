@@ -28,6 +28,7 @@
   display: block;
   font-size: 1rem;
   border-radius: 5px;
+  margin-right: 10px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
@@ -45,6 +46,9 @@
   -moz-border-radius: 5px;
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .details_batch_amount > del {
@@ -144,12 +148,31 @@
   flex-wrap: wrap;
 }
 
-.course_details_lower_left,
 .course_details_lower_right {
   display: flex;
   gap: 1rem;
+  flex-direction: column;
   align-items: center;
   flex-wrap: wrap;
+}
+
+.course_details_lower_left {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.course_details_lower_left > h2 {
+  display: flex;
+  align-items: flex-start;
+}
+
+.course_details_lower_left > div {
+  display: flex;
+  align-items: flex-start !important;
+  gap: 10px;
 }
 
 .batch_educator {
@@ -300,6 +323,17 @@
   cursor: pointer;
   font-size: 10px;
   color: gray;
+}
+
+.validity {
+  border: 1px;
+}
+
+.course-detail-facility {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 @media (max-width: 1200px) {

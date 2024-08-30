@@ -6,7 +6,7 @@ import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
 // import { padding } from "@mui/system";
 
-const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }) => {
+const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoupon, course, from }) => {
 
 
   const [couponReset, setCouponReset] = useState(true);
@@ -59,64 +59,6 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
     <>
       <Toaster />
       <div className="applyoffer_wrapper">
-        {/* <div className="applyoffer_left_side"> */}
-        {/* <div className="coupon_code"> */}
-        {/* <input type="text" placeholder="Enter Coupon Code" /> */}
-        {/* <p style={{ cursor: "pointer" }}>APPLY</p> */}
-        {/* </div> */}
-        {/* <p style={{ border: "1px solid #eeee" }}></p> */}
-        {/* <h3>Available Offers</h3> */}
-        {/* <div className="coupons"> */}
-        {/* {coupon?.data?.map((item, index) => {
-
-              let newdate = item?.expirationDate.split('T')[0]
-
-              return < div className="coupon_card" key={index}>
-                <span className="coupon_upper">
-                  <p className="coupon_code">{item.couponCode}</p>
-                  <p className="apply_coupon_btn" onClick={() => setSelectedCoupon({ name: item.couponCode, value: item.couponValue, type: item.couponType })}>Apply</p>
-                </span>
-                <p style={{ border: "1px dashed #999999" }}></p>
-                <span className="coupon_lower">
-                  <p className="coupon_discount">Flat {item?.couponValue} {item?.couponType == 'percentage' ? '%' : 'Rs'} OFF</p>
-                  <p className="coupon_expiry">
-                    <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                    {newdate}
-                  </p>
-                </span>
-              </div>
-            })} */}
-        {/* <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div>
-            <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div> */}
-
-        {/* </div> */}
-        {/* </div> */}
         <div className="applyoffer_right_side">
           <h3>Order Details</h3>
 
@@ -126,17 +68,17 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
               <img src={course?.banner} alt="poster" />
               <span className="order_description">
                 <p>{course?.batchName}</p>
-                <p className="validity">(Validity {course?.validity} Months)</p>
+                <p className="validity">(Validity {selectedValidity?.month} Months)</p>
                 <p className="payable_price">
-                  ₹ {course?.discount} only{" "}
-                  <span style={{ color: "#D9D9D9", fontSize: "11px" }}>
+                  ₹ {selectedValidity?.salePrice}
+                  <span style={{ fontSize: "11px" }}> {""}
                     {/* ₹  {course?.amount * (1 - course?.discount / 100)} */}
-                    <del>₹  {course?.amount}</del>
+                    <del>₹  {selectedValidity?.regularPrice}</del>
                   </span>{" "}
-                  <span style={{ color: "#4CAF50", fontSize: "11px" }}>
+                  <span style={{ color: "#4CAF50", fontSize: "15px" }}>
                     {(
-                      ((course?.amount - course?.discount) /
-                        course?.amount) *
+                      ((selectedValidity?.regularPrice - selectedValidity?.salePrice) /
+                        selectedValidity?.regularPrice) *
                       100
                     ).toFixed(0)}% OFF
                   </span>
@@ -156,7 +98,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                   </div>
 
                   <div className="subtotal_right">
-                    <p> &nbsp;₹  {from !== 'emi' ? course?.discount : emiInstallment?.toFixed(1)} </p>
+                    <p> &nbsp;₹  {from !== 'emi' ? selectedValidity?.salePrice : emiInstallment?.toFixed(1)} </p>
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
@@ -193,7 +135,7 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                     <p style={{ color: "green " }}>
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
-                        ? (course?.discount *
+                        ? (selectedValidity?.salePrice *
                           verifyCouponResponse?.data?.couponValue) /
                         100
                         : verifyCouponResponse?.data?.couponValue}
@@ -208,24 +150,24 @@ const ApplyCoupon = ({ coupon, selectedCoupon, setSelectedCoupon, course, from }
                     {from !== 'emi' ? (verifyCouponResponse?.status
                       ? verifyCouponResponse?.data?.couponType == "percentage"
                         ? (
-                          course?.discount -
-                          (course?.discount *
+                          selectedValidity?.salePrice -
+                          (selectedValidity?.salePrice *
                             verifyCouponResponse?.data?.couponValue) /
                           100
                         ).toFixed(2)
-                        : course?.discount - verifyCouponResponse?.data?.couponValue
-                      : course?.discount) < 0
+                        : selectedValidity?.salePrice - verifyCouponResponse?.data?.couponValue
+                      : selectedValidity?.salePrice) < 0
                       ? 0
                       : verifyCouponResponse?.status
                         ? verifyCouponResponse?.data?.couponType == "percentage"
                           ? (
-                            course?.discount -
-                            (course?.discount *
+                            selectedValidity?.salePrice -
+                            (selectedValidity?.salePrice *
                               verifyCouponResponse?.data?.couponValue) /
                             100
                           ).toFixed(2)
-                          : course?.discount - verifyCouponResponse?.data?.couponValue
-                        : course?.discount : emiInstallment.toFixed(1)}
+                          : selectedValidity?.salePrice - verifyCouponResponse?.data?.couponValue
+                        : selectedValidity?.salePrice : emiInstallment.toFixed(1)}
                   </p>
                 </span>
               </div>

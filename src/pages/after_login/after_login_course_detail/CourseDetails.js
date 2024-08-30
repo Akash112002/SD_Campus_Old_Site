@@ -75,6 +75,8 @@ const CourseDetails = ({ from, list }) => {
     }
   };
 
+  const validity = ["6", "12", "18", "24"];
+
   const navigate = useNavigate();
 
   const [activeSection, setActiveSection] = useState("info");
@@ -92,6 +94,29 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
   let title = "Start preparing today ";
+
+  //validity
+
+  const location = useLocation()
+  const [selectedValidity, setSelectedValidity] = useState({});
+
+  useEffect(() => {
+    if (course) {
+      if (course?.data?.validities?.length > 0) {
+        setSelectedValidity(course?.data?.validities[course?.data?.validities?.length - 1]);
+        if (location?.state?.selectedValidity) {
+          setSelectedValidity(location?.state?.selectedValidity)
+        }
+      }
+      else {
+        setSelectedValidity({
+          id: '',
+          salePrice: course?.data?.discount,
+          regularPrice: course?.data?.amount,
+        });
+      }
+    }
+  }, [course]);
   return (
     <>
       <Toaster />
@@ -186,6 +211,27 @@ const CourseDetails = ({ from, list }) => {
                 }}
               >
                 Info
+              </p>
+              <p
+                style={{
+                  borderBottom:
+                    activeSection == "validity" ? "5px solid #b042f5" : "",
+                  borderRadius: "5px",
+                  width: "50px",
+                  textAlign: "center",
+                  padding: "10px",
+                }}
+                onClick={() => {
+                  const element = document.getElementById(
+                    "validity-course-details"
+                  );
+                  if (element) {
+                    element.scrollIntoView({ behavior: "smooth" });
+                    setActiveSection("validity");
+                  }
+                }}
+              >
+                Validity
               </p>
               <p
                 style={{
@@ -296,12 +342,12 @@ const CourseDetails = ({ from, list }) => {
                   </div>
 
                   <p className="course_para">
-                    <p style={{ color: "var(--textGray)" }}>Lectures</p>
-                    <p>
+                    <p style={{ color: "var(--textGray)" }}>Live Classes</p>
+                    {/* <p>
                       {lectures?.batchLectures?.length
                         ? lectures?.batchLectures?.length
                         : 0}
-                    </p>
+                    </p> */}
                   </p>
                 </div>
                 <div className="course_download">
@@ -326,6 +372,26 @@ const CourseDetails = ({ from, list }) => {
                 </div>
               </div>
             </div>
+            {course?.data?.validities?.length > 0 && <div className="course_details_info" id={"validity-course-details"}>
+              {" "}
+              <h2
+                style={{
+                  borderBottom: "3px solid var(--secondaryColor)",
+                }}
+              >
+                Select Your Validity
+              </h2>
+              <div className="validity-container">
+                {course?.data?.validities?.map((item, index) => (
+                  <p key={index}
+                    style={{ background: item?.id == selectedValidity?.id && 'var(--primaryColor)', color: item?.id == selectedValidity?.id && 'white' }}
+                    onClick={() => {
+                      setSelectedValidity(item);
+                    }}
+                  >{item?.month} Months</p>
+                ))}
+              </div>
+            </div>}
 
             <div className="course_details_demo_videos">
               <h2
@@ -575,9 +641,10 @@ const CourseDetails = ({ from, list }) => {
 
                 {course?.data?.paid && (
                   <p className="course_price">
-                    ₹{course?.data?.discount}
+                    {/* ₹{course?.data?.discount} */}
+                    ₹{selectedValidity?.salePrice}
                     <span>
-                      <del> ₹{course?.data?.amount}</del>
+                      <del> ₹{selectedValidity?.regularPrice}</del>
                     </span>
                   </p>
                 )}
@@ -585,8 +652,8 @@ const CourseDetails = ({ from, list }) => {
                 {course?.data?.paid && (
                   <p className="course_discount">
                     {(
-                      ((course?.data?.amount - course?.data?.discount) /
-                        course?.data?.amount) *
+                      ((selectedValidity?.regularPrice - selectedValidity?.salePrice) /
+                        selectedValidity?.regularPrice) *
                       100
                     ).toFixed(0)}
                     % Off
@@ -599,7 +666,13 @@ const CourseDetails = ({ from, list }) => {
                 className="buy_now"
                 onClick={() => {
                   navigate(
-                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`
+                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`,
+                    {
+                      state: {
+                        selectedValidity:
+                          selectedValidity
+                      },
+                    }
                   );
                 }}
               >
