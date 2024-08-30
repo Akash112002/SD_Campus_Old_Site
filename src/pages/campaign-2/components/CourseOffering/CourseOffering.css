@@ -96,3 +96,24 @@
     width: 100%;
   }
 }
+
+@media (max-width: 350px) {
+  .course-offer-left {
+    width: 100%;
+  }
+  .course-offer-right > h1 {
+    font-size: 1.1rem;
+  }
+
+  .offer-features span > img {
+    width: 2rem;
+  }
+
+  .offer-features {
+    gap: 1.2rem;
+  }
+  .offer-features span p {
+    font-size: 0.8rem;
+    width: 60%;
+  }
+}
