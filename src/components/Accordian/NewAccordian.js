@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import AccordionItem from "./AccordianItem";
 import "./NewAccordian.css";
 
@@ -34,7 +34,30 @@ const faqs = [
   },
 ];
 
-const campaign2_faq = [
+const campaign2_faq1 = [
+  {
+    question:
+      " How many years of study does the BPSC course take at the SD Campus?",
+    answer: `The duration of the course differs due to the available batches of the course selected by the student. We provide offs, and crash courses depending on your preparation needs.`,
+  },
+  {
+    question: "Where can one get the mock tests?",
+    answer: `After the registration, the students will be provided with an online account where they can solve mock tests and quizzes.
+    `,
+  },
+  {
+    question: "If I have any doubts, am I able to get personal support?",
+    answer: ` Absolutely! The faculty members and the mentors are open for doubt clearing sessions and one on one counseling.`,
+  },
+  {
+    question:
+      "Is any preparation material dedicated only for the BPSC examination available in SD Campus?",
+    answer: `Yes, as we mentioned earlier, all the study material that we provide is exam-oriented for the BPSC exam and includes all the subjects and topics that a student is expected to master.
+    `,
+  },
+];
+
+const campaign2_faq2 = [
   {
     question:
       " How many years of study does the BPSC course take at the SD Campus?",
@@ -62,9 +85,32 @@ const campaign2_faq = [
     `,
   },
 ];
+const campaign2_faq3 = [
+  {
+    question:
+      " What is the duration of the Haryana JBT course offered at SD Campus? ",
+    answer: ` Regarding the course duration, it is flexible and different depending on the batch. We provide intensive courses where lessons are delivered compacted into shorter periods, and regular-paced courses that are common.
+    `,
+  },
+  {
+    question:
+      " Are there options that I can watch the recorded lectures in case I missed a live class?",
+    answer: `Yes, all our live classes are recorded and one can always watch the lesson later if they missed it during the live stream.`,
+  },
+  {
+    question: "How can I take mock tests? ",
+    answer: `Our current students can log into the portal for simulated tests and sample quizzes.`,
+  },
+  {
+    question: " Is Haryana JBT study material available at SD Campus?",
+    answer: `Yes, Our study materials are also prepared in a way to cover all the syllabus of Haryana JBT.
+    `,
+  },
+];
 
 const NewAccordian = ({ title }) => {
   const [active, setActive] = useState(null);
+  const [faqContent, setFaqcontent] = useState([]);
 
   const handleToggle = (index) => {
     if (active === index) {
@@ -74,6 +120,16 @@ const NewAccordian = ({ title }) => {
     }
   };
 
+  useEffect(() => {
+    if (title === "BPSC") {
+      setFaqcontent(campaign2_faq1);
+    } else if (title === "UGC") {
+      setFaqcontent(campaign2_faq2);
+    } else if (title === "JBT") {
+      setFaqcontent(campaign2_faq3);
+    }
+  }, [title]);
+
   return (
     <>
       <div className="container-fluid mt-5 mb-5">
@@ -82,31 +138,21 @@ const NewAccordian = ({ title }) => {
             <div className="card">
               <div className="card-body">
                 <h4 className="faq-title">
-                  {title ? title : "Frequesntly Asked Questions"}
+                  {title
+                    ? "Have Any Questions?"
+                    : "Frequesntly Asked Questions"}
                 </h4>
-                {title == "Have Any Questions?"
-                  ? campaign2_faq.map((faq, index) => {
-                      return (
-                        <AccordionItem
-                          key={index}
-                          active={active}
-                          index={index}
-                          handleToggle={handleToggle}
-                          faq={faq}
-                        />
-                      );
-                    })
-                  : faqs.map((faq, index) => {
-                      return (
-                        <AccordionItem
-                          key={index}
-                          active={active}
-                          index={index}
-                          handleToggle={handleToggle}
-                          faq={faq}
-                        />
-                      );
-                    })}
+                {faqContent.map((faq, index) => {
+                  return (
+                    <AccordionItem
+                      key={index}
+                      active={active}
+                      index={index}
+                      handleToggle={handleToggle}
+                      faq={faq}
+                    />
+                  );
+                })}
               </div>
             </div>
           </div>

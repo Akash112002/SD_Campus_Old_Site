@@ -95,7 +95,9 @@ import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/All
 import { CoursesData } from "./context/courses/Courses";
 import RedirectHandler from "./handler/RedirectHandler";
 import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
-import CampaignPage from "./pages/campaign-2/CampaignPage";
+import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
+import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
+import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 
 const App = () => {
   useEffect(() => {
@@ -362,7 +364,9 @@ const App = () => {
             element={<OrderStatus />}
           />
           <Route path="/all-reviews" element={<AllReviews />} />
-          <Route path="/campaign-2" element={<CampaignPage />} />
+          <Route path="/bpsc-exam" element={<CampaignPage />} />
+          <Route path="/ugc-net-exam" element={<UGC_Net />} />
+          <Route path="/jbt-exam" element={<JBT_Exam />} />
         </Routes>
 
         {/* <Whatsapp /> */}
