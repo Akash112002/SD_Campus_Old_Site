@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Navbar.css";
 import logo from "../../../../assets/logo.png";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { MdOutlineSupportAgent } from "react-icons/md";
+import { CoursesData } from "../../../../context/courses/Courses";
+import LoginDrawer from "../../../auth/loginDrawer/LoginDrawer";
 
 const Navbar = () => {
   // for sticky navbar ------------ ///
@@ -27,6 +29,8 @@ const Navbar = () => {
     };
   }, []);
 
+  const { setDrawerOpen, isDrawerOpen } = useContext(CoursesData)
+  console.log(isDrawerOpen)
   return (
     <>
       <div>
@@ -34,6 +38,7 @@ const Navbar = () => {
           className={isSticky ? "sticky" : "nav_wrapper navnew"}
           style={{ background: "#fff" }}
         >
+          <LoginDrawer />
           <Wrapper>
             <nav>
               <div className="nav_left_side">
@@ -42,7 +47,7 @@ const Navbar = () => {
 
               <div className="nav_right_side">
                 <div className="right-container">
-                  <div className="talk-to-expert">
+                  <div className="talk-to-expert" onClick={() => { window.open("tel:+917428394524") }}>
                     <span className="support-icon-wrapper">
                       {" "}
                       <MdOutlineSupportAgent className="support-icon" />
@@ -63,7 +68,9 @@ const Navbar = () => {
                     </p>
                   </div>
 
-                  <button className="login-btn">Login</button>
+                  {!localStorage?.getItem("isLoggedIn") && <button className="login-btn" onClick={() => {
+                    setDrawerOpen(true)
+                  }}>Login</button>}
                 </div>
               </div>
             </nav>

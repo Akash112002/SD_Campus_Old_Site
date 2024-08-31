@@ -36,6 +36,7 @@ const headerCont = {
   text2: "Expert-Led Classes",
   text3: "Latest Exam Pattern Focus",
   text4: "Test Performance Analysis",
+  category: "BPSC"
 };
 
 const CampaignPage = () => {

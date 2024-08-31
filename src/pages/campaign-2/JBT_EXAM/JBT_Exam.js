@@ -32,6 +32,7 @@ const headerCont = {
   text1: "Regular Doubt Solving Sessions",
   text2: "Personalized Attention",
   text3: "Free Study Material",
+  category: "JBT"
 };
 
 const JBT_Exam = () => {

@@ -1,12 +1,95 @@
-import React from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./Header.css";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import teachers from "../../../../assets/campaign-2/group.png";
+import { CoursesData } from "../../../../context/courses/Courses";
+import toast from "react-hot-toast";
+import { useSearchParams } from "react-router-dom";
+import { pushToDataLayer } from "../../../../gtm/gtm";
+import Cookies from "js-cookie";
 
 const Header = ({ data }) => {
+  //details object/state
+  const [details, setDetails] = useState({
+    fullName: '', msg: '', phoneNumber: ''
+  });
+
+  //context data
+  const { postCTA } = useContext(CoursesData);
+
+
+  //utm
+  const [searchParams, setSearchParams] = useSearchParams();
+  let utm_campaign = searchParams.get("utm_campaign");
+  let utm_source = searchParams.get("utm_source");
+  let utm_medium = searchParams.get("utm_medium");
+
+  useEffect(() => {
+    if (utm_campaign) {
+      Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
+    } else {
+      Cookies.set("utm_campaign", "", { expires: 7 });
+    }
+    if (utm_source) {
+      Cookies.set("utm_source", utm_source, { expires: 7 });
+    } else {
+      Cookies.set("utm_source", "", { expires: 7 });
+    }
+    if (utm_medium) {
+      Cookies.set("utm_medium", utm_medium, { expires: 7 });
+    } else {
+      Cookies.set("utm_medium", "", { expires: 7 });
+    }
+
+  }, [utm_campaign, utm_source, utm_medium]);
+
+  const urlSearchString = window.location.search;
+  const params = new URLSearchParams(urlSearchString);
+
+  //handle submit
+  const handleCTA = () => {
+    if (details?.fullName !== '' && details?.phoneNumber !== '') {
+      postCTA({
+        fullName: details?.fullName, msg: '', phoneNumber: details?.phoneNumber,
+        utm_campaign: params.get("utm_source")
+          ? params.get("utm_source")
+          : data?.title,
+        utm_source: params.get("utm_source")
+          ? params.get("utm_source")
+          : "direct_search",
+        utm_medium: params.get("utm_medium")
+          ? params.get("utm_medium")
+          : "sdcampuswebsite",
+        standard: details?.standard ? details?.standard : '',
+        category: data?.category
+      });
+      pushToDataLayer({
+        ecommerce: null, // Clear the previous ecommerce object.
+      });
+      pushToDataLayer({
+        event: "book_counselling",
+        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        counselling_number: details?.phoneNumber,
+
+
+      });
+    }
+    else {
+      toast.error('Pls provide Name and mobile number')
+    }
+  };
+
+  //handling inputs
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    console.log({ name, value })
+    setDetails(prev => ({ ...prev, [name]: value }))
+
+  }
+
   return (
     <>
-      <div className="header-wrapper">
+      <div className="header-wrapper" id='book-demo'>
         <Wrapper>
           <div className="header-container">
             <div className="camp-header-left">
@@ -26,7 +109,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                {}
+                { }
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -69,25 +152,29 @@ const Header = ({ data }) => {
                 <div className="form-inputs">
                   <input
                     type="text"
+                    name="fullName"
                     placeholder="Enter Full Name Here*"
                     required
+                    onChange={handleChange}
                   />
                   <input
                     type="tel"
+                    name="phoneNumber"
                     placeholder="Enter Your Mobile No.*"
                     required
+                    onChange={handleChange}
                   />
-                  <select required>
-                    <option value="" disabled selected>
+                  <select required name='standard' onChange={handleChange}>
+                    <option value="" disabled selected >
                       Select Class*
                     </option>
                     <option value="class1">Class 1</option>
                     <option value="class2">Class 2</option>
                     <option value="class3">Class 3</option>
                   </select>
-                  <input type="text" placeholder="State*" required />
+                  <input type="text" placeholder="State*" required onChange={handleChange} name="state" />
                 </div>
-                <button>Submit</button>
+                <button onClick={handleCTA}>Submit</button>
                 <p>*30 Seat Remaning Only*</p>
               </div>
             </div>

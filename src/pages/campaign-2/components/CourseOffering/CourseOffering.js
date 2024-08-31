@@ -10,6 +10,12 @@ import guidence from "../../../../assets/campaign-2/guidence.png";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 
 const CourseOffering = () => {
+  const handleClickScroll = () => {
+    const element = document.getElementById("book-demo");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
   return (
     <>
       <div className="course-offer-wrapper">
@@ -46,7 +52,7 @@ const CourseOffering = () => {
                   <p>Two way communication</p>
                 </span>
               </div>
-              <button>Book Free Demo!</button>
+              <button onClick={handleClickScroll}>Book Free Demo!</button>
             </div>
           </div>
         </Wrapper>
