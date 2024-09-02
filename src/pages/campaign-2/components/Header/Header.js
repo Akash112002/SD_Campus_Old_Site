@@ -15,7 +15,7 @@ const Header = ({ data }) => {
   });
 
   //context data
-  const { postCTA } = useContext(CoursesData);
+  const { createCampaign } = useContext(CoursesData);
 
 
   //utm
@@ -49,8 +49,8 @@ const Header = ({ data }) => {
   //handle submit
   const handleCTA = () => {
     if (details?.fullName !== '' && details?.phoneNumber !== '') {
-      postCTA({
-        fullName: details?.fullName, msg: '', phoneNumber: details?.phoneNumber,
+      createCampaign({
+        name: details?.fullName, msg: '', phone: details?.phoneNumber,
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
           : data?.category,
@@ -60,7 +60,10 @@ const Header = ({ data }) => {
         utm_medium: params.get("utm_medium")
           ? params.get("utm_medium")
           : "sdcampuswebsite",
-        standard: details?.standard ? details?.standard : '',
+        // standard: details?.standard ? details?.standard : '',
+        stream: '',
+        fcmToken: '',
+
         // category: data?.category
         // category: null
 

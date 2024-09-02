@@ -173,6 +173,37 @@ export const CoursesDataContext = ({ children }) => {
     // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
   };
 
+  //create campaign
+  const createCampaign = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/createCampaign`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Review Posted...");
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
   //getEbooks
   const [ebooks, setEbooks] = useState();
   //getEbooks
@@ -1332,7 +1363,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   const getCourses = async (stream, limit, from, subCategorySlug) => {
-    console.log("1335" , stream);
+    console.log("1335", stream);
     setLoading(true);
     stream = stream === "All" ? "" : stream;
     if (!stream) stream = "";
@@ -3295,6 +3326,7 @@ export const CoursesDataContext = ({ children }) => {
     showPopups,
     setDrawerOpen,
     isDrawerOpen,
+    createCampaign
   };
 
   return (
