@@ -24,9 +24,9 @@ const examPrep = {
 };
 
 const headerCont = {
-  simpleText1: "Step into",
-  simpleText2: "with SD Campus by Your Side!",
-  colorText: "Bihar Civil Services ",
+  simpleText1: "Your Path to a",
+  simpleText2: "starts here",
+  colorText: "teaching carrier",
   img1: img1,
   img2: img3,
   img3: img2,
