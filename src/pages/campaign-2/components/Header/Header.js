@@ -15,7 +15,7 @@ const Header = ({ data }) => {
   });
 
   //context data
-  const { createCampaign } = useContext(CoursesData);
+  const { createCampaign, verifyOtp } = useContext(CoursesData);
 
 
   //utm
