@@ -39,6 +39,7 @@ const headerCont = {
 };
 
 const UGC_Net = () => {
+
   return (
     <>
       <div>
@@ -52,7 +53,7 @@ const UGC_Net = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches />
+        <Batches slug='ugc-net-exam'/>
         <Testimonials />
         <div>
           <Wrapper>

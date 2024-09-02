@@ -53,7 +53,7 @@ const Header = ({ data }) => {
         fullName: details?.fullName, msg: '', phoneNumber: details?.phoneNumber,
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
-          : data?.title,
+          : data?.category,
         utm_source: params.get("utm_source")
           ? params.get("utm_source")
           : "direct_search",
@@ -61,7 +61,9 @@ const Header = ({ data }) => {
           ? params.get("utm_medium")
           : "sdcampuswebsite",
         standard: details?.standard ? details?.standard : '',
-        category: data?.category
+        // category: data?.category
+        // category: null
+
       });
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.

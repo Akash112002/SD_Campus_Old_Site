@@ -1332,6 +1332,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   const getCourses = async (stream, limit, from, subCategorySlug) => {
+    console.log("1335" , stream);
     setLoading(true);
     stream = stream === "All" ? "" : stream;
     if (!stream) stream = "";

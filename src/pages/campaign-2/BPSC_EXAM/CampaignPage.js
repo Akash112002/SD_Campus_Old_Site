@@ -40,6 +40,7 @@ const headerCont = {
 };
 
 const CampaignPage = () => {
+  // console.log()
   return (
     <>
       <div>
@@ -53,7 +54,7 @@ const CampaignPage = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches />
+        <Batches slug='bpsc-exam'/>
         <Testimonials />
         <div>
           <Wrapper>

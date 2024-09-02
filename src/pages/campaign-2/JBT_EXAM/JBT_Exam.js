@@ -14,6 +14,7 @@ import examPrepare from "../../../assets/campaign-2/jbt.png";
 import img1 from "../../../assets/campaign-2/5.png";
 import img2 from "../../../assets/campaign-2/6.png";
 import img3 from "../../../assets/campaign-2/7.png";
+import { useParams } from "react-router-dom";
 
 const examPrep = {
   title: "BPSC Examination Preparation",
@@ -36,6 +37,7 @@ const headerCont = {
 };
 
 const JBT_Exam = () => {
+  const { slug } = useParams();
   return (
     <>
       <div>
@@ -49,7 +51,7 @@ const JBT_Exam = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches />
+        <Batches slug='jbt-exam'/>
         <Testimonials />
         <div>
           <Wrapper>
