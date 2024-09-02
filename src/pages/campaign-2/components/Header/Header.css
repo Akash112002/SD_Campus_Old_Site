@@ -138,6 +138,41 @@ select {
   font-weight: bold;
 }
 
+.input-lower {
+  display: flex;
+  gap: 10px;
+}
+
+.input-lower input {
+  width: 50%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.number-container,
+.opt-container {
+  border: 1px solid #ccc;
+  display: flex;
+  align-items: center;
+  border-radius: 4px;
+}
+
+.number-container > input,
+.opt-container > input {
+  width: 80%;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+}
+
+.sendopt-text,
+.verify-text {
+  font-size: 0.7rem;
+  color: #039447;
+  cursor: pointer;
+}
+
 @media (max-width: 768px) {
   .camp-header-right {
     width: 45%;
