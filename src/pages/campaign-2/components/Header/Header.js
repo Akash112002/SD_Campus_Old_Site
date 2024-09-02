@@ -11,12 +11,13 @@ import Cookies from "js-cookie";
 const Header = ({ data }) => {
   //details object/state
   const [details, setDetails] = useState({
-    fullName: '', msg: '', phoneNumber: ''
+    fullName: "",
+    msg: "",
+    phoneNumber: "",
   });
 
   //context data
   const { createCampaign, verifyOtp } = useContext(CoursesData);
-
 
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
@@ -40,7 +41,6 @@ const Header = ({ data }) => {
     } else {
       Cookies.set("utm_medium", "", { expires: 7 });
     }
-
   }, [utm_campaign, utm_source, utm_medium]);
 
   const urlSearchString = window.location.search;
@@ -48,9 +48,11 @@ const Header = ({ data }) => {
 
   //handle submit
   const handleCTA = () => {
-    if (details?.fullName !== '' && details?.phoneNumber !== '') {
+    if (details?.fullName !== "" && details?.phoneNumber !== "") {
       createCampaign({
-        name: details?.fullName, msg: '', phone: details?.phoneNumber,
+        name: details?.fullName,
+        msg: "",
+        phone: details?.phoneNumber,
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
           : data?.category,
@@ -61,40 +63,35 @@ const Header = ({ data }) => {
           ? params.get("utm_medium")
           : "sdcampuswebsite",
         // standard: details?.standard ? details?.standard : '',
-        stream: '',
-        fcmToken: '',
+        stream: "",
+        fcmToken: "",
 
         // category: data?.category
         // category: null
-
       });
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "book_counselling",
-        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+        isLoggedIn: localStorage?.getItem("isLoggedIn"),
         counselling_number: details?.phoneNumber,
-
-
       });
-    }
-    else {
-      toast.error('Pls provide Name and mobile number')
+    } else {
+      toast.error("Pls provide Name and mobile number");
     }
   };
 
   //handling inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
-    console.log({ name, value })
-    setDetails(prev => ({ ...prev, [name]: value }))
-
-  }
+    console.log({ name, value });
+    setDetails((prev) => ({ ...prev, [name]: value }));
+  };
 
   return (
     <>
-      <div className="header-wrapper" id='book-demo'>
+      <div className="header-wrapper" id="book-demo">
         <Wrapper>
           <div className="header-container">
             <div className="camp-header-left">
@@ -114,7 +111,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                { }
+                {}
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -162,22 +159,53 @@ const Header = ({ data }) => {
                     required
                     onChange={handleChange}
                   />
-                  <input
-                    type="tel"
-                    name="phoneNumber"
-                    placeholder="Enter Your Mobile No.*"
-                    required
-                    onChange={handleChange}
-                  />
-                  <select required name='standard' onChange={handleChange}>
-                    <option value="" disabled selected >
+                  <div className="number-container">
+                    {" "}
+                    <input
+                      type="tel"
+                      name="phoneNumber"
+                      placeholder="Enter Your Mobile No.*"
+                      required
+                      onChange={handleChange}
+                    />
+                    <p className="sendopt-text">SEND OTP</p>
+                  </div>
+
+                  <div className="opt-container">
+                    {" "}
+                    <input
+                      type="number"
+                      name="phoneNumber"
+                      placeholder="Enter OTP"
+                      required
+                    />
+                    <p className="verify-text">VERIFY</p>
+                  </div>
+
+                  <select required name="standard" onChange={handleChange}>
+                    <option value="" disabled selected>
                       Select Class*
                     </option>
                     <option value="class1">Class 1</option>
                     <option value="class2">Class 2</option>
                     <option value="class3">Class 3</option>
                   </select>
-                  <input type="text" placeholder="State*" required onChange={handleChange} name="state" />
+                  <div className="input-lower">
+                    {" "}
+                    <input
+                      type="text"
+                      placeholder="Enter Your City* "
+                      required
+                      name="city"
+                    />
+                    <input
+                      type="text"
+                      placeholder="State*"
+                      required
+                      onChange={handleChange}
+                      name="state"
+                    />
+                  </div>
                 </div>
                 <button onClick={handleCTA}>Submit</button>
                 <p>*30 Seat Remaning Only*</p>
