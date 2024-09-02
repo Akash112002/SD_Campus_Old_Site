@@ -194,9 +194,11 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
+
         }
         if (res?.data?.status) {
-          toast.success("Review Posted...");
+          localStorage.setItem("token", res?.data?.data);
+          toast.success(res?.data?.msg);
         }
         // setBanner(res?.data);
       })

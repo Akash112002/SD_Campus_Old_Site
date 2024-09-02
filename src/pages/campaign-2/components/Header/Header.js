@@ -16,6 +16,9 @@ const Header = ({ data }) => {
     phoneNumber: "",
   });
 
+  //otp
+  const [otp, setOtp] = useState()
+
   //context data
   const { createCampaign, verifyOtp } = useContext(CoursesData);
 
@@ -111,7 +114,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                {}
+                { }
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -159,28 +162,7 @@ const Header = ({ data }) => {
                     required
                     onChange={handleChange}
                   />
-                  <div className="number-container">
-                    {" "}
-                    <input
-                      type="tel"
-                      name="phoneNumber"
-                      placeholder="Enter Your Mobile No.*"
-                      required
-                      onChange={handleChange}
-                    />
-                    <p className="sendopt-text">SEND OTP</p>
-                  </div>
 
-                  <div className="opt-container">
-                    {" "}
-                    <input
-                      type="number"
-                      name="phoneNumber"
-                      placeholder="Enter OTP"
-                      required
-                    />
-                    <p className="verify-text">VERIFY</p>
-                  </div>
 
                   <select required name="standard" onChange={handleChange}>
                     <option value="" disabled selected>
@@ -206,8 +188,31 @@ const Header = ({ data }) => {
                       name="state"
                     />
                   </div>
+                  <div className="number-container">
+                    {" "}
+                    <input
+                      type="tel"
+                      name="phoneNumber"
+                      placeholder="Enter Your Mobile No.*"
+                      required
+                      onChange={handleChange}
+                    />
+                    <p className="sendopt-text" onClick={handleCTA}>SEND OTP</p>
+                  </div>
+
+                  <div className="opt-container">
+                    {" "}
+                    <input
+                      type="number"
+                      name="otp"
+                      placeholder="Enter OTP"
+                      required
+                      onChange={(e) => setOtp(e.target.value)}
+                    />
+                    <p className="verify-text" onClick={() => verifyOtp(otp, '')}>VERIFY</p>
+                  </div>
                 </div>
-                <button onClick={handleCTA}>Submit</button>
+                {/* <button onClick={handleCTA}>Submit</button> */}
                 <p>*30 Seat Remaning Only*</p>
               </div>
             </div>
