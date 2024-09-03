@@ -29,7 +29,8 @@ const Header = ({ data }) => {
     getAllCategory();
   }, []);
 
-  console.log('category', category)
+  const [categorySelected, setCategorySelected] = useState(null)
+
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
   let utm_campaign = searchParams.get("utm_campaign");
@@ -76,6 +77,8 @@ const Header = ({ data }) => {
         // standard: details?.standard ? details?.standard : '',
         stream: "",
         fcmToken: "",
+        category: details?.category,
+        subCategory: details?.subCategory,
 
         // category: data?.category
         // category: null
@@ -94,14 +97,17 @@ const Header = ({ data }) => {
     }
   };
 
+
   //handling inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
-    console.log({ name, value });
+    if (name == 'category') {
+      setCategorySelected(value)
+    }
+
     setDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  console.log("createCampaignData", createCampaignData);
 
   return (
     <>
@@ -125,7 +131,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                {}
+                { }
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -190,22 +196,29 @@ const Header = ({ data }) => {
 
                   <div className="cat-select-container">
                     {" "}
-                    <select required name="standard" onChange={handleChange}>
+                    <select required name="category" onChange={handleChange}>
                       <option value="" disabled selected>
                         Select Category*
                       </option>
-                      <option value="class1">Class 1</option>
-                      <option value="class2">Class 2</option>
-                      <option value="class3">Class 3</option>
+                      {category?.data?.length > 0 && category?.data?.map((item, index) => {
+                        return <option value={item?.id}>{item?.name}</option>
+                      })}
+
+
                     </select>
-                    <select required name="standard" onChange={handleChange}>
+
+                    {categorySelected && category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.length > 0 && <select required name="subCategory" onChange={handleChange}>
                       <option value="" disabled selected>
                         Select Sub Category*
                       </option>
-                      <option value="class1">Class 1</option>
-                      <option value="class2">Class 2</option>
-                      <option value="class3">Class 3</option>
-                    </select>
+                      {category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.length > 0 && category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.map((item, index) => {
+                        return <option onClick={() => {
+
+                        }} value={item?.id}>{item?.title}</option>
+                      })}
+
+
+                    </select>}
                   </div>
 
                   <div className="input-lower">
