@@ -174,6 +174,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   //create campaign
+  const [createCampaignData, setCreateCampaignData] = useState()
   const createCampaign = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -192,6 +193,7 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
+        setCreateCampaignData(res?.data)
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
 
@@ -200,6 +202,7 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.setItem("token", res?.data?.data);
           toast.success(res?.data?.msg);
         }
+
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
@@ -2462,10 +2465,11 @@ export const CoursesDataContext = ({ children }) => {
           ) {
             navigate(`/name?ref=${ref}`);
           } else {
-            if (ref == "null" || !ref) {
+            if (ref == "null" || !ref && ref !== 'campaign') {
               navigate("/learning/my-courses/1");
             } else {
-              if (from !== "sidebar") window.location.replace(ref);
+
+              if (from !== "sidebar" && from !== 'campaign') window.location.replace(ref);
               setDrawerOpen(false);
               // window.location.replace(ref);
             }
@@ -3328,7 +3332,8 @@ export const CoursesDataContext = ({ children }) => {
     showPopups,
     setDrawerOpen,
     isDrawerOpen,
-    createCampaign
+    createCampaign,
+    createCampaignData
   };
 
   return (

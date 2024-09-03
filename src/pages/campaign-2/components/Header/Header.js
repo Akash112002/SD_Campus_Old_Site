@@ -20,7 +20,7 @@ const Header = ({ data }) => {
   const [otp, setOtp] = useState()
 
   //context data
-  const { createCampaign, verifyOtp } = useContext(CoursesData);
+  const { createCampaign, verifyOtp, createCampaignData } = useContext(CoursesData);
 
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
@@ -50,9 +50,9 @@ const Header = ({ data }) => {
   const params = new URLSearchParams(urlSearchString);
 
   //handle submit
-  const handleCTA = () => {
+  const handleCTA = async () => {
     if (details?.fullName !== "" && details?.phoneNumber !== "") {
-      createCampaign({
+      const dataRes = await createCampaign({
         name: details?.fullName,
         msg: "",
         phone: details?.phoneNumber,
@@ -72,6 +72,7 @@ const Header = ({ data }) => {
         // category: data?.category
         // category: null
       });
+
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -91,6 +92,8 @@ const Header = ({ data }) => {
     console.log({ name, value });
     setDetails((prev) => ({ ...prev, [name]: value }));
   };
+
+  console.log('createCampaignData', createCampaignData)
 
   return (
     <>
@@ -200,7 +203,7 @@ const Header = ({ data }) => {
                     <p className="sendopt-text" onClick={handleCTA}>SEND OTP</p>
                   </div>
 
-                  <div className="opt-container">
+                  {createCampaignData?.status && <div className="opt-container">
                     {" "}
                     <input
                       type="number"
@@ -209,8 +212,8 @@ const Header = ({ data }) => {
                       required
                       onChange={(e) => setOtp(e.target.value)}
                     />
-                    <p className="verify-text" onClick={() => verifyOtp(otp, '')}>VERIFY</p>
-                  </div>
+                    <p className="verify-text" onClick={() => verifyOtp(otp, 'campaign', 'campaign')}>VERIFY</p>
+                  </div>}
                 </div>
                 {/* <button onClick={handleCTA}>Submit</button> */}
                 <p>*30 Seat Remaning Only*</p>
