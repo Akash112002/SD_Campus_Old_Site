@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { useSearchParams } from "react-router-dom";
 import { pushToDataLayer } from "../../../../gtm/gtm";
 import Cookies from "js-cookie";
+import { VscVerifiedFilled } from "react-icons/vsc";
 
 const Header = ({ data }) => {
   //details object/state
@@ -20,7 +21,7 @@ const Header = ({ data }) => {
   const [otp, setOtp] = useState();
 
   //context data
-  const { createCampaign, verifyOtp, verifyOtpData, createCampaignData, getAllCategory, category } = useContext(CoursesData);
+  const { createCampaign, verifyOtp, verifyOtpData, sendOtpToPhone, createCampaignData, sendOtpToPhoneData, getAllCategory, category } = useContext(CoursesData);
 
 
   //catgory
@@ -59,11 +60,10 @@ const Header = ({ data }) => {
   const params = new URLSearchParams(urlSearchString);
 
   //handle submit
-  const handleCTA = async () => {
+  const handleOtp = async () => {
     if (details?.fullName !== "" && details?.phoneNumber !== "") {
-      const dataRes = await createCampaign({
-        name: details?.fullName,
-        msg: "",
+      sendOtpToPhone({
+
         phone: details?.phoneNumber,
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
@@ -75,25 +75,56 @@ const Header = ({ data }) => {
           ? params.get("utm_medium")
           : "sdcampuswebsite",
         // standard: details?.standard ? details?.standard : '',
-        stream: "",
-        fcmToken: "",
-        category: details?.category,
-        subCategory: details?.subCategory,
+
 
         // category: data?.category
         // category: null
       });
 
-      pushToDataLayer({
-        ecommerce: null, // Clear the previous ecommerce object.
-      });
-      pushToDataLayer({
-        event: "book_counselling",
-        isLoggedIn: localStorage?.getItem("isLoggedIn"),
-        counselling_number: details?.phoneNumber,
-      });
+
     } else {
       toast.error("Pls provide Name and mobile number");
+    }
+  };
+  const handleCTA = async () => {
+    if (verifyOtpData?.status) {
+      if (details?.fullName !== "" && details?.phoneNumber !== "" && details?.category !== "" && details?.subCategory !== "") {
+        createCampaign({
+          name: details?.fullName,
+          // msg: "",
+          phone: details?.phoneNumber,
+          utm_campaign: params.get("utm_source")
+            ? params.get("utm_source")
+            : data?.category,
+          utm_source: params.get("utm_source")
+            ? params.get("utm_source")
+            : "direct_search",
+          utm_medium: params.get("utm_medium")
+            ? params.get("utm_medium")
+            : "sdcampuswebsite",
+          // standard: details?.standard ? details?.standard : '',
+          // stream: "",
+          fcmToken: "",
+          category: details?.category,
+          subCategory: details?.subCategory,
+
+          // category: data?.category
+          // category: null
+        });
+
+        pushToDataLayer({
+          ecommerce: null, // Clear the previous ecommerce object.
+        });
+        pushToDataLayer({
+          event: "book_counselling",
+          isLoggedIn: localStorage?.getItem("isLoggedIn"),
+          counselling_number: details?.phoneNumber,
+        });
+      } else {
+        toast.error("Pls provide Name and mobile number");
+      }
+    } else {
+      toast.error('Please Verify Your Number')
     }
   };
 
@@ -189,7 +220,7 @@ const Header = ({ data }) => {
                       required
                       onChange={handleChange}
                     />
-                    <p className="sendopt-text" onClick={handleCTA}>
+                    <p className="sendopt-text" onClick={handleOtp}>
                       SEND OTP
                     </p>
                   </div>
@@ -239,7 +270,7 @@ const Header = ({ data }) => {
                     </select>
                   </div>
 
-                  {createCampaignData?.status && (
+                  {sendOtpToPhoneData?.status && (
                     <div className="opt-container">
                       {" "}
                       <input
@@ -253,14 +284,16 @@ const Header = ({ data }) => {
                         className="verify-text"
                         onClick={() => verifyOtp(otp, "campaign", "campaign")}
                       >
-                        VERIFY
+                        {verifyOtpData?.status ? <VscVerifiedFilled /> : 'VERIFY'}
                       </p>
                     </div>
                   )}
+                  <button className="input-sub-btn" disabled={!verifyOtpData?.status} onClick={handleCTA}>SUBMIT</button>
 
+                  {/* 
                   {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
                     toast.error('Please verify your number')
-                  }}>SUBMIT</button>}
+                  }}>SUBMIT</button>} */}
                 </div>
                 {/* <button onClick={handleCTA}>Submit</button> */}
                 {/* <p>*30 Seat Remaning Only*</p> */}

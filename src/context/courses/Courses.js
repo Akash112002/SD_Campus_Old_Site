@@ -199,7 +199,56 @@ export const CoursesDataContext = ({ children }) => {
 
         }
         if (res?.data?.status) {
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "create_campaign",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            counselling_number: data?.phone,
+          });
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //create campaign
+  const [sendOtpToPhoneData, setsendOtpToPhone] = useState()
+  const sendOtpToPhone = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/sendOtpToPhone`,
+        data,
+        config
+      )
+      .then((res) => {
+        setsendOtpToPhone(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
           localStorage.setItem("token", res?.data?.data);
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "signup",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            counselling_number: data?.phone,
+          });
           toast.success(res?.data?.msg);
         }
 
@@ -2462,8 +2511,8 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.removeItem("isOtpAccess");
 
           if (
-            (res?.data?.data?.name == "Name") |
-            (res?.data?.data?.name == "")
+            ((res?.data?.data?.name == "Name") |
+              (res?.data?.data?.name == "")) && ref !== 'campaign'
           ) {
             navigate(`/name?ref=${ref}`);
           } else {
@@ -3336,7 +3385,9 @@ export const CoursesDataContext = ({ children }) => {
     isDrawerOpen,
     createCampaign,
     createCampaignData,
-    verifyOtpData
+    verifyOtpData,
+    sendOtpToPhone,
+    sendOtpToPhoneData,
   };
 
   return (
