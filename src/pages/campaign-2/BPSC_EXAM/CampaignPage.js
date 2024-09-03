@@ -54,7 +54,7 @@ const CampaignPage = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='bpsc-exam'/>
+        <Batches slug='tet-online-coaching' subCategorySlug='bihar-shikshak-bharti' />
         <Testimonials />
         <div>
           <Wrapper>

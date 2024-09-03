@@ -1,14 +1,20 @@
 import React, { useContext, useEffect } from "react";
+import { useNavigate } from 'react-router-dom'
 import "./Bactches.css";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-const Batches = ({ slug }) => {
+const Batches = ({ slug , subCategorySlug}) => {
   const { getCourses, courses } = useContext(CoursesData);
+  const navigate = useNavigate();
 
   useEffect(() => {
-    getCourses(slug, 4);
+    if( subCategorySlug && subCategorySlug != ""){
+       getCourses(slug, 4, "" , subCategorySlug);
+    }else{
+       getCourses(slug, 4 );
+    }
   }, []);
   return (
     <>
@@ -22,7 +28,14 @@ const Batches = ({ slug }) => {
                 </span>{" "}
                 Batches
               </h1>
-              <button className="laptop-view-btn batch-btn">
+              <button className="laptop-view-btn batch-btn" onClick={ () => {
+                if( !subCategorySlug || subCategorySlug == ""  ){
+                  navigate(`/${slug}/view-all`)
+                }else{
+                  navigate(`/${slug}/${subCategorySlug}/view-all`)
+
+                }
+              }}>
                 Explore More
               </button>
             </div>

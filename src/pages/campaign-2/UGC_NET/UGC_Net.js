@@ -52,7 +52,7 @@ const UGC_Net = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='ugc-net-exam'/>
+        <Batches slug='ugc-net-exams'/>
         <Testimonials />
         <div>
           <Wrapper>

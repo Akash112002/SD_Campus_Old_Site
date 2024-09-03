@@ -51,7 +51,7 @@ const JBT_Exam = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='jbt-exam'/>
+        <Batches slug='tet-online-coaching' subCategorySlug="chandigarh-jbt"/>
         <Testimonials />
         <div>
           <Wrapper>
