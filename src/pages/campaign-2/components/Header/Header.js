@@ -17,10 +17,11 @@ const Header = ({ data }) => {
   });
 
   //otp
-  const [otp, setOtp] = useState()
+  const [otp, setOtp] = useState();
 
   //context data
-  const { createCampaign, verifyOtp, createCampaignData } = useContext(CoursesData);
+  const { createCampaign, verifyOtp, createCampaignData } =
+    useContext(CoursesData);
 
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
@@ -93,7 +94,7 @@ const Header = ({ data }) => {
     setDetails((prev) => ({ ...prev, [name]: value }));
   };
 
-  console.log('createCampaignData', createCampaignData)
+  console.log("createCampaignData", createCampaignData);
 
   return (
     <>
@@ -117,7 +118,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                { }
+                {}
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -166,31 +167,6 @@ const Header = ({ data }) => {
                     onChange={handleChange}
                   />
 
-
-                  <select required name="standard" onChange={handleChange}>
-                    <option value="" disabled selected>
-                      Select Class*
-                    </option>
-                    <option value="class1">Class 1</option>
-                    <option value="class2">Class 2</option>
-                    <option value="class3">Class 3</option>
-                  </select>
-                  <div className="input-lower">
-                    {" "}
-                    <input
-                      type="text"
-                      placeholder="Enter Your City* "
-                      required
-                      name="city"
-                    />
-                    <input
-                      type="text"
-                      placeholder="State*"
-                      required
-                      onChange={handleChange}
-                      name="state"
-                    />
-                  </div>
                   <div className="number-container">
                     {" "}
                     <input
@@ -200,20 +176,69 @@ const Header = ({ data }) => {
                       required
                       onChange={handleChange}
                     />
-                    <p className="sendopt-text" onClick={handleCTA}>SEND OTP</p>
+                    <p className="sendopt-text" onClick={handleCTA}>
+                      SEND OTP
+                    </p>
                   </div>
 
-                  {createCampaignData?.status && <div className="opt-container">
+                  <div className="cat-select-container">
+                    {" "}
+                    <select required name="standard" onChange={handleChange}>
+                      <option value="" disabled selected>
+                        Select Category*
+                      </option>
+                      <option value="class1">Class 1</option>
+                      <option value="class2">Class 2</option>
+                      <option value="class3">Class 3</option>
+                    </select>
+                    <select required name="standard" onChange={handleChange}>
+                      <option value="" disabled selected>
+                        Select Sub Category*
+                      </option>
+                      <option value="class1">Class 1</option>
+                      <option value="class2">Class 2</option>
+                      <option value="class3">Class 3</option>
+                    </select>
+                  </div>
+
+                  <div className="input-lower">
                     {" "}
                     <input
-                      type="number"
-                      name="otp"
-                      placeholder="Enter OTP"
+                      type="text"
+                      placeholder="Enter Your City* "
                       required
-                      onChange={(e) => setOtp(e.target.value)}
+                      name="city"
                     />
-                    <p className="verify-text" onClick={() => verifyOtp(otp, 'campaign', 'campaign')}>VERIFY</p>
-                  </div>}
+                    <select required onChange={handleChange} name="state">
+                      <option value="" disabled selected>
+                        Enter State*
+                      </option>
+                      <option value="class1">Class 1</option>
+                      <option value="class2">Class 2</option>
+                      <option value="class3">Class 3</option>
+                    </select>
+                  </div>
+
+                  {createCampaignData?.status && (
+                    <div className="opt-container">
+                      {" "}
+                      <input
+                        type="number"
+                        name="otp"
+                        placeholder="Enter OTP"
+                        required
+                        onChange={(e) => setOtp(e.target.value)}
+                      />
+                      <p
+                        className="verify-text"
+                        onClick={() => verifyOtp(otp, "campaign", "campaign")}
+                      >
+                        VERIFY
+                      </p>
+                    </div>
+                  )}
+
+                  <button className="input-sub-btn">SUBMIT</button>
                 </div>
                 {/* <button onClick={handleCTA}>Submit</button> */}
                 <p>*30 Seat Remaning Only*</p>
