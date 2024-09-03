@@ -20,8 +20,16 @@ const Header = ({ data }) => {
   const [otp, setOtp] = useState()
 
   //context data
-  const { createCampaign, verifyOtp, createCampaignData } = useContext(CoursesData);
+  const { createCampaign, verifyOtp, createCampaignData, getAllCategory, category } = useContext(CoursesData);
 
+
+  //catgory
+  useEffect(() => {
+    // setSelectedCategory("All");
+    getAllCategory();
+  }, []);
+
+  console.log('category', category)
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
   let utm_campaign = searchParams.get("utm_campaign");
