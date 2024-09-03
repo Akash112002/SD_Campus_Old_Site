@@ -20,7 +20,7 @@ const Header = ({ data }) => {
   const [otp, setOtp] = useState();
 
   //context data
-  const { createCampaign, verifyOtp, createCampaignData, getAllCategory, category } = useContext(CoursesData);
+  const { createCampaign, verifyOtp, verifyOtpData, createCampaignData, getAllCategory, category } = useContext(CoursesData);
 
 
   //catgory
@@ -258,10 +258,12 @@ const Header = ({ data }) => {
                     </div>
                   )}
 
-                  <button className="input-sub-btn">SUBMIT</button>
+                  {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
+                    toast.error('Please verify your number')
+                  }}>SUBMIT</button>}
                 </div>
                 {/* <button onClick={handleCTA}>Submit</button> */}
-                <p>*30 Seat Remaning Only*</p>
+                {/* <p>*30 Seat Remaning Only*</p> */}
               </div>
             </div>
           </div>

@@ -2419,6 +2419,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //verify OTP
+  const [verifyOtpData, setVerifyOtp] = useState()
   const verifyOtp = (otp, ref, from = "") => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2439,6 +2440,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
+          setVerifyOtp(res?.data)
           toast.success(res?.data?.msg);
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
@@ -3333,7 +3335,8 @@ export const CoursesDataContext = ({ children }) => {
     setDrawerOpen,
     isDrawerOpen,
     createCampaign,
-    createCampaignData
+    createCampaignData,
+    verifyOtpData
   };
 
   return (
