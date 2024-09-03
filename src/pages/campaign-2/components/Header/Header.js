@@ -187,13 +187,15 @@ const Header = ({ data }) => {
                     </span>
                     <p>{data?.text3}</p>
                   </div>
-                  <div>
-                    <span>
-                      {" "}
-                      <img src={data?.img4} alt="icon" />
-                    </span>
-                    <p>{data?.text4}</p>
-                  </div>
+                  {data?.img4 && (
+                    <div>
+                      <span>
+                        {" "}
+                        <img src={data?.img4} alt="icon" />
+                      </span>
+                      <p>{data?.text4}</p>
+                    </div>
+                  )}
                 </div>{" "}
                 <img src={teachers} alt="teachers" className="group-laptop " />
               </div>
