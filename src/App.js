@@ -95,12 +95,11 @@ import AllReviews from "./pages/after_login/e-book/ebook_details/all_reviews/All
 import { CoursesData } from "./context/courses/Courses";
 import RedirectHandler from "./handler/RedirectHandler";
 import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
-
-
-
+import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
+import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
+import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 
 const App = () => {
-
   useEffect(() => {
     Aos.init({ duration: 1000, once: true });
   }, []);
@@ -149,9 +148,8 @@ const App = () => {
     }
   }
 
-
   //email, name, notification popups
-  const { setShowPopups, showPopups } = useContext(CoursesData)
+  const { setShowPopups, showPopups } = useContext(CoursesData);
 
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   const details = JSON.parse(localStorage.getItem("details"));
@@ -163,10 +161,9 @@ const App = () => {
             (details?.email == "user@gmail.com" ||
               details?.email == "" ||
               !details?.email) &&
-            !showPopups?.name && !showPopups?.category
+            !showPopups?.name &&
+            !showPopups?.category
           ) {
-
-
             setShowPopups({
               category: false,
               email: true,
@@ -179,7 +176,8 @@ const App = () => {
               details?.FullName == "" ||
               details?.name == "Name" ||
               details?.name == "") &&
-            !showPopups?.email && !showPopups?.category
+            !showPopups?.email &&
+            !showPopups?.category
           ) {
             setShowPopups({
               category: false,
@@ -189,11 +187,9 @@ const App = () => {
               pushNotification: false,
             });
           } else if (
-            (details?.stream == "" ||
-              details?.stream == []
-
-            ) &&
-            !showPopups?.email && !showPopups?.name
+            (details?.stream == "" || details?.stream == []) &&
+            !showPopups?.email &&
+            !showPopups?.name
           ) {
             setShowPopups({
               category: true,
@@ -203,7 +199,6 @@ const App = () => {
               pushNotification: false,
             });
           }
-
         }, 2000);
       }
     }
@@ -243,7 +238,10 @@ const App = () => {
           <Route path="/orderSuccess" element={<OrderSuccess />} />
           <Route path="/orderFailed" element={<OrderFailed />} />
           <Route path="/:slug/view-all" element={<ViewAll />} />
-          <Route path="/:slug/:subCategorySlug/view-all" element={<ViewAll />} />
+          <Route
+            path="/:slug/:subCategorySlug/view-all"
+            element={<ViewAll />}
+          />
           <Route path="/stream" element={<Stream />} />
           {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
@@ -297,8 +295,14 @@ const App = () => {
             element={<Privacy_Policy />}
           />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
-          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
-          <Route path="/learning/:slug/:subCategorySlug" element={<RedirectHandlerAfterlogin />} />
+          <Route
+            path="/learning/:slug/:subCategorySlug"
+            element={<RedirectHandlerAfterlogin />}
+          />
+          <Route
+            path="/learning/:slug/:subCategorySlug"
+            element={<RedirectHandlerAfterlogin />}
+          />
           {/* <Route
             path="/learning/:categorySlug/:batchSlug"
             element={<CourseDetailsAfterLogin />}
@@ -360,6 +364,9 @@ const App = () => {
             element={<OrderStatus />}
           />
           <Route path="/all-reviews" element={<AllReviews />} />
+          <Route path="/marketing/bpsc-exam" element={<CampaignPage />} />
+          <Route path="/marketing/ugc-net-exam" element={<UGC_Net />} />
+          <Route path="/marketing/jbt-exam" element={<JBT_Exam />} />
         </Routes>
 
         <Whatsapp />

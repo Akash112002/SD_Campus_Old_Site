@@ -1,4 +1,5 @@
 import React, { useContext, useState } from "react";
+import "../MyProfile.css";
 import login_bg from "../../../assets/login/login_pic.png";
 import logo from "../../../assets/login/logo.png";
 // import "./UpdateUserProfile.css";
@@ -128,13 +129,12 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
         </Typography>
       </div>
       {/* <p className="login_forgetPassword">Forgot Password?</p> */}
-      <div className="login_right_button_cont">
-        {!isEdit && (
-          <Button className="login_right_button" onClick={handleSubmit}>
-            Save Changes
-          </Button>
-        )}
-      </div>
+
+      {!isEdit && (
+        <Button className="save_change_btn" onClick={handleSubmit}>
+          Save Changes
+        </Button>
+      )}
     </div>
   );
 };

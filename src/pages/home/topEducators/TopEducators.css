@@ -163,6 +163,10 @@
     font-size: 1.3rem;
   }
 
+  .top-educator-icon > h1 {
+    font-size: 1.4rem;
+  }
+
   .keys {
     flex-wrap: wrap;
     gap: 1rem;

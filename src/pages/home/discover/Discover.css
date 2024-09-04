@@ -5,7 +5,7 @@
   border-radius: 50%;
   cursor: pointer;
   margin-right: 20px;
-  color: var(--secondaryColor) !important;
+  /* color: var(--secondaryColor) !important; */
 }
 
 .explore_right_icon {
@@ -14,7 +14,7 @@
   border: 1px solid var(--secondaryColor);
   border-radius: 50%;
   cursor: pointer;
-  color: var(--secondaryColor) !important;
+  /* color: var(--secondaryColor) !important; */
 }
 
 .___cat__tags {
