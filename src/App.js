@@ -364,9 +364,9 @@ const App = () => {
             element={<OrderStatus />}
           />
           <Route path="/all-reviews" element={<AllReviews />} />
-          <Route path="/bpsc-exam" element={<CampaignPage />} />
-          <Route path="/ugc-net-exam" element={<UGC_Net />} />
-          <Route path="/jbt-exam" element={<JBT_Exam />} />
+          <Route path="/marketing/bpsc-exam" element={<CampaignPage />} />
+          <Route path="/marketing/ugc-net-exam" element={<UGC_Net />} />
+          <Route path="/marketing/jbt-exam" element={<JBT_Exam />} />
         </Routes>
 
         {/* <Whatsapp /> */}
