@@ -259,12 +259,14 @@ const Header = ({ data }) => {
                       placeholder="Enter Your City* "
                       required
                       name="city"
+                      onClick={handleOtp}
                     />
                     <input
                       type="text"
                       placeholder="Enter Your State* "
                       required
                       name="state"
+                      onClick={handleOtp}
                     />
                     {/* <select required onChange={handleChange} name="state">
                       <option value="" disabled selected>
