@@ -2348,15 +2348,16 @@ export const CoursesDataContext = ({ children }) => {
 
   const signup = (details, from, ref) => {
     const previousPageBase = previousPageURL?.split("?")[0];
-
+    let refSplit = ref.split('learning/')[1];
+    // console.log(refSplit);
     var utm_campaign = Cookies.get("utm_campaign");
     var utm_medium = Cookies.get("utm_medium");
     var utm_source = Cookies.get("utm_source");
     if (utm_campaign == "") {
-      utm_campaign = "direct_search";
+      utm_campaign = refSplit;
     }
     if (utm_medium == "") {
-      utm_medium = "direct_search";
+      utm_medium = refSplit;
     }
     if (utm_source == "") {
       utm_source = "sdcampuswebsite";
