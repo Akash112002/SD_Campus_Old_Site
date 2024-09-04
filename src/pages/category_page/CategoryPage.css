@@ -379,6 +379,11 @@
     gap: 10px;
   }
 
+  .bottom-category-fix {
+    top: 9.5%;
+    padding: 0;
+  }
+
   .filter-category > p {
     padding: 0.5rem 0.7rem;
     font-size: 0.6rem;

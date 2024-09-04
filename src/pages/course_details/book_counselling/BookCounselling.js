@@ -15,7 +15,8 @@ const BookCounselling = () => {
       utm_campaign: '',
       utm_source: '',
       utm_medium: '',
-      phoneNumber: ctaNumber
+      phoneNumber: ctaNumber,
+
     });
     pushToDataLayer({
       ecommerce: null, // Clear the previous ecommerce object.

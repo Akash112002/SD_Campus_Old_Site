@@ -16,6 +16,12 @@
   --dimBlack: #333333;
   --textWhite: #ffffff;
   --textGray: #626262;
+
+  --campPrimary: #27005d;
+  --campSecondary: #ff0060;
+  --sectionBg: #ebffcf;
+  --textPrimary: #333333;
+  --textSecondary: #627d98;
 }
 
 html {

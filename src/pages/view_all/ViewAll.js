@@ -32,9 +32,14 @@ const ViewAll = () => {
   const navigate = useNavigate();
 
 
-  const { slug } = useParams();
+  const { slug , subCategorySlug } = useParams();
   useEffect(() => {
-    getCourses(slug);
+    if( ["" , null , undefined].includes(subCategorySlug)){
+      getCourses(slug );
+    }else{
+      getCourses(slug, 100, "CategoryPage", subCategorySlug);
+    }
+    // getCourses(slug );
     getAllTestSeries(slug);
     setTimeout(() => {
       if (window.innerWidth < 450) {

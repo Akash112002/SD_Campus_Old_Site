@@ -173,6 +173,91 @@ export const CoursesDataContext = ({ children }) => {
     // console.log("API RESULT => " + process.env.REACT_APP_PRODUCTION_LIVE_URL);
   };
 
+  //create campaign
+  const [createCampaignData, setCreateCampaignData] = useState()
+  const createCampaign = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/createCampaign`,
+        data,
+        config
+      )
+      .then((res) => {
+        setCreateCampaignData(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "create_campaign",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            counselling_number: data?.phone,
+          });
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //create campaign
+  const [sendOtpToPhoneData, setsendOtpToPhone] = useState()
+  const sendOtpToPhone = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/sendOtpToPhone`,
+        data,
+        config
+      )
+      .then((res) => {
+        setsendOtpToPhone(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+          localStorage.setItem("token", res?.data?.data);
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "signup",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            counselling_number: data?.phone,
+          });
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
   //getEbooks
   const [ebooks, setEbooks] = useState();
   //getEbooks
@@ -1332,6 +1417,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   const getCourses = async (stream, limit, from, subCategorySlug) => {
+    // console.log("1335", stream);
     setLoading(true);
     stream = stream === "All" ? "" : stream;
     if (!stream) stream = "";
@@ -2235,15 +2321,16 @@ export const CoursesDataContext = ({ children }) => {
 
   const signup = (details, from, ref) => {
     const previousPageBase = previousPageURL?.split("?")[0];
-
+    let refSplit = ref.split('learning/')[1];
+    // console.log(refSplit);
     var utm_campaign = Cookies.get("utm_campaign");
     var utm_medium = Cookies.get("utm_medium");
     var utm_source = Cookies.get("utm_source");
     if (utm_campaign == "") {
-      utm_campaign = "direct_search";
+      utm_campaign = refSplit;
     }
     if (utm_medium == "") {
-      utm_medium = "direct_search";
+      utm_medium = refSplit;
     }
     if (utm_source == "") {
       utm_source = "sdcampuswebsite";
@@ -2355,6 +2442,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //verify OTP
+  const [verifyOtpData, setVerifyOtp] = useState()
   const verifyOtp = (otp, ref, from = "") => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2375,6 +2463,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
+          setVerifyOtp(res?.data)
           toast.success(res?.data?.msg);
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
@@ -2396,15 +2485,16 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.removeItem("isOtpAccess");
 
           if (
-            (res?.data?.data?.name == "Name") |
-            (res?.data?.data?.name == "")
+            ((res?.data?.data?.name == "Name") |
+              (res?.data?.data?.name == "")) && ref !== 'campaign'
           ) {
             navigate(`/name?ref=${ref}`);
           } else {
-            if (ref == "null" || !ref) {
+            if (ref == "null" || !ref && ref !== 'campaign') {
               navigate("/learning/my-courses/1");
             } else {
-              if (from !== "sidebar") window.location.replace(ref);
+
+              if (from !== "sidebar" && from !== 'campaign') window.location.replace(ref);
               setDrawerOpen(false);
               // window.location.replace(ref);
             }
@@ -3267,6 +3357,11 @@ export const CoursesDataContext = ({ children }) => {
     showPopups,
     setDrawerOpen,
     isDrawerOpen,
+    createCampaign,
+    createCampaignData,
+    verifyOtpData,
+    sendOtpToPhone,
+    sendOtpToPhoneData,
   };
 
   return (
