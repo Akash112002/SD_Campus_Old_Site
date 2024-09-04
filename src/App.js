@@ -369,7 +369,7 @@ const App = () => {
           <Route path="/marketing/jbt-exam" element={<JBT_Exam />} />
         </Routes>
 
-        {/* <Whatsapp /> */}
+        <Whatsapp />
       </div>
     </>
   );

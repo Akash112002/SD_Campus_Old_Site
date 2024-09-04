@@ -59,64 +59,6 @@ const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoup
     <>
       <Toaster />
       <div className="applyoffer_wrapper">
-        {/* <div className="applyoffer_left_side"> */}
-        {/* <div className="coupon_code"> */}
-        {/* <input type="text" placeholder="Enter Coupon Code" /> */}
-        {/* <p style={{ cursor: "pointer" }}>APPLY</p> */}
-        {/* </div> */}
-        {/* <p style={{ border: "1px solid #eeee" }}></p> */}
-        {/* <h3>Available Offers</h3> */}
-        {/* <div className="coupons"> */}
-        {/* {coupon?.data?.map((item, index) => {
-
-              let newdate = item?.expirationDate.split('T')[0]
-
-              return < div className="coupon_card" key={index}>
-                <span className="coupon_upper">
-                  <p className="coupon_code">{item.couponCode}</p>
-                  <p className="apply_coupon_btn" onClick={() => setSelectedCoupon({ name: item.couponCode, value: item.couponValue, type: item.couponType })}>Apply</p>
-                </span>
-                <p style={{ border: "1px dashed #999999" }}></p>
-                <span className="coupon_lower">
-                  <p className="coupon_discount">Flat {item?.couponValue} {item?.couponType == 'percentage' ? '%' : 'Rs'} OFF</p>
-                  <p className="coupon_expiry">
-                    <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                    {newdate}
-                  </p>
-                </span>
-              </div>
-            })} */}
-        {/* <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div>
-            <div className="coupon_card">
-              <span className="coupon_upper">
-                <p className="coupon_code">XYZU</p>
-                <p className="apply_coupon_btn">Apply</p>
-              </span>
-              <p style={{ border: "1px dashed #999999" }}></p>
-              <span className="coupon_lower">
-                <p className="coupon_discount">Flat ₹50 OFF</p>
-                <p className="coupon_expiry">
-                  <span style={{ fontWeight: "600" }}>Expire On :</span>{" "}
-                  10-12-2023
-                </p>
-              </span>
-            </div> */}
-
-        {/* </div> */}
-        {/* </div> */}
         <div className="applyoffer_right_side">
           <h3>Order Details</h3>
 
@@ -128,12 +70,12 @@ const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoup
                 <p>{course?.batchName}</p>
                 <p className="validity">(Validity {selectedValidity?.month} Months)</p>
                 <p className="payable_price">
-                  ₹ {selectedValidity?.salePrice} only{" "}
-                  <span style={{ color: "#D9D9D9", fontSize: "11px" }}>
+                  ₹ {selectedValidity?.salePrice}
+                  <span style={{ fontSize: "11px" }}> {""}
                     {/* ₹  {course?.amount * (1 - course?.discount / 100)} */}
                     <del>₹  {selectedValidity?.regularPrice}</del>
                   </span>{" "}
-                  <span style={{ color: "#4CAF50", fontSize: "11px" }}>
+                  <span style={{ color: "#4CAF50", fontSize: "15px" }}>
                     {(
                       ((selectedValidity?.regularPrice - selectedValidity?.salePrice) /
                         selectedValidity?.regularPrice) *

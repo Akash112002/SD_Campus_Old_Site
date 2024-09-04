@@ -267,27 +267,24 @@ const CourseDetails = ({ from_after }) => {
             </div>
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
-              <div style={{ display : 'flex' , justifyContent : 'space-around'}}>
-                 
+              <div style={{ display: 'flex', justifyContent: 'space-around' }}>
                 <p className="details_batch">
-                   <span>Target For - </span>
-                  
-                  { course?.data?.subCategories?.map((item) => {
-                    return (
-                      <span>
-                        { item?.title} , 
-                      </span>
-                    )
-                  })}
+                  <span>Targeted For : </span>
+                  {course?.data?.subCategories?.map((item, index) => (
+                    <span key={index}>
+                      {item?.title}
+                      {index !== course.data.subCategories.length - 1 && ', '}
+                    </span>
+                  ))}
 
                 </p>
-              
-              <span className="details_batch">
-                {course?.data?.batchId}
-              </span>
+
+                <span className="details_batch">
+                  {course?.data?.batchId}
+                </span>
 
               </div>
-             
+
               <div className="course-detail-facility">
                 {" "}
                 <Tooltip
@@ -327,7 +324,7 @@ const CourseDetails = ({ from_after }) => {
                       <MdOutlineAssignmentInd className="course_detail_icon" />
                     </div>
                     <div className="batch-edu-details">
-                      <p>Educator</p>
+                      <p>Top Educators</p>
                       <p className="batch-edu-lower">
                         {course?.data?.teachers[0]?.name},{" "}
                         <span
@@ -349,7 +346,7 @@ const CourseDetails = ({ from_after }) => {
                 <Tooltip
                   title={
                     <span style={{ fontSize: "0.875rem", color: "#fff" }}>
-                      Class Duration
+                      Batch Validity
                     </span>
                   }
                   placement="top"
@@ -361,9 +358,9 @@ const CourseDetails = ({ from_after }) => {
                       <IoMdTime className="course_detail_icon" />
                     </div>
                     <div className="batch-edu-details">
-                      <p>Duration</p>
+                      <p>Batch Validity</p>
                       <p className="batch-edu-lower">
-                        {course?.data?.validity} months
+                        {course?.data?.validity} Months
                       </p>
                     </div>
                   </div>
@@ -384,7 +381,7 @@ const CourseDetails = ({ from_after }) => {
                         <FaChromecast className="course_detail_icon" />
                       </div>
                       <div className="batch-edu-details">
-                        <p>Live Lectures</p>
+                        <p>Live Classes</p>
                       </div>
                     </div>
                   </Tooltip>
@@ -486,7 +483,7 @@ const CourseDetails = ({ from_after }) => {
               }`}
           >
             <div className="course_details_lower_left">
-              {course?.data?.validities?.length > 0 && <h2>Select Your Validity</h2>}
+              {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
               <div>
                 {" "}
                 {course?.data?.validities?.map((item, index) => {
@@ -635,9 +632,9 @@ const CourseDetails = ({ from_after }) => {
             </div>
             <div className="option_box">
               <div className="option_box_upper">
-                <p>Planner</p>
+                <p>Batch Planner</p>
                 <div className="download_course_btn">
-                    course?.data?.planner?.fileLoc != "" ? (
+                  {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -645,7 +642,7 @@ const CourseDetails = ({ from_after }) => {
                       >
                         {" "}
                         <AiOutlineCloudDownload style={{ fontSize: "18px" }} />
-                        Download Course Planner{" "}
+                        Download Batch Planner{" "}
                       </a>
                     </button>
                   ) : (
@@ -659,7 +656,7 @@ const CourseDetails = ({ from_after }) => {
                       <AiOutlineWhatsApp style={{ fontSize: "18px" }} />
                       Contact to Support
                     </button>
-                  )
+                  )}
                 </div>
                 {/* <div className="download_course_btn">
                   <button>
