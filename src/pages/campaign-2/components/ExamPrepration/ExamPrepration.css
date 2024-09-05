@@ -71,3 +71,9 @@
     width: 100%;
   }
 }
+
+@media (max-width: 350px) {
+  .examprepration-container {
+    width: 111%;
+  }
+}

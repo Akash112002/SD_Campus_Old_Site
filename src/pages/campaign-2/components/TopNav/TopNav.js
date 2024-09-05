@@ -1,7 +1,7 @@
 import React from "react";
 import "./TopNav.css";
 
-const TopNav = () => {
+const TopNav = ({ data }) => {
   //   const settings = {
   //     infinite: true,
   //     autoplay: true,
@@ -27,7 +27,7 @@ const TopNav = () => {
             </p>
           </div>
           <div className="top-nav-btn-wrapper">
-            <p>For BPSC Examination </p>
+            <p>{data?.title} </p>
             <button>Register Now</button>
           </div>
         </div>

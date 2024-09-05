@@ -9,7 +9,7 @@ import { pushToDataLayer } from "../../../../gtm/gtm";
 import Cookies from "js-cookie";
 import { VscVerifiedFilled } from "react-icons/vsc";
 
-const Header = ({ data }) => {
+const Header = ({ data, img }) => {
   //details object/state
   const [details, setDetails] = useState({
     fullName: "",
@@ -21,8 +21,16 @@ const Header = ({ data }) => {
   const [otp, setOtp] = useState();
 
   //context data
-  const { createCampaign, verifyOtp, verifyOtpData, sendOtpToPhone, createCampaignData, sendOtpToPhoneData, getAllCategory, category } = useContext(CoursesData);
-
+  const {
+    createCampaign,
+    verifyOtp,
+    verifyOtpData,
+    sendOtpToPhone,
+    createCampaignData,
+    sendOtpToPhoneData,
+    getAllCategory,
+    category,
+  } = useContext(CoursesData);
 
   //catgory
   useEffect(() => {
@@ -30,7 +38,7 @@ const Header = ({ data }) => {
     getAllCategory();
   }, []);
 
-  const [categorySelected, setCategorySelected] = useState(null)
+  const [categorySelected, setCategorySelected] = useState(null);
 
   //utm
   const [searchParams, setSearchParams] = useSearchParams();
@@ -63,7 +71,6 @@ const Header = ({ data }) => {
   const handleOtp = async () => {
     if (details?.fullName !== "" && details?.phoneNumber !== "") {
       sendOtpToPhone({
-
         phone: details?.phoneNumber,
         utm_campaign: params.get("utm_source")
           ? params.get("utm_source")
@@ -76,19 +83,21 @@ const Header = ({ data }) => {
           : "sdcampuswebsite",
         // standard: details?.standard ? details?.standard : '',
 
-
         // category: data?.category
         // category: null
       });
-
-
     } else {
       toast.error("Pls provide Name and mobile number");
     }
   };
   const handleCTA = async () => {
     if (verifyOtpData?.status) {
-      if (details?.fullName !== "" && details?.phoneNumber !== "" && details?.category !== "" && details?.subCategory !== "") {
+      if (
+        details?.fullName !== "" &&
+        details?.phoneNumber !== "" &&
+        details?.category !== "" &&
+        details?.subCategory !== ""
+      ) {
         createCampaign({
           name: details?.fullName,
           // msg: "",
@@ -124,21 +133,19 @@ const Header = ({ data }) => {
         toast.error("Pls provide Name and mobile number");
       }
     } else {
-      toast.error('Please Verify Your Number')
+      toast.error("Please Verify Your Number");
     }
   };
-
 
   //handling inputs
   const handleChange = (e) => {
     const { name, value } = e.target;
-    if (name == 'category') {
-      setCategorySelected(value)
+    if (name == "category") {
+      setCategorySelected(value);
     }
 
     setDetails((prev) => ({ ...prev, [name]: value }));
   };
-
 
   return (
     <>
@@ -162,7 +169,7 @@ const Header = ({ data }) => {
               </div>
 
               <div className="header-facilities-container">
-                { }
+                {}
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -197,7 +204,7 @@ const Header = ({ data }) => {
                     </div>
                   )}
                 </div>{" "}
-                <img src={teachers} alt="teachers" className="group-laptop " />
+                <img src={img.img} alt="teachers" className="group-laptop " />
               </div>
             </div>
             <div className="camp-header-right">
@@ -233,25 +240,36 @@ const Header = ({ data }) => {
                       <option value="" disabled selected>
                         Select Category*
                       </option>
-                      {category?.data?.length > 0 && category?.data?.map((item, index) => {
-                        return <option value={item?.id}>{item?.name}</option>
-                      })}
-
-
+                      {category?.data?.length > 0 &&
+                        category?.data?.map((item, index) => {
+                          return <option value={item?.id}>{item?.name}</option>;
+                        })}
                     </select>
-
-                    {categorySelected && category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.length > 0 && <select required name="subCategory" onChange={handleChange}>
-                      <option value="" disabled selected>
-                        Select Sub Category*
-                      </option>
-                      {category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.length > 0 && category?.data?.filter(i => i.id == categorySelected)[0].subCategories?.map((item, index) => {
-                        return <option onClick={() => {
-
-                        }} value={item?.id}>{item?.title}</option>
-                      })}
-
-
-                    </select>}
+                    {categorySelected &&
+                      category?.data?.filter((i) => i.id == categorySelected)[0]
+                        .subCategories?.length > 0 && (
+                        <select
+                          required
+                          name="subCategory"
+                          onChange={handleChange}
+                        >
+                          <option value="" disabled selected>
+                            Select Sub Category*
+                          </option>
+                          {category?.data?.filter(
+                            (i) => i.id == categorySelected
+                          )[0].subCategories?.length > 0 &&
+                            category?.data
+                              ?.filter((i) => i.id == categorySelected)[0]
+                              .subCategories?.map((item, index) => {
+                                return (
+                                  <option onClick={() => {}} value={item?.id}>
+                                    {item?.title}
+                                  </option>
+                                );
+                              })}
+                        </select>
+                      )}
                   </div>
 
                   <div className="input-lower">
@@ -272,7 +290,7 @@ const Header = ({ data }) => {
                     </select>
                   </div>
 
-                  {sendOtpToPhoneData?.status && (
+                  {!sendOtpToPhoneData?.status && (
                     <div className="opt-container">
                       {" "}
                       <input
@@ -286,11 +304,21 @@ const Header = ({ data }) => {
                         className="verify-text"
                         onClick={() => verifyOtp(otp, "campaign", "campaign")}
                       >
-                        {verifyOtpData?.status ? <VscVerifiedFilled /> : 'VERIFY'}
+                        {!verifyOtpData?.status ? (
+                          <VscVerifiedFilled className="verify-tick-icon" />
+                        ) : (
+                          "VERIFY"
+                        )}
                       </p>
                     </div>
                   )}
-                  <button className="input-sub-btn" disabled={!verifyOtpData?.status} onClick={handleCTA}>SUBMIT</button>
+                  <button
+                    className="input-sub-btn"
+                    disabled={!verifyOtpData?.status}
+                    onClick={handleCTA}
+                  >
+                    SUBMIT
+                  </button>
 
                   {/* 
                   {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
@@ -302,7 +330,7 @@ const Header = ({ data }) => {
               </div>
             </div>
           </div>
-          <img src={teachers} alt="teachers" className=" group-phone " />
+          <img src={img.img} alt="teachers" className=" group-phone " />
         </Wrapper>
       </div>
     </>

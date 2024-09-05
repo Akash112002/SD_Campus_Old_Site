@@ -15,6 +15,7 @@ import img1 from "../../../assets/campaign-2/5.png";
 import img2 from "../../../assets/campaign-2/6.png";
 import img3 from "../../../assets/campaign-2/7.png";
 import { useParams } from "react-router-dom";
+import teachersJBT from "../../../assets/campaign-2/group.png";
 
 const examPrep = {
   title: "BPSC Examination Preparation",
@@ -33,25 +34,53 @@ const headerCont = {
   text1: "Regular Doubt Solving Sessions",
   text2: "Personalized Attention",
   text3: "Free Study Material",
-  category: "JBT"
+  category: "JBT",
 };
+
+const testiDetails = [
+  {
+    comment:
+      "The flexibility of online classes at SD Campus allowed me to prepare at my own pace. The detailed study material and doubt-clearing sessions were incredibly helpful. I'm grateful for the support and guidance I received here!",
+    username: "Sneha Mehta",
+  },
+  {
+    comment:
+      "I had a great experience with SD Campus. The study material was comprehensive, and the regular assessments kept me on track. Clearing the Haryana JBT exam was a dream come true, thanks to SD Campus!",
+    username: "SDivya Yadav",
+  },
+  {
+    comment:
+      "SD Campus provided me with the perfect blend of quality education and motivation. The personalized feedback after each mock test was invaluable. I owe my success to the dedicated team at SD Campus! ",
+    username: "Nitin Sharma",
+  },
+  {
+    comment:
+      "SD Campus was a game-changer for me. The faculty was supportive, and the study material was perfectly aligned with the exam pattern. Thanks to SD Campus, I cleared the Haryana JBT exam on my first attempt!",
+    username: "Anjali Kumari",
+  },
+];
+
+const topNav = { title: "For jbt Examination" };
+
+const img = { img: teachersJBT };
 
 const JBT_Exam = () => {
   const { slug } = useParams();
   return (
     <>
       <div>
-        <TopNav />
+        {/* <TopNav data={topNav} /> */}
         <Navbar />
-        <Header data={headerCont} />
-        <ExamPrepration data={examPrep} />
+        <Header data={headerCont} img={img} />
         <CourseOffering />
+        <ExamPrepration data={examPrep} />
+
         <div style={{ background: "var(--campPrimary)", marginBottom: "2rem" }}>
           <Wrapper>
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='tet-online-coaching' subCategorySlug="chandigarh-jbt"/>
+        <Batches slug="jbt-exam" subCategorySlug="chandigarh-jbt" />
         <Testimonials />
         <div>
           <Wrapper>

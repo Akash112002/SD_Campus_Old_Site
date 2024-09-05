@@ -8,50 +8,35 @@ import { FaHeart } from "react-icons/fa";
 import userImg from "../../../../assets/campaign-2/user.png";
 import { IoStarSharp } from "react-icons/io5";
 
-const Testimonials = () => {
-  const testiDetails = [
-    {
-      comment:
-        "SD Campus transformed my approach to the BPSC exam. The faculty's  guidance, comprehensive study material, and regular mock tests were pivotal in my success. The personalized study plan kept me motivated and focused throughout my preparation. I couldn't have asked for a better learning experience!",
-      username: "Ravi Sharma",
-    },
-    {
-      comment:
-        "SD Campus transformed my approach to the BPSC exam. The faculty's  guidance, comprehensive study material, and regular mock tests were pivotal in my success. The personalized study plan kept me motivated and focused throughout my preparation. I couldn't have asked for a better learning experience!",
-      username: "Akash Pandey",
-    },
-    {
-      comment:
-        "SD Campus transformed my approach to the BPSC exam. The faculty's  guidance, comprehensive study material, and regular mock tests were pivotal in my success. The personalized study plan kept me motivated and focused throughout my preparation. I couldn't have asked for a better learning experience!",
-      username: "Abhishek Yadav",
-    },
-  ];
-
+const Testimonials = ({ data }) => {
   return (
     <>
-      <div className="camp-testi-wrapper">
-        <Wrapper>
+      <Wrapper>
+        <div className="camp-testi-wrapper">
+          <p className="testi-text"> ─── TESTIMONIALS</p>
+          <h1>
+            Student Success <FaHeart className="heart-icon" />{" "}
+            <span style={{ color: "var(--campSecondary)" }}> Stories</span>
+          </h1>
           <div className="camp-testi-container">
-            {testiDetails.map((item, index) => (
+            {data.map((item, index) => (
               <div className="camp-testi-box" key={index}>
                 <div className="camp-testi-left">
                   <div className="testi-quote">
                     <img className="upper-quote" src={upper} alt="upper" />
                     <img className="lower-quote" src={lower} alt="lower" />
                   </div>
-                  <div className="camp-testi-left-upper">
-                    {" "}
-                    <p className="testi-text"> ─── TESTIMONIALS</p>
-                    <h1>
-                      Student Success <FaHeart className="heart-icon" />{" "}
-                      <span style={{ color: "var(--campSecondary)" }}>
-                        {" "}
-                        Stories
-                      </span>
-                    </h1>
-                    <p className="testi-descrip">{item.comment}</p>
-                  </div>
 
+                  <div className="camp-testi-left-upper">
+                    <span style={{ color: "#f1fae5" }}>
+                      ────────────────────
+                    </span>
+                    <p className="testi-descrip">{item.comment}</p>
+                    <span style={{ color: "#f1fae5" }}>
+                      {" "}
+                      ────────────────────
+                    </span>
+                  </div>
                   <div className="camp-testi-left-lower">
                     <img src={userImg} alt="user" />
 
@@ -67,14 +52,14 @@ const Testimonials = () => {
                     </div>
                   </div>
                 </div>
-                <div className="camp-testi-right">
+                {/* <div className="camp-testi-right">
                   <img src={testi} alt="img" />
-                </div>
+                </div> */}
               </div>
             ))}
           </div>
-        </Wrapper>
-      </div>
+        </div>
+      </Wrapper>
     </>
   );
 };
