@@ -169,7 +169,7 @@ const Header = ({ data, img }) => {
               </div>
 
               <div className="header-facilities-container">
-                {}
+                { }
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -263,7 +263,7 @@ const Header = ({ data, img }) => {
                               ?.filter((i) => i.id == categorySelected)[0]
                               .subCategories?.map((item, index) => {
                                 return (
-                                  <option onClick={() => {}} value={item?.id}>
+                                  <option onClick={() => { }} value={item?.id}>
                                     {item?.title}
                                   </option>
                                 );
@@ -279,8 +279,16 @@ const Header = ({ data, img }) => {
                       placeholder="Enter Your City* "
                       required
                       name="city"
+                      onClick={handleOtp}
                     />
-                    <select required onChange={handleChange} name="state">
+                    <input
+                      type="text"
+                      placeholder="Enter Your State* "
+                      required
+                      name="state"
+                      onClick={handleOtp}
+                    />
+                    {/* <select required onChange={handleChange} name="state">
                       <option value="" disabled selected>
                         Enter State*
                       </option>
@@ -324,13 +332,13 @@ const Header = ({ data, img }) => {
                   {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
                     toast.error('Please verify your number')
                   }}>SUBMIT</button>} */}
+                  </div>
+                  {/* <button onClick={handleCTA}>Submit</button> */}
+                  {/* <p>*30 Seat Remaning Only*</p> */}
                 </div>
-                {/* <button onClick={handleCTA}>Submit</button> */}
-                {/* <p>*30 Seat Remaning Only*</p> */}
               </div>
             </div>
-          </div>
-          <img src={img.img} alt="teachers" className=" group-phone " />
+            <img src={img.img} alt="teachers" className=" group-phone " />
         </Wrapper>
       </div>
     </>
