@@ -16,6 +16,7 @@ import img2 from "../../../assets/campaign-2/6.png";
 import img3 from "../../../assets/campaign-2/7.png";
 import { useParams } from "react-router-dom";
 import teachersJBT from "../../../assets/campaign-2/group.png";
+import { HeadProvider, Title, Link, Meta } from "react-head";
 
 const examPrep = {
   title: "BPSC Examination Preparation",
@@ -135,7 +136,7 @@ const JBT_Exam = () => {
           </Wrapper>
         </div>
         <Batches slug='tet-online-coaching' subCategorySlug="chandigarh-jbt" />
-        <Testimonials />
+        <Testimonials data={testiDetails} />
         <div>
           <Wrapper>
             <NewAccordian title="JBT" />

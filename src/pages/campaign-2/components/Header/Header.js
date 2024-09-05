@@ -279,14 +279,14 @@ const Header = ({ data, img }) => {
                       placeholder="Enter Your City* "
                       required
                       name="city"
-                      onClick={handleOtp}
+                    // onClick={handleOtp}
                     />
                     <input
                       type="text"
                       placeholder="Enter Your State* "
                       required
                       name="state"
-                      onClick={handleOtp}
+                    // onClick={handleOtp}
                     />
                     {/* <select required onChange={handleChange} name="state">
                       <option value="" disabled selected>
@@ -298,7 +298,7 @@ const Header = ({ data, img }) => {
                     </select> */}
                   </div>
 
-                  {!sendOtpToPhoneData?.status && (
+                  {sendOtpToPhoneData?.status && (
                     <div className="opt-container">
                       {" "}
                       <input
@@ -332,13 +332,13 @@ const Header = ({ data, img }) => {
                   {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
                     toast.error('Please verify your number')
                   }}>SUBMIT</button>} */}
-                  </div>
-                  {/* <button onClick={handleCTA}>Submit</button> */}
-                  {/* <p>*30 Seat Remaning Only*</p> */}
                 </div>
+                {/* <button onClick={handleCTA}>Submit</button> */}
+                {/* <p>*30 Seat Remaning Only*</p> */}
               </div>
             </div>
-            <img src={img.img} alt="teachers" className=" group-phone " />
+          </div>
+          <img src={img.img} alt="teachers" className=" group-phone " />
         </Wrapper>
       </div>
     </>

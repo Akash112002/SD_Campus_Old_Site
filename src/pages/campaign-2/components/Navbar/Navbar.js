@@ -46,7 +46,7 @@ const Navbar = () => {
                 <div
                   className="talk-to-expert"
                   onClick={() => {
-                    window.open("tel:+917428394524");
+                    window.open("tel:+919821805137");
                   }}
                 >
                   <span className="support-icon-wrapper">
@@ -65,7 +65,7 @@ const Navbar = () => {
                     >
                       Talk To Expert
                     </span>{" "}
-                    <span>+91 74283 94524</span>
+                    <span>+91 9821805137</span>
                   </p>
                 </div>
 

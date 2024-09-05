@@ -17,6 +17,7 @@ import img2 from "../../../assets/campaign-2/2.png";
 import img3 from "../../../assets/campaign-2/3.png";
 import img4 from "../../../assets/campaign-2/4.png";
 import teachersBPSC from "../../../assets/campaign-2/BPSC-Teachers.png";
+import { HeadProvider, Title, Link, Meta } from "react-head";
 
 const examPrep = {
   title: "BPSC Examination Preparation",
@@ -138,8 +139,8 @@ const CampaignPage = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug="bpsc-exam" subCategorySlug="bihar-shikshak-bharti" />
-        <Testimonials />
+        <Batches slug="tet-online-coaching" subCategorySlug="bihar-shikshak-bharti" />
+        <Testimonials data={testiDetails} />
         <div>
           <Wrapper>
             <NewAccordian title="BPSC" />

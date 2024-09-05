@@ -16,6 +16,7 @@ import img2 from "../../../assets/campaign-2/2.png";
 import img3 from "../../../assets/campaign-2/3.png";
 import img4 from "../../../assets/campaign-2/4.png";
 import teachersUGC from "../../../assets/campaign-2/UGC-Net-Teacher.png";
+import { HeadProvider, Title, Link, Meta } from "react-head";
 
 const examPrep = {
   title: "UGC NET Exam Preparation",
@@ -132,7 +133,7 @@ const UGC_Net = () => {
           </Wrapper>
         </div>
         <Batches slug='ugc-net-exams' />
-        <Testimonials />
+        <Testimonials data={testiDetails} />
         <div>
           <Wrapper>
             <NewAccordian title="UGC" />
