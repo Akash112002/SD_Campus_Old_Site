@@ -15,6 +15,7 @@ import img1 from "../../../assets/campaign-2/1.png";
 import img2 from "../../../assets/campaign-2/2.png";
 import img3 from "../../../assets/campaign-2/3.png";
 import img4 from "../../../assets/campaign-2/4.png";
+import teachersUGC from "../../../assets/campaign-2/UGC-Net-Teacher.png";
 
 const examPrep = {
   title: "UGC NET Exam Preparation",
@@ -34,15 +35,41 @@ const headerCont = {
   text2: "Expert-Led Classes",
   text3: "Latest Exam Pattern Focus",
   text4: "Test Performance Analysis",
-  category: "UGC-NET"
+  category: "UGC-NET",
 };
 
-const UGC_Net = () => {
+const testiDetails = [
+  {
+    comment:
+      "I was struggling with Paper 1, but SD Campus's detailed and easy-to-understand classes made all the difference. The regular quizzes and mock tests gave me the confidence I needed. I highly recommend SD Campus to all UGC NET aspirants!",
+    username: "Varun Mehta",
+  },
+  {
+    comment:
+      "The flexibility of learning at SD Campus suited my busy schedule perfectly. The recorded lectures were a lifesaver, and the comprehensive study material covered every aspect of the syllabus. I'm grateful to SD Campus for helping me achieve my dream!",
+    username: "Sameeksha Singh",
+  },
+  {
+    comment:
+      "The expert faculty at SD Campus not only taught the concepts but also motivated me throughout my preparation. The personalized feedback after each mock test was incredibly beneficial. Clearing the UGC NET exam wouldn't have been possible without SD Campus!      ",
+    username: "Satish Nair",
+  },
+  {
+    comment:
+      "SD Campus gave me the confidence and knowledge I needed to crack the UGC NET exam. The study material was top-notch, and the support from the faculty was exceptional. I owe my success to SD Campus!",
+    username: "Neha Verma",
+  },
+];
 
+const topNav = { title: "For UGC NET Examination" };
+
+const img = { img: teachersUGC };
+
+const UGC_Net = () => {
   return (
     <>
       <div>
-        <TopNav />
+        {/* <TopNav /> */}
         <HeadProvider>
           <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
           <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -95,9 +122,10 @@ const UGC_Net = () => {
           />
         </HeadProvider>
         <Navbar />
-        <Header data={headerCont} />
-        <ExamPrepration data={examPrep} />
+        <Header data={headerCont} img={img} />
         <CourseOffering />
+        <ExamPrepration data={examPrep} />
+
         <div style={{ background: "var(--campPrimary)", marginBottom: "2rem" }}>
           <Wrapper>
             <TopEducators from="campaign2" />

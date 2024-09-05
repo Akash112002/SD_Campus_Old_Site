@@ -1,4 +1,13 @@
 .camp-testi-container {
+  /* display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+ */
+
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -6,7 +15,7 @@
   width: 100%;
   overflow-x: auto;
   white-space: nowrap;
-  padding: 2rem 0rem;
+  padding: 1rem 0rem;
 }
 
 .camp-testi-container::-webkit-scrollbar {
@@ -22,12 +31,13 @@
 }
 .camp-testi-box {
   background: #ebffcf;
-  border-radius: 10px;
-  padding: 1.5rem;
-  display: flex;
-  justify-content: space-between;
-  width: 100%;
   position: relative;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 20px;
+  padding: 1.2rem;
+  gap: 1rem;
+  width: 450px;
+  /* height: 28rem; */
 }
 
 .camp-testi-left-upper {
@@ -36,12 +46,14 @@
   gap: 1rem;
 }
 
+.camp-testi-wrapper > h1 {
+  font-size: 1.8rem;
+  margin-top: 5px;
+}
+
 .camp-testi-left {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  width: 60%;
-  border-radius: 10px 10px 0px 0px;
 }
 
 .camp-testi-left-lower {
@@ -54,6 +66,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  font-size: 1.3rem;
 }
 
 .camp-testi-left-lower > div {
@@ -63,24 +76,14 @@
 }
 
 .camp-testi-left-lower > img {
-  width: 5rem;
-}
-
-.camp-testi-right {
-  width: 25%;
-}
-
-.camp-testi-right > img {
-  width: 100%;
+  width: 4.5rem;
 }
 
 .testi-descrip {
-  margin-top: 10px;
-  line-height: 2rem;
-  font-size: 1.2rem;
+  line-height: 1.7rem;
+  font-size: 1.1rem;
   color: var(--textPrimary);
-  /* white-space: pre-wrap; */
-  overflow: auto;
+  text-wrap: balance;
 }
 
 .testi-text {
@@ -104,12 +107,12 @@
 
 .lower-quote {
   bottom: -4%;
-  right: 40%;
+  right: 5%;
   position: absolute;
 }
 
 .testi-star-icon {
-  font-size: 1.7rem;
+  font-size: 1.4rem;
   color: #fca120;
 }
 
@@ -141,6 +144,10 @@
 @media (max-width: 550px) {
   .camp-testi-left-lower {
     gap: 8px;
+  }
+
+  .camp-testi-wrapper > h1 {
+    font-size: 1.4rem;
   }
 
   .testi-descrip {
@@ -191,4 +198,7 @@
 }
 
 @media (max-width: 350px) {
+  .camp-testi-container {
+    width: 111%;
+  }
 }

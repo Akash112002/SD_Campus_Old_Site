@@ -16,6 +16,7 @@ import img1 from "../../../assets/campaign-2/1.png";
 import img2 from "../../../assets/campaign-2/2.png";
 import img3 from "../../../assets/campaign-2/3.png";
 import img4 from "../../../assets/campaign-2/4.png";
+import teachersBPSC from "../../../assets/campaign-2/BPSC-Teachers.png";
 
 const examPrep = {
   title: "BPSC Examination Preparation",
@@ -36,15 +37,42 @@ const headerCont = {
   text2: "Expert-Led Classes",
   text3: "Latest Exam Pattern Focus",
   text4: "Test Performance Analysis",
-  category: "BPSC"
+  category: "BPSC",
 };
+
+const topNav = { title: "For BPSC Examination" };
+
+const testiDetails = [
+  {
+    comment:
+      "SD Campus transformed my approach to the BPSC exam. The faculty's  guidance, comprehensive study material, and regular mock tests were pivotal in my success. The personalized study plan kept me motivated and focused throughout my preparation. I couldn't have asked for a better learning experience!",
+    username: "Ravi Sharma",
+  },
+  {
+    comment:
+      "Joining the BPSC TRE 4.0 program at SD Campus was the best decision I made. The focused curriculum and targeted practice sessions gave me the confidence I needed to ace the exam. The detailed feedback from mock exams helped me fine-tune my preparation, and the doubt-clearing sessions ensured I was never left behind. SD Campus made my dream of becoming a teacher come true!",
+    username: "Vipin Gupta",
+  },
+  {
+    comment:
+      "What sets SD Campus apart is the student-centric approach. The faculty genuinely cares about your success, and the community support is amazing. The flexible learning options allowed me to balance my studies with other commitments, and the test series gave me a real sense of the exam environment. I highly recommend SD Campus to all BPSC aspirants.",
+    username: "Priya Srivastava",
+  },
+  {
+    comment:
+      "I'm currently enrolled in the BPSC 4.0 Batch, and I can already see a significant improvement in my preparation. The in-depth coverage of the syllabus, expert-led classes, and regular performance analysis keep me on track. The support from faculty and fellow students is incredible. I'm confident that with SD Campus, I'll achieve my goal of cracking the BPSC exam.",
+    username: "Ankit Sharma",
+  },
+];
+
+const img = { img: teachersBPSC };
 
 const CampaignPage = () => {
   // console.log()
   return (
     <>
       <div>
-        <TopNav />
+        {/* <TopNav /> */}
         <HeadProvider>
           <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
           <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -101,15 +129,16 @@ const CampaignPage = () => {
         </HeadProvider>
 
         <Navbar />
-        <Header data={headerCont} />
-        <ExamPrepration data={examPrep} />
+        <Header data={headerCont} img={img} />
         <CourseOffering />
-        <div style={{ background: "var(--campPrimary)", marginBottom: "2rem" }}>
+        <ExamPrepration data={examPrep} />
+
+        <div className="top-educators-wrapper-c2">
           <Wrapper>
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='tet-online-coaching' subCategorySlug='bihar-shikshak-bharti' />
+        <Batches slug="bpsc-exam" subCategorySlug="bihar-shikshak-bharti" />
         <Testimonials />
         <div>
           <Wrapper>

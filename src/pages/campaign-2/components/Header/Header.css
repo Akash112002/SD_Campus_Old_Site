@@ -1,6 +1,7 @@
 .header-wrapper {
   background: var(--campPrimary);
   margin-bottom: 2rem;
+  margin-top: 4rem;
 }
 
 .header-container {
@@ -158,6 +159,7 @@ select {
   display: flex;
   align-items: center;
   border-radius: 4px;
+  justify-content: space-between;
 }
 
 .number-container>input,
@@ -180,6 +182,7 @@ select {
   font-size: 0.7rem;
   color: #039447;
   cursor: pointer;
+  margin-right: 7px;
 }
 
 .input-sub-btn {
@@ -192,6 +195,10 @@ select {
   color: #fff;
   border-radius: 4px;
   cursor: pointer;
+}
+
+.verify-tick-icon {
+  font-size: 1.3rem;
 }
 
 @media (max-width: 768px) {
@@ -270,4 +277,14 @@ select {
   .header-form-box>h1 {
     font-size: 1.4rem;
   }
+<<<<<<< HEAD
 }
+
+@media (max-width: 350px) {
+  .header-wrapper {
+    width: 111%;
+  }
+}
+=======
+}
+>>>>>>> hotfix-1.0.0
