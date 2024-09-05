@@ -77,7 +77,7 @@ const Header = ({ data, img }) => {
           : data?.category,
         utm_source: params.get("utm_source")
           ? params.get("utm_source")
-          : "direct_search",
+          : "landing_page",
         utm_medium: params.get("utm_medium")
           ? params.get("utm_medium")
           : "sdcampuswebsite",
@@ -107,7 +107,7 @@ const Header = ({ data, img }) => {
             : data?.category,
           utm_source: params.get("utm_source")
             ? params.get("utm_source")
-            : "direct_search",
+            : "landing_page",
           utm_medium: params.get("utm_medium")
             ? params.get("utm_medium")
             : "sdcampuswebsite",
