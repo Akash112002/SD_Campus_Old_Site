@@ -43,6 +43,57 @@ const UGC_Net = () => {
     <>
       <div>
         <TopNav />
+        <HeadProvider>
+          <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+          <Meta name="viewport" content="width=device-width,initial-scale=1" />
+          <Link
+            rel="apple-touch-icon"
+            href="https://www.sdcampus.com/logo.png"
+          />
+          <Link rel="manifest" href="./site.webmanifest" />
+          <Title>Best UGC NET Exam Coaching at Affordable Price</Title>
+          <Meta
+            name="description"
+            content="Study Material for UGC NET Exam, Affordable Online Shopping, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more"
+          />
+          <Meta
+            name="keywords"
+            content="SD, ugcnet SD Campus, sdcampus, sd campus website, student's dream campus"
+          />
+          <Meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          />
+          <Link rel="canonical" href={window.location.href} />
+          <Meta property="og:locale" content="en_US" />
+          <Meta property="og:site_name" content="SD Campus" />
+          <Meta property="og:type" content="website" />
+          <Meta
+            property="og:title" content="SD Campus:Best UGC NET Exam Coaching at Affordable Price" />
+          <Meta property="og:description"
+            content="Study Material for UGC NET Exam, Affordable Online Shopping, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more"
+          />
+          <Meta
+            property="og:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+          <Meta property="og:image:width" content="560" />
+          <Meta property="og:image:height" content="292" />
+          <Meta property="og:url" content={window.location.href} />
+          <Meta name="twitter:card" content="summary_large_image" />
+          <Meta
+            name="twitter:title"
+            content="SD Campus:Best UGC NET Exam Coaching at Affordable Price"
+          />
+          <Meta
+            name="twitter:description"
+            content="Study Material for UGC NET Exam, Affordable Online Shopping, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more"
+          />
+          <Meta
+            name="twitter:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+        </HeadProvider>
         <Navbar />
         <Header data={headerCont} />
         <ExamPrepration data={examPrep} />
@@ -52,7 +103,7 @@ const UGC_Net = () => {
             <TopEducators from="campaign2" />
           </Wrapper>
         </div>
-        <Batches slug='ugc-net-exams'/>
+        <Batches slug='ugc-net-exams' />
         <Testimonials />
         <div>
           <Wrapper>
