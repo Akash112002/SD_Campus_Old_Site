@@ -3,8 +3,6 @@ import "./MyProfile.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
-import profileIcon from "../../assets/profile.png";
-import cameraIcon from "../../assets/camera.png";
 import { FaRegCircleUser } from "react-icons/fa6";
 import { MdAutoStories } from "react-icons/md";
 import { MdOutlineCardTravel } from "react-icons/md";
