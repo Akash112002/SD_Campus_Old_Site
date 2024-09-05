@@ -72,7 +72,62 @@ const CampaignPage = () => {
   return (
     <>
       <div>
-        {/* <TopNav data={topNav} /> */}
+        <TopNav />
+        <HeadProvider>
+          <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
+          <Meta name="viewport" content="width=device-width,initial-scale=1" />
+          <Link
+            rel="apple-touch-icon"
+            href="https://www.sdcampus.com/logo.png"
+          />
+          <Link rel="manifest" href="./site.webmanifest" />
+          <Title>BPSC Exam Coaching at SD Campus</Title>
+          <Meta
+            name="description"
+            content="Crack BPSC exam with India's best coaching institute. SD Campus is one of the best coaching institute for BPSC TRE Exam."
+          />
+          <Meta
+            name="keywords"
+            content="SD, SD Campus, sdcampus, sd campus website, student's dream campus"
+          />
+          <Meta
+            name="robots"
+            content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+          />
+          <Link rel="canonical" href={window.location.href} />
+          <Meta property="og:locale" content="en_US" />
+          <Meta property="og:site_name" content="SD Campus" />
+          <Meta property="og:type" content="website" />
+          <Meta
+            property="og:title"
+            content="SD Campus:BPSC Exam Coaching at SD Campus"
+          />
+          <Meta
+            property="og:description"
+            content="Crack BPSC exam with India's best coaching institute. SD Campus is one of the best coaching institute for BPSC TRE Exam."
+          />
+          <Meta
+            property="og:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+          <Meta property="og:image:width" content="560" />
+          <Meta property="og:image:height" content="292" />
+          <Meta property="og:url" content={window.location.href} />
+          <Meta name="twitter:card" content="summary_large_image" />
+          <Meta
+            name="twitter:title"
+            content="SD Campus:BPSC Exam Coaching at SD Campus"
+          />
+          <Meta
+            name="twitter:description"
+            content="Crack BPSC exam with India's best coaching institute. SD Campus is one of the best coaching institute for BPSC TRE Exam."
+          />
+          <Meta
+            name="twitter:image"
+            content="https://www.sdcampus.com/feature_image.png"
+          />
+        </HeadProvider>
+
         <Navbar />
         <Header data={headerCont} img={img} />
         <CourseOffering />
