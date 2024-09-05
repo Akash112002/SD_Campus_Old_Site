@@ -2,7 +2,7 @@
   width: 100%;
   background: #f2ecff;
   /* margin-top: -0.2rem; */
-  /* box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1); */
+  box-shadow: 1px 2px 8px 1px rgba(0, 0, 0, 0.1);
   display: flex;
   align-items: center;
   padding: 10px 0px;

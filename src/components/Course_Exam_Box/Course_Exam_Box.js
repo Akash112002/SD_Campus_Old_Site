@@ -30,8 +30,6 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
 
   const title = "";
   const shareUrl = "https://sdcampus.onelink.me/rnhk/SDCampusApp";
-  // console.log('HHH', courses)
-
 
   return (
     <div style={{ width: "100%" }}>
@@ -222,10 +220,22 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   fontSize: "17px",
                                 }}
                               >
-                                {item?.validity?.length > 0 ? `₹${item.validity[item?.validity?.length - 1]?.salePrice} ` : `₹${item.salePrice} `}
+                                {item?.validity?.length > 0
+                                  ? `₹${item.validity[item?.validity?.length - 1]
+                                    ?.salePrice
+                                  } `
+                                  : `₹${item.salePrice} `}
                               </span>
                               <span>
-                                <del> {item?.validity?.length > 0 ? `₹${item.validity[item?.validity?.length - 1]?.regularPrice} ` : `₹${item.realPrice} `}  </del>
+                                <del>
+                                  {" "}
+                                  {item?.validity?.length > 0
+                                    ? `₹${item.validity[
+                                      item?.validity?.length - 1
+                                    ]?.regularPrice
+                                    } `
+                                    : `₹${item.realPrice} `}{" "}
+                                </del>
                               </span>
                             </p>
                           )}
@@ -295,7 +305,21 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                       `/learning/${item?.category?.slug}/${item?.batchSlug || "batch-name"
                                       }/checkout`,
                                       {
-                                        state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] ? item?.validity[item?.validity?.length - 1] : { id: '', salePrice: item?.salePrice, regularPrice: item?.realPrice } },
+                                        state: {
+                                          id: item?.id,
+                                          payModal: true,
+                                          selectedValidity: item?.validity[
+                                            item?.validity?.length - 1
+                                          ]
+                                            ? item?.validity[
+                                            item?.validity?.length - 1
+                                            ]
+                                            : {
+                                              id: "",
+                                              salePrice: item?.salePrice,
+                                              regularPrice: item?.realPrice,
+                                            },
+                                        },
                                       }
                                     );
                                   } else {
@@ -304,7 +328,14 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                       }/${item?.category?.slug || "category"}/${item?.batchSlug || "batch-name"
                                       }`,
                                       {
-                                        state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] },
+                                        state: {
+                                          id: item?.id,
+                                          payModal: true,
+                                          selectedValidity:
+                                            item?.validity[
+                                            item?.validity?.length - 1
+                                            ],
+                                        },
                                       }
                                     );
                                   }
@@ -427,17 +458,32 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 fontSize: "17px",
                               }}
                             >
-                              ₹{item.validity[item?.validity?.length - 1]?.salePrice}{" "}
+                              ₹
+                              {
+                                item.validity[item?.validity?.length - 1]
+                                  ?.salePrice
+                              }{" "}
                             </span>
                             <span>
-                              <del> ₹{item.validity[item?.validity?.length - 1]?.regularPrice}</del>
+                              <del>
+                                {" "}
+                                ₹
+                                {
+                                  item.validity[item?.validity?.length - 1]
+                                    ?.regularPrice
+                                }
+                              </del>
                             </span>
                           </p>
                         )}
                         <p className="course_discount">
                           {(
-                            ((item.validity[item?.validity?.length - 1]?.regularPrice - item.validity[item?.validity?.length - 1]?.salePrice) /
-                              item.validity[item?.validity?.length - 1]?.regularPrice) *
+                            ((item.validity[item?.validity?.length - 1]
+                              ?.regularPrice -
+                              item.validity[item?.validity?.length - 1]
+                                ?.salePrice) /
+                              item.validity[item?.validity?.length - 1]
+                                ?.regularPrice) *
                             100
                           ).toFixed(0)}
                           % OFF
@@ -473,12 +519,26 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         onClick={() => {
                           if (from !== "test") {
                             if (localStorage.getItem("isLoggedIn")) {
-
-
                               navigate(
                                 `${from == "after-login" ? "/learning" : ""}/${item?.category?.slug || "category"
                                 }/${item?.batchSlug || "batch-name"}`,
-                                { state: { id: item?.id, payModal: true, selectedValidity: item?.validity[item?.validity?.length - 1] ? item?.validity[item?.validity?.length - 1] : { id: '', salePrice: item?.salePrice, regularPrice: item?.realPrice } } }
+                                {
+                                  state: {
+                                    id: item?.id,
+                                    payModal: true,
+                                    selectedValidity: item?.validity[
+                                      item?.validity?.length - 1
+                                    ]
+                                      ? item?.validity[
+                                      item?.validity?.length - 1
+                                      ]
+                                      : {
+                                        id: "",
+                                        salePrice: item?.salePrice,
+                                        regularPrice: item?.realPrice,
+                                      },
+                                  },
+                                }
                               );
                             } else {
                               navigate(
@@ -723,10 +783,9 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
             ))}
         </div>
       ) : (
-        <NotFound title="Courses" />
-      )
-      }{" "}
-    </div >
+        <NotFound title="Courses" from={from} />
+      )}{" "}
+    </div>
   );
 };
 

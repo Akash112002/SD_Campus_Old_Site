@@ -76,6 +76,19 @@
   color: var(--dimBlack);
 }
 
+.save_change_btn {
+  margin-top: 20px !important;
+  color: #fff !important;
+  width: 400px !important;
+  font-weight: 500 !important;
+  height: 50px !important;
+  flex-shrink: 0 !important;
+  border-radius: 50px !important;
+  background: var(--Primary--Color, rgba(150, 3, 242, 0.75)) !important;
+  text-transform: capitalize !important;
+  font-size: 1.1rem !important;
+}
+
 @media (max-width: 550px) {
   .profile_upload_icon {
     height: 7rem;
