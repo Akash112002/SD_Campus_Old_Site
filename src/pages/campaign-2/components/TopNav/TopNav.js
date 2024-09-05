@@ -16,6 +16,13 @@ const TopNav = ({ data }) => {
   //     nextArrow: <CustomNextArrow />,
   //   };
 
+  const handleClickScroll = () => {
+    const element = document.getElementById("book-demo");
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <div className="alert-wrapper">
@@ -27,8 +34,13 @@ const TopNav = ({ data }) => {
             </p>
           </div>
           <div className="top-nav-btn-wrapper">
+<<<<<<< HEAD
             <p>{data?.title} </p>
             <button>Register Now</button>
+=======
+            <p>For BPSC Examination </p>
+            <button onClick={handleClickScroll}>Register Now</button>
+>>>>>>> hotfix-1.0.0
           </div>
         </div>
       </div>

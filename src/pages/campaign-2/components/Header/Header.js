@@ -295,7 +295,7 @@ const Header = ({ data, img }) => {
                       <option value="class1">Class 1</option>
                       <option value="class2">Class 2</option>
                       <option value="class3">Class 3</option>
-                    </select>
+                    </select> */}
                   </div>
 
                   {!sendOtpToPhoneData?.status && (
