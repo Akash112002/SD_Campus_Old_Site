@@ -19,7 +19,7 @@ const Testimonials = ({ data }) => {
             <span style={{ color: "var(--campSecondary)" }}> Stories</span>
           </h1>
           <div className="camp-testi-container">
-            {data.map((item, index) => (
+            {data?.map((item, index) => (
               <div className="camp-testi-box" key={index}>
                 <div className="camp-testi-left">
                   <div className="testi-quote">

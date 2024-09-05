@@ -277,7 +277,6 @@ select {
   .header-form-box>h1 {
     font-size: 1.4rem;
   }
-<<<<<<< HEAD
 }
 
 @media (max-width: 350px) {
@@ -285,6 +284,3 @@ select {
     width: 111%;
   }
 }
-=======
-}
->>>>>>> hotfix-1.0.0

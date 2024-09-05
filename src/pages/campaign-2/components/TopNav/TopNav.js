@@ -34,13 +34,8 @@ const TopNav = ({ data }) => {
             </p>
           </div>
           <div className="top-nav-btn-wrapper">
-<<<<<<< HEAD
             <p>{data?.title} </p>
             <button>Register Now</button>
-=======
-            <p>For BPSC Examination </p>
-            <button onClick={handleClickScroll}>Register Now</button>
->>>>>>> hotfix-1.0.0
           </div>
         </div>
       </div>
