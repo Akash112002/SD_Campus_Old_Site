@@ -2423,7 +2423,8 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
-          // localStorage.setItem('token', res?.data?.data?.token)
+          localStorage.setItem('token', res?.data?.data)
+         
           // localStorage.setItem('isLoggedIn', true)
           // navigate('/')
         }
