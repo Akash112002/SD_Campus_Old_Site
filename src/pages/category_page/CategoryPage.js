@@ -172,7 +172,7 @@ const CategoryPage = ({ title, from }) => {
 
     getallYoutube(location?.state?.id);
   }, [slug, subCategorySlug]);
-  // console.log("FAQ IN CATEGORY", faq)
+
   const limit = 8;
   const handleTypeChange = (type) => {
     if (type == "free") {
@@ -243,7 +243,7 @@ const CategoryPage = ({ title, from }) => {
 
   useEffect(() => {
     const element = document.getElementById("sub-cat-cont");
-   
+
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
     }
@@ -835,7 +835,7 @@ const CategoryPage = ({ title, from }) => {
             <Wrapper>
               {" "}
               {/* <Faq data={faq} staticData={false} /> */}
-              <NewAccordian />
+              {faq?.length > 0 && <NewAccordian data={faq} />}
             </Wrapper>
           </div>
         </div >
