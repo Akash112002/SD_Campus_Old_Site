@@ -1,7 +1,6 @@
 import React, { useContext } from "react";
 import "./Shishak.css";
 import banner from "../../../assets/shishakBanner.png";
-import batchPoster from "../../../assets/batchPoster.png";
 import { MdOutlineMapsUgc } from "react-icons/md";
 import { IoMdAlarm } from "react-icons/io";
 import { MdOutlineWorkspacePremium } from "react-icons/md";
@@ -17,7 +16,6 @@ import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
-import Faq from "../../courses/asked_Ques/Faq";
 import { IoPlayOutline } from "react-icons/io5";
 import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";

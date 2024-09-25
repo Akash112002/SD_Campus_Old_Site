@@ -4,12 +4,6 @@ import Typography from "@material-ui/core/Typography";
 import { makeStyles, withStyles } from "@material-ui/core/styles";
 import Button from "@material-ui/core/Button";
 import IconButton from "@material-ui/core/IconButton";
-import BookmarkIcon from "@material-ui/icons/Bookmark";
-import FastRewindIcon from "@material-ui/icons/FastRewind";
-import FastForwardIcon from "@material-ui/icons/FastForward";
-import { RiForward10Fill } from "react-icons/ri";
-import { MdReplay10 } from "react-icons/md";
-import { CiSettings } from "react-icons/ci";
 import PlayArrowIcon from "@material-ui/icons/PlayArrow";
 import Replay10Icon from "@mui/icons-material/Replay10";
 import Forward10Icon from "@mui/icons-material/Forward10";
@@ -21,7 +15,6 @@ import VolumeUp from "@material-ui/icons/VolumeUp";
 import VolumeDown from "@material-ui/icons/VolumeDown";
 import VolumeMute from "@material-ui/icons/VolumeOff";
 import FullScreen from "@material-ui/icons/Fullscreen";
-import Popover from "@material-ui/core/Popover";
 import SettingsIcon from '@mui/icons-material/Settings';
 import "./Controls.css";
 import { Avatar } from "@mui/material";
@@ -186,7 +179,7 @@ const Controls = forwardRef(
 
     return (
       <div ref={ref} className={classes.controlsWrapper} onClick={() => {
-       
+
       }}>
         <Grid
           container

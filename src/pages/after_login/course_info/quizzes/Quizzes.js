@@ -1,10 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./Quizzes.css";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
-import { FaRegCircleQuestion } from "react-icons/fa6";
-import { GrDocumentText } from "react-icons/gr";
-import { IoMdTime } from "react-icons/io";
-import { IoLanguageOutline } from "react-icons/io5";
 import { NavLink, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";

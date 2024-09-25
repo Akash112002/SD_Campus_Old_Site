@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./ApplyOffers.css";
-import poster from "../../../assets/poster1.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";

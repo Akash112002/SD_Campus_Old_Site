@@ -3,16 +3,8 @@ import React, { useContext, useEffect, useState } from "react";
 import NavBar from "../../../../NavBar/NavBar";
 import SideBar from "../../../../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../../../../context/courses/Courses";
-import { FaArrowLeftLong } from "react-icons/fa6";
-import { IoShareSocialOutline } from "react-icons/io5";
-import { MdOutlineRemoveRedEye } from "react-icons/md";
-import { HiOutlineViewGrid } from "react-icons/hi";
-import { IoDocumentTextOutline } from "react-icons/io5";
-import { IoMdArrowDropdown, IoMdArrowDropup, IoMdArrowUp } from "react-icons/io";
-import { IoBulbOutline } from "react-icons/io5";
 import { unstable_useViewTransitionState, useNavigate, useParams } from "react-router-dom";
 import { Box, CircularProgress } from "@mui/material";
-import PDFViewer from "./Pdf/PDFViewer";
 import sample from '../../../../../../Sample_Document.pdf'
 import './EbookPdf.css'
 
@@ -104,7 +96,7 @@ const EbookPdf = () => {
 
             // Prevent F12 key and Ctrl+Shift+I (Chrome & Firefox)
             window.addEventListener('keydown', function (event) {
-               
+
                 if (
                     event.key === 'F12' ||
                     (event.ctrlKey && event.shiftKey && event.key === 'I')

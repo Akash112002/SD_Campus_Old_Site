@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./CoursesDescription.css";
-import { BsArrowRight } from "react-icons/bs";
 import { CoursesData } from "../../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 import Counselling from "../components/counselling/Counselling";

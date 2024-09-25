@@ -6,7 +6,6 @@ import Wrapper from "../../../../../components/Wrapper/Wrapper";
 
 import SubjectTabs from "./subject_tabs/SubjectTabs";
 import { useLocation, useNavigate } from "react-router-dom";
-import SideBar from "../../../../../components/Sidebar/SideBar";
 
 const SubjectDetails = ({ from }) => {
   const location = useLocation();

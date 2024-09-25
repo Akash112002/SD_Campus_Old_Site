@@ -1,6 +1,5 @@
 import React from "react";
 import "./Testimonials.css";
-import testi from "../../../../assets/campaign-2/testi.png";
 import upper from "../../../../assets/campaign-2/upper.png";
 import lower from "../../../../assets/campaign-2/lower.png";
 import Wrapper from "../../../../components/Wrapper/Wrapper";

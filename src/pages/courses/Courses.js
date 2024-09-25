@@ -17,7 +17,6 @@ import TopEducators from "../home/topEducators/TopEducators";
 import Refer from "../home/refer/Refer";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "./asked_Ques/Faq";
-import ExamPrepration from "./start_exam_prepration/ExamPrepration";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";

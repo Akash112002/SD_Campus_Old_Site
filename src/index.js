@@ -3,7 +3,6 @@ import ReactDOM from "react-dom/client";
 import "./index.css";
 import App from "./App";
 import { HashRouter, BrowserRouter } from "react-router-dom";
-import { Login } from "@mui/icons-material";
 import { CoursesDataContext } from "./context/courses/Courses";
 import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 import CacheBuster from "react-cache-buster";
@@ -11,8 +10,6 @@ import packageInfo from "../package.json";
 import { HelmetProvider } from "react-helmet-async";
 
 import { HeadProvider, Title, Link, Meta } from "react-head";
-import { Helmet } from "react-helmet";
-import SmoothScroll from "./components/SmoothScroll/SmoothScroll";
 import "react-lazy-load-image-component/src/effects/blur.css";
 import TagManager from "react-gtm-module";
 

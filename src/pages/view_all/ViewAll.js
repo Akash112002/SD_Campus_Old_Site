@@ -6,7 +6,6 @@ import Footer from "../../components/Footer/Footer";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "../courses/asked_Ques/Faq";
 import { CircularProgress, MenuItem, Select, Stack } from "@mui/material";
-import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -32,11 +31,11 @@ const ViewAll = () => {
   const navigate = useNavigate();
 
 
-  const { slug , subCategorySlug } = useParams();
+  const { slug, subCategorySlug } = useParams();
   useEffect(() => {
-    if( ["" , null , undefined].includes(subCategorySlug)){
-      getCourses(slug );
-    }else{
+    if (["", null, undefined].includes(subCategorySlug)) {
+      getCourses(slug);
+    } else {
       getCourses(slug, 100, "CategoryPage", subCategorySlug);
     }
     // getCourses(slug );

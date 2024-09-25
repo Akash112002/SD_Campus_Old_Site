@@ -1,17 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Home.css";
-import banner from "../../../assets/after-login-banner.png";
-import AfterLoginTabs from "../../../pages/after_login/LoginTabs";
-import Wrapper from "../../../components/Wrapper/Wrapper";
-import todayClasses from "../../../assets/todayclasses.png";
-import { IoMdTime } from "react-icons/io";
 import CourseExamBox from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { GoGift } from "react-icons/go";
 import { MdContentCopy } from "react-icons/md";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoShareSocialOutline } from "react-icons/io5";
 import referCoin from "../../../assets/coin1.png";
-import channel from "../../../assets/channel.png";
 import facebook from "../../../assets/socials/facebook.png";
 import instagram from "../../../assets/socials/instagram.png";
 import linkedin from "../../../assets/socials/linkedin.png";
@@ -120,7 +114,7 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (isLoggedIn) {
-      
+
       getCourses(dropdownCategory, 4, "CategoryPage");
       if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
       else { getBanner(selectedCategoryId, 'WEB'); }

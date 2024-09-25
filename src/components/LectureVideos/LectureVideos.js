@@ -1,10 +1,7 @@
 import React from "react";
 import "./LectureVideos.css";
-import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
 import { NavLink, useNavigate } from "react-router-dom";
-import { IoCalendarOutline } from "react-icons/io5";
-import { GoClock } from "react-icons/go";
 import CryptoJS from "crypto-js";
 import moment from "moment";
 import toast, { Toaster } from "react-hot-toast";

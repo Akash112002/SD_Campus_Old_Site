@@ -2,10 +2,7 @@ import { useContext } from "react"
 import SideBar from "../../../../components/Sidebar/SideBar"
 // import CourseDetails from "../../../course_details/CourseDetails"
 import NavBar from "../../NavBar/NavBar"
-import Course_Details from "../../course_details/Course_Details"
-import MyCourses from "../../my_courses/MyCourses"
 import { CoursesData } from "../../../../context/courses/Courses"
-import CourseInfo from "../../course_info/CourseInfo"
 import SubjectDetails from "../../course_info/subjects/subject_detail/SubjectDetails"
 
 

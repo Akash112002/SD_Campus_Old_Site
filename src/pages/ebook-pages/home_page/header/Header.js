@@ -9,8 +9,6 @@ import { div, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
-import { RiArrowDropDownLine } from "react-icons/ri";
-import { RiArrowDropUpLine } from "react-icons/ri";
 import { FaAngleDown } from "react-icons/fa6";
 import { FaAngleUp } from "react-icons/fa6";
 

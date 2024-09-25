@@ -3,11 +3,7 @@ import { useContext, useEffect, useState } from "react"
 import SideBar from "../../../../components/Sidebar/SideBar"
 // import CourseDetails from "../../../course_details/CourseDetails"
 import NavBar from "../../NavBar/NavBar"
-import Course_Details from "../../course_details/Course_Details"
-import MyCourses from "../../my_courses/MyCourses"
 import { CoursesData } from "../../../../context/courses/Courses"
-import { Skeleton, Stack } from "@mui/material";
-import MyProfile from "../../../my_profile/MyProfile"
 import MyPurchase from "../../../my_purchase/MyPurchase"
 
 

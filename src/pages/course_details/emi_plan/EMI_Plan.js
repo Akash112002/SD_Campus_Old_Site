@@ -1,13 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./EMI_Plan.css";
-import { HiOutlineCurrencyRupee } from "react-icons/hi";
-import Switch from "@mui/material/Switch";
 import { MdOutlineLocalOffer } from "react-icons/md";
 import { useNavigate } from "react-router";
 import { CoursesData } from "../../../context/courses/Courses";
-import { FaHandHoldingHeart } from "react-icons/fa";
-import { MdOutlineSecurity } from "react-icons/md";
-import { MdOutlineCastForEducation } from "react-icons/md";
 import toast, { Toaster } from "react-hot-toast";
 import emiPic1 from "../../../assets/emiPic1.png";
 import emiPic2 from "../../../assets/emiPic2.png";

@@ -1,17 +1,12 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./MyCourses.css";
 import Navbar from "../../../components/Navbar/Navbar";
-import Footer from "../../../components/Footer/Footer";
 import AfterLoginTabs from "../../../pages/after_login/LoginTabs";
 import Wrapper from "../../../components/Wrapper/Wrapper";
-import coursePic from "../../../assets/exams.png";
 import { IoCalendarOutline } from "react-icons/io5";
-import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../../context/courses/Courses";
 import VideoBox from "../../../components/YT_Video_Box/VideoBox";
-import poster1 from "../../../assets/category/poster1.png";
 import { NavLink, redirect, useNavigate } from "react-router-dom";
-import { Button, Card, Typography } from "@mui/material";
 import NotFound from "../../../components/NotFound/NotFound";
 import CloseIcon from "@mui/icons-material/Close";
 import Banner from "../../home/banner/Banner";

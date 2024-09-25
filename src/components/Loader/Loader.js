@@ -1,5 +1,4 @@
 import React, { useContext } from "react";
-import { CircularProgress } from "@mui/material";
 import { CoursesData } from "../../context/courses/Courses";
 import logo from "../../assets/logo.png";
 import "./Loader.css";

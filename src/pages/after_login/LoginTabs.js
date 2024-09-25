@@ -5,11 +5,9 @@ import Tab from "@mui/material/Tab";
 import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import PaidCourses from "./After_login_courses/PaidCourses";
-import AllCourses from "./After_login_courses/AllCourses";
 import FreeCourses from "./After_login_courses/FreeCourses";
 import '../../pages/after_login/my_courses/MyCourses.css'
 import { pushToDataLayer } from "../../gtm/gtm";
-import { Calculate } from "@mui/icons-material";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;

@@ -17,7 +17,6 @@ import ReviewModal from "../../../../../../components/Review_Modal/ReviewModal";
 import Report from "../../../../two-way/Twoway-tabs/report/Report";
 import { Avatar, Stack } from "@mui/material";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
-import { Toaster } from "react-hot-toast";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import ReplyIcon from "@mui/icons-material/Reply";

@@ -3,16 +3,6 @@ import "./EbookHeader.css";
 import { FaArrowLeftLong } from "react-icons/fa6";
 import { IoShareSocialOutline } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
-import CancelIcon from "@mui/icons-material/Cancel";
-import { FaFacebookSquare } from "react-icons/fa";
-import { RiTwitterXFill } from "react-icons/ri";
-import { FaWhatsappSquare } from "react-icons/fa";
-import {
-  FacebookShareButton,
-  TwitterShareButton,
-  WhatsappShareButton,
-} from "react-share";
 
 const EbookHeader = () => {
   const navigate = useNavigate();

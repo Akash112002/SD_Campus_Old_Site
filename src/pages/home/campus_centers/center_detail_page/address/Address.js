@@ -1,7 +1,5 @@
 import React from "react";
 import "./Address.css";
-import mapImg from "../../../../../assets/centers/location.png";
-import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
 const Address = () => {
   const position = { lat: 28.6783816, lng: 77.2764479 };
   return (

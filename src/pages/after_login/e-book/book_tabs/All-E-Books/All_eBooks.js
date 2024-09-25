@@ -3,7 +3,6 @@ import E_Book_Box from "../../../../../components/E_Book_Box/E_Book_Box";
 import "./All_ebooks.css";
 import { MdTune } from "react-icons/md";
 import { IoMdArrowDropdown } from "react-icons/io";
-import { CircularProgress } from "@mui/material";
 import { LuMinus, LuPlus } from "react-icons/lu";
 
 const All_eBooks = ({ ebooks, setFilter, filter }) => {
@@ -88,7 +87,7 @@ const All_eBooks = ({ ebooks, setFilter, filter }) => {
                               id={"all"}
                               name="tags"
                               type="radio"
-                              // defaultChecked={true}
+                            // defaultChecked={true}
                             />
                           </div>
                           {tagsArray?.map((item, index) => {

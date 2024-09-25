@@ -1,7 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./TestSeries.css";
 import "../home/HomePage.css";
-import Banner from "../home/banner/Banner";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import NewTestSeries from "./newtestseries/NewTestSeries";
 import Refer from "../home/refer/Refer";

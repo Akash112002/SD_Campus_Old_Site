@@ -3,15 +3,12 @@ import "./ExamsDetails.css";
 // import NavBar from "../exams/navbar/NavBar";
 import Footer from "../../components/Footer/Footer";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import examDetailImg from "../../assets/exmas/article1.png";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
-import { CircularProgress } from "@mui/material";
 import LatestArticles from "../../components/Latest_Articles/LatestArticles";
 import DOMPurify from "dompurify";
 import { Helmet } from "react-helmet-async";
 import Navbar from "../../components/Navbar/Navbar";
-import MetaTags from "../../components/MetaData/MetaTag";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import Loader from "../../components/Loader/Loader";
 const ExamsDetails = () => {

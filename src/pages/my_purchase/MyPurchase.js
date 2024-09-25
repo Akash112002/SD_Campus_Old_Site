@@ -1,13 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./MyPurchase.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import purchase_img from "../../assets/purchase_img.png";
 import { GrDownload } from "react-icons/gr";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-import { Category, Instagram } from "@mui/icons-material";
 import axios from "axios";
 import { IoMdArrowDropdown } from "react-icons/io";
 

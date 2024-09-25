@@ -3,7 +3,6 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
-import { TextField } from '@mui/material';
 import { CoursesData } from '../../context/courses/Courses';
 import './NameModal.css'
 import toast, { Toaster } from "react-hot-toast";

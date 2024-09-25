@@ -1,9 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./SimilarCourses.css";
-import poster from "../../../assets/poster1.png";
-import { LuRadio } from "react-icons/lu";
 import { CoursesData } from "../../../context/courses/Courses";
-import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 

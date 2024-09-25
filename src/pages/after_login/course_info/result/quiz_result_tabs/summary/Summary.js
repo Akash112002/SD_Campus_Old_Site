@@ -4,16 +4,10 @@ import { PieChart } from "@mui/x-charts/PieChart";
 import { useDrawingArea } from "@mui/x-charts/hooks";
 import { styled } from "@mui/material/styles";
 import performance from "../../../../../../assets/performance.png";
-import pencil from "../../../../../../assets/pencil.png";
-import notepad from "../../../../../../assets/notepad.png";
-import correct from "../../../../../../assets/correct.png";
-import { FaAngleDown } from "react-icons/fa6";
 import Pagination from "@mui/material/Pagination";
 import Stack from "@mui/material/Stack";
 import { CircularProgressbar } from "react-circular-progressbar";
 import "react-circular-progressbar/dist/styles.css";
-import { green } from "@mui/material/colors";
-import { GiConsoleController } from "react-icons/gi";
 import QuizQuestion from "../components/QuizQuestion";
 
 // const data = [{ value: 5 }, { value: 10 }, { value: 15 }];

@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Header.css";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
-import teachers from "../../../../assets/campaign-2/group.png";
 import { CoursesData } from "../../../../context/courses/Courses";
 import toast from "react-hot-toast";
 import { useSearchParams } from "react-router-dom";
