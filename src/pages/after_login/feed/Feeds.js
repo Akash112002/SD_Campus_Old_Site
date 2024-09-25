@@ -1,12 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Feeds.css";
-import feedIcon from "../../../assets/feedicon.png";
-import feedImg from "../../../assets/feedImg.png";
 import { GrView } from "react-icons/gr";
 import { IoIosHeartEmpty } from "react-icons/io";
 import { IoIosHeart } from "react-icons/io";
 import { GoCommentDiscussion } from "react-icons/go";
-import { RxAvatar } from "react-icons/rx";
 import { NavLink, useNavigate } from "react-router-dom";
 import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";

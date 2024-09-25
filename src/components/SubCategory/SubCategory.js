@@ -1,6 +1,5 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./SubCategory.css";
-import { Title } from "react-head";
 import { useNavigate, useParams } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { CoursesData } from "../../context/courses/Courses";

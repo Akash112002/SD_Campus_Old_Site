@@ -1,11 +1,8 @@
 import React, { useEffect } from "react";
 import "./Centers.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
-import centerImg from "../../../assets/center.png";
 import { MdArrowRightAlt } from "react-icons/md";
-import { IoIosPlayCircle } from "react-icons/io";
 import { NavLink } from "react-router-dom";
-import { pushToDataLayer } from "../../../gtm/gtm";
 
 const Centers = () => {
 

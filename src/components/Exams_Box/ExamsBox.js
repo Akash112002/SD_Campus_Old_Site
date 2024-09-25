@@ -1,9 +1,6 @@
 import React, { useContext, useEffect } from "react";
 import "./ExamsBox.css";
 import Wrapper from "../Wrapper/Wrapper";
-import examboximg1 from "../../assets/exmas/article1.png";
-import examboximg2 from "../../assets/exmas/article2.png";
-import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import { Stack } from "@mui/material";
 

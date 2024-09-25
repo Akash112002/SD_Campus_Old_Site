@@ -1,8 +1,6 @@
 import React, { useContext } from "react";
 import "./UpcomingClasses.css";
 import { IoMdTime } from "react-icons/io";
-import { CiCalendarDate } from "react-icons/ci";
-import { CoursesData } from "../../../../context/courses/Courses";
 import notfoundimg from "../../../../assets/noclassicon.png";
 
 const UpcomingClasses = ({ upcomingClasses }) => {

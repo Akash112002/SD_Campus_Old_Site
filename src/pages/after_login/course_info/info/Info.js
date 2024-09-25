@@ -1,26 +1,15 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Info.css";
 import { MdOutlineFileDownload } from "react-icons/md";
-import infoPoster from "../../../../assets/courseInfoposter.png";
-import VideoBox from "../../../../components/YT_Video_Box/VideoBox";
-import Educators from "../../../../components/Educators/Educators";
-import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { useNavigate } from "react-router-dom";
-import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
-import TopEducators from "../../../home/topEducators/TopEducators";
 import toast, { Toaster } from "react-hot-toast";
 import TodayClasses from "../../home/today_classes/TodayClasses";
 import UpcomingClasses from "../../home/upcoming_classes/UpcomingClasses";
-import { UpcomingOutlined } from "@mui/icons-material";
 import { CoursesData } from "../../../../context/courses/Courses";
-import CloseIcon from "@mui/icons-material/Close";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import CancelIcon from "@mui/icons-material/Cancel";
-import { FaFacebookSquare } from "react-icons/fa";
-import { RiTwitterXFill } from "react-icons/ri";
-import { FaWhatsappSquare } from "react-icons/fa";
 import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const Info = ({ data, setShowShareModal, showShareModal }) => {

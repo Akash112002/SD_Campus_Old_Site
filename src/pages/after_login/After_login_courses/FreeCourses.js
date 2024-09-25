@@ -1,5 +1,4 @@
 import React, { useContext, useEffect } from "react";
-import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../../context/courses/Courses";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import NotFound from "../../../components/NotFound/NotFound";

@@ -3,9 +3,6 @@ import "./CenterDetail.css";
 import Navbar from "../../../../components/Navbar/Navbar";
 import Footer from "../../../../components/Footer/Footer";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
-import CenterBox from "../../../../components/CenterBox/CenterBox";
-import WhySD from "../../sdCampus/WhySD";
-import TopEducators from "../../topEducators/TopEducators";
 import VisitCenter from "./visit_center/VisitCenter";
 import Result from "../../results/Result";
 import Testimonial from "../../testimonial/Testimonial";
@@ -18,7 +15,6 @@ import facility4 from "../../../../assets/centers/facility4.png";
 import facility5 from "../../../../assets/centers/facility5.png";
 import facility6 from "../../../../assets/centers/facility6.png";
 
-import Faq from "../../../courses/asked_Ques/Faq";
 import { Parents } from "./parents/Parents";
 import BookCounselling from "../../../course_details/book_counselling/BookCounselling";
 import header1 from "../../../../assets/centers/header1.png";

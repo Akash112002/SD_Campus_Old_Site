@@ -4,40 +4,18 @@ import "./Signup.css";
 import { Button, Typography } from "@mui/material";
 import logo from "../../../assets/login/logo.png";
 import IconButton from "@mui/material/IconButton";
-// import Input from '@mui/material/Input';
-// import FilledInput from '@mui/material/FilledInput';
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputLabel from "@mui/material/InputLabel";
 import InputAdornment from "@mui/material/InputAdornment";
-// import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from "@mui/material/FormControl";
-// import TextField from '@mui/material/TextField';
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
-// import googleIcon from "../../../assets/googleIcon.png";
-// import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate } from "react-router-dom";
-// import { StoreData } from "../../../context/Store";
-
-import { GoogleLogin } from '@react-oauth/google';
 import axios from "axios";
-import { jwtDecode } from "jwt-decode";
 import { createBrowserHistory } from 'history';
 import { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../context/courses/Courses";
 
 const history = createBrowserHistory();
 const Signup = () => {
-
-
-
-
-
-
-
-
-
-
   const navigate = useNavigate();
   const { register, signup } = useContext(CoursesData);
   const location = useLocation()

@@ -11,8 +11,6 @@ import { HiChevronRight } from "react-icons/hi2";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import Button from "@mui/material/Button";
-import Typography from "@mui/material/Typography";
 import Modal from "@mui/material/Modal";
 import { Box } from "@mui/material";
 import UpdateUserProfile from "./UpdateUserProfile/UpdateUserProfile";

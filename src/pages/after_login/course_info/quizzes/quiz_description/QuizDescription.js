@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./QuizDescription.css";
 import Wrapper from "../../../../../components/Wrapper/Wrapper";
-import banner from "../../../../../assets/quizbanner.png";
 import quizIcon from "../../../../../assets/quizicon.png";
 import quizTimer from "../../../../../assets/quiztimer.png";
 import QuizHeader from "../quiz_header/QuizHeader";

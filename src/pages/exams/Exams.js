@@ -1,10 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Exams.css";
-import Header from "./header/Header";
 import Latest_Articles from "./latest_articles/Latest_Articles";
 import Footer from "../../components/Footer/Footer";
-import TopCourses from "../home/top_courses/TopCourses";
-import Community from "./community/Community";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../context/courses/Courses";
 import { CircularProgress } from "@mui/material";

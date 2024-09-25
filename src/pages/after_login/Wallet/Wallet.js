@@ -5,7 +5,6 @@ import pointsImg from "../../../assets/earnpoints.png";
 import earnMoneyImg from "../../../assets/earnmoney.png";
 import { FaCaretRight } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
-import { IoMdInformationCircleOutline } from "react-icons/io";
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";

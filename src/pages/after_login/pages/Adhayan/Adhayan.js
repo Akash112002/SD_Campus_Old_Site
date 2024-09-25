@@ -2,10 +2,7 @@ import { useContext, useEffect } from "react";
 import SideBar from "../../../../components/Sidebar/SideBar";
 // import CourseDetails from "../../../course_details/CourseDetails"
 import NavBar from "../../NavBar/NavBar";
-import Course_Details from "../../course_details/Course_Details";
-import MyCourses from "../../my_courses/MyCourses";
 import { CoursesData } from "../../../../context/courses/Courses";
-import CourseInfo from "../../course_info/CourseInfo";
 import Home from "../../home/Home";
 import { useNavigate } from "react-router-dom";
 

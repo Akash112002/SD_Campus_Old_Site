@@ -3,23 +3,10 @@ import "./CategoryPage.css";
 import Navbar from "../../components/Navbar/Navbar";
 import Wrapper from "../../components/Wrapper/Wrapper";
 import Footer from "../../components/Footer/Footer";
-import NotFound from "../../components/NotFound/NotFound";
 import { CoursesData } from "../../context/courses/Courses";
 import Testimonial from "../home/testimonial/Testimonial";
-import Faq from "../courses/asked_Ques/Faq";
-import ExamPrepration from "../courses/start_exam_prepration/ExamPrepration";
 import { NavLink, useLocation, useNavigate, useParams } from "react-router-dom";
-import { LuRadio } from "react-icons/lu";
-import {
-  CircularProgress,
-  MenuItem,
-  Select,
-  Stack,
-  Typography,
-} from "@mui/material";
-import poster1 from "../../assets/category/poster1.png";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
-import ytposter from "../../assets/YT/poster.png";
 import playbtn from "../../assets/YT/playbtn.png";
 import "../home/banner/Banner.css";
 import "slick-carousel/slick/slick.css";
@@ -28,10 +15,8 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import { Link } from "react-router-dom";
 import BookCounselling from "../course_details/book_counselling/BookCounselling";
-import { Menu } from "@mui/icons-material";
 import { HeadProvider, Title, Meta } from "react-head";
 import { ToastBar, Toaster } from "react-hot-toast";
-import ReactPlayer from "react-player";
 import { MdOutlineCastForEducation } from "react-icons/md";
 import { MdOutlineFactCheck } from "react-icons/md";
 import { HiOutlineUsers } from "react-icons/hi2";
@@ -39,16 +24,13 @@ import TopEducators from "../home/topEducators/TopEducators";
 import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
-import iconImg from "../../assets/exams.png";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
-import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
 import BookBox from "../../components/Book_box/BookBox";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import Loader from "../../components/Loader/Loader";
 import { pushToDataLayer } from "../../gtm/gtm";
 import SubCategory from "../../components/SubCategory/SubCategory";
-import CategoryTabs from "../../components/Category_Tabs/CategoryTabs";
-import { stringify } from "postcss";
+import Faq from "../courses/asked_Ques/Faq";
 const style = {
   position: "absolute",
   top: "40%",

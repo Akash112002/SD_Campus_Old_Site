@@ -3,13 +3,8 @@ import "./DropdownOption.css";
 import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import { NavLink, useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
-import { selectClasses } from "@mui/material";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { FaAngleRight } from "react-icons/fa6";
-import img1 from "../../assets/img1.png";
-import img2 from "../../assets/img2.png";
-import img3 from "../../assets/img3.png";
-import img4 from "../../assets/img4.png";
 import { FaAngleDown } from "react-icons/fa6";
 
 const DropdownOption = ({

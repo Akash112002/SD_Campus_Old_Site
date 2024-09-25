@@ -1,18 +1,4 @@
-import { Category } from "@mui/icons-material";
 import axios from "axios";
-// import React, { useState } from 'react';
-
-// export const CoursesContext = React.createContext();
-
-// const CoursesProvider = ({ children }) => {
-
-//     return (
-//         <CoursesContext.Provider value={contextData}>
-//             {children}
-//         </CoursesContext.Provider>
-//     );
-// };
-
 import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
 import { useNavigate } from "react-router-dom";

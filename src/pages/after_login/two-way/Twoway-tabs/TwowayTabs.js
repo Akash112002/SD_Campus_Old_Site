@@ -11,9 +11,7 @@ import { FaRegStar } from "react-icons/fa";
 import { IoWarningOutline } from "react-icons/io5";
 import Info from "./info/Info";
 import Resourses from "./resourses/Resourses";
-import Rating from "./rating/Rating";
 import Report from "./report/Report";
-import { useScrollTrigger } from "@mui/material";
 import ReviewModal from "../../../../components/Review_Modal/ReviewModal";
 
 function CustomTabPanel(props) {

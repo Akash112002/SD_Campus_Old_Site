@@ -9,7 +9,7 @@ import Info from "../course_info/info/Info";
 import Subjects from "../course_info/subjects/Subjects";
 import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
-import { NavLink, redirect, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../../gtm/gtm";
 
 function CustomTabPanel(props) {

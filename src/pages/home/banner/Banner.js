@@ -4,7 +4,6 @@ import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
-import { Link } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 

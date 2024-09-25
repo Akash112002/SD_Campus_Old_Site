@@ -4,7 +4,6 @@ import otp_img from "../../../assets/login/otp_img.png";
 import "./OTP.css";
 import { Button, CircularProgress, Typography } from "@mui/material";
 import { AiOutlineEdit } from "react-icons/ai";
-import OutlinedInput from "@mui/material/OutlinedInput";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 
 import toast, { Toaster } from "react-hot-toast";
