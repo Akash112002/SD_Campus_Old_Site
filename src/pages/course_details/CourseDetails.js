@@ -1,15 +1,10 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./CourseDetails.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import FreeLive from "../courses/free_live_classes/FreeLive";
-import Faq from "../courses/asked_Ques/Faq";
 import Testimonial from "../home/testimonial/Testimonial";
-import { LuRadio } from "react-icons/lu";
 import { AiOutlineWhatsApp, AiOutlineCloudDownload } from "react-icons/ai";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
-import BookCounselling from "./book_counselling/BookCounselling";
-import SimilarCourses from "./similar_courses/SimilarCourses";
 import Navbar from "../../components/Navbar/Navbar";
 import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
@@ -19,23 +14,17 @@ import { Helmet } from "react-helmet-async";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import { FaRegCalendarAlt } from "react-icons/fa";
 import { MdOutlineAssignmentInd } from "react-icons/md";
-import { IoShareSocialOutline } from "react-icons/io5";
 import { MdOutlineCastForEducation } from "react-icons/md";
-import { MdOutlineDuo } from "react-icons/md";
 import EMI_Plan from "./emi_plan/EMI_Plan";
 // import JSXSchema from "jsx-schema";
-import ShareButton from "../../components/ShareButton/ShareButton";
-import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
+import Faq from "../courses/asked_Ques/Faq";
 import { IoLanguageSharp } from "react-icons/io5";
 import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
 import playbtn from "../../assets/YT/playbtn.png";
-import ReactPlayer from "react-player";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import BookBox from "../../components/Book_box/BookBox";
-import E_Book_Box from "../../components/E_Book_Box/E_Book_Box";
-import Pdf_Popup from "../../components/Pdf_Popup/Pdf_Popup";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import { pushToDataLayer } from "../../gtm/gtm";
@@ -867,9 +856,9 @@ const CourseDetails = ({ from_after }) => {
 
       <div className="FAQ_Section">
         <Wrapper>
-          {/* {course?.data?.faqs?.length > 0 && (
+          {course?.data?.faqs?.length > 0 && (
             <Faq data={course?.data?.faqs} staticData={false} />
-          )} */}
+          )}
 
           <NewAccordian />
         </Wrapper>

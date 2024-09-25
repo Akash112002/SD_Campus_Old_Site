@@ -6,10 +6,8 @@ import { NavLink, useNavigate } from "react-router-dom";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import SearchIcon from "@mui/icons-material/Search";
 import { CoursesData } from "../../../context/courses/Courses";
 import { MdOutlineArrowDropDown } from "react-icons/md";
-import Dropdown_Job_Menu from "../../../components/Dropdown_Job_Menu/Dropdown_Job_Menu";
 
 const NavBar = () => {
   const { getAllCategory, getBlogs, categoryBlogs } = useContext(CoursesData);

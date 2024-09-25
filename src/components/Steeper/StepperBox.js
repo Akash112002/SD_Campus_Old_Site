@@ -1,17 +1,12 @@
 import React, { useContext, useState } from "react";
 import "./StepperBox.css";
 import Box from "@mui/material/Box";
-import Stepper from "@mui/material/Stepper";
-import Step from "@mui/material/Step";
-import StepButton from "@mui/material/StepButton";
-import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import ApplyCoupon from "../../pages/checkout_popup/apply_coupon/ApplyOffers";
-import Payment from "../../pages/checkout_popup/payments/Payment"; import { CoursesData } from "../../context/courses/Courses";
+import { CoursesData } from "../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
-import { data } from "autoprefixer";
 
 const steps = ["Apply Offers", "Payments"];
 

@@ -1,17 +1,14 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Navbar.css";
 import logo from "../../assets/logo.png";
-import ArrowDropDownIcon from "@mui/icons-material/ArrowDropDown";
 import SearchIcon from "@mui/icons-material/Search";
 import { NavLink, useNavigate } from "react-router-dom";
 import DropdownOption from "../Dropdown_option/DropdownOption";
-import hamburgerMenu from "../../assets/hamburger.png";
 import { MdOutlineShoppingCartCheckout } from "react-icons/md";
 import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 import { CoursesData } from "../../context/courses/Courses";
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-import { MdOutlineArrowDropDown } from "react-icons/md";
 import toast from "react-hot-toast";
 import Search_Popup from "../Search/Search_Popup";
 import giftIcon from "../../assets/gift.png";
@@ -132,10 +129,10 @@ const Navbar = ({ from, campaign }) => {
       icon: null,
     },
     {
-      title: "Store",
+      title: "Publication",
       path: token
-        ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-        : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
+        ? `https://sdpublication.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+        : `https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`,
       icon: <MdOutlineShoppingCartCheckout size={18} />,
     },
     {
@@ -217,7 +214,7 @@ const Navbar = ({ from, campaign }) => {
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
                 <React.Fragment key={index}>
-                  {item.title === "Store" && "Search" ? (
+                  {item.title === "Publication" && "Search" ? (
                     <>
                       <li
                         className="mobile_li"
@@ -297,8 +294,8 @@ const Navbar = ({ from, campaign }) => {
           <NavLink
             to={
               token
-                ? `https://store.sdcampus.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                : `https://store.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                ? `https://sdpublication.com/?token=${token}&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                : `https://sdpublication.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
             }
             target="_blank"
           >
@@ -323,7 +320,7 @@ const Navbar = ({ from, campaign }) => {
                 style={{ fontSize: "16px" }}
               >
                 {" "}
-                Store
+                Publication
               </span>
             </div>
           </NavLink>

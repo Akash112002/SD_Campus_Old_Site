@@ -2,7 +2,6 @@ import React, { useContext, useEffect, useState } from "react";
 import "./LoginDrawer.css";
 import toast, { Toaster } from "react-hot-toast";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import Loader from "../../../components/Loader/Loader";
 import TagManager from "react-gtm-module";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import slideImg from "../../../assets/slide.png";

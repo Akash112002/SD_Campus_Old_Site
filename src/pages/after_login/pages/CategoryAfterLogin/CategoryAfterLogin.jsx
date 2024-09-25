@@ -2,7 +2,6 @@ import React, { useContext, useEffect } from "react";
 import { CoursesData } from "../../../../context/courses/Courses";
 import NavBar from "../../NavBar/NavBar";
 import SideBar from "../../../../components/Sidebar/SideBar";
-import CategoryPage from "../../../category_page/CategoryPage";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import './CategoryAfterLogin.css'

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import AccordionItem from "./AccordianItem";
 import "./NewAccordian.css";
 
+
 const faqs = [
   {
     question: "What courses do you offer?",
@@ -108,7 +109,7 @@ const campaign2_faq3 = [
   },
 ];
 
-const NewAccordian = ({ title }) => {
+const NewAccordian = ({ title, data }) => {
   const [active, setActive] = useState(null);
   const [faqContent, setFaqcontent] = useState([]);
 
@@ -128,7 +129,12 @@ const NewAccordian = ({ title }) => {
     } else if (title === "JBT") {
       setFaqcontent(campaign2_faq3);
     }
-  }, [title]);
+    else {
+      setFaqcontent(data)
+    }
+  }, [title, data]);
+
+
 
   return (
     <>
@@ -142,7 +148,7 @@ const NewAccordian = ({ title }) => {
                     ? "Have Any Questions?"
                     : "Frequesntly Asked Questions"}
                 </h4>
-                {faqContent.map((faq, index) => {
+                {faqContent?.map((faq, index) => {
                   return (
                     <AccordionItem
                       key={index}

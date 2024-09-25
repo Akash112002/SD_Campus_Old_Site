@@ -7,7 +7,6 @@ import toast, { Toaster } from "react-hot-toast";
 import "./TwoWay.css";
 import ChatContainer from "./components/ChatContainer/ChatContainer";
 import { CoursesData } from "../../../context/courses/Courses";
-import Wrapper from "../../../components/Wrapper/Wrapper.js";
 import { FaArrowLeft } from "react-icons/fa6";
 import TwowayTabs from "./Twoway-tabs/TwowayTabs.js";
 import { useLocation, useNavigate, useParams } from "react-router-dom";

@@ -1,5 +1,4 @@
 import React from "react";
-import TopNav from "../components/TopNav/TopNav";
 import Navbar from "../components/Navbar/Navbar";
 import Header from "../components/Header/Header";
 import ExamPrepration from "../components/ExamPrepration/ExamPrepration";

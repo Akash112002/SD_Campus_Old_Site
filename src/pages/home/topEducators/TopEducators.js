@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./TopEducators.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
-import Educators from "../../../components/Educators/Educators";
 import { CoursesData } from "../../../context/courses/Courses";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
@@ -165,98 +164,98 @@ const TopEducators = ({ from, list }) => {
         <div className="educators" data-aos="fade-up">
           {from !== "Course Details"
             ? staff?.data?.map((item, index) => (
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 0.5s",
+                }}
+              >
+                <img src={item?.profilePhoto} alt="profile" />
                 <div
-                  className="educator_profile"
-                  key={index}
+                  className="details"
                   style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 0.5s",
+                    background:
+                      from === "campaign2"
+                        ? "var(--campSecondary)"
+                        : "#9603f2",
                   }}
                 >
-                  <img src={item?.profilePhoto} alt="profile" />
-                  <div
-                    className="details"
-                    style={{
-                      background:
-                        from === "campaign2"
-                          ? "var(--campSecondary)"
-                          : "#9603f2",
+                  <p className="name">{item?.FullName}</p>
+                  {/* <p className="std_count">10 Selections</p> */}
+                  <p className="sub">
+                    {item?.subject.toString().split(",")[0]}
+                  </p>
+
+                  <button
+                    onClick={() => {
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "view_faculty",
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                        faculty_name: item?.FullName,
+                        faculty_subject: item?.subject,
+                      });
+                      setstaffData(item);
+                      setShowPopup(true);
                     }}
                   >
-                    <p className="name">{item?.FullName}</p>
-                    {/* <p className="std_count">10 Selections</p> */}
-                    <p className="sub">
-                      {item?.subject.toString().split(",")[0]}
-                    </p>
-
-                    <button
-                      onClick={() => {
-                        pushToDataLayer({
-                          ecommerce: null, // Clear the previous ecommerce object.
-                        });
-                        pushToDataLayer({
-                          event: "view_faculty",
-                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                          faculty_name: item?.FullName,
-                          faculty_subject: item?.subject,
-                        });
-                        setstaffData(item);
-                        setShowPopup(true);
-                      }}
-                    >
-                      View Details
-                    </button>
-                  </div>
+                    View Details
+                  </button>
                 </div>
-              ))
+              </div>
+            ))
             : list?.map((item, index) => (
-                <div
-                  className="educator_profile"
-                  key={index}
-                  style={{
-                    translate: `${size}px 0px`,
-                    transition: "all 1s",
-                  }}
-                >
-                  <div>
-                    {/* {item?.qualification} */}
-                    <img src={item?.profilePhoto} alt="profile" />
-                  </div>
+              <div
+                className="educator_profile"
+                key={index}
+                style={{
+                  translate: `${size}px 0px`,
+                  transition: "all 1s",
+                }}
+              >
+                <div>
+                  {/* {item?.qualification} */}
+                  <img src={item?.profilePhoto} alt="profile" />
+                </div>
 
-                  <div className="details">
-                    <p className="name">
-                      {item?.name ? item?.name : item?.FullName}
-                    </p>
-                    <p className="sub">
-                      {item?.subject.toString().split(",")[0]}
-                    </p>
-                    {/* <p className="std_count">10 Selections</p>
+                <div className="details">
+                  <p className="name">
+                    {item?.name ? item?.name : item?.FullName}
+                  </p>
+                  <p className="sub">
+                    {item?.subject.toString().split(",")[0]}
+                  </p>
+                  {/* <p className="std_count">10 Selections</p>
                 <p className="sub">
                   {item.subject.toString().slice(0, 29)}{" "}
                   {item.subject.toString()?.length > 30 ? "..." : ""}
                 </p> */}
-                    <button
-                      onClick={() => {
-                        pushToDataLayer({
-                          ecommerce: null, // Clear the previous ecommerce object.
-                        });
-                        pushToDataLayer({
-                          event: "view_faculty",
-                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                          faculty_name: item?.name
-                            ? item?.name
-                            : item?.FullName,
-                          faculty_subject: item?.subject,
-                        });
-                        setstaffData(item);
-                        setShowPopup(true);
-                      }}
-                    >
-                      View Details
-                    </button>
-                  </div>
+                  <button
+                    onClick={() => {
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "view_faculty",
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                        faculty_name: item?.name
+                          ? item?.name
+                          : item?.FullName,
+                        faculty_subject: item?.subject,
+                      });
+                      setstaffData(item);
+                      setShowPopup(true);
+                    }}
+                  >
+                    View Details
+                  </button>
                 </div>
-              ))}
+              </div>
+            ))}
         </div>
       </div>
       {showPopup && (

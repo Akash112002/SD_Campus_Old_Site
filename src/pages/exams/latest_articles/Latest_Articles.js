@@ -1,11 +1,7 @@
 import React from "react";
 import "./Latest_Articles.css";
-import article1 from "../../../assets/exmas/article1.png";
-import article2 from "../../../assets/exmas/article2.png";
 import Wrapper from "../../../components/Wrapper/Wrapper";
 import { MdOutlineDateRange } from "react-icons/md";
-import Pagination from "@mui/material/Pagination";
-import Stack from "@mui/material/Stack";
 import { useNavigate } from "react-router-dom";
 
 import { HeadProvider, Title, Link, Meta } from 'react-head';

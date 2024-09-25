@@ -1,10 +1,8 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./FeedDetails.css";
-import feedBanner from "../../../../assets/feedBanner.png";
 import { GrView } from "react-icons/gr";
 import { IoIosHeart, IoIosHeartEmpty } from "react-icons/io";
 import { GoCommentDiscussion } from "react-icons/go";
-import { RxAvatar } from "react-icons/rx";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { AiOutlineSend } from "react-icons/ai";
 import { CoursesData } from "../../../../context/courses/Courses";
@@ -425,7 +423,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                          Math.ceil(postComments?.comments?.count / 10) ? (
+                            Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {

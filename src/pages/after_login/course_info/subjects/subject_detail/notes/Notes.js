@@ -1,13 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Notes.css";
 import pdfIcon from "../../../../../../assets/live/pdf.png";
-import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 // import { PdfPreview } from "../../../../../../PDFViewer";
 import { IoClose } from "react-icons/io5";
 
-import CloseIcon from "@mui/icons-material/Close";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
 
 // Core viewer
@@ -18,8 +16,6 @@ import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import { useNavigate } from "react-router-dom";
 import { pdfjs } from "react-pdf";
 
@@ -116,7 +112,7 @@ const Notes = ({ subjectData }) => {
                                 onClick={closeModal}
                               />
                               {resItem.file.fileLoc &&
-                              resItem.file.fileLoc !== "" ? (
+                                resItem.file.fileLoc !== "" ? (
                                 <Viewer
                                   fileUrl={resItem?.file?.fileLoc}
                                   plugins={[defaultLayoutPluginInstance]}

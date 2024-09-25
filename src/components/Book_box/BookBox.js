@@ -6,8 +6,6 @@ import FavoriteBorder from "@mui/icons-material/FavoriteBorder";
 import Favorite from "@mui/icons-material/Favorite";
 import { AiFillStar } from "react-icons/ai";
 import { HiOutlineShoppingBag } from "react-icons/hi2";
-import bookImg from "../../assets/book.png";
-import { CircularProgress } from "@mui/material";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate, useParams } from "react-router-dom";
 import Loader from "../Loader/Loader";

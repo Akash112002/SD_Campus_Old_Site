@@ -1,7 +1,5 @@
 import React, { useContext, useEffect } from "react";
 import "./India_TopEducators.css";
-import poster from "../../../assets/exams.png";
-import playicon from "../../../assets/playicon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import NotFound from "../../../components/NotFound/NotFound";
 

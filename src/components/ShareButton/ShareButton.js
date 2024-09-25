@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
-import { FacebookShareButton, TwitterShareButton, LinkedinShareButton } from 'react-share';
 import { CopyToClipboard } from 'react-copy-to-clipboard';
-import { Instagram } from '@mui/icons-material';
 import { IoShareSocialOutline } from "react-icons/io5";
 const ShareButton = ({ url, title }) => {
     const [copied, setCopied] = useState(false);

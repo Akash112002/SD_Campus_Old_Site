@@ -1,24 +1,11 @@
 import React, { useContext, useState } from "react";
 import "../MyProfile.css";
-import login_bg from "../../../assets/login/login_pic.png";
-import logo from "../../../assets/login/logo.png";
-// import "./UpdateUserProfile.css";
 import { Button, Typography } from "@mui/material";
-import IconButton from "@mui/material/IconButton";
-// import Input from '@mui/material/Input';
-// import FilledInput from '@mui/material/FilledInput';
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InputLabel from "@mui/material/InputLabel";
-import InputAdornment from "@mui/material/InputAdornment";
-// import FormHelperText from '@mui/material/FormHelperText';
 import FormControl from "@mui/material/FormControl";
-// import TextField from '@mui/material/TextField';
-import Visibility from "@mui/icons-material/Visibility";
-import VisibilityOff from "@mui/icons-material/VisibilityOff";
-import googleIcon from "../../../assets/googleIcon.png";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { Toaster } from "react-hot-toast";
 import EditIcon from "@mui/icons-material/Edit";
 
 const UpdateUserProfile = ({ userData, handleClose }) => {
@@ -92,7 +79,7 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
                 name="FullName"
                 value={userDetails?.FullName}
                 onChange={(e) => handleChange(e)}
-                // label="number"
+              // label="number"
               />
             </>
           )}
@@ -116,7 +103,7 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
                 name="email"
                 value={userDetails?.email}
                 onChange={(e) => handleChange(e)}
-                // label="number"
+              // label="number"
               />
             </>
           )}

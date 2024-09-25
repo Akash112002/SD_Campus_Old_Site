@@ -3,7 +3,6 @@ import "./Course_Details.css";
 import { IoCalendarOutline, IoTimer } from "react-icons/io5";
 import banner from "../../../assets/poster1.png";
 import TopEducators from "../../home/topEducators/TopEducators";
-import Faq from "../../courses/asked_Ques/Faq";
 import Testimonial from "../../home/testimonial/Testimonial";
 import NewAccordian from "../../../components/Accordian/NewAccordian";
 

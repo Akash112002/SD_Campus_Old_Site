@@ -3,7 +3,6 @@ import "./Counsiling_Popup.css";
 import counsiling from "../../assets/counpopup.png";
 import { FaArrowRightLong } from "react-icons/fa6";
 import starImg from "../../assets/star.png";
-import { IoMdClose } from "react-icons/io";
 import { CoursesData } from "../../context/courses/Courses";
 import { NavLink, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";

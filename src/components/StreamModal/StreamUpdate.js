@@ -1,17 +1,5 @@
-
-
-
-
-
-
 import React, { useContext, useEffect, useState } from "react";
 import "../../pages/auth/stream/Stream.css";
-import police from "../../assets/login/police.png";
-import civil from "../../assets/login/civil.png";
-import entrance from "../../assets/login/entrance.png";
-import railway from "../../assets/login/railway.png";
-import ssc from "../../assets/login/ssc.png";
-import teacher from "../../assets/login/teacher.png";
 // import Wrapper from "../../components/Wrapper/Wrapper";
 // import { CoursesData } from "../../../context/courses/Courses";
 import { NavLink, useSearchParams } from "react-router-dom";

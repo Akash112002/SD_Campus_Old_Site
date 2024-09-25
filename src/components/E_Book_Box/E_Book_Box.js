@@ -1,13 +1,11 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./E_Book_Box.css";
-import ebookImg from "../../assets/ebook.png";
 import eyeBtn from "../../assets/eyebtn.png";
 import { PiLightbulbFilamentBold, PiNotebookDuotone } from "react-icons/pi";
 import { RiBook2Line } from "react-icons/ri";
 import { MdOutlineStar } from "react-icons/md";
 import { IoMdCheckmarkCircle } from "react-icons/io";
 import { useNavigate } from "react-router-dom";
-import { CircularProgress } from "@mui/material";
 import Pdf_Popup from "../Pdf_Popup/Pdf_Popup";
 import { CoursesData } from "../../context/courses/Courses";
 import Loader from "../Loader/Loader";
@@ -53,8 +51,8 @@ const E_Book_Box = ({ from, ebooks }) => {
               <Loader />
             </div>
           ) : (
-              from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
-            ) ? (
+            from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
+          ) ? (
             (from == "myebook" ? ebooks : ebooks?.ebooks)?.map(
               (item, index) => (
                 // ebooks?.map((item, index) => (
@@ -87,8 +85,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                           {item?.language == "hi"
                             ? "Hindi"
                             : item?.language == "en"
-                            ? "English"
-                            : "Hindi/English"}
+                              ? "English"
+                              : "Hindi/English"}
                         </p>
                         <p className="ebook-chap">
                           <RiBook2Line />

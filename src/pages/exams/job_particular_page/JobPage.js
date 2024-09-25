@@ -1,13 +1,9 @@
 import React, { useContext, useEffect } from "react";
 import "./JobPage.css";
 import Wrapper from "../../../components/Wrapper/Wrapper";
-import { FaSortDown } from "react-icons/fa";
 import { CoursesData } from "../../../context/courses/Courses";
-import ReactPlayer from "react-player";
 import Course_Exam_Box from "../../../components/Course_Exam_Box/Course_Exam_Box";
 import BookCounseling from "../../../components/Book_Counseling/BookCounseling";
-import Pagination from "@mui/material/Pagination";
-import Stack from "@mui/material/Stack";
 import { useNavigate, useParams } from "react-router-dom";
 import ExamsBox from "../../../components/Exams_Box/ExamsBox";
 import Navbar from "../../../components/Navbar/Navbar";

@@ -1,7 +1,6 @@
 import React from "react";
 import "./UGC_Exam.css";
 import { MdOutlineArrowRightAlt } from "react-icons/md";
-import ugcImg from "../../../../assets/campaign/ugc.png";
 
 const UGC_Exam = ({ data, imgSrc }) => {
   return (

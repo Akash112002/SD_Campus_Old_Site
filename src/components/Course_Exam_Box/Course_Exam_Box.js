@@ -1,6 +1,6 @@
 import React, { useContext, useState } from "react";
 import "./Course_Exam_Box.css";
-import { IoCalendarOutline, IoMdStarOutline, IoTimer } from "react-icons/io5";
+import { IoCalendarOutline, IoTimer } from "react-icons/io5";
 import NotFound from "../NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";

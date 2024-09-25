@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./DPP.css";
 import pdfIcon from "../../../../../../assets/live/pdf.png";
-import downloadIcon from "../../../../../../assets/live/downloadpdf.png";
 import Wrapper from "../../../../../../components/Wrapper/Wrapper";
 import { CoursesData } from "../../../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";

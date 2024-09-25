@@ -6,7 +6,6 @@ import Wrapper from "../../../components/Wrapper/Wrapper";
 import MultipleTabs from "../multiple_tabs/MultipleTabs";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
-import SideBar from "../../../components/Sidebar/SideBar";
 import { IoShareSocialOutline } from "react-icons/io5";
 
 const CourseInfo = ({ from, test }) => {
