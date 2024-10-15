@@ -1,4 +1,18 @@
+import { Category } from "@mui/icons-material";
 import axios from "axios";
+// import React, { useState } from 'react';
+
+// export const CoursesContext = React.createContext();
+
+// const CoursesProvider = ({ children }) => {
+
+//     return (
+//         <CoursesContext.Provider value={contextData}>
+//             {children}
+//         </CoursesContext.Provider>
+//     );
+// };
+
 import { createContext, useState } from "react";
 import { GET_COURSES } from "../apis/APIS";
 import { useNavigate } from "react-router-dom";
@@ -1960,7 +1974,7 @@ export const CoursesDataContext = ({ children }) => {
       details.utm_medium = "direct_search";
     }
     if (details.utm_source == "" || details.utm_source == null) {
-      details.utm_source = "sdcampuswebsite";
+      details.utm_source = window.location.href;
     }
     const data = { ...details };
     axios
@@ -2307,8 +2321,8 @@ export const CoursesDataContext = ({ children }) => {
 
   const signup = (details, from, ref) => {
     const previousPageBase = previousPageURL?.split("?")[0];
-    let refSplit = ref.split('learning/')[1];
-    // console.log(refSplit);
+
+    let refSplit = ref?.split('learning/')[1];
     var utm_campaign = Cookies.get("utm_campaign");
     var utm_medium = Cookies.get("utm_medium");
     var utm_source = Cookies.get("utm_source");
@@ -2319,7 +2333,7 @@ export const CoursesDataContext = ({ children }) => {
       utm_medium = refSplit;
     }
     if (utm_source == "") {
-      utm_source = "sdcampuswebsite";
+      utm_source = window.location.href;
     }
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2410,7 +2424,7 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
           localStorage.setItem('token', res?.data?.data)
-         
+
           // localStorage.setItem('isLoggedIn', true)
           // navigate('/')
         }
@@ -2461,6 +2475,7 @@ export const CoursesDataContext = ({ children }) => {
           pushToDataLayer({
             event: "verify_otp",
             user_info: {
+
               otp: otp,
               token: res?.data?.data?.token,
             },
