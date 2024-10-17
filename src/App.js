@@ -79,6 +79,7 @@ import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
 import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
 import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
+import Category from "./pages/auth/category/Category";
 
 const App = () => {
   useEffect(() => {
@@ -348,6 +349,7 @@ const App = () => {
           <Route path="/preparation/bpsc-exam" element={<CampaignPage />} />
           <Route path="/preparation/ugc-net-exam" element={<UGC_Net />} />
           <Route path="/preparation/jbt-exam" element={<JBT_Exam />} />
+          <Route path="/cat" element={<Category />} />
         </Routes>
 
         <Whatsapp />
