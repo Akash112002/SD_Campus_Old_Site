@@ -1957,6 +1957,38 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   //CTA
+  const addCategoryDetails = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+
+    const data = { ...details };
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/authentication/addCategoryDetails`,
+        data,
+        config
+      )
+      .then((res) => {
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+          setTimeout(() => { navigate('/learning/my-courses/1') }, 1000)
+
+        } else {
+          toast.error(res?.data?.msg);
+        }
+        // setBanner(res?.data);
+        // alert(res?.data?.msg)
+      })
+      .catch((e) => console.log(e));
+  };
+  //CTA
   const postCTA = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3364,6 +3396,7 @@ export const CoursesDataContext = ({ children }) => {
     verifyOtpData,
     sendOtpToPhone,
     sendOtpToPhoneData,
+    addCategoryDetails
   };
 
   return (

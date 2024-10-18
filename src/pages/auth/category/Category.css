@@ -32,7 +32,7 @@
   -o-border-radius: 10px 0px 0px 10px;
 }
 
-.category_left > img {
+.category_left>img {
   height: 90%;
   position: absolute;
   left: 3%;
@@ -72,18 +72,19 @@
   flex-direction: column;
   gap: 10px;
 }
-.select-cat-cont > h3 {
+
+.select-cat-cont>h3 {
   font-weight: normal;
   font-size: 1rem;
 }
 
-.select-cat-cont > div {
+.select-cat-cont>div {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
 }
 
-.select-cat-cont > div > p {
+.select-cat-cont>div>p {
   padding: 10px;
   border: 1px solid #dfdfdf;
   border-radius: 4px;
@@ -92,9 +93,21 @@
   cursor: pointer;
   font-weight: bold;
   color: var(--textGray);
+  transition: all 0.15s;
 }
 
-.category_right_img > img {
+.activeCategory {
+  background-color: var(--secondaryColor);
+  color: #fff !important;
+}
+
+.select-cat-cont>div>p:hover {
+  background-color: var(--secondaryColor);
+  color: #fff;
+}
+
+
+.category_right_img>img {
   width: 5rem;
   border-radius: 8px;
   /* margin-bottom: 3rem; */
@@ -115,7 +128,7 @@
   padding: 1rem;
 }
 
-.cat-input > input {
+.cat-input>input {
   width: 100%;
   border-radius: 6px;
   padding: 13px 10px;
@@ -163,7 +176,7 @@
 }
 
 @media (max-width: 1024px) {
-  .category_left > img {
+  .category_left>img {
     margin-left: 1rem;
     left: 2%;
     height: 85%;
@@ -179,6 +192,7 @@
   .category_left {
     display: none;
   }
+
   .category_main_container {
     width: 80%;
   }
@@ -187,7 +201,7 @@
     margin-left: 0em;
   }
 
-  .select-cat-cont > div {
+  .select-cat-cont>div {
     gap: 0.8rem;
   }
 }
@@ -207,7 +221,7 @@
     padding: 0 !important;
   }
 
-  .category_right_button_cont > button {
+  .category_right_button_cont>button {
     padding: 0 !important;
   }
 
@@ -225,7 +239,7 @@
     border-radius: 10px 10px 0px 0px;
   }
 
-  .category_right_img > img {
+  .category_right_img>img {
     width: 6rem !important;
     padding: 1rem;
     margin-top: 2rem;
@@ -240,11 +254,11 @@
     width: 100%;
   }
 
-  .select-cat-cont > div > p {
+  .select-cat-cont>div>p {
     font-size: 0.7rem;
   }
 
-  .category_right_input_container > p {
+  .category_right_input_container>p {
     font-size: 0.9rem;
   }
 
@@ -267,13 +281,14 @@
     margin-left: 15px;
   }
 
-  .select-cat-cont > div > p {
+  .select-cat-cont>div>p {
     font-size: 0.6rem;
   }
 
-  .select-cat-cont > div {
+  .select-cat-cont>div {
     gap: 0.5rem;
   }
+
   .category_right_title {
     font-size: 1.2rem;
   }
@@ -292,7 +307,7 @@
     width: 240px !important;
   }
 
-  .category_right_input_container > p {
+  .category_right_input_container>p {
     font-size: 0.8rem;
   }
 

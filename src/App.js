@@ -224,7 +224,7 @@ const App = () => {
             path="/:slug/:subCategorySlug/view-all"
             element={<ViewAll />}
           />
-          <Route path="/stream" element={<Stream />} />
+          <Route path="/stream" element={<Category />} />
           {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
