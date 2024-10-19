@@ -11,6 +11,7 @@ import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../../gtm/gtm";
+import Doubt from "../course_info/doubt/Doubt";
 
 function CustomTabPanel(props) {
   const navigate = useNavigate();
@@ -49,32 +50,42 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data, test, from, slug, setShowShareModal, showShareModal }) {
+export default function MultipleTabs({
+  data,
+  test,
+  from,
+  slug,
+  setShowShareModal,
+  showShareModal,
+}) {
   const [value, setValue] = React.useState(0);
   const handleChange = (event, newValue) => {
     setValue(newValue);
-  }
+  };
 
   React.useEffect(() => {
     pushToDataLayer({
-      ecommerce: null,  // Clear the previous ecommerce object.
+      ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "select_purchased_batch_tab",
-      active_purchased_batch_tab: value == 0 ? 'Info' : value == 1 ? 'Lectures' : value == 2 ? 'Tests' : 'Announcements',
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
-
-
-
+      active_purchased_batch_tab:
+        value == 0
+          ? "Info"
+          : value == 1
+          ? "Lectures"
+          : value == 2
+          ? "Tests"
+          : "Announcements",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
-  }, [value])
+  }, [value]);
   //handling test tab
   React.useEffect(() => {
-
     if (test) {
-      setValue(2)
+      setValue(2);
     }
-  }, [test])
+  }, [test]);
 
   return (
     <>
@@ -95,14 +106,19 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
               <Tab label="Tests" {...a11yProps(2)} />
 
               <Tab label="Announcements" {...a11yProps(3)} />
+              <Tab label="Doubt" {...a11yProps(4)} />
             </Tabs>
           </Box>
         </Box>
       </div>
 
-      <div>
+      <div style={{ position: "relative" }}>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <Info data={data} setShowShareModal={setShowShareModal} showShareModal={showShareModal} />
+          <Info
+            data={data}
+            setShowShareModal={setShowShareModal}
+            showShareModal={showShareModal}
+          />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Subjects
@@ -118,6 +134,10 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
 
         <CustomTabPanel value={value} index={3}>
           <Announcements batchSlug={data?.slug} data={data} />
+        </CustomTabPanel>
+
+        <CustomTabPanel value={value} index={4}>
+          <Doubt />
         </CustomTabPanel>
       </div>
     </>
