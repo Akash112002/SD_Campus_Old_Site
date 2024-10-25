@@ -49,7 +49,7 @@ const MyProfile = ({ from }) => {
     if (isLoggedIn) {
       myProfile();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 

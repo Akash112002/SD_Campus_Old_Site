@@ -334,7 +334,7 @@ const Navbar = ({ from, campaign }) => {
               <NavLink
                 className="login_link"
                 // to={`/login?ref=${window.location.href}`}
-                to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}`}
+                to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}&source=${window.location.href}`}
               >
                 <p className="reg_btn ">SignUp</p>
               </NavLink>

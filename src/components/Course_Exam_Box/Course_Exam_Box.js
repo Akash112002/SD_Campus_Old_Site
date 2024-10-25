@@ -13,6 +13,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
+import Cookies from "js-cookie";
 import {
   FacebookShareButton,
   TwitterShareButton,
@@ -341,10 +342,16 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   }
                                 }
                               } else {
-                                navigate(
-                                  setDrawerOpen(true)
-                                  // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
-                                );
+                                // navigate(
+                                Cookies.set('utm_campaign', 'sdcampusweb')
+                                Cookies.set('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                                console.log('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                                console.log('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                                Cookies.set('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+
+                                setDrawerOpen(true)
+                                // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                                // );
                               }
                             }
                           }}
@@ -541,10 +548,15 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 }
                               );
                             } else {
-                              navigate(
-                                setDrawerOpen(true)
-                                // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
-                              );
+                              // navigate(
+                              Cookies.set('utm_campaign', 'sdcampusweb')
+                              Cookies.set('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                              Cookies.set('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                              console.log('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                              console.log('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`);
+                              setDrawerOpen(true)
+                              // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
+                              // );
                             }
                           }
                         }}
@@ -724,10 +736,15 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 { state: { id: item?.id, payModal: true } }
                               );
                             } else {
-                              navigate(
-                                setDrawerOpen(true)
-                                // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
-                              );
+                              // navigate(
+                              Cookies.set('utm_campaign', 'sdcampusweb')
+                              Cookies.set('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.slug}`);
+                              Cookies.set('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.slug}`);
+                              console.log('utm_medium', `${window.location.origin}/${item?.category?.slug}/${item?.slug}`);
+                              console.log('utm_source', `${window.location.origin}/${item?.category?.slug}/${item?.slug}`);
+                              setDrawerOpen(true)
+                              // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
+                              // );
                             }
                           }
                         }}

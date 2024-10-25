@@ -51,7 +51,7 @@ export default function DoubtModal() {
         <div className="ask-doubt-wrapper">
           <div className="upload-wrapper">
             <div className="ask-modal-header">
-              <h1>Rise a Doubt</h1>
+              <h1>RaNise a Doubt</h1>
               <IoClose className="doubt-icon" onClick={handleClose} />
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>

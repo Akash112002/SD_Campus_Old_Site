@@ -32,6 +32,7 @@ import { IoMdTime } from "react-icons/io";
 import { MdOutlineLiveTv } from "react-icons/md";
 import Tooltip from "@mui/material/Tooltip";
 import { FaChromecast } from "react-icons/fa";
+import Cookies from "js-cookie";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -96,6 +97,9 @@ const CourseDetails = ({ from_after }) => {
     if (localStorage.getItem("isLoggedIn")) {
       setOpen(true);
     } else {
+      Cookies.set('utm_source', 'sdcampusweb')
+      Cookies.set('utm_medium', `${window.location.href}`);
+      Cookies.set('utm_campaign', `${window.location.href}`);
       setDrawerOpen(true);
       // navigate(`/login?ref=${window.location.href}`);
     }

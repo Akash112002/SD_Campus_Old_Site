@@ -119,7 +119,7 @@ const Home = ({ from, todayClasses }) => {
       if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
       else { getBanner(selectedCategoryId, 'WEB'); }
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, [dropdownCategory]);
   return (

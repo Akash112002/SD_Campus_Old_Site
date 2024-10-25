@@ -16,7 +16,7 @@ import Doubt from "../course_info/doubt/Doubt";
 function CustomTabPanel(props) {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
   const { children, value, index, ...other } = props;
 
@@ -73,10 +73,10 @@ export default function MultipleTabs({
         value == 0
           ? "Info"
           : value == 1
-          ? "Lectures"
-          : value == 2
-          ? "Tests"
-          : "Announcements",
+            ? "Lectures"
+            : value == 2
+              ? "Tests"
+              : "Announcements",
       isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
   }, [value]);

@@ -31,6 +31,8 @@ import NamePopup from "../../components/NamePopup/NamePopup";
 import PushNoti from "../../components/NotificationPopup/PushNoti";
 import { pushToDataLayer } from "../../gtm/gtm";
 import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
+import { useSearchParams } from "react-router-dom";
+import Cookies from 'js-cookie'
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -121,6 +123,30 @@ const HomePage = () => {
       });
     }
   }, []);
+
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  let utm_campaign = searchParams.get("utm_campaign");
+  let utm_source = searchParams.get("utm_source");
+  let utm_medium = searchParams.get("utm_medium");
+
+  useEffect(() => {
+    if (utm_campaign) {
+      Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
+    } else {
+      Cookies.set("utm_campaign", "cta_form", { expires: 7 });
+    }
+    if (utm_source) {
+      Cookies.set("utm_source", utm_source, { expires: 7 });
+    } else {
+      Cookies.set("utm_source", "sdcampusweb", { expires: 7 });
+    }
+    if (utm_medium) {
+      Cookies.set("utm_medium", utm_medium, { expires: 7 });
+    } else {
+      Cookies.set("utm_medium", "cta_form", { expires: 7 });
+    }
+  }, [utm_campaign, utm_source, utm_medium]);
   return (
     <>
       <div className="home-scroll">

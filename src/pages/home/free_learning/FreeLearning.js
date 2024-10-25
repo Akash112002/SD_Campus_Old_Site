@@ -6,6 +6,7 @@ import { RiBookMarkLine } from "react-icons/ri";
 import { MdOutlineReceiptLong } from "react-icons/md";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { Link, useNavigate } from "react-router-dom";
+import Cookies from 'js-cookie'
 
 const FreeLearning = () => {
   const navigate = useNavigate();
@@ -17,7 +18,12 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              if (!localStorage?.getItem('isLoggedIn')) { navigate(`/login?ref=${window.location.href}`); }
+              if (!localStorage?.getItem('isLoggedIn')) {
+                Cookies.set('utm_campaign', 'sdcampusweb')
+                Cookies.set('utm_source', 'Free_Courses-home_page')
+                Cookies.set('utm_medium', 'Free_Courses-home_page')
+                navigate(`/login?ref=${window.location.href}`);
+              }
 
             }}
           >
@@ -32,6 +38,9 @@ const FreeLearning = () => {
             className="free_learning_box"
             onClick={() => {
               if (!localStorage?.getItem("isLoggedIn")) {
+                Cookies.set('utm_campaign', 'sdcampusweb')
+                Cookies.set('utm_source', 'Free_Live_Classes-home_page')
+                Cookies.set('utm_medium', 'Free_Live_Classes-home_page')
                 navigate(
                   `/login?ref=${window.location.origin}/learning${window?.location?.pathname}`
                 );
@@ -62,6 +71,9 @@ const FreeLearning = () => {
             className="free_learning_box"
             onClick={() => {
               if (!localStorage?.getItem("isLoggedIn")) {
+                Cookies.set('utm_campaign', 'sdcampusweb')
+                Cookies.set('utm_source', 'Free_Notes-home_page')
+                Cookies.set('utm_medium', 'Free_Notes-home_page')
                 navigate(
                   `/login?ref=${window.location.host}/learning/${window?.location?.pathname}`
                 );

@@ -15,7 +15,7 @@ function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
   return (
     <div

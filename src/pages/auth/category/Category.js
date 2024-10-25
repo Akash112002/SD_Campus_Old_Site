@@ -28,7 +28,7 @@ const Category = () => {
   //getting category
   useEffect(() => {
     if (localStorage?.getItem('isLoggedIn')) { getAllCategory() }
-    else (navigate('/login'))
+    else (navigate(`/login?source=${window?.location?.href}`))
   }, [])
 
   //loading

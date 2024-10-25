@@ -35,7 +35,7 @@ const MyCourses = ({ from }) => {
       else { getBanner('', 'WEB'); }
       getRecommendedCourses();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 

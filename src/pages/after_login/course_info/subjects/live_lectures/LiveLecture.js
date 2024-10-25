@@ -19,7 +19,7 @@ import { Toaster } from "react-hot-toast";
 const LiveLecture = ({ subjectData, from }) => {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
   const { batchSlug, hashId } = useParams();

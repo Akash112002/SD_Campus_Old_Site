@@ -2351,21 +2351,38 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const signup = (details, from, ref) => {
+  const signup = (details, from, ref, source) => {
     const previousPageBase = previousPageURL?.split("?")[0];
 
+
     let refSplit = ref?.split('learning/')[1];
+
+    if (source !== 'login-drawer' && source) {
+      if (source == `${window.location.origin}/`) {
+        Cookies.set('utm_campaign', 'home-page')
+        Cookies.set('utm_medium', 'home-page')
+        // Cookies.set('utm_source', 'home-page')
+      } else {
+
+        Cookies.set('utm_medium', source)
+        Cookies.set('utm_campaign', source)
+      }
+    }
+
     var utm_campaign = Cookies.get("utm_campaign");
     var utm_medium = Cookies.get("utm_medium");
     var utm_source = Cookies.get("utm_source");
-    if (utm_campaign == "") {
+
+
+    if (utm_campaign == "" || !utm_campaign) {
+      Cookies.set(utm_campaign, refSplit)
       utm_campaign = refSplit;
     }
-    if (utm_medium == "") {
+    if (utm_medium == "" || !utm_medium) {
       utm_medium = refSplit;
     }
-    if (utm_source == "") {
-      utm_source = window.location.href;
+    if (utm_source == "" || !utm_source) {
+      utm_source = 'sdcampusweb';
     }
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2381,6 +2398,7 @@ export const CoursesDataContext = ({ children }) => {
       utm_medium: utm_medium,
       utm_source: utm_source,
     };
+    console.log(data)
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,

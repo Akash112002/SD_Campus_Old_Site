@@ -37,7 +37,7 @@ const NameUpdate = () => {
   };
   useEffect(() => {
     if (!isLoggedIn) {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   });
   // console.log(userDetails)

@@ -19,6 +19,8 @@ const Login = () => {
 
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
+  const source = searchParams.get("source");
+
 
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
@@ -43,7 +45,7 @@ const Login = () => {
   };
 
   const handleSubmit = () => {
-    signup(userDetails, location?.state?.from, ref);
+    signup(userDetails, location?.state?.from, ref, source);
   };
   // console.log(userDetails)
 

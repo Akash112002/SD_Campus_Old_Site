@@ -42,7 +42,7 @@ const LoginDrawer = () => {
     const numberRegex = /^\d{10}$/;
 
     if (numberRegex.test(userDetails?.user_phone)) {
-      signup(userDetails, "sidebar", ref);
+      signup(userDetails, "sidebar", ref, 'login-drawer');
       setView("otp");
     } else {
       toast.error("Enter a Valid 10 digit number!");

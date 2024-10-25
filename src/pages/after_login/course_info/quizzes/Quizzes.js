@@ -16,7 +16,7 @@ const Quizzes = ({ batchId }) => {
   }, []);
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
 

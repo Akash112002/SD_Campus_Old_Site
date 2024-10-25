@@ -21,7 +21,7 @@ const Adhayayan = () => {
       //Today Classes
       getTodayClasses();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 

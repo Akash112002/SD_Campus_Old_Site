@@ -15,7 +15,7 @@ const Stream = () => {
     if (isLoggedIn) {
       getAllCategory()
     } else {
-      navigate('/login')
+      navigate(`/login?source=${window?.location?.href}`)
     }
 
   }, [])

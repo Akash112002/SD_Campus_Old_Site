@@ -36,7 +36,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
 
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
   const [showShareModalLink, setShowShareModalLink] = useState("");
