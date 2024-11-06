@@ -66,6 +66,7 @@ const HomePage = () => {
     //     setUpdateName(true);
     //   }
     // }, 3000);
+
     setTimeout(() => {
       if (isStreamAdded?.length == 0) {
         setUpdateStream(true);

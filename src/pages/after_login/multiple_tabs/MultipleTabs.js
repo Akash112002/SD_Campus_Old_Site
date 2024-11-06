@@ -87,6 +87,7 @@ export default function MultipleTabs({
     }
   }, [test]);
 
+
   return (
     <>
       <div style={{ boxShadow: " 1px 2px 10px 1px rgba(0, 0, 0, 0.1)" }}>
@@ -137,7 +138,7 @@ export default function MultipleTabs({
         </CustomTabPanel>
 
         <CustomTabPanel value={value} index={4}>
-          <Doubt />
+          <Doubt batchId={data?.batchId} batchSlug={data?.slug} />
         </CustomTabPanel>
       </div>
     </>

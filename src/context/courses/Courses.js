@@ -3210,6 +3210,218 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [prePurchaseSubject, setPrePurchaseSubject] = useState()
+  const getSubjectDetailsOfBatch = async (batchSlug) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getSubjectDetailsOfBatch`,
+        {
+          params: {
+            batchSlug: batchSlug,
+
+          },
+          headers: {
+            "content-type": "application/json",
+            // Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setPrePurchaseSubject(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [prePurchaseLecture, setPrePurchaseLecture] = useState()
+  const getLectureDetailsOfSubject = async (batchSlug, subjectId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getLectureDetailsOfSubject`,
+        {
+          params: {
+            batchSlug: batchSlug,
+            subjectId: subjectId
+
+          },
+          headers: {
+            "content-type": "application/json",
+            // Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setPrePurchaseLecture(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [prePurchaseNotes, setPrePurchaseNotes] = useState()
+  const getNoteDetails = async (batchSlug, subjectId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getNoteDetails`,
+        {
+          params: {
+            batchSlug: batchSlug,
+            subjectId: subjectId
+
+          },
+          headers: {
+            "content-type": "application/json",
+            // Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setPrePurchaseNotes(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [prePurchaseDpp, setPrePurchaseDpp] = useState()
+  const getDppDetails = async (batchSlug, subjectId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getDppDetails`,
+        {
+          params: {
+            batchSlug: batchSlug,
+            subjectId: subjectId
+
+          },
+          headers: {
+            "content-type": "application/json",
+            // Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setPrePurchaseDpp(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [batchDoubts, setBatchDoubts] = useState()
+  const getBatchDoubts = async (batchId, page, pageSize) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getBatchDoubts`,
+        {
+          params: {
+            batchId: batchId,
+            page: page,
+            pageSize: pageSize,
+
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setBatchDoubts(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const [createDoubtData, setCreateDoubtData] = useState()
+  const createDoubt = (details, file) => {
+
+    console.log(details, file)
+    const token = localStorage.getItem("token");
+
+    const formData = new FormData()
+    console.log('Form', formData)
+    formData.append('file', file);
+    formData.append('batchId', details?.batchId);
+    formData.append('lectureId', details?.lectureId);
+    formData.append('subjectId', details?.subjectId);
+    formData.append('desc', details?.desc);
+    console.log('Form', formData)
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "multipart/form-data",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/createDoubt`,
+        formData,
+        {
+          headers: {
+            "content-type": "multipart/form-data",
+            Authorization: `Bearer ${authToken}`,
+          }
+        }
+      )
+      .then((res) => {
+        setCreateDoubtData(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
 
   //twoway
   const [tranportState, setTranportState] = useState("");
@@ -3414,7 +3626,20 @@ export const CoursesDataContext = ({ children }) => {
     verifyOtpData,
     sendOtpToPhone,
     sendOtpToPhoneData,
-    addCategoryDetails
+    addCategoryDetails,
+    prePurchaseSubject,
+    getSubjectDetailsOfBatch,
+    getLectureDetailsOfSubject,
+    prePurchaseLecture,
+    setPrePurchaseLecture,
+    getNoteDetails,
+    getDppDetails,
+    prePurchaseDpp,
+    prePurchaseNotes,
+    getBatchDoubts,
+    batchDoubts,
+    createDoubt,
+    createDoubtData
   };
 
   return (

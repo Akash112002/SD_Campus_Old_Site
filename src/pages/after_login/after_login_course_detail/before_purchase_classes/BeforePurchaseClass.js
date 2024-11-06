@@ -1,11 +1,14 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "./BeforePurchaseClass.css";
 import maths from "../../../../assets/subjects/math.png";
 import science from "../../../../assets/subjects/science.png";
 import hindi from "../../../../assets/subjects/hindi.png";
 import { IoArrowBack } from "react-icons/io5";
+import { CoursesData } from "../../../../context/courses/Courses";
+import { useParams } from "react-router-dom";
+import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 
-const BeforePurchaseClass = ({ setShow }) => {
+const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
   const classes = [
     {
       icon: maths,
@@ -39,27 +42,51 @@ const BeforePurchaseClass = ({ setShow }) => {
     },
   ];
 
+
+  //context 
+  const { getSubjectDetailsOfBatch, prePurchaseSubject } = useContext(CoursesData)
+  console.log(getSubjectDetailsOfBatch)
+
+  //batchSlug
+  const { subCategorySlug } = useParams()
+  console.log('BatchSlug', subCategorySlug)
+  //api call
+  useEffect(() => {
+    if (subCategorySlug) {
+      getSubjectDetailsOfBatch(subCategorySlug)
+    }
+  }, [subCategorySlug])
+  useEffect(() => {
+    if (prePurchaseSubject) {
+      console.log(prePurchaseSubject)
+    }
+
+  }, [prePurchaseSubject])
+
   return (
     <>
       <div className="before_class_wrapper">
         <h1>
           <IoArrowBack
-            onClick={() => setShow({ classes: false, home: true })}
+            onClick={() => setShow({ classes: false, home: true, lecture: false })}
             className="back-arrow-btn"
           />
-          All Classes{" "}
+          {" "}
         </h1>
         <p style={{ border: "1px solid #efefef" }}></p>
 
         <div className="before_classes_inner">
           <h2>Select your subjects & Start learning </h2>{" "}
           <p style={{ border: "1px solid #efefef" }}></p>
-          <div className="before_class_container">
-            {classes.map((item, index) => (
-              <div key={index} className="before_class_box">
+          <div className="before_class_container" onClick={(e) => {
+            e.stopPropagation()
+            setShow({ classes: false, home: false, lecture: true })
+          }}>
+            {prePurchaseSubject?.data?.map((item, index) => (
+              <div key={index} className="before_class_box" onClick={() => setSubjectId(item?.id)}>
                 <img src={item.icon} alt="icon" />
-                <h2>{item.className}</h2>
-                <p>{item.chapters} Chapters</p>
+                <h2>{item.title}</h2>
+                <p>4 Chapters</p>
               </div>
             ))}
           </div>

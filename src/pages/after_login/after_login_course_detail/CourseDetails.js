@@ -32,6 +32,8 @@ import {
 } from "react-share";
 import NewAccordian from "../../../components/Accordian/NewAccordian";
 import BeforePurchaseClass from "./before_purchase_classes/BeforePurchaseClass";
+import BeforePurchaseLecture from "./before_purchase_lecture/BeforePurchaseLecture";
+import BeforePurchaseTabs from "./before_purchase_tabs/BeforePurchaseTabs";
 
 const CourseDetails = ({ from, list }) => {
   const { subCategorySlug } = useParams();
@@ -86,7 +88,7 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-  const [show, setShow] = useState({ classes: false, home: true });
+  const [show, setShow] = useState({ classes: false, home: true, lecture: false });
 
   let title = "Start preparing today ";
 
@@ -113,6 +115,9 @@ const CourseDetails = ({ from, list }) => {
       }
     }
   }, [course]);
+
+  //subject
+  const [subjectId, setSubjectId] = useState(false)
   return (
     <>
       <Toaster />
@@ -494,7 +499,7 @@ const CourseDetails = ({ from, list }) => {
                   <div className="study_container">
                     <div
                       className="study_box"
-                      onClick={() => setShow({ classes: true, home: false })}
+                      onClick={() => setShow({ classes: true, home: false, lecture: false })}
                     >
                       <FaRegAddressCard className="study_box_icon" />
                       <p>Classes</p>
@@ -607,8 +612,7 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${
-                          subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
                         }`
                       );
                     }}
@@ -716,7 +720,9 @@ const CourseDetails = ({ from, list }) => {
           </div>
         )}
 
-        {show.classes && <BeforePurchaseClass setShow={setShow} />}
+        {show.classes && <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} />}
+        {show.lecture && <BeforePurchaseTabs setShow={setShow} subjectId={subjectId} setSubjectId={setSubjectId} />}
+        {/* {show.lecture && <BeforePurchaseLecture setShow={setShow} subjectId={subjectId} setSubjectId={setSubjectId} />} */}
       </div>
     </>
   );
