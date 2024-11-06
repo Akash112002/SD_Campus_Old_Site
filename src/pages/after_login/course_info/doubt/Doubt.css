@@ -9,7 +9,8 @@
   box-shadow: 1px 10px 20px #3c3c3c00;
 }
 .doubt-container {
-  padding: 0.5rem 10px;
+  padding: 0.5rem 0px;
+  border-radius: 10px;
   position: relative;
   height: 100%;
   height: 60vh;
@@ -111,6 +112,10 @@
 @media (max-width: 768px) {
   .ask-doubt-wrapper {
     width: 80%;
+  }
+
+  .ask-btn {
+    bottom: 5%;
   }
 }
 
