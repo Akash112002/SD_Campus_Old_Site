@@ -89,7 +89,7 @@ export default function DoubtModal({ batchId, batchSlug }) {
   const onSubmit = () => {
 
     if (details?.desc !== '' && details?.lectureId !== '' && details?.subjectId !== '') {
-      createDoubt(file, details)
+      createDoubt(details, file)
     } else {
       toast.error("Fill all details..")
     }

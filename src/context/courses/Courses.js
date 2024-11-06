@@ -3349,7 +3349,7 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getBatchDoubts`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getBatchCommunities`,
         {
           params: {
             batchId: batchId,
@@ -3374,17 +3374,19 @@ export const CoursesDataContext = ({ children }) => {
   const [createDoubtData, setCreateDoubtData] = useState()
   const createDoubt = (details, file) => {
 
-    console.log(details, file)
+
     const token = localStorage.getItem("token");
 
-    const formData = new FormData()
-    console.log('Form', formData)
-    formData.append('file', file);
-    formData.append('batchId', details?.batchId);
-    formData.append('lectureId', details?.lectureId);
-    formData.append('subjectId', details?.subjectId);
-    formData.append('desc', details?.desc);
-    console.log('Form', formData)
+    const formdata = new FormData();
+    formdata.append("batchId", details?.batchId);
+    console.log('Form', formdata)
+    formdata.append('file', file);
+
+    formdata.append('batchId', details?.batchId);
+    // formdata.append('lectureId', details?.lectureId);
+    // formdata.append('subjectId', details?.subjectId);
+    formdata.append('desc', details?.desc);
+
 
     const authToken = token;
     const config = {
@@ -3397,8 +3399,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/createDoubt`,
-        formData,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/createCommunity`,
+        formdata,
         {
           headers: {
             "content-type": "multipart/form-data",
@@ -3408,6 +3410,45 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         setCreateDoubtData(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const [createBatchCommunityCommentsData, setCreateBatchCommunityCommentsData] = useState()
+  const createBatchCommunityComments = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/createBatchCommunityComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        setCreateBatchCommunityCommentsData(res?.data)
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
 
@@ -3639,7 +3680,9 @@ export const CoursesDataContext = ({ children }) => {
     getBatchDoubts,
     batchDoubts,
     createDoubt,
-    createDoubtData
+    createDoubtData,
+    createBatchCommunityComments,
+    createBatchCommunityCommentsData
   };
 
   return (

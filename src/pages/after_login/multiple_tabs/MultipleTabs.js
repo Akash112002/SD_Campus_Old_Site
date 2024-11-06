@@ -107,7 +107,7 @@ export default function MultipleTabs({
               <Tab label="Tests" {...a11yProps(2)} />
 
               <Tab label="Announcements" {...a11yProps(3)} />
-              <Tab label="Doubt" {...a11yProps(4)} />
+              <Tab label="Community" {...a11yProps(4)} />
             </Tabs>
           </Box>
         </Box>

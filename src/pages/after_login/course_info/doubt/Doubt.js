@@ -4,6 +4,7 @@ import "./Doubt.css";
 import DoubtModal from "./DoubtModal";
 import DoubtPostModal from "./DoubtPostModal";
 import { CoursesData } from "../../../../context/courses/Courses";
+import { Toaster } from "react-hot-toast";
 
 const Doubt = ({ batchId, batchSlug }) => {
 
@@ -20,6 +21,7 @@ const Doubt = ({ batchId, batchSlug }) => {
 
   return (
     <>
+      <Toaster />
       <div className="doubt-container">
         {/* {batchDoubts?.data?.doubts?.length > 0 ? batchDoubts?.data?.doubts?.map((item, index) => { return <><DoubtPostModal /></> }) : 'No Doubt'} */}
         <DoubtPostModal />
