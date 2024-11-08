@@ -70,7 +70,7 @@
   gap: 10px;
   justify-content: center;
   padding: 12px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   outline: none;
   border: none;
@@ -88,7 +88,7 @@
 
 .coun-popup-upper > h2 {
   font-size: 1.2rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .tnc {

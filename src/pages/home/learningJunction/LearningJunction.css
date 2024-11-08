@@ -73,7 +73,7 @@
   outline: none;
   border: none;
   padding: 10px 40px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: var(--textWhite);
   border-radius: 5px;
   -webkit-border-radius: 5px;

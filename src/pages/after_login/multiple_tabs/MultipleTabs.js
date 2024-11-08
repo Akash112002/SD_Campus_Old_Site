@@ -73,10 +73,10 @@ export default function MultipleTabs({
         value == 0
           ? "Info"
           : value == 1
-            ? "Lectures"
-            : value == 2
-              ? "Tests"
-              : "Announcements",
+          ? "Lectures"
+          : value == 2
+          ? "Tests"
+          : "Announcements",
       isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
   }, [value]);
@@ -86,7 +86,6 @@ export default function MultipleTabs({
       setValue(2);
     }
   }, [test]);
-
 
   return (
     <>
@@ -107,7 +106,7 @@ export default function MultipleTabs({
               <Tab label="Tests" {...a11yProps(2)} />
 
               <Tab label="Announcements" {...a11yProps(3)} />
-              <Tab label="Doubt" {...a11yProps(4)} />
+              <Tab label="Community" {...a11yProps(4)} />
             </Tabs>
           </Box>
         </Box>

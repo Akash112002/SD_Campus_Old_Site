@@ -158,7 +158,7 @@ const Wallet = () => {
                     {" "}
                     <img src={pointsImg} alt="helpfriends" />
                     <h2>
-                      <span style={{ color: "var(--secondaryColor)" }}>
+                      <span style={{ color: "var(--primaryColor)" }}>
                         Help your Friends & Earn
                       </span>{" "}
                       points to unlock premium Content{" "}

@@ -241,7 +241,7 @@ const NavBar = ({ from }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -254,7 +254,7 @@ const NavBar = ({ from }) => {
                               backgroundColor: item?.isRead ? "" : "#f5e6fe",
                               borderLeft: item?.isRead
                                 ? ""
-                                : "2px solid var(--secondaryColor)",
+                                : "2px solid var(--primaryColor)",
                             }}
                             onClick={() => {
                               handleNotificationRead(item?.id);

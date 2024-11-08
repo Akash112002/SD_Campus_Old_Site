@@ -88,7 +88,11 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-  const [show, setShow] = useState({ classes: false, home: true, lecture: false });
+  const [show, setShow] = useState({
+    classes: false,
+    home: true,
+    lecture: false,
+  });
 
   let title = "Start preparing today ";
 
@@ -117,7 +121,7 @@ const CourseDetails = ({ from, list }) => {
   }, [course]);
 
   //subject
-  const [subjectId, setSubjectId] = useState(false)
+  const [subjectId, setSubjectId] = useState(false);
   return (
     <>
       <Toaster />
@@ -303,7 +307,7 @@ const CourseDetails = ({ from, list }) => {
                 <div className="course_details_info" id="info-course-details">
                   <h2
                     style={{
-                      borderBottom: "3px solid var(--secondaryColor)",
+                      borderBottom: "3px solid var(--primaryColor)",
                     }}
                   >
                     Batch Info
@@ -383,7 +387,7 @@ const CourseDetails = ({ from, list }) => {
                     {" "}
                     <h2
                       style={{
-                        borderBottom: "3px solid var(--secondaryColor)",
+                        borderBottom: "3px solid var(--primaryColor)",
                       }}
                     >
                       Select Your Validity
@@ -409,10 +413,51 @@ const CourseDetails = ({ from, list }) => {
                   </div>
                 )}
 
+                <div className="course_details_study" id="study-course-details">
+                  <h2
+                    style={{
+                      borderBottom: "3px solid var(--primaryColor)",
+                      display: "table",
+                      textAlign: "center",
+                      margin: "0 auto",
+                    }}
+                  >
+                    Study Materials
+                  </h2>
+
+                  <div className="study_container">
+                    <div
+                      className="study_box"
+                      onClick={() =>
+                        setShow({ classes: true, home: false, lecture: false })
+                      }
+                    >
+                      <FaRegAddressCard className="study_box_icon" />
+                      <p>Classes</p>
+                    </div>
+                    <div className="study_box">
+                      <MdOutlineRule className="study_box_icon" />
+                      <p>Tests</p>
+                    </div>
+                    <div className="study_box">
+                      <MdOutlineNoteAlt className="study_box_icon" />
+                      <p>Notes</p>
+                    </div>
+                    <div className="study_box">
+                      <FaRegNoteSticky className="study_box_icon" />
+                      <p>DPP’s</p>
+                    </div>
+                    <div className="study_box">
+                      <MdOutlineCampaign className="study_box_icon" />
+                      <p>Announc</p>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="course_details_demo_videos">
                   <h2
                     style={{
-                      borderBottom: "3px solid var(--secondaryColor)",
+                      borderBottom: "3px solid var(--primaryColor)",
                       display: "table",
                       textAlign: "center",
                       margin: "0 auto",
@@ -484,45 +529,6 @@ const CourseDetails = ({ from, list }) => {
                   </div>
                 </div>
 
-                <div className="course_details_study" id="study-course-details">
-                  <h2
-                    style={{
-                      borderBottom: "3px solid var(--secondaryColor)",
-                      display: "table",
-                      textAlign: "center",
-                      margin: "0 auto",
-                    }}
-                  >
-                    Study Materials
-                  </h2>
-
-                  <div className="study_container">
-                    <div
-                      className="study_box"
-                      onClick={() => setShow({ classes: true, home: false, lecture: false })}
-                    >
-                      <FaRegAddressCard className="study_box_icon" />
-                      <p>Classes</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineRule className="study_box_icon" />
-                      <p>Tests</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineNoteAlt className="study_box_icon" />
-                      <p>Notes</p>
-                    </div>
-                    <div className="study_box">
-                      <FaRegNoteSticky className="study_box_icon" />
-                      <p>DPP’s</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineCampaign className="study_box_icon" />
-                      <p>Announc</p>
-                    </div>
-                  </div>
-                </div>
-
                 <div
                   id="educators-course-details"
                   className="course_details_educators"
@@ -530,7 +536,7 @@ const CourseDetails = ({ from, list }) => {
                 >
                   <h2
                     style={{
-                      borderBottom: "3px solid var(--secondaryColor)",
+                      borderBottom: "3px solid var(--primaryColor)",
                       display: "table",
                       textAlign: "center",
                       margin: "0 auto",
@@ -612,7 +618,8 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${
+                          subCategorySlug || "batch-name"
                         }`
                       );
                     }}
@@ -720,8 +727,16 @@ const CourseDetails = ({ from, list }) => {
           </div>
         )}
 
-        {show.classes && <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} />}
-        {show.lecture && <BeforePurchaseTabs setShow={setShow} subjectId={subjectId} setSubjectId={setSubjectId} />}
+        {show.classes && (
+          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} />
+        )}
+        {show.lecture && (
+          <BeforePurchaseTabs
+            setShow={setShow}
+            subjectId={subjectId}
+            setSubjectId={setSubjectId}
+          />
+        )}
         {/* {show.lecture && <BeforePurchaseLecture setShow={setShow} subjectId={subjectId} setSubjectId={setSubjectId} />} */}
       </div>
     </>

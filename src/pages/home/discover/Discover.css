@@ -1,20 +1,20 @@
 .explore_left_icon {
   position: absolute;
   right: 1.5rem;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   border-radius: 50%;
   cursor: pointer;
   margin-right: 20px;
-  /* color: var(--secondaryColor) !important; */
+  /* color: var(--primaryColor) !important; */
 }
 
 .explore_right_icon {
   position: absolute;
   right: 0;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   border-radius: 50%;
   cursor: pointer;
-  /* color: var(--secondaryColor) !important; */
+  /* color: var(--primaryColor) !important; */
 }
 
 .___cat__tags {
@@ -166,7 +166,7 @@
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 500;
   transition: 0.4s all ease;
   -webkit-transition: 0.4s all ease;
@@ -193,7 +193,7 @@
 }
 
 .explore_category_btn:hover .explore_icon_container {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border-radius: 20px;
   -webkit-border-radius: 20px;
@@ -208,7 +208,7 @@
 }
 
 .course_view_all_btn > button {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
   border: none;
   outline: none;

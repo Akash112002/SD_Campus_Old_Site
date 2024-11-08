@@ -65,7 +65,7 @@
   border: none;
   outline: none;
   padding: 0.7rem 2rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   font-weight: 500;
   border-radius: 5px;
@@ -246,7 +246,7 @@
   border: none;
   padding: 10px 20px;
   color: #fff;
-  background-color: var(--secondaryColor);
+  background-color: var(--primaryColor);
   border-radius: 10px;
   font-size: 20px;
 }

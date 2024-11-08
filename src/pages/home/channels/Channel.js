@@ -93,7 +93,7 @@ const Channel = () => {
         <div className="top_title" data-aos="fade-up">
           <h2>
             SD Campus{" "}
-            <span style={{ color: "var(--secondaryColor)" }}>
+            <span style={{ color: "var(--primaryColor)" }}>
               YouTube Channels
             </span>
           </h2>

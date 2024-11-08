@@ -41,7 +41,7 @@
 
 .category_upper > p {
   font-weight: 600;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   cursor: pointer;
 }
 

@@ -20,6 +20,12 @@
   font-size: 1.4rem;
 }
 
+.left_descrip {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
 .before_class_container {
   padding: 1.6rem;
   display: flex;
@@ -54,6 +60,17 @@
 
 .before_class_box > p {
   color: var(--textGray);
+}
+
+.yt_box > div > img {
+  width: 5rem;
+}
+.yt_box > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 70vh;
 }
 
 @media (max-width: 768px) {

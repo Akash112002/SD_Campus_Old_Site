@@ -75,7 +75,7 @@ const Shishak = () => {
                     {" "}
                     <h1>
                       !! Your{" "}
-                      <span style={{ color: "var(--secondaryColor)" }}>
+                      <span style={{ color: "var(--primaryColor)" }}>
                         Apna Shikshak
                       </span>{" "}
                       is just one click away !!
@@ -167,7 +167,7 @@ const Shishak = () => {
                           alignItems: "center",
                           gap: "6px",
                           fontSize: "0.9rem",
-                          color: "var(--secondaryColor)",
+                          color: "var(--primaryColor)",
                         }}
                       >
                         <IoPlayOutline />

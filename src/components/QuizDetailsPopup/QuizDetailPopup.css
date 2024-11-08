@@ -88,7 +88,7 @@
 .popup-lower_options > p {
   padding: 10px 12px;
   font-size: 0.8rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   border-radius: 5px;
   cursor: pointer;

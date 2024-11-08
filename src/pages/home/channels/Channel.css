@@ -74,7 +74,7 @@
 
 .channel_box > button {
   outline: "none";
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   background: #fff;
   display: flex;
   align-items: center;
@@ -86,7 +86,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 700;
   font-size: 1rem;
   margin-top: 1rem;

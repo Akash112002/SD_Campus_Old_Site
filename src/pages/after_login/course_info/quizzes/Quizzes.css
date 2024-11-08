@@ -91,7 +91,7 @@
 .quiz_right > button {
   outline: none;
   border: none;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   font-weight: 500;
   padding: 0.7rem 2.5rem;

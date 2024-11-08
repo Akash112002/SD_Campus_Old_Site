@@ -48,7 +48,7 @@ const ReferEarn = () => {
                   <span style={{ fontWeight: "600" }}>Earn Cash</span> upto{" "}
                   <span
                     style={{
-                      color: "var(--secondaryColor)",
+                      color: "var(--primaryColor)",
                       fontWeight: "600",
                     }}
                   >
@@ -115,7 +115,7 @@ const ReferEarn = () => {
                         If your friend purchases{" "}
                         <span
                           style={{
-                            color: "var(--secondaryColor)",
+                            color: "var(--primaryColor)",
                             fontWeight: "600",
                           }}
                         >

@@ -105,7 +105,7 @@
   border: none;
   outline: none;
   padding: 1rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border-radius: 6px;
   cursor: pointer;
@@ -127,6 +127,6 @@
 
 .checkout_coupon_input > p {
   font-size: 0.9rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   cursor: pointer;
 }

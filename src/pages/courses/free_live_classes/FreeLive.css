@@ -2,7 +2,7 @@
   width: 100%;
 }
 
-.free_live_wrapper>h1 {
+.free_live_wrapper > h1 {
   font-size: 1.8rem;
   display: flex;
   font-weight: 600;
@@ -10,9 +10,9 @@
   align-items: center;
 }
 
-.free_live_wrapper>h1>span {
+.free_live_wrapper > h1 > span {
   font-size: 1rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 6px 10px;
   font-weight: 600;
@@ -46,11 +46,11 @@
   margin-top: 1.5rem;
 }
 
-.video_player_header>p {
+.video_player_header > p {
   font-weight: 500;
 }
 
-.video_player_header>span {
+.video_player_header > span {
   cursor: pointer;
 }
 
@@ -68,7 +68,7 @@
 
 .free2 {
   font-size: 12px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 5px 10px;
   font-weight: 500;
@@ -105,12 +105,12 @@
   width: 100%;
 }
 
-.live_class_left_side>h1 {
+.live_class_left_side > h1 {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.live_class_left_side>p {
+.live_class_left_side > p {
   font-weight: 500;
   font-size: 13px;
   display: flex;
@@ -142,7 +142,7 @@
 }
 
 .live_time {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   padding: 4px;
   border-radius: 0px 5px 5px 0px;
   -webkit-border-radius: 0px 5px 5px 0px;
@@ -159,10 +159,10 @@
 }
 
 .remind_me {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
-.live_class_buttons>button {
+.live_class_buttons > button {
   outline: none;
   border: none;
   background: transparent;
@@ -179,10 +179,10 @@
   cursor: pointer;
 }
 
-.live_class_buttons>.join_class {
-  background: var(--secondaryColor);
+.live_class_buttons > .join_class {
+  background: var(--primaryColor);
   color: #fff;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
 }
 
 /* .video_player_box {
@@ -209,12 +209,12 @@
   -webkit-border-radius: 10px;
 } */
 
-.live_class_right_side>img {
+.live_class_right_side > img {
   width: 4rem;
 }
 
 @media (max-width: 768px) {
-  .free_live_wrapper>h1 {
+  .free_live_wrapper > h1 {
     gap: 0.5rem;
     font-size: 1.5rem;
   }
@@ -229,12 +229,12 @@
 }
 
 @media (max-width: 500px) {
-  .free_live_wrapper>h1 {
+  .free_live_wrapper > h1 {
     gap: 0.5rem;
     font-size: 1.2rem;
   }
 
-  .free_live_class_box>.free_live_name {
+  .free_live_class_box > .free_live_name {
     font-size: 0.8rem;
   }
 
@@ -242,11 +242,11 @@
     font-size: 11px;
   }
 
-  .live_class_left_side>h1 {
+  .live_class_left_side > h1 {
     font-size: 0.9rem;
   }
 
-  .live_class_buttons>button {
+  .live_class_buttons > button {
     font-size: 0.7rem;
     padding: 10px 15px;
   }
@@ -260,9 +260,9 @@
     margin-top: 1rem;
   }
 
-  .free_live_wrapper>h1>span {
+  .free_live_wrapper > h1 > span {
     font-size: 0.7rem;
-    background: var(--secondaryColor);
+    background: var(--primaryColor);
     color: #fff;
     font-weight: 500;
   }

@@ -39,7 +39,7 @@ const EMI_Plan = ({
   const [emiSelected, setEmiSelected] = useState(true);
   const [couponApplied, setCouponApplied] = useState(true);
   const [couponCode, setCouponCode] = useState("");
-  useEffect(() => { }, []);
+  useEffect(() => {}, []);
 
   const handleVerifyCoupon = () => {
     const data = {
@@ -110,7 +110,8 @@ const EMI_Plan = ({
           <div className="emi_plan_header">
             {" "}
             <h1>
-              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your Preparation
+              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
+              Preparation
             </h1>
             <p
               style={{
@@ -121,7 +122,7 @@ const EMI_Plan = ({
               }}
             >
               {" "}
-              <span style={{ color: "var(--secondaryColor)" }}>
+              <span style={{ color: "var(--primaryColor)" }}>
                 {" "}
                 <LuBadgePercent className="emi_icon" />
               </span>
@@ -195,8 +196,8 @@ const EMI_Plan = ({
                             {item == 1
                               ? "Apply Coupon & Save ₹2000"
                               : item == 2
-                                ? "Apply Coupon & Save ₹1000"
-                                : ""}
+                              ? "Apply Coupon & Save ₹1000"
+                              : ""}
                           </p>
                         </div>
                         <div className="emi_plan_box_right">
@@ -260,8 +261,8 @@ const EMI_Plan = ({
                                 ? selectedPlan == 1
                                   ? course?.data?.discount - 2000
                                   : selectedPlan == 2
-                                    ? course?.data?.discount - 1000
-                                    : course?.data?.discount
+                                  ? course?.data?.discount - 1000
+                                  : course?.data?.discount
                                 : 0;
 
                             // console.log("helper", helper);
@@ -274,8 +275,8 @@ const EMI_Plan = ({
                                   ? selectedPlan == 1
                                     ? course?.data?.discount - 2000
                                     : selectedPlan == 2
-                                      ? (course?.data?.discount - 1000) / 2
-                                      : course?.data?.discount / selectedPlan
+                                    ? (course?.data?.discount - 1000) / 2
+                                    : course?.data?.discount / selectedPlan
                                   : course?.data?.discount / selectedPlan
                                 : course?.data?.discount / selectedPlan
                             );
@@ -292,7 +293,7 @@ const EMI_Plan = ({
                 Need mentor assistance?{" "}
                 <span
                   style={{
-                    color: "var(--secondaryColor)",
+                    color: "var(--primaryColor)",
                     fontWeight: "600",
                     cursor: "pointer",
                   }}

@@ -219,7 +219,7 @@ const EbookCheckout = () => {
                   {">"}{" "}
                   <span
                     style={{
-                      color: "var(--secondaryColor)",
+                      color: "var(--primaryColor)",
                       cursor: "pointer",
                     }}
                   >

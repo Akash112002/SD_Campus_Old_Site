@@ -85,17 +85,17 @@
 }
 
 .offering_courses_wrapper > div > p {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 500;
   cursor: pointer;
 }
 
 .home_refer_earn {
-  background: var(--secondaryColor) !important;
+  background: var(--primaryColor) !important;
 }
 
 .after_login_view_more {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
   cursor: pointer;
 }
@@ -249,18 +249,18 @@
   outline: none;
   border: none;
   padding: 10px 15px;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   cursor: pointer;
   font-weight: 600;
 }
 
 .call_button {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   background: #fff;
 }
 
 .wp_button {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
 }
 

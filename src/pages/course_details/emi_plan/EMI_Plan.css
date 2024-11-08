@@ -124,7 +124,7 @@
 }
 
 .emi_coupon_icon {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-size: 1.3rem;
 }
 
@@ -168,7 +168,7 @@
 }
 
 .enroll_emi_button {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   width: 100%;
   border-radius: 6px;
@@ -184,7 +184,7 @@
 }
 
 .emi_button > button {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   width: 100%;
   border-radius: 6px;
@@ -236,7 +236,7 @@
   align-items: center;
   width: 100%;
   justify-content: space-between;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   /* border: 1px solid #dfdfdf; */
   padding: 1rem;
   border-radius: 10px;

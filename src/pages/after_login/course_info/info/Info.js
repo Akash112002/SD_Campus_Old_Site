@@ -22,14 +22,11 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
 
   const toggleAccordion = () => {
     pushToDataLayer({
-      ecommerce: null,  // Clear the previous ecommerce object.
+      ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "view_course_description",
-      batchName: data?.batchName
-
-
-
+      batchName: data?.batchName,
     });
     setExpanded(!expanded);
   };
@@ -77,12 +74,14 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                  /${data?.categoryDetails?.slug || "category"}/${
+                      data?.slug || "batch-name"
                     }`
                   );
                   navigator.clipboard.writeText(`${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
-                    }`);
+                  /${data?.categoryDetails?.slug || "category"}/${
+                    data?.slug || "batch-name"
+                  }`);
                   toast.success("Copied");
                 }}
               />
@@ -100,24 +99,20 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 <button
                   onClick={() => {
                     pushToDataLayer({
-                      ecommerce: null,  // Clear the previous ecommerce object.
+                      ecommerce: null, // Clear the previous ecommerce object.
                     });
                     pushToDataLayer({
                       event: "download_course_planner",
-                      batchName: data?.batchName
-
-
-
+                      batchName: data?.batchName,
                     });
                   }}
                   style={{ display: "flex", alignItems: "center", gap: "5px" }}
                 >
                   <MdOutlineFileDownload
                     size={18}
-                    style={{ color: "var(--secondaryColor)" }}
+                    style={{ color: "var(--primaryColor)" }}
                   />
                   <a
-
                     href={data?.planner?.fileLoc}
                     download={data?.planner?.fileLoc}
                   >

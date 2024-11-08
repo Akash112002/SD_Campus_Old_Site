@@ -107,7 +107,7 @@
   justify-content: center;
   align-items: center;
   border-radius: 50%;
-  color: var(--secondaryColor) !important;
+  color: var(--primaryColor) !important;
 }
 
 .ebook-left-btns {
@@ -129,13 +129,13 @@
 }
 
 .preview-btn {
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   background: #fff;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .ebook-buy-btn {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
 }
 
@@ -156,7 +156,7 @@
 
 .pdf-icon {
   font-size: 1.4rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   cursor: pointer;
 }
 
@@ -198,7 +198,7 @@
 }
 
 .review_para {
-  border-bottom: 3px solid var(--secondaryColor);
+  border-bottom: 3px solid var(--primaryColor);
   padding: 1.2rem;
   font-size: 1.2rem !important;
 }
@@ -271,7 +271,7 @@
 .review_rating_down {
   padding: 5px 8px;
   font-weight: 600;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border-radius: 4px;
   -webkit-border-radius: 4px;
@@ -314,7 +314,7 @@
 
 .show-all-review {
   padding: 1rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -327,7 +327,7 @@
   padding: 13px 2rem;
   margin-left: 10px;
   font-size: 0.9rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border-radius: 3px;
   outline: none;

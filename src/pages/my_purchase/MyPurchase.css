@@ -114,7 +114,7 @@
   -ms-border-radius: 0px 0px 10px 0px;
   -o-border-radius: 0px 0px 10px 0px;
   font-weight: 600;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   cursor: pointer;
 }
@@ -200,7 +200,7 @@
 }
 
 .emi_pay_button {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border: none;
   outline: none;

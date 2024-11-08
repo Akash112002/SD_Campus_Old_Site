@@ -1,7 +1,7 @@
 import React, { useContext, useEffect } from "react";
 import "./VideoBox.css";
 import ytposter from "../../assets/YT/poster.png";
-import playbtn from "../../assets/YT/playbtn.png";
+import playbtn from "../../assets/playbtn.png";
 import { NavLink } from "react-router-dom";
 import { CoursesData } from "../../context/courses/Courses";
 import ReactPlayer from "react-player";

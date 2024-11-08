@@ -97,7 +97,7 @@ const ChatContainer = ({
   }, [doubtsEnabled]);
 
   const handleVideoDoubt = () => {
-    toast.success('Video request raised, Wait for host to respond...')
+    toast.success("Video request raised, Wait for host to respond...");
     socket.emit("permission-user-to-admin", {
       userId: socket.id,
       name: name,
@@ -265,12 +265,12 @@ const ChatContainer = ({
   //chat automatic scroll to top
 
   useEffect(() => {
-    var elem = document.getElementById('chat-container');
-    if (elem) { elem.scrollTop = elem.scrollHeight; }
-    else {
-
+    var elem = document.getElementById("chat-container");
+    if (elem) {
+      elem.scrollTop = elem.scrollHeight;
+    } else {
     }
-  }, [msgList])
+  }, [msgList]);
   return (
     <>
       <Toaster />
@@ -292,7 +292,7 @@ const ChatContainer = ({
               style={{
                 backgroundColor: tabs?.chat ? "#b042f527" : "",
                 borderRadius: "10px 10px 0px 0px",
-                color: tabs?.chat ? "var(--secondaryColor)" : "",
+                color: tabs?.chat ? "var(--primaryColor)" : "",
               }}
             >
               <MdChatBubbleOutline className="chat-upper-icon" />
@@ -315,7 +315,7 @@ const ChatContainer = ({
                 borderRadius: "10px 10px 0px 0px",
                 color:
                   tabs?.doubt?.text || tabs?.doubt?.video
-                    ? "var(--secondaryColor)"
+                    ? "var(--primaryColor)"
                     : "",
               }}
             >
@@ -336,7 +336,7 @@ const ChatContainer = ({
               style={{
                 backgroundColor: tabs?.poll ? "#b042f527" : "",
                 borderRadius: "10px 10px 0px 0px",
-                color: tabs?.poll ? "var(--secondaryColor)" : "",
+                color: tabs?.poll ? "var(--primaryColor)" : "",
               }}
             >
               <MdOutlineAlignVerticalBottom className="chat-upper-icon" />
@@ -349,7 +349,6 @@ const ChatContainer = ({
                 msgList?.map((item, index) => {
                   return (
                     <div
-
                       className="msg-reply-container"
                       style={{ display: "flex" }}
                     >
@@ -439,7 +438,7 @@ const ChatContainer = ({
 
             {tabs?.doubt?.text && (
               <>
-                <div style={{ height: '75%', overflowY: 'scroll' }}>
+                <div style={{ height: "75%", overflowY: "scroll" }}>
                   {doubtsEnabled ? (
                     doubts?.data?.length > 0 ? (
                       doubts?.data?.map((item, index) => {
@@ -540,25 +539,31 @@ const ChatContainer = ({
                           timeLeft == -1
                             ? "Not Started..."
                             : timeLeft == NaN
-                              ? "Not Started"
-                              : timeLeft
+                            ? "Not Started"
+                            : timeLeft
                         }
                       />
                     </div>
 
                     <div className="poll-options">
-
                       {pollData?.options?.map((item, index) => {
                         return (
                           <>
                             <div className="poll-opt-box" key={index}>
                               <input
                                 type="radio"
-                                name={pollData?.pollType == 'single' ? 'correctOptions' : `correctOptions-${index}`}
+                                name={
+                                  pollData?.pollType == "single"
+                                    ? "correctOptions"
+                                    : `correctOptions-${index}`
+                                }
                                 onChange={() => {
-                                  if (pollData?.pollType == 'single') { setPollOptions([item]) }
-                                  else {
-                                    setPollOptions(prev => { return [...prev, item] })
+                                  if (pollData?.pollType == "single") {
+                                    setPollOptions([item]);
+                                  } else {
+                                    setPollOptions((prev) => {
+                                      return [...prev, item];
+                                    });
                                   }
                                 }}
                               />
@@ -567,7 +572,6 @@ const ChatContainer = ({
                           </>
                         );
                       })}
-
                     </div>
                     <div className="video-doubt-button">
                       <button
@@ -597,17 +601,18 @@ const ChatContainer = ({
 
 
                     return (<> */}
-
                       <div className="pole-circularbar">
                         {leaderBoard?.data?.optionsPercentage?.A && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
-                              color='green'
-                              value={`${leaderBoard?.data?.optionsPercentage?.A * 100
-                                }`}
+                              color="green"
+                              value={`${
+                                leaderBoard?.data?.optionsPercentage?.A * 100
+                              }`}
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.A * 100
-                                }% (A)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.A * 100
+                              }% (A)`}
                             />
                           </div>
                         )}
@@ -619,8 +624,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.B * 100
                               }
                               maxValue={20}
-                              text={`${leaderBoard?.data?.optionsPercentage?.B * 100
-                                }% (B)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.B * 100
+                              }% (B)`}
                             />
                           </div>
                         )}
@@ -633,8 +639,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.C * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.C * 100
-                                }% (C)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.C * 100
+                              }% (C)`}
                             />
                           </div>
                         )}
@@ -646,8 +653,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.D * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.D * 100
-                                }% (D)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.D * 100
+                              }% (D)`}
                             />
                           </div>
                         )}
@@ -659,8 +667,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.E * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.E * 100
-                                }% (E)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.E * 100
+                              }% (E)`}
                             />
                           </div>
                         )}
@@ -672,8 +681,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.F * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.F * 100
-                                }% (F)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.F * 100
+                              }% (F)`}
                             />
                           </div>
                         )}
@@ -681,13 +691,13 @@ const ChatContainer = ({
                           // {false && (
                           <div style={{ width: 110, height: 110 }}>
                             <CircularProgressbar
-
                               value={
                                 leaderBoard?.data?.optionsPercentage?.G * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.G * 100
-                                }% (G)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.G * 100
+                              }% (G)`}
                             />
                           </div>
                         )}
@@ -699,8 +709,9 @@ const ChatContainer = ({
                                 leaderBoard?.data?.optionsPercentage?.H * 100
                               }
                               maxValue={100}
-                              text={`${leaderBoard?.data?.optionsPercentage?.H * 100
-                                }% (H)`}
+                              text={`${
+                                leaderBoard?.data?.optionsPercentage?.H * 100
+                              }% (H)`}
                             />
                           </div>
                         )}
@@ -718,7 +729,6 @@ const ChatContainer = ({
                         <th>Rank</th>
                         <th>Name</th>
                         <th>Duration</th>
-
 
                         {leaderBoard?.data?.leaderBoard?.map((item, index) => {
                           return (
