@@ -1,37 +1,52 @@
-import React from "react";
+import React, { useContext } from "react";
 import "./DoubtPostModal.css";
 import { Avatar, Divider } from "@mui/material";
-import { IoIosHeart } from "react-icons/io";
+import { IoIosHeart, IoIosHeartDislike, IoIosHeartEmpty } from "react-icons/io";
 import sample from "../../../../assets/after-login-banner.png";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { BiCommentDetail } from "react-icons/bi";
+import { CoursesData } from "../../../../context/courses/Courses";
 
-const DoubtPostModal = ({ doubtOpen, setDoubtOpen }) => {
+const DoubtPostModal = ({ doubtOpen, setDoubtOpen, batchId, data, setSelectedCommunity }) => {
+
+  const { batchCommunityLikeAndDislike } = useContext(CoursesData)
+
+  const handleLikeDislike = (id) => {
+
+    batchCommunityLikeAndDislike({ batchCommunityId: id })
+  }
+
   return (
     <div className="doubt-post-parent">
       <div className="post-details">
         <div className="post-details-left">
           <div className="post-details-left-user-profile">
-            <Avatar />
+            <Avatar src={data?.user?.profilePhoto} />
           </div>
           <div className="post-details-left-batch-detail">
-            <div className="post-details-left-batch-name">Anmol Singh</div>
-            <div className="post-details-left-user-name">56 min ago</div>
+            <div className="post-details-left-batch-name">{data?.user?.name}</div>
+            <div className="post-details-left-user-name">{data?.createdAt}</div>
           </div>
         </div>
 
         <div className="post-details-right">
-          <BsThreeDotsVertical className="feed_icon" />
+          {/* <BsThreeDotsVertical className="feed_icon" /> */}
         </div>
       </div>
       <Divider />
-      <div className="post-title">
-        24 Questions or 7 Question ke answer kay hai?
+      <div className="post-title" onClick={() => {
+        setSelectedCommunity(data?.id)
+        setDoubtOpen(true)
+      }}>
+        {data?.desc}
       </div>
-      <div className="post-content" onClick={() => setDoubtOpen(true)}>
-        <img src={sample} />
-      </div>
+      {data?.problemImage !== '' && <div className="post-content" onClick={() => {
+        setSelectedCommunity(data?.id)
+        setDoubtOpen(true)
+      }}>
+        <img src={data?.problemImage} />
+      </div>}
       <Divider />
       <div className="post-comments">
         {/* <div className="post-comments-user-profile">
@@ -47,16 +62,19 @@ const DoubtPostModal = ({ doubtOpen, setDoubtOpen }) => {
           </div>
         </div> */}
         <div className="doubt-like">
-          <IoIosHeart className="doubt_icon" />
+          {data?.likes}    {data?.isLiked ? <IoIosHeart className="doubt_icon" onClick={() => handleLikeDislike(data?.id)} /> : <IoIosHeartEmpty className="doubt_icon" onClick={() => handleLikeDislike(data?.id)} />}
         </div>
         <div className="doubt-view">
           {" "}
-          <MdOutlineRemoveRedEye className="doubt_icon" />
+          {data?.views}   <MdOutlineRemoveRedEye className="doubt_icon" />
         </div>
 
-        <div className="doubt-comment">
+        <div className="doubt-comment" onClick={() => {
+          setSelectedCommunity(data?.id)
+          setDoubtOpen(true)
+        }}>
           <BiCommentDetail className="doubt_icon" />
-          Comments
+          {data?.commentCounts}  Comments
         </div>
       </div>
     </div>

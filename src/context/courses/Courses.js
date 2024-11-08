@@ -3370,6 +3370,38 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [batchCommunityData, setBatchCommunityData] = useState()
+  const getBatchCommunity = async (batchId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getCommunity`,
+        {
+          params: {
+            batchCommunityId: batchId,
+
+
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setBatchCommunityData(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
 
   const [createDoubtData, setCreateDoubtData] = useState()
   const createDoubt = (details, file) => {
@@ -3517,7 +3549,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { batchCommunityId: details };
+    const data = { ...details };
 
     axios
       .post(
@@ -3764,7 +3796,9 @@ export const CoursesDataContext = ({ children }) => {
     batchCommunityLikeAndDislike,
     batchCommunityLikeAndDislikeData,
     reportCommunity,
-    reportCommunityData
+    reportCommunityData,
+    getBatchCommunity,
+    batchCommunityData
   };
 
   return (

@@ -9,11 +9,32 @@ import { IoIosHeart } from "react-icons/io";
 import { IoAlertCircleOutline } from "react-icons/io5";
 import { IoClose } from "react-icons/io5";
 import { IoMdSend } from "react-icons/io";
+import { useContext, useEffect, useState } from "react";
+import { CoursesData } from "../../../../context/courses/Courses";
 
-export default function DoubtDetail({ doubtOpen, setDoubtOpen }) {
+export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selectedCommunity }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => setDoubtOpen(false);
 
+
+  const { createBatchCommunityComments, getBatchCommunity, batchCommunityData } = useContext(CoursesData)
+
+  const [msg, setMsg] = useState()
+  const handleChange = (e) => {
+    setMsg(e.target.value)
+  }
+
+  const onsubmit = () => {
+    if (msg !== "") {
+      createBatchCommunityComments({ msg: msg, batchCommunityId: selectedCommunity })
+    }
+  }
+
+  useEffect(() => {
+    if (selectedCommunity) {
+      getBatchCommunity(selectedCommunity)
+    }
+  }, [selectedCommunity])
   return (
     <div>
       <Modal
@@ -36,9 +57,9 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen }) {
                 </div>
                 <div className="post-details-left-batch-detail">
                   <div className="post-details-left-batch-name">
-                    Anmol Singh
+                    {batchCommunityData?.data?.user?.name}
                   </div>
-                  <div className="post-details-left-user-name">56 min ago</div>
+                  <div className="post-details-left-user-name">{batchCommunityData?.data?.createdAt}</div>
                 </div>
               </div>
 
@@ -48,24 +69,25 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen }) {
             </div>
             <Divider />
             <div className="post-title">
-              24 Questions or 7 Question ke answer kay hai?
+              {batchCommunityData?.data?.desc}
             </div>
-            <div className="post-content" onClick={() => setDoubtOpen(true)}>
-              <img src={sample} />
+            {batchCommunityData?.data?.problemImage !== '' && <div className="post-content" onClick={() => setDoubtOpen(true)}>
+              <img src={batchCommunityData?.data?.problemImage} />
             </div>
-
+            }
             <div className="post-comments">
               <div className="doubt-like">
-                <IoIosHeart className="doubt_icon" /> 10
+                <IoIosHeart className="doubt_icon" />{batchCommunityData?.data?.likes}
               </div>
               <div className="doubt-view">
                 {" "}
-                <MdOutlineRemoveRedEye className="doubt_icon" /> 50
+                <MdOutlineRemoveRedEye className="doubt_icon" /> {batchCommunityData?.data?.views}
               </div>
 
               <div className="doubt-comment">
                 <BiCommentDetail className="doubt_icon" />
-                60
+                2
+                {/* {batchCommunityData?.data?.} */}
               </div>
             </div>
 
@@ -104,9 +126,9 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen }) {
                     className="post-comments-user-comment-box"
                     style={{ background: "#fff" }}
                   >
-                    <input placeholder="Add Comment Here..." />
+                    <input onChange={handleChange} placeholder="Add Comment Here..." />
                   </div>
-                  <div className="doubt-detail-btn-container">
+                  <div className="doubt-detail-btn-container" onClick={onsubmit}>
                     <IoMdSend />
                   </div>
                 </div>

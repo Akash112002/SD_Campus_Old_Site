@@ -75,7 +75,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
 
   const onSubmit = () => {
 
-    if (details?.desc !== '' && details?.lectureId !== '' && details?.subjectId !== '') {
+    if (details?.desc !== '') {
       createDoubt(details, file)
     } else {
       toast.error("Fill all details..");
@@ -102,7 +102,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
             <div className="upload-container">
-              <select name="subjectId" onChange={onChange}>
+              {/* <select name="subjectId" onChange={onChange}>
                 <option>Select a Subject</option>
                 {subjectOfBatch?.length > 0 ? (
                   subjectOfBatch?.map((item, index) => {
@@ -115,8 +115,8 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
                 ) : (
                   <option>No Subjects</option>
                 )}
-              </select>
-              {details?.subjectId !== "" && lecturesOfBatch && (
+              </select> */}
+              {/* {details?.subjectId !== "" && lecturesOfBatch && (
                 <select name="lectureId" onChange={onChange}>
                   <option>Select a Lecture</option>
                   {lecturesOfBatch?.length > 0 ? (
@@ -131,7 +131,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
                     <option>No Subjects</option>
                   )}
                 </select>
-              )}
+              )} */}
 
               <input
                 type="text"

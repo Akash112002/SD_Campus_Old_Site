@@ -26,6 +26,8 @@ const Doubt = ({ batchId, batchSlug }) => {
     }
   }, [batchId]);
 
+
+  const [selectedCommunity, setSelectedCommunity] = React.useState(-1)
   return (
     <>
       <Toaster />
@@ -38,17 +40,17 @@ const Doubt = ({ batchId, batchSlug }) => {
           </div>
         </div> */}
 
-        <DoubtDetail doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} />
+        <DoubtDetail doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} selectedCommunity={selectedCommunity} />
 
-        {/* {batchDoubts?.data?.doubts?.length > 0 ? batchDoubts?.data?.doubts?.map((item, index) => { return <><DoubtPostModal /></> }) :  <div className="create-doubt-container">
+        {batchDoubts?.data?.communities?.length > 0 ? batchDoubts?.data?.communities?.map((item, index) => { return <><DoubtPostModal batchId={batchId} data={item} setSelectedCommunity={setSelectedCommunity} setDoubtOpen={setDoubtOpen} /></> }) : <div className="create-doubt-container">
           <div className="create-doubt">
             <img src={doubtImg} alt="doubt-img" />
             <p>No Posts Found!</p>
             <button onClick={() => setOpen(true)}>Create Post</button>
           </div>
-        </div>} */}
+        </div>}
 
-        <DoubtPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} />
+        {/* <DoubtPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}
 
