@@ -52,7 +52,7 @@
 }
 
 .center_benifit_container > button {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   padding: 14px 1rem;
   color: #fff;
   outline: none;

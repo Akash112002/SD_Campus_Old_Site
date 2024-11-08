@@ -133,7 +133,7 @@
   -o-border-radius: 6px;
   font-weight: 600;
 
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   cursor: pointer;
 }

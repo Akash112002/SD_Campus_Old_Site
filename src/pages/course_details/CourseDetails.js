@@ -79,7 +79,7 @@ const CourseDetails = ({ from_after }) => {
   // console.log("Course", course);
 
   //slugs from url
-  const { Id, subCategorySlug, slug, } = useParams();
+  const { Id, subCategorySlug, slug } = useParams();
 
   // console.log("Bacth Slug", subCategorySlug);
   const location = useLocation();
@@ -97,9 +97,9 @@ const CourseDetails = ({ from_after }) => {
     if (localStorage.getItem("isLoggedIn")) {
       setOpen(true);
     } else {
-      Cookies.set('utm_source', 'sdcampusweb')
-      Cookies.set('utm_medium', `${window.location.href}`);
-      Cookies.set('utm_campaign', `${window.location.href}`);
+      Cookies.set("utm_source", "sdcampusweb");
+      Cookies.set("utm_medium", `${window.location.href}`);
+      Cookies.set("utm_campaign", `${window.location.href}`);
       setDrawerOpen(true);
       // navigate(`/login?ref=${window.location.href}`);
     }
@@ -122,7 +122,6 @@ const CourseDetails = ({ from_after }) => {
   };
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);
-
 
   const [openYT, setYTOpen] = React.useState(false);
   const [demoLink, setDemoLink] = React.useState("");
@@ -180,14 +179,15 @@ const CourseDetails = ({ from_after }) => {
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-        setSelectedValidity(course?.data?.validities[course?.data?.validities?.length - 1]);
+        setSelectedValidity(
+          course?.data?.validities[course?.data?.validities?.length - 1]
+        );
         if (location?.state?.selectedValidity) {
-          setSelectedValidity(location?.state?.selectedValidity)
+          setSelectedValidity(location?.state?.selectedValidity);
         }
-      }
-      else {
+      } else {
         setSelectedValidity({
-          id: '',
+          id: "",
           salePrice: course?.data?.discount,
           regularPrice: course?.data?.amount,
         });
@@ -260,22 +260,18 @@ const CourseDetails = ({ from_after }) => {
             </div>
             <div className="course_details_rightside">
               <h1>{course?.data?.batchName}</h1>
-              <div style={{ display: 'flex', justifyContent: 'space-around' }}>
+              <div style={{ display: "flex", justifyContent: "space-around" }}>
                 <p className="details_batch">
                   <span>Targeted For : </span>
                   {course?.data?.subCategories?.map((item, index) => (
                     <span key={index}>
                       {item?.title}
-                      {index !== course.data.subCategories.length - 1 && ', '}
+                      {index !== course.data.subCategories.length - 1 && ", "}
                     </span>
                   ))}
-
                 </p>
 
-                <span className="details_batch">
-                  {course?.data?.batchId}
-                </span>
-
+                <span className="details_batch">{course?.data?.batchId}</span>
               </div>
 
               <div className="course-detail-facility">
@@ -472,8 +468,9 @@ const CourseDetails = ({ from_after }) => {
           <p style={{ border: "1px solid white" }}></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -484,7 +481,12 @@ const CourseDetails = ({ from_after }) => {
                     <p
                       className="validity"
                       key={index}
-                      style={{ background: item?.id == selectedValidity?.id && 'var(--primaryColor)', color: item?.id == selectedValidity?.id && 'white' }}
+                      style={{
+                        background:
+                          item?.id == selectedValidity?.id &&
+                          "var(--primaryColor)",
+                        color: item?.id == selectedValidity?.id && "white",
+                      }}
                       onClick={() => {
                         setSelectedValidity(item);
                       }}
@@ -519,7 +521,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                  parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -618,8 +620,8 @@ const CourseDetails = ({ from_after }) => {
                   {course?.data?.language === "en"
                     ? "English"
                     : course?.data?.language === "hi"
-                      ? "Hindi"
-                      : "English & Hindi"}
+                    ? "Hindi"
+                    : "English & Hindi"}
                 </p>
               </div>
             </div>
@@ -627,7 +629,8 @@ const CourseDetails = ({ from_after }) => {
               <div className="option_box_upper">
                 <p>Batch Planner</p>
                 <div className="download_course_btn">
-                  {localStorage.getItem("isLoggedIn") && course?.data?.planner?.fileLoc != "" ? (
+                  {localStorage.getItem("isLoggedIn") &&
+                  course?.data?.planner?.fileLoc != "" ? (
                     <button>
                       <a
                         // style={{ display: "contents" }}
@@ -694,9 +697,7 @@ const CourseDetails = ({ from_after }) => {
             <div className="related-exambook-upper">
               <h1>
                 Realated{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>
-                  Exam Books
-                </span>
+                <span style={{ color: "var(--primaryColor)" }}>Exam Books</span>
               </h1>
               <p
                 onClick={() => {
@@ -734,7 +735,7 @@ const CourseDetails = ({ from_after }) => {
             <div className="recomm-ebooks-upper">
               <h1>
                 Recommended{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>E-Books</span>
+                <span style={{ color: "var(--primaryColor)" }}>E-Books</span>
               </h1>
               <p>View All</p>
             </div>

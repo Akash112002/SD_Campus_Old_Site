@@ -29,8 +29,8 @@
 
 .ebook-filter {
   padding: 1rem;
-  border: 1px solid var(--secondaryColor);
-  color: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  color: var(--primaryColor);
 }
 
 .all_ebook_lower {
@@ -48,7 +48,7 @@
 
 .booklist_filter_box > h3 {
   padding: 15px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border-radius: 6px 6px 0px 0px;
 }
@@ -79,7 +79,7 @@
 }
 
 .filter-spply-btn {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   border: none;
   outline: none;

@@ -59,7 +59,7 @@
 }
 
 .send-otp-btn {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 1rem;
   outline: none;

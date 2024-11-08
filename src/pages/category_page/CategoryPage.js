@@ -503,7 +503,7 @@ const CategoryPage = ({ title, from }) => {
                 <div className="bottom_header_upper ">
                   <h1>
                     Batches for{" "}
-                    <span style={{ color: "var(--secondaryColor)" }}>
+                    <span style={{ color: "var(--primaryColor)" }}>
                       {from !== "sub"
                         ? courses?.data?.batches[0]?.category?.title
                         : currentCategory?.subCategories?.filter((i) =>
@@ -720,7 +720,7 @@ const CategoryPage = ({ title, from }) => {
                 <div className="related-exambook-upper">
                   <h1>
                     Realated{" "}
-                    <span style={{ color: "var(--secondaryColor)" }}>
+                    <span style={{ color: "var(--primaryColor)" }}>
                       Exam Books
                     </span>
                   </h1>
@@ -758,7 +758,7 @@ const CategoryPage = ({ title, from }) => {
                 <div className="recomm-ebooks-upper">
                   <h3>
                     Recommended{" "}
-                    <span style={{ color: "var(--secondaryColor)" }}>
+                    <span style={{ color: "var(--primaryColor)" }}>
                       E-Books
                     </span>
                   </h3>

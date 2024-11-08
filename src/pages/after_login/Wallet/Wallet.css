@@ -52,7 +52,7 @@
 
 .wallet_left > h1 {
   font-size: 2rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
 }
 
@@ -61,8 +61,8 @@
 }
 
 .wallet_left > button {
-  background: var(--secondaryColor);
-  border: 1px solid var(--secondaryColor);
+  background: var(--primaryColor);
+  border: 1px solid var(--primaryColor);
   color: #fff;
   outline: none;
   padding: 0.6rem 1.2rem;

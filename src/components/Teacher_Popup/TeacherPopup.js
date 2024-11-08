@@ -6,7 +6,7 @@ import { MdOutlineClose } from "react-icons/md";
 
 const TeacherPopup = ({ data, setShowPopup }) => {
   // const subjects = data?.subject?.toString()?.split(",");
-  const parts = data?.qualification?.split(',');
+  const parts = data?.qualification?.split(",");
   return (
     <>
       <div className="teacher_popup_container ">
@@ -29,13 +29,15 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  color: "var(--secondaryColor)",
+                  color: "var(--primaryColor)",
                   gap: "6px",
                   fontWeight: "500",
                 }}
               >
                 <PiGraduationCapLight />
-                <span>{data?.subject ? data?.subject.toString()?.split(",")[0] : ''}</span>
+                <span>
+                  {data?.subject ? data?.subject.toString()?.split(",")[0] : ""}
+                </span>
               </p>
             </div>
             <div className="popup_right">
@@ -47,7 +49,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
           </div>
 
           <div className="teacher_popup_lower">
-            {data?.demoVideo && data?.demoVideo !== "" ?
+            {data?.demoVideo && data?.demoVideo !== "" ? (
               <div className="teacher_intro">
                 <h2>Introduction</h2>
                 <ReactPlayer
@@ -56,8 +58,10 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                   width="100%"
                   height="20vh"
                 />
-              </div> : ""}
-
+              </div>
+            ) : (
+              ""
+            )}
 
             <h2>Experience & Expertise</h2>
             {/* <h2>Expertise</h2> */}
@@ -69,9 +73,14 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               </p> */}
               {/* <p>{data?.subject} </p> */}
               <p>
-                <ul style={{ listStyleType: 'disclosure-closed', lineHeight: 2 }}>
+                <ul
+                  style={{ listStyleType: "disclosure-closed", lineHeight: 2 }}
+                >
                   {parts?.map((part, index) => (
-                    <li>{part.trim()}{index !== parts?.length - 1 && ' '}</li>
+                    <li>
+                      {part.trim()}
+                      {index !== parts?.length - 1 && " "}
+                    </li>
                   ))}
                 </ul>
               </p>

@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   padding: 0px 2rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;

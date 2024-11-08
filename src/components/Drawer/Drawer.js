@@ -210,9 +210,13 @@ const MyDrawer = () => {
       open={isMenuOpen}
       onClose={handleMenuClose}
     >
-      <MenuItem onClick={() => navigate("/learning/my-profile")}>My Profile</MenuItem>
+      <MenuItem onClick={() => navigate("/learning/my-profile")}>
+        My Profile
+      </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-profile")}>My Profile</MenuItem> */}
-      <MenuItem onClick={() => navigate("/learning/my-courses/1")}>My Courses</MenuItem>
+      <MenuItem onClick={() => navigate("/learning/my-courses/1")}>
+        My Courses
+      </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-courses")}>My Courses</MenuItem> */}
       <MenuItem onClick={handleMenuClose}>Logout</MenuItem>
     </Menu>
@@ -373,7 +377,7 @@ const MyDrawer = () => {
                 disablePadding
                 sx={{
                   display: "block",
-                  color: isClicked == index ? "var(--secondaryColor)" : "",
+                  color: isClicked == index ? "var(--primaryColor)" : "",
                   fontWeight: "bold",
                 }}
                 onClick={() => {
@@ -386,7 +390,7 @@ const MyDrawer = () => {
                     minHeight: 48,
                     justifyContent: open ? "initial" : "center",
                     px: 2.5,
-                    color: isClicked == index ? "var(--secondaryColor)" : "",
+                    color: isClicked == index ? "var(--primaryColor)" : "",
                   }}
                 >
                   <ListItemIcon
@@ -394,7 +398,7 @@ const MyDrawer = () => {
                       minWidth: 0,
                       mr: open ? 3 : "auto",
                       justifyContent: "center",
-                      color: isClicked == index ? "var(--secondaryColor)" : "",
+                      color: isClicked == index ? "var(--primaryColor)" : "",
                     }}
                   >
                     {index === 0 ? <GoHome className="drawer_icon" /> : ""}

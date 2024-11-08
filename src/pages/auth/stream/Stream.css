@@ -15,7 +15,7 @@
   margin-top: 2rem;
 }
 
-.lang_wrapper>h2 {
+.lang_wrapper > h2 {
   text-align: center;
 }
 
@@ -101,16 +101,16 @@
   font-size: 0.9rem;
 }
 
-.stream_box>img {
+.stream_box > img {
   width: 4rem;
 }
 
-.stream_btn>button {
+.stream_btn > button {
   margin-top: 2rem;
   padding: 15px 50px;
   border: none;
   outline: none;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   font-weight: 600;
   font-size: 1rem;
@@ -130,7 +130,6 @@
 }
 
 @media (max-width: 500px) {
-
   .english,
   .hindi {
     height: 5rem;
@@ -156,11 +155,11 @@
     font-size: 0.9rem;
   }
 
-  .stream_box>img {
+  .stream_box > img {
     width: 3.5rem;
   }
 
-  .stream_btn>button {
+  .stream_btn > button {
     padding: 13px 40px;
   }
 }

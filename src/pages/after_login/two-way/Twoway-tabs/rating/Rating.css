@@ -12,7 +12,7 @@
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
   color: #fff;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   font-weight: 700;
   cursor: pointer;
 }
@@ -85,7 +85,7 @@
   outline: none;
   border: none;
   color: #fff;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   cursor: pointer;
   font-weight: 500;
   font-size: 1rem;

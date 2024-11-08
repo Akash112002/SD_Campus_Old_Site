@@ -174,7 +174,7 @@ const Footer = () => {
             </div>
           </div>
           <div className="copyright1">
-            <p style={{ border: "1px solid var(--secondaryColor)" }}></p>
+            <p style={{ border: "1px solid var(--primaryColor)" }}></p>
             <p style={{ textAlign: "center", paddingTop: "5px" }}>
               {" "}
               Copyright &copy; {new Date().getFullYear()} SD EMPIRE EDTECH

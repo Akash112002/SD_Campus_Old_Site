@@ -61,8 +61,8 @@
 .exam_box_btn {
   margin-top: 1rem;
   outline: none;
-  border: 1px solid var(--secondaryColor);
-  background: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 8px 25px;
   border-radius: 5px;
@@ -76,7 +76,7 @@
 
 .view_more_category {
   cursor: pointer;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 700;
 }
 

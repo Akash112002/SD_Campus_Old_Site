@@ -1,4 +1,4 @@
 .selected-stream {
-    border: 1px solid var(--secondaryColor) !important;
-    color: var(--secondaryColor) !important;
+  border: 1px solid var(--primaryColor) !important;
+  color: var(--primaryColor) !important;
 }

@@ -26,9 +26,9 @@
 
 .EmptyPurchase_container > button {
   outline: none;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   padding: 0.6rem 3rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
   border-radius: 50px;
   -webkit-border-radius: 50px;

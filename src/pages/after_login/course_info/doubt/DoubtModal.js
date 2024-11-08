@@ -7,57 +7,45 @@ import { IoClose } from "react-icons/io5";
 import { CoursesData } from "../../../../context/courses/Courses";
 import toast from "react-hot-toast";
 
-const style = {
-  position: "absolute",
-  top: "50%",
-  left: "50%",
-  transform: "translate(-50%, -50%)",
-  width: 600,
-  bgcolor: "background.paper",
-  boxShadow: 12,
-  borderRadius: 2,
-};
-
-export default function DoubtModal({ batchId, batchSlug }) {
-
+export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
   //context
-  const { createDoubt, createDoubtData, getSubjectOfBatch, subjectOfBatch, lecturesOfBatch, getLecturesOfSubject } = React.useContext(CoursesData)
-
+  const {
+    createDoubt,
+    createDoubtData,
+    getSubjectOfBatch,
+    subjectOfBatch,
+    lecturesOfBatch,
+    getLecturesOfSubject,
+  } = React.useContext(CoursesData);
 
   //form input
   const [details, setDetails] = React.useState({
     batchId: batchId,
-    subjectId: '',
-    desc: '',
-    lectureId: ''
+    subjectId: "",
+    desc: "",
+    lectureId: "",
   });
-
-
 
   //fetching subject
   React.useEffect(() => {
     if (batchSlug) {
-      getSubjectOfBatch(batchSlug)
+      getSubjectOfBatch(batchSlug);
     }
-  }, [batchSlug])
-
-
+  }, [batchSlug]);
 
   //fetching subject after subject selection
   React.useEffect(() => {
-    if (details?.subjectId !== '') { getLecturesOfSubject(batchSlug, details?.subjectId); }
+    if (details?.subjectId !== "") {
+      getLecturesOfSubject(batchSlug, details?.subjectId);
+    }
   }, [details?.subjectId]);
 
-
-
   React.useEffect(() => {
-    if (lecturesOfBatch) { console.log(lecturesOfBatch) }
-  }, [lecturesOfBatch])
+    if (lecturesOfBatch) {
+      console.log(lecturesOfBatch);
+    }
+  }, [lecturesOfBatch]);
 
-
-
-
-  const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
@@ -69,7 +57,7 @@ export default function DoubtModal({ batchId, batchSlug }) {
     if (file) {
       const reader = new FileReader();
       reader.onload = (e) => {
-        setFile(file)
+        setFile(file);
         setImage(e.target.result);
       };
       reader.readAsDataURL(file);
@@ -81,21 +69,19 @@ export default function DoubtModal({ batchId, batchSlug }) {
 
   //handling inputs
   const onChange = (e) => {
-
     const { value, name } = e.target;
-    setDetails((prev) => ({ ...prev, [name]: value }))
-  }
+    setDetails((prev) => ({ ...prev, [name]: value }));
+  };
 
   const onSubmit = () => {
 
     if (details?.desc !== '' && details?.lectureId !== '' && details?.subjectId !== '') {
       createDoubt(details, file)
     } else {
-      toast.error("Fill all details..")
+      toast.error("Fill all details..");
     }
     // createDoubt(image, details)
-
-  }
+  };
 
   return (
     <div>
@@ -116,16 +102,43 @@ export default function DoubtModal({ batchId, batchSlug }) {
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
             <div className="upload-container">
-              <select name='subjectId' onChange={onChange}>
+              <select name="subjectId" onChange={onChange}>
                 <option>Select a Subject</option>
-                {subjectOfBatch?.length > 0 ? subjectOfBatch?.map((item, index) => { return <option key={index} value={item?.id}>{item?.title}</option> }) : <option>No Subjects</option>}
+                {subjectOfBatch?.length > 0 ? (
+                  subjectOfBatch?.map((item, index) => {
+                    return (
+                      <option key={index} value={item?.id}>
+                        {item?.title}
+                      </option>
+                    );
+                  })
+                ) : (
+                  <option>No Subjects</option>
+                )}
               </select>
-              {details?.subjectId !== '' && lecturesOfBatch && <select name='lectureId' onChange={onChange}>
-                <option>Select a Lecture</option>
-                {lecturesOfBatch?.length > 0 ? lecturesOfBatch?.map((item, index) => { return <option key={index} value={item?._id}>{item?.lectureTitle}</option> }) : <option>No Subjects</option>}
-              </select>}
+              {details?.subjectId !== "" && lecturesOfBatch && (
+                <select name="lectureId" onChange={onChange}>
+                  <option>Select a Lecture</option>
+                  {lecturesOfBatch?.length > 0 ? (
+                    lecturesOfBatch?.map((item, index) => {
+                      return (
+                        <option key={index} value={item?._id}>
+                          {item?.lectureTitle}
+                        </option>
+                      );
+                    })
+                  ) : (
+                    <option>No Subjects</option>
+                  )}
+                </select>
+              )}
 
-              <input type="text" name='desc' onChange={onChange} placeholder="Tell us more about the issue." />
+              <input
+                type="text"
+                name="desc"
+                onChange={onChange}
+                placeholder="Tell us more about the issue."
+              />
 
               <div className="upload-container">
                 <label className="upload-label">Attach Photos (Optional)</label>
@@ -169,7 +182,9 @@ export default function DoubtModal({ batchId, batchSlug }) {
 
               <p style={{ border: "1px solid #efefef" }}></p>
 
-              <button className="doubt-submit" onClick={onSubmit}>Submit</button>
+              <button className="doubt-submit" onClick={onSubmit}>
+                Submit
+              </button>
             </div>
           </div>
         </div>

@@ -3374,7 +3374,7 @@ export const CoursesDataContext = ({ children }) => {
   const [createDoubtData, setCreateDoubtData] = useState()
   const createDoubt = (details, file) => {
 
-
+    console.log('detials', details)
     const token = localStorage.getItem("token");
 
     const formdata = new FormData();
@@ -3382,7 +3382,7 @@ export const CoursesDataContext = ({ children }) => {
     console.log('Form', formdata)
     formdata.append('file', file);
 
-    formdata.append('batchId', details?.batchId);
+    // formdata.append('batchId', details?.batchId);
     // formdata.append('lectureId', details?.lectureId);
     // formdata.append('subjectId', details?.subjectId);
     formdata.append('desc', details?.desc);
@@ -3449,6 +3449,84 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         setCreateBatchCommunityCommentsData(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const [reportCommunityData, setReportCommunity] = useState()
+  const reportCommunity = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { batchCommunityId: details?.id, reason: details?.reasosn };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportCommunity`,
+        data,
+        config
+      )
+      .then((res) => {
+        setReportCommunity(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const [batchCommunityLikeAndDislikeData, setBatchCommunityLikeAndDislike] = useState()
+  const batchCommunityLikeAndDislike = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { batchCommunityId: details };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/batchCommunityLikeAndDislike`,
+        data,
+        config
+      )
+      .then((res) => {
+        setBatchCommunityLikeAndDislike(res?.data)
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
 
@@ -3682,7 +3760,11 @@ export const CoursesDataContext = ({ children }) => {
     createDoubt,
     createDoubtData,
     createBatchCommunityComments,
-    createBatchCommunityCommentsData
+    createBatchCommunityCommentsData,
+    batchCommunityLikeAndDislike,
+    batchCommunityLikeAndDislikeData,
+    reportCommunity,
+    reportCommunityData
   };
 
   return (
