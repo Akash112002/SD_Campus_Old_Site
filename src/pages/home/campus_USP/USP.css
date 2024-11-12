@@ -3,7 +3,8 @@
   align-items: center;
   width: 100%;
   justify-content: space-between;
-  padding: 5rem 2rem;
+  padding: 4rem 2rem;
+  margin-bottom: 3rem;
 }
 
 .usp_left_side {
@@ -19,7 +20,7 @@
 .usp-keys-container {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 2.5rem;
   color: var(--textGray);
   font-size: 1.2rem;
 }
@@ -60,6 +61,10 @@
   position: relative;
   margin-right: 6rem;
   width: 30%;
+}
+
+.usp_right_side > img {
+  border-radius: 20px;
 }
 
 .circle_container {
@@ -108,23 +113,23 @@
 }
 
 .expertmentor {
-  top: 45%;
+  bottom: -10%;
   left: -80%;
 }
 
 .study_material {
-  top: -17%;
-  right: 25%;
+  top: -10%;
+  left: -60%;
 }
 
 .twoway {
   right: -50%;
-  top: 45%;
+  top: -10%;
 }
 
 .onetoone {
-  bottom: -5;
-  left: -10%;
+  bottom: -10%;
+  right: -40%;
   margin-left: 1.1rem;
 }
 
@@ -193,24 +198,26 @@
 
   .expertmentor {
     top: 45%;
-    left: -60%;
-    width: 70%;
+    left: -58%;
+    /* width: 70%; */
   }
 
   .study_material {
     top: -15%;
-    right: 25%;
+
+    width: 80%;
   }
 
   .twoway {
     right: -55%;
-    top: 45%;
+    top: -15%;
   }
 
   .onetoone {
     bottom: -5;
-    left: 0%;
-    margin-right: 1rem;
+    left: 70%;
+    width: 80%;
+    /* margin-right: 1rem; */
   }
 }
 
@@ -220,13 +227,17 @@
     text-align: center;
   }
 
+  .usp_wrapper {
+    padding: 4rem 10px;
+  }
+
   .usp_keys {
     font-size: 1rem;
   }
 
   .circle_line {
     position: absolute;
-    width: 20rem;
+    width: 100%;
     left: -10%;
     bottom: -14%;
   }
@@ -251,7 +262,7 @@
 
   .study_material {
     top: -19%;
-    right: 30%;
+    right: 20%;
   }
 
   .twoway {
@@ -307,7 +318,7 @@
 
   .circle_line {
     position: absolute;
-    width: 15rem;
+
     left: -12%;
     bottom: -16%;
   }
@@ -319,7 +330,7 @@
 
   .usp_wrapper {
     flex-direction: column-reverse;
-    gap: 8rem;
+    gap: 5rem;
   }
 
   .expertmentor {

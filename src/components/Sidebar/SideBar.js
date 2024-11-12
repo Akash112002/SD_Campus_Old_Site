@@ -48,34 +48,27 @@ const SideBar = () => {
 
   const navigate = useNavigate();
   const setPage = (page) => {
-
-
-
     pushToDataLayer({
       ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "view_page",
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
       page: page,
       // current_stream_id: item?.id,
 
-      ecommerce: {
-
-
-      },
+      ecommerce: {},
     });
-
-
-  }
+  };
   return (
     <>
       {!isSmallScreen && (
         <div
-          className={`sidebar3 ${isSidebarExpanded
-            ? "open open-responsive visible"
-            : "not-open-responsive"
-            }`}
+          className={`sidebar3 ${
+            isSidebarExpanded
+              ? "open open-responsive visible"
+              : "not-open-responsive"
+          }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -86,7 +79,7 @@ const SideBar = () => {
                     <li
                       // style={{ color: index == 0 ? '#b042f5' : '#000' }}
                       onClick={() => {
-                        setPage('Home')
+                        setPage("Home");
                         navigate("/learning/home/0");
                       }}
                     >
@@ -100,7 +93,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('My Courses')
+                        setPage("My Courses");
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -129,7 +122,7 @@ const SideBar = () => {
 
                     <li
                       onClick={() => {
-                        setPage('Test Series')
+                        setPage("Test Series");
                         window.open(
                           "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -145,7 +138,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Exams')
+                        setPage("Exams");
                         window.open(
                           "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -161,15 +154,15 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Store')
-                        window.open("https://store.sdcampus.com/");
+                        setPage("Store");
+                        window.open("https://sdpublication.com/");
                       }}
                     >
                       <Link>
                         {" "}
                         <MdOutlineShoppingCartCheckout className="drawer_icon" />
                         <Tooltip title="Store" placement="right-end">
-                          Store <GoLinkExternal />
+                          Publication <GoLinkExternal />
                         </Tooltip>
                       </Link>
                     </li>
@@ -197,7 +190,7 @@ const SideBar = () => {
           </li> */}
                     <li
                       onClick={() => {
-                        setPage('Refer and Earn')
+                        setPage("Refer and Earn");
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -211,7 +204,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Wallet')
+                        setPage("Wallet");
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -225,7 +218,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Feed')
+                        setPage("Feed");
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -238,7 +231,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Contact Us')
+                        setPage("Contact Us");
                         navigate("/learning/contact-us/10");
                       }}
                     >
@@ -252,7 +245,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('About Us')
+                        setPage("About Us");
                         navigate("/learning/about-us/11");
                       }}
                     >
@@ -283,7 +276,7 @@ const SideBar = () => {
                   <ul className="sidebar-icons">
                     <li
                       onClick={() => {
-                        setPage('Home')
+                        setPage("Home");
                         navigate("/learning/home/0");
                       }}
                     >
@@ -299,7 +292,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('My Courses')
+                        setPage("My Courses");
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -329,7 +322,7 @@ const SideBar = () => {
 
                     <li
                       onClick={() => {
-                        setPage('Test Series')
+                        setPage("Test Series");
                         window.open(
                           "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -347,7 +340,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Exams')
+                        setPage("Exams");
                         window.open(
                           "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
                         );
@@ -365,7 +358,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Store')
+                        setPage("Store");
                         window.open("https://store.sdcampus.com/");
                       }}
                     >
@@ -403,7 +396,7 @@ const SideBar = () => {
           </li> */}
                     <li
                       onClick={() => {
-                        setPage('Refer And Earn')
+                        setPage("Refer And Earn");
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -419,7 +412,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Wallet')
+                        setPage("Wallet");
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -435,7 +428,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Feed')
+                        setPage("Feed");
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -449,7 +442,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('Contact Us')
+                        setPage("Contact Us");
                         navigate("/learning/contact-us/10");
                       }}
                     >
@@ -465,7 +458,7 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage('About Us')
+                        setPage("About Us");
                         navigate("/learning/about-us/11");
                       }}
                     >

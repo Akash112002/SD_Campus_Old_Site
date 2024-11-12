@@ -61,6 +61,10 @@
   justify-content: center;
 }
 
+.center_lower > img {
+  width: 100%;
+}
+
 .center_lower > a > button {
   padding: 0.6rem 1.5rem;
   display: flex;

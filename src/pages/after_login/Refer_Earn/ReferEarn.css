@@ -1,6 +1,6 @@
 .refer-earn_wrapper {
   padding: 1.5rem;
-  background: #f5e6fe;
+  background: #ffff;
   min-height: 92vh;
 }
 
@@ -21,6 +21,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 1px 2px 10px 1px rgba(44, 44, 44, 0.1);
 }
 
 .earn_cash > h1 {
@@ -41,7 +42,8 @@
 
 .share_code_box {
   background: #f2ecff;
-  height: 25vh;
+  height: 13rem;
+  box-shadow: 1px 2px 10px 1px rgba(44, 44, 44, 0.1);
 }
 
 .share_code_box,

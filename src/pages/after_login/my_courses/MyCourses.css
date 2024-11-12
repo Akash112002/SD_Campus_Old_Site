@@ -1,5 +1,5 @@
 .mycourses_wrapper {
-  background: #f2ecff;
+  background: #fff;
   min-height: 90vh;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .mycourses_box {
-  width: 280px;
+  width: 282px;
   border: 2px solid #eee;
   border-radius: 10px;
   -webkit-border-radius: 10px;

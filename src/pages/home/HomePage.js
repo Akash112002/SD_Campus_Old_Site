@@ -32,7 +32,7 @@ import PushNoti from "../../components/NotificationPopup/PushNoti";
 import { pushToDataLayer } from "../../gtm/gtm";
 import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
 import { useSearchParams } from "react-router-dom";
-import Cookies from 'js-cookie'
+import Cookies from "js-cookie";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -110,7 +110,6 @@ const HomePage = () => {
   let first = false;
   useEffect(() => {
     if (!first) {
-
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -124,7 +123,6 @@ const HomePage = () => {
       });
     }
   }, []);
-
 
   const [searchParams, setSearchParams] = useSearchParams();
   let utm_campaign = searchParams.get("utm_campaign");
@@ -219,11 +217,12 @@ const HomePage = () => {
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
 
-
         {/* Popups */}
 
         <div className="email-notifi-home-page">
-          {showPopups?.category && <CategoryPopup setShowPopups={setShowPopups} />}
+          {showPopups?.category && (
+            <CategoryPopup setShowPopups={setShowPopups} />
+          )}
           {showPopups?.email && (
             <EmailNotifiPopup setShowPopups={setShowPopups} />
           )}
@@ -251,12 +250,11 @@ const HomePage = () => {
           </Wrapper>
         </section>
 
-        <section className="quality_courses_section">
+        <section className="why_sd_section">
           <Wrapper>
-            <QualityCourse />
+            <WhySD />
           </Wrapper>
         </section>
-
         {/* <section className="top_courses">
         <Wrapper>
           <TopCourses
@@ -283,9 +281,9 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section className="why_sd_section">
+        <section className="quality_courses_section">
           <Wrapper>
-            <WhySD />
+            <QualityCourse />
           </Wrapper>
         </section>
 

@@ -155,7 +155,7 @@ const FeedDetails = () => {
                 ? "after-login-mid open-sidebar"
                 : "after-login-mid closed-sidebar"
             }
-            style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+            style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
             <div className="feed_details_wrapper">
               <Wrapper>
@@ -423,7 +423,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                            Math.ceil(postComments?.comments?.count / 10) ? (
+                          Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {

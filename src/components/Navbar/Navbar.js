@@ -15,6 +15,8 @@ import giftIcon from "../../assets/gift.png";
 import LoginDrawer from "../../pages/auth/loginDrawer/LoginDrawer";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { RiMenu2Line } from "react-icons/ri";
+import { Avatar } from "@mui/material";
+import avatar from "../../assets/avatar2.png";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -353,12 +355,13 @@ const Navbar = ({ from, campaign }) => {
                   gap: "5px",
                 }}
               >
-                <AccountCircleIcon
+                <Avatar
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
                   className=""
-                  sx={{ fontSize: 30, cursor: "pointer" }}
+                  sx={{ height: 35, width: 35, cursor: "pointer" }}
+                  src={avatar}
                 />{" "}
                 <p
                   style={{ fontWeight: "600" }}

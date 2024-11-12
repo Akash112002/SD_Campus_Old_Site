@@ -30,7 +30,7 @@ const PaidCourses = ({ from }) => {
           <Wrapper>
             {!loadingForMyCourse ? (
               from == "after-login" && (
-                <div className="mycourse_container" data-aos="fade-left">
+                <div className="mycourse_container">
                   {paidMycourses?.length > 0 ? (
                     paidMycourses?.map((item, index) => (
                       <div className="mycourses_box">

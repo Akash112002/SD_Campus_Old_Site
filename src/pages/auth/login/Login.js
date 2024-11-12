@@ -21,7 +21,6 @@ const Login = () => {
   const ref = searchParams.get("ref");
   const source = searchParams.get("source");
 
-
   const { login, signup } = useContext(CoursesData);
   const [showPassword, setShowPassword] = useState(false);
   const location = useLocation();
@@ -105,7 +104,11 @@ const Login = () => {
           />
         </HeadProvider>
         <div className="login_left">
-          <img src={login_bg} alt="login_pic.png" />
+          <img
+            src={login_bg}
+            alt="login_pic.png"
+            onClick={() => navigate("/")}
+          />
         </div>
         <Toaster />
         <div className="login_right">

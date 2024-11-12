@@ -46,7 +46,7 @@ const NameUpdate = () => {
     <div className="nameupdate_wrapper">
       <div className="nameupdate_container">
         <div className="nameupdate_left">
-          <img src={login_bg} />
+          <img src={login_bg} alt="logo" />
         </div>
         <Toaster />
         <div className="nameupdate_right">
@@ -70,7 +70,7 @@ const NameUpdate = () => {
                   type="text"
                   name="name"
                   onChange={(e) => handleChange(e)}
-                // label="number"
+                  // label="number"
                 />
               </FormControl>
             </div>

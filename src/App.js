@@ -84,7 +84,7 @@ import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/b
 
 const App = () => {
   useEffect(() => {
-    Aos.init({ duration: 1000, once: true });
+    Aos.init({ duration: 600, once: true });
   }, []);
 
   useEffect(() => {
@@ -353,7 +353,7 @@ const App = () => {
           <Route path="/cat" element={<Category />} />
         </Routes>
 
-        <Whatsapp />
+        {/* <Whatsapp /> */}
       </div>
     </>
   );
