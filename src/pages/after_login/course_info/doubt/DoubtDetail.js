@@ -1,40 +1,199 @@
 import "./DoubtDetails.css";
 import sample from "../../../../assets/after-login-banner.png";
 import Modal from "@mui/material/Modal";
-import { Avatar, Divider } from "@mui/material";
+import { Avatar, Button, Divider, Popover, Tooltip, Typography } from "@mui/material";
 import { BsThreeDotsVertical } from "react-icons/bs";
-import { MdOutlineRemoveRedEye } from "react-icons/md";
+import { MdOutlineCancel, MdOutlineDeleteForever, MdOutlineEdit, MdOutlineRemoveRedEye, MdOutlineReportProblem } from "react-icons/md";
 import { BiCommentDetail } from "react-icons/bi";
-import { IoIosHeart } from "react-icons/io";
+import { IoIosArrowRoundBack, IoIosHeart, IoIosHeartEmpty } from "react-icons/io";
 import { IoAlertCircleOutline } from "react-icons/io5";
 import { IoClose } from "react-icons/io5";
 import { IoMdSend } from "react-icons/io";
 import { useContext, useEffect, useState } from "react";
 import { CoursesData } from "../../../../context/courses/Courses";
 
-export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selectedCommunity }) {
+import toast from "react-hot-toast";
+
+export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selectedCommunity, helperState, setHelperState,
+  setDoubtPrivacyPolicy,
+  doubtPrivacyPolicy
+}) {
   const handleOpen = () => setDoubtOpen(true);
-  const handleClose = () => setDoubtOpen(false);
+  const handleClose = () => {
+    setHelperState(!helperState)
+    setDoubtOpen(false);
+  }
 
 
-  const { createBatchCommunityComments, getBatchCommunity, batchCommunityData } = useContext(CoursesData)
+  const { createBatchCommunityComments, getBatchCommunity, batchCommunityData, batchCommunityCommentsData, getCommunityComments,
+    batchCommunityLikeAndDislike,
+    replyToCommentsBatchCommunity,
+    deleteCommentBatchCommunity,
+    deleteReplyCommentCommunity,
+    replyToCommentsCommunity,
+    editReplyComment,
+    editComment
+  } = useContext(CoursesData)
 
   const [msg, setMsg] = useState()
+
   const handleChange = (e) => {
     setMsg(e.target.value)
   }
 
+  const [helperCommentState, setHelperCommentState] = useState(false)
   const onsubmit = () => {
+
     if (msg !== "") {
-      createBatchCommunityComments({ msg: msg, batchCommunityId: selectedCommunity })
+      if (!isEditComment?.show) {
+        if (replyComment == -1) {
+          createBatchCommunityComments({ msg: msg, batchCommunityId: selectedCommunity })
+          setMsg('')
+        }
+        else {
+          replyToCommentsBatchCommunity({ msg: msg, commentId: replyComment?.commentId, batchCommunityId: selectedCommunity })
+          setMsg('')
+        }
+      }
+
+      else if (isEditComment?.show) {
+
+        if (isEditComment?.replyComment) {
+          editReplyComment({ replyCommentId: isEditComment?.data?.replyId, msg, batchCommunityId: batchCommunityData?.data?.id })
+          setIsEditComment({ show: false, data: {}, replyComment: false })
+          setMsg('')
+        } else {
+          console.log({ commentId: isEditComment?.data?.commentId, msg, batchCommunityId: batchCommunityData?.data?.id })
+          editComment({ commentId: isEditComment?.data?.commentId, msg, batchCommunityId: batchCommunityData?.data?.id })
+          setIsEditComment({ show: false, data: {}, replyComment: false })
+          setMsg('')
+        }
+      }
+    } else {
+      toast.error('Message can not be empty')
     }
   }
 
+
   useEffect(() => {
-    if (selectedCommunity) {
+    if (selectedCommunity !== -1) {
       getBatchCommunity(selectedCommunity)
+      getCommunityComments({ batchCommunityId: selectedCommunity, page: 1, pageSize: 10 })
+
     }
   }, [selectedCommunity])
+
+
+
+
+
+
+  //handle lik and dislike
+  const handleLikeDislike = (id) => {
+    batchCommunityLikeAndDislike({ batchCommunityId: id, }, '',)
+  }
+
+  //user info
+  const details = JSON.parse(localStorage.getItem('details'))
+
+
+
+
+  //popover
+  const [anchorEl, setAnchorEl] = useState(null);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClosePopover = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+  const [anchorElReply, setAnchorElReply] = useState(null);
+  const handleClickReply = (event) => {
+    setAnchorElReply(event.currentTarget);
+  };
+
+  const handleClosePopoverReply = () => {
+    setAnchorElReply(null);
+  };
+
+  const openReply = Boolean(anchorElReply);
+
+
+  const popOverItemStyle = {
+    px: 2, py: 0.5, fontSize: '12px', cursor: 'pointer', '&:hover': {
+      background: 'rgba(0, 0, 0, 0.1)'
+    }, display: 'flex', alignItems: 'center', gap: '5px'
+  }
+
+
+  //COMMENT REPLY STATE
+  const [replies, setReplies] = useState({ show: false, replies: [] })
+  const [replyComment, setReplyComment] = useState(-1)
+
+
+
+
+  const handleReplyToComments = (item) => {
+    // setReplies({ show: true, replies: item?.replies })
+
+    setReplyComment(item)
+
+  }
+
+
+  //fetching new replies
+  useEffect(() => {
+    // console.log('me callled', batchCommunityCommentsData)
+    if (batchCommunityCommentsData) {
+      if (replies?.show) {
+
+        batchCommunityCommentsData?.data?.comments?.map((item, index) => {
+
+          if (item?.commentId == replies?.id) {
+
+            setReplies({ show: true, replies: item?.replies })
+
+          }
+        })
+      }
+    }
+
+  }, [batchCommunityCommentsData])
+
+
+
+  //comment edit
+  const [isEditComment, setIsEditComment] = useState({ show: false, data: {}, replyComment: false })
+
+  useEffect(() => {
+
+    if (isEditComment?.show) {
+      if (!isEditComment?.replyComment) {
+        setMsg(isEditComment?.data?.cmntsMsg)
+      }
+      else if (isEditComment?.replyComment) {
+        setMsg(isEditComment?.data?.cmntsMsg)
+      }
+    }
+  }, [isEditComment])
+
+  //comment delete
+  const handleCommentdelete = (item) => {
+    deleteCommentBatchCommunity({ batchCommunityId: selectedCommunity, commentId: item?.commentId })
+
+  }
+
+  //reply Comment delete
+  const handleReplyCommentDelete = (item) => {
+
+    deleteReplyCommentCommunity({ batchCommunityId: selectedCommunity, replyCommentId: item?.replyId })
+
+  }
+
+
   return (
     <div>
       <Modal
@@ -53,7 +212,7 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
             <div className="post-details">
               <div className="post-details-left">
                 <div className="post-details-left-user-profile">
-                  <Avatar />
+                  <Avatar src={batchCommunityData?.data?.user?.profilePhoto} />
                 </div>
                 <div className="post-details-left-batch-detail">
                   <div className="post-details-left-batch-name">
@@ -63,8 +222,12 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                 </div>
               </div>
 
-              <div className="post-details-right">
-                <IoAlertCircleOutline className="feed_icon" />
+              <div className="post-details-right"
+              >
+                <Tooltip>
+                  <IoAlertCircleOutline className="feed_icon" onClick={() => setDoubtPrivacyPolicy(!doubtPrivacyPolicy)}
+                  />
+                </Tooltip>
               </div>
             </div>
             <Divider />
@@ -77,7 +240,7 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
             }
             <div className="post-comments">
               <div className="doubt-like">
-                <IoIosHeart className="doubt_icon" />{batchCommunityData?.data?.likes}
+                {batchCommunityData?.data?.isLiked ? <IoIosHeart className="doubt_icon" onClick={() => handleLikeDislike(batchCommunityData?.data?.id)} /> : <IoIosHeartEmpty className="doubt_icon" onClick={() => handleLikeDislike(batchCommunityData?.data?.id)} />}  {batchCommunityData?.data?.likes}
               </div>
               <div className="doubt-view">
                 {" "}
@@ -86,39 +249,162 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
 
               <div className="doubt-comment">
                 <BiCommentDetail className="doubt_icon" />
-                2
+                {batchCommunityCommentsData?.data?.comments?.length}
                 {/* {batchCommunityData?.data?.} */}
               </div>
             </div>
 
             <Divider />
             <div className="doubt-detail-lower">
-              <div className="doubt-detail-cmnts">
-                <h2>Comments(50)</h2>
-                <div>
-                  {" "}
-                  <div className="post-comments-user-profile">
-                    <Avatar />
-                  </div>
-                  <div className="post-comments-user-comment-box detail-cmnt-box">
-                    <div>
-                      <div className="post-comments-user-name">
-                        Ajay Singh . 5 minutes ago
+              {true && (batchCommunityCommentsData?.data && <div className="doubt-detail-cmnts">
+                <h2>Comments({batchCommunityCommentsData?.data?.comments?.length})</h2>
+
+                {batchCommunityCommentsData?.data?.comments?.length > 0 ?
+                  batchCommunityCommentsData?.data?.comments?.map((item, index) => {
+
+                    return <div key={index}>
+                      {" "}
+
+                      <div className="post-comments-user-profile">
+                        <Avatar src={item?.user?.profilePhoto} />
                       </div>
-                      <div className="post-comments-user-comment">
-                        Hi, Kindly call at 080-49232873 for purchase related
-                        information so that team can help you.
+                      <div className="post-comments-user-comment-box detail-cmnt-box">
+                        <div>
+                          <div className="post-comments-user-name">
+                            {item?.user?.name} . {item?.createdAt}
+                          </div>
+                          <div className="post-comments-user-comment">
+                            {item?.cmntsMsg}
+                          </div>
+                          <div className="reply-action-container">
+                            <div onClick={() => handleReplyToComments(item)}>reply</div>
+                            <div className="post-comments-user-replies" onClick={() => {
+                              // setReplyComment(item)
+                              if (replies?.show) { setReplies({ show: false, replies: [], id: '' }) }
+                              else { setReplies({ show: true, replies: item?.replies, id: item?.commentId }) }
+                            }}>
+
+                              {item?.replies?.length} replies
+
+                            </div>
+                          </div>
+                        </div>
+
+
+                        <Button aria-describedby={`comment-${index}`} sx={{ background: 'transparent' }} onClick={handleClick}>
+                          <BsThreeDotsVertical />
+                        </Button>
+                        <Popover
+                          id={`comment-${index}`}
+                          open={open}
+                          anchorEl={anchorEl}
+                          onClose={handleClosePopover}
+                          anchorOrigin={{
+                            vertical: 'bottom',
+                            horizontal: 'left',
+                          }}
+                        >
+                          {item?.isMyComment && <Typography
+
+                            onClick={() => {
+                              setIsEditComment({ show: true, data: item, replyComment: false })
+                            }}
+                            sx={{
+                              ...popOverItemStyle
+                            }}><MdOutlineEdit />Edit </Typography>}
+                          {item?.isMyComment && < Typography
+                            onClick={() => { handleCommentdelete(item) }}
+                            sx={{
+                              ...popOverItemStyle
+                            }}><MdOutlineDeleteForever />Delete</Typography>}
+                          {!item?.isMyComment && < Typography sx={{
+                            ...popOverItemStyle
+                          }}><MdOutlineReportProblem />Report</Typography>}
+                        </Popover>
                       </div>
+                      {replies?.show && item?.commentId == replies?.id && (<div className="doubt-detail-cmnts">
+                        {/* <h2> <IoIosArrowRoundBack style={{ cursor: 'pointer' }} onClick={() => {
+                          setReplyComment(-1)
+                          setReplies({ show: false, replies: [] })
+                        }} />Replies</h2> */}
+                        {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
+                        {replies?.replies?.length > 0 ?
+                          replies?.replies?.map((i, index) => {
+                            console.log(i)
+                            return <div key={index}>
+                              {" "}
+                              <div className="post-comments-user-profile">
+                                <Avatar src={i?.user?.profilePhoto} />
+                                {/* <Avatar src={item?.user?.profileIcon} /> */}
+                              </div>
+                              <div className="post-comments-user-comment-box detail-cmnt-box">
+                                <div>
+                                  <div className="post-comments-user-name">
+                                    {i?.user?.name} . {i?.createdAt}
+                                    {/* Rahul . 23 min ago */}
+                                  </div>
+                                  <div className="post-comments-user-comment">
+                                    {i?.cmntsMsg}
+
+                                  </div>
+
+                                </div>
+
+
+                                <Button aria-describedby={index} sx={{ background: 'transparent' }} onClick={handleClickReply}>
+                                  <BsThreeDotsVertical />
+                                </Button>
+                                <Popover
+                                  id={index}
+                                  open={openReply}
+                                  anchorEl={anchorElReply}
+                                  onClose={handleClosePopoverReply}
+                                  anchorOrigin={{
+                                    vertical: 'bottom',
+                                    horizontal: 'left',
+                                  }}
+                                >
+                                  {i?.isMyReplyComment && <Typography
+                                    onClick={() => {
+                                      setIsEditComment({ show: true, data: i, replyComment: true })
+                                    }}
+                                    sx={{
+
+                                      ...popOverItemStyle
+                                    }}><MdOutlineEdit />Edit </Typography>}
+                                  {i?.isMyReplyComment && < Typography
+                                    onClick={(e) => {
+                                      e.stopPropagation()
+
+                                      handleReplyCommentDelete(i)
+                                    }}
+                                    sx={{
+
+                                      ...popOverItemStyle
+                                    }}><MdOutlineDeleteForever />Delete</Typography>}
+                                  {!i?.isMyReplyComment && < Typography sx={{
+
+                                    ...popOverItemStyle
+                                  }}><MdOutlineReportProblem />Report</Typography>}
+                                </Popover>
+                              </div>
+                            </div>
+                          }) : 'No Comments, be the first one to comment...'}
+                      </div>)}
+
                     </div>
 
-                    <BsThreeDotsVertical />
-                  </div>
-                </div>
-              </div>{" "}
+
+
+                  }) : 'No Comments, be the first one to comment...'}
+
+              </div >)}{" "}
+
+              {replyComment !== -1 && <div className="reply-to"><span>Reply To : - {replyComment?.user?.name}</span>  <MdOutlineCancel style={{ cursor: 'pointer' }} onClick={() => setReplyComment(-1)} /></div>}
               <div className="doubt-detail-cmnt-section">
                 {" "}
                 <div className="post-comments-user-profile">
-                  <Avatar />
+                  <Avatar src={details.profilePhoto} />
                 </div>
                 <div className="doubt-detail-input-container">
                   {" "}
@@ -126,17 +412,17 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                     className="post-comments-user-comment-box"
                     style={{ background: "#fff" }}
                   >
-                    <input onChange={handleChange} placeholder="Add Comment Here..." />
+                    <input onChange={handleChange} value={msg} placeholder="Add Comment Here..." />
                   </div>
                   <div className="doubt-detail-btn-container" onClick={onsubmit}>
                     <IoMdSend />
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-        </div>
-      </Modal>
-    </div>
+            </div >
+          </div >
+        </div >
+      </Modal >
+    </div >
   );
 }

@@ -1,20 +1,46 @@
-import React, { useContext } from "react";
+import React, { useContext, useState } from "react";
 import "./DoubtPostModal.css";
-import { Avatar, Divider } from "@mui/material";
+import { Avatar, Button, Divider, Popover, Typography } from "@mui/material";
 import { IoIosHeart, IoIosHeartDislike, IoIosHeartEmpty } from "react-icons/io";
 import sample from "../../../../assets/after-login-banner.png";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import { MdOutlineRemoveRedEye } from "react-icons/md";
 import { BiCommentDetail } from "react-icons/bi";
 import { CoursesData } from "../../../../context/courses/Courses";
+import { MdOutlineCancel, MdOutlineDeleteForever, MdOutlineEdit, MdOutlineReportProblem } from "react-icons/md";
 
-const DoubtPostModal = ({ doubtOpen, setDoubtOpen, batchId, data, setSelectedCommunity }) => {
+const DoubtPostModal = ({ doubtOpen, setDoubtOpen, batchId, data, setSelectedCommunity, helperState, setHelperState, isEdit, setIsEdit, setOpen }) => {
 
-  const { batchCommunityLikeAndDislike } = useContext(CoursesData)
+  const { batchCommunityLikeAndDislike,
+    deleteCommunity
+  } = useContext(CoursesData)
 
-  const handleLikeDislike = (id) => {
+  console.log('batchId', batchId)
 
-    batchCommunityLikeAndDislike({ batchCommunityId: id })
+  const handleLikeDislike = async (id) => {
+
+    batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId)
+
+  }
+
+
+  //popover
+  const [anchorEl, setAnchorEl] = useState(null);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClosePopover = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+
+
+  const popOverItemStyle = {
+    px: 2, py: 0.5, fontSize: '12px', cursor: 'pointer', '&:hover': {
+      background: 'rgba(0, 0, 0, 0.1)'
+    }, display: 'flex', alignItems: 'center', gap: '5px'
   }
 
   return (
@@ -31,7 +57,40 @@ const DoubtPostModal = ({ doubtOpen, setDoubtOpen, batchId, data, setSelectedCom
         </div>
 
         <div className="post-details-right">
-          {/* <BsThreeDotsVertical className="feed_icon" /> */}
+          <Button aria-describedby={data?.id} sx={{ background: 'transparent' }} onClick={handleClick}>
+            <BsThreeDotsVertical className="feed_icon" />
+          </Button>
+          <Popover
+            id={data?.id}
+            open={open}
+            anchorEl={anchorEl}
+            onClose={handleClosePopover}
+            anchorOrigin={{
+              vertical: 'bottom',
+              horizontal: 'left',
+            }}
+          >
+            {data?.isMyCommunity && <Typography sx={{
+
+              ...popOverItemStyle
+            }}
+              onClick={() => {
+                setOpen(true)
+                setIsEdit({ show: true, data: data })
+              }}
+            ><MdOutlineEdit />Edit </Typography>}
+            {data?.isMyCommunity && < Typography
+              onClick={() => deleteCommunity({ batchCommunityId: data?.id, batchId })}
+              sx={{
+
+                ...popOverItemStyle
+              }}><MdOutlineDeleteForever />Delete</Typography>}
+            {!data?.isMyCommunity && < Typography sx={{
+
+              ...popOverItemStyle
+            }}><MdOutlineReportProblem />Report</Typography>}
+          </Popover>
+
         </div>
       </div>
       <Divider />
@@ -73,6 +132,8 @@ const DoubtPostModal = ({ doubtOpen, setDoubtOpen, batchId, data, setSelectedCom
           setSelectedCommunity(data?.id)
           setDoubtOpen(true)
         }}>
+
+
           <BiCommentDetail className="doubt_icon" />
           {data?.commentCounts}  Comments
         </div>

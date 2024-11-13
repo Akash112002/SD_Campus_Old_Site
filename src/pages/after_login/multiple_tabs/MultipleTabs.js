@@ -73,10 +73,10 @@ export default function MultipleTabs({
         value == 0
           ? "Info"
           : value == 1
-          ? "Lectures"
-          : value == 2
-          ? "Tests"
-          : "Announcements",
+            ? "Lectures"
+            : value == 2
+              ? "Tests"
+              : "Announcements",
       isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
   }, [value]);
@@ -86,6 +86,8 @@ export default function MultipleTabs({
       setValue(2);
     }
   }, [test]);
+
+
 
   return (
     <>

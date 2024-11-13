@@ -3339,6 +3339,7 @@ export const CoursesDataContext = ({ children }) => {
   };
   const [batchDoubts, setBatchDoubts] = useState()
   const getBatchDoubts = async (batchId, page, pageSize) => {
+    console.log('ca,e')
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3353,8 +3354,8 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchId: batchId,
-            page: page,
-            pageSize: pageSize,
+            page: page ?? 1,
+            pageSize: pageSize ?? 10,
 
           },
           headers: {
@@ -3447,7 +3448,7 @@ export const CoursesDataContext = ({ children }) => {
 
         }
         if (res?.data?.status) {
-
+          getBatchDoubts(details?.batchId, 1, 10)
           toast.success(res?.data?.msg);
         }
 
@@ -3486,7 +3487,7 @@ export const CoursesDataContext = ({ children }) => {
 
         }
         if (res?.data?.status) {
-
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
           toast.success(res?.data?.msg);
         }
 
@@ -3533,8 +3534,47 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  const [reportCommentData, setReportComment] = useState()
+  const reportComment = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { commentId: details?.id, reason: details?.reasosn };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        setReportComment(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
   const [batchCommunityLikeAndDislikeData, setBatchCommunityLikeAndDislike] = useState()
-  const batchCommunityLikeAndDislike = (details) => {
+  const batchCommunityLikeAndDislike = (details, batchId) => {
 
 
     const token = localStorage.getItem("token");
@@ -3560,6 +3600,105 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         setBatchCommunityLikeAndDislike(res?.data)
         if (!res?.data?.status) {
+
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+          if (batchId !== '') { getBatchDoubts(batchId, 1, 10) }
+          else {
+            getBatchCommunity(details?.batchCommunityId)
+          }
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const [replyToCommentsCommunity, setReplyToCommentsCommunity] = useState()
+  const replyToCommentsBatchCommunity = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { msg: details?.msg, commentId: details?.commentId };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/replyToComments`,
+        data,
+        config
+      )
+      .then((res) => {
+        setReplyToCommentsCommunity(res?.data)
+        if (!res?.data?.status) {
+
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+  //community comments
+  const [batchCommunityCommentsData, setBatchCommunityCommentsData] = useState()
+  const getCommunityComments = (details) => {
+    console.log(details)
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getCommunityComments`,
+        {
+          params: {
+            batchCommunityId: details?.batchCommunityId,
+            page: details?.page,
+            pageSize: details?.pageSize,
+
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setBatchCommunityCommentsData(res?.data)
+        if (!res?.data?.status) {
           toast.error(res?.data?.msg);
 
         }
@@ -3573,7 +3712,200 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
+  //delete comment
 
+  const deleteCommentBatchCommunity = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteComment?commentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Deleted...");
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteReplyCommentCommunity = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteReplyComment?replyCommentId=${details?.replyCommentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Deleted...");
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteCommunity = (details) => {
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteCommunity?batchCommunityId=${details?.batchCommunityId}`,
+
+        config
+      )
+      .then((res) => {
+
+        if (!res?.data?.status) {
+          getBatchDoubts(details?.batchId, 1, 10);
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          getBatchDoubts(details?.batchId, 1, 10);
+          toast.success("Community Deleted...");
+          // getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+
+
+  //update comment
+  const editComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { commentId: details?.commentId, msg: details?.msg };
+    console.log('damy=t', data)
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+
+      })
+      .catch((e) => console.log(e));
+  };
+  const editReplyComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { replyCommentId: details?.replyCommentId, msg: details?.msg };
+    console.log('damy=t', data)
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editReplyComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+
+          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+
+      })
+      .catch((e) => console.log(e));
+  };
+  const editCommunity = (details, file) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const formdata = new FormData();
+    formdata.append('file', file);
+    formdata.append('batchCommunityId', details?.batchCommunityId);
+    formdata.append('desc', details?.desc);
+    const config = {
+      headers: {
+        "content-type": "multipart/form-data",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+    axios
+      .put(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editCommunity`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+          getBatchDoubts(details?.batchId, 1, 10)
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+
+      })
+      .catch((e) => console.log(e));
+  };
   //twoway
   const [tranportState, setTranportState] = useState("");
   let contextData = {
@@ -3798,7 +4130,18 @@ export const CoursesDataContext = ({ children }) => {
     reportCommunity,
     reportCommunityData,
     getBatchCommunity,
-    batchCommunityData
+    batchCommunityData,
+    batchCommunityCommentsData,
+    getCommunityComments,
+    replyToCommentsBatchCommunity,
+    replyToCommentsCommunity,
+    deleteCommentBatchCommunity,
+    deleteReplyCommentCommunity,
+    deleteCommunity,
+    editCommunity,
+    editReplyComment,
+    editComment,
+    reportComment
   };
 
   return (

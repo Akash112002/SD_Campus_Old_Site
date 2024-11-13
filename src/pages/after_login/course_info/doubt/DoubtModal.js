@@ -7,7 +7,7 @@ import { IoClose } from "react-icons/io5";
 import { CoursesData } from "../../../../context/courses/Courses";
 import toast from "react-hot-toast";
 
-export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
+export default function DoubtModal({ batchId, batchSlug, open, setOpen, isEdit, setIsEdit }) {
   //context
   const {
     createDoubt,
@@ -16,14 +16,15 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
     subjectOfBatch,
     lecturesOfBatch,
     getLecturesOfSubject,
+    editCommunity
   } = React.useContext(CoursesData);
 
   //form input
   const [details, setDetails] = React.useState({
-    batchId: batchId,
-    subjectId: "",
+    // batchId: batchId,
+    // subjectId: "",
     desc: "",
-    lectureId: "",
+    // lectureId: "",
   });
 
   //fetching subject
@@ -41,13 +42,23 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
   }, [details?.subjectId]);
 
   React.useEffect(() => {
+
+    if (isEdit?.show) {
+      setDetails({ desc: isEdit?.data?.desc })
+    }
     if (lecturesOfBatch) {
       console.log(lecturesOfBatch);
     }
-  }, [lecturesOfBatch]);
+  }, [lecturesOfBatch, isEdit]);
 
   const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setDetails({ desc: '' })
+    if (isEdit?.show) {
+      setIsEdit({ show: false, data: {} })
+    }
+    setOpen(false)
+  };
 
   const [image, setImage] = React.useState(null);
   const [file, setFile] = React.useState(null);
@@ -75,18 +86,36 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
 
   const onSubmit = () => {
 
-    if (details?.desc !== '') {
-      createDoubt(details, file)
-    } else {
-      toast.error("Fill all details..");
+
+    if (!isEdit?.show) {
+      if (details?.desc !== '') {
+
+        createDoubt({ ...details, batchId }, file)
+        // handleClose()
+        setTimeout(() => { handleClose() }, 500)
+      } else {
+        toast.error("Fill all details..");
+      }
+    }
+    else if (isEdit?.show) {
+      if (details?.desc !== '') {
+
+        editCommunity({ ...details, batchCommunityId: isEdit?.data?.id, batchId }, file)
+        // handleClose()
+        setTimeout(() => { handleClose() }, 500)
+      } else {
+        toast.error("Fill all details...");
+      }
     }
     // createDoubt(image, details)
   };
 
+
+  console.log('isEdit', isEdit)
   return (
     <div>
       <button onClick={handleOpen} className="ask-btn">
-        Ask Your Doubt <RiQuestionnaireFill className="doubt-icon" />
+        Post Something<RiQuestionnaireFill className="doubt-icon" />
       </button>
       <Modal
         open={open}
@@ -97,7 +126,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
         <div className="ask-doubt-wrapper">
           <div className="upload-wrapper">
             <div className="ask-modal-header">
-              <h1>Raise a Doubt</h1>
+              <h1>{isEdit?.show ? 'Update Post details' : " Create a Post"} </h1>
               <IoClose className="doubt-icon" onClick={handleClose} />
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
@@ -136,6 +165,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
               <input
                 type="text"
                 name="desc"
+                value={details?.desc}
                 onChange={onChange}
                 placeholder="Tell us more about the issue."
               />
@@ -150,7 +180,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
                   {image ? (
                     <div className="image-preview-container">
                       <img
-                        src={image}
+                        src={isEdit?.show ? isEdit?.data?.problemImage == '' ? image : isEdit?.data?.problemImage : image}
                         alt="Uploaded"
                         className="uploaded-image"
                       />
@@ -163,7 +193,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
                     </div>
                   ) : (
                     <img
-                      src={uploadPic}
+                      src={isEdit?.show ? isEdit?.data?.problemImage == '' ? uploadPic : isEdit?.data?.problemImage : uploadPic}
                       alt="uploadpic"
                       className="upload-pic-icon"
                     />
@@ -178,7 +208,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen }) {
                 />
               </div>
 
-              <p className="upload-rule">You can upload up to 25MB</p>
+              <p className="upload-rule">You can upload up to 1MB!</p>
 
               <p style={{ border: "1px solid #efefef" }}></p>
 
