@@ -15,7 +15,7 @@
 
 .counts_container {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.9rem;
   align-items: center;
   justify-content: center;
   /* padding: 0px 0.5rem; */
@@ -59,11 +59,14 @@
 
 .counts_box > h1 {
   font-size: 1.8rem;
+  color: var(--primaryColor);
 }
 
 .counts_box > p {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
+  margin-top: 7px;
+  color: var(--textGray);
 }
 
 @media (max-width: 1200px) {
@@ -86,7 +89,7 @@
   }
 
   .counts_container {
-    gap: 1.2rem;
+    gap: 1.1rem;
   }
 }
 

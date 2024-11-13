@@ -14,6 +14,8 @@ import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Badge from "@mui/material/Badge";
 import Stack from "@mui/material/Stack";
 import MobileSidebar from "../../../components/Sidebar/MobileSidebar";
+import { Avatar } from "@mui/material";
+import avatar from "../../../assets/avatar2.png";
 
 const NavBar = ({ from }) => {
   const {
@@ -162,15 +164,15 @@ const NavBar = ({ from }) => {
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
         <div className="left_section2">
-          {from !== "after-login" && (
+          {/* {from !== "after-login" && (
             <div
               className="hamburger hamnew"
               onClick={() => setOpenMenu(!menuOpen)}
             >
-              {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+         
               <img src={hamburgerMenu} alt="hamburgermenu" />
             </div>
-          )}
+          )} */}
 
           <div className="mob-sidebar">
             {" "}
@@ -323,13 +325,14 @@ const NavBar = ({ from }) => {
                   gap: "5px",
                 }}
               >
-                <AccountCircleIcon
+                <Avatar
                   className="after-login-user-icon"
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
-                  sx={{ fontSize: 30, cursor: "pointer" }}
-                />{" "}
+                  sx={{ width: 35, height: 35, cursor: "pointer" }}
+                  src={avatar}
+                ></Avatar>{" "}
                 <p style={{ fontWeight: "600" }} className="name-in-navbar">
                   {" "}
                   {name ? name?.split(" ")[0] : "Me"}

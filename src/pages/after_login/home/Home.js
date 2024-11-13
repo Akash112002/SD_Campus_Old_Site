@@ -39,14 +39,13 @@ const Home = ({ from, todayClasses }) => {
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
-
     pushToDataLayer({
-      ecommerce: null,  // Clear the previous ecommerce object.
+      ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "view_youtube_channels",
       subscribeLink: subscribeLink,
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
 
     if (!subscribed) {
@@ -68,7 +67,7 @@ const Home = ({ from, todayClasses }) => {
         "https://www.youtube.com/channel/UC1o9hfvby_ns1sJIKEq9LFQ?sub_confirmation=1",
     },
     {
-      img: 'https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png',
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Campus",
       subs: "32.1K+ ",
       videos: "1.3K",
@@ -114,10 +113,12 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (isLoggedIn) {
-
       getCourses(dropdownCategory, 4, "CategoryPage");
-      if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
-      else { getBanner(selectedCategoryId, 'WEB'); }
+      if (window.innerWidth < 450) {
+        getBanner(selectedCategoryId, "APP");
+      } else {
+        getBanner(selectedCategoryId, "WEB");
+      }
     } else {
       navigate(`/login?source=${window?.location?.href}`);
     }
@@ -182,7 +183,7 @@ const Home = ({ from, todayClasses }) => {
         </div> */}
         {dropdownCategory == "" && <TodayClasses todayClasses={todayClasses} />}
 
-        <div className="offering_courses_wrapper" data-aos="fade-left">
+        <div className="offering_courses_wrapper">
           <div>
             <h1>
               Offering Courses{" "}
@@ -197,9 +198,10 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
+                    `/learning/home/${
+                      dropdownCategory == ""
+                        ? courses?.data?.batches?.[0]?.category?.slug
+                        : dropdownCategory
                     }/view-more/0`
                   )
                 }
@@ -218,7 +220,7 @@ const Home = ({ from, todayClasses }) => {
         </div>
 
         {dropdownCategory == "" && (
-          <div className="shishak_refer_earn" data-aos="fade-left">
+          <div className="shishak_refer_earn">
             <div className="shishak_refer_earn_container">
               <div
                 className="shishak_refer_earn_upper"
@@ -262,7 +264,6 @@ const Home = ({ from, todayClasses }) => {
                   title={title}
                   separator="Download Now : "
                   className="Demo__some-network__share-button"
-
                 >
                   <div className="home_invite">
                     <FaWhatsapp className="refer_wp_icon refer_icon" />
@@ -278,13 +279,13 @@ const Home = ({ from, todayClasses }) => {
         )}
 
         <div className="after_login_channel">
-          <div className="chanel_top_title" data-aos="fade-left">
+          <div className="chanel_top_title">
             <h2>SD Campus YouTube Channels</h2>
           </div>
 
           <p style={{ border: "1px solid #dfdfdf" }}></p>
 
-          <div className="after_login_channel_Container" data-aos="fade-left">
+          <div className="after_login_channel_Container">
             {yt_channel.map((item, index) => (
               <div
                 className="after_login_channel_box"
@@ -303,18 +304,19 @@ const Home = ({ from, todayClasses }) => {
             <div className="need_help_left_side">
               <p>Need Our Help?</p>
               <NavLink to="tel:+917428394524">
-                <button className="call_button"
+                <button
+                  className="call_button"
                   onClick={() => {
-
                     pushToDataLayer({
-                      ecommerce: null,  // Clear the previous ecommerce object.
+                      ecommerce: null, // Clear the previous ecommerce object.
                     });
                     pushToDataLayer({
                       event: "contact_support",
-                      medium: 'Phone',
-                      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                      medium: "Phone",
+                      isLoggedIn: localStorage?.getItem("isLoggedIn"),
                     });
-                  }}>
+                  }}
+                >
                   <MdOutlineRingVolume className="help_icon" /> Call
                   +917428394524
                 </button>
@@ -323,20 +325,18 @@ const Home = ({ from, todayClasses }) => {
               <button
                 className="wp_button"
                 onClick={() => {
-
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "contact_support",
-                    medium: 'Whatsapp',
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    medium: "Whatsapp",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                   });
                   window.open(
                     "https://api.whatsapp.com/send/?phone=7428394524&text&type=phone_number&app_absent=0"
-                  )
-                }
-                }
+                  );
+                }}
               >
                 {" "}
                 <FaWhatsapp className="help_icon" />
@@ -356,12 +356,12 @@ const Home = ({ from, todayClasses }) => {
                 alt=""
                 onClick={() => {
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'FB',
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    medium: "FB",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                   });
                   window.open(
                     "https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
@@ -373,12 +373,12 @@ const Home = ({ from, todayClasses }) => {
                 alt=""
                 onClick={() => {
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'instagram',
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    medium: "instagram",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                   });
                   window.open(
                     "https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
@@ -390,12 +390,12 @@ const Home = ({ from, todayClasses }) => {
                 alt=""
                 onClick={() => {
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'Linkedin',
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    medium: "Linkedin",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                   });
                   window.open("https://www.linkedin.com/company/sd-campus/");
                 }}
@@ -405,12 +405,12 @@ const Home = ({ from, todayClasses }) => {
                 alt=""
                 onClick={() => {
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    medium: 'Telegram',
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                    medium: "Telegram",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
                   });
                   window.open("");
                 }}
@@ -420,12 +420,12 @@ const Home = ({ from, todayClasses }) => {
                 alt=""
                 onClick={() => {
                   pushToDataLayer({
-                    ecommerce: null,  // Clear the previous ecommerce object.
+                    ecommerce: null, // Clear the previous ecommerce object.
                   });
                   pushToDataLayer({
                     event: "view_social_media",
-                    isLoggedIn: localStorage?.getItem('isLoggedIn'),
-                    medium: 'Twitter'
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                    medium: "Twitter",
                   });
                   window.open(
                     "https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"

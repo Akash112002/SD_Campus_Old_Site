@@ -21,7 +21,7 @@ const Contact = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="contactus_wrapper">
             <h1 data-aos="fade-left">Feel Free To Message US At</h1>

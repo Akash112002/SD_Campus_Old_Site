@@ -31,8 +31,11 @@ const MyCourses = ({ from }) => {
       // getCourses();
 
       getMyCourses();
-      if (window.innerWidth < 450) { getBanner('', 'APP'); }
-      else { getBanner('', 'WEB'); }
+      if (window.innerWidth < 450) {
+        getBanner("", "APP");
+      } else {
+        getBanner("", "WEB");
+      }
       getRecommendedCourses();
     } else {
       navigate(`/login?source=${window?.location?.href}`);
@@ -73,10 +76,7 @@ const MyCourses = ({ from }) => {
         )}
         <Wrapper>
           <div className="mycourses">
-            <div
-              className="after_login_lower_container"
-              style={{ padding: "10px" }}
-            >
+            <div className="after_login_lower_container">
               {" "}
               {from == "after-login" && <AfterLoginTabs from={from} />}
             </div>

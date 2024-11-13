@@ -52,8 +52,8 @@ const Feeds = () => {
               : "after-login-mid closed-sidebar"
           }
           style={{
-            marginLeft: isSidebarExpanded ? "270px" : "100px",
-            background: "#f5e6fe",
+            marginLeft: isSidebarExpanded ? "250px" : "100px",
+            background: "#fff",
             paddingBottom: "20px",
           }}
         >

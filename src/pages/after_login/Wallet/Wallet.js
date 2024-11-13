@@ -100,7 +100,7 @@ const Wallet = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="wallet_wrapper">
             <div className="wallet_container">

@@ -28,11 +28,11 @@ const FreeCourses = ({ from }) => {
     <>
       <div>
         {" "}
-        <div className="new_courses_container" data-aos="fade-left">
+        <div className="new_courses_container">
           <Wrapper>
             {!loadingForMyCourse ? (
               from == "after-login" && (
-                <div className="mycourse_container" data-aos="fade-left">
+                <div className="mycourse_container">
                   {freeMycourses?.length > 0 ? (
                     freeMycourses?.map((item, index) => (
                       <div className="mycourses_box" key={index}>

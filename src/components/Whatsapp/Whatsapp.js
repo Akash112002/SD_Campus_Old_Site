@@ -27,11 +27,18 @@ const Whatsapp = () => {
               </div>
             </div>
 
-            <button onClick={() => {
-              window.open(`https://api.whatsapp.com/send/?phone=+919821805137&text=Hi&type=phone_number&app_absent=0`);
-            }}>Chat On Whatsapp</button>
+            <button
+              onClick={() => {
+                window.open(
+                  `https://api.whatsapp.com/send/?phone=+919821805137&text=Hi&type=phone_number&app_absent=0`
+                );
+              }}
+            >
+              Chat On Whatsapp
+            </button>
             <p className="call-on-wp">
-              Or Call us <MdOutlineRingVolume /> <a href="+919821805137">+919821805137 </a>
+              Or Call us <MdOutlineRingVolume />{" "}
+              <a href="+919821805137">+919821805137 </a>
             </p>
             <div className="floating-icon">
               <img onClick={togglePopup} src={closeIcon} alt="wp_icon" />

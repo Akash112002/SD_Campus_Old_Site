@@ -11,11 +11,9 @@ const AllCourses = ({ from }) => {
 
   useEffect(() => {
     // if (slug) {
-    getCourses('All', 8, "");
+    getCourses("All", 8, "");
     // }
   }, [slug]);
-
-
 
   return (
     <>

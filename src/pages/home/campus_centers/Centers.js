@@ -3,11 +3,9 @@ import "./Centers.css";
 import TaskAltIcon from "@mui/icons-material/TaskAlt";
 import { MdArrowRightAlt } from "react-icons/md";
 import { NavLink } from "react-router-dom";
+import center from "../../../assets/center.png";
 
 const Centers = () => {
-
-
-
   return (
     <>
       <div className="center_container">
@@ -29,21 +27,16 @@ const Centers = () => {
               <TaskAltIcon style={{ color: "  #9603f2" }} />
               Bonus access to online learning
             </p>
-
-            {/* <NavLink to="/center-details">
+            <NavLink to="/center-details">
               <button>
                 Explore <MdArrowRightAlt className="explore_center_icon" />
               </button>
-            </NavLink> */}
+            </NavLink>
           </div>
         </div>
 
         <div className="center_lower">
-          <NavLink to="/center-details">
-            <button>
-              Explore <MdArrowRightAlt className="explore_center_icon" />
-            </button>
-          </NavLink>
+          <img src={center} />
         </div>
       </div>
     </>
