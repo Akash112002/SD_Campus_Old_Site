@@ -14,7 +14,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 
 import toast from "react-hot-toast";
 
-export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selectedCommunity, helperState, setHelperState,
+export default function DoubtDetail({ setShowReport, doubtOpen, setDoubtOpen, batchId, selectedCommunity, helperState, setHelperState,
   setDoubtPrivacyPolicy,
   doubtPrivacyPolicy
 }) {
@@ -194,8 +194,10 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
   }
 
 
+  const [popoverHelper, setPopoverHelper] = useState('')
+
   return (
-    <div>
+    <div className='doubt-detail'>
       <Modal
         open={doubtOpen}
         onClose={handleClose}
@@ -262,10 +264,14 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                 {batchCommunityCommentsData?.data?.comments?.length > 0 ?
                   batchCommunityCommentsData?.data?.comments?.map((item, index) => {
 
-                    return <div key={index}>
+                    return <div key={index} onClick={(e) => {
+                      e.stopPropagation()
+                      setPopoverHelper(item?.commentId)
+
+                    }}>
                       {" "}
 
-                      <div className="post-comments-user-profile">
+                      <div className="post-comments-user-profile" >
                         <Avatar src={item?.user?.profilePhoto} />
                       </div>
                       <div className="post-comments-user-comment-box detail-cmnt-box">
@@ -291,11 +297,13 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                         </div>
 
 
-                        <Button aria-describedby={`comment-${index}`} sx={{ background: 'transparent' }} onClick={handleClick}>
+                        <Button
+                          //  aria-describedby={`comment-${index}`}
+                          sx={{ background: 'transparent' }} onClick={handleClick}>
                           <BsThreeDotsVertical />
                         </Button>
-                        <Popover
-                          id={`comment-${index}`}
+                        {item?.commentId == popoverHelper && <Popover
+                          // id={`comment-${index}`}
                           open={open}
                           anchorEl={anchorEl}
                           onClose={handleClosePopover}
@@ -317,10 +325,16 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                             sx={{
                               ...popOverItemStyle
                             }}><MdOutlineDeleteForever />Delete</Typography>}
-                          {!item?.isMyComment && < Typography sx={{
-                            ...popOverItemStyle
-                          }}><MdOutlineReportProblem />Report</Typography>}
-                        </Popover>
+                          {!item?.isMyComment && < Typography
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              console.log('SHOoooo', item)
+                              setShowReport({ show: true, type: 'comment', data: item })
+                            }}
+                            sx={{
+                              ...popOverItemStyle
+                            }}><MdOutlineReportProblem />Report</Typography>}
+                        </Popover>}
                       </div>
                       {replies?.show && item?.commentId == replies?.id && (<div className="doubt-detail-cmnts">
                         {/* <h2> <IoIosArrowRoundBack style={{ cursor: 'pointer' }} onClick={() => {
@@ -330,8 +344,11 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                         {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
                         {replies?.replies?.length > 0 ?
                           replies?.replies?.map((i, index) => {
-                            console.log(i)
-                            return <div key={index}>
+
+                            return <div key={index} onClick={(e) => {
+                              e.stopPropagation()
+                              setPopoverHelper(i?.replyId)
+                            }}>
                               {" "}
                               <div className="post-comments-user-profile">
                                 <Avatar src={i?.user?.profilePhoto} />
@@ -354,7 +371,7 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
                                 <Button aria-describedby={index} sx={{ background: 'transparent' }} onClick={handleClickReply}>
                                   <BsThreeDotsVertical />
                                 </Button>
-                                <Popover
+                                {i?.replyId == popoverHelper && <Popover
                                   id={index}
                                   open={openReply}
                                   anchorEl={anchorElReply}
@@ -382,11 +399,15 @@ export default function DoubtDetail({ doubtOpen, setDoubtOpen, batchId, selected
 
                                       ...popOverItemStyle
                                     }}><MdOutlineDeleteForever />Delete</Typography>}
-                                  {!i?.isMyReplyComment && < Typography sx={{
+                                  {!i?.isMyReplyComment && < Typography
+                                    onClick={() => {
+                                      setShowReport({ show: true, type: 'replyComment', data: i })
+                                    }}
+                                    sx={{
 
-                                    ...popOverItemStyle
-                                  }}><MdOutlineReportProblem />Report</Typography>}
-                                </Popover>
+                                      ...popOverItemStyle
+                                    }}><MdOutlineReportProblem />Report</Typography>}
+                                </Popover>}
                               </div>
                             </div>
                           }) : 'No Comments, be the first one to comment...'}

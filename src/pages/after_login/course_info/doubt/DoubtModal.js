@@ -111,7 +111,7 @@ export default function DoubtModal({ batchId, batchSlug, open, setOpen, isEdit, 
   };
 
 
-  console.log('isEdit', isEdit)
+
   return (
     <div>
       <button onClick={handleOpen} className="ask-btn">

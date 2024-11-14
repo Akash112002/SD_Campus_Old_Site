@@ -3339,7 +3339,7 @@ export const CoursesDataContext = ({ children }) => {
   };
   const [batchDoubts, setBatchDoubts] = useState()
   const getBatchDoubts = async (batchId, page, pageSize) => {
-    console.log('ca,e')
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3407,12 +3407,12 @@ export const CoursesDataContext = ({ children }) => {
   const [createDoubtData, setCreateDoubtData] = useState()
   const createDoubt = (details, file) => {
 
-    console.log('detials', details)
+
     const token = localStorage.getItem("token");
 
     const formdata = new FormData();
     formdata.append("batchId", details?.batchId);
-    console.log('Form', formdata)
+
     formdata.append('file', file);
 
     // formdata.append('batchId', details?.batchId);
@@ -3511,7 +3511,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { batchCommunityId: details?.id, reason: details?.reasosn };
+    const data = { batchCommunityId: details?.id, reason: details?.reason };
 
     axios
       .post(
@@ -3550,7 +3550,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { commentId: details?.id, reason: details?.reasosn };
+    const data = { commentId: details?.id, reason: details?.reason };
 
     axios
       .post(
@@ -3560,6 +3560,44 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         setReportComment(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+
+        }
+        if (res?.data?.status) {
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const reportReplyComment = (details) => {
+
+
+    const token = localStorage.getItem("token");
+
+
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { replyCommentId: details?.id, reason: details?.reason };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportReplyComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // setReportComment(res?.data)
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
 
@@ -3663,7 +3701,7 @@ export const CoursesDataContext = ({ children }) => {
   //community comments
   const [batchCommunityCommentsData, setBatchCommunityCommentsData] = useState()
   const getCommunityComments = (details) => {
-    console.log(details)
+
 
     const token = localStorage.getItem("token");
 
@@ -4141,7 +4179,8 @@ export const CoursesDataContext = ({ children }) => {
     editCommunity,
     editReplyComment,
     editComment,
-    reportComment
+    reportComment,
+    reportReplyComment
   };
 
   return (

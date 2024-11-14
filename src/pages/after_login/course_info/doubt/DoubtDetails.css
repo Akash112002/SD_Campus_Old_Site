@@ -9,6 +9,11 @@
   border-radius: 8px;
 }
 
+.doubt-detail {
+  z-index: 1;
+  position: relative;
+}
+
 .doubt-detail-parent {
   display: flex;
   flex-direction: column;
