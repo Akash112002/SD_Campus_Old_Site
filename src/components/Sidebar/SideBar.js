@@ -161,7 +161,7 @@ const SideBar = () => {
                       <Link>
                         {" "}
                         <MdOutlineShoppingCartCheckout className="drawer_icon" />
-                        <Tooltip title="Store" placement="right-end">
+                        <Tooltip title="Publication" placement="right-end">
                           Publication <GoLinkExternal />
                         </Tooltip>
                       </Link>
@@ -359,10 +359,10 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("Store");
-                        window.open("https://store.sdcampus.com/");
+                        window.open("https://sdpublication.com/");
                       }}
                     >
-                      <Tooltip title="Store" placement="right-end">
+                      <Tooltip title="Publication" placement="right-end">
                         {" "}
                         <Link>
                           <MdOutlineShoppingCartCheckout className="drawer_icon" />
