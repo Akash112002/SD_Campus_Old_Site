@@ -14,9 +14,6 @@ const Doubt = ({ batchId, batchSlug }) => {
   //modal state
   const [open, setOpen] = React.useState(false);
 
-
-
-
   //Edit
   const [isEdit, setIsEdit] = useState({ show: false, data: {} })
 
@@ -60,7 +57,7 @@ const Doubt = ({ batchId, batchSlug }) => {
 
   const [selectedCommunity, setSelectedCommunity] = React.useState(-1)
 
-  console.log('In Home', showReport)
+
   return (
     <>
       <Toaster />

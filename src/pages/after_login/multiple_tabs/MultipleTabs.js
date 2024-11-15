@@ -89,6 +89,7 @@ export default function MultipleTabs({
 
 
 
+
   return (
     <>
       <div style={{ boxShadow: " 1px 2px 10px 1px rgba(0, 0, 0, 0.1)" }}>
@@ -104,11 +105,20 @@ export default function MultipleTabs({
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              <Tab label="Lectures" {...a11yProps(1)} />
-              <Tab label="Tests" {...a11yProps(2)} />
+              {/* {data?.batchFeatures?.filter(i => i?.feature !== 'dpp' || 'notes' || 'quiz' || 'doubt')?.map((item, index) => {
+                return <Tab label={item?.feature.toUpperCase()} {...a11yProps(index + 1)} />
+              })} */}
 
-              <Tab label="Announcements" {...a11yProps(3)} />
-              <Tab label="Community" {...a11yProps(4)} />
+
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'lecture') && < Tab label="Lectures" {...a11yProps(1)} />} */}
+              {true && < Tab label="Lectures" {...a11yProps(1)} />}
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'quiz') && <Tab label="Tests" {...a11yProps(2)} />} */}
+              {true && <Tab label="Tests" {...a11yProps(2)} />}
+
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'announcement') && <Tab label="Announcements" {...a11yProps(3)} />} */}
+              {true && <Tab label="Announcements" {...a11yProps(3)} />}
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'community') && <Tab label="Community" {...a11yProps(4)} />} */}
+              {true && <Tab label="Community" {...a11yProps(4)} />}
             </Tabs>
           </Box>
         </Box>

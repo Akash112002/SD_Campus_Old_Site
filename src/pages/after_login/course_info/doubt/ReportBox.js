@@ -46,7 +46,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
   }
 
 
-  console.log('showRepri', showReport)
+
   //submitting report
   const handleReport = () => {
 

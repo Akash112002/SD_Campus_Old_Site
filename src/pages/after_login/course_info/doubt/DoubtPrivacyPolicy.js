@@ -1,7 +1,5 @@
 import * as React from 'react';
 import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Typography from '@mui/material/Typography';
 import Modal from '@mui/material/Modal';
 import { IoClose } from 'react-icons/io5';
 import { Divider } from '@mui/material';
@@ -24,7 +22,7 @@ const DoubtPrivacyPolicy = ({ doubtPrivacyPolicy, setDoubtPrivacyPolicy }) => {
 
 
 
-    console.log(doubtPrivacyPolicy)
+
     const handleOpen = () => setDoubtPrivacyPolicy(true);
     const handleClose = () => setDoubtPrivacyPolicy(false);
     // const [open, setOpen] = useState(false)
