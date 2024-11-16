@@ -10,7 +10,7 @@ import DoubtPrivacyPolicy from "./DoubtPrivacyPolicy";
 import Loader from '../../../../components/Loader/Loader'
 import ReportBox from "./ReportBox";
 
-const Doubt = ({ batchId, batchSlug }) => {
+const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //modal state
   const [open, setOpen] = React.useState(false);
 
@@ -64,7 +64,7 @@ const Doubt = ({ batchId, batchSlug }) => {
       <div className="doubt-container">
 
 
-        <DoubtDetail
+        {!prePurchase && <DoubtDetail
           setShowReport={setShowReport}
           setDoubtPrivacyPolicy={setDoubtPrivacyPolicy}
           doubtPrivacyPolicy={doubtPrivacyPolicy}
@@ -73,13 +73,14 @@ const Doubt = ({ batchId, batchSlug }) => {
           batchId={batchId}
           selectedCommunity={selectedCommunity}
           helperState={helperState}
-          setHelperState={setHelperState} />
+          setHelperState={setHelperState} />}
         {/* {showReport?.show && */}
-        <ReportBox showReport={showReport} setShowReport={setShowReport} />
+        {!prePurchase && <ReportBox showReport={showReport} setShowReport={setShowReport} />}
 
 
         {loading ? <Loader /> : batchDoubts?.data?.communities?.length > 0 ? batchDoubts?.data?.communities?.map((item, index) => {
           return <><DoubtPostModal
+            prePurchase={prePurchase}
             setShowReport={setShowReport}
             setIsEdit={setIsEdit}
             setOpen={setOpen}
@@ -94,7 +95,7 @@ const Doubt = ({ batchId, batchSlug }) => {
           <div className="create-doubt">
             <img src={doubtImg} alt="doubt-img" />
             <p>No Posts Found!</p>
-            <button onClick={() => setOpen(true)}>Create Post</button>
+            {!prePurchase && <button onClick={() => setOpen(true)}>Create Post</button>}
           </div>
         </div>}
 
@@ -109,14 +110,14 @@ const Doubt = ({ batchId, batchSlug }) => {
         </div>
 
         <div>
-          <DoubtModal
+          {!prePurchase && <DoubtModal
             batchSlug={batchSlug}
             batchId={batchId}
             open={open}
             setOpen={setOpen}
             setIsEdit={setIsEdit}
             isEdit={isEdit}
-          />
+          />}
         </div>
       </div>
     </>

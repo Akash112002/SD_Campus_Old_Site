@@ -1,6 +1,9 @@
 import React from "react";
+import VideoPlayer from "../../../../components/VideoPlayer/VideoPlayer";
+import CloseIcon from "@mui/icons-material/Close";
+import playIcon from "../../../../assets/playicon.png";
 
-const DemoVideos = () => {
+const DemoVideos = ({ setShowDemoVideo, showDemoVideo, setDemoVideo, demoVideo, course }) => {
   return (
     <>
       <div>

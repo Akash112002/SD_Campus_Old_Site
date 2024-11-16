@@ -8,6 +8,8 @@ import Validity from "./Validity";
 import StudyMaterials from "./StudyMaterials";
 import DemoVideos from "./DemoVideos";
 import Educators from "./Educators";
+import PrePurchaseCommunity from "./PrePurchaseCommunity";
+import { FaCommentsDollar } from "react-icons/fa";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -38,13 +40,16 @@ function a11yProps(index) {
   };
 }
 
-export default function CourseDetailsTabs() {
+export default function CourseDetailsTabs({ size, setSize, course, setShowDemoVideo, showDemoVideo, demoVideo, setDemoVideo, selectedValidity, setSelectedValidity, show, setShow,
+  setstaffData, staffData, showPopup, setShowPopup
+}) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
+  console.log("courese", course)
   return (
     <Box sx={{ width: "100%" }}>
       <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
@@ -62,22 +67,27 @@ export default function CourseDetailsTabs() {
           <Tab label="Study Material" {...a11yProps(2)} />
           <Tab label="Demo Videos" {...a11yProps(3)} />
           <Tab label="Top Educators" {...a11yProps(4)} />
+          <Tab label="Community" {...a11yProps(5)} />
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
-        <Info />
+        <Info course={course} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <Validity />
+        <Validity course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
-        <StudyMaterials />
+        <StudyMaterials course={course} setShow={setShow} show={show} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <DemoVideos />
+        <DemoVideos setShowDemoVideo={setShowDemoVideo} showDemoVideo={showDemoVideo} demoVideo={demoVideo} setDemoVideo={setDemoVideo} course={course} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={4}>
-        <Educators />
+        <Educators setSize={setSize}
+          size={size} setstaffData={setstaffData} staffData={staffData} showPopup={showPopup} setShowPopup={setShowPopup} course={course} />
+      </CustomTabPanel>
+      <CustomTabPanel value={value} index={5}>
+        <PrePurchaseCommunity course={course} />
       </CustomTabPanel>
     </Box>
   );

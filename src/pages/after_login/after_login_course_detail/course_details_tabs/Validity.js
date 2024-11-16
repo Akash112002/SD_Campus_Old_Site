@@ -1,6 +1,6 @@
 import React from "react";
 
-const Validity = () => {
+const Validity = ({ course, selectedValidity, setSelectedValidity }) => {
   return (
     <>
       <div>

@@ -1,6 +1,8 @@
 import React from "react";
+import { IoMdCalendar, IoMdTime } from "react-icons/io";
+import { MdOutlineDownloadForOffline, MdOutlineSubscriptions } from "react-icons/md";
 
-const Info = () => {
+const Info = ({ course }) => {
   return (
     <>
       <div>

@@ -303,7 +303,24 @@ const CourseDetails = ({ from, list }) => {
                 </div>
               </div> */}
 
-              <CourseDetailsTabs />
+              <CourseDetailsTabs
+                course={course}
+                setShowDemoVideo={setShowDemoVideo}
+                showDemoVideo={showDemoVideo}
+                demoVideo={demoVideo}
+                setDemoVideo={setDemoVideo}
+                selectedValidity={
+                  selectedValidity
+                } setSelectedValidity={setSelectedValidity}
+                show={show}
+                setShow={setShow}
+                setstaffData={setstaffData}
+                staffData={staffData}
+                showPopup={showPopup}
+                setShowPopup={setShowPopup}
+                setSize={setSize}
+                size={size}
+              />
               {/* 
               <div className="course_detail_loweside">
             
@@ -338,8 +355,7 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${
-                          subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
                         }`
                       );
                     }}

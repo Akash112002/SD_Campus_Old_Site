@@ -1,6 +1,9 @@
 import React from "react";
+import { FaRegAddressCard } from "react-icons/fa";
+import { FaRegNoteSticky } from "react-icons/fa6";
+import { MdOutlineCampaign, MdOutlineNoteAlt, MdOutlineRule } from "react-icons/md";
 
-const StudyMaterials = () => {
+const StudyMaterials = ({ setShow, show, course }) => {
   return (
     <>
       <div>

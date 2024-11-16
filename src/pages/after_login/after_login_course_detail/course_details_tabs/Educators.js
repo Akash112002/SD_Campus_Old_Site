@@ -1,6 +1,10 @@
 import React from "react";
 
-const Educators = () => {
+const Educators = ({ course,
+  setShowPopup,
+  setstaffData,
+  size,
+  setSize }) => {
   return (
     <>
       <div>

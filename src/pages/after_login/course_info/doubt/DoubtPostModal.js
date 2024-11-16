@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 
 const DoubtPostModal = ({
+  prePurchase,
   setShowReport,
   doubtOpen,
   setDoubtOpen,
@@ -75,13 +76,13 @@ const DoubtPostModal = ({
         </div>
 
         <div className="post-details-right">
-          <Button
+          {!prePurchase && <Button
             aria-describedby={data?.id}
             sx={{ background: "transparent" }}
             onClick={handleClick}
           >
             <BsThreeDotsVertical className="feed_icon" />
-          </Button>
+          </Button>}
           <Popover
             id={data?.id}
             open={open}
