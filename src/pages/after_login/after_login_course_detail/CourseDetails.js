@@ -34,6 +34,7 @@ import NewAccordian from "../../../components/Accordian/NewAccordian";
 import BeforePurchaseClass from "./before_purchase_classes/BeforePurchaseClass";
 import BeforePurchaseLecture from "./before_purchase_lecture/BeforePurchaseLecture";
 import BeforePurchaseTabs from "./before_purchase_tabs/BeforePurchaseTabs";
+import CourseDetailsTabs from "./course_details_tabs/CourseDetailsTabs";
 
 const CourseDetails = ({ from, list }) => {
   const { subCategorySlug } = useParams();
@@ -188,12 +189,10 @@ const CourseDetails = ({ from, list }) => {
         {show.home && (
           <div className="after_login_course_details_wrapper">
             <div className="after_login_course_details_container">
-              <div className="course_details_upperside">
+              {/* <div className="course_details_upperside">
                 <div className="course_details_title">
                   <h1>{course?.data?.batchName}</h1>
-                  {/* <div className="cd_share_icon">
-                <IoShareSocialOutline />
-              </div> */}
+                
                 </div>
 
                 <div className="course_details_tabs">
@@ -302,296 +301,17 @@ const CourseDetails = ({ from, list }) => {
                     FAQ
                   </p>
                 </div>
-              </div>
-              <div className="course_detail_loweside">
-                <div className="course_details_info" id="info-course-details">
-                  <h2
-                    style={{
-                      borderBottom: "3px solid var(--primaryColor)",
-                    }}
-                  >
-                    Batch Info
-                  </h2>
-                  <p className="info_description">
-                    <div
-                      dangerouslySetInnerHTML={{
-                        __html: course?.data?.description,
-                      }}
-                    />
-                  </p>
-                  <div className="course_details_data">
-                    <div className="batch_start">
-                      <div className="info_icon_container">
-                        {" "}
-                        <IoMdCalendar className="course_info_icon" />
-                      </div>
-
-                      <p className="course_para">
-                        <p style={{ color: "var(--textGray)" }}>Start on</p>
-                        <p>{course?.data?.startingDate}</p>
-                      </p>
-                    </div>
-                    <div className="course_duration">
-                      <div className="info_icon_container">
-                        {" "}
-                        <IoMdTime className="course_info_icon" />
-                      </div>
-
-                      <p className="course_para">
-                        <p style={{ color: "var(--textGray)" }}>Duration</p>
-                        <p>{course?.data?.validity} Months</p>
-                      </p>
-                    </div>
-                    <div className="recorded_classes">
-                      <div className="info_icon_container">
-                        {" "}
-                        <MdOutlineSubscriptions className="course_info_icon" />
-                      </div>
-
-                      <p className="course_para">
-                        <p style={{ color: "var(--textGray)" }}>Live Classes</p>
-                        {/* <p>
-                      {lectures?.batchLectures?.length
-                        ? lectures?.batchLectures?.length
-                        : 0}
-                    </p> */}
-                      </p>
-                    </div>
-                    <div className="course_download">
-                      <div className="info_icon_container">
-                        {" "}
-                        <a
-                          href={
-                            course?.data?.planner?.fileLoc == ""
-                              ? null
-                              : course?.data?.planner?.fileLoc
-                          }
-                        >
-                          {" "}
-                          <MdOutlineDownloadForOffline className="course_info_icon" />
-                        </a>
-                      </div>
-
-                      <p className="course_para">
-                        <p style={{ color: "var(--textGray)" }}>Planner</p>
-                        <p>Download</p>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                {course?.data?.validities?.length > 0 && (
-                  <div
-                    className="course_details_info"
-                    id={"validity-course-details"}
-                  >
-                    {" "}
-                    <h2
-                      style={{
-                        borderBottom: "3px solid var(--primaryColor)",
-                      }}
-                    >
-                      Select Your Validity
-                    </h2>
-                    <div className="validity-container">
-                      {course?.data?.validities?.map((item, index) => (
-                        <p
-                          key={index}
-                          style={{
-                            background:
-                              item?.id == selectedValidity?.id &&
-                              "var(--primaryColor)",
-                            color: item?.id == selectedValidity?.id && "white",
-                          }}
-                          onClick={() => {
-                            setSelectedValidity(item);
-                          }}
-                        >
-                          {item?.month} Months
-                        </p>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="course_details_study" id="study-course-details">
-                  <h2
-                    style={{
-                      borderBottom: "3px solid var(--primaryColor)",
-                      display: "table",
-                      textAlign: "center",
-                      margin: "0 auto",
-                    }}
-                  >
-                    Study Materials
-                  </h2>
-
-                  <div className="study_container">
-                    <div
-                      className="study_box"
-                      onClick={() =>
-                        setShow({ classes: true, home: false, lecture: false })
-                      }
-                    >
-                      <FaRegAddressCard className="study_box_icon" />
-                      <p>Classes</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineRule className="study_box_icon" />
-                      <p>Tests</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineNoteAlt className="study_box_icon" />
-                      <p>Notes</p>
-                    </div>
-                    <div className="study_box">
-                      <FaRegNoteSticky className="study_box_icon" />
-                      <p>DPP’s</p>
-                    </div>
-                    <div className="study_box">
-                      <MdOutlineCampaign className="study_box_icon" />
-                      <p>Announc</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="course_details_demo_videos">
-                  <h2
-                    style={{
-                      borderBottom: "3px solid var(--primaryColor)",
-                      display: "table",
-                      textAlign: "center",
-                      margin: "0 auto",
-                    }}
-                  >
-                    Free Demo Videos
-                  </h2>
-
-                  {showDemoVideo && (
-                    <div className="demo-video-modal">
-                      <CloseIcon
-                        className="demo-video-close-icon"
-                        onClick={() => {
-                          setShowDemoVideo(false);
-                        }}
-                      />
-                      {
-                        demoVideo == "" ? (
-                          <div className="demo_video"> Video Not Available</div>
-                        ) : (
-                          <VideoPlayer
-                            link={demoVideo}
-                            type="Recorded"
-                            title="Demo Videos"
-                          />
-                        )
-                        //  <ReactPlayer
-                        //   url={demoVideo}
-                        //   controls={false}
-                        //   width="100%"
-                        //   height="50vh"
-                        // />
-                      }
-                    </div>
-                  )}
-                  <div className="free_demo_videos">
-                    {course?.data?.demoVideo?.map((item, index) => {
-                      return (
-                        <div
-                          className="free_demo_videos_container"
-                          key={index}
-                          onClick={() => {
-                            setDemoVideo(item);
-                            setShowDemoVideo(true);
-                          }}
-                        >
-                          <div className="freedemo_left">
-                            <img
-                              src={playIcon}
-                              onClick={() => {
-                                // window.open(item?.demoVideo);
-                              }}
-                              style={{ cursor: "pointer" }}
-                              alt="playicon"
-                            />
-                            <p>{course?.data?.batchName}</p>
-                            {/* <p>By: {item?.name}</p> */}
-                          </div>
-                          <div className="freedemo_right">
-                            {/* <img
-                        style={{ height: "200px" }}
-                        src={item?.profilePhoto}
-                        alt="mam"
-                      /> */}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div
-                  id="educators-course-details"
-                  className="course_details_educators"
-                  style={{ background: "white" }}
-                >
-                  <h2
-                    style={{
-                      borderBottom: "3px solid var(--primaryColor)",
-                      display: "table",
-                      textAlign: "center",
-                      margin: "0 auto",
-                    }}
-                  >
-                    Top Educators
-                  </h2>
-
-                  {/* <div className="explore_heading_arrow_box">
-                <div>
-                  <KeyboardArrowLeftIcon
-                    fontSize="large"
-                    onClick={() => handleClick("backward")}
-                    className="explore_left_icon"
-                  />
-
-                  <KeyboardArrowRightIcon
-                    fontSize="large"
-                    className="explore_right_icon"
-                    onClick={() => handleClick("forward")}
-                  />
-                </div>
               </div> */}
 
-                  <div className="educators afterlogin-educators">
-                    {course?.data?.teachers?.map((item, index) => (
-                      <div
-                        className="educator_profile"
-                        key={index}
-                        style={{
-                          translate: `${size}px 0px`,
-                          transition: "all 0.5s",
-                        }}
-                      >
-                        <img src={item?.profilePhoto} alt="profile" />
-                        <div className="details">
-                          <p className="name">{item?.name}</p>
-                          {/* <p className="std_count">10 Selections</p> */}
-                          <p className="sub">
-                            {item?.subject.toString().split(",")[0]}
-                          </p>
+              <CourseDetailsTabs />
+              {/* 
+              <div className="course_detail_loweside">
+            
+               
 
-                          <button
-                            onClick={() => {
-                              setstaffData(item);
-                              setShowPopup(true);
-                            }}
-                          >
-                            View Details
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+               
+              
+
 
                 <div className="course_details_faq" id="faq-course-details">
                   {course?.data?.faqs?.length > 0 && (
@@ -602,7 +322,7 @@ const CourseDetails = ({ from, list }) => {
                     />
                   )}
                 </div>
-              </div>
+              </div> */}
             </div>
 
             <div className="course_details_right_course">

@@ -4,6 +4,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   width: 60%;
+  height: 41rem;
   background: #fff;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
@@ -20,7 +21,7 @@
   border-radius: 5px;
   width: 100%;
   margin: 0 auto;
-  margin-top: 1.5rem;
+  margin-top: 10px;
 }
 
 .doubt-detail-title {
@@ -51,13 +52,18 @@
 }
 
 .doubt-detail-cmnts {
-  padding: 15px;
+  overflow-y: scroll;
+  height: 14rem;
+  margin-bottom: -15px;
 }
 
-.doubt-detail-cmnts>div {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.doubt-detail-cmnts > h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.doubt-detail-cmnts {
+  padding: 15px;
 }
 
 .doubt-detail-cmnt-section {
@@ -68,6 +74,17 @@
   align-items: center;
   gap: 10px;
   border-radius: 0px 0px 10px 10px;
+  z-index: 100;
+  position: fixed;
+  bottom: 0;
+}
+
+.post-edit {
+  font-size: 1rem;
+}
+
+.post-delete {
+  font-size: 1rem;
 }
 
 .doubt-detail-input-container {
@@ -83,10 +100,10 @@
   width: 100%;
 }
 
-.post-comments-user-comment-box>input {
+.post-comments-user-comment-box > input {
   width: 100%;
-  outline: none;
-  border: none;
+  outline: none !important;
+  border: none !important;
 }
 
 .doubt-detail-btn-container {
@@ -107,40 +124,52 @@
   flex-direction: row !important;
   align-items: center;
   width: 100%;
+  border: 1px solid #dfdfdf;
+  padding: 10px;
+  border-radius: 15px;
 }
 
 .doubt-cmnt-box-icon {
   cursor: pointer;
 }
 
-
 .post-comments-user-replies {
   cursor: pointer;
-  color: blue;
+  color: gray;
   font-size: 15px;
-  margin-top: 10px;
+  font-size: 0.8rem;
 }
 
 .reply-action-container {
   display: flex;
   align-items: center;
   gap: 20px;
-  color: blue;
+  color: gray;
+  margin-top: 10px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.reply-action-container {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: gray;
 }
 
 .reply-to {
   text-align: left;
   width: 100%;
   padding-left: 2%;
-  font-size: 15px;
-  margin-bottom: 0px;
+  font-size: 17px;
   display: flex;
   align-items: center;
+  margin-top: -1rem;
 }
 
-.reply-to>span {
+.reply-to > span {
   background-color: #f2ecff;
   padding: 10px;
   border-radius: 5px 5px 0 0;
-  font-size: 10px;
+  font-size: 11px;
 }

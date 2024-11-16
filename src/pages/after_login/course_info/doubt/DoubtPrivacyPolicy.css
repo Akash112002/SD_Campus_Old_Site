@@ -1,7 +1,11 @@
 .doubt-privacy-policy-content {
-    padding: 10px;
+  padding: 15px;
+  font-size: 0.9rem;
+  line-height: 1.1rem;
 }
 
-.doubt-privacy-policy-content>p {
-    color: lightgray;
+.doubt-privacy-policy-content > p {
+  color: gray;
+  margin-bottom: 10px;
+  font-size: 1.1rem;
 }
