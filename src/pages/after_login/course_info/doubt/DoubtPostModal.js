@@ -13,6 +13,7 @@ import {
   MdOutlineEdit,
   MdOutlineReportProblem,
 } from "react-icons/md";
+import toast from "react-hot-toast";
 
 const DoubtPostModal = ({
   prePurchase,
@@ -32,7 +33,9 @@ const DoubtPostModal = ({
     useContext(CoursesData);
 
   const handleLikeDislike = async (id) => {
-    batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
+    if (
+      !prePurchase) { batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId); }
+    else { toast('Purchase Batch to contribute...') }
   };
 
   //popover
