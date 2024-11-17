@@ -8,6 +8,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 import moment from "moment";
 import playBtn from "../../../../assets/playbtn.png";
+import lockLecture from "../../../../assets/lock-lecture.png";
 
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
   console.log(subjectId);
@@ -106,7 +107,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                 {/* <img src={ytposter} alt="ytPoster" /> */}
                 <div>
                   <img
-                    src={playBtn}
+                    src={lockLecture}
                     alt="playbtn"
                     className="play_btn_lecture"
                   />
