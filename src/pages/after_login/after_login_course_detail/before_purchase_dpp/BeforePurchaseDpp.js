@@ -57,7 +57,7 @@ const BeforePurchaseDpp = ({ subjectId }) => {
     <>
       <div className="dpp_wrapper">
         <Wrapper>
-          <div className="dpp_download_container">
+          {prePurchaseDpp?.length > 0 ? <div className="dpp_download_container">
             {prePurchaseDpp?.length > 0 ? (
               prePurchaseDpp?.map((item, index) => (
                 <div className="dpp_download_box" key={index}>
@@ -88,7 +88,7 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                               onClick={closeModal}
                             />
                             {item.res[0].file.fileLoc &&
-                            item.res[0].file.fileLoc !== "" ? (
+                              item.res[0].file.fileLoc !== "" ? (
                               <Viewer
                                 fileUrl={item.res[0].file.fileLoc}
                                 plugins={[defaultLayoutPluginInstance]}
@@ -120,12 +120,28 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                   display: "flex",
                   alignItems: "center",
                   width: "100%",
+
                 }}
               >
                 No DPP Available
               </div>
             )}
-          </div>
+          </div> : (
+            <div
+              style={{
+                height: "50vh",
+                fontSize: "25px",
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+
+                justifyContent: 'center'
+
+              }}
+            >
+              No DPP Available
+            </div>
+          )}
         </Wrapper>
       </div>
     </>

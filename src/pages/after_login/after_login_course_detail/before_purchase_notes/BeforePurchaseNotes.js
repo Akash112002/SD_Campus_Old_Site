@@ -87,9 +87,9 @@ const BeforePurchaseNotes = ({ subjectId }) => {
     console.log('PrePurchase', prePurchaseNotes)
     return (
         <>
-            <div className="notes_wrapper">
+            <div className="notes_wrapper" style={{ height: '60vh' }}>
                 <Wrapper>
-                    <div className="pdf_download_container">
+                    {prePurchaseNotes?.length > 0 ? <div className="pdf_download_container">
                         {prePurchaseNotes?.length > 0 ? prePurchaseNotes?.map((item, index) => (
                             <div className="pdf_download_box" key={index}>
                                 <p className="pdf_heading">{item.title}</p>
@@ -145,7 +145,22 @@ const BeforePurchaseNotes = ({ subjectId }) => {
                                 })}
                             </div>
                         )) : 'No Notes'}
-                    </div>
+                    </div> : (
+                        <div
+                            style={{
+                                height: "50vh",
+                                fontSize: "25px",
+                                display: "flex",
+                                alignItems: "center",
+                                width: "100%",
+
+                                justifyContent: 'center'
+
+                            }}
+                        >
+                            No Notes Available
+                        </div>
+                    )}
                 </Wrapper>
             </div>
         </>

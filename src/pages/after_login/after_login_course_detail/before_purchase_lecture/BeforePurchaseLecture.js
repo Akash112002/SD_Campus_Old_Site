@@ -9,9 +9,10 @@ import { useParams } from "react-router-dom";
 import moment from "moment";
 import playBtn from "../../../../assets/playbtn.png";
 import lockLecture from "../../../../assets/lock-lecture.png";
+import toast from "react-hot-toast";
 
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
-  console.log(subjectId);
+
   const classes = [
     {
       icon: maths,
@@ -46,7 +47,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
   ];
 
   //context
-  const { getLectureDetailsOfSubject, prePurchaseSubject } =
+  const { getLectureDetailsOfSubject, prePurchaseLecture } =
     useContext(CoursesData);
 
   //batchSlug
@@ -59,10 +60,10 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     }
   }, [subCategorySlug, subjectId]);
   useEffect(() => {
-    if (prePurchaseSubject) {
-      console.log(prePurchaseSubject);
+    if (prePurchaseLecture) {
+      // console.log(prePurchaseLecture);
     }
-  }, [prePurchaseSubject]);
+  }, [prePurchaseLecture]);
 
   //time formatting
   function formatDateTime(inputDateTimeString) {
@@ -83,6 +84,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     return date;
   }
 
+
   return (
     <>
       <div className="before_class_wrapper">
@@ -99,11 +101,11 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                 <p style={{ border: "1px solid #efefef" }}></p> */}
 
         <div className="before_classes_inner">
-          <h2>Select your subjects & Start learning </h2>{" "}
+          {/* <h2>Select your subjects & Start learning </h2>{" "} */}
           <p style={{ border: "1px solid #efefef" }}></p>
-          <div className="before_class_container">
-            {prePurchaseSubject?.data?.map((item, index) => (
-              <div className="yt_box" key={index}>
+          {prePurchaseLecture?.data?.length > 0 ? <div className="before_class_container">
+            {prePurchaseLecture?.data?.length > 0 ? prePurchaseLecture?.data?.map((item, index) => (
+              <div className="yt_box" key={index} onClick={() => toast('Purchase Batch for content...')}>
                 {/* <img src={ytposter} alt="ytPoster" /> */}
                 <div>
                   <img
@@ -114,33 +116,44 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                 </div>
                 <div className="yt_description" style={{ height: "60%" }}>
                   <h1 style={{ color: "#000" }}>
-                    {/* {item.lectureTitle
-                          ? item?.lectureTitle
-                          : item?.lecture_title} */}
+                    {item?.title}
 
-                    {/* {item.lectureTitle?.slice(0, 65)} */}
-                    {/* {item.lectureTitle?.length > 65 ? "..." : ""} */}
                   </h1>
 
                   <div className="descrip_mid">
                     <div className="left_descrip">
                       <span>
                         <span style={{ color: "#000" }}>
-                          {/* {formatDateTime(item?.starting_date)}*/} Upcoming
+                          {formatDateTime(item?.starting_date)}
                         </span>
                       </span>
                       <span>
                         By:{" "}
                         <span style={{ color: "#000" }}>
-                          {item?.teacher?.name} Govind Sir
+                          {item?.teacher?.name ? item?.teacher?.name : ''}
                         </span>
                       </span>
                     </div>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
+            )) : 'No Lecture'}
+          </div> : (
+            <div
+              style={{
+                height: "50vh",
+                fontSize: "25px",
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+
+                justifyContent: 'center'
+
+              }}
+            >
+              No Lecture Available
+            </div>
+          )}
         </div>
       </div>
     </>

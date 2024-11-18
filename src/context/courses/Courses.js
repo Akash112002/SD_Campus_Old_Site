@@ -2352,10 +2352,10 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   const signup = (details, from, ref, source) => {
-    const previousPageBase = previousPageURL?.split("?")[0];
+    // const previousPageBase = previousPageURL?.split("?")[0];
 
 
-    let refSplit = ref?.split('learning/')[1];
+    let refSplit = ref ? ref?.split('learning/')[1] : '';
 
     if (source !== 'login-drawer' && source) {
       if (source == `${window.location.origin}/`) {
@@ -3449,7 +3449,10 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           getBatchDoubts(details?.batchId, 1, 10)
-          toast.success(res?.data?.msg);
+          if (file) {
+            toast.success("Your Post will shown in community after the approval")
+          } else { toast.success(res?.data?.msg); }
+
         }
 
         // setBanner(res?.data);
@@ -3742,7 +3745,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
 
-          toast.success(res?.data?.msg);
+          // toast.success(res?.data?.msg);
         }
 
         // setBanner(res?.data);
@@ -3917,6 +3920,7 @@ export const CoursesDataContext = ({ children }) => {
     formdata.append('file', file);
     formdata.append('batchCommunityId', details?.batchCommunityId);
     formdata.append('desc', details?.desc);
+
     const config = {
       headers: {
         "content-type": "multipart/form-data",
@@ -3927,14 +3931,17 @@ export const CoursesDataContext = ({ children }) => {
     axios
       .put(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editCommunity`,
-        data,
+        formdata,
         config
       )
       .then((res) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-          toast.success(res?.data?.msg);
+          if (file) {
+            toast.success("Your Post will shown in community after the approval")
+          } else { toast.success(res?.data?.msg); }
+
           getBatchDoubts(details?.batchId, 1, 10)
         }
         if (!res?.data?.status) {

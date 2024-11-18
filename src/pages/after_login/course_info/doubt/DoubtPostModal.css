@@ -16,6 +16,7 @@
 }
 
 .post-details-left {
+  cursor: pointer;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -43,6 +44,7 @@
 }
 
 .post-title {
+  cursor: pointer;
   width: 100%;
   padding: 10px 20px;
   color: #333333;
@@ -65,7 +67,7 @@
   background: #f2ecff;
 }
 
-.post-content > img {
+.post-content>img {
   width: 100%;
   cursor: pointer;
   height: 25rem;
@@ -78,10 +80,12 @@
   gap: 10px;
   justify-content: space-around;
 }
+
 .doubt_icon {
   color: var(--textGray);
   font-size: 1.2rem !important;
 }
+
 /* {
   display: flex;
   flex-direction: column;

@@ -31,6 +31,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import { CgMailReply } from "react-icons/cg";
 
 import toast from "react-hot-toast";
+import { RiVerifiedBadgeFill } from "react-icons/ri";
 
 export default function DoubtDetail({
   setShowReport,
@@ -59,7 +60,7 @@ export default function DoubtDetail({
     replyToCommentsBatchCommunity,
     deleteCommentBatchCommunity,
     deleteReplyCommentCommunity,
-    replyToCommentsCommunity,
+    // replyToCommentsCommunity,
     editReplyComment,
     editComment,
   } = useContext(CoursesData);
@@ -203,7 +204,9 @@ export default function DoubtDetail({
   });
 
   useEffect(() => {
+
     if (isEditComment?.show) {
+
       if (!isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
@@ -320,281 +323,281 @@ export default function DoubtDetail({
 
                   {batchCommunityCommentsData?.data?.comments?.length > 0
                     ? batchCommunityCommentsData?.data?.comments?.map(
-                        (item, index) => {
-                          return (
-                            <div
-                              key={index}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setPopoverHelper(item?.commentId);
-                              }}
-                              className="doubt-detail-cmnt-inner"
-                            >
+                      (item, index) => {
+                        return (
+                          <div
+                            key={index}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setPopoverHelper(item?.commentId);
+                            }}
+                            className="doubt-detail-cmnt-inner"
+                          >
+                            {" "}
+                            <div style={{ display: "flex", gap: "8px" }}>
                               {" "}
-                              <div style={{ display: "flex", gap: "8px" }}>
-                                {" "}
-                                <div className="post-comments-user-profile">
-                                  <Avatar src={item?.user?.profilePhoto} />
-                                </div>
-                                <div className="post-comments-user-comment-box detail-cmnt-box">
-                                  <div>
-                                    <div className="post-comments-user-name">
-                                      {item?.user?.name} .{" "}
-                                      <span
-                                        style={{
-                                          fontWeight: "500",
-                                          color: "var(--textGray)",
-                                        }}
-                                      >
-                                        {item?.createdAt}
-                                      </span>
-                                    </div>
-                                    <div className="post-comments-user-comment">
-                                      {item?.cmntsMsg}
-                                    </div>
-                                    <div className="reply-action-container">
-                                      <div
-                                        onClick={() =>
-                                          handleReplyToComments(item)
-                                        }
-                                      >
-                                        <CgMailReply /> Reply |
-                                      </div>{" "}
-                                      <div
-                                        className="post-comments-user-replies"
-                                        onClick={() => {
-                                          // setReplyComment(item)
-                                          if (replies?.show) {
-                                            setReplies({
-                                              show: false,
-                                              replies: [],
-                                              id: "",
-                                            });
-                                          } else {
-                                            setReplies({
-                                              show: true,
-                                              replies: item?.replies,
-                                              id: item?.commentId,
-                                            });
-                                          }
-                                        }}
-                                      >
-                                        {item?.replies?.length} Replies
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <Button
-                                    //  aria-describedby={`comment-${index}`}
-                                    sx={{ background: "transparent" }}
-                                    onClick={handleClick}
-                                  >
-                                    <BsThreeDotsVertical />
-                                  </Button>
-                                  {item?.commentId == popoverHelper && (
-                                    <Popover
-                                      // id={`comment-${index}`}
-                                      open={open}
-                                      anchorEl={anchorEl}
-                                      onClose={handleClosePopover}
-                                      anchorOrigin={{
-                                        vertical: "bottom",
-                                        horizontal: "left",
+                              <div className="post-comments-user-profile">
+                                <Avatar src={item?.user?.profilePhoto} />
+                              </div>
+                              <div className="post-comments-user-comment-box detail-cmnt-box">
+                                <div>
+                                  <div className="post-comments-user-name">
+                                    {item?.user?.name} .{" "} {item?.user?.isVerified ? <RiVerifiedBadgeFill /> : ''}
+                                    <span
+                                      style={{
+                                        fontWeight: "500",
+                                        color: "var(--textGray)",
                                       }}
                                     >
-                                      {item?.isMyComment && (
-                                        <Typography
-                                          className="post-edit"
-                                          onClick={() => {
-                                            setIsEditComment({
-                                              show: true,
-                                              data: item,
-                                              replyComment: false,
-                                            });
-                                          }}
-                                          sx={{
-                                            ...popOverItemStyle,
-                                          }}
-                                        >
-                                          <MdOutlineEdit />
-                                          Edit{" "}
-                                        </Typography>
-                                      )}
-                                      {item?.isMyComment && (
-                                        <Typography
-                                          className="post-delete"
-                                          onClick={() => {
-                                            handleCommentdelete(item);
-                                          }}
-                                          sx={{
-                                            ...popOverItemStyle,
-                                          }}
-                                        >
-                                          <MdOutlineDeleteForever />
-                                          Delete
-                                        </Typography>
-                                      )}
-                                      {!item?.isMyComment && (
-                                        <Typography
-                                          onClick={(e) => {
-                                            e.stopPropagation();
-                                            console.log("SHOoooo", item);
-                                            setShowReport({
-                                              show: true,
-                                              type: "comment",
-                                              data: item,
-                                            });
-                                          }}
-                                          sx={{
-                                            ...popOverItemStyle,
-                                          }}
-                                        >
-                                          <MdOutlineReportProblem />
-                                          Report
-                                        </Typography>
-                                      )}
-                                    </Popover>
-                                  )}
+                                      {item?.createdAt}
+                                    </span>
+                                  </div>
+                                  <div className="post-comments-user-comment">
+                                    {item?.cmntsMsg}
+                                  </div>
+                                  <div className="reply-action-container">
+                                    <div
+                                      onClick={() =>
+                                        handleReplyToComments(item)
+                                      }
+                                    >
+                                      <CgMailReply /> Reply |
+                                    </div>{" "}
+                                    <div
+                                      className="post-comments-user-replies"
+                                      onClick={() => {
+                                        // setReplyComment(item)
+                                        if (replies?.show) {
+                                          setReplies({
+                                            show: false,
+                                            replies: [],
+                                            id: "",
+                                          });
+                                        } else {
+                                          setReplies({
+                                            show: true,
+                                            replies: item?.replies,
+                                            id: item?.commentId,
+                                          });
+                                        }
+                                      }}
+                                    >
+                                      {item?.replies?.length} Replies
+                                    </div>
+                                  </div>
                                 </div>
+
+                                <Button
+                                  //  aria-describedby={`comment-${index}`}
+                                  sx={{ background: "transparent" }}
+                                  onClick={handleClick}
+                                >
+                                  <BsThreeDotsVertical />
+                                </Button>
+                                {item?.commentId == popoverHelper && (
+                                  <Popover
+                                    // id={`comment-${index}`}
+                                    open={open}
+                                    anchorEl={anchorEl}
+                                    onClose={handleClosePopover}
+                                    anchorOrigin={{
+                                      vertical: "bottom",
+                                      horizontal: "left",
+                                    }}
+                                  >
+                                    {item?.isMyComment && (
+                                      <Typography
+                                        className="post-edit"
+                                        onClick={() => {
+                                          setIsEditComment({
+                                            show: true,
+                                            data: item,
+                                            replyComment: false,
+                                          });
+                                        }}
+                                        sx={{
+                                          ...popOverItemStyle,
+                                        }}
+                                      >
+                                        <MdOutlineEdit />
+                                        Edit{" "}
+                                      </Typography>
+                                    )}
+                                    {item?.isMyComment && (
+                                      <Typography
+                                        className="post-delete"
+                                        onClick={() => {
+                                          handleCommentdelete(item);
+                                        }}
+                                        sx={{
+                                          ...popOverItemStyle,
+                                        }}
+                                      >
+                                        <MdOutlineDeleteForever />
+                                        Delete
+                                      </Typography>
+                                    )}
+                                    {!item?.isMyComment && (
+                                      <Typography
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          console.log("SHOoooo", item);
+                                          setShowReport({
+                                            show: true,
+                                            type: "comment",
+                                            data: item,
+                                          });
+                                        }}
+                                        sx={{
+                                          ...popOverItemStyle,
+                                        }}
+                                      >
+                                        <MdOutlineReportProblem />
+                                        Report
+                                      </Typography>
+                                    )}
+                                  </Popover>
+                                )}
                               </div>
-                              {replies?.show &&
-                                item?.commentId == replies?.id && (
-                                  <div className="doubt-detail-cmnts">
-                                    {/* <h2> <IoIosArrowRoundBack style={{ cursor: 'pointer' }} onClick={() => {
+                            </div>
+                            {replies?.show &&
+                              item?.commentId == replies?.id && (
+                                <div className="doubt-detail-cmnts">
+                                  {/* <h2> <IoIosArrowRoundBack style={{ cursor: 'pointer' }} onClick={() => {
                           setReplyComment(-1)
                           setReplies({ show: false, replies: [] })
                         }} />Replies</h2> */}
-                                    {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
-                                    {replies?.replies?.length > 0
-                                      ? replies?.replies?.map((i, index) => {
-                                          return (
-                                            <div
-                                              key={index}
-                                              onClick={(e) => {
-                                                e.stopPropagation();
-                                                setPopoverHelper(i?.replyId);
-                                              }}
-                                              style={{
-                                                display: "flex",
-                                                gap: "8px",
-                                                marginLeft: "10px",
-                                              }}
-                                            >
-                                              {" "}
-                                              <div className="post-comments-user-profile">
-                                                <Avatar
-                                                  src={i?.user?.profilePhoto}
-                                                />
-                                                {/* <Avatar src={item?.user?.profileIcon} /> */}
-                                              </div>
-                                              <div className="post-comments-user-comment-box detail-cmnt-box">
-                                                <div>
-                                                  <div className="post-comments-user-name">
-                                                    {i?.user?.name} .{" "}
-                                                    <span
-                                                      style={{
-                                                        fontWeight: "500",
-                                                        color:
-                                                          "var(--textGray)",
-                                                      }}
-                                                    >
-                                                      {i?.createdAt}
-                                                    </span>
-                                                    {/* Rahul . 23 min ago */}
-                                                  </div>
-                                                  <div className="post-comments-user-comment">
-                                                    {i?.cmntsMsg}
-                                                  </div>
-                                                </div>
-
-                                                <Button
-                                                  aria-describedby={index}
-                                                  sx={{
-                                                    background: "transparent",
+                                  {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
+                                  {replies?.replies?.length > 0
+                                    ? replies?.replies?.map((i, index) => {
+                                      return (
+                                        <div
+                                          key={index}
+                                          onClick={(e) => {
+                                            e.stopPropagation();
+                                            setPopoverHelper(i?.replyId);
+                                          }}
+                                          style={{
+                                            display: "flex",
+                                            gap: "8px",
+                                            marginLeft: "10px",
+                                          }}
+                                        >
+                                          {" "}
+                                          <div className="post-comments-user-profile">
+                                            <Avatar
+                                              src={i?.user?.profilePhoto}
+                                            />
+                                            {/* <Avatar src={item?.user?.profileIcon} /> */}
+                                          </div>
+                                          <div className="post-comments-user-comment-box detail-cmnt-box">
+                                            <div>
+                                              <div className="post-comments-user-name">
+                                                {i?.user?.name} .{" "}
+                                                <span
+                                                  style={{
+                                                    fontWeight: "500",
+                                                    color:
+                                                      "var(--textGray)",
                                                   }}
-                                                  onClick={handleClickReply}
                                                 >
-                                                  <BsThreeDotsVertical />
-                                                </Button>
-                                                {i?.replyId ==
-                                                  popoverHelper && (
-                                                  <Popover
-                                                    id={index}
-                                                    open={openReply}
-                                                    anchorEl={anchorElReply}
-                                                    onClose={
-                                                      handleClosePopoverReply
-                                                    }
-                                                    anchorOrigin={{
-                                                      vertical: "bottom",
-                                                      horizontal: "left",
-                                                    }}
-                                                  >
-                                                    {i?.isMyReplyComment && (
-                                                      <Typography
-                                                        onClick={() => {
-                                                          setIsEditComment({
-                                                            show: true,
-                                                            data: i,
-                                                            replyComment: true,
-                                                          });
-                                                        }}
-                                                        sx={{
-                                                          ...popOverItemStyle,
-                                                        }}
-                                                      >
-                                                        <MdOutlineEdit />
-                                                        Edit{" "}
-                                                      </Typography>
-                                                    )}
-                                                    {i?.isMyReplyComment && (
-                                                      <Typography
-                                                        onClick={(e) => {
-                                                          e.stopPropagation();
-
-                                                          handleReplyCommentDelete(
-                                                            i
-                                                          );
-                                                        }}
-                                                        sx={{
-                                                          ...popOverItemStyle,
-                                                        }}
-                                                      >
-                                                        <MdOutlineDeleteForever />
-                                                        Delete
-                                                      </Typography>
-                                                    )}
-                                                    {!i?.isMyReplyComment && (
-                                                      <Typography
-                                                        onClick={() => {
-                                                          setShowReport({
-                                                            show: true,
-                                                            type: "replyComment",
-                                                            data: i,
-                                                          });
-                                                        }}
-                                                        sx={{
-                                                          ...popOverItemStyle,
-                                                        }}
-                                                      >
-                                                        <MdOutlineReportProblem />
-                                                        Report
-                                                      </Typography>
-                                                    )}
-                                                  </Popover>
-                                                )}
+                                                  {i?.createdAt}
+                                                </span>
+                                                {/* Rahul . 23 min ago */}
+                                              </div>
+                                              <div className="post-comments-user-comment">
+                                                {i?.cmntsMsg}
                                               </div>
                                             </div>
-                                          );
-                                        })
-                                      : "No Comments, be the first one to comment..."}
-                                  </div>
-                                )}
-                            </div>
-                          );
-                        }
-                      )
-                    : "No Comments, be the first one to comment..."}
+
+                                            <Button
+                                              aria-describedby={index}
+                                              sx={{
+                                                background: "transparent",
+                                              }}
+                                              onClick={handleClickReply}
+                                            >
+                                              <BsThreeDotsVertical />
+                                            </Button>
+                                            {i?.replyId ==
+                                              popoverHelper && (
+                                                <Popover
+                                                  id={index}
+                                                  open={openReply}
+                                                  anchorEl={anchorElReply}
+                                                  onClose={
+                                                    handleClosePopoverReply
+                                                  }
+                                                  anchorOrigin={{
+                                                    vertical: "bottom",
+                                                    horizontal: "left",
+                                                  }}
+                                                >
+                                                  {i?.isMyReplyComment && (
+                                                    <Typography
+                                                      onClick={() => {
+                                                        setIsEditComment({
+                                                          show: true,
+                                                          data: i,
+                                                          replyComment: true,
+                                                        });
+                                                      }}
+                                                      sx={{
+                                                        ...popOverItemStyle,
+                                                      }}
+                                                    >
+                                                      <MdOutlineEdit />
+                                                      Edit{" "}
+                                                    </Typography>
+                                                  )}
+                                                  {i?.isMyReplyComment && (
+                                                    <Typography
+                                                      onClick={(e) => {
+                                                        e.stopPropagation();
+
+                                                        handleReplyCommentDelete(
+                                                          i
+                                                        );
+                                                      }}
+                                                      sx={{
+                                                        ...popOverItemStyle,
+                                                      }}
+                                                    >
+                                                      <MdOutlineDeleteForever />
+                                                      Delete
+                                                    </Typography>
+                                                  )}
+                                                  {!i?.isMyReplyComment && (
+                                                    <Typography
+                                                      onClick={() => {
+                                                        setShowReport({
+                                                          show: true,
+                                                          type: "replyComment",
+                                                          data: i,
+                                                        });
+                                                      }}
+                                                      sx={{
+                                                        ...popOverItemStyle,
+                                                      }}
+                                                    >
+                                                      <MdOutlineReportProblem />
+                                                      Report
+                                                    </Typography>
+                                                  )}
+                                                </Popover>
+                                              )}
+                                          </div>
+                                        </div>
+                                      );
+                                    })
+                                    : <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>"No Comments, be the first one to comment..."</div>}
+                                </div>
+                              )}
+                          </div>
+                        );
+                      }
+                    )
+                    : <div style={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'center', height: '100%' }}> "No Comments, be the first one to comment..."</div>}
                 </div>
               )}{" "}
               {replyComment !== -1 && (
@@ -618,7 +621,9 @@ export default function DoubtDetail({
                     style={{ background: "#fff" }}
                   >
                     <input
+                      id='input_box'
                       onChange={handleChange}
+                      onKeyDown={(e) => { if (e.key == 'Enter') { onsubmit() } }}
                       value={msg}
                       placeholder="Add Comment Here..."
                     />

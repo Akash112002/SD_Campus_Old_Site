@@ -14,6 +14,7 @@ import {
   MdOutlineReportProblem,
 } from "react-icons/md";
 import toast from "react-hot-toast";
+import { RiVerifiedBadgeFill } from "react-icons/ri";
 
 const DoubtPostModal = ({
   prePurchase,
@@ -66,13 +67,16 @@ const DoubtPostModal = ({
   return (
     <div className="doubt-post-parent">
       <div className="post-details">
-        <div className="post-details-left">
+        <div className="post-details-left" onClick={() => {
+          setSelectedCommunity(data?.id);
+          setDoubtOpen(true);
+        }}>
           <div className="post-details-left-user-profile">
             <Avatar src={data?.user?.profilePhoto} />
           </div>
           <div className="post-details-left-batch-detail">
             <div className="post-details-left-batch-name">
-              {data?.user?.name}
+              {data?.user?.name} {data?.user?.isVerified ? <RiVerifiedBadgeFill /> : ''}
             </div>
             <div className="post-details-left-user-name">{data?.createdAt}</div>
           </div>

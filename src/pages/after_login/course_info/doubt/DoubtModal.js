@@ -103,6 +103,7 @@ export default function DoubtModal({
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
+        console.log(file)
         editCommunity(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
           file

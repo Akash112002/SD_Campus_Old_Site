@@ -30,11 +30,17 @@ const StudyMaterials = ({ setShow, show, course }) => {
               <FaRegAddressCard className="study_box_icon" />
               <p>Classes</p>
             </div>
-            <div className="study_box">
+            <div className="study_box"
+              onClick={() =>
+                setShow({ classes: true, home: false, lecture: false })
+              }>
               <MdOutlineRule className="study_box_icon" />
               <p>Tests</p>
             </div>
-            <div className="study_box">
+            <div className="study_box"
+              onClick={() =>
+                setShow({ classes: true, home: false, lecture: false })
+              }>
               <MdOutlineNoteAlt className="study_box_icon" />
               <p>Notes</p>
             </div>
@@ -42,9 +48,11 @@ const StudyMaterials = ({ setShow, show, course }) => {
               <FaRegNoteSticky className="study_box_icon" />
               <p>DPP’s</p>
             </div>
-            <div className="study_box">
+            <div className="study_box" onClick={() =>
+              setShow({ classes: true, home: false, lecture: false })
+            }>
               <MdOutlineCampaign className="study_box_icon" />
-              <p>Announc</p>
+              <p>Announcemnets</p>
             </div>
           </div>
         </div>

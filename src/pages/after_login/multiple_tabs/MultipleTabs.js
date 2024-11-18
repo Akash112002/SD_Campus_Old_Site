@@ -90,6 +90,8 @@ export default function MultipleTabs({
 
 
 
+
+
   return (
     <>
       <div style={{ boxShadow: " 1px 2px 10px 1px rgba(0, 0, 0, 0.1)" }}>
@@ -105,8 +107,11 @@ export default function MultipleTabs({
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              {/* {data?.batchFeatures?.filter(i => i?.feature !== 'dpp' || 'notes' || 'quiz' || 'doubt')?.map((item, index) => {
-                return <Tab label={item?.feature.toUpperCase()} {...a11yProps(index + 1)} />
+              {/* {data?.batchFeatures?.map((item, index) => {
+
+                return <>{['lecture', 'quiz', 'announcement', 'community']?.includes(item?.feature) && <span>
+                
+                 <Tab label={item?.feature.toUpperCase()} {...a11yProps(index + 1)} /></span>}</>
               })} */}
 
 

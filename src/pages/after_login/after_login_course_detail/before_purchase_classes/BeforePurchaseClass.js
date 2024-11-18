@@ -70,7 +70,7 @@ const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
           <IoArrowBack
             onClick={() => setShow({ classes: false, home: true, lecture: false })}
             className="back-arrow-btn"
-          />
+          /> Go back
           {" "}
         </h1>
         <p style={{ border: "1px solid #efefef" }}></p>

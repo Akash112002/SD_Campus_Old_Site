@@ -61,7 +61,7 @@ export default function BeforePurchaseTabs({
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-  console.log(subjectId);
+
 
   return (
     <>

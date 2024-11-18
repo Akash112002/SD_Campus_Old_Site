@@ -9,7 +9,7 @@ import NotFound from "../NotFound/NotFound";
 import { pushToDataLayer } from "../../gtm/gtm";
 
 function parseDate(dateString) {
-  const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
+  const [day, month, year, hour, minute, second] = dateString?.split(/[- :]/);
   return new Date(year, month - 1, day, hour, minute, second);
 }
 
