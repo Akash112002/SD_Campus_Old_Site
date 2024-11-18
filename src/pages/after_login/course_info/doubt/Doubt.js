@@ -9,10 +9,16 @@ import { Toaster } from "react-hot-toast";
 import DoubtPrivacyPolicy from "./DoubtPrivacyPolicy";
 import Loader from '../../../../components/Loader/Loader'
 import ReportBox from "./ReportBox";
+import InfiniteScroll from 'react-infinite-scroller';
+import { Button } from "@mui/material";
+import { FaAngleDown } from "react-icons/fa";
 
 const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //modal state
   const [open, setOpen] = React.useState(false);
+
+  //pagination
+  const [page, setPage] = useState(1)
 
   //Edit
   const [isEdit, setIsEdit] = useState({ show: false, data: {} })
@@ -47,9 +53,10 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   useEffect(() => {
 
     if (batchId) {
-      getBatchDoubts(batchId, 1, 10);
+      getBatchDoubts(batchId, page, 6);
     }
-  }, [batchId, helperState]);
+
+  }, [batchId, helperState, page]);
 
 
 
@@ -78,6 +85,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
         {!prePurchase && <ReportBox showReport={showReport} setShowReport={setShowReport} />}
 
 
+
         {loading ? <Loader /> : batchDoubts?.data?.communities?.length > 0 ? batchDoubts?.data?.communities?.map((item, index) => {
           return <><DoubtPostModal
             prePurchase={prePurchase}
@@ -98,7 +106,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
             {!prePurchase && <button onClick={() => setOpen(true)}>Create Post</button>}
           </div>
         </div>}
-
+        {batchDoubts?.data?.communities?.length > 6 && <div className="loader-infinite "><Button onClick={() => setPage(page + 1)}>Show More <FaAngleDown /></Button> </div>}
         {/* <DoubtPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}
@@ -119,7 +127,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
             isEdit={isEdit}
           />}
         </div>
-      </div>
+      </div >
     </>
   );
 };

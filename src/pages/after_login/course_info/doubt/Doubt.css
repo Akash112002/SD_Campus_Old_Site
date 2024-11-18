@@ -18,6 +18,13 @@
   overflow-y: scroll;
 }
 
+
+.loader-infinite {
+  width: 100%;
+  text-align: center;
+  margin-top: 20px;
+}
+
 .ask-btn {
   padding: 10px 20px;
   border: none;
@@ -45,7 +52,7 @@
   justify-content: space-between;
 }
 
-.ask-modal-header > h1 {
+.ask-modal-header>h1 {
   font-size: 1.4rem;
 }
 
@@ -60,7 +67,7 @@
   gap: 1rem;
 }
 
-.upload-container > input {
+.upload-container>input {
   padding: 10px;
   height: 7rem;
   display: flex;
@@ -75,7 +82,7 @@
   border-radius: 5px;
 }
 
-.attach-photo > h3 {
+.attach-photo>h3 {
   padding: 10px;
   font-size: 1rem;
 }
@@ -131,11 +138,11 @@
   border-radius: 8px;
 }
 
-.create-doubt > img {
+.create-doubt>img {
   width: 7rem;
 }
 
-.create-doubt > button {
+.create-doubt>button {
   width: 100%;
   padding: 12px 20px;
   border: none;

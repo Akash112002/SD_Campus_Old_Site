@@ -53,7 +53,7 @@ export default function DoubtModal({
       setDetails({ desc: isEdit?.data?.desc });
     }
     if (lecturesOfBatch) {
-      console.log(lecturesOfBatch);
+      // console.log(lecturesOfBatch);
     }
   }, [lecturesOfBatch, isEdit]);
 
@@ -103,7 +103,7 @@ export default function DoubtModal({
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
-        console.log(file)
+
         editCommunity(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
           file

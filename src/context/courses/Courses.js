@@ -3917,7 +3917,7 @@ export const CoursesDataContext = ({ children }) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const formdata = new FormData();
-    formdata.append('file', file);
+    if (file) { formdata.append('file', file); }
     formdata.append('batchCommunityId', details?.batchCommunityId);
     formdata.append('desc', details?.desc);
 
