@@ -16,6 +16,7 @@ import {
 import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
+import { FaRegComment } from "react-icons/fa";
 
 const DoubtPostModal = ({
   prePurchase,
@@ -31,15 +32,17 @@ const DoubtPostModal = ({
   setIsEdit,
   setOpen,
   deleteHelperState,
-  setDeleteHelperState
+  setDeleteHelperState,
 }) => {
   const { batchCommunityLikeAndDislike, deleteCommunity } =
     useContext(CoursesData);
 
   const handleLikeDislike = async (id) => {
-    if (
-      !prePurchase) { batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId); }
-    else { toast('Purchase Batch to contribute...') }
+    if (!prePurchase) {
+      batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
+    } else {
+      toast("Purchase Batch to contribute...");
+    }
   };
 
   //popover
@@ -67,37 +70,45 @@ const DoubtPostModal = ({
     gap: "5px",
   };
 
-
-
-
-
   return (
     <div className="doubt-post-parent">
-      {(deleteHelperState?.data?.id == data?.id) && < ConfirmDialog deleteHelperState={deleteHelperState} setDeleteHelperState={setDeleteHelperState} batchId={batchId} />}
+      {deleteHelperState?.data?.id == data?.id && (
+        <ConfirmDialog
+          deleteHelperState={deleteHelperState}
+          setDeleteHelperState={setDeleteHelperState}
+          batchId={batchId}
+        />
+      )}
       <div className="post-details">
-        <div className="post-details-left" onClick={() => {
-          setSelectedCommunity(data?.id);
-          setDoubtOpen(true);
-        }}>
+        <div
+          className="post-details-left"
+          onClick={() => {
+            setSelectedCommunity(data?.id);
+            setDoubtOpen(true);
+          }}
+        >
           <div className="post-details-left-user-profile">
             <Avatar src={data?.user?.profilePhoto} />
           </div>
           <div className="post-details-left-batch-detail">
             <div className="post-details-left-batch-name">
-              {data?.user?.name} {data?.user?.isVerified ? <RiVerifiedBadgeFill /> : ''}
+              {data?.user?.name}{" "}
+              {data?.user?.isVerified ? <RiVerifiedBadgeFill /> : ""}
             </div>
             <div className="post-details-left-user-name">{data?.createdAt}</div>
           </div>
         </div>
 
         <div className="post-details-right">
-          {!prePurchase && <Button
-            aria-describedby={data?.id}
-            sx={{ background: "transparent" }}
-            onClick={handleClick}
-          >
-            <BsThreeDotsVertical className="feed_icon" />
-          </Button>}
+          {!prePurchase && (
+            <Button
+              aria-describedby={data?.id}
+              sx={{ background: "transparent" }}
+              onClick={handleClick}
+            >
+              <BsThreeDotsVertical className="feed_icon" />
+            </Button>
+          )}
           <Popover
             id={data?.id}
             open={open}
@@ -125,11 +136,13 @@ const DoubtPostModal = ({
             {data?.isMyCommunity && (
               <Typography
                 onClick={() => {
-
-                  setDeleteHelperState({ type: 'post', show: true, data: data })
+                  setDeleteHelperState({
+                    type: "post",
+                    show: true,
+                    data: data,
+                  });
                   // deleteCommunity({ batchCommunityId: data?.id, batchId })
-                }
-                }
+                }}
                 sx={{
                   ...popOverItemStyle,
                 }}
@@ -190,7 +203,6 @@ const DoubtPostModal = ({
           </div>
         </div> */}
         <div className="doubt-like">
-          {data?.likes}{" "}
           {data?.isLiked ? (
             <IoIosHeart
               className="doubt_icon heart"
@@ -202,10 +214,12 @@ const DoubtPostModal = ({
               onClick={() => handleLikeDislike(data?.id)}
             />
           )}
+          {data?.likes}{" "}
         </div>
         <div className="doubt-view">
           {" "}
-          {data?.views} <MdOutlineRemoveRedEye className="doubt_icon" />
+          <MdOutlineRemoveRedEye className="doubt_icon" />
+          {data?.views}
         </div>
 
         <div
@@ -215,7 +229,7 @@ const DoubtPostModal = ({
             setDoubtOpen(true);
           }}
         >
-          <BiCommentDetail className="doubt_icon" />
+          <FaRegComment className="doubt_icon" />
           {data?.commentCounts} Comments
         </div>
       </div>

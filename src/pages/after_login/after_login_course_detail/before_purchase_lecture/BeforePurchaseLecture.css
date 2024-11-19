@@ -66,11 +66,7 @@
   width: 5rem;
 }
 .yt_box > div {
-  /* display: flex; */
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  height: 70vh;
+  margin-top: 10px;
 }
 
 @media (max-width: 768px) {

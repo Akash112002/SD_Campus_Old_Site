@@ -12,6 +12,7 @@ import { Avatar, CircularProgress, Stack } from "@mui/material";
 import toast, { Toaster } from "react-hot-toast";
 import Pagination from "@mui/material/Pagination";
 import Loader from "../../../components/Loader/Loader";
+import { FaRegComment } from "react-icons/fa";
 
 const Feeds = () => {
   //loader
@@ -121,7 +122,7 @@ const Feeds = () => {
                               navigate(`/learning/feed-details/${item?.id}`);
                             }}
                           >
-                            <GoCommentDiscussion className="feed_icon" />
+                            <FaRegComment className="feed_icon" />
                             {item.comments?.count}
                           </div>
                         </div>

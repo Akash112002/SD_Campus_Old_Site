@@ -125,3 +125,11 @@ p {
 .css-1r2bn3-JoySvgIcon-rooMuiSvgIcon-root {
   color: white !important;
 }
+
+.css-fcvhyq-MuiButtonBase-root-MuiButton-root {
+  color: #000000 !important;
+}
+
+.css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+  margin-left: -1rem !important;
+}

@@ -796,7 +796,7 @@ const CategoryPage = ({ title, from }) => {
                     key={index}
                     onClick={() => {
                       pushToDataLayer({
-                        ecommerce: null, // Clear the previous ecommerce object.
+                        ecommerce: null,
                       });
                       pushToDataLayer({
                         event: "share_batch",
@@ -812,28 +812,13 @@ const CategoryPage = ({ title, from }) => {
                     }}
                   >
                     <img src={playbtn} alt="ytPoster" />
-                    {/* <div className="frame_cont_category_page">
-                        <ReactPlayer
-                          // url='https://www.youtube.com/embed/88p3XuyAFMs?si=YCQ8quufBbn8u0EW'
-                          url={item?.video_url}
-                          light={true}
-                          playing
-                          width="100%"
-                          height="200px"
-                          // playIcon={<img src={playbtn} alt="playbtn" className="yt_play_btn" />}
-                        />
-                      </div> */}
+
                     <div className="yt_description">
                       <h1>
                         {item.title?.slice(0, 55)}
                         {item.title?.length > 55 ? "..." : ""}
                       </h1>
                     </div>
-                    {/* <img
-                        src={playbtn}
-                        alt="playbtn"
-                        className="yt_play_btn"
-                      /> */}
                   </div>
                 ))}
               </div>

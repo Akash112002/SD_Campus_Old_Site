@@ -8,7 +8,6 @@ import { SlScreenSmartphone } from "react-icons/sl";
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import circleline from "../../../assets/circleline.png";
 import { Link, useNavigate } from "react-router-dom";
-import usp from "../../../assets/usp.png";
 
 const USP = () => {
   const navigate = useNavigate();
@@ -24,12 +23,18 @@ const USP = () => {
       <div className="usp_wrapper">
         <div className="usp_left_side" data-aos="fade-up">
           <h2>
-            SD Campus <span style={{ color: "var(--primaryColor)" }}> USP</span>
+            SD Campus{" "}
+            <span style={{ color: "var(--secondaryColor)" }}>
+              {" "}
+              Key Features
+            </span>
           </h2>
           <div className="usp-keys-container">
             {usp_keys.map((item, index) => (
               <div className="usp_keys" data-aos="fade-up">
-                <FiArrowRightCircle style={{ color: "var(--primaryColor )" }} />
+                <FiArrowRightCircle
+                  style={{ color: "var(--secondaryColor )" }}
+                />
                 <p key={index}>{item}</p>
               </div>
             ))}
@@ -43,10 +48,10 @@ const USP = () => {
           </button>
         </div>
         <div className="usp_right_side" data-aos="fade-up">
-          <img src={usp} alt="circlepng" className="circle_line" />
+          <img src={circleline} alt="circlepng" className="circle_line" />
           <div className="circle_container">
-            {/* <h2>100%</h2> */}
-            {/* <p>Focus on student overall growth</p> */}
+            <h2>100%</h2>
+            <p>Focus on student overall growth</p>
           </div>
 
           <div className="usp_right_keys">
@@ -65,7 +70,7 @@ const USP = () => {
             </p>
             <p className="onetoone">
               <HiOutlineUserGroup className="usp_right_icon" />
-              One-on-One Mentorship
+              One-on-One Student Mentorship Program
             </p>
           </div>
         </div>

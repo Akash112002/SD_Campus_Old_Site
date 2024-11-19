@@ -40,8 +40,22 @@ function a11yProps(index) {
   };
 }
 
-export default function CourseDetailsTabs({ size, setSize, course, setShowDemoVideo, showDemoVideo, demoVideo, setDemoVideo, selectedValidity, setSelectedValidity, show, setShow,
-  setstaffData, staffData, showPopup, setShowPopup
+export default function CourseDetailsTabs({
+  size,
+  setSize,
+  course,
+  setShowDemoVideo,
+  showDemoVideo,
+  demoVideo,
+  setDemoVideo,
+  selectedValidity,
+  setSelectedValidity,
+  show,
+  setShow,
+  setstaffData,
+  staffData,
+  showPopup,
+  setShowPopup,
 }) {
   const [value, setValue] = React.useState(0);
 
@@ -49,10 +63,15 @@ export default function CourseDetailsTabs({ size, setSize, course, setShowDemoVi
     setValue(newValue);
   };
 
-  console.log("courese", course)
+  console.log("courese", course);
   return (
     <Box sx={{ width: "100%" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
+      <Box
+        sx={{
+          borderBottom: 1,
+          borderColor: "divider",
+        }}
+      >
         <Tabs
           value={value}
           onChange={handleChange}
@@ -61,6 +80,7 @@ export default function CourseDetailsTabs({ size, setSize, course, setShowDemoVi
           textColor="secondary"
           variant="scrollable"
           scrollButtons="auto"
+          style={{}}
         >
           <Tab label="Info" {...a11yProps(0)} />
           <Tab label="Validity" {...a11yProps(1)} />
@@ -74,17 +94,34 @@ export default function CourseDetailsTabs({ size, setSize, course, setShowDemoVi
         <Info course={course} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={1}>
-        <Validity course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} />
+        <Validity
+          course={course}
+          setSelectedValidity={setSelectedValidity}
+          selectedValidity={selectedValidity}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <StudyMaterials course={course} setShow={setShow} show={show} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={3}>
-        <DemoVideos setShowDemoVideo={setShowDemoVideo} showDemoVideo={showDemoVideo} demoVideo={demoVideo} setDemoVideo={setDemoVideo} course={course} />
+        <DemoVideos
+          setShowDemoVideo={setShowDemoVideo}
+          showDemoVideo={showDemoVideo}
+          demoVideo={demoVideo}
+          setDemoVideo={setDemoVideo}
+          course={course}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={4}>
-        <Educators setSize={setSize}
-          size={size} setstaffData={setstaffData} staffData={staffData} showPopup={showPopup} setShowPopup={setShowPopup} course={course} />
+        <Educators
+          setSize={setSize}
+          size={size}
+          setstaffData={setstaffData}
+          staffData={staffData}
+          showPopup={showPopup}
+          setShowPopup={setShowPopup}
+          course={course}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={5}>
         <PrePurchaseCommunity course={course} />

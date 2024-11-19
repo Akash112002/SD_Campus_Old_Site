@@ -106,7 +106,12 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                       batchName: data?.batchName,
                     });
                   }}
-                  style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                    marginRight: "10px",
+                  }}
                 >
                   <MdOutlineFileDownload
                     size={18}
@@ -122,10 +127,10 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 </button>
               ) : (
                 ""
-              )}
+              )}{" "}
               {!expanded ? (
                 <KeyboardArrowDownIcon
-                  sx={{ color: "#b042f5" }}
+                  sx={{ color: "#000" }}
                   onClick={toggleAccordion}
                 />
               ) : (

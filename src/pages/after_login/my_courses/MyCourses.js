@@ -155,14 +155,14 @@ const MyCourses = ({ from }) => {
             )}
           </div>
 
-          <div className="youtube_free_courses">
+          {/* <div className="youtube_free_courses">
             <VideoBox
               yt_title="Free Learning"
               view="View All"
               setDemoVideoLink={setDemoVideoLink}
               setShowDemoVideo={setShowDemoVideo}
             />
-          </div>
+          </div> */}
         </Wrapper>
       </div>
     </>

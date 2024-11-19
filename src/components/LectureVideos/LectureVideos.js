@@ -96,7 +96,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
               return (
                 <NavLink key={index} onClick={(e) => handleClick(e, item)}>
                   <div className="yt_box" key={index}>
-                    {/* <img src={ytposter} alt="ytPoster" /> */}
                     <div style={{ height: "40%" }}>
                       <img
                         src={playbtn}
@@ -111,10 +110,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                     </div>
                     <div className="yt_description" style={{ height: "60%" }}>
                       <h1 style={{ color: "#000" }}>
-                        {/* {item.lectureTitle
-                          ? item?.lectureTitle
-                          : item?.lecture_title} */}
-
                         {item.lectureTitle?.slice(0, 65)}
                         {item.lectureTitle?.length > 65 ? "..." : ""}
                       </h1>
@@ -133,21 +128,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                             </span>
                           </span>
                         </div>
-                        {/* <div className="right_descrip">
-                          <span>
-                          {" "}
-                          By : {" "}
-                          <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                        </span>
-                          <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
-                          <GoClock /> {item?.duration} min.
-                        </span>
-                        </div> */}
                       </div>
-                      {/* 
-                    <p>
-                      By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                    </p> */}
                     </div>
                   </div>
                 </NavLink>

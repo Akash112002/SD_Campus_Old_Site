@@ -65,7 +65,7 @@
 }
 
 .top_educators_yt_container {
-  padding: 1rem 0rem;
+  padding: 1rem 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 1.5rem;
@@ -111,6 +111,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   margin-top: 10px;
+  margin-bottom: 10px;
 }
 
 .yt_description > p {

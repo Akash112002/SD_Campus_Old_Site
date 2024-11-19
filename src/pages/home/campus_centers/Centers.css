@@ -10,15 +10,25 @@
   gap: 1.5rem;
 }
 
+.center_container > img {
+  border-radius: 12px;
+}
+
 .center_upper {
+  position: absolute;
   display: flex;
+  justify-content: center;
   flex-direction: column;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 2rem;
+  height: 60vh;
+  left: 20%;
 }
 
 .center_upper > h1 {
   font-weight: 600;
   text-align: center;
+  color: #fff;
 }
 
 .center_keys {
@@ -34,14 +44,14 @@
   align-items: flex-start;
   gap: 0.6rem;
   font-weight: 500;
-  color: var(--textGray);
+  color: #fff;
 }
 
 .center_img_container > img {
   width: 100%;
 }
 
-.center_keys > a > button {
+.center-btn {
   padding: 0.6rem 1.5rem;
   display: flex;
   align-items: center;
@@ -63,6 +73,7 @@
 
 .center_lower > img {
   width: 100%;
+  position: relative;
 }
 
 .center_lower > a > button {

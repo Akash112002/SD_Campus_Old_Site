@@ -33,6 +33,7 @@ import { CgMailReply } from "react-icons/cg";
 import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
+import { FaRegComment } from "react-icons/fa";
 
 export default function DoubtDetail({
   setShowReport,
@@ -45,7 +46,7 @@ export default function DoubtDetail({
   setDoubtPrivacyPolicy,
   doubtPrivacyPolicy,
   deleteHelperState,
-  setDeleteHelperState
+  setDeleteHelperState,
 }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => {
@@ -66,7 +67,6 @@ export default function DoubtDetail({
     // replyToCommentsCommunity,
     editReplyComment,
     editComment,
-
   } = useContext(CoursesData);
 
   const [msg, setMsg] = useState();
@@ -208,9 +208,7 @@ export default function DoubtDetail({
   });
 
   useEffect(() => {
-
     if (isEditComment?.show) {
-
       if (!isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
@@ -236,7 +234,6 @@ export default function DoubtDetail({
   };
 
   const [popoverHelper, setPopoverHelper] = useState("");
-
 
   return (
     <div className="doubt-detail">
@@ -317,7 +314,7 @@ export default function DoubtDetail({
               </div>
 
               <div className="doubt-comment">
-                <BiCommentDetail className="doubt_icon" />
+                <FaRegComment className="doubt_icon" />
                 {batchCommunityCommentsData?.data?.comments?.length}
                 {/* {batchCommunityData?.data?.} */}
               </div>
@@ -326,14 +323,14 @@ export default function DoubtDetail({
             <Divider />
             <div className="doubt-detail-lower">
               {true && batchCommunityCommentsData?.data && (
-                <div className="doubt-detail-cmnts">
+                <div className="doubt-detail-cmnts main-comments">
                   <h2>
                     Comments(
                     {batchCommunityCommentsData?.data?.comments?.length})
                   </h2>
 
-                  {batchCommunityCommentsData?.data?.comments?.length > 0
-                    ? batchCommunityCommentsData?.data?.comments?.map(
+                  {batchCommunityCommentsData?.data?.comments?.length > 0 ? (
+                    batchCommunityCommentsData?.data?.comments?.map(
                       (item, index) => {
                         return (
                           <div
@@ -353,7 +350,12 @@ export default function DoubtDetail({
                               <div className="post-comments-user-comment-box detail-cmnt-box">
                                 <div>
                                   <div className="post-comments-user-name">
-                                    {item?.user?.name} .{" "} {item?.user?.isVerified ? <RiVerifiedBadgeFill /> : ''}
+                                    {item?.user?.name} .{" "}
+                                    {item?.user?.isVerified ? (
+                                      <RiVerifiedBadgeFill />
+                                    ) : (
+                                      ""
+                                    )}
                                     <span
                                       style={{
                                         fontWeight: "500",
@@ -438,7 +440,13 @@ export default function DoubtDetail({
                                       <Typography
                                         className="post-delete"
                                         onClick={() => {
-                                          setDeleteHelperState({ type: 'comment', data: item, selectedCommunity: selectedCommunity, show: true })
+                                          setDeleteHelperState({
+                                            type: "comment",
+                                            data: item,
+                                            selectedCommunity:
+                                              selectedCommunity,
+                                            show: true,
+                                          });
                                           // handleCommentdelete(item);
                                         }}
                                         sx={{
@@ -480,8 +488,8 @@ export default function DoubtDetail({
                           setReplies({ show: false, replies: [] })
                         }} />Replies</h2> */}
                                   {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
-                                  {replies?.replies?.length > 0
-                                    ? replies?.replies?.map((i, index) => {
+                                  {replies?.replies?.length > 0 ? (
+                                    replies?.replies?.map((i, index) => {
                                       return (
                                         <div
                                           key={index}
@@ -509,8 +517,7 @@ export default function DoubtDetail({
                                                 <span
                                                   style={{
                                                     fontWeight: "500",
-                                                    color:
-                                                      "var(--textGray)",
+                                                    color: "var(--textGray)",
                                                   }}
                                                 >
                                                   {i?.createdAt}
@@ -531,94 +538,127 @@ export default function DoubtDetail({
                                             >
                                               <BsThreeDotsVertical />
                                             </Button>
-                                            {i?.replyId ==
-                                              popoverHelper && (
-                                                <Popover
-                                                  id={index}
-                                                  open={openReply}
-                                                  anchorEl={anchorElReply}
-                                                  onClose={
-                                                    handleClosePopoverReply
-                                                  }
-                                                  anchorOrigin={{
-                                                    vertical: "bottom",
-                                                    horizontal: "left",
-                                                  }}
-                                                >
-                                                  {i?.isMyReplyComment && (
-                                                    <Typography
-                                                      onClick={() => {
-                                                        setIsEditComment({
-                                                          show: true,
-                                                          data: i,
-                                                          replyComment: true,
-                                                        });
-                                                      }}
-                                                      sx={{
-                                                        ...popOverItemStyle,
-                                                      }}
-                                                    >
-                                                      <MdOutlineEdit />
-                                                      Edit{" "}
-                                                    </Typography>
-                                                  )}
-                                                  {i?.isMyReplyComment && (
-                                                    <Typography
-                                                      onClick={(e) => {
-                                                        e.stopPropagation();
-                                                        setDeleteHelperState({ type: 'replyComment', data: i, selectedCommunity: selectedCommunity, show: true })
-                                                        // handleReplyCommentDelete(
-                                                        //   i
-                                                        // );
-                                                      }}
-                                                      sx={{
-                                                        ...popOverItemStyle,
-                                                      }}
-                                                    >
-                                                      <MdOutlineDeleteForever />
-                                                      Delete
-                                                    </Typography>
-                                                  )}
-                                                  {!i?.isMyReplyComment && (
-                                                    <Typography
-                                                      onClick={() => {
-                                                        setShowReport({
-                                                          show: true,
-                                                          type: "replyComment",
-                                                          data: i,
-                                                        });
-                                                      }}
-                                                      sx={{
-                                                        ...popOverItemStyle,
-                                                      }}
-                                                    >
-                                                      <MdOutlineReportProblem />
-                                                      Report
-                                                    </Typography>
-                                                  )}
-                                                </Popover>
-                                              )}
+                                            {i?.replyId == popoverHelper && (
+                                              <Popover
+                                                id={index}
+                                                open={openReply}
+                                                anchorEl={anchorElReply}
+                                                onClose={
+                                                  handleClosePopoverReply
+                                                }
+                                                anchorOrigin={{
+                                                  vertical: "bottom",
+                                                  horizontal: "left",
+                                                }}
+                                              >
+                                                {i?.isMyReplyComment && (
+                                                  <Typography
+                                                    onClick={() => {
+                                                      setIsEditComment({
+                                                        show: true,
+                                                        data: i,
+                                                        replyComment: true,
+                                                      });
+                                                    }}
+                                                    sx={{
+                                                      ...popOverItemStyle,
+                                                    }}
+                                                  >
+                                                    <MdOutlineEdit />
+                                                    Edit{" "}
+                                                  </Typography>
+                                                )}
+                                                {i?.isMyReplyComment && (
+                                                  <Typography
+                                                    onClick={(e) => {
+                                                      e.stopPropagation();
+                                                      setDeleteHelperState({
+                                                        type: "replyComment",
+                                                        data: i,
+                                                        selectedCommunity:
+                                                          selectedCommunity,
+                                                        show: true,
+                                                      });
+                                                      // handleReplyCommentDelete(
+                                                      //   i
+                                                      // );
+                                                    }}
+                                                    sx={{
+                                                      ...popOverItemStyle,
+                                                    }}
+                                                  >
+                                                    <MdOutlineDeleteForever />
+                                                    Delete
+                                                  </Typography>
+                                                )}
+                                                {!i?.isMyReplyComment && (
+                                                  <Typography
+                                                    onClick={() => {
+                                                      setShowReport({
+                                                        show: true,
+                                                        type: "replyComment",
+                                                        data: i,
+                                                      });
+                                                    }}
+                                                    sx={{
+                                                      ...popOverItemStyle,
+                                                    }}
+                                                  >
+                                                    <MdOutlineReportProblem />
+                                                    Report
+                                                  </Typography>
+                                                )}
+                                              </Popover>
+                                            )}
                                           </div>
                                         </div>
                                       );
                                     })
-                                    : <div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>"No Comments, be the first one to comment..."</div>}
+                                  ) : (
+                                    <div
+                                      style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        width: "100%",
+                                      }}
+                                    >
+                                      "No Comments, be the first one to
+                                      comment..."
+                                    </div>
+                                  )}
                                 </div>
                               )}
                           </div>
                         );
                       }
                     )
-                    : <div style={{ display: 'flex', alignItems: 'center', width: '100%', justifyContent: 'center', height: '100%' }}> "No Comments, be the first one to comment..."</div>}
+                  ) : (
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        width: "100%",
+                        justifyContent: "center",
+                        height: "100%",
+                      }}
+                    >
+                      {" "}
+                      "No Comments, be the first one to comment..."
+                    </div>
+                  )}
                 </div>
               )}{" "}
               {replyComment !== -1 && (
                 <div className="reply-to">
-                  <span>Reply To : - {replyComment?.user?.name}</span>{" "}
-                  <MdOutlineCancel
-                    style={{ cursor: "pointer" }}
-                    onClick={() => setReplyComment(-1)}
-                  />
+                  <p>
+                    <span> Reply To : {replyComment?.user?.name} </span>
+
+                    <MdOutlineCancel
+                      style={{ cursor: "pointer" }}
+                      onClick={() => setReplyComment(-1)}
+                      className="reply-close-icon"
+                    />
+                  </p>{" "}
                 </div>
               )}
               <div className="doubt-detail-cmnt-section">
@@ -633,9 +673,13 @@ export default function DoubtDetail({
                     style={{ background: "#fff" }}
                   >
                     <input
-                      id='input_box'
+                      id="input_box"
                       onChange={handleChange}
-                      onKeyDown={(e) => { if (e.key == 'Enter') { onsubmit() } }}
+                      onKeyDown={(e) => {
+                        if (e.key == "Enter") {
+                          onsubmit();
+                        }
+                      }}
                       value={msg}
                       placeholder="Add Comment Here..."
                     />

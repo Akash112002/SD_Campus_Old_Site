@@ -52,9 +52,12 @@
 }
 
 .doubt-detail-cmnts {
+  margin-bottom: -15px;
+}
+
+.main-comments {
   overflow-y: scroll;
   height: 14rem;
-  margin-bottom: -15px;
 }
 
 .doubt-detail-cmnts > h2 {
@@ -160,16 +163,45 @@
 .reply-to {
   text-align: left;
   width: 100%;
-  padding-left: 2%;
   font-size: 17px;
   display: flex;
   align-items: center;
-  margin-top: -1rem;
+  margin-top: -1.6rem;
+}
+.reply-to > p {
+  background-color: var(--primaryColor);
+  padding: 12px 2rem;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  z-index: 10000;
+  color: #fff;
 }
 
-.reply-to > span {
-  background-color: #f2ecff;
-  padding: 10px;
-  border-radius: 5px 5px 0 0;
-  font-size: 11px;
+.reply-to > p > span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reply-close-icon {
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .doubt-detail-wrapper {
+    width: 90%;
+  }
+}
+
+@media (max-width: 550px) {
+  .doubt-detail-title > h2 {
+    font-size: 1.2rem;
+  }
+
+  .doubt-detail-btn-container {
+    width: 45px;
+  }
 }

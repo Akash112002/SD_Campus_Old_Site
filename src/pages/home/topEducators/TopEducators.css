@@ -5,6 +5,8 @@
   align-items: flex-start;
   width: 100%;
   /* background: #f2ecff; */
+  margin-top: 4rem;
+  margin-bottom: 4rem;
 }
 
 .top_educators_wrapper > h1 {

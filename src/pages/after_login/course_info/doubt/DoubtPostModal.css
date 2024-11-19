@@ -67,7 +67,7 @@
   background: #f2ecff;
 }
 
-.post-content>img {
+.post-content > img {
   width: 100%;
   cursor: pointer;
   height: 25rem;
@@ -126,4 +126,10 @@
 
 .heart {
   color: red;
+}
+
+@media (max-width: 550px) {
+  .doubt-post-parent {
+    width: 90%;
+  }
 }

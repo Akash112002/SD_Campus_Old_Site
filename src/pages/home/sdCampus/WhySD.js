@@ -9,7 +9,7 @@ import p3 from "../../../assets/why sd/3.png";
 import p4 from "../../../assets/why sd/4.png";
 import p5 from "../../../assets/why sd/5.png";
 import p6 from "../../../assets/why sd/6.png";
-import mainimg from "../../../assets/why sd/whysd.png";
+import mainimg from "../../../assets/whysd.png";
 
 const WhySD = () => {
   const videoUrls = [

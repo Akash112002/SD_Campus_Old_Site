@@ -14,6 +14,7 @@ import { Avatar, CircularProgress, Stack } from "@mui/material";
 import { Cancel } from "@material-ui/icons";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import Loader from "../../../../components/Loader/Loader";
+import { FaRegComment } from "react-icons/fa";
 
 const FeedDetails = () => {
   //user profile
@@ -225,7 +226,7 @@ const FeedDetails = () => {
                           {postData?.likeCounts}
                         </div>
                         <div className="post_comments">
-                          <GoCommentDiscussion className="feed_icon" />
+                          <FaRegComment className="feed_icon" />
                           {postComments?.comments?.count}
                         </div>
                       </div>

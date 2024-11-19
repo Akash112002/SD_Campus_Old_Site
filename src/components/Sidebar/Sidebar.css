@@ -212,6 +212,7 @@
   .sidebar-container > ul > li {
     padding: 0;
     justify-content: center;
+    border-radius: 5px;
   }
 
   .sidebar-container > ul > li > a {
@@ -497,6 +498,7 @@
 
   .feed_icon {
     font-size: 0.8rem;
+    color: #000;
   }
 
   .feed_post_upper > img {
