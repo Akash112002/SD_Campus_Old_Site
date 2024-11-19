@@ -64,7 +64,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
   const [selectedCommunity, setSelectedCommunity] = React.useState(-1)
 
-
+  const [deleteHelperState, setDeleteHelperState] = useState({ type: '', data: {}, show: false })
   return (
     <>
       <Toaster />
@@ -72,6 +72,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
 
         {!prePurchase && <DoubtDetail
+          deleteHelperState={deleteHelperState}
+          setDeleteHelperState={setDeleteHelperState}
           setShowReport={setShowReport}
           setDoubtPrivacyPolicy={setDoubtPrivacyPolicy}
           doubtPrivacyPolicy={doubtPrivacyPolicy}
@@ -88,6 +90,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         {loading ? <Loader /> : batchDoubts?.data?.communities?.length > 0 ? batchDoubts?.data?.communities?.map((item, index) => {
           return <><DoubtPostModal
+            deleteHelperState={deleteHelperState}
+            setDeleteHelperState={setDeleteHelperState}
             prePurchase={prePurchase}
             setShowReport={setShowReport}
             setIsEdit={setIsEdit}

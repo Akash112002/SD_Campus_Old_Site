@@ -32,6 +32,7 @@ import { CgMailReply } from "react-icons/cg";
 
 import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
+import ConfirmDialog from "./Confirmation";
 
 export default function DoubtDetail({
   setShowReport,
@@ -43,6 +44,8 @@ export default function DoubtDetail({
   setHelperState,
   setDoubtPrivacyPolicy,
   doubtPrivacyPolicy,
+  deleteHelperState,
+  setDeleteHelperState
 }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => {
@@ -63,6 +66,7 @@ export default function DoubtDetail({
     // replyToCommentsCommunity,
     editReplyComment,
     editComment,
+
   } = useContext(CoursesData);
 
   const [msg, setMsg] = useState();
@@ -233,8 +237,15 @@ export default function DoubtDetail({
 
   const [popoverHelper, setPopoverHelper] = useState("");
 
+
   return (
     <div className="doubt-detail">
+      <ConfirmDialog
+        handleReplyCommentDelete={handleReplyCommentDelete}
+        handleCommentdelete={handleCommentdelete}
+        deleteHelperState={deleteHelperState}
+        setDeleteHelperState={setDeleteHelperState}
+      />
       <Modal
         open={doubtOpen}
         onClose={handleClose}
@@ -427,7 +438,8 @@ export default function DoubtDetail({
                                       <Typography
                                         className="post-delete"
                                         onClick={() => {
-                                          handleCommentdelete(item);
+                                          setDeleteHelperState({ type: 'comment', data: item, selectedCommunity: selectedCommunity, show: true })
+                                          // handleCommentdelete(item);
                                         }}
                                         sx={{
                                           ...popOverItemStyle,
@@ -554,10 +566,10 @@ export default function DoubtDetail({
                                                     <Typography
                                                       onClick={(e) => {
                                                         e.stopPropagation();
-
-                                                        handleReplyCommentDelete(
-                                                          i
-                                                        );
+                                                        setDeleteHelperState({ type: 'replyComment', data: i, selectedCommunity: selectedCommunity, show: true })
+                                                        // handleReplyCommentDelete(
+                                                        //   i
+                                                        // );
                                                       }}
                                                       sx={{
                                                         ...popOverItemStyle,

@@ -15,6 +15,7 @@ import {
 } from "react-icons/md";
 import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
+import ConfirmDialog from "./Confirmation";
 
 const DoubtPostModal = ({
   prePurchase,
@@ -29,6 +30,8 @@ const DoubtPostModal = ({
   isEdit,
   setIsEdit,
   setOpen,
+  deleteHelperState,
+  setDeleteHelperState
 }) => {
   const { batchCommunityLikeAndDislike, deleteCommunity } =
     useContext(CoursesData);
@@ -64,8 +67,13 @@ const DoubtPostModal = ({
     gap: "5px",
   };
 
+
+
+
+
   return (
     <div className="doubt-post-parent">
+      {(deleteHelperState?.data?.id == data?.id) && < ConfirmDialog deleteHelperState={deleteHelperState} setDeleteHelperState={setDeleteHelperState} batchId={batchId} />}
       <div className="post-details">
         <div className="post-details-left" onClick={() => {
           setSelectedCommunity(data?.id);
@@ -116,8 +124,11 @@ const DoubtPostModal = ({
             )}
             {data?.isMyCommunity && (
               <Typography
-                onClick={() =>
-                  deleteCommunity({ batchCommunityId: data?.id, batchId })
+                onClick={() => {
+
+                  setDeleteHelperState({ type: 'post', show: true, data: data })
+                  // deleteCommunity({ batchCommunityId: data?.id, batchId })
+                }
                 }
                 sx={{
                   ...popOverItemStyle,
