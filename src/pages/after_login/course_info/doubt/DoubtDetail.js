@@ -235,6 +235,13 @@ export default function DoubtDetail({
 
   const [popoverHelper, setPopoverHelper] = useState("");
 
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleText = () => {
+
+    setIsExpanded(!isExpanded);
+  };
+
   return (
     <div className="doubt-detail">
       <ConfirmDialog
@@ -285,7 +292,13 @@ export default function DoubtDetail({
             <div className="post-content-middle">
               {" "}
               <div className="post-title detail-post-title">
-                {batchCommunityData?.data?.desc}... <span>See More</span>
+
+                {isExpanded ? batchCommunityData?.data?.desc : `${batchCommunityData?.data?.desc.slice(0, 100)}...`}
+                {batchCommunityData?.data?.desc.length > 100 && <span onClick={(e) => {
+                  e.stopPropagation()
+                  toggleText()
+                }}>{isExpanded ? "See Less" : "See More"}</span>}
+
               </div>
               {batchCommunityData?.data?.problemImage !== "" && (
                 <div

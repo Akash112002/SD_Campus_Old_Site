@@ -70,6 +70,14 @@ const DoubtPostModal = ({
     gap: "5px",
   };
 
+
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleText = () => {
+
+    setIsExpanded(!isExpanded);
+  };
+
   return (
     <div className="doubt-post-parent">
       {deleteHelperState?.data?.id == data?.id && (
@@ -94,6 +102,7 @@ const DoubtPostModal = ({
             <div className="post-details-left-batch-name">
               {data?.user?.name}{" "}
               {data?.user?.isVerified ? <RiVerifiedBadgeFill /> : ""}
+
             </div>
             <div className="post-details-left-user-name">{data?.createdAt}</div>
           </div>
@@ -177,7 +186,11 @@ const DoubtPostModal = ({
           setDoubtOpen(true);
         }}
       >
-        {data?.desc}
+        {isExpanded ? data?.desc : `${data?.desc.slice(0, 100)}...`}
+        {data?.desc.length > 100 && (<span onClick={(e) => {
+          e.stopPropagation()
+          toggleText()
+        }}>{isExpanded ? "See Less" : "See More"}</span>)}
       </div>
       {data?.problemImage !== "" && (
         <div
