@@ -138,7 +138,7 @@ const NewAccordian = ({ title, data }) => {
         <div className="row justify-content-center">
           <div className="col-md-8 mt-2">
             <div className="card">
-              <div className="card-body">
+              <div className="card-body" style={{ marginBottom: "2rem" }}>
                 <h4 className="faq-title">
                   {title
                     ? "Have Any Questions?"

@@ -130,4 +130,9 @@
   .doubt-post-parent {
     width: 90%;
   }
+  .post-content > img {
+    width: 100%;
+    cursor: pointer;
+    height: 100%;
+  }
 }

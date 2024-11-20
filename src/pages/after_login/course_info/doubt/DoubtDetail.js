@@ -238,7 +238,6 @@ export default function DoubtDetail({
   const [isExpanded, setIsExpanded] = useState(false);
 
   const toggleText = () => {
-
     setIsExpanded(!isExpanded);
   };
 
@@ -292,13 +291,20 @@ export default function DoubtDetail({
             <div className="post-content-middle">
               {" "}
               <div className="post-title detail-post-title">
-
-                {isExpanded ? batchCommunityData?.data?.desc : `${batchCommunityData?.data?.desc.slice(0, 100)}...`}
-                {batchCommunityData?.data?.desc.length > 100 && <span onClick={(e) => {
-                  e.stopPropagation()
-                  toggleText()
-                }}>{isExpanded ? "See Less" : "See More"}</span>}
-
+                {isExpanded
+                  ? batchCommunityData?.data?.desc
+                  : `${batchCommunityData?.data?.desc.slice(0, 250)}...`}
+                {batchCommunityData?.data?.desc.length > 100 && (
+                  <span
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleText();
+                    }}
+                    style={{ color: "var(--primaryColor)" }}
+                  >
+                    {isExpanded ? "See Less" : "See More"}
+                  </span>
+                )}
               </div>
               {batchCommunityData?.data?.problemImage !== "" && (
                 <div
