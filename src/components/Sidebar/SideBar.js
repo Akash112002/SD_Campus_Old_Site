@@ -8,7 +8,7 @@ import { PiBookBookmark } from "react-icons/pi";
 import { MdRule } from "react-icons/md";
 import { MdOutlinePayments } from "react-icons/md";
 import { MdOutlineAccountBalanceWallet } from "react-icons/md";
-import { IoReceiptOutline } from "react-icons/io5";
+import { IoHeart, IoReceiptOutline } from "react-icons/io5";
 import { MdOutlinePhone } from "react-icons/md";
 import { MdOutlineErrorOutline } from "react-icons/md";
 import { Link, useNavigate, useParams } from "react-router-dom";
@@ -17,6 +17,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { Divider } from "@mui/material";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -335,6 +336,13 @@ const SideBar = () => {
                       className="left-icon"
                     />
                   </li>
+                  <Divider />
+                  <div className="vande">
+                    <h2>!! Vande Matram !!</h2>
+                    <p>
+                      Made With <IoHeart style={{ color: "red" }} /> in India
+                    </p>
+                  </div>
                 </div>
               </>
             )}

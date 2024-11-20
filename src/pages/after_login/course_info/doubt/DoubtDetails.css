@@ -22,6 +22,14 @@
   width: 100%;
   margin: 0 auto;
   margin-top: 10px;
+  height: 30rem;
+  overflow-y: scroll;
+}
+
+.detail-post-title {
+  /* display: flex; */
+  align-items: center;
+  gap: 6px;
 }
 
 .doubt-detail-title {

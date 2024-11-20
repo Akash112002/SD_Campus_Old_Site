@@ -33,6 +33,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
 import { useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
+import NewAccordian from "../../components/Accordian/NewAccordian";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -356,6 +357,12 @@ const HomePage = () => {
             <Testimonial />
           </Wrapper>
         </section>
+
+        <div>
+          <Wrapper>
+            <NewAccordian />
+          </Wrapper>
+        </div>
 
         {/* <section className="learning_junction_section">
         <Wrapper>

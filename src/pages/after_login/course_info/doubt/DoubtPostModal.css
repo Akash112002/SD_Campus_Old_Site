@@ -53,10 +53,8 @@
   word-wrap: break-word;
   overflow-wrap: break-word;
   line-height: 1.2rem;
-  height: 7rem;
+
   overflow-y: scroll;
-  display: flex;
-  align-items: center;
 }
 
 .post-content {

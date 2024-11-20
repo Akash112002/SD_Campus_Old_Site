@@ -356,6 +356,23 @@
   color: #fff;
 }
 
+.no-dpp > img {
+  width: 5rem;
+}
+
+.no-dpp {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.no-dpp > p {
+  color: var(--textGray);
+  font-size: 1.1rem;
+}
+
 @media (max-width: 1040px) {
   .course_details_data > div {
     width: 10rem;

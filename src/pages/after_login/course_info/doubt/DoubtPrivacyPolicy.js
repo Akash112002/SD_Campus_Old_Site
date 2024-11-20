@@ -10,7 +10,7 @@ const style = {
   top: "50%",
   left: "50%",
   transform: "translate(-50%, -50%)",
-  width: 400,
+  width: 500,
   bgcolor: "background.paper",
   boxShadow: 20,
   borderRadius: 3,
@@ -39,7 +39,152 @@ const DoubtPrivacyPolicy = ({ doubtPrivacyPolicy, setDoubtPrivacyPolicy }) => {
           </div>
           <Divider />
           <div className="doubt-privacy-policy-content">
-            <p>Privacy Policy</p>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "0.3rem",
+                textAlign: "left",
+              }}
+            >
+              <div>
+                <p style={{ fontWeight: 600 }}>Purpose &amp; Scope:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    This policy outlines guidelines for chat blocking to
+                    maintain a safe and conducive online learning environment.
+                    It applies to all students, teachers, and admins using chat
+                    features on the platform.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p style={{ fontWeight: 600 }}>Guidelines:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Respectful Communication:{" "}
+                    </p>{" "}
+                    Avoid hate speech, harassment, or bullying in chat messages.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      No Spam or Solicitations:{" "}
+                    </p>{" "}
+                    Refrain from sending spam messages or soliciting personal
+                    information.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Relevance:{" "}
+                    </p>{" "}
+                    Keep chat discussions focused on learning objectives.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Safety First:{" "}
+                    </p>{" "}
+                    Report any cybersecurity threats like phishing links or
+                    malware.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Copyright Compliance:{" "}
+                    </p>{" "}
+                    Do not share unauthorized content or materials.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Compliance Enforcement:{" "}
+                    </p>{" "}
+                    Repeat violations may result in temporary or permanent chat
+                    restrictions.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p style={{ fontWeight: 600 }}>Procedures:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Monitoring:{" "}
+                    </p>{" "}
+                    Chat messages are monitored to ensure compliance.
+                  </li>
+                  <li>
+                    <p style={{ fontWeight: 600, display: "inline" }}>
+                      Appeals Process:{" "}
+                    </p>{" "}
+                    Students can appeal wrongful blocks through our support
+                    team.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p style={{ fontWeight: 600 }}>Compliance:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    All users are expected to adhere to these guidelines.
+                    Failure to comply may lead to account suspension.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p style={{ fontWeight: 600 }}>Policy Acknowledgement:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    Learners must accept this policy before using chat features,
+                    indicating their agreement to follow the guidelines.
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <p style={{ fontWeight: 600 }}>Disclaimer:-</p>
+                <ul
+                  style={{
+                    listStyleType: "disc",
+                    width: "90%",
+                    margin: "0 auto",
+                  }}
+                >
+                  <li>
+                    SD Campus reserves the right to modify this policy. Please
+                    contact support for any questions or concerns.
+                  </li>
+                </ul>
+              </div>
+            </div>
+            {/* <p>Privacy Policy</p>
             Last updated: May 2, 2024 This Privacy Policy describes Our policies
             and procedures on the collection, use and disclosure of Your
             information when You use the Service and tells You about Your
@@ -63,8 +208,8 @@ const DoubtPrivacyPolicy = ({ doubtPrivacyPolicy, setDoubtPrivacyPolicy }) => {
             Rajendra Nagar, Ghaziabad, Uttar Pradesh 201005. Country refers to:
             Uttar Pradesh, India Device means any device that can access the
             Service such as a computer, a cellphone or a digital tablet.
-            Personal Data is any information that relates to an identified or
-            identifiable individual. Service refers to the Application.
+            Personal Data is any information that relates to an identified or */}
+            {/* identifiable individual. Service refers to the Application. */}
           </div>
         </Box>
       </Modal>

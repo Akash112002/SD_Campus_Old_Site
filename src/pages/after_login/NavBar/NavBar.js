@@ -183,7 +183,7 @@ const NavBar = ({ from }) => {
               <img src={logo} alt="logo"></img>
             </NavLink>
           </div>
-          <div className="explore_exam_btn">
+          <div className="explore_exam_btn explore2">
             <DropdownOption
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}

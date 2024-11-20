@@ -281,12 +281,22 @@ export default function DoubtDetail({
               </div>
             </div>
             <Divider />
-            <div className="post-title">{batchCommunityData?.data?.desc}</div>
-            {batchCommunityData?.data?.problemImage !== "" && (
-              <div className="post-content" onClick={() => setDoubtOpen(true)}>
-                <img src={batchCommunityData?.data?.problemImage} />
+
+            <div className="post-content-middle">
+              {" "}
+              <div className="post-title detail-post-title">
+                {batchCommunityData?.data?.desc}... <span>See More</span>
               </div>
-            )}
+              {batchCommunityData?.data?.problemImage !== "" && (
+                <div
+                  className="post-content"
+                  onClick={() => setDoubtOpen(true)}
+                >
+                  <img src={batchCommunityData?.data?.problemImage} />
+                </div>
+              )}
+            </div>
+
             <Divider />
             <div className="post-comments">
               <div className="doubt-like">
@@ -430,6 +440,7 @@ export default function DoubtDetail({
                                         }}
                                         sx={{
                                           ...popOverItemStyle,
+                                          fontSize: "1rem",
                                         }}
                                       >
                                         <MdOutlineEdit />
@@ -451,6 +462,7 @@ export default function DoubtDetail({
                                         }}
                                         sx={{
                                           ...popOverItemStyle,
+                                          fontSize: "1rem",
                                         }}
                                       >
                                         <MdOutlineDeleteForever />

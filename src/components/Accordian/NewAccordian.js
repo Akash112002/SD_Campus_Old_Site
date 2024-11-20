@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import AccordionItem from "./AccordianItem";
 import "./NewAccordian.css";
 
-
 const faqs = [
   {
     question: "What courses do you offer?",
@@ -128,13 +127,10 @@ const NewAccordian = ({ title, data }) => {
       setFaqcontent(campaign2_faq2);
     } else if (title === "JBT") {
       setFaqcontent(campaign2_faq3);
-    }
-    else {
-      setFaqcontent(data)
+    } else {
+      setFaqcontent(data);
     }
   }, [title, data]);
-
-
 
   return (
     <>

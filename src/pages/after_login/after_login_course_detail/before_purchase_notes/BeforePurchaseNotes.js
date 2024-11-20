@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 // import "./BeforePurchaseNotes.css";
 import pdfIcon from "../../../../assets/live/pdf.png";
-
+import notesIcon from "../../../../assets/dpp.png";
 
 // import { PdfPreview } from "../../../../../../PDFViewer";
 import { IoClose } from "react-icons/io5";
@@ -24,147 +24,158 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
 
 const BeforePurchaseNotes = ({ subjectId }) => {
-    const { subCategorySlug } = useParams()
-    const [open, setOpen] = useState(false);
-    const [fullScreen, setFullScreen] = useState(false); // Track full-screen mode
-    const handleOpen = () => setOpen(true);
-    const handleClose = () => setOpen(false);
-    const [isOpen, setIsOpen] = useState(false);
+  const { subCategorySlug } = useParams();
+  const [open, setOpen] = useState(false);
+  const [fullScreen, setFullScreen] = useState(false); // Track full-screen mode
+  const handleOpen = () => setOpen(true);
+  const handleClose = () => setOpen(false);
+  const [isOpen, setIsOpen] = useState(false);
 
-    const openModal = () => {
-        setIsOpen(true);
-    };
+  const openModal = () => {
+    setIsOpen(true);
+  };
 
-    const closeModal = () => {
-        setIsOpen(false);
-    };
+  const closeModal = () => {
+    setIsOpen(false);
+  };
 
-    const handleOverlayClick = (e) => {
-        if (e.target.classList.contains("modal-wrapper")) {
-            closeModal();
-        }
-    };
-
-    const { prePurchaseNotes, getNoteDetails } = useContext(CoursesData);
-    useEffect(() => {
-        getNoteDetails(subCategorySlug, subjectId);
-    }, []);
-
-    const handleDownload = (url) => {
-        const fileUrl = url;
-        const link = document.createElement("a");
-        link.href = fileUrl;
-        link.download = "downloaded-file";
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
-    };
-
-    const navigate = useNavigate();
-    if (!localStorage.getItem("isLoggedIn")) {
-        navigate(`/login?source=${window?.location?.href}`);
+  const handleOverlayClick = (e) => {
+    if (e.target.classList.contains("modal-wrapper")) {
+      closeModal();
     }
+  };
 
-    const defaultLayoutPluginInstance = defaultLayoutPlugin();
+  const { prePurchaseNotes, getNoteDetails } = useContext(CoursesData);
+  useEffect(() => {
+    getNoteDetails(subCategorySlug, subjectId);
+  }, []);
 
-    // Function to toggle full-screen mode
-    const toggleFullScreen = () => {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen();
-            setFullScreen(true);
-        } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-                setFullScreen(false);
-            }
-        }
-    };
+  const handleDownload = (url) => {
+    const fileUrl = url;
+    const link = document.createElement("a");
+    link.href = fileUrl;
+    link.download = "downloaded-file";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
 
-    const [selectedPdf, setSelectedPdf] = useState(-1);
+  const navigate = useNavigate();
+  if (!localStorage.getItem("isLoggedIn")) {
+    navigate(`/login?source=${window?.location?.href}`);
+  }
 
+  const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
-    // console.log('PrePurchase', subjectId)
-    console.log('PrePurchase', prePurchaseNotes)
-    return (
-        <>
-            <div className="notes_wrapper" style={{ height: '60vh' }}>
-                <Wrapper>
-                    {prePurchaseNotes?.length > 0 ? <div className="pdf_download_container">
-                        {prePurchaseNotes?.length > 0 ? prePurchaseNotes?.map((item, index) => (
-                            <div className="pdf_download_box" key={index}>
-                                <p className="pdf_heading">{item.title}</p>
-                                <p style={{ border: "1px solid #efefef" }}></p>
-                                {item?.res?.map((resItem, index2) => {
-                                    return (
-                                        <div className="pdf_box">
-                                            <div className="pdf_left">
-                                                <img src={pdfIcon} alt="icon" />
-                                                <div key={index2}>
-                                                    <p className="pdf_title">{resItem?.resource_title}</p>
-                                                    <p className="pdf_size">{resItem?.file?.fileSize}</p>
-                                                </div>
-                                            </div>
-                                            <div className="pdf_right">
-                                                {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
+  // Function to toggle full-screen mode
+  const toggleFullScreen = () => {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+      setFullScreen(true);
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+        setFullScreen(false);
+      }
+    }
+  };
 
-                                                {isOpen && selectedPdf == index && (
-                                                    <div
-                                                        className="modal-wrapper"
-                                                        onClick={handleOverlayClick}
-                                                    >
-                                                        <div className="modal-container">
-                                                            <IoClose
-                                                                className="close-button"
-                                                                onClick={closeModal}
-                                                            />
-                                                            {resItem.file.fileLoc &&
-                                                                resItem.file.fileLoc !== "" ? (
-                                                                <Viewer
-                                                                    fileUrl={resItem?.file?.fileLoc}
-                                                                    plugins={[defaultLayoutPluginInstance]}
-                                                                />
-                                                            ) : (
-                                                                ""
-                                                            )}
-                                                        </div>
-                                                    </div>
-                                                )}
-                                                <span
-                                                    style={{ cursor: "pointer", marginLeft: "20px" }}
-                                                    onClick={() => {
-                                                        setSelectedPdf(index);
-                                                        openModal();
-                                                    }}
-                                                >
-                                                    <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
-                                                </span>
-                                                {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
-                                            </div>
-                                        </div>
-                                    );
-                                })}
+  const [selectedPdf, setSelectedPdf] = useState(-1);
+
+  // console.log('PrePurchase', subjectId)
+  console.log("PrePurchase", prePurchaseNotes);
+  return (
+    <>
+      <div className="notes_wrapper" style={{ height: "60vh" }}>
+        <Wrapper>
+          {prePurchaseNotes?.length > 0 ? (
+            <div className="pdf_download_container">
+              {prePurchaseNotes?.length > 0
+                ? prePurchaseNotes?.map((item, index) => (
+                    <div className="pdf_download_box" key={index}>
+                      <p className="pdf_heading">{item.title}</p>
+                      <p style={{ border: "1px solid #efefef" }}></p>
+                      {item?.res?.map((resItem, index2) => {
+                        return (
+                          <div className="pdf_box">
+                            <div className="pdf_left">
+                              <img src={pdfIcon} alt="icon" />
+                              <div key={index2}>
+                                <p className="pdf_title">
+                                  {resItem?.resource_title}
+                                </p>
+                                <p className="pdf_size">
+                                  {resItem?.file?.fileSize}
+                                </p>
+                              </div>
                             </div>
-                        )) : 'No Notes'}
-                    </div> : (
-                        <div
-                            style={{
-                                height: "50vh",
-                                fontSize: "25px",
-                                display: "flex",
-                                alignItems: "center",
-                                width: "100%",
+                            <div className="pdf_right">
+                              {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
 
-                                justifyContent: 'center'
-
-                            }}
-                        >
-                            No Notes Available
-                        </div>
-                    )}
-                </Wrapper>
+                              {isOpen && selectedPdf == index && (
+                                <div
+                                  className="modal-wrapper"
+                                  onClick={handleOverlayClick}
+                                >
+                                  <div className="modal-container">
+                                    <IoClose
+                                      className="close-button"
+                                      onClick={closeModal}
+                                    />
+                                    {resItem.file.fileLoc &&
+                                    resItem.file.fileLoc !== "" ? (
+                                      <Viewer
+                                        fileUrl={resItem?.file?.fileLoc}
+                                        plugins={[defaultLayoutPluginInstance]}
+                                      />
+                                    ) : (
+                                      ""
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                              <span
+                                style={{
+                                  cursor: "pointer",
+                                  marginLeft: "20px",
+                                }}
+                                onClick={() => {
+                                  setSelectedPdf(index);
+                                  openModal();
+                                }}
+                              >
+                                <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                              </span>
+                              {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  ))
+                : "No Notes"}
             </div>
-        </>
-    );
+          ) : (
+            <div
+              style={{
+                height: "50vh",
+                fontSize: "25px",
+                display: "flex",
+                alignItems: "center",
+                width: "100%",
+                justifyContent: "center",
+              }}
+            >
+              <div className="no-dpp">
+                <img src={notesIcon} alt="dpp" />
+                <p>No Notes Available</p>
+              </div>
+            </div>
+          )}
+        </Wrapper>
+      </div>
+    </>
+  );
 };
 
 export default BeforePurchaseNotes;

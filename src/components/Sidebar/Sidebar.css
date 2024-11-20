@@ -43,7 +43,7 @@
 
 .sidebar-container > ul > li {
   font-weight: 500;
-  padding: 6px 20px;
+  padding: 4px 20px;
   color: black;
   display: flex;
   align-items: center;
@@ -55,7 +55,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 12px;
+  padding: 10px 12px;
   cursor: pointer;
 }
 
@@ -129,7 +129,7 @@
 .shrink-arrow,
 .expand-arrow {
   position: absolute;
-  bottom: -6rem;
+  bottom: -4rem;
   right: 0;
 }
 
@@ -150,6 +150,22 @@
 .offering_courses_wrapper > div {
   margin-top: 20px;
   margin-bottom: 20px;
+}
+
+.vande {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+}
+.vande > h2 {
+  font-size: 1.2rem;
+}
+
+.vande > p {
+  color: var(--textGray);
+  font-size: 0.9rem;
 }
 
 @media (max-width: 768px) {

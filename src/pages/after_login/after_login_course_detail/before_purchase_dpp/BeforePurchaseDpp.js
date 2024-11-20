@@ -1,6 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 // import "./DPP.css";
 import pdfIcon from "../../../../assets/live/pdf.png";
+import "../CourseDetails.css";
 
 import { useNavigate, useParams } from "react-router-dom";
 import RemoveRedEyeIcon from "@mui/icons-material/RemoveRedEye";
@@ -12,6 +13,7 @@ import "@react-pdf-viewer/default-layout/lib/styles/index.css";
 import { CoursesData } from "../../../../context/courses/Courses";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import lockPdf from "../../../../assets/lock-pdf.png";
+import dppIcon from "../../../../assets/dpp.png";
 
 const BeforePurchaseDpp = ({ subjectId }) => {
   const { subCategorySlug } = useParams();
@@ -57,76 +59,77 @@ const BeforePurchaseDpp = ({ subjectId }) => {
     <>
       <div className="dpp_wrapper">
         <Wrapper>
-          {prePurchaseDpp?.length > 0 ? <div className="dpp_download_container">
-            {prePurchaseDpp?.length > 0 ? (
-              prePurchaseDpp?.map((item, index) => (
-                <div className="dpp_download_box" key={index}>
-                  <p className="dpp_heading">{item?.title}</p>
-                  <p style={{ border: "1px solid #efefef" }}></p>
+          {prePurchaseDpp?.length > 0 ? (
+            <div className="dpp_download_container">
+              {prePurchaseDpp?.length > 0 ? (
+                prePurchaseDpp?.map((item, index) => (
+                  <div className="dpp_download_box" key={index}>
+                    <p className="dpp_heading">{item?.title}</p>
+                    <p style={{ border: "1px solid #efefef" }}></p>
 
-                  <div className="dpp_box" key={index}>
-                    <div className="dpp_left">
-                      <img src={pdfIcon} alt="icon" />
-                      <div>
-                        <p className="dpp_title">
-                          {item?.res[0]?.resource_title}
-                        </p>
-                        <p className="dpp_size">
-                          {item?.res[0]?.file?.fileSize}
-                        </p>
+                    <div className="dpp_box" key={index}>
+                      <div className="dpp_left">
+                        <img src={pdfIcon} alt="icon" />
+                        <div>
+                          <p className="dpp_title">
+                            {item?.res[0]?.resource_title}
+                          </p>
+                          <p className="dpp_size">
+                            {item?.res[0]?.file?.fileSize}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="dpp_right">
+                        {isOpen && selectedPdf == index && (
+                          <div
+                            className="modal-wrapper"
+                            onClick={handleOverlayClick}
+                          >
+                            <div className="modal-container">
+                              <IoClose
+                                className="close-button"
+                                onClick={closeModal}
+                              />
+                              {item.res[0].file.fileLoc &&
+                              item.res[0].file.fileLoc !== "" ? (
+                                <Viewer
+                                  fileUrl={item.res[0].file.fileLoc}
+                                  plugins={[defaultLayoutPluginInstance]}
+                                />
+                              ) : (
+                                ""
+                              )}
+                            </div>
+                          </div>
+                        )}
+                        <span
+                          style={{ cursor: "pointer", marginLeft: "20px" }}
+                          onClick={() => {
+                            setSelectedPdf(index);
+                            openModal();
+                          }}
+                        >
+                          <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                        </span>
                       </div>
                     </div>
-                    <div className="dpp_right">
-                      {isOpen && selectedPdf == index && (
-                        <div
-                          className="modal-wrapper"
-                          onClick={handleOverlayClick}
-                        >
-                          <div className="modal-container">
-                            <IoClose
-                              className="close-button"
-                              onClick={closeModal}
-                            />
-                            {item.res[0].file.fileLoc &&
-                              item.res[0].file.fileLoc !== "" ? (
-                              <Viewer
-                                fileUrl={item.res[0].file.fileLoc}
-                                plugins={[defaultLayoutPluginInstance]}
-                              />
-                            ) : (
-                              ""
-                            )}
-                          </div>
-                        </div>
-                      )}
-                      <span
-                        style={{ cursor: "pointer", marginLeft: "20px" }}
-                        onClick={() => {
-                          setSelectedPdf(index);
-                          openModal();
-                        }}
-                      >
-                        <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
-                      </span>
-                    </div>
                   </div>
+                ))
+              ) : (
+                <div
+                  style={{
+                    height: "50vh",
+                    fontSize: "25px",
+                    display: "flex",
+                    alignItems: "center",
+                    width: "100%",
+                  }}
+                >
+                  No DPP Available
                 </div>
-              ))
-            ) : (
-              <div
-                style={{
-                  height: "50vh",
-                  fontSize: "25px",
-                  display: "flex",
-                  alignItems: "center",
-                  width: "100%",
-
-                }}
-              >
-                No DPP Available
-              </div>
-            )}
-          </div> : (
+              )}
+            </div>
+          ) : (
             <div
               style={{
                 height: "50vh",
@@ -135,11 +138,13 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                 alignItems: "center",
                 width: "100%",
 
-                justifyContent: 'center'
-
+                justifyContent: "center",
               }}
             >
-              No DPP Available
+              <div className="no-dpp">
+                <img src={dppIcon} alt="dpp" />
+                <p>No DPP Available</p>
+              </div>
             </div>
           )}
         </Wrapper>

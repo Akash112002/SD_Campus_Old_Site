@@ -9,10 +9,10 @@ import { useParams } from "react-router-dom";
 import moment from "moment";
 import playBtn from "../../../../assets/playbtn.png";
 import lockLecture from "../../../../assets/lock-lecture.png";
+import lectureIcon from "../../../../assets/lecture.png";
 import toast from "react-hot-toast";
 
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
-
   const classes = [
     {
       icon: maths,
@@ -84,7 +84,6 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     return date;
   }
 
-
   return (
     <>
       <div className="before_class_wrapper">
@@ -102,43 +101,48 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
 
         <div className="before_classes_inner">
           {/* <h2>Select your subjects & Start learning </h2>{" "} */}
-          <p style={{ border: "1px solid #efefef" }}></p>
-          {prePurchaseLecture?.data?.length > 0 ? <div className="before_class_container">
-            {prePurchaseLecture?.data?.length > 0 ? prePurchaseLecture?.data?.map((item, index) => (
-              <div className="yt_box" key={index} onClick={() => toast('Purchase Batch for content...')}>
-                {/* <img src={ytposter} alt="ytPoster" /> */}
-                <div>
-                  <img
-                    src={lockLecture}
-                    alt="playbtn"
-                    className="play_btn_lecture"
-                  />
-                </div>
-                <div className="yt_description" style={{ height: "60%" }}>
-                  <h1 style={{ color: "#000" }}>
-                    {item?.title}
 
-                  </h1>
+          {prePurchaseLecture?.data?.length > 0 ? (
+            <div className="before_class_container">
+              {prePurchaseLecture?.data?.length > 0
+                ? prePurchaseLecture?.data?.map((item, index) => (
+                    <div
+                      className="yt_box"
+                      key={index}
+                      onClick={() => toast("Purchase Batch for content...")}
+                    >
+                      {/* <img src={ytposter} alt="ytPoster" /> */}
+                      <div>
+                        <img
+                          src={lockLecture}
+                          alt="playbtn"
+                          className="play_btn_lecture"
+                        />
+                      </div>
+                      <div className="yt_description" style={{ height: "60%" }}>
+                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
 
-                  <div className="descrip_mid">
-                    <div className="left_descrip">
-                      <span>
-                        <span style={{ color: "#000" }}>
-                          {formatDateTime(item?.starting_date)}
-                        </span>
-                      </span>
-                      <span>
-                        By:{" "}
-                        <span style={{ color: "#000" }}>
-                          {item?.teacher?.name ? item?.teacher?.name : ''}
-                        </span>
-                      </span>
+                        <div className="descrip_mid">
+                          <div className="left_descrip">
+                            <span>
+                              <span style={{ color: "#000" }}>
+                                {formatDateTime(item?.starting_date)}
+                              </span>
+                            </span>
+                            <span>
+                              By:{" "}
+                              <span style={{ color: "#000" }}>
+                                {item?.teacher?.name ? item?.teacher?.name : ""}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
-              </div>
-            )) : 'No Lecture'}
-          </div> : (
+                  ))
+                : "No Lecture"}
+            </div>
+          ) : (
             <div
               style={{
                 height: "50vh",
@@ -147,11 +151,13 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                 alignItems: "center",
                 width: "100%",
 
-                justifyContent: 'center'
-
+                justifyContent: "center",
               }}
             >
-              No Lecture Available
+              <div className="no-dpp">
+                <img src={lectureIcon} alt="dpp" />
+                <p>No Lecture Available</p>
+              </div>
             </div>
           )}
         </div>

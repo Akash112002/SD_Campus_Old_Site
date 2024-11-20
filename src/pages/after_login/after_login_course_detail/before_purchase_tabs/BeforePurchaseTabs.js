@@ -62,7 +62,6 @@ export default function BeforePurchaseTabs({
     setValue(newValue);
   };
 
-
   return (
     <>
       <div>

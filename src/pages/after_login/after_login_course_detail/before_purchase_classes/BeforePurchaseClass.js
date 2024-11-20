@@ -42,48 +42,55 @@ const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
     },
   ];
 
-
-  //context 
-  const { getSubjectDetailsOfBatch, prePurchaseSubject } = useContext(CoursesData)
-  console.log(getSubjectDetailsOfBatch)
+  //context
+  const { getSubjectDetailsOfBatch, prePurchaseSubject } =
+    useContext(CoursesData);
+  console.log(getSubjectDetailsOfBatch);
 
   //batchSlug
-  const { subCategorySlug } = useParams()
-  console.log('BatchSlug', subCategorySlug)
+  const { subCategorySlug } = useParams();
+  console.log("BatchSlug", subCategorySlug);
   //api call
   useEffect(() => {
     if (subCategorySlug) {
-      getSubjectDetailsOfBatch(subCategorySlug)
+      getSubjectDetailsOfBatch(subCategorySlug);
     }
-  }, [subCategorySlug])
+  }, [subCategorySlug]);
   useEffect(() => {
     if (prePurchaseSubject) {
-      console.log(prePurchaseSubject)
+      console.log(prePurchaseSubject);
     }
-
-  }, [prePurchaseSubject])
+  }, [prePurchaseSubject]);
 
   return (
     <>
       <div className="before_class_wrapper">
         <h1>
           <IoArrowBack
-            onClick={() => setShow({ classes: false, home: true, lecture: false })}
+            onClick={() =>
+              setShow({ classes: false, home: true, lecture: false })
+            }
             className="back-arrow-btn"
-          /> Go back
-          {" "}
+          />{" "}
+          Go back{" "}
         </h1>
         <p style={{ border: "1px solid #efefef" }}></p>
 
         <div className="before_classes_inner">
           <h2>Select your subjects & Start learning </h2>{" "}
-          <p style={{ border: "1px solid #efefef" }}></p>
-          <div className="before_class_container" onClick={(e) => {
-            e.stopPropagation()
-            setShow({ classes: false, home: false, lecture: true })
-          }}>
+          <div
+            className="before_class_container"
+            onClick={(e) => {
+              e.stopPropagation();
+              setShow({ classes: false, home: false, lecture: true });
+            }}
+          >
             {prePurchaseSubject?.data?.map((item, index) => (
-              <div key={index} className="before_class_box" onClick={() => setSubjectId(item?.id)}>
+              <div
+                key={index}
+                className="before_class_box"
+                onClick={() => setSubjectId(item?.id)}
+              >
                 <img src={item.icon} alt="icon" />
                 <h2>{item.title}</h2>
                 <p>4 Chapters</p>

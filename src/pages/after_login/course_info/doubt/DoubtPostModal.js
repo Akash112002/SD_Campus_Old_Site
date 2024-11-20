@@ -123,14 +123,14 @@ const DoubtPostModal = ({
               <Typography
                 sx={{
                   ...popOverItemStyle,
+                  fontSize: "1rem",
                 }}
                 onClick={() => {
                   setOpen(true);
                   setIsEdit({ show: true, data: data });
                 }}
               >
-                <MdOutlineEdit />
-                Edit{" "}
+                <MdOutlineEdit /> Edit{" "}
               </Typography>
             )}
             {data?.isMyCommunity && (
@@ -145,6 +145,7 @@ const DoubtPostModal = ({
                 }}
                 sx={{
                   ...popOverItemStyle,
+                  fontSize: "1rem",
                 }}
               >
                 <MdOutlineDeleteForever />
@@ -158,6 +159,7 @@ const DoubtPostModal = ({
                 }}
                 sx={{
                   ...popOverItemStyle,
+                  fontSize: "1rem",
                 }}
               >
                 <MdOutlineReportProblem />

@@ -281,7 +281,12 @@ const Footer = () => {
                 </div>
               </div>
             </div>
-            <p style={{ border: "1px solid var(--primaryColor) " }}></p>
+            <p
+              style={{
+                border: "1px solid var(--primaryColor) ",
+                opacity: "30%",
+              }}
+            ></p>
             <div className="footer-lower">
               <div className="school-enterance">
                 <h3>School Entrance Books</h3>
@@ -321,7 +326,12 @@ const Footer = () => {
                 <p>KVS/NVS</p>
               </div>
             </div>
-            <p style={{ border: "1px solid var(--primaryColor) " }}></p>
+            <p
+              style={{
+                border: "1px solid var(--primaryColor) ",
+                opacity: "30%",
+              }}
+            ></p>
             <div className="copy-right">
               <p style={{ textAlign: "center", paddingTop: "5px" }}>
                 {" "}
