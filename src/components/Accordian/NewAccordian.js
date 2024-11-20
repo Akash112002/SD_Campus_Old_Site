@@ -128,7 +128,7 @@ const NewAccordian = ({ title, data }) => {
     } else if (title === "JBT") {
       setFaqcontent(campaign2_faq3);
     } else {
-      setFaqcontent(data);
+      setFaqcontent(data ? data : faqs);
     }
   }, [title, data]);
 
