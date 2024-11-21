@@ -112,7 +112,7 @@
   height: 50px !important;
   flex-shrink: 0 !important;
   border-radius: 50px !important;
-  background: var(--Primary--Color, rgba(150, 3, 242, 0.75)) !important;
+  background: var(--primaryColor) !important;
   text-transform: capitalize !important;
   font-size: 1.1rem !important;
 }

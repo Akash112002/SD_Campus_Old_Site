@@ -110,6 +110,37 @@
   font-size: 0.8rem;
 }
 
+.right_side > button {
+  outline: none;
+  background: var(--primaryColor);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.9rem 3rem;
+  margin-top: 1.5rem;
+  border: none;
+  border-radius: 6px;
+  -webkit-border-radius: 6px;
+  -moz-border-radius: 6px;
+  -ms-border-radius: 6px;
+  -o-border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s all ease;
+  -webkit-transition: 0.3s all ease;
+  -moz-transition: 0.3s all ease;
+  -ms-transition: 0.3s all ease;
+  -o-transition: 0.3s all ease;
+}
+
+.right_side > button:hover {
+  transform: scale(1.05);
+  -webkit-transform: scale(1.05);
+  -moz-transform: scale(1.05);
+  -ms-transform: scale(1.05);
+  -o-transform: scale(1.05);
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.2);
+}
+
 .points > p {
   display: flex;
   align-items: center;
