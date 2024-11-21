@@ -47,6 +47,8 @@ export default function DoubtDetail({
   doubtPrivacyPolicy,
   deleteHelperState,
   setDeleteHelperState,
+  setImgsrc,
+  setImgopen
 }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => {
@@ -315,7 +317,11 @@ export default function DoubtDetail({
                   className="post-content"
                   onClick={() => setDoubtOpen(true)}
                 >
-                  <img src={batchCommunityData?.data?.problemImage} />
+                  <img src={batchCommunityData?.data?.problemImage} onClick={(e) => {
+                    e.stopPropagation()
+                    setImgopen(true)
+                    setImgsrc(batchCommunityData?.data?.problemImage)
+                  }} />
                 </div>
               )}
             </div>

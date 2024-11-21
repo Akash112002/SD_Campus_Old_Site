@@ -14,6 +14,7 @@ export default function DoubtModal({
   setOpen,
   isEdit,
   setIsEdit,
+
 }) {
   //context
   const {

@@ -33,6 +33,8 @@ const DoubtPostModal = ({
   setOpen,
   deleteHelperState,
   setDeleteHelperState,
+  setImgsrc,
+  setImgopen
 }) => {
   const { batchCommunityLikeAndDislike, deleteCommunity } =
     useContext(CoursesData);
@@ -208,7 +210,11 @@ const DoubtPostModal = ({
             setDoubtOpen(true);
           }}
         >
-          <img src={data?.problemImage} />
+          <img src={data?.problemImage} onClick={(e) => {
+            e.stopPropagation()
+            setImgopen(true)
+            setImgsrc(data?.problemImage)
+          }} />
         </div>
       )}
       <Divider />

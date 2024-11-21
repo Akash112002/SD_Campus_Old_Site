@@ -12,6 +12,7 @@ import ReportBox from "./ReportBox";
 import InfiniteScroll from 'react-infinite-scroller';
 import { Button } from "@mui/material";
 import { FaAngleDown } from "react-icons/fa";
+import ImgModal from "./ImgModal";
 
 const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //modal state
@@ -65,6 +66,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   const [selectedCommunity, setSelectedCommunity] = React.useState(-1)
 
   const [deleteHelperState, setDeleteHelperState] = useState({ type: '', data: {}, show: false })
+  const [imgopen, setImgopen] = useState(false)
+  const [imgsrc, setImgsrc] = useState(-1)
   return (
     <>
       <Toaster />
@@ -72,6 +75,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
 
         {!prePurchase && <DoubtDetail
+          setImgsrc={setImgsrc}
+          setImgopen={setImgopen}
           deleteHelperState={deleteHelperState}
           setDeleteHelperState={setDeleteHelperState}
           setShowReport={setShowReport}
@@ -88,8 +93,12 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
 
 
+        <ImgModal imgopen={imgopen} setImgopen={setImgopen} imgsrc={imgsrc} />
+
         {loading ? <Loader /> : batchDoubts?.data?.communities?.length > 0 ? batchDoubts?.data?.communities?.map((item, index) => {
           return <><DoubtPostModal
+            setImgsrc={setImgsrc}
+            setImgopen={setImgopen}
             deleteHelperState={deleteHelperState}
             setDeleteHelperState={setDeleteHelperState}
             prePurchase={prePurchase}
@@ -123,6 +132,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         <div>
           {!prePurchase && <DoubtModal
+
             batchSlug={batchSlug}
             batchId={batchId}
             open={open}
