@@ -106,7 +106,20 @@
 }
 
 .info_description > div {
+  width: 100% !important;
+  padding: 2rem !important;
+  margin: 0 auto;
+}
+
+.info_description img {
   width: 100%;
+}
+
+.info_description h2 {
+  font-size: 1.4rem;
+  margin-top: 8px;
+  color: #000;
+  margin-bottom: 6px;
 }
 
 .course_details_data {
@@ -292,7 +305,7 @@
   /* height: 500px; */
   height: 100%;
   width: 90%;
-  max-width: 650px;
+  max-width: 800px;
   /* background-color: #ffffff; */
   position: fixed;
   top: 10%;

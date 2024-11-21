@@ -60,13 +60,15 @@
 }
 
 .lower_popup_description {
-  margin-top: 2rem;
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 1rem;
   font-weight: 500;
   color: var(--textGray);
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   width: 90%;
 }
 

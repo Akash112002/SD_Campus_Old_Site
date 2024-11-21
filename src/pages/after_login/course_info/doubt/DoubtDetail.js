@@ -270,6 +270,10 @@ export default function DoubtDetail({
                 <div className="post-details-left-batch-detail">
                   <div className="post-details-left-batch-name">
                     {batchCommunityData?.data?.user?.name}
+
+                    {batchCommunityData?.data?.isVerified && (
+                      <RiVerifiedBadgeFill style={{ color: "#2AAAE2" }} />
+                    )}
                   </div>
                   <div className="post-details-left-user-name">
                     {batchCommunityData?.data?.createdAt}
@@ -380,10 +384,10 @@ export default function DoubtDetail({
                                 <div>
                                   <div className="post-comments-user-name">
                                     {item?.user?.name} .{" "}
-                                    {item?.user?.isVerified ? (
-                                      <RiVerifiedBadgeFill />
-                                    ) : (
-                                      ""
+                                    {item?.user?.isVerified && (
+                                      <RiVerifiedBadgeFill
+                                        style={{ color: "#2AAAE2" }}
+                                      />
                                     )}
                                     <span
                                       style={{
@@ -545,6 +549,11 @@ export default function DoubtDetail({
                                             <div>
                                               <div className="post-comments-user-name">
                                                 {i?.user?.name} .{" "}
+                                                {i?.user?.isVerified && (
+                                                  <RiVerifiedBadgeFill
+                                                    style={{ color: "#2AAAE2" }}
+                                                  />
+                                                )}
                                                 <span
                                                   style={{
                                                     fontWeight: "500",

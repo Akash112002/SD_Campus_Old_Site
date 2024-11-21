@@ -99,7 +99,11 @@ const DoubtPostModal = ({
           <div className="post-details-left-batch-detail">
             <div className="post-details-left-batch-name">
               {data?.user?.name}{" "}
-              {data?.user?.isVerified ? <RiVerifiedBadgeFill /> : ""}
+              {data?.user?.isVerified ? (
+                <RiVerifiedBadgeFill style={{ color: "#2AAAE2" }} />
+              ) : (
+                ""
+              )}
             </div>
             <div className="post-details-left-user-name">{data?.createdAt}</div>
           </div>

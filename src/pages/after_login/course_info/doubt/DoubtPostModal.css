@@ -35,6 +35,9 @@
   color: #333333;
   font-size: 14px;
   font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .post-details-left-user-name {
@@ -96,6 +99,9 @@
 .post-comments-user-name {
   font-weight: 600;
   font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .post-comments-user-comment {
