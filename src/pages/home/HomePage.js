@@ -34,6 +34,7 @@ import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
 import { useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import NewAccordian from "../../components/Accordian/NewAccordian";
+import TestimonialNew from "./testimonial/TestimonialNew";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -354,7 +355,7 @@ const HomePage = () => {
         </section>
         <section className="testimonials_section">
           <Wrapper>
-            <Testimonial />
+            <TestimonialNew />
           </Wrapper>
         </section>
 

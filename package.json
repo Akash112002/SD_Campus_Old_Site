@@ -74,6 +74,7 @@
     "screenfull": "^6.0.2",
     "slick-carousel": "^1.8.1",
     "socket.io-client": "^4.7.3",
+    "swiper": "^11.1.15",
     "web-vitals": "^2.1.4"
   },
   "eslintConfig": {
