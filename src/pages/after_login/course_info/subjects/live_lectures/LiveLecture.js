@@ -57,6 +57,7 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
   const details = JSON.parse(localStorage.getItem("details"));
+
   const name = details?.name || details?.FullName;
 
   const [msg, setMsg] = useState("");
@@ -69,6 +70,7 @@ const LiveLecture = ({ subjectData, from }) => {
   let batchId = "BatchId";
   const joinRoom = () => {
     socket.emit("create", lectureDetails?.commonName);
+    // socket.emit("addUser", { id: details.id, username: name })
   };
   useEffect(() => {
     getCommentsByLectureId(Id);
@@ -150,9 +152,9 @@ const LiveLecture = ({ subjectData, from }) => {
   };
 
   useEffect(() => {
-    socket.on("usersOfYoutube", (data) => {
-      // console.log('data', data)
-    });
+    // socket.on("getUsers", (data) => {
+    //   console.log('data', data)
+    // });
   }, []);
 
   useEffect(() => {
