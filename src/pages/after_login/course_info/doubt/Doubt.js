@@ -90,7 +90,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
           <ReportBox showReport={showReport} setShowReport={setShowReport} />
         )}
 
-        <div style={{ padding: "2rem" }}>
+        <div>
           {" "}
           <ImgModal imgopen={imgopen} setImgopen={setImgopen} imgsrc={imgsrc} />
         </div>
