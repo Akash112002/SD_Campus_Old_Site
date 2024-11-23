@@ -4,6 +4,7 @@ const Validity = ({ course, selectedValidity, setSelectedValidity }) => {
   return (
     <>
       <div>
+
         {" "}
         {course?.data?.validities?.length > 0 && (
           <div className="course_details_info" id={"validity-course-details"}>

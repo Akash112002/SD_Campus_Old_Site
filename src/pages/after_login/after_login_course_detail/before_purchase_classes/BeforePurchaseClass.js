@@ -8,7 +8,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 
-const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
+const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
   const classes = [
     {
       icon: maths,
@@ -45,11 +45,11 @@ const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
   //context
   const { getSubjectDetailsOfBatch, prePurchaseSubject } =
     useContext(CoursesData);
-  console.log(getSubjectDetailsOfBatch);
+
 
   //batchSlug
   const { subCategorySlug } = useParams();
-  console.log("BatchSlug", subCategorySlug);
+
   //api call
   useEffect(() => {
     if (subCategorySlug) {
@@ -67,8 +67,10 @@ const BeforePurchaseClass = ({ setShow, setSubjectId }) => {
       <div className="before_class_wrapper">
         <h1>
           <IoArrowBack
-            onClick={() =>
+            onClick={() => {
+              setValue(1)
               setShow({ classes: false, home: true, lecture: false })
+            }
             }
             className="back-arrow-btn"
           />{" "}

@@ -3,7 +3,9 @@ import { FaRegAddressCard } from "react-icons/fa";
 import { FaRegNoteSticky } from "react-icons/fa6";
 import { MdOutlineCampaign, MdOutlineNoteAlt, MdOutlineRule } from "react-icons/md";
 
-const StudyMaterials = ({ setShow, show, course }) => {
+const StudyMaterials = ({ setShow, show, course, setValue }) => {
+  console.log('show', course)
+  console.log('show', course?.data?.batchFeatures?.filter((i) => ['lecture', 'note', 'dpp', 'quiz']))
   return (
     <>
       <div>
@@ -21,7 +23,19 @@ const StudyMaterials = ({ setShow, show, course }) => {
           </h2>
 
           <div className="study_container">
-            <div
+            {course?.data?.batchFeatures?.filter((i) => ['lecture', 'note', 'dpp', 'quiz']?.includes(i?.feature))?.map((item, index) => {
+              return (<div
+                className="study_box"
+                onClick={() =>
+                  setShow({ classes: true, home: false, lecture: false })
+                }
+              >
+                <img src={item?.icon} />
+                {/* <FaRegAddressCard className="study_box_icon" /> */}
+                <p style={{ textTransform: 'capitalize' }}>{item?.feature}</p>
+              </div>)
+            })}
+            {/* <div
               className="study_box"
               onClick={() =>
                 setShow({ classes: true, home: false, lecture: false })
@@ -53,7 +67,7 @@ const StudyMaterials = ({ setShow, show, course }) => {
             }>
               <MdOutlineCampaign className="study_box_icon" />
               <p>Announcemnets</p>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

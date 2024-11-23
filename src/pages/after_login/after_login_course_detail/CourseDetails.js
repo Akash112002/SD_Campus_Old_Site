@@ -123,6 +123,10 @@ const CourseDetails = ({ from, list }) => {
 
   //subject
   const [subjectId, setSubjectId] = useState(false);
+
+
+
+  const [value, setValue] = useState(0);
   return (
     <>
       <Toaster />
@@ -320,6 +324,8 @@ const CourseDetails = ({ from, list }) => {
                 setShowPopup={setShowPopup}
                 setSize={setSize}
                 size={size}
+                setValue={setValue}
+                value={value}
               />
               {/* 
               <div className="course_detail_loweside">
@@ -464,7 +470,7 @@ const CourseDetails = ({ from, list }) => {
         )}
 
         {show.classes && (
-          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} />
+          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} setValue={setValue} value={value} />
         )}
         {show.lecture && (
           <BeforePurchaseTabs

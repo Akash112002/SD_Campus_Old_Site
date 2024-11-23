@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./BeforePurchaseLecture.css";
 import maths from "../../../../assets/subjects/math.png";
 import science from "../../../../assets/subjects/science.png";
@@ -11,6 +11,7 @@ import playBtn from "../../../../assets/playbtn.png";
 import lockLecture from "../../../../assets/lock-lecture.png";
 import lectureIcon from "../../../../assets/lecture.png";
 import toast from "react-hot-toast";
+import VideoModal from "../VideoModal";
 
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
   const classes = [
@@ -84,11 +85,13 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     return date;
   }
 
-  console.log('prePurchaseLecture', prePurchaseLecture)
 
+  const [open, setOpen] = useState(false);
+  const [link, setLink] = useState(-1);
   return (
     <>
       <div className="before_class_wrapper">
+        <VideoModal setOpen={setOpen} open={open} link={link} />
         {/* <h1>
                     <IoArrowBack
                         onClick={() => {
@@ -111,7 +114,16 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                   <div
                     className="yt_box"
                     key={index}
-                    onClick={() => toast("Purchase Batch for content...")}
+                    onClick={() => {
+                      if (index == 0) {
+
+                        setLink(item?.link)
+                        setOpen(true)
+                      }
+                      else {
+                        toast("Purchase Batch for content...")
+                      }
+                    }}
                   >
                     {/* <img src={ytposter} alt="ytPoster" /> */}
                     <div>
