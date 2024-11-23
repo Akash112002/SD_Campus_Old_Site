@@ -84,6 +84,8 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     return date;
   }
 
+  console.log('prePurchaseLecture', prePurchaseLecture)
+
   return (
     <>
       <div className="before_class_wrapper">
@@ -106,40 +108,40 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
             <div className="before_class_container">
               {prePurchaseLecture?.data?.length > 0
                 ? prePurchaseLecture?.data?.map((item, index) => (
-                    <div
-                      className="yt_box"
-                      key={index}
-                      onClick={() => toast("Purchase Batch for content...")}
-                    >
-                      {/* <img src={ytposter} alt="ytPoster" /> */}
-                      <div>
-                        <img
-                          src={lockLecture}
-                          alt="playbtn"
-                          className="play_btn_lecture"
-                        />
-                      </div>
-                      <div className="yt_description" style={{ height: "60%" }}>
-                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
+                  <div
+                    className="yt_box"
+                    key={index}
+                    onClick={() => toast("Purchase Batch for content...")}
+                  >
+                    {/* <img src={ytposter} alt="ytPoster" /> */}
+                    <div>
+                      <img
+                        src={lockLecture}
+                        alt="playbtn"
+                        className="play_btn_lecture"
+                      />
+                    </div>
+                    <div className="yt_description" style={{ height: "60%" }}>
+                      <h1 style={{ color: "#000" }}>{item?.title}</h1>
 
-                        <div className="descrip_mid">
-                          <div className="left_descrip">
-                            <span>
-                              <span style={{ color: "#000" }}>
-                                {formatDateTime(item?.starting_date)}
-                              </span>
+                      <div className="descrip_mid">
+                        <div className="left_descrip">
+                          <span>
+                            <span style={{ color: "#000" }}>
+                              {formatDateTime(item?.startDateTime)}
                             </span>
-                            <span>
-                              By:{" "}
-                              <span style={{ color: "#000" }}>
-                                {item?.teacher?.name ? item?.teacher?.name : ""}
-                              </span>
+                          </span>
+                          {/* <span>
+                            By:{" "}
+                            <span style={{ color: "#000" }}>
+                              {item?.teacher?.name ? item?.teacher?.name : ""}
                             </span>
-                          </div>
+                          </span> */}
                         </div>
                       </div>
                     </div>
-                  ))
+                  </div>
+                ))
                 : "No Lecture"}
             </div>
           ) : (
