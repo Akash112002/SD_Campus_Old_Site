@@ -3460,18 +3460,24 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
   const [createBatchCommunityCommentsData, setCreateBatchCommunityCommentsData] = useState()
-  const createBatchCommunityComments = (details) => {
+  const createBatchCommunityComments = (details, file) => {
 
 
     const token = localStorage.getItem("token");
 
+    const formdata = new FormData()
+    if (file) {
+      formdata.append('file', file)
+    }
+    formdata.append('msg', details?.msg)
+    formdata.append('batchCommunityId', details?.batchCommunityId)
 
 
 
     const authToken = token;
     const config = {
       headers: {
-        "content-type": "application/json",
+        "content-type": "multipart/form-data",
         Authorization: `Bearer ${authToken}`,
       },
     };
@@ -3480,7 +3486,7 @@ export const CoursesDataContext = ({ children }) => {
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/createBatchCommunityComment`,
-        data,
+        formdata,
         config
       )
       .then((res) => {

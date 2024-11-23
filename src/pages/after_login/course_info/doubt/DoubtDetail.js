@@ -17,6 +17,7 @@ import {
   MdOutlineRemoveRedEye,
   MdOutlineReportProblem,
 } from "react-icons/md";
+import { CgAttachment } from "react-icons/cg";
 import { BiCommentDetail } from "react-icons/bi";
 import {
   IoIosArrowRoundBack,
@@ -34,6 +35,7 @@ import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
+import uploadPic from '../../../../assets/uploadpic.png'
 
 export default function DoubtDetail({
   setShowReport,
@@ -71,6 +73,10 @@ export default function DoubtDetail({
     editComment,
   } = useContext(CoursesData);
 
+  //image
+  const [image, setImage] = useState(null);
+  const [file, setFile] = useState(null);
+
   const [msg, setMsg] = useState();
 
   const handleChange = (e) => {
@@ -85,7 +91,7 @@ export default function DoubtDetail({
           createBatchCommunityComments({
             msg: msg,
             batchCommunityId: selectedCommunity,
-          });
+          }, file);
           setMsg("");
         } else {
           replyToCommentsBatchCommunity({
@@ -114,7 +120,7 @@ export default function DoubtDetail({
             commentId: isEditComment?.data?.commentId,
             msg,
             batchCommunityId: batchCommunityData?.data?.id,
-          });
+          }, file);
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         }
@@ -242,6 +248,26 @@ export default function DoubtDetail({
   const toggleText = () => {
     setIsExpanded(!isExpanded);
   };
+
+
+
+
+
+  const handleImageUpload = (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setFile(file);
+        setImage(e.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+  const handleRemoveImage = () => {
+    setImage(null);
+  };
+
 
   return (
     <div className="doubt-detail">
@@ -409,6 +435,7 @@ export default function DoubtDetail({
                                   </div>
                                   <div className="post-comments-user-comment">
                                     {item?.cmntsMsg}
+                                    {(item?.image !== '' && item?.image) && <img src={item?.image} height={20} width={20} />}
                                   </div>
                                   <div className="reply-action-container">
                                     <div
@@ -733,6 +760,53 @@ export default function DoubtDetail({
                       placeholder="Add Comment Here..."
                     />
                   </div>
+                  <div
+                    className="upload-box"
+                    onClick={() => document.getElementById("file-input").click()}
+                  >
+                    {/* <CgAttachment /> */}
+                    {image ? (
+                      <div className="image-preview-container">
+                        <img
+                          src={
+                            isEditComment?.show
+                              ? isEditComment?.data?.image
+                                ? uploadPic
+                                : isEditComment?.data?.image
+                              : uploadPic
+                          }
+                          alt="Uploaded"
+                          className="uploaded-image"
+                        />
+                        <button
+                          className="remove-btn"
+                          onClick={handleRemoveImage}
+                        >
+                          &times;
+                        </button>
+                      </div>
+                    ) : (
+                      <img
+                        src={
+                          isEditComment?.show
+                            ? isEditComment?.data?.image
+                              ? uploadPic
+                              : isEditComment?.data?.image
+                            : uploadPic
+                        }
+                        alt="uploadpic"
+                        className="upload-pic-icon"
+                      />
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    id="file-input"
+                    accept="image/*"
+                    style={{ display: "none" }}
+                    onChange={handleImageUpload}
+                  />
+
                   <div
                     className="doubt-detail-btn-container"
                     onClick={onsubmit}
