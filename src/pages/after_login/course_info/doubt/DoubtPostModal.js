@@ -34,7 +34,7 @@ const DoubtPostModal = ({
   deleteHelperState,
   setDeleteHelperState,
   setImgsrc,
-  setImgopen
+  setImgopen,
 }) => {
   const { batchCommunityLikeAndDislike, deleteCommunity } =
     useContext(CoursesData);
@@ -102,7 +102,7 @@ const DoubtPostModal = ({
             <div className="post-details-left-batch-name">
               {data?.user?.name}{" "}
               {data?.user?.isVerified ? (
-                <RiVerifiedBadgeFill style={{ color: "#2AAAE2" }} />
+                <RiVerifiedBadgeFill style={{ color: "var(--primaryColor)" }} />
               ) : (
                 ""
               )}
@@ -210,11 +210,14 @@ const DoubtPostModal = ({
             setDoubtOpen(true);
           }}
         >
-          <img src={data?.problemImage} onClick={(e) => {
-            e.stopPropagation()
-            setImgopen(true)
-            setImgsrc(data?.problemImage)
-          }} />
+          <img
+            src={data?.problemImage}
+            onClick={(e) => {
+              e.stopPropagation();
+              setImgopen(true);
+              setImgsrc(data?.problemImage);
+            }}
+          />
         </div>
       )}
       <Divider />

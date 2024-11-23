@@ -101,7 +101,7 @@ const TestimonialNew = () => {
             loop={true}
             spaceBetween={30}
             effect={"coverflow"}
-            autoplay={false}
+            autoplay={true}
             coverflowEffect={{
               rotate: 0,
               depth: 700,

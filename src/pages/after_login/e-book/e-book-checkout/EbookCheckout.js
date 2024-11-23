@@ -164,7 +164,7 @@ const EbookCheckout = () => {
     <>
       <>
         <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-        <NavBar />
+        <NavBar width={isSidebarExpanded ? 250 : 93} />
         <Toaster />
 
         {/* <MyCourses from='after-login' /> */}

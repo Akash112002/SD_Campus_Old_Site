@@ -144,7 +144,7 @@ const FeedDetails = () => {
 
   return (
     <>
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
         {" "}

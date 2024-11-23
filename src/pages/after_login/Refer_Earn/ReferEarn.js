@@ -28,7 +28,7 @@ const ReferEarn = () => {
   return (
     <>
       {" "}
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
         {" "}

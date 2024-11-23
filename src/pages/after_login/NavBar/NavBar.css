@@ -1,6 +1,6 @@
 .navbar1 {
   display: flex;
-  width: 100%;
+  /* width: 100%; */
   padding: 0.8rem 6rem;
   align-items: center;
   justify-content: space-between;
@@ -208,7 +208,7 @@
 
   .name-dropdown {
     display: block;
-    padding: 0px;
+    padding: 10px 20px;
   }
 
   .after-login-name {

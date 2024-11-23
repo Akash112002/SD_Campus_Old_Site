@@ -12,6 +12,7 @@ import lockLecture from "../../../../assets/lock-lecture.png";
 import lectureIcon from "../../../../assets/lecture.png";
 import toast from "react-hot-toast";
 import VideoModal from "../VideoModal";
+import lectureImg from "../../../../assets/lectures.png";
 
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
   const classes = [
@@ -85,7 +86,6 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
     return date;
   }
 
-
   const [open, setOpen] = useState(false);
   const [link, setLink] = useState(-1);
   return (
@@ -111,49 +111,48 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
             <div className="before_class_container">
               {prePurchaseLecture?.data?.length > 0
                 ? prePurchaseLecture?.data?.map((item, index) => (
-                  <div
-                    className="yt_box"
-                    key={index}
-                    onClick={() => {
-                      if (index == 0) {
+                    <div
+                      className="yt_box"
+                      key={index}
+                      onClick={() => {
+                        if (index == 0) {
+                          setLink(item?.link);
+                          setOpen(true);
+                        } else {
+                          toast("Purchase Batch for content...");
+                        }
+                      }}
+                    >
+                      {/* <img src={ytposter} alt="ytPoster" /> */}
+                      <div>
+                        <img
+                          src={lockLecture}
+                          alt="playbtn"
+                          className="play_btn_lecture"
+                        />
+                      </div>
+                      <div className="yt_description" style={{ height: "60%" }}>
+                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
 
-                        setLink(item?.link)
-                        setOpen(true)
-                      }
-                      else {
-                        toast("Purchase Batch for content...")
-                      }
-                    }}
-                  >
-                    {/* <img src={ytposter} alt="ytPoster" /> */}
-                    <div>
-                      <img
-                        src={lockLecture}
-                        alt="playbtn"
-                        className="play_btn_lecture"
-                      />
-                    </div>
-                    <div className="yt_description" style={{ height: "60%" }}>
-                      <h1 style={{ color: "#000" }}>{item?.title}</h1>
-
-                      <div className="descrip_mid">
-                        <div className="left_descrip">
-                          <span>
+                        <div className="lec-descrip-mid">
+                          <div className="lec-left-descrip">
                             <span style={{ color: "#000" }}>
                               {formatDateTime(item?.startDateTime)}
                             </span>
-                          </span>
-                          {/* <span>
-                            By:{" "}
-                            <span style={{ color: "#000" }}>
-                              {item?.teacher?.name ? item?.teacher?.name : ""}
+                          </div>
+                          <div className="lec-right-descrip">
+                            {" "}
+                            <span>
+                              By: Govind Suman
+                              <span style={{ color: "#000" }}>
+                                {item?.teacher?.name ? item?.teacher?.name : ""}
+                              </span>
                             </span>
-                          </span> */}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))
+                  ))
                 : "No Lecture"}
             </div>
           ) : (

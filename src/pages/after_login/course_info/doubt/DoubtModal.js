@@ -14,7 +14,6 @@ export default function DoubtModal({
   setOpen,
   isEdit,
   setIsEdit,
-
 }) {
   //context
   const {
@@ -104,7 +103,6 @@ export default function DoubtModal({
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
-
         editCommunity(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
           file

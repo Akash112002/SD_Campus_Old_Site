@@ -17,6 +17,9 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import { RiMenu2Line } from "react-icons/ri";
 import { Avatar } from "@mui/material";
 import avatar from "../../assets/avatar2.png";
+import { FaRegUser } from "react-icons/fa";
+import { BiBookReader } from "react-icons/bi";
+import { MdOutlineLogout } from "react-icons/md";
 
 const Navbar = ({ from, campaign }) => {
   const {
@@ -390,7 +393,7 @@ const Navbar = ({ from, campaign }) => {
             </>
           )} */}
 
-          <div>
+          <div style={{ padding: "10px" }}>
             <Popover
               id={id}
               open={open}
@@ -400,6 +403,7 @@ const Navbar = ({ from, campaign }) => {
                 vertical: "bottom",
                 horizontal: "left",
               }}
+              sx={{ padding: "10px" }}
             >
               {isLoggedIn !== null && (
                 <>
@@ -411,6 +415,10 @@ const Navbar = ({ from, campaign }) => {
                       padding: "10px",
                       fontWeight: "500",
                       cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "6px",
                     }}
                     onClick={() => {
                       pushToDataLayer({
@@ -424,6 +432,7 @@ const Navbar = ({ from, campaign }) => {
                       navigate("/learning/my-profile");
                     }}
                   >
+                    <FaRegUser />
                     My Profile
                   </Typography>
                   <Typography
@@ -431,6 +440,10 @@ const Navbar = ({ from, campaign }) => {
                       padding: "8px",
                       fontWeight: "500",
                       cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "9px",
                     }}
                     onClick={() => {
                       pushToDataLayer({
@@ -444,10 +457,25 @@ const Navbar = ({ from, campaign }) => {
                       navigate("/learning/my-courses/1");
                     }}
                   >
+                    <BiBookReader />
                     My Courses
                   </Typography>
-                  <div className="login_signup" onClick={handleLogout}>
-                    <p style={{ color: "#fff" }}>Logout</p>
+                  <div
+                    className="login_signup  "
+                    style={{ padding: "10px 10px" }}
+                    onClick={handleLogout}
+                  >
+                    <p
+                      style={{
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "1rem",
+                      }}
+                    >
+                      <MdOutlineLogout style={{ fontSize: "1.2rem" }} />
+                      Logout
+                    </p>
                   </div>
                 </>
               )}

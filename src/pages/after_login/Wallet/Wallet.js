@@ -90,7 +90,7 @@ const Wallet = () => {
   return (
     <>
       <Toaster />
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}
         <SideBar />

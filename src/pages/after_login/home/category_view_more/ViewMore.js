@@ -18,7 +18,7 @@ const ViewMore = () => {
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
 
       {/* <MyCourses from='after-login' /> */}
       <div>

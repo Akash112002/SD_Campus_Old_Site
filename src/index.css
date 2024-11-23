@@ -133,3 +133,7 @@ p {
 .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
   margin-left: -1rem !important;
 }
+
+.MuiPopover-paper {
+  padding: 10px !important;
+}

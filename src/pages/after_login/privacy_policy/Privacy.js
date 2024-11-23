@@ -7,7 +7,7 @@ const Privacy = () => {
 
   return (
     <>
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}
         <SideBar />

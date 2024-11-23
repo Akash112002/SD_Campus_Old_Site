@@ -69,6 +69,27 @@
   margin-top: 10px;
 }
 
+.lecture-box {
+  width: 300px;
+  border: 1px solid #dfdfdf;
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.main-lecture-img {
+  width: 100%;
+}
+
+.lock-lecture {
+  width: 2.5rem;
+  position: absolute;
+  right: 4%;
+  bottom: 15%;
+}
+.lecture-descrip > h1 {
+  font-size: 1.2rem;
+}
+
 @media (max-width: 768px) {
   .before_class_box {
     height: 170px;

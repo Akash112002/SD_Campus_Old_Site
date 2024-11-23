@@ -35,7 +35,8 @@ import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
-import uploadPic from '../../../../assets/uploadpic.png'
+import uploadPic from "../../../../assets/uploadpic.png";
+import { FaRegImage } from "react-icons/fa6";
 
 export default function DoubtDetail({
   setShowReport,
@@ -88,10 +89,13 @@ export default function DoubtDetail({
     if (msg !== "") {
       if (!isEditComment?.show) {
         if (replyComment == -1) {
-          createBatchCommunityComments({
-            msg: msg,
-            batchCommunityId: selectedCommunity,
-          }, file);
+          createBatchCommunityComments(
+            {
+              msg: msg,
+              batchCommunityId: selectedCommunity,
+            },
+            file
+          );
           setMsg("");
         } else {
           replyToCommentsBatchCommunity({
@@ -116,11 +120,14 @@ export default function DoubtDetail({
             msg,
             batchCommunityId: batchCommunityData?.data?.id,
           });
-          editComment({
-            commentId: isEditComment?.data?.commentId,
-            msg,
-            batchCommunityId: batchCommunityData?.data?.id,
-          }, file);
+          editComment(
+            {
+              commentId: isEditComment?.data?.commentId,
+              msg,
+              batchCommunityId: batchCommunityData?.data?.id,
+            },
+            file
+          );
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         }
@@ -249,10 +256,6 @@ export default function DoubtDetail({
     setIsExpanded(!isExpanded);
   };
 
-
-
-
-
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
     if (file) {
@@ -267,7 +270,6 @@ export default function DoubtDetail({
   const handleRemoveImage = () => {
     setImage(null);
   };
-
 
   return (
     <div className="doubt-detail">
@@ -300,7 +302,9 @@ export default function DoubtDetail({
                     {batchCommunityData?.data?.user?.name}
 
                     {batchCommunityData?.data?.isVerified && (
-                      <RiVerifiedBadgeFill style={{ color: "#2AAAE2" }} />
+                      <RiVerifiedBadgeFill
+                        style={{ color: "var(--primaryColor)" }}
+                      />
                     )}
                   </div>
                   <div className="post-details-left-user-name">
@@ -421,7 +425,7 @@ export default function DoubtDetail({
                                     {item?.user?.name} .{" "}
                                     {item?.user?.isVerified && (
                                       <RiVerifiedBadgeFill
-                                        style={{ color: "#2AAAE2" }}
+                                        style={{ color: "var(--primaryColor)" }}
                                       />
                                     )}
                                     <span
@@ -433,9 +437,15 @@ export default function DoubtDetail({
                                       {item?.createdAt}
                                     </span>
                                   </div>
-                                  <div className="post-comments-user-comment">
+                                  <div className="post-comments-user-comment cmnt-with-img">
                                     {item?.cmntsMsg}
-                                    {(item?.image !== '' && item?.image) && <img src={item?.image} height={20} width={20} />}
+                                    {item?.image !== "" && item?.image && (
+                                      <img
+                                        src={item?.image}
+                                        height={20}
+                                        width={20}
+                                      />
+                                    )}
                                   </div>
                                   <div className="reply-action-container">
                                     <div
@@ -587,7 +597,10 @@ export default function DoubtDetail({
                                                 {i?.user?.name} .{" "}
                                                 {i?.user?.isVerified && (
                                                   <RiVerifiedBadgeFill
-                                                    style={{ color: "#2AAAE2" }}
+                                                    style={{
+                                                      color:
+                                                        "var(--primaryColor)",
+                                                    }}
                                                   />
                                                 )}
                                                 <span
@@ -761,8 +774,10 @@ export default function DoubtDetail({
                     />
                   </div>
                   <div
-                    className="upload-box"
-                    onClick={() => document.getElementById("file-input").click()}
+                    className="cmnt-upload-icon"
+                    onClick={() =>
+                      document.getElementById("file-input").click()
+                    }
                   >
                     {/* <CgAttachment /> */}
                     {image ? (
@@ -786,17 +801,18 @@ export default function DoubtDetail({
                         </button>
                       </div>
                     ) : (
-                      <img
-                        src={
-                          isEditComment?.show
-                            ? isEditComment?.data?.image
-                              ? uploadPic
-                              : isEditComment?.data?.image
-                            : uploadPic
-                        }
-                        alt="uploadpic"
-                        className="upload-pic-icon"
-                      />
+                      <FaRegImage className="upload-pic-icon" />
+                      // <img
+                      //   src={
+                      //     isEditComment?.show
+                      //       ? isEditComment?.data?.image
+                      //         ? uploadPic
+                      //         : isEditComment?.data?.image
+                      //       : uploadPic
+                      //   }
+                      //   alt="uploadpic"
+                      //   className="upload-pic-icon"
+                      // />
                     )}
                   </div>
                   <input
@@ -806,7 +822,6 @@ export default function DoubtDetail({
                     style={{ display: "none" }}
                     onChange={handleImageUpload}
                   />
-
                   <div
                     className="doubt-detail-btn-container"
                     onClick={onsubmit}
