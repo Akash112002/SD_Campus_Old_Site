@@ -8,39 +8,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 
-const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
-  const classes = [
-    {
-      icon: maths,
-      className: "Mathmatics",
-      chapters: "16",
-    },
-    {
-      icon: science,
-      className: "Chemistry",
-      chapters: "12",
-    },
-    {
-      icon: hindi,
-      className: "Hindi",
-      chapters: "6",
-    },
-    {
-      icon: maths,
-      className: "Mathmatics",
-      chapters: "16",
-    },
-    {
-      icon: science,
-      className: "Chemistry",
-      chapters: "12",
-    },
-    {
-      icon: hindi,
-      className: "Hindi",
-      chapters: "6",
-    },
-  ];
+const BeforePurchaseClass = ({ setShow, setSubjectId, setValue, show }) => {
 
   //context
   const { getSubjectDetailsOfBatch, prePurchaseSubject } =
@@ -58,7 +26,7 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
   }, [subCategorySlug]);
   useEffect(() => {
     if (prePurchaseSubject) {
-      console.log(prePurchaseSubject);
+      // console.log(prePurchaseSubject);
     }
   }, [prePurchaseSubject]);
 
@@ -69,7 +37,12 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
           <IoArrowBack
             onClick={() => {
               setValue(1)
-              setShow({ classes: false, home: true, lecture: false })
+              setShow({
+                classes: false,
+                home: true,
+                lecture: false,
+                show: show.type
+              })
             }
             }
             className="back-arrow-btn"
@@ -84,7 +57,8 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
             className="before_class_container"
             onClick={(e) => {
               e.stopPropagation();
-              setShow({ classes: false, home: false, lecture: true });
+
+              setShow({ classes: false, home: false, lecture: true, type: show?.type });
             }}
           >
             {prePurchaseSubject?.data?.map((item, index) => (
@@ -95,7 +69,7 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue }) => {
               >
                 <img src={item.icon} alt="icon" />
                 <h2>{item.title}</h2>
-                <p>4 Chapters</p>
+                {/* <p>4 Chapters</p  > */}
               </div>
             ))}
           </div>

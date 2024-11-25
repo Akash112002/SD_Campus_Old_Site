@@ -13,6 +13,7 @@ import BeforePurchaseLecture from "../before_purchase_lecture/BeforePurchaseLect
 import BeforePurchaseNotes from "../before_purchase_notes/BeforePurchaseNotes";
 import BeforePurchaseDpp from "../before_purchase_dpp/BeforePurchaseDpp";
 import { Padding } from "@mui/icons-material";
+import PrePurchaseCommunity from "../course_details_tabs/PrePurchaseCommunity";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -55,12 +56,15 @@ export default function BeforePurchaseTabs({
   setShow,
   subjectId,
   setSubjectId,
+  show, course
 }) {
   const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
+
+
 
   return (
     <>
@@ -79,14 +83,20 @@ export default function BeforePurchaseTabs({
             <h1 className="before-purchase-h1">
               <IoArrowBack
                 onClick={() => {
-                  setShow({ classes: true, home: false, lecture: false });
+                  if (show?.type == 'community') {
+                    setShow({ classes: false, home: true, lecture: false, type: show?.type });
+                  }
+                  else {
+                    setShow({ classes: true, home: false, lecture: false, type: show?.type });
+                  }
                   // setSubjectId(false)
                 }}
                 className="back-arrow-btn"
               />
-              All Subjects{" "}
+              {show?.type == 'community' ? 'Go Back' : 'All Subjects'}
+              {" "}
             </h1>
-            <Tabs
+            {/* <Tabs
               value={value}
               onChange={handleChange}
               aria-label="basic tabs example"
@@ -98,26 +108,28 @@ export default function BeforePurchaseTabs({
               <Tab label="Lecture Videos" {...a11yProps(0)} />
               <Tab label="Notes" {...a11yProps(1)} />
               <Tab label="DPP" {...a11yProps(2)} />
-            </Tabs>
+            </Tabs> */}
           </Box>
         </Box>
       </div>
 
       <div>
-        <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <BeforePurchaseLecture
-            setShow={setShow}
-            subjectId={subjectId}
-            setSubjectId={setSubjectId}
-          />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={1}>
-          <BeforePurchaseNotes subjectId={subjectId} />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={2}>
-          <BeforePurchaseDpp subjectId={subjectId} />
-        </CustomTabPanel>
-      </div>
+        {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}> */}
+        {show?.type == 'lecture' && <BeforePurchaseLecture
+          setShow={setShow}
+          subjectId={subjectId}
+          setSubjectId={setSubjectId}
+        />}
+        {/* </CustomTabPanel> */}
+        {/* <CustomTabPanel value={value} index={1}> */}
+        {show?.type == 'note' && <BeforePurchaseNotes subjectId={subjectId} />}
+        {/* </CustomTabPanel> */}
+        {/* <CustomTabPanel value={value} index={2}> */}
+        {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} />}
+
+        {show?.type == 'community' && <PrePurchaseCommunity course={course} />}
+        {/* </CustomTabPanel> */}
+      </div >
     </>
   );
 }

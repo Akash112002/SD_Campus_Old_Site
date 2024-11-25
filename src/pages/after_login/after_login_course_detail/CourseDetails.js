@@ -93,6 +93,7 @@ const CourseDetails = ({ from, list }) => {
     classes: false,
     home: true,
     lecture: false,
+    type: ''
   });
 
   let title = "Start preparing today ";
@@ -470,10 +471,12 @@ const CourseDetails = ({ from, list }) => {
         )}
 
         {show.classes && (
-          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} setValue={setValue} value={value} />
+          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} setValue={setValue} value={value} show={show} />
         )}
         {show.lecture && (
           <BeforePurchaseTabs
+            course={course}
+            show={show}
             setShow={setShow}
             subjectId={subjectId}
             setSubjectId={setSubjectId}

@@ -86,7 +86,7 @@ export default function DoubtDetail({
 
   const [helperCommentState, setHelperCommentState] = useState(false);
   const onsubmit = () => {
-    if (msg !== "") {
+    if (msg !== "" || image) {
       if (!isEditComment?.show) {
         if (replyComment == -1) {
           createBatchCommunityComments(
@@ -96,6 +96,7 @@ export default function DoubtDetail({
             },
             file
           );
+          setImage(null)
           setMsg("");
         } else {
           replyToCommentsBatchCommunity({
@@ -115,11 +116,7 @@ export default function DoubtDetail({
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         } else {
-          console.log({
-            commentId: isEditComment?.data?.commentId,
-            msg,
-            batchCommunityId: batchCommunityData?.data?.id,
-          });
+
           editComment(
             {
               commentId: isEditComment?.data?.commentId,
@@ -128,12 +125,13 @@ export default function DoubtDetail({
             },
             file
           );
+          setImage(null)
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         }
       }
     } else {
-      toast.error("Message can not be empty");
+      toast.error("Add Something..");
     }
   };
 
@@ -194,7 +192,16 @@ export default function DoubtDetail({
   //COMMENT REPLY STATE
   const [replies, setReplies] = useState({ show: false, replies: [] });
   const [replyComment, setReplyComment] = useState(-1);
-
+  useEffect(() => {
+    setReplyComment(-1)
+    setMsg('')
+    setImage(null)
+    setIsEditComment({
+      show: false,
+      data: {},
+      replyComment: false,
+    })
+  }, [doubtOpen])
   const handleReplyToComments = (item) => {
     // setReplies({ show: true, replies: item?.replies })
 
@@ -227,6 +234,7 @@ export default function DoubtDetail({
       if (!isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
+
         setMsg(isEditComment?.data?.cmntsMsg);
       }
     }
@@ -270,6 +278,7 @@ export default function DoubtDetail({
   const handleRemoveImage = () => {
     setImage(null);
   };
+
 
   return (
     <div className="doubt-detail">
@@ -784,11 +793,12 @@ export default function DoubtDetail({
                       <div className="image-preview-container">
                         <img
                           src={
-                            isEditComment?.show
-                              ? isEditComment?.data?.image
-                                ? uploadPic
-                                : isEditComment?.data?.image
-                              : uploadPic
+                            image
+                            // isEditComment?.show
+                            //   ? isEditComment?.data?.image
+                            //     ? uploadPic
+                            //     : isEditComment?.data?.image
+                            //   : uploadPic
                           }
                           alt="Uploaded"
                           className="uploaded-image"
@@ -800,20 +810,13 @@ export default function DoubtDetail({
                           &times;
                         </button>
                       </div>
-                    ) : (
-                      <FaRegImage className="upload-pic-icon" />
-                      // <img
-                      //   src={
-                      //     isEditComment?.show
-                      //       ? isEditComment?.data?.image
-                      //         ? uploadPic
-                      //         : isEditComment?.data?.image
-                      //       : uploadPic
-                      //   }
-                      //   alt="uploadpic"
-                      //   className="upload-pic-icon"
-                      // />
-                    )}
+                    ) : ((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image) ? <> <img
+                      src={isEditComment?.data?.image}
+                      alt="uploadpic"
+                      className="upload-pic-icon"
+                    /></> : <FaRegImage className="upload-pic-icon" />)}
+
+
                   </div>
                   <input
                     type="file"

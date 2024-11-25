@@ -8,16 +8,11 @@ import {
 } from "react-icons/md";
 
 const StudyMaterials = ({ setShow, show, course, setValue }) => {
-  console.log("show", course);
-  console.log(
-    "show",
-    course?.data?.batchFeatures?.filter((i) => [
-      "lecture",
-      "note",
-      "dpp",
-      "quiz",
-    ])
-  );
+
+
+  // ?.filter((i) =>
+  //   ["lecture", "note", "dpp", "quiz"]?.includes(i?.feature)
+  // )
   return (
     <>
       <div>
@@ -35,26 +30,29 @@ const StudyMaterials = ({ setShow, show, course, setValue }) => {
           </h2>
 
           <div className="study_container">
-            {course?.data?.batchFeatures
-              ?.filter((i) =>
-                ["lecture", "note", "dpp", "quiz"]?.includes(i?.feature)
-              )
-              ?.map((item, index) => {
-                return (
-                  <div
-                    className="study_box"
-                    onClick={() =>
-                      setShow({ classes: true, home: false, lecture: false })
+            {course?.data?.batchFeatures?.map((item, index) => {
+              return (
+                <div
+                  className="study_box"
+                  onClick={() => {
+                    if (item?.feature == 'community') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }
+
+                    else {
+                      setShow({ classes: true, home: false, lecture: false, type: item?.feature })
                     }
-                  >
-                    <img src={item?.icon} />
-                    {/* <FaRegAddressCard className="study_box_icon" /> */}
-                    <p style={{ textTransform: "capitalize" }}>
-                      {item?.feature}
-                    </p>
-                  </div>
-                );
-              })}
+                  }
+
+
+                  }
+                >
+                  <img src={item?.icon} />
+                  {/* <FaRegAddressCard className="study_box_icon" /> */}
+                  <p style={{ textTransform: "capitalize" }}>
+                    {item?.feature}
+                  </p>
+                </div>
+              );
+            })}
             {/* <div
               className="study_box"
               onClick={() =>

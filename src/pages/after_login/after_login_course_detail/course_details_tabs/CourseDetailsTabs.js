@@ -89,7 +89,7 @@ export default function CourseDetailsTabs({
           <Tab label="Study Material" {...a11yProps(1)} />
           <Tab label="Demo Videos" {...a11yProps(2)} />
           <Tab label="Top Educators" {...a11yProps(3)} />
-          <Tab label="Community" {...a11yProps(4)} />
+          {/* <Tab label="Community" {...a11yProps(4)} /> */}
         </Tabs>
       </Box>
       <CustomTabPanel value={value} index={0}>
@@ -131,7 +131,7 @@ export default function CourseDetailsTabs({
         />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={4}>
-        <PrePurchaseCommunity course={course} />
+        {/* <PrePurchaseCommunity course={course} /> */}
       </CustomTabPanel>
     </Box>
   );

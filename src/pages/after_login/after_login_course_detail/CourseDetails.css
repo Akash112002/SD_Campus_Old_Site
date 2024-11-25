@@ -55,7 +55,7 @@
   margin-top: 10px;
 }
 
-.course_details_title > h1 {
+.course_details_title>h1 {
   font-size: 1.5rem;
   font-weight: 600;
   width: 85%;
@@ -70,7 +70,7 @@
   height: 2rem;
 }
 
-.course_details_tabs > P {
+.course_details_tabs>P {
   cursor: pointer;
 }
 
@@ -105,7 +105,7 @@
   text-align: left;
 }
 
-.info_description > div {
+.info_description>div {
   width: 100% !important;
   padding: 2rem !important;
   margin: 0 auto;
@@ -140,11 +140,11 @@
   padding: 10px;
 }
 
-.info_icon_containe > a {
+.info_icon_containe>a {
   color: var(--primaryColor);
 }
 
-.course_details_data > div {
+.course_details_data>div {
   width: 100%;
   display: flex;
   align-items: center;
@@ -202,7 +202,7 @@
   margin-top: 2rem;
 }
 
-.course_details_demo_videos > h2 {
+.course_details_demo_videos>h2 {
   text-align: center;
 }
 
@@ -213,13 +213,13 @@
   gap: 2rem;
 }
 
-.freedemo_left > p {
+.freedemo_left>p {
   width: 220px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.freedemo_left > img {
+.freedemo_left>img {
   width: 4rem;
 }
 
@@ -227,7 +227,7 @@
   margin-top: 2rem;
 }
 
-.course_details_study > h2 {
+.course_details_study>h2 {
   text-align: center;
 }
 
@@ -239,6 +239,7 @@
   gap: 2rem;
   justify-content: center;
   width: 100%;
+  flex-wrap: wrap;
 }
 
 .study_box {
@@ -259,7 +260,7 @@
   height: 110px;
 }
 
-.study_box > p {
+.study_box>p {
   font-size: 1.1rem;
 }
 
@@ -282,6 +283,7 @@
   justify-content: center;
   align-items: center;
 }
+
 .before-purchase-h1 {
   font-size: 1.5rem;
 }
@@ -345,6 +347,7 @@
   align-items: center;
   gap: 10px;
 }
+
 .validity-container {
   display: flex;
   align-items: center;
@@ -355,7 +358,7 @@
   flex-wrap: wrap;
 }
 
-.validity-container > p {
+.validity-container>p {
   padding: 15px 3rem;
   border: 1px solid #dfdfdf;
   color: var(--textGray);
@@ -364,12 +367,12 @@
   transition: 0.3s all ease;
 }
 
-.validity-container > p:hover {
+.validity-container>p:hover {
   background: var(--primaryColor);
   color: #fff;
 }
 
-.no-dpp > img {
+.no-dpp>img {
   width: 5rem;
 }
 
@@ -381,15 +384,16 @@
   align-items: center;
 }
 
-.no-dpp > p {
+.no-dpp>p {
   color: var(--textGray);
   font-size: 1.1rem;
 }
 
 @media (max-width: 1040px) {
-  .course_details_data > div {
+  .course_details_data>div {
     width: 10rem;
   }
+
   .demo-video-close-icon {
     top: -64px;
     max-width: 600px;
@@ -419,19 +423,20 @@
     margin-top: 1rem;
   }
 
-  .validity-container > p {
+  .validity-container>p {
     padding: 12px 2rem;
   }
 }
 
 @media (max-width: 550px) {
-  .course_details_title > h1 {
+  .course_details_title>h1 {
     font-size: 1.2rem;
   }
 
-  .course_details_tabs > p {
+  .course_details_tabs>p {
     font-size: 0.9rem;
   }
+
   .info_description {
     font-size: 0.9rem;
   }
@@ -448,10 +453,11 @@
     justify-content: flex-start;
   }
 
-  .validity-container > p {
+  .validity-container>p {
     padding: 10px 1.5rem;
     font-size: 0.9rem;
   }
+
   .study_container {
     flex-wrap: wrap;
 
@@ -462,10 +468,12 @@
     width: 100px;
     height: 100px;
   }
+
   .study_box_icon {
     font-size: 1.3rem;
   }
-  .study_box > p {
+
+  .study_box>p {
     font-size: 0.8rem;
   }
 }
@@ -474,7 +482,8 @@
   .demo-video-close-icon {
     right: 19%;
   }
-  .course_details_title > h1 {
+
+  .course_details_title>h1 {
     font-size: 1rem;
   }
 
@@ -482,9 +491,11 @@
     gap: 10px;
     justify-content: flex-start;
   }
-  .course_details_tabs > p {
+
+  .course_details_tabs>p {
     font-size: 0.8rem;
   }
+
   .info_description {
     font-size: 0.8rem;
   }

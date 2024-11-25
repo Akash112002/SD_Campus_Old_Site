@@ -14,6 +14,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import lockPdf from "../../../../assets/lock-pdf.png";
 import dppIcon from "../../../../assets/dpp.png";
+import toast from "react-hot-toast";
 
 const BeforePurchaseDpp = ({ subjectId }) => {
   const { subCategorySlug } = useParams();
@@ -55,14 +56,16 @@ const BeforePurchaseDpp = ({ subjectId }) => {
   const [selectedPdf, setSelectedPdf] = useState(-1);
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
+
+
   return (
     <>
       <div className="dpp_wrapper">
         <Wrapper>
-          {prePurchaseDpp?.length > 0 ? (
+          {prePurchaseDpp?.data?.length > 0 ? (
             <div className="dpp_download_container">
-              {prePurchaseDpp?.length > 0 ? (
-                prePurchaseDpp?.map((item, index) => (
+              {prePurchaseDpp?.data?.length > 0 ? (
+                prePurchaseDpp?.data?.map((item, index) => (
                   <div className="dpp_download_box" key={index}>
                     <p className="dpp_heading">{item?.title}</p>
                     <p style={{ border: "1px solid #efefef" }}></p>
@@ -91,7 +94,7 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                                 onClick={closeModal}
                               />
                               {item.res[0].file.fileLoc &&
-                              item.res[0].file.fileLoc !== "" ? (
+                                item.res[0].file.fileLoc !== "" ? (
                                 <Viewer
                                   fileUrl={item.res[0].file.fileLoc}
                                   plugins={[defaultLayoutPluginInstance]}
@@ -105,8 +108,13 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                         <span
                           style={{ cursor: "pointer", marginLeft: "20px" }}
                           onClick={() => {
-                            setSelectedPdf(index);
-                            openModal();
+
+                            if (index == 0) {
+                              setSelectedPdf(index);
+                              openModal();
+                            } else {
+                              toast('Puchase Batch')
+                            }
                           }}
                         >
                           <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
