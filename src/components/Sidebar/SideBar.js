@@ -30,7 +30,7 @@ const SideBar = () => {
 
   //   setIndex(index ? index : localStorage?.getItem('index'))
   // }, [index, localStorage?.getItem('index')])
-  console.log("index2", index2);
+
   const toggleSidebar = () => {
     // setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);

@@ -2971,7 +2971,7 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsOfBatchO/${batchSlug}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsOfBatch/${batchSlug}`,
         config
       )
       .then((res) => {

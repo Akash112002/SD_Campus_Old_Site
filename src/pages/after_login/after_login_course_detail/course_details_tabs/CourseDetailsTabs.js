@@ -65,7 +65,7 @@ export default function CourseDetailsTabs({
     setValue(newValue);
   };
 
-  console.log("courese", course);
+
   return (
     <Box sx={{ width: "100%" }}>
       <Box

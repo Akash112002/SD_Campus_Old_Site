@@ -6,6 +6,8 @@ import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 const BeforePurchaseAnnoucements = ({ batchSlug, data }) => {
+
+
     const { announcementsOfBatch, getAnnouncementsOfBatch } = useContext(CoursesData)
     useEffect(() => {
         getAnnouncementsOfBatch(batchSlug)
@@ -21,7 +23,7 @@ const BeforePurchaseAnnoucements = ({ batchSlug, data }) => {
             <div className="announce_wrapper">
                 <Wrapper>
                     <div className="announce_container">
-                        {announcementsOfBatch?.length > 0 ? announcementsOfBatch?.map((item, index) => (
+                        {announcementsOfBatch?.data?.length > 0 ? announcementsOfBatch?.data?.map((item, index) => (
                             <div className="announce_box" key={index}>
                                 <div className="announce_descrip">
                                     <h2>{item.title}</h2>

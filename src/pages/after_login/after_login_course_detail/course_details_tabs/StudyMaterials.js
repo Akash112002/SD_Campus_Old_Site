@@ -10,9 +10,8 @@ import {
 const StudyMaterials = ({ setShow, show, course, setValue }) => {
 
 
-  // ?.filter((i) =>
-  //   ["lecture", "note", "dpp", "quiz"]?.includes(i?.feature)
-  // )
+
+
   return (
     <>
       <div>
@@ -30,12 +29,14 @@ const StudyMaterials = ({ setShow, show, course, setValue }) => {
           </h2>
 
           <div className="study_container">
-            {course?.data?.batchFeatures?.map((item, index) => {
+            {course?.data?.batchFeatures?.filter((i) =>
+              ["lecture", "note", "dpp", "quiz", "announcement", "community"]?.includes(i?.feature)
+            )?.map((item, index) => {
               return (
                 <div
                   className="study_box"
                   onClick={() => {
-                    if (item?.feature == 'community') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }
+                    if (item?.feature == 'community' || item?.feature == 'announcement') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }
 
                     else {
                       setShow({ classes: true, home: false, lecture: false, type: item?.feature })

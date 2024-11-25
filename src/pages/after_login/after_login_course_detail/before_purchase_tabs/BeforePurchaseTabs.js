@@ -67,7 +67,8 @@ export default function BeforePurchaseTabs({
   };
 
 
-  const { batchSlug } = useParams()
+  const { subCategorySlug } = useParams()
+
 
   return (
     <>
@@ -86,7 +87,7 @@ export default function BeforePurchaseTabs({
             <h1 className="before-purchase-h1">
               <IoArrowBack
                 onClick={() => {
-                  if (show?.type == 'community') {
+                  if (show?.type == 'community' || show?.type == 'announcement') {
                     setShow({ classes: false, home: true, lecture: false, type: show?.type });
                   }
                   else {
@@ -96,7 +97,7 @@ export default function BeforePurchaseTabs({
                 }}
                 className="back-arrow-btn"
               />
-              {show?.type == 'community' ? 'Go Back' : 'All Subjects'}
+              {(show?.type == 'community' || show?.type == 'announcement') ? 'Go Back' : 'All Subjects'}
               {" "}
             </h1>
             {/* <Tabs
@@ -131,8 +132,8 @@ export default function BeforePurchaseTabs({
         {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} />}
 
         {show?.type == 'community' && <PrePurchaseCommunity course={course} />}
-        {show?.type == 'announcement' && <BeforePurchaseAnnoucements batchSlug={batchSlug} />}
-        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={batchSlug} />}
+        {show?.type == 'announcement' && <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />}
+        {/* {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={batchSlug} />} */}
         {/* </CustomTabPanel> */}
       </div >
     </>
