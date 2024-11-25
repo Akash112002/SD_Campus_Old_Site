@@ -521,6 +521,7 @@
   .study_container {
     gap: 10px;
     display: flex;
+    flex-direction: row;
   }
 }
 

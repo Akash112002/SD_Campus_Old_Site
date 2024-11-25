@@ -58,3 +58,9 @@
 .before_class_box > p {
   color: var(--textGray);
 }
+
+@media (max-width: 550px) {
+  .before_class_container {
+    width: 100px;
+  }
+}

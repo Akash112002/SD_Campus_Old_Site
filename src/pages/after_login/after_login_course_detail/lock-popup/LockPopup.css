@@ -60,3 +60,27 @@
   color: #fff;
   border: 1px solid var(--primaryColor);
 }
+
+@media (max-width: 550px) {
+  .lock-popup-container {
+    width: 20rem;
+  }
+
+  .lock-popup-upper > img {
+    width: 6rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .lock-popup-container {
+    width: 16rem;
+  }
+
+  .lock-popup-upper > img {
+    width: 4rem;
+  }
+
+  .lock-popup-upper > h1 {
+    font-size: 1.3rem;
+  }
+}
