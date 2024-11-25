@@ -14,6 +14,8 @@ import toast from "react-hot-toast";
 import VideoModal from "../VideoModal";
 import lectureImg from "../../../../assets/lectures.png";
 
+import LockPopupModal from "../lock-popup/LockPopup";
+
 const BeforePurchaseLecture = ({ setShow, subjectId }) => {
   const classes = [
     {
@@ -104,6 +106,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                 </h1>
                 <p style={{ border: "1px solid #efefef" }}></p> */}
 
+        <LockPopupModal />
         <div className="before_classes_inner">
           {/* <h2>Select your subjects & Start learning </h2>{" "} */}
 
