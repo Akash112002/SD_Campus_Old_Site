@@ -112,7 +112,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
               {prePurchaseLecture?.data?.length > 0
                 ? prePurchaseLecture?.data?.map((item, index) => (
                     <div
-                      className="yt_box"
+                      className="lecture-box"
                       key={index}
                       onClick={() => {
                         if (index == 0) {
@@ -124,29 +124,42 @@ const BeforePurchaseLecture = ({ setShow, subjectId }) => {
                       }}
                     >
                       {/* <img src={ytposter} alt="ytPoster" /> */}
-                      <div>
+                      <div style={{ position: "relative" }}>
                         <img
-                          src={lockLecture}
+                          src={lectureImg}
                           alt="playbtn"
-                          className="play_btn_lecture"
+                          className="main-lecture-img"
                         />
-                      </div>
-                      <div className="yt_description" style={{ height: "60%" }}>
-                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
 
-                        <div className="lec-descrip-mid">
-                          <div className="lec-left-descrip">
-                            <span style={{ color: "#000" }}>
-                              {formatDateTime(item?.startDateTime)}
-                            </span>
-                          </div>
+                        {!index == 0 && (
+                          <img
+                            src={lockLecture}
+                            alt="playbtn"
+                            className="lock-lec-btn"
+                          />
+                        )}
+                      </div>
+                      <div
+                        className="lecture-descrip"
+                        style={{ height: "60%" }}
+                      >
+                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
+                        <div className="lecture-descrip-lower">
                           <div className="lec-right-descrip">
                             {" "}
                             <span>
-                              By: Govind Suman
+                              By:{" "}
+                              <span style={{ color: "var(--primaryColor)" }}>
+                                Govind Suman
+                              </span>
                               <span style={{ color: "#000" }}>
                                 {item?.teacher?.name ? item?.teacher?.name : ""}
                               </span>
+                            </span>
+                          </div>
+                          <div className="lec-left-descrip">
+                            <span style={{ color: "#000" }}>
+                              {formatDateTime(item?.startDateTime)}
                             </span>
                           </div>
                         </div>

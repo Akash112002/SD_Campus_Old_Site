@@ -263,9 +263,12 @@
 .study_box>p {
   font-size: 1.1rem;
 }
+.study_box > img {
+  width: 2.8rem;
+}
 
 .study_box_icon {
-  font-size: 2.5rem;
+  font-size: 2rem;
 }
 
 .course_details_faq {
