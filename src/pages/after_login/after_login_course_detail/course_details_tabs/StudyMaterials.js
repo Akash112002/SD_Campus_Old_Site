@@ -30,7 +30,7 @@ const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) =
 
           <div className="study_container">
             {course?.data?.batchFeatures?.filter((i) =>
-              ["lecture", "note", "dpp", "quiz", "announcement", "community"]?.includes(i?.feature)
+              ["lecture", "note", "dpp", "announcement", "community"]?.includes(i?.feature)
             )?.map((item, index) => {
               return (
                 <div

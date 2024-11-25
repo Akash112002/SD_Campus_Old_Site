@@ -129,7 +129,7 @@ const BeforePurchaseLecture = ({ setShow, subjectId, setLockModal, lockModal, co
                     {/* <img src={ytposter} alt="ytPoster" /> */}
                     <div style={{ position: "relative" }}>
                       <img
-                        src={lectureImg}
+                        src={item?.banner}
                         alt="playbtn"
                         className="main-lecture-img"
                       />
@@ -153,11 +153,11 @@ const BeforePurchaseLecture = ({ setShow, subjectId, setLockModal, lockModal, co
                           <span>
                             By:{" "}
                             <span style={{ color: "var(--primaryColor)" }}>
-                              Govind Suman
+                              {item?.teacher ? item?.teacher : ""}
                             </span>
-                            <span style={{ color: "#000" }}>
-                              {item?.teacher?.name ? item?.teacher?.name : ""}
-                            </span>
+                            {/* <span style={{ color: "#000" }}>
+                              {item?.teacher ? item?.teacher : ""}
+                            </span> */}
                           </span>
                         </div>
                         <div className="lec-left-descrip">

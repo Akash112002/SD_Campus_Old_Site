@@ -17,7 +17,7 @@ export default function LockPopupModal({ setLockModal, lockModal, text, course, 
 
   return (
     <div>
-      <Button onClick={handleOpen}>Open modal</Button>
+      {/* <Button onClick={handleOpen}>Open modal</Button> */}
       <Modal
         open={lockModal}
         onClose={handleClose}
