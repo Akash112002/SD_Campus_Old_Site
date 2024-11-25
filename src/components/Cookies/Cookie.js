@@ -33,22 +33,26 @@ const Cookie = () => {
     <>
       <div
         className="cookie_wrapper"
-        // style={{
-        //   display: cookiePermission ? "none" : '',
-        // }}
+        style={{
+          display: cookiePermission ? "none" : "",
+        }}
       >
         <Wrapper>
           <div className="cookie_container">
             <img src={cookie} alt="" />
             {/* <MdOutlineCookie size={20} className="cookie_icon" /> */}
             <p>
-              We care about your data, and we will only use cookies to improve
-              your experience. By using this website, you accept our .
+              This website uses cookies to ensure you get the best experience on
+              our website. 
             </p>
 
             <div className="cookie_btn">
-              <button onClick={handleAcceptCookies}>Accept</button>
-              <button onClick={handleRejectCookies}>Reject</button>
+              <button onClick={handleAcceptCookies} className="cookie-accept">
+                Accept
+              </button>
+              <button onClick={handleRejectCookies} className="cookie-reject">
+                Reject
+              </button>
             </div>
           </div>
         </Wrapper>{" "}

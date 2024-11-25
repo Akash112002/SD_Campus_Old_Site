@@ -268,15 +268,13 @@ export default function DoubtDetail({
   };
 
   const handleImageUpload = (event) => {
-    console.log("u called");
     const file = event.target.files[0];
     if (file) {
-      console.log("callled");
       const reader = new FileReader();
       reader.onload = (e) => {
-        console.log("yesss");
         setFile(file);
         setImage(e.target.result);
+        setEditImage(null);
       };
       reader.readAsDataURL(file);
     }
