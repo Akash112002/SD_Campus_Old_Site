@@ -36,7 +36,7 @@ export default function ImgModal({ imgsrc, setImgopen, imgopen }) {
       >
         <Box sx={style}>
           <IoClose onClick={handleClose} className="confirm-close img-modal" />{" "}
-          <img src={imgsrc} />
+          <img src={imgsrc} style={{ width: "100%" }} />
         </Box>
       </Modal>
     </div>

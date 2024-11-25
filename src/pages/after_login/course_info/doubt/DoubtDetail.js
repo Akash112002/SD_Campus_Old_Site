@@ -235,7 +235,7 @@ export default function DoubtDetail({
     if (isEditComment?.show) {
       if (!isEditComment?.replyComment) {
         // setImage(isEditComment?.data?.image)
-        setEditImage(isEditComment?.data?.image)
+        setEditImage(isEditComment?.data?.image);
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
@@ -268,13 +268,13 @@ export default function DoubtDetail({
   };
 
   const handleImageUpload = (event) => {
-    console.log('u called')
+    console.log("u called");
     const file = event.target.files[0];
     if (file) {
-      console.log('callled')
+      console.log("callled");
       const reader = new FileReader();
       reader.onload = (e) => {
-        console.log('yesss')
+        console.log("yesss");
         setFile(file);
         setImage(e.target.result);
       };
@@ -285,9 +285,13 @@ export default function DoubtDetail({
     setImage(null);
   };
 
-  console.log((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image))
+  console.log(
+    isEditComment?.show &&
+      !isEditComment?.replyComment &&
+      isEditComment?.data?.image
+  );
 
-  console.log(image)
+  console.log(image);
   return (
     <div className="doubt-detail">
       <ConfirmDialog
@@ -462,8 +466,8 @@ export default function DoubtDetail({
                                         height={20}
                                         width={20}
                                         onClick={() => {
-                                          setImgsrc(item?.image)
-                                          setImgopen(true)
+                                          setImgsrc(item?.image);
+                                          setImgopen(true);
                                         }}
                                       />
                                     )}
@@ -771,26 +775,6 @@ export default function DoubtDetail({
                   </p>{" "}
                 </div>
               )}
-              {(image || editImage) && <div className="cmnt-img-container">
-                {" "}
-                <div className="image-preview-container">
-                  <img
-                    src={
-                      editImage ? editImage : image
-                      // isEditComment?.show
-                      //   ? isEditComment?.data?.image
-                      //     ? uploadPic
-                      //     : isEditComment?.data?.image
-                      //   : uploadPic
-                    }
-                    alt="Uploaded"
-                    className="uploaded-image"
-                  />
-                  <button className="remove-btn" onClick={() => { if (editImage) { setEditImage(null) } else { handleRemoveImage() } }}>
-                    &times;
-                  </button>
-                </div>
-              </div>}
               {/* {((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <div className="cmnt-img-container">
                 {" "}
                 <div className="image-preview-container">
@@ -827,18 +811,18 @@ export default function DoubtDetail({
                       placeholder="Add Comment Here..."
                     />
                   </div>
-                  {(!isEditComment?.replyComment || replyComment == -1) && < div
-                    className="cmnt-upload-icon"
-                    onClick={() =>
-                      document.getElementById("file-input").click()
-                    }
-                  >
-                    {/* <CgAttachment /> */}
-                    {/* {(!image && <FaRegImage className="upload-pic-icon" />)} */}
-                    <FaRegImage className="upload-pic-icon" />
-
-
-                  </div>}
+                  {(!isEditComment?.replyComment || replyComment == -1) && (
+                    <div
+                      className="cmnt-upload-icon"
+                      onClick={() =>
+                        document.getElementById("file-input").click()
+                      }
+                    >
+                      {/* <CgAttachment /> */}
+                      {/* {(!image && <FaRegImage className="upload-pic-icon" />)} */}
+                      <FaRegImage className="upload-pic-icon" />
+                    </div>
+                  )}
                   <input
                     type="file"
                     id="file-input"
@@ -856,8 +840,39 @@ export default function DoubtDetail({
               </div>
             </div>
           </div>
+          {(image || editImage) && (
+            <div className="cmnt-img-container">
+              {" "}
+              <div className="image-preview-container">
+                <img
+                  src={
+                    editImage ? editImage : image
+                    // isEditComment?.show
+                    //   ? isEditComment?.data?.image
+                    //     ? uploadPic
+                    //     : isEditComment?.data?.image
+                    //   : uploadPic
+                  }
+                  alt="Uploaded"
+                  className="uploaded-image"
+                />
+                <button
+                  className="remove-btn"
+                  onClick={() => {
+                    if (editImage) {
+                      setEditImage(null);
+                    } else {
+                      handleRemoveImage();
+                    }
+                  }}
+                >
+                  &times;
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      </Modal >
-    </div >
+      </Modal>
+    </div>
   );
 }
