@@ -34,6 +34,8 @@ const QualityCourse = () => {
                     navigate(
                       `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=get-started_home-page`
                     );
+                  } else {
+                    navigate("/learning/home/1")
                   }
                 }}
                 className="btn-three"

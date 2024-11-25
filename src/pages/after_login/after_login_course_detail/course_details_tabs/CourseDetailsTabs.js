@@ -86,7 +86,7 @@ export default function CourseDetailsTabs({
         >
           <Tab label="Info" {...a11yProps(0)} />
           {/* <Tab label="Validity" {...a11yProps(1)} /> */}
-          <Tab label="Study Material" {...a11yProps(1)} />
+          <Tab label="Resources" {...a11yProps(1)} />
           <Tab label="Demo Videos" {...a11yProps(2)} />
           <Tab label="Top Educators" {...a11yProps(3)} />
           {/* <Tab label="Community" {...a11yProps(4)} /> */}

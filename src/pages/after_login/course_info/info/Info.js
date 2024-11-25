@@ -74,14 +74,12 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${
-                      data?.slug || "batch-name"
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
                     }`
                   );
                   navigator.clipboard.writeText(`${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${
-                    data?.slug || "batch-name"
-                  }`);
+                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                    }`);
                   toast.success("Copied");
                 }}
               />
@@ -186,12 +184,17 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
         </div>
 
         <div>
-          {" "}
-          <TodayClasses todayClasses={data?.todayLectures} />
+          {data?.todayLectures?.length > 0 &&
+            <TodayClasses todayClasses={data?.todayLectures} />
+          }
         </div>
 
         <div>
-          <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
+          {
+            data?.upcomingLectures?.length > 0 &&
+            <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
+          }
+
         </div>
       </div>
     </>

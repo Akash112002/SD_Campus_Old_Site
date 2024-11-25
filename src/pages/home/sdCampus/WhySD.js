@@ -10,16 +10,16 @@ import p4 from "../../../assets/why sd/4.png";
 import p5 from "../../../assets/why sd/5.png";
 import p6 from "../../../assets/why sd/6.png";
 import mainimg from "../../../assets/whysd.png";
-
+import { useNavigate } from "react-router-dom";
 const WhySD = () => {
-  const videoUrls = [
-    "https://www.youtube.com/embed/nj0BDbqmy9k",
-    "https://www.youtube.com/embed/EFyAN4NyX04",
-    "https://www.youtube.com/embed/9-W3vHU8pkA",
-    "https://www.youtube.com/embed/rnh0961GmJM",
-    "https://www.youtube.com/embed/bNg-p69Ueh8",
-  ];
-
+  // const videoUrls = [
+  //   "https://www.youtube.com/embed/nj0BDbqmy9k",
+  //   "https://www.youtube.com/embed/EFyAN4NyX04",
+  //   "https://www.youtube.com/embed/9-W3vHU8pkA",
+  //   "https://www.youtube.com/embed/rnh0961GmJM",
+  //   "https://www.youtube.com/embed/bNg-p69Ueh8",
+  // ];
+  const navigate = useNavigate()
   const settings = {
     infinite: true,
     autoplay: true,
@@ -72,17 +72,17 @@ const WhySD = () => {
     "#F2ECFF",
   ];
 
-  const [randomVideoUrl, setRandomVideoUrl] = useState("");
+  // const [randomVideoUrl, setRandomVideoUrl] = useState("");
 
-  useEffect(() => {
-    // Function to get a random item from an array
-    const getRandomItem = (array) => {
-      return array[Math.floor(Math.random() * array.length)];
-    };
+  // useEffect(() => {
+  //   // Function to get a random item from an array
+  //   const getRandomItem = (array) => {
+  //     return array[Math.floor(Math.random() * array.length)];
+  //   };
 
-    // Set a random video URL when the component mounts
-    setRandomVideoUrl(getRandomItem(videoUrls));
-  }, []); // Empty dependency array ensures this runs only once on mount
+  //   // Set a random video URL when the component mounts
+  //   setRandomVideoUrl(getRandomItem(videoUrls));
+  // }, []); // Empty dependency array ensures this runs only once on mount
 
   return (
     <>
@@ -159,7 +159,14 @@ const WhySD = () => {
             </div>
           </div>
 
-          <button>get started</button>
+          <button onClick={() => {
+
+            if (localStorage.getItem('isLoggedIn')) {
+              navigate('/learning/home/0')
+            } else {
+              navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=why_sd_home-page`)
+            }
+          }}>get started</button>
         </div>
       </div>
     </>

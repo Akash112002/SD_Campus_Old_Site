@@ -1,4 +1,4 @@
-.before_class_wrapper > h1 {
+.before_class_wrapper>h1 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -15,7 +15,7 @@
   box-shadow: 1px 5px 12px 3px rgba(54, 54, 54, 0.1);
 }
 
-.before_classes_inner > h2 {
+.before_classes_inner>h2 {
   padding: 1.2rem;
   font-size: 1.4rem;
 }
@@ -48,24 +48,25 @@
   cursor: pointer;
 }
 
-.before_class_box > img {
+.before_class_box>img {
   width: 4rem;
   border-radius: 4px;
 }
 
-.before_class_box > h2 {
+.before_class_box>h2 {
   font-size: 1.2em;
   margin-top: 5px;
 }
 
-.before_class_box > p {
+.before_class_box>p {
   color: var(--textGray);
 }
 
-.yt_box > div > img {
+.yt_box>div>img {
   width: 5rem;
 }
-.yt_box > div {
+
+.yt_box>div {
   margin-top: 10px;
 }
 
@@ -79,6 +80,7 @@
 
 .main-lecture-img {
   width: 100%;
+  border-radius: 5px 5px 0px 0px;
 }
 
 .lock-lecture {
@@ -94,7 +96,8 @@
   gap: 0.8rem;
   margin-top: 10px;
 }
-.lecture-descrip > h1 {
+
+.lecture-descrip>h1 {
   font-size: 1.2rem;
 }
 
@@ -114,12 +117,13 @@
 
 .lock-lec-btn {
   position: absolute;
-
-  bottom: 10%;
-  right: 3%;
+  top: 0;
+  left: 0;
+  /* bottom: 10%;
+  right: 3%; */
   /* width: 5rem; */
-  z-index: 1000;
-  width: 2.5rem;
+  /* z-index: 1000; */
+  width: 4rem;
 }
 
 @media (max-width: 768px) {
@@ -128,11 +132,13 @@
     width: 170px;
     padding: 10px;
   }
-  .before_class_box > img {
+
+  .before_class_box>img {
     width: 3.5rem;
     border-radius: 4px;
   }
-  .before_class_box > h2 {
+
+  .before_class_box>h2 {
     font-size: 1.1em;
     margin-top: 5px;
   }
@@ -145,24 +151,28 @@
     padding: 10px;
     gap: 7px;
   }
-  .before_class_box > img {
+
+  .before_class_box>img {
     width: 3rem;
     border-radius: 4px;
   }
-  .before_class_box > h2 {
+
+  .before_class_box>h2 {
     font-size: 1em;
     margin-top: 5px;
   }
-  .before_class_box > p {
+
+  .before_class_box>p {
     font-size: 0.8rem;
   }
-  .before_classes_inner > h2 {
+
+  .before_classes_inner>h2 {
     font-size: 1.2rem;
   }
 }
 
 @media (max-width: 350px) {
-  .before_classes_inner > h2 {
+  .before_classes_inner>h2 {
     font-size: 1.1rem;
   }
 }

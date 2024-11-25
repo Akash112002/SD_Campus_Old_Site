@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Result.css";
 import resultImg from "../../../assets/sainik_school_result.png";
+import upResult from "../../../assets/up_police.jpg"
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
@@ -18,7 +19,7 @@ const Result = () => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
-  const result_category = ["SAINIK SCHOOL"];
+  const result_category = ["SAINIK SCHOOL", "UP POLICE"];
 
   const handleDivClick = (index) => {
     setSelectedDiv(index);
@@ -49,11 +50,11 @@ const Result = () => {
         <div className="result_pic" data-aos="fade-up">
           <Slider {...settings}>
             <div className="result_img">
+              <img src={upResult} alt="result" />{" "}
+            </div>
+            <div className="result_img">
               <img src={resultImg} alt="result" />{" "}
             </div>
-            {/* <div className="result_img">
-              <img src={resultImg} alt="result" />{" "}
-            </div> */}
           </Slider>
         </div>
       </div>

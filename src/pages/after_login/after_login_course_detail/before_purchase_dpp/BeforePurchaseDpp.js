@@ -16,6 +16,8 @@ import lockPdf from "../../../../assets/lock-pdf.png";
 import dppIcon from "../../../../assets/dpp.png";
 import toast from "react-hot-toast";
 import LockPopupModal from "../lock-popup/LockPopup";
+import lockLecture from "../../../../assets/lock-lec.png";
+import './BeforePurchaseDPP.css'
 
 const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selectedValidity }) => {
   const { subCategorySlug } = useParams();
@@ -121,7 +123,13 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
                             }
                           }}
                         >
-                          <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                          {!index == 0 ? (
+                            <img
+                              src={lockLecture}
+                              alt="playbtn"
+                              className="lock-icon"
+                            />
+                          ) : <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />}
                         </span>
                       </div>
                     </div>

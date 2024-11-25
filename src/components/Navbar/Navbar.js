@@ -341,7 +341,7 @@ const Navbar = ({ from, campaign }) => {
                 // to={`/login?ref=${window.location.href}`}
                 to={`/login?ref=${window?.location?.origin}/learning${window.location.pathname}&source=${window.location.href}`}
               >
-                <p className="reg_btn ">SignUp</p>
+                <p className="reg_btn ">Register/Login</p>
               </NavLink>
             </div>
           )}
@@ -358,21 +358,22 @@ const Navbar = ({ from, campaign }) => {
                   gap: "5px",
                 }}
               >
+                <p
+                  style={{ fontWeight: "600" }}
+                  className="navbar-username-text"
+                >
+                  {"Hi, "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
                 <Avatar
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
                   className=""
                   sx={{ height: 35, width: 35, cursor: "pointer" }}
-                  src={avatar}
+                  src={details.profilePhoto ?? avatar}
                 />{" "}
-                <p
-                  style={{ fontWeight: "600" }}
-                  className="navbar-username-text"
-                >
-                  {" "}
-                  {name ? name?.split(" ")[0] : "Me"}
-                </p>
+
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
@@ -404,6 +405,7 @@ const Navbar = ({ from, campaign }) => {
                 horizontal: "left",
               }}
               sx={{ padding: "10px" }}
+              style={{ marginLeft: '2.5rem', marginTop: '0.5rem' }}
             >
               {isLoggedIn !== null && (
                 <>

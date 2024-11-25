@@ -31,6 +31,7 @@ import Loader from "../../components/Loader/Loader";
 import { pushToDataLayer } from "../../gtm/gtm";
 import SubCategory from "../../components/SubCategory/SubCategory";
 import Faq from "../courses/asked_Ques/Faq";
+import TestimonialNew from "../home/testimonial/TestimonialNew";
 const style = {
   position: "absolute",
   top: "40%",
@@ -348,10 +349,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
-                              ? `${item.linkWith}`
-                              : "#"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
+                                  ? `${item.linkWith}`
+                                  : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -428,10 +429,9 @@ const CategoryPage = ({ title, from }) => {
                       setSelectedCategoryId(currentCategory?.id);
                       setDropDownCategory(currentCategory?.slug);
                       navigate(
-                        `/learning/${
-                          currentCategory?.slug !== ""
-                            ? currentCategory?.slug
-                            : "category"
+                        `/learning/${currentCategory?.slug !== ""
+                          ? currentCategory?.slug
+                          : "category"
                         }`,
                         {
                           state: {
@@ -442,10 +442,9 @@ const CategoryPage = ({ title, from }) => {
                       );
                     } else {
                       navigate(
-                        `/${
-                          currentCategory?.slug !== ""
-                            ? currentCategory?.slug
-                            : "category"
+                        `/${currentCategory?.slug !== ""
+                          ? currentCategory?.slug
+                          : "category"
                         }`,
                         {
                           state: {
@@ -493,8 +492,8 @@ const CategoryPage = ({ title, from }) => {
                     {from !== "sub"
                       ? courses?.data?.batches[0]?.category?.title
                       : currentCategory?.subCategories?.filter((i) =>
-                          location?.state?.name == i.title ? i.title : ""
-                        )?.[0]?.title}
+                        location?.state?.name == i.title ? i.title : ""
+                      )?.[0]?.title}
                   </span>
                 )}
               </p>
@@ -507,8 +506,8 @@ const CategoryPage = ({ title, from }) => {
                       {from !== "sub"
                         ? courses?.data?.batches[0]?.category?.title
                         : currentCategory?.subCategories?.filter((i) =>
-                            location?.state?.name == i.title ? i.title : ""
-                          )?.[0]?.title}
+                          location?.state?.name == i.title ? i.title : ""
+                        )?.[0]?.title}
                     </span>
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
@@ -561,9 +560,8 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </div>
               <div
-                className={`${
-                  isFixed ? "bottom-category-fix" : "bottom-category-container"
-                }`}
+                className={`${isFixed ? "bottom-category-fix" : "bottom-category-container"
+                  }`}
               >
                 {" "}
                 <SubCategory data={currentCategory} />
@@ -595,9 +593,8 @@ const CategoryPage = ({ title, from }) => {
           </div>
 
           <div
-            className={`new-courses-upper-container ${
-              isFixed ? "new-courses-upper-container-fixed" : ""
-            }`}
+            className={`new-courses-upper-container ${isFixed ? "new-courses-upper-container-fixed" : ""
+              }`}
           >
             {" "}
             <div className="category_upper_part">
@@ -705,8 +702,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                    ? freeCoursesData
-                    : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
@@ -772,11 +769,11 @@ const CategoryPage = ({ title, from }) => {
           )} */}
           <div>
             <Wrapper>
-              <Testimonial />
+              <TestimonialNew />
             </Wrapper>
           </div>
 
-          <div
+          {/* <div
             className="top_educators_yt"
             data-aos="fade-right"
             id="liveclasses"
@@ -784,9 +781,9 @@ const CategoryPage = ({ title, from }) => {
             <Wrapper>
               <div className="top_educators_yt_upper">
                 <h1>Free Live Classes from youtube</h1>
-                {/* <NavLink to="./view-all">
+                <NavLink to="./view-all">
                     <p>View All</p>
-                  </NavLink> */}
+                  </NavLink>
               </div>
 
               <div className="top_educators_yt_container">
@@ -823,7 +820,7 @@ const CategoryPage = ({ title, from }) => {
                 ))}
               </div>
             </Wrapper>
-          </div>
+          </div> */}
 
           <div className="book_counselling_category">
             <Wrapper>

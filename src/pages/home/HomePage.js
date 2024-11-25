@@ -373,7 +373,7 @@ const HomePage = () => {
 
         <Wrapper> {/* <YT_Player /> */}</Wrapper>
 
-        <Cookie />
+        {/* <Cookie /> */}
         <Footer />
       </div>
     </>

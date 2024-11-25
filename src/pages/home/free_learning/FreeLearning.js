@@ -22,7 +22,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_campaign', 'sdcampusweb')
                 Cookies.set('utm_source', 'Free_Courses-home_page')
                 Cookies.set('utm_medium', 'Free_Courses-home_page')
-                navigate(`/login?ref=${window.location.href}`);
+                navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_courses`);
               }
 
             }}
@@ -42,7 +42,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_source', 'Free_Live_Classes-home_page')
                 Cookies.set('utm_medium', 'Free_Live_Classes-home_page')
                 navigate(
-                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}`
+                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_live_classes`
                 );
               }
             }}
@@ -57,7 +57,7 @@ const FreeLearning = () => {
           <div
             className="free_learning_box"
             onClick={() => {
-              window.location.href = "https://store.sdcampus.com";
+              window.location.href = "https://sdpublication.com?utm_source=campuswebsite_homepage_reference_books&utm_medium=reference_books&utm_campaign=campuswebsite_homepage";
             }}
           >
             <div className="icon_bg">
@@ -75,7 +75,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_source', 'Free_Notes-home_page')
                 Cookies.set('utm_medium', 'Free_Notes-home_page')
                 navigate(
-                  `/login?ref=${window.location.host}/learning/${window?.location?.pathname}`
+                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_notes`
                 );
               }
             }}

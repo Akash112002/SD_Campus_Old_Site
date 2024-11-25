@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import CryptoJS from "crypto-js";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 import { pushToDataLayer } from "../../../../gtm/gtm";
+import lectureImg from "../../../../assets/lecture_default.jpg"
 
 let dayjs = require("dayjs");
 var isBetween = require("dayjs/plugin/isBetween");
@@ -68,25 +69,6 @@ const TodayClasses = ({ todayClasses }) => {
       // window.open(`/live/${item?.commonName}`)
     }
 
-    // const curr_date = dayjs().format('DD-MM-YYYY HH:mm:ss');
-
-    // if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBetween(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'), dayjs(item?.ending_date, 'DD-MM-YYYY HH:mm:ss'))) {
-    // if (item?.lecture_type == 'TWOWAY') {
-    //   window.location.href = `/two-way/${item?._id}/${item?.batchDetails?.batchSlug}`
-    //   // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
-    // }
-    // if (item?.lecture_type == 'YT') {
-    //   let secretKey = "SDCAMPUS"
-    //   let hashKey = CryptoJS.AES.encrypt(String(item?._id), secretKey).toString()
-    //   const hasKeyText = CryptoJS.enc.Base64.stringify(CryptoJS.enc.Utf8.parse(hashKey));
-    //   navigate(`/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`)
-    // }
-
-    // } else if (dayjs(curr_date, 'DD-MM-YYYY HH:mm:ss')?.isBefore(dayjs(item?.starting_date, 'DD-MM-YYYY HH:mm:ss'))) {
-    //   toast.error(`Lecture is scheduled for ${item?.starting_date}`)
-    // } else {
-    //   toast.error('Time exceeded..')
-    // }
   };
   return (
     <>
@@ -107,18 +89,22 @@ const TodayClasses = ({ todayClasses }) => {
                     {item.banner ? (
                       <img
                         src={item?.banner}
-                        style={{ width: "200px", height: "100%" }}
+                        style={{ width: "100%", height: "100%" }}
                         alt="img"
                       />
                     ) : (
-                      ""
+                      <img
+                        src={lectureImg}
+                        style={{ width: "100%", height: "100%" }}
+                        alt="img"
+                      />
                     )}
                   </div>
                   <div className="class_descrip">
                     <h2>
                       {item?.lecture_title
-                        ? item.lecture_title
-                        : item.lectureTitle}
+                        ? item?.lecture_title
+                        : item?.lectureTitle}
                     </h2>
                     <p>
                       <IoMdTime className="class_timimg_icon" />

@@ -23,6 +23,7 @@ import { useNavigate } from "react-router-dom";
 import TodayClasses from "./today_classes/TodayClasses";
 import Banner from "../../home/banner/Banner";
 import { pushToDataLayer } from "../../../gtm/gtm";
+import lectureImg from "../../../assets/lecture_default.jpg"
 
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
@@ -59,7 +60,7 @@ const Home = ({ from, todayClasses }) => {
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Teaching Exams",
-      subs: "165K+",
+      subs: "178K+",
       videos: "7.5K",
       subLink:
         "https://www.youtube.com/channel/UC1o9hfvby_ns1sJIKEq9LFQ?sub_confirmation=1",
@@ -69,17 +70,17 @@ const Home = ({ from, todayClasses }) => {
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
       title: "SD Campus",
-      subs: "32.1K+ ",
+      subs: "44.4K+ ",
       videos: "1.3K",
       subLink:
         "https://www.youtube.com/channel/UCXi36lfrMGc3oH-OFC_1EtA?sub_confirmation=1",
     },
     {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_store_logo_1721484971.jpg",
-      title: "SD Store",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdpublication-logo.png",
+      title: "SD Publication",
       subs: "6K+",
       videos: "200+",
-      subLink: "https://www.youtube.com/@sdstore_official",
+      subLink: "https://www.youtube.com/@sdpublication",
     },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
@@ -146,43 +147,9 @@ const Home = ({ from, todayClasses }) => {
           </Wrapper>
         </section> */}
 
-        {/* <div className="today_classes_wrapper">
-          <div className="today_classes">
-            <h1>Today’s Classes</h1>
-            <p style={{ border: "1px solid #dfdfdf" }}></p>
-
-            <div className="today_classes_container">
-              {todayClasses?.length > 0 ? todayClasses?.map((item, index) => (
-                <div className="today_class_box" key={index}>
-                  <div>
-                    <img
-                      src={item.banner}
-                      style={{ width: "150px", height: "100%" }}
-                      alt="img"
-                    />
-                  </div>
-                  <div className="class_descrip">
-                    <h2>{item.lecture_title}</h2>
-                    <p>
-                      <IoMdTime className="class_timimg_icon" />
-                      {item.starting_date?.split(" ")[1]} to{" "}
-                      {item?.ending_date?.split(" ")[1]}
-                    </p>
-                  </div>
-                </div>
-              )) : <div className="today_class_box" >
-                <div>
-                  <img src={notfoundimg} style={{ width: '100px', height: '50%' }} alt="img" />
-                </div>
-                <div className="class_descrip" style={{ fontSize: '15px', fontWeight: '700' }}>
-                  No Classes Scheduled for today
-                </div>
-              </div>}
-            </div>
-          </div>
-        </div> */}
-        {dropdownCategory == "" && <TodayClasses todayClasses={todayClasses} />}
-
+        {todayClasses?.length > 0 &&
+          <TodayClasses todayClasses={todayClasses} />
+        }
         <div className="offering_courses_wrapper">
           <div>
             <h1>
@@ -198,10 +165,9 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${
-                      dropdownCategory == ""
-                        ? courses?.data?.batches?.[0]?.category?.slug
-                        : dropdownCategory
+                    `/learning/home/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
                     }/view-more/0`
                   )
                 }

@@ -136,20 +136,20 @@ const LoginDrawer = () => {
       <Toaster />
 
       <HeadProvider>
-        <Link rel="icon" href="https://store.sdcampus.com/favicon.ico" />
+        <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
         <Link
           rel="apple-touch-icon"
-          href="https://store.sdcampus.com/logo.png"
+          href="https://www.sdcampus.com/logo.png"
         />
         <Link rel="manifest" href="./site.webmanifest" />
         <Title>
-          SD Store: India's Premier Budget-Friendly E-Commerce Platform for
-          Students
+          SD Campus: India’s Most Affordable Ed-tech Platform for School and
+          Government Entrance Examinations
         </Title>
         <Meta
           name="description"
-          content="Stationery Items, Study Material for All Government Exams, Affordable Online Shopping, Science Experiment Kit, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more."
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
         />
         <Meta
           name="keywords"
@@ -161,19 +161,20 @@ const LoginDrawer = () => {
         />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
-        <Meta property="og:site_name" content="SD Store" />
+        <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
         <Meta
           property="og:title"
-          content="SD Store: India's Premier Budget-Friendly E-Commerce Platform for Students"
+          content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government Entrance
+    Examinations"
         />
         <Meta
           property="og:description"
-          content="Stationery Items, Study Material for All Government Exams, Affordable Online Shopping, Science Experiment Kit, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more."
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
         />
         <Meta
           property="og:image"
-          content="https://store.sdcampus.com/logo.png"
+          content="https://www.sdcampus.com/feature_image.png"
         />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
@@ -181,15 +182,16 @@ const LoginDrawer = () => {
         <Meta name="twitter:card" content="summary_large_image" />
         <Meta
           name="twitter:title"
-          content="SD Store: India's Premier Budget-Friendly E-Commerce Platform for Students"
+          content="SD Campus:India’s Most Affordable Ed-tech Platform for School and Government
+    Entrance Examinations"
         />
         <Meta
           name="twitter:description"
-          content="Stationery Items, Study Material for All Government Exams, Affordable Online Shopping, Science Experiment Kit, Coffee Mug, Water Bottle, Study Table, Laptop Table, and more."
+          content="SD Campus is India’s premier online learning platform. Trusted by thousands of students, SD Campus provides quality learning programs for school students for JNV and Sainik School admission tests. Apart from that we also provide Online Coaching for various government competitive exams including SSC, Defence, Teaching, Railway, Police, etc."
         />
         <Meta
           name="twitter:image"
-          content="https://store.sdcampus.com/logo.png"
+          content="https://www.sdcampus.com/feature_image.png"
         />
       </HeadProvider>
 

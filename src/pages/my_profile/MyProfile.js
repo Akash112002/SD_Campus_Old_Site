@@ -140,7 +140,7 @@ const MyProfile = ({ from }) => {
                   marginTop: "3px",
                 }}
               >
-                {myProfileData?.enrollId}
+                <strong>Enroll Id:</strong> {myProfileData?.enrollId}
               </p>
             </div>
             <div className="profile_lower" onClick={() => handleOpen()}>

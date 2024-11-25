@@ -12,7 +12,7 @@ import lockLecture from "../../../../assets/lock-lec.png";
 import lectureIcon from "../../../../assets/lecture.png";
 import toast from "react-hot-toast";
 import VideoModal from "../VideoModal";
-import lectureImg from "../../../../assets/lectures.png";
+import lectureImg from "../../../../assets/lecture_default.jpg";
 
 import LockPopupModal from "../lock-popup/LockPopup";
 
@@ -118,7 +118,7 @@ const BeforePurchaseLecture = ({
           lockModal={lockModal}
           selectedValidity={selectedValidity}
           course={course}
-          text="notes"
+          text="Classes"
         />
         <div className="before_classes_inner">
           {/* <h2>Select your subjects & Start learning </h2>{" "} */}
@@ -127,61 +127,61 @@ const BeforePurchaseLecture = ({
             <div className="before_class_container">
               {prePurchaseLecture?.data?.length > 0
                 ? prePurchaseLecture?.data?.map((item, index) => (
-                    <div
-                      className="lecture-box"
-                      key={index}
-                      onClick={() => {
-                        if (index == 0) {
-                          setLink(item?.link);
-                          setOpen(true);
-                        } else {
-                          setLockModal(true);
-                        }
-                      }}
-                    >
-                      {/* <img src={ytposter} alt="ytPoster" /> */}
-                      <div style={{ position: "relative" }}>
-                        <img
-                          src={item?.banner}
-                          alt="banner"
-                          className="main-lecture-img"
-                        />
+                  <div
+                    className="lecture-box"
+                    key={index}
+                    onClick={() => {
+                      if (index == 0) {
+                        setLink(item?.link);
+                        setOpen(true);
+                      } else {
+                        setLockModal(true);
+                      }
+                    }}
+                  >
+                    {/* <img src={ytposter} alt="ytPoster" /> */}
+                    <div style={{ position: "relative" }}>
+                      <img
+                        src={item.banner ?? lectureImg}
+                        alt="banner"
+                        className="main-lecture-img"
+                      />
 
-                        {!index == 0 && (
-                          <img
-                            src={lockLecture}
-                            alt="lockbutton"
-                            className="lock-lec-btn"
-                          />
-                        )}
-                      </div>
-                      <div
-                        className="lecture-descrip"
-                        style={{ height: "60%" }}
-                      >
-                        <h1 style={{ color: "#000" }}>{item?.title}</h1>
-                        <div className="lecture-descrip-lower">
-                          <div className="lec-right-descrip">
-                            {" "}
-                            <span>
-                              By:{" "}
-                              <span style={{ color: "var(--primaryColor)" }}>
-                                {item?.teacher ? item?.teacher : ""}
-                              </span>
-                              {/* <span style={{ color: "#000" }}>
+                      {!index == 0 && (
+                        <img
+                          src={lockLecture}
+                          alt="lockbutton"
+                          className="lock-lec-btn"
+                        />
+                      )}
+                    </div>
+                    <div
+                      className="lecture-descrip"
+                      style={{ height: "60%" }}
+                    >
+                      <h1 style={{ color: "#000" }}>{item?.title}</h1>
+                      <div className="lecture-descrip-lower">
+                        <div className="lec-right-descrip">
+                          {" "}
+                          <span>
+                            By:{" "}
+                            <span style={{ color: "var(--primaryColor)" }}>
+                              {item?.teacher ? item?.teacher : ""}
+                            </span>
+                            {/* <span style={{ color: "#000" }}>
                               {item?.teacher ? item?.teacher : ""}
                             </span> */}
-                            </span>
-                          </div>
-                          <div className="lec-left-descrip">
-                            <span style={{ color: "#000" }}>
-                              {formatDateTime(item?.startDateTime)}
-                            </span>
-                          </div>
+                          </span>
+                        </div>
+                        <div className="lec-left-descrip">
+                          <span style={{ color: "#000" }}>
+                            {formatDateTime(item?.startDateTime)}
+                          </span>
                         </div>
                       </div>
                     </div>
-                  ))
+                  </div>
+                ))
                 : "No Lecture"}
             </div>
           ) : (

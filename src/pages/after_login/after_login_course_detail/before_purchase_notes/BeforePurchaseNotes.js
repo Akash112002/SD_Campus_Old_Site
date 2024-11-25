@@ -22,6 +22,8 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import toast from "react-hot-toast";
 import LockPopupModal from "../lock-popup/LockPopup";
+import lockLecture from "../../../../assets/lock-lec.png";
+import './BeforePurchaseNotes.css'
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
 
@@ -86,9 +88,9 @@ const BeforePurchaseNotes = ({ subjectId, setLockModal, lockModal, course, selec
 
   return (
     <>
-      <div className="notes_wrapper" style={{ height: "60vh" }}>
+      <div className="notes_wrapper" >
         <Wrapper>
-          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='dpp' selectedValidity={selectedValidity} course={course} />
+          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='Notes' selectedValidity={selectedValidity} course={course} />
           {prePurchaseNotes?.data?.length > 0 ? (
             <div className="pdf_download_container">
               {prePurchaseNotes?.data?.length > 0
@@ -149,7 +151,14 @@ const BeforePurchaseNotes = ({ subjectId, setLockModal, lockModal, course, selec
                                 }
                               }}
                             >
-                              <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                              {!index == 0 ? (
+                                <img
+                                  src={lockLecture}
+                                  alt="playbtn"
+                                  className="lock-icon"
+                                />
+                              ) : <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />}
+
                             </span>
                             {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
                           </div>

@@ -266,7 +266,7 @@ const NavBar = ({ from, width }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-                // ref={popupRef}
+              // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -331,7 +331,7 @@ const NavBar = ({ from, width }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">SignUp</p>
+                <p className="reg_btn">Register/Login</p>
               </NavLink>
             </div>
           )}
@@ -348,18 +348,19 @@ const NavBar = ({ from, width }) => {
                   gap: "5px",
                 }}
               >
+
+                <p style={{ fontWeight: "600" }} className="name-in-navbar">
+                  {"Hi, "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
                 <Avatar
                   className="after-login-user-icon"
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
                   sx={{ width: 35, height: 35, cursor: "pointer" }}
-                  src={avatar}
-                ></Avatar>{" "}
-                <p style={{ fontWeight: "600" }} className="name-in-navbar">
-                  {" "}
-                  {name ? name?.split(" ")[0] : "Me"}
-                </p>
+                  src={details.profilePhoto ?? avatar}
+                ></Avatar>
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
@@ -390,6 +391,7 @@ const NavBar = ({ from, width }) => {
                 vertical: "bottom",
                 horizontal: "left",
               }}
+              style={{ marginLeft: '2.5rem', marginTop: '0.5rem' }}
             >
               {isLoggedIn !== null && (
                 <>

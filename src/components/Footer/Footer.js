@@ -243,7 +243,7 @@ const Footer = () => {
                 </div>
 
                 <div className="policies1">
-                  <h3>Policies</h3>
+                  <h3>Company Policies</h3>
                   <NavLink to="/terms-and-conditions">
                     <p>Terms & Conditions</p>
                   </NavLink>
@@ -264,18 +264,18 @@ const Footer = () => {
                     <p>Mock Tests</p>
                   </NavLink>
 
-                  <NavLink to="https://store.sdcampus.com/book?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
+                  <NavLink to="https://sdpublication.com/book?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
                     <p>Study Material</p>
                   </NavLink>
-                  <p>Stationery Items</p>
+                  {/* <p>Stationery Items</p> */}
                 </div>
 
                 <div className="courses1">
                   <h3>Our Products</h3>
-                  <NavLink to="https://www.sdcampus.com/learning">
+                  <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.app">
                     <p>SD Campus Learning App</p>
                   </NavLink>
-                  <NavLink to="https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">
+                  <NavLink to="https://play.google.com/store/apps/details?id=com.sdcampus.parents">
                     <p>SD Parent App</p>
                   </NavLink>
                 </div>
@@ -287,7 +287,7 @@ const Footer = () => {
                 opacity: "30%",
               }}
             ></p>
-            <div className="footer-lower">
+            {/* <div className="footer-lower">
               <div className="school-enterance">
                 <h3>School Entrance Books</h3>
                 <p> CBSE Class 10 PYQs</p>
@@ -331,7 +331,7 @@ const Footer = () => {
                 border: "1px solid var(--primaryColor) ",
                 opacity: "30%",
               }}
-            ></p>
+            ></p> */}
             <div className="copy-right">
               <p style={{ textAlign: "center", paddingTop: "5px" }}>
                 {" "}
