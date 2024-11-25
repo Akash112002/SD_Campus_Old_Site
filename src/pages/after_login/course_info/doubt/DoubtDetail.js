@@ -782,7 +782,7 @@ export default function DoubtDetail({
                       placeholder="Add Comment Here..."
                     />
                   </div>
-                  <div
+                  {(!isEditComment?.replyComment || replyComment == -1) && < div
                     className="cmnt-upload-icon"
                     onClick={() =>
                       document.getElementById("file-input").click()
@@ -817,7 +817,7 @@ export default function DoubtDetail({
                     /></> : <FaRegImage className="upload-pic-icon" />)}
 
 
-                  </div>
+                  </div>}
                   <input
                     type="file"
                     id="file-input"
@@ -836,7 +836,7 @@ export default function DoubtDetail({
             </div>
           </div>
         </div>
-      </Modal>
-    </div>
+      </Modal >
+    </div >
   );
 }
