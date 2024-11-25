@@ -2957,6 +2957,33 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [announcementsOfBatch, setAnnouncementsOfBatch] = useState()
+  const getAnnouncementsOfBatch = async (batchSlug) => {
+    setLoading(true);
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getAnnouncementsOfBatchO/${batchSlug}`,
+        config
+      )
+      .then((res) => {
+        // setBlog(res?.data?.data);
+
+        setAnnouncementsOfBatch(res?.data?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+
+
   const [loadingForTwoWay, setLoadingForTwoWay] = useState(true);
   const getLectureById = async (id, slug, from = "") => {
     setLoadingForTwoWay(true);
@@ -3008,6 +3035,31 @@ export const CoursesDataContext = ({ children }) => {
         // setBlog(res?.data?.data);
 
         setQuizDetails(res?.data?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [quizDetailsOfBatch, setQuizDetailsOfBatch] = useState()
+  const getQuizDetailsOfBatchId = async (id) => {
+    setLoading(true);
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizDetailsByBatchId/${id}`,
+        config
+      )
+      .then((res) => {
+        // setBlog(res?.data?.data);
+
+        setQuizDetailsOfBatch(res?.data?.data);
         setLoading(false);
       })
       .catch((e) => console.log(e));
@@ -4193,7 +4245,11 @@ export const CoursesDataContext = ({ children }) => {
     editReplyComment,
     editComment,
     reportComment,
-    reportReplyComment
+    reportReplyComment,
+    getAnnouncementsOfBatch,
+    announcementsOfBatch,
+    getQuizDetailsOfBatchId,
+    quizDetailsOfBatch
   };
 
   return (

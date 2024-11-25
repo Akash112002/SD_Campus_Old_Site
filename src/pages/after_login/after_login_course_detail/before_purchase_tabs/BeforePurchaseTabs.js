@@ -7,13 +7,15 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import "../CourseDetails.css";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { IoArrowBack } from "react-icons/io5";
 import BeforePurchaseLecture from "../before_purchase_lecture/BeforePurchaseLecture";
 import BeforePurchaseNotes from "../before_purchase_notes/BeforePurchaseNotes";
 import BeforePurchaseDpp from "../before_purchase_dpp/BeforePurchaseDpp";
 import { Padding } from "@mui/icons-material";
 import PrePurchaseCommunity from "../course_details_tabs/PrePurchaseCommunity";
+import BeforePurchaseAnnoucements from "../before_purchase_announcement/BeforePurchaseAnnouncement";
+import BeforePurchaseQuiz from "../before_purchase_quiz/BeforePurchaseQuiz";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -65,6 +67,7 @@ export default function BeforePurchaseTabs({
   };
 
 
+  const { batchSlug } = useParams()
 
   return (
     <>
@@ -128,6 +131,8 @@ export default function BeforePurchaseTabs({
         {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} />}
 
         {show?.type == 'community' && <PrePurchaseCommunity course={course} />}
+        {show?.type == 'announcement' && <BeforePurchaseAnnoucements batchSlug={batchSlug} />}
+        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={batchSlug} />}
         {/* </CustomTabPanel> */}
       </div >
     </>

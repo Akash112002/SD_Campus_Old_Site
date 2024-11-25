@@ -18,19 +18,18 @@ import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { Divider } from "@mui/material";
-import logo from "../../assets/logo.png";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const { index } = useParams();
-  const index2 = index ? index : localStorage?.getItem("index");
+  const index2 = index ? index : localStorage?.getItem('index');
   // useEffect(() => {
 
   //   setIndex(index ? index : localStorage?.getItem('index'))
   // }, [index, localStorage?.getItem('index')])
-  console.log("index2", index2);
+
   const toggleSidebar = () => {
     // setIsOpen(!isOpen);
     setSidebarExpanded(!isSidebarExpanded);
@@ -72,33 +71,16 @@ const SideBar = () => {
     <>
       {!isSmallScreen && (
         <div
-          style={{ top: "0" }}
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
               <>
                 <div className="sidebar-container">
-                  <div className="sidebar-logo-container">
-                    {" "}
-                    <img
-                      src={logo}
-                      alt="logo"
-                      className="sidebarlogo"
-                      onClick={() => navigate("/")}
-                    />
-                  </div>
-                  <p
-                    style={{
-                      border: "1px solid #dfdfdf",
-                      opacity: "50%",
-                      marginTop: "10x",
-                    }}
-                  ></p>
+                  {" "}
                   <ul>
                     <li
                       style={{
@@ -108,7 +90,7 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Home");
-                        localStorage.setItem("index", 0);
+                        localStorage.setItem('index', 0)
                         navigate("/learning/home/0");
                       }}
                     >
@@ -132,7 +114,7 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("My Courses");
-                        localStorage.setItem("index", 1);
+                        localStorage.setItem('index', 1)
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -262,7 +244,7 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Refer and Earn");
-                        localStorage.setItem("index", 7);
+                        localStorage.setItem('index', 7)
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -285,7 +267,7 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Wallet");
-                        localStorage.setItem("index", 8);
+                        localStorage.setItem('index', 8)
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -308,7 +290,7 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Feed");
-                        localStorage.setItem("index", 9);
+                        localStorage.setItem('index', 9)
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -330,13 +312,11 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Contact Us");
-                        localStorage.setItem("index", 10);
+                        localStorage.setItem('index', 10)
                         navigate("/learning/contact-us/10");
                       }}
                     >
-                      <Link
-                        style={{ color: index2 == 10 ? "#b042f5" : "#000" }}
-                      >
+                      <Link style={{ color: index2 == 10 ? "#b042f5" : "#000" }}>
                         {" "}
                         <MdOutlinePhone
                           className="drawer_icon"
@@ -355,13 +335,11 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("About Us");
-                        localStorage.setItem("index", 11);
+                        localStorage.setItem('index', 11)
                         navigate("/learning/about-us/11");
                       }}
                     >
-                      <Link
-                        style={{ color: index2 == 11 ? "#b042f5" : "#000" }}
-                      >
+                      <Link style={{ color: index2 == 11 ? "#b042f5" : "#000" }}>
                         {" "}
                         <MdOutlineErrorOutline
                           className="drawer_icon"
@@ -394,27 +372,12 @@ const SideBar = () => {
             {!isSidebarExpanded && (
               <>
                 <div className="sidebar-container">
-                  <div className="sidebar-logo-container">
-                    {" "}
-                    <img
-                      src={logo}
-                      alt="logo"
-                      className="sidebarlogo"
-                      onClick={() => navigate("/")}
-                    />
-                  </div>{" "}
-                  <p
-                    style={{
-                      border: "1px solid #dfdfdf",
-                      opacity: "50%",
-                      marginTop: "10x",
-                    }}
-                  ></p>
+                  {" "}
                   <ul className="sidebar-icons">
                     <li
                       onClick={() => {
                         setPage("Home");
-                        localStorage.setItem("index", 0);
+                        localStorage.setItem('index', 0)
                         navigate("/learning/home/0");
                       }}
                     >
@@ -434,7 +397,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("My Courses");
-                        localStorage.setItem("index", 1);
+                        localStorage.setItem('index', 1)
                         navigate("/learning/my-courses/1");
                       }}
                     >
@@ -551,7 +514,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("Refer And Earn");
-                        localStorage.setItem("index", 7);
+                        localStorage.setItem('index', 7)
                         navigate("/learning/refer/7");
                       }}
                     >
@@ -571,7 +534,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("Wallet");
-                        localStorage.setItem("index", 8);
+                        localStorage.setItem('index', 8)
                         navigate("/learning/wallet/8");
                       }}
                     >
@@ -591,7 +554,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("Feed");
-                        localStorage.setItem("index", 9);
+                        localStorage.setItem('index', 9)
                         navigate("/learning/feed/9");
                       }}
                     >
@@ -609,7 +572,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("Contact Us");
-                        localStorage.setItem("index", 10);
+                        localStorage.setItem('index', 10)
                         navigate("/learning/contact-us/10");
                       }}
                     >
@@ -629,7 +592,7 @@ const SideBar = () => {
                     <li
                       onClick={() => {
                         setPage("About Us");
-                        localStorage.setItem("index", 11);
+                        localStorage.setItem('index', 11)
                         navigate("/learning/about-us/11");
                       }}
                     >

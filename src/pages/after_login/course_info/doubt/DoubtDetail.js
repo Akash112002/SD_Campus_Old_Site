@@ -96,7 +96,7 @@ export default function DoubtDetail({
             },
             file
           );
-          setImage(null)
+          setImage(null);
           setMsg("");
         } else {
           replyToCommentsBatchCommunity({
@@ -116,7 +116,6 @@ export default function DoubtDetail({
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         } else {
-
           editComment(
             {
               commentId: isEditComment?.data?.commentId,
@@ -125,7 +124,7 @@ export default function DoubtDetail({
             },
             file
           );
-          setImage(null)
+          setImage(null);
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         }
@@ -193,15 +192,15 @@ export default function DoubtDetail({
   const [replies, setReplies] = useState({ show: false, replies: [] });
   const [replyComment, setReplyComment] = useState(-1);
   useEffect(() => {
-    setReplyComment(-1)
-    setMsg('')
-    setImage(null)
+    setReplyComment(-1);
+    setMsg("");
+    setImage(null);
     setIsEditComment({
       show: false,
       data: {},
       replyComment: false,
-    })
-  }, [doubtOpen])
+    });
+  }, [doubtOpen]);
   const handleReplyToComments = (item) => {
     // setReplies({ show: true, replies: item?.replies })
 
@@ -234,7 +233,6 @@ export default function DoubtDetail({
       if (!isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
-
         setMsg(isEditComment?.data?.cmntsMsg);
       }
     }
@@ -279,6 +277,7 @@ export default function DoubtDetail({
     setImage(null);
   };
 
+  console.log((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image))
 
   return (
     <div className="doubt-detail">
@@ -759,6 +758,39 @@ export default function DoubtDetail({
                   </p>{" "}
                 </div>
               )}
+              {image == '' && image && <div className="cmnt-img-container">
+                {" "}
+                <div className="image-preview-container">
+                  <img
+                    src={
+                      image
+                      // isEditComment?.show
+                      //   ? isEditComment?.data?.image
+                      //     ? uploadPic
+                      //     : isEditComment?.data?.image
+                      //   : uploadPic
+                    }
+                    alt="Uploaded"
+                    className="uploaded-image"
+                  />
+                  <button className="remove-btn" onClick={handleRemoveImage}>
+                    &times;
+                  </button>
+                </div>
+              </div>}
+              {(!image && (isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <div className="cmnt-img-container">
+                {" "}
+                <div className="image-preview-container">
+                  <img
+                    src={isEditComment?.data?.image}
+                    alt="uploadpic"
+                    className="upload-pic-icon"
+                  />
+                  <button className="remove-btn" onClick={() => setImage('')}>
+                    &times;
+                  </button>
+                </div>
+              </div>}
               <div className="doubt-detail-cmnt-section">
                 {" "}
                 <div className="post-comments-user-profile">
@@ -789,32 +821,7 @@ export default function DoubtDetail({
                     }
                   >
                     {/* <CgAttachment /> */}
-                    {image ? (
-                      <div className="image-preview-container">
-                        <img
-                          src={
-                            image
-                            // isEditComment?.show
-                            //   ? isEditComment?.data?.image
-                            //     ? uploadPic
-                            //     : isEditComment?.data?.image
-                            //   : uploadPic
-                          }
-                          alt="Uploaded"
-                          className="uploaded-image"
-                        />
-                        <button
-                          className="remove-btn"
-                          onClick={handleRemoveImage}
-                        >
-                          &times;
-                        </button>
-                      </div>
-                    ) : ((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image) ? <> <img
-                      src={isEditComment?.data?.image}
-                      alt="uploadpic"
-                      className="upload-pic-icon"
-                    /></> : <FaRegImage className="upload-pic-icon" />)}
+                    {(!image && (!(isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <FaRegImage className="upload-pic-icon" />)}
 
 
                   </div>}
