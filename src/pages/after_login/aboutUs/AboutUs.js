@@ -20,7 +20,7 @@ const AboutUs = () => {
               : "after-login-mid closed-sidebar"
           }
           style={{
-            marginLeft: isSidebarExpanded ? "250px" : "100px",
+            marginLeft: isSidebarExpanded ? "250px" : "95px",
           }}
         >
           <div className="aboutus_wrapper">

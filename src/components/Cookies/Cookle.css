@@ -12,6 +12,10 @@
   gap: 10px;
 }
 
+.cookie_container > img {
+  width: 4rem;
+}
+
 .cookie_container {
   display: flex;
   color: white;

@@ -3,26 +3,29 @@ import "./Cookle.css";
 import Wrapper from "../Wrapper/Wrapper";
 import { MdOutlineCookie } from "react-icons/md";
 import Cookies from "js-cookie";
+import cookie from "../../assets/cookie.png";
 
 const Cookie = () => {
   const [isCookieSet, setCookie] = useState(Cookies.get("cookieConsent"));
-  const [cookiePermission, setCookiePermission] = useState(Cookies.get("permission"));
+  const [cookiePermission, setCookiePermission] = useState(
+    Cookies.get("permission")
+  );
 
   const [show, setShow] = useState(false);
 
   const handleAcceptCookies = () => {
     Cookies.set("cookieConsent", true);
-    Cookies.set('permission', true)
+    Cookies.set("permission", true);
     setCookie(true);
-    setCookiePermission(true)
+    setCookiePermission(true);
     setShow(true);
   };
 
   // Function to handle rejecting cookies
   const handleRejectCookies = () => {
     Cookies.remove("cookieConsent");
-    Cookies.set('permission', true)
-    setCookiePermission(true)
+    Cookies.set("permission", true);
+    setCookiePermission(true);
     setCookie(false);
     setShow(true);
   };
@@ -30,13 +33,14 @@ const Cookie = () => {
     <>
       <div
         className="cookie_wrapper"
-        style={{
-          display: cookiePermission ? "none" : '',
-        }}
+        // style={{
+        //   display: cookiePermission ? "none" : '',
+        // }}
       >
         <Wrapper>
           <div className="cookie_container">
-            <MdOutlineCookie size={20} className="cookie_icon" />
+            <img src={cookie} alt="" />
+            {/* <MdOutlineCookie size={20} className="cookie_icon" /> */}
             <p>
               We care about your data, and we will only use cookies to improve
               your experience. By using this website, you accept our .

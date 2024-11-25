@@ -8,7 +8,7 @@ import { CoursesData } from "../../../../context/courses/Courses";
 import { useParams } from "react-router-dom";
 import moment from "moment";
 import playBtn from "../../../../assets/playbtn.png";
-import lockLecture from "../../../../assets/lock-lecture.png";
+import lockLecture from "../../../../assets/lock-lec.png";
 import lectureIcon from "../../../../assets/lecture.png";
 import toast from "react-hot-toast";
 import VideoModal from "../VideoModal";
