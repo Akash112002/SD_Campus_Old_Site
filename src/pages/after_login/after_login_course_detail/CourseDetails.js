@@ -316,7 +316,8 @@ const CourseDetails = ({ from, list }) => {
                 setDemoVideo={setDemoVideo}
                 selectedValidity={
                   selectedValidity
-                } setSelectedValidity={setSelectedValidity}
+                }
+                setSelectedValidity={setSelectedValidity}
                 show={show}
                 setShow={setShow}
                 setstaffData={setstaffData}
@@ -476,6 +477,7 @@ const CourseDetails = ({ from, list }) => {
         {show.lecture && (
           <BeforePurchaseTabs
             course={course}
+            selectedValidity={selectedValidity}
             show={show}
             setShow={setShow}
             subjectId={subjectId}

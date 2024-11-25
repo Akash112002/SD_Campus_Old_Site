@@ -58,7 +58,8 @@ export default function BeforePurchaseTabs({
   setShow,
   subjectId,
   setSubjectId,
-  show, course
+  show, course,
+  selectedValidity
 }) {
   const [value, setValue] = React.useState(0);
 
@@ -69,7 +70,7 @@ export default function BeforePurchaseTabs({
 
   const { subCategorySlug } = useParams()
 
-
+  const [lockModal, setLockModal] = React.useState(false)
   return (
     <>
       <div>
@@ -120,16 +121,19 @@ export default function BeforePurchaseTabs({
       <div>
         {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}> */}
         {show?.type == 'lecture' && <BeforePurchaseLecture
+          selectedValidity={selectedValidity}
+          course={course}
           setShow={setShow}
           subjectId={subjectId}
           setSubjectId={setSubjectId}
+          lockModal={lockModal} setLockModal={setLockModal}
         />}
         {/* </CustomTabPanel> */}
         {/* <CustomTabPanel value={value} index={1}> */}
-        {show?.type == 'note' && <BeforePurchaseNotes subjectId={subjectId} />}
+        {show?.type == 'note' && <BeforePurchaseNotes subjectId={subjectId} lockModal={lockModal} setLockModal={setLockModal} selectedValidity={selectedValidity} course={course} />}
         {/* </CustomTabPanel> */}
         {/* <CustomTabPanel value={value} index={2}> */}
-        {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} />}
+        {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} lockModal={lockModal} setLockModal={setLockModal} selectedValidity={selectedValidity} course={course} />}
 
         {show?.type == 'community' && <PrePurchaseCommunity course={course} />}
         {show?.type == 'announcement' && <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />}

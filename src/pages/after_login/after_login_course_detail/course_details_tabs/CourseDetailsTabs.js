@@ -108,7 +108,7 @@ export default function CourseDetailsTabs({
         />
       </CustomTabPanel> */}
       <CustomTabPanel value={value} index={1}>
-        <StudyMaterials course={course} setShow={setShow} show={show} setValue={setValue} />
+        <StudyMaterials course={course} setShow={setShow} show={show} setValue={setValue} selectedValidity={selectedValidity} />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <DemoVideos

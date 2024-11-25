@@ -7,7 +7,7 @@ import {
   MdOutlineRule,
 } from "react-icons/md";
 
-const StudyMaterials = ({ setShow, show, course, setValue }) => {
+const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) => {
 
 
 

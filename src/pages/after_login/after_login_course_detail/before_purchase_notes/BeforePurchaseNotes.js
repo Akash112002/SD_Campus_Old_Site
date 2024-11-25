@@ -21,10 +21,11 @@ import { pdfjs } from "react-pdf";
 import { CoursesData } from "../../../../context/courses/Courses";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import toast from "react-hot-toast";
+import LockPopupModal from "../lock-popup/LockPopup";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
 
-const BeforePurchaseNotes = ({ subjectId }) => {
+const BeforePurchaseNotes = ({ subjectId, setLockModal, lockModal, course, selectedValidity }) => {
   const { subCategorySlug } = useParams();
   const [open, setOpen] = useState(false);
   const [fullScreen, setFullScreen] = useState(false); // Track full-screen mode
@@ -87,6 +88,7 @@ const BeforePurchaseNotes = ({ subjectId }) => {
     <>
       <div className="notes_wrapper" style={{ height: "60vh" }}>
         <Wrapper>
+          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='dpp' selectedValidity={selectedValidity} course={course} />
           {prePurchaseNotes?.data?.length > 0 ? (
             <div className="pdf_download_container">
               {prePurchaseNotes?.data?.length > 0
@@ -143,7 +145,7 @@ const BeforePurchaseNotes = ({ subjectId }) => {
                                   setSelectedPdf(index);
                                   openModal();
                                 } else {
-                                  toast('Puchase batch ')
+                                  setLockModal(true)
                                 }
                               }}
                             >

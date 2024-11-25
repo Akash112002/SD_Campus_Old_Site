@@ -15,8 +15,9 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 import lockPdf from "../../../../assets/lock-pdf.png";
 import dppIcon from "../../../../assets/dpp.png";
 import toast from "react-hot-toast";
+import LockPopupModal from "../lock-popup/LockPopup";
 
-const BeforePurchaseDpp = ({ subjectId }) => {
+const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selectedValidity }) => {
   const { subCategorySlug } = useParams();
   const { prePurchaseDpp, getDppDetails } = useContext(CoursesData);
   const [isOpen, setIsOpen] = useState(false);
@@ -62,6 +63,8 @@ const BeforePurchaseDpp = ({ subjectId }) => {
     <>
       <div className="dpp_wrapper">
         <Wrapper>
+
+          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='dpp' selectedValidity={selectedValidity} course={course} />
           {prePurchaseDpp?.data?.length > 0 ? (
             <div className="dpp_download_container">
               {prePurchaseDpp?.data?.length > 0 ? (
@@ -113,7 +116,8 @@ const BeforePurchaseDpp = ({ subjectId }) => {
                               setSelectedPdf(index);
                               openModal();
                             } else {
-                              toast('Puchase Batch')
+                              setLockModal(true)
+                              // toast('Puchase Batch')
                             }
                           }}
                         >
