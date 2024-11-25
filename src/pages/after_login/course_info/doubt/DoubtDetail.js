@@ -76,6 +76,7 @@ export default function DoubtDetail({
 
   //image
   const [image, setImage] = useState(null);
+  const [editImage, setEditImage] = useState(null);
   const [file, setFile] = useState(null);
 
   const [msg, setMsg] = useState();
@@ -97,6 +98,7 @@ export default function DoubtDetail({
             file
           );
           setImage(null);
+          setEditImage(null);
           setMsg("");
         } else {
           replyToCommentsBatchCommunity({
@@ -125,6 +127,7 @@ export default function DoubtDetail({
             file
           );
           setImage(null);
+          setEditImage(null);
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         }
@@ -194,7 +197,7 @@ export default function DoubtDetail({
   useEffect(() => {
     setReplyComment(-1);
     setMsg("");
-    setImage(null);
+    // setImage(null);
     setIsEditComment({
       show: false,
       data: {},
@@ -231,6 +234,8 @@ export default function DoubtDetail({
   useEffect(() => {
     if (isEditComment?.show) {
       if (!isEditComment?.replyComment) {
+        // setImage(isEditComment?.data?.image)
+        setEditImage(isEditComment?.data?.image)
         setMsg(isEditComment?.data?.cmntsMsg);
       } else if (isEditComment?.replyComment) {
         setMsg(isEditComment?.data?.cmntsMsg);
@@ -263,10 +268,13 @@ export default function DoubtDetail({
   };
 
   const handleImageUpload = (event) => {
+    console.log('u called')
     const file = event.target.files[0];
     if (file) {
+      console.log('callled')
       const reader = new FileReader();
       reader.onload = (e) => {
+        console.log('yesss')
         setFile(file);
         setImage(e.target.result);
       };
@@ -279,6 +287,7 @@ export default function DoubtDetail({
 
   console.log((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image))
 
+  console.log(image)
   return (
     <div className="doubt-detail">
       <ConfirmDialog
@@ -452,6 +461,10 @@ export default function DoubtDetail({
                                         src={item?.image}
                                         height={20}
                                         width={20}
+                                        onClick={() => {
+                                          setImgsrc(item?.image)
+                                          setImgopen(true)
+                                        }}
                                       />
                                     )}
                                   </div>
@@ -758,12 +771,12 @@ export default function DoubtDetail({
                   </p>{" "}
                 </div>
               )}
-              {image == '' && image && <div className="cmnt-img-container">
+              {(image || editImage) && <div className="cmnt-img-container">
                 {" "}
                 <div className="image-preview-container">
                   <img
                     src={
-                      image
+                      editImage ? editImage : image
                       // isEditComment?.show
                       //   ? isEditComment?.data?.image
                       //     ? uploadPic
@@ -773,12 +786,12 @@ export default function DoubtDetail({
                     alt="Uploaded"
                     className="uploaded-image"
                   />
-                  <button className="remove-btn" onClick={handleRemoveImage}>
+                  <button className="remove-btn" onClick={() => { if (editImage) { setEditImage(null) } else { handleRemoveImage() } }}>
                     &times;
                   </button>
                 </div>
               </div>}
-              {(!image && (isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <div className="cmnt-img-container">
+              {/* {((isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <div className="cmnt-img-container">
                 {" "}
                 <div className="image-preview-container">
                   <img
@@ -790,7 +803,7 @@ export default function DoubtDetail({
                     &times;
                   </button>
                 </div>
-              </div>}
+              </div>} */}
               <div className="doubt-detail-cmnt-section">
                 {" "}
                 <div className="post-comments-user-profile">
@@ -821,7 +834,8 @@ export default function DoubtDetail({
                     }
                   >
                     {/* <CgAttachment /> */}
-                    {(!image && (!(isEditComment?.show && !isEditComment?.replyComment && isEditComment?.data?.image)) && <FaRegImage className="upload-pic-icon" />)}
+                    {/* {(!image && <FaRegImage className="upload-pic-icon" />)} */}
+                    <FaRegImage className="upload-pic-icon" />
 
 
                   </div>}

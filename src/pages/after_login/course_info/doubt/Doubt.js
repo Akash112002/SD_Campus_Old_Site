@@ -72,6 +72,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
           <DoubtDetail
             setImgsrc={setImgsrc}
             setImgopen={setImgopen}
+
             deleteHelperState={deleteHelperState}
             setDeleteHelperState={setDeleteHelperState}
             setShowReport={setShowReport}
