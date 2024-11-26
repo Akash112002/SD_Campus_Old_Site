@@ -133,6 +133,7 @@ export default function DoubtDetail({
         }
       }
     } else {
+      toast.dismiss()
       toast.error("Add Something..");
     }
   };
@@ -285,8 +286,8 @@ export default function DoubtDetail({
 
   console.log(
     isEditComment?.show &&
-      !isEditComment?.replyComment &&
-      isEditComment?.data?.image
+    !isEditComment?.replyComment &&
+    isEditComment?.data?.image
   );
 
   console.log(image);

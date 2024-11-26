@@ -116,10 +116,10 @@ const CourseDetails = ({ from_after }) => {
   };
 
   const handleClickScrollForCallback = () => {
-    const element = document.getElementById("course_desc");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    // const element = document.getElementById("course_desc");
+    // if (element) {
+    //   element.scrollIntoView({ behavior: "smooth" });
+    // }
   };
   const [from, setFrom] = useState("");
   const [emiInstallment, setEmiInstallment] = useState(0);

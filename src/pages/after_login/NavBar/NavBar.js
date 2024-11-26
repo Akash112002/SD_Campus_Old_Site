@@ -113,6 +113,7 @@ const NavBar = ({ from, width }) => {
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       if (searchResult == "") {
+        toast.dismiss()
         toast("Enter Something");
       } else {
         navigate(`/search/${searchText}`);

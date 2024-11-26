@@ -99,8 +99,10 @@ const Feeds = () => {
                               likeOrRemoveLike(item?.id);
 
                               if (!item?.isLiked) {
+                                toast.dismiss()
                                 toast.success("Liked the post");
                               } else {
+                                toast.dismiss()
                                 toast.success("Like removed");
                               }
                             }}

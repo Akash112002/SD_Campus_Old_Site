@@ -129,9 +129,11 @@ const Header = ({ data, img }) => {
           counselling_number: details?.phoneNumber,
         });
       } else {
+        toast.dismiss()
         toast.error("Pls provide Name and mobile number");
       }
     } else {
+      toast.dismiss()
       toast.error("Please Verify Your Number");
     }
   };

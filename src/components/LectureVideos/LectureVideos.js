@@ -70,8 +70,10 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`);
       }
     } else if (curr_date <= startDate) {
+      toast.dismiss()
       toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
+      toast.dismiss()
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
     }

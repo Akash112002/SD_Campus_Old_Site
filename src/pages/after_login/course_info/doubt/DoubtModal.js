@@ -99,6 +99,7 @@ export default function DoubtModal({
           handleClose();
         }, 500);
       } else {
+        toast.dismiss()
         toast.error("Fill all details..");
       }
     } else if (isEdit?.show) {
@@ -112,6 +113,7 @@ export default function DoubtModal({
           handleClose();
         }, 500);
       } else {
+        toast.dismiss()
         toast.error("Fill all details...");
       }
     }

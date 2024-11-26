@@ -180,6 +180,7 @@ const CourseDetails = ({ from, list }) => {
               style={{ cursor: "pointer" }}
               onClick={() => {
                 navigator.clipboard.writeText(showShareModalLink);
+                toast.dismiss()
                 toast.success("Copied");
               }}
             >

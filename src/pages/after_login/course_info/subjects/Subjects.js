@@ -95,7 +95,8 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
                     batchSlug: batchSlug,
                     subjectId: item?.id,
                     batchName: data?.batchName,
-                    subjectName: item?.title
+                    subjectName: item?.title,
+                    data: data
                   }
                 })
               }

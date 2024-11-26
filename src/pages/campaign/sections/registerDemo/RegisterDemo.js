@@ -85,6 +85,7 @@ const RegisterDemo = ({ title }) => {
           : "sdcampuswebsite",
       });
     } else {
+      toast.dismiss()
       toast.error("Fill all the required details");
     }
   };

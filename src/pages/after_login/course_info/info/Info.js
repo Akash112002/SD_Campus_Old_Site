@@ -80,6 +80,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   navigator.clipboard.writeText(`${window.location.host}
                   /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
                     }`);
+                  toast.dismiss()
                   toast.success("Copied");
                 }}
               />

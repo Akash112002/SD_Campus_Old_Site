@@ -220,6 +220,7 @@ const Home = ({ from, todayClasses }) => {
                         navigator.clipboard.writeText(
                           referralCode?.myReferralCode
                         );
+                        toast.dismiss()
                         toast.success("Copied");
                       }}
                     />

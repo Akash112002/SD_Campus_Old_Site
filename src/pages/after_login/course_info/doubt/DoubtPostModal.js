@@ -43,6 +43,7 @@ const DoubtPostModal = ({
     if (!prePurchase) {
       batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
     } else {
+      toast.dismiss()
       toast("Purchase Batch to contribute...");
     }
   };

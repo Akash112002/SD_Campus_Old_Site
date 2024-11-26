@@ -45,9 +45,8 @@ const ReportBox = ({ setShowReport, showReport }) => {
   const handleReport = () => {
     if (reason?.radioField !== -1) {
       console.log(showReport);
-      const reasonText = `${reason?.radioField}${
-        reason?.textField !== "" ? "----Reason:-" : ""
-      }${reason?.textField}`;
+      const reasonText = `${reason?.radioField}${reason?.textField !== "" ? "----Reason:-" : ""
+        }${reason?.textField}`;
 
       if (showReport?.type == "post") {
         reportCommunity({ id: showReport?.data?.id, reason: reasonText });
@@ -66,6 +65,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
       }
       setShowReport({ show: false, type: "", data: "" });
     } else {
+      toast.dismiss()
       toast.error("Please Choose A Specific Reason...");
     }
   };

@@ -40,6 +40,7 @@ const ReviewModal = ({ modalOpen, setModalOpen, lectureDetails, setValue, postRe
 
     }
     else {
+      toast.dismiss()
       toast.error('Add a review and rating...')
     }
   }

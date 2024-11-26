@@ -114,6 +114,7 @@ const Counselling = ({ course, from, setOpen, title }) => {
         utm_medium: utm_medium,
       });
     } else {
+      toast.dismiss()
       toast.error("Fill all the required details");
     }
   };

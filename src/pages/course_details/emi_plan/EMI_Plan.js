@@ -39,7 +39,7 @@ const EMI_Plan = ({
   const [emiSelected, setEmiSelected] = useState(true);
   const [couponApplied, setCouponApplied] = useState(true);
   const [couponCode, setCouponCode] = useState("");
-  useEffect(() => {}, []);
+  useEffect(() => { }, []);
 
   const handleVerifyCoupon = () => {
     const data = {
@@ -196,8 +196,8 @@ const EMI_Plan = ({
                             {item == 1
                               ? "Apply Coupon & Save ₹2000"
                               : item == 2
-                              ? "Apply Coupon & Save ₹1000"
-                              : ""}
+                                ? "Apply Coupon & Save ₹1000"
+                                : ""}
                           </p>
                         </div>
                         <div className="emi_plan_box_right">
@@ -254,6 +254,7 @@ const EMI_Plan = ({
                           }, 1500);
                         } else {
                           if (selectedPlan == "") {
+                            toast.dismiss()
                             toast.error("Please select a plan first");
                           } else {
                             let helper =
@@ -261,8 +262,8 @@ const EMI_Plan = ({
                                 ? selectedPlan == 1
                                   ? course?.data?.discount - 2000
                                   : selectedPlan == 2
-                                  ? course?.data?.discount - 1000
-                                  : course?.data?.discount
+                                    ? course?.data?.discount - 1000
+                                    : course?.data?.discount
                                 : 0;
 
                             // console.log("helper", helper);
@@ -275,8 +276,8 @@ const EMI_Plan = ({
                                   ? selectedPlan == 1
                                     ? course?.data?.discount - 2000
                                     : selectedPlan == 2
-                                    ? (course?.data?.discount - 1000) / 2
-                                    : course?.data?.discount / selectedPlan
+                                      ? (course?.data?.discount - 1000) / 2
+                                      : course?.data?.discount / selectedPlan
                                   : course?.data?.discount / selectedPlan
                                 : course?.data?.discount / selectedPlan
                             );
