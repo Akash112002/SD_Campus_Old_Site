@@ -51,7 +51,8 @@
 }
 
 .today_class_box > div > img {
-  max-width: 150px;
+  border-radius: 5px;
+  width: 100%;
 }
 
 .class_descrip > h2 {

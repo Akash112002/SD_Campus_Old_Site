@@ -25,14 +25,22 @@
 .today_class_box {
   flex-direction: column;
   width: 280px;
+  cursor: pointer;
 }
-
+.class-live {
+  background: red;
+  color: #fff;
+  padding: 3px 12px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+}
 .class_descrip {
   width: 100%;
 }
 
 .class_descrip > h2 {
   text-wrap: wrap;
+  margin-top: 10px;
 }
 
 .today_class_box > img {
@@ -56,4 +64,18 @@
 
 .join-class-icon {
   font-size: 10px;
+}
+
+.class-time {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.class-time > p {
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--textGray);
+  gap: 5px;
 }

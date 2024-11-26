@@ -138,12 +138,18 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                   <div className="lecture-box" key={index}>
                     {/* <img src={ytposter} alt="ytPoster" /> */}
                     <div style={{ position: "relative" }}>
-                      <img
+                      {/* <img
                         src={
                           item?.teacher?.profilePhoto
                             ? item?.teacher?.profilePhoto
                             : lectureImg
                         }
+                        alt="banner"
+                        className="main-lecture-img purchase-lec-banner"
+                      /> */}
+
+                      <img
+                        src={item?.banner ? item?.banner : lectureImg}
                         alt="banner"
                         className="main-lecture-img purchase-lec-banner"
                       />

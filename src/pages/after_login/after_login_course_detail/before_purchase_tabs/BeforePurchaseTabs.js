@@ -112,7 +112,7 @@ export default function BeforePurchaseTabs({
               />
               {show?.type == "community" || show?.type == "announcement"
                 ? "Go Back"
-                : "All Subjects"}{" "}
+                : "All Lectures"}{" "}
             </h1>
             {/* <Tabs
               value={value}

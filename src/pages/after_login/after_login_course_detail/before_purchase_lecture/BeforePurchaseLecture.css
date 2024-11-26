@@ -122,8 +122,8 @@
 
 .lock-lec-btn {
   position: absolute;
-  top: 0;
-  left: 0;
+  top: 5%;
+  left: 3%;
   /* bottom: 10%;
   right: 3%; */
   /* width: 5rem; */
@@ -161,7 +161,13 @@
     width: 3rem;
     border-radius: 4px;
   }
+  .before_class_container {
+    width: 100% !important;
+  }
 
+  .lock-lec-btn {
+    width: 3rem;
+  }
   .before_class_box > h2 {
     font-size: 1em;
     margin-top: 5px;

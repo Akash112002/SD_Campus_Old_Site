@@ -146,9 +146,9 @@ const Home = ({ from, todayClasses }) => {
           </Wrapper>
         </section> */}
 
-        {/* {todayClasses?.length > 0 && ( */}
-        <TodayClasses todayClasses={todayClasses} />
-        {/* )} */}
+        {todayClasses?.length > 0 && (
+          <TodayClasses todayClasses={todayClasses} />
+        )}
         <div className="offering_courses_wrapper">
           <div>
             <h1>
