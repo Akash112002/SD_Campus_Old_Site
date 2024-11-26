@@ -23,7 +23,7 @@ import { useNavigate } from "react-router-dom";
 import TodayClasses from "./today_classes/TodayClasses";
 import Banner from "../../home/banner/Banner";
 import { pushToDataLayer } from "../../../gtm/gtm";
-import lectureImg from "../../../assets/lecture_default.jpg"
+import lectureImg from "../../../assets/lecture_default.jpg";
 
 const Home = ({ from, todayClasses }) => {
   const [subscribed, setSubscribed] = useState(false);
@@ -147,9 +147,9 @@ const Home = ({ from, todayClasses }) => {
           </Wrapper>
         </section> */}
 
-        {todayClasses?.length > 0 &&
+        {todayClasses?.length > 0 && (
           <TodayClasses todayClasses={todayClasses} />
-        }
+        )}
         <div className="offering_courses_wrapper">
           <div>
             <h1>
@@ -165,9 +165,10 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
+                    `/learning/home/${
+                      dropdownCategory == ""
+                        ? courses?.data?.batches?.[0]?.category?.slug
+                        : dropdownCategory
                     }/view-more/0`
                   )
                 }

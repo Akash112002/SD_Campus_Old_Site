@@ -58,8 +58,9 @@ export default function BeforePurchaseTabs({
   setShow,
   subjectId,
   setSubjectId,
-  show, course,
-  selectedValidity
+  show,
+  course,
+  selectedValidity,
 }) {
   const [value, setValue] = React.useState(0);
 
@@ -67,10 +68,9 @@ export default function BeforePurchaseTabs({
     setValue(newValue);
   };
 
+  const { subCategorySlug } = useParams();
 
-  const { subCategorySlug } = useParams()
-
-  const [lockModal, setLockModal] = React.useState(false)
+  const [lockModal, setLockModal] = React.useState(false);
   return (
     <>
       <div>
@@ -88,18 +88,31 @@ export default function BeforePurchaseTabs({
             <h1 className="before-purchase-h1">
               <IoArrowBack
                 onClick={() => {
-                  if (show?.type == 'community' || show?.type == 'announcement') {
-                    setShow({ classes: false, home: true, lecture: false, type: show?.type });
-                  }
-                  else {
-                    setShow({ classes: true, home: false, lecture: false, type: show?.type });
+                  if (
+                    show?.type == "community" ||
+                    show?.type == "announcement"
+                  ) {
+                    setShow({
+                      classes: false,
+                      home: true,
+                      lecture: false,
+                      type: show?.type,
+                    });
+                  } else {
+                    setShow({
+                      classes: true,
+                      home: false,
+                      lecture: false,
+                      type: show?.type,
+                    });
                   }
                   // setSubjectId(false)
                 }}
                 className="back-arrow-btn"
               />
-              {(show?.type == 'community' || show?.type == 'announcement') ? 'Go Back' : 'All Subjects'}
-              {" "}
+              {show?.type == "community" || show?.type == "announcement"
+                ? "Go Back"
+                : "All Subjects"}{" "}
             </h1>
             {/* <Tabs
               value={value}
@@ -120,26 +133,47 @@ export default function BeforePurchaseTabs({
 
       <div>
         {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}> */}
-        {show?.type == 'lecture' && <BeforePurchaseLecture
-          selectedValidity={selectedValidity}
-          course={course}
-          setShow={setShow}
-          subjectId={subjectId}
-          setSubjectId={setSubjectId}
-          lockModal={lockModal} setLockModal={setLockModal}
-        />}
+        {show?.type == "lecture" && (
+          <BeforePurchaseLecture
+            selectedValidity={selectedValidity}
+            course={course}
+            setShow={setShow}
+            subjectId={subjectId}
+            setSubjectId={setSubjectId}
+            lockModal={lockModal}
+            setLockModal={setLockModal}
+          />
+        )}
         {/* </CustomTabPanel> */}
         {/* <CustomTabPanel value={value} index={1}> */}
-        {show?.type == 'note' && <BeforePurchaseNotes subjectId={subjectId} lockModal={lockModal} setLockModal={setLockModal} selectedValidity={selectedValidity} course={course} />}
+        {show?.type == "note" && (
+          <BeforePurchaseNotes
+            subjectId={subjectId}
+            lockModal={lockModal}
+            setLockModal={setLockModal}
+            selectedValidity={selectedValidity}
+            course={course}
+          />
+        )}
         {/* </CustomTabPanel> */}
         {/* <CustomTabPanel value={value} index={2}> */}
-        {show?.type == 'dpp' && <BeforePurchaseDpp subjectId={subjectId} lockModal={lockModal} setLockModal={setLockModal} selectedValidity={selectedValidity} course={course} />}
+        {show?.type == "dpp" && (
+          <BeforePurchaseDpp
+            subjectId={subjectId}
+            lockModal={lockModal}
+            setLockModal={setLockModal}
+            selectedValidity={selectedValidity}
+            course={course}
+          />
+        )}
 
-        {show?.type == 'community' && <PrePurchaseCommunity course={course} />}
-        {show?.type == 'announcement' && <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />}
+        {show?.type == "community" && <PrePurchaseCommunity course={course} />}
+        {show?.type == "announcement" && (
+          <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
+        )}
         {/* {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={batchSlug} />} */}
         {/* </CustomTabPanel> */}
-      </div >
+      </div>
     </>
   );
 }
