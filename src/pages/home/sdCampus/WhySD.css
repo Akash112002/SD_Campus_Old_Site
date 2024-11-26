@@ -261,6 +261,9 @@
 }
 
 @media (max-width: 550px) {
+  .left_side > img {
+    display: none;
+  }
   .float_device {
     top: 7rem;
     left: -2.7rem;

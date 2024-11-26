@@ -1,4 +1,4 @@
-.before_class_wrapper>h1 {
+.before_class_wrapper > h1 {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -15,7 +15,7 @@
   box-shadow: 1px 5px 12px 3px rgba(54, 54, 54, 0.1);
 }
 
-.before_classes_inner>h2 {
+.before_classes_inner > h2 {
   padding: 1.2rem;
   font-size: 1.4rem;
 }
@@ -48,34 +48,39 @@
   cursor: pointer;
 }
 
-.before_class_box>img {
+.before_class_box > img {
   width: 4rem;
   border-radius: 4px;
 }
 
-.before_class_box>h2 {
+.before_class_box > h2 {
   font-size: 1.2em;
   margin-top: 5px;
 }
 
-.before_class_box>p {
+.before_class_box > p {
   color: var(--textGray);
 }
 
-.yt_box>div>img {
+.yt_box > div > img {
   width: 5rem;
 }
 
-.yt_box>div {
+.yt_box > div {
   margin-top: 10px;
 }
 
 .lecture-box {
-  width: 300px;
-  border: 1px solid #dfdfdf;
+  width: 290px;
+  border: 1px solid #efefef;
   padding: 10px;
   border-radius: 10px;
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 1px 2px 10px 1px rgba(73, 73, 73, 0.1);
+  transition: 0.3s all ease;
+}
+
+.lecture-box:hover {
+  transform: translateY(-0.3rem);
 }
 
 .main-lecture-img {
@@ -97,8 +102,8 @@
   margin-top: 10px;
 }
 
-.lecture-descrip>h1 {
-  font-size: 1.2rem;
+.lecture-descrip > h1 {
+  font-size: 1.1rem;
 }
 
 .lecture-descrip-lower {
@@ -108,11 +113,11 @@
 }
 
 .lec-left-descrip {
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .lec-right-descrip {
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .lock-lec-btn {
@@ -133,12 +138,12 @@
     padding: 10px;
   }
 
-  .before_class_box>img {
+  .before_class_box > img {
     width: 3.5rem;
     border-radius: 4px;
   }
 
-  .before_class_box>h2 {
+  .before_class_box > h2 {
     font-size: 1.1em;
     margin-top: 5px;
   }
@@ -152,27 +157,27 @@
     gap: 7px;
   }
 
-  .before_class_box>img {
+  .before_class_box > img {
     width: 3rem;
     border-radius: 4px;
   }
 
-  .before_class_box>h2 {
+  .before_class_box > h2 {
     font-size: 1em;
     margin-top: 5px;
   }
 
-  .before_class_box>p {
+  .before_class_box > p {
     font-size: 0.8rem;
   }
 
-  .before_classes_inner>h2 {
+  .before_classes_inner > h2 {
     font-size: 1.2rem;
   }
 }
 
 @media (max-width: 350px) {
-  .before_classes_inner>h2 {
+  .before_classes_inner > h2 {
     font-size: 1.1rem;
   }
 }

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./Result.css";
 import resultImg from "../../../assets/sainik_school_result.png";
-import upResult from "../../../assets/up_police.jpg"
+import upResult from "../../../assets/up_police.jpg";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
@@ -37,8 +37,9 @@ const Result = () => {
           {result_category.map((item, index) => (
             <div key={index} className="category_item">
               <p
-                className={`selectable-p ${selectedDiv === index ? "selected-p" : ""
-                  }`}
+                className={`selectable-p ${
+                  selectedDiv === index ? "selected-p" : ""
+                }`}
                 onClick={() => handleDivClick(index)}
               >
                 {item}
@@ -67,7 +68,7 @@ const CustomPrevArrow = (props) => {
     <div className="custom-prev-arrow" onClick={props.onClick}>
       {/* Your custom left arrow icon or content */}
       <span className="left_arrow">
-        <FaAngleLeft />
+        <FaAngleLeft style={{ color: "var(--primaryColor)" }} />
       </span>
     </div>
   );
@@ -78,7 +79,7 @@ const CustomNextArrow = (props) => {
     <div className="custom-next-arrow" onClick={props.onClick}>
       {/* Your custom right arrow icon or content */}
       <span className="right_arrow result_right_arrow">
-        <FaAngleRight />
+        <FaAngleRight style={{ color: "var(--primaryColor)" }} />
       </span>
     </div>
   );

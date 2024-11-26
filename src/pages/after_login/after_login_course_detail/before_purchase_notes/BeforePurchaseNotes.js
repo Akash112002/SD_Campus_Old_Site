@@ -23,11 +23,17 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 import toast from "react-hot-toast";
 import LockPopupModal from "../lock-popup/LockPopup";
 import lockLecture from "../../../../assets/lock-lec.png";
-import './BeforePurchaseNotes.css'
+import "./BeforePurchaseNotes.css";
 
 pdfjs.GlobalWorkerOptions.workerSrc = `//unpkg.com/pdfjs-dist@${pdfjs.version}/legacy/build/pdf.worker.min.js`;
 
-const BeforePurchaseNotes = ({ subjectId, setLockModal, lockModal, course, selectedValidity }) => {
+const BeforePurchaseNotes = ({
+  subjectId,
+  setLockModal,
+  lockModal,
+  course,
+  selectedValidity,
+}) => {
   const { subCategorySlug } = useParams();
   const [open, setOpen] = useState(false);
   const [fullScreen, setFullScreen] = useState(false); // Track full-screen mode
@@ -88,85 +94,92 @@ const BeforePurchaseNotes = ({ subjectId, setLockModal, lockModal, course, selec
 
   return (
     <>
-      <div className="notes_wrapper" >
+      <div className="notes_wrapper">
         <Wrapper>
-          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='Notes' selectedValidity={selectedValidity} course={course} />
+          <LockPopupModal
+            setLockModal={setLockModal}
+            lockModal={lockModal}
+            text="Notes"
+            selectedValidity={selectedValidity}
+            course={course}
+          />
           {prePurchaseNotes?.data?.length > 0 ? (
             <div className="pdf_download_container">
               {prePurchaseNotes?.data?.length > 0
                 ? prePurchaseNotes?.data?.map((item, index) => (
-                  <div className="pdf_download_box" key={index}>
-                    <p className="pdf_heading">{item.title}</p>
-                    <p style={{ border: "1px solid #efefef" }}></p>
-                    {item?.res?.map((resItem, index2) => {
-                      return (
-                        <div className="pdf_box">
-                          <div className="pdf_left">
-                            <img src={pdfIcon} alt="icon" />
-                            <div key={index2}>
-                              <p className="pdf_title">
-                                {resItem?.resource_title}
-                              </p>
-                              <p className="pdf_size">
-                                {resItem?.file?.fileSize}
-                              </p>
+                    <div className="pdf_download_box" key={index}>
+                      <p className="pdf_heading">{item.title}</p>
+                      <p style={{ border: "1px solid #efefef" }}></p>
+                      {item?.res?.map((resItem, index2) => {
+                        return (
+                          <div className="pdf_box">
+                            <div className="pdf_left">
+                              <img src={pdfIcon} alt="icon" />
+                              <div key={index2}>
+                                <p className="pdf_title">
+                                  {resItem?.resource_title}
+                                </p>
+                                <p className="pdf_size">
+                                  {resItem?.file?.fileSize}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="pdf_right">
+                              {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
+
+                              {isOpen && selectedPdf == index && (
+                                <div
+                                  className="modal-wrapper"
+                                  onClick={handleOverlayClick}
+                                >
+                                  <div className="modal-container">
+                                    <IoClose
+                                      className="close-button"
+                                      onClick={closeModal}
+                                    />
+                                    {resItem.file.fileLoc &&
+                                    resItem.file.fileLoc !== "" ? (
+                                      <Viewer
+                                        fileUrl={resItem?.file?.fileLoc}
+                                        plugins={[defaultLayoutPluginInstance]}
+                                      />
+                                    ) : (
+                                      ""
+                                    )}
+                                  </div>
+                                </div>
+                              )}
+                              <span
+                                style={{
+                                  cursor: "pointer",
+                                  marginLeft: "20px",
+                                }}
+                                onClick={() => {
+                                  if (index == 0) {
+                                    setSelectedPdf(index);
+                                    openModal();
+                                  } else {
+                                    setLockModal(true);
+                                  }
+                                }}
+                              >
+                                {!index == 0 ? (
+                                  <img
+                                    src={lockLecture}
+                                    alt="playbtn"
+                                    className="lock-icon"
+                                  />
+                                ) : (
+                                  <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                                )}
+                              </span>
+                              {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
                             </div>
                           </div>
-                          <div className="pdf_right">
-                            {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
-
-                            {isOpen && selectedPdf == index && (
-                              <div
-                                className="modal-wrapper"
-                                onClick={handleOverlayClick}
-                              >
-                                <div className="modal-container">
-                                  <IoClose
-                                    className="close-button"
-                                    onClick={closeModal}
-                                  />
-                                  {resItem.file.fileLoc &&
-                                    resItem.file.fileLoc !== "" ? (
-                                    <Viewer
-                                      fileUrl={resItem?.file?.fileLoc}
-                                      plugins={[defaultLayoutPluginInstance]}
-                                    />
-                                  ) : (
-                                    ""
-                                  )}
-                                </div>
-                              </div>
-                            )}
-                            <span
-                              style={{
-                                cursor: "pointer",
-                                marginLeft: "20px",
-                              }}
-                              onClick={() => {
-                                if (index == 0) {
-                                  setSelectedPdf(index);
-                                  openModal();
-                                } else {
-                                  setLockModal(true)
-                                }
-                              }}
-                            >
-                              {!index == 0 ? (
-                                <img
-                                  src={lockLecture}
-                                  alt="playbtn"
-                                  className="lock-icon"
-                                />
-                              ) : <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />}
-
-                            </span>
-                            {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                ))
+                        );
+                      })}
+                    </div>
+                  ))
                 : "No Notes"}
             </div>
           ) : (
