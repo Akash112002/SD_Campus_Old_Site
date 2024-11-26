@@ -7,7 +7,7 @@ import { useNavigate } from "react-router-dom";
 import CryptoJS from "crypto-js";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
 import { pushToDataLayer } from "../../../../gtm/gtm";
-import lectureImg from "../../../../assets/lecture_default.jpg"
+import lectureImg from "../../../../assets/lecture_default.jpg";
 
 let dayjs = require("dayjs");
 var isBetween = require("dayjs/plugin/isBetween");
@@ -32,14 +32,11 @@ const TodayClasses = ({ todayClasses }) => {
     });
     pushToDataLayer({
       event: "view_today_class",
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
 
       // current_stream_id: item?.id,
 
-
-      item: { ...item }
-
-
+      item: { ...item },
     });
     if (curr_date >= startDate && curr_date < endDate) {
       if (item?.lecture_type == "TWOWAY") {
@@ -68,8 +65,46 @@ const TodayClasses = ({ todayClasses }) => {
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
     }
-
   };
+
+  const arr = [
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+    {
+      banner: lectureImg,
+      lecture_title: "International Organisations: basic knowledge 2",
+      time: "18:00 PM to 19:00 PM",
+    },
+  ];
+
   return (
     <>
       <div className="today_classes_wrapper" data-aos="fade-left">
@@ -78,8 +113,10 @@ const TodayClasses = ({ todayClasses }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
 
           <div className="today_classes_container">
-            {todayClasses?.length > 0 ? (
-              todayClasses?.map((item, index) => (
+            {/* {todayClasses?.length > 0 ? (
+              todayClasses?.map((item, index) => ( */}
+            {arr?.length > 0 ? (
+              arr?.map((item, index) => (
                 <div
                   className="today_class_box"
                   key={index}
@@ -110,7 +147,8 @@ const TodayClasses = ({ todayClasses }) => {
                       <IoMdTime className="class_timimg_icon" />
                       {/* {item?.starting_date?.split(" ")[1]} to{" "}
                     {item?.ending_date?.split(" ")[1]} */}
-                      {item?.starting_time} to {item?.ending_time}
+                      {/* {item?.starting_time} to {item?.ending_time} */}
+                      {item.time}
                     </p>
                   </div>
                   <div className="join-today-class">

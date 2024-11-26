@@ -19,7 +19,6 @@ import { Tooltip } from "@mui/material";
 import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-
 import TodayClasses from "./today_classes/TodayClasses";
 import Banner from "../../home/banner/Banner";
 import { pushToDataLayer } from "../../../gtm/gtm";
@@ -147,9 +146,9 @@ const Home = ({ from, todayClasses }) => {
           </Wrapper>
         </section> */}
 
-        {todayClasses?.length > 0 && (
-          <TodayClasses todayClasses={todayClasses} />
-        )}
+        {/* {todayClasses?.length > 0 && ( */}
+        <TodayClasses todayClasses={todayClasses} />
+        {/* )} */}
         <div className="offering_courses_wrapper">
           <div>
             <h1>

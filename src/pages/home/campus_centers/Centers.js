@@ -9,30 +9,32 @@ const Centers = () => {
   return (
     <>
       <div className="center_container">
-        <img alt="ceter" src={center} />
-        <div className="center_upper">
-          <h1>
-            Explore SD <span>Campus Offline Centers</span>
-          </h1>
-          <div className="center_keys">
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              In-person classes & doubt solving
-            </p>
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              Exclusive quiet spaces for your self-study
-            </p>
-            <p>
-              <TaskAltIcon style={{ color: "  #9603f2" }} />
-              Bonus access to online learning
-            </p>
+        <div className="center-img">
+          <img alt="ceter" src={center} />
+          <div className="center_upper">
+            <h1>
+              Explore SD <span>Campus Offline Centers</span>
+            </h1>
+            <div className="center_keys">
+              <p>
+                <TaskAltIcon className="task-icon" />
+                In-person classes & doubt solving
+              </p>
+              <p>
+                <TaskAltIcon className="task-icon" />
+                Exclusive quiet spaces for your self-study
+              </p>
+              <p>
+                <TaskAltIcon className="task-icon" />
+                Bonus access to online learning
+              </p>
+            </div>
+            <NavLink to="/center-details">
+              <button className="center-btn">
+                Explore <MdArrowRightAlt className="explore_center_icon" />
+              </button>
+            </NavLink>
           </div>
-          <NavLink to="/center-details">
-            <button className="center-btn">
-              Explore <MdArrowRightAlt className="explore_center_icon" />
-            </button>
-          </NavLink>
         </div>
       </div>
     </>

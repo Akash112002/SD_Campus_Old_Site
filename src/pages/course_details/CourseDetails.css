@@ -398,6 +398,14 @@
     padding: 10px 0px;
   }
 
+  .option_box_upper > p {
+    font-size: 1.1rem;
+  }
+
+  .option_box_lower > p {
+    font-size: 0.9rem;
+  }
+
   .course_details_upper_header {
     padding: 20px 10px;
     gap: 1rem;
@@ -416,6 +424,7 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
+    gap: 10px;
   }
 
   .course_details_rightside > h1 {
@@ -471,9 +480,6 @@
     width: 30px;
   }
 
-  .course_details_lower_header {
-  }
-
   .batch-edu-lower {
     color: var(--primaryColor) !important;
     font-weight: bold;
@@ -483,6 +489,13 @@
   .course_detail_icon {
     font-size: 1.2rem;
     color: var(--primaryColor);
+  }
+
+  .option_box {
+    width: 330px;
+    padding: 1rem;
+    height: 115px;
+    gap: 1.3rem;
   }
 }
 
@@ -497,10 +510,8 @@
   }
 
   .option_box {
-    width: 300px;
+    width: 290px;
     padding: 1rem;
-    height: 120px;
-    /* margin-left: 1rem; */
   }
 
   .option_box_icon {

@@ -1,5 +1,42 @@
+.today_classes_container {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  padding: 1.5rem;
+}
+
+.today_classes_container::-webkit-scrollbar {
+  width: 0.1rem;
+}
+
+.today_classes_container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.today_classes_container::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
 .today_class_box {
   flex-direction: column;
+  width: 280px;
+}
+
+.class_descrip {
+  width: 100%;
+}
+
+.class_descrip > h2 {
+  text-wrap: wrap;
+}
+
+.today_class_box > img {
+  width: 100%;
 }
 
 .join-today-class > button {
