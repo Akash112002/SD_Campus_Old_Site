@@ -13,12 +13,26 @@
 
 .video_popup_close {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: -20px;
+  right: -20px;
   cursor: pointer;
   font-size: 20px;
   background-color: white;
   border-radius: 20px;
+  padding: 5px;
+  height: 30px;
+  width: 30px;
+}
+
+.teacher-popup-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 80%;
+  border-radius: 20px;
+  padding: 10px;
 }
 
 .teacher_popup {
@@ -34,7 +48,7 @@
   overflow: scroll;
 }
 
-.popup_left>img {
+.popup_left > img {
   border-radius: 10px 10px 0px 0px;
 }
 
@@ -55,7 +69,7 @@
   color: white;
 }
 
-.play-demo>p {
+.play-demo > p {
   font-size: 0.8rem;
 }
 
@@ -116,7 +130,7 @@
   text-align: center;
 }
 
-.teacher_intro>h2 {
+.teacher_intro > h2 {
   border-bottom: 2px solid var(--primaryColor);
   font-weight: 600;
   display: inline-flex;
@@ -125,16 +139,22 @@
   align-items: flex-start;
 }
 
-.teacher_popup_lower>h2 {
+.teacher_popup_lower > h2 {
   border-bottom: 2px solid var(--primaryColor);
   font-weight: 600;
   margin-top: 1rem;
 }
 
-.lower_popup_description>p>ul>li {
+.lower_popup_description > p > ul > li {
   display: flex;
   align-items: center;
   gap: 5px;
+}
+
+@media (max-width: 768px) {
+  .teacher-popup-modal {
+    width: 85%;
+  }
 }
 
 @media (max-width: 550px) {
@@ -147,7 +167,10 @@
     max-height: 120px;
   }
 
-  .popup_mid>h2 {
+  .teacher-popup-modal {
+    width: 95%;
+  }
+  .popup_mid > h2 {
     font-size: 1.3rem;
   }
 
@@ -155,7 +178,7 @@
     font-size: 0.9rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.3rem;
   }
 
@@ -179,7 +202,7 @@
     max-height: 100px;
   }
 
-  .popup_mid>h2 {
+  .popup_mid > h2 {
     font-size: 1.1rem;
   }
 
@@ -187,7 +210,7 @@
     font-size: 0.7rem;
   }
 
-  .teacher_popup_lower>h2 {
+  .teacher_popup_lower > h2 {
     font-size: 1.1rem;
   }
 

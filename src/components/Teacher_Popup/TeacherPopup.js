@@ -6,46 +6,36 @@ import { MdOutlineClose } from "react-icons/md";
 import { FaSquareCheck } from "react-icons/fa6";
 import { IoIosPlayCircle } from "react-icons/io";
 import VideoPlayer from "../VideoPlayer/VideoPlayer";
-import Box from '@mui/material/Box';
-import Button from '@mui/material/Button';
-import Modal from '@mui/material/Modal';
-
-
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import Modal from "@mui/material/Modal";
 
 const style = {
-  position: 'absolute',
-  top: '50%',
-  left: '50%',
-  transform: 'translate(-50%, -50%)',
-  width: '80%',
-  height: '80%',
-  borderRadius: '20px',
-  bgcolor: 'background.paper',
+  position: "absolute",
+  top: "50%",
+  left: "50%",
+  transform: "translate(-50%, -50%)",
+  width: "60%",
+  height: "80%",
+  borderRadius: "20px",
   // border: '2px solid #000',
   boxShadow: 24,
   p: 4,
 };
 
-
 const TeacherPopup = ({ data, setShowPopup }) => {
   // const subjects = data?.subject?.toString()?.split(",");
   const parts = data?.qualification?.split(",");
 
-
-
-
   const arr = ["", "na", "NA"];
-  const [demoVideo, setDemoVideo] = useState(false)
-  const [showDemoVideo, setShowDemoVideo] = useState(false)
+  const [demoVideo, setDemoVideo] = useState(false);
+  const [showDemoVideo, setShowDemoVideo] = useState(false);
 
   const handleOpen = () => setShowDemoVideo(true);
   const handleClose = () => setShowDemoVideo(false);
 
-
-
   return (
     <>
-
       <div>
         <Modal
           open={showDemoVideo}
@@ -53,19 +43,15 @@ const TeacherPopup = ({ data, setShowPopup }) => {
           aria-labelledby="modal-modal-title"
           aria-describedby="modal-modal-description"
         >
-          <Box sx={style}>
+          <div className="teacher-popup-modal">
             <MdOutlineClose
               onClick={handleClose}
               className="video_popup_close"
             />
-            <VideoPlayer
-              link={demoVideo}
-              type="Recorded"
-              title="Demo Videos"
-            />
-          </Box>
+            <VideoPlayer link={demoVideo} type="Recorded" title="Demo Videos" />
+          </div>
         </Modal>
-      </div >
+      </div>
 
       <div className="teacher_popup_container ">
         <div className="teacher_popup ">
@@ -96,13 +82,18 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 </span>
               </p>
 
-              {data?.demoVideo && data?.demoVideo !== "" && <div className="play-demo" onClick={() => {
-                setDemoVideo(data?.demoVideo)
-                handleOpen()
-              }}>
-                <IoIosPlayCircle className="play-demo-icon" />
-                <p>PLAY DEMO</p>
-              </div>}
+              {data?.demoVideo && data?.demoVideo !== "" && (
+                <div
+                  className="play-demo"
+                  onClick={() => {
+                    setDemoVideo(data?.demoVideo);
+                    handleOpen();
+                  }}
+                >
+                  <IoIosPlayCircle className="play-demo-icon" />
+                  <p>PLAY DEMO</p>
+                </div>
+              )}
             </div>
             <div className="popup_right">
               <MdOutlineClose
