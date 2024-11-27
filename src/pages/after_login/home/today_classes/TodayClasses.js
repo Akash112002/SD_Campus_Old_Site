@@ -110,6 +110,41 @@ const TodayClasses = ({ todayClasses }) => {
 
   console.log("resssss", todayClasses);
 
+  function getTimeDifference(startTime, endTime) {
+    // Parse the time strings into Date objects
+    const parseTime = (timeStr) => {
+      const [time, modifier] = timeStr.split(' ');
+      let [hours, minutes] = time.split(':').map(Number);
+
+      if (modifier === 'PM' && hours !== 12) {
+        hours += 12;
+      }
+      if (modifier === 'AM' && hours === 12) {
+        hours = 0;
+      }
+
+      return new Date(0, 0, 0, hours, minutes);
+    };
+
+    const start = parseTime(startTime);
+    const end = parseTime(endTime);
+
+    // Calculate the time difference in milliseconds
+    const diffMs = end - start;
+
+    // Convert the time difference to hours and minutes
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffMinutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+
+    return `${diffHours}h ${diffMinutes}m `;
+  }
+
+  // Example usage
+  const startTime = "05:19 PM";
+  const endTime = "08:45 PM";
+  // const diff = getTimeDifference(startTime, endTime);
+
+
   return (
     <>
       <div className="today_classes_wrapper" data-aos="fade-left">
@@ -145,12 +180,13 @@ const TodayClasses = ({ todayClasses }) => {
                   </div>
                   <div className="class_descrip">
                     <div className="class-time">
-                      {item?.LiveOrRecorded == "Live" ? (
+                      {!item?.LiveOrRecorded == "Live" ? (
                         <span className="class-live">LIVE</span>
                       ) : (
                         <p>
                           <IoMdTime />
-                          01:15:00
+                          {getTimeDifference(item?.starting_time, item?.ending_time)}
+
                         </p>
                       )}
 
