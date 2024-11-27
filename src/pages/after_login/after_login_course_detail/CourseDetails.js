@@ -467,7 +467,8 @@ const CourseDetails = ({ from, list }) => {
             </div>
 
             {showPopup && (
-              <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+
+              < TeacherPopup data={staffData} setShowPopup={setShowPopup} />
             )}
           </div>
         )}

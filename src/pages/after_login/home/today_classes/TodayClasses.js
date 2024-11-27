@@ -70,50 +70,7 @@ const TodayClasses = ({ todayClasses }) => {
     }
   };
 
-  const arr = [
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-    {
-      banner: lectureImg,
-      lecture_title: "International Organisations: basic knowledge 2",
-      starting_time: "5:19 AM",
-      ending_time: "6:19 PM",
-    },
-  ];
+
 
   function getTimeDifference(startTime, endTime) {
     // Parse the time strings into Date objects
