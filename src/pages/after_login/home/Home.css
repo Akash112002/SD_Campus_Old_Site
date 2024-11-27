@@ -19,28 +19,13 @@
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
 }
-/* 
-.today_classes_container {
-  width: 100%;
-
-  gap: 1rem;
-  padding: 15px;
-  display: flex;
-  flex-wrap: wrap;
-  place-items: center;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 2rem;
-} */
 
 .today_class_box {
-  /* max-width: 240px; */
-  /* min-width: 180px; */
-  /* width: 240px; */
+  max-width: 250px;
   display: flex;
   align-items: center;
   gap: 10px;
-  background: #f2ecff;
+  background: #efebfb;
   padding: 12px;
   border-radius: 6px;
   -webkit-border-radius: 6px;

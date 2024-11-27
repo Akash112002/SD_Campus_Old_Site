@@ -23,6 +23,28 @@
   height: 30rem;
   overflow: scroll;
 }
+.popup_left > img {
+  border-radius: 10px 10px 0px 0px;
+}
+
+.play-demo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--primaryColor);
+  width: 8rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+.play-demo-icon {
+  font-size: 1.5rem;
+  color: white;
+}
+.play-demo > p {
+  font-size: 0.8rem;
+}
 
 .teacher_popup_upper {
   display: flex;
@@ -53,18 +75,18 @@
 .teacher_popup_lower {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   margin-top: 1rem;
-  padding: 5px;
+  padding: 3px 1.5rem;
 }
 
 .lower_popup_description {
   margin-top: 1rem;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 1rem;
   font-weight: 500;
   color: var(--textGray);
@@ -86,14 +108,20 @@
   font-weight: 600;
   display: inline-flex;
   margin-bottom: 1rem;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 .teacher_popup_lower > h2 {
   border-bottom: 2px solid var(--primaryColor);
   font-weight: 600;
   margin-top: 1rem;
+}
+
+.lower_popup_description > p > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 
 @media (max-width: 550px) {

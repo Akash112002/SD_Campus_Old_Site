@@ -6,14 +6,12 @@
 }
 
 .banner {
-  /* border-radius: 10px; */
   overflow: hidden;
   cursor: pointer;
 }
 
 .slick-slider > .slik-prev {
   background: blue !important;
-  /* border-radius: 50px; */
   overflow: hidden;
 }
 
@@ -23,9 +21,9 @@
 }
 
 .banner > p > img {
-  /* border-radius: 10px; */
   width: 100%;
   cursor: pointer;
+  border-radius: 6px;
 }
 
 .left_arrow,

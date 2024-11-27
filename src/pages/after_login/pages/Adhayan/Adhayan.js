@@ -43,7 +43,10 @@ const Adhayayan = () => {
             }
             style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
-            <Home todayClasses={todayClasses} from="after-login" />
+            <div style={{ padding: isSidebarExpanded && "0rem 7rem" }}>
+              {" "}
+              <Home todayClasses={todayClasses} from="after-login" />
+            </div>
           </div>
         </div>
       </>

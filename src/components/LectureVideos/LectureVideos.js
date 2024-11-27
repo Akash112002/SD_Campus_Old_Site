@@ -71,10 +71,10 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`);
       }
     } else if (curr_date <= startDate) {
-      toast.dismiss()
+      toast.dismiss();
       toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
     }
@@ -157,8 +157,8 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                     <div className="lecture-descrip" style={{ height: "60%" }}>
                       <h1 style={{ color: "#000" }}>
                         {" "}
-                        {item.lectureTitle?.slice(0, 65)}
-                        {item.lectureTitle?.length > 65 ? "..." : ""}
+                        {item.lectureTitle?.slice(0, 55)}
+                        {item.lectureTitle?.length > 55 ? "..." : ""}
                       </h1>
                       <div className="lecture-descrip-lower">
                         <div className="lec-right-descrip">

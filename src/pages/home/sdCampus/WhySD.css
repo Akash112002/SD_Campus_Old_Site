@@ -48,8 +48,7 @@
 }
 
 .left_side > img {
-  width: 23rem;
-
+  width: 30rem;
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -225,7 +224,7 @@
   }
 
   .left_side > img {
-    width: 100%;
+    width: 75%;
     border-radius: 10px;
     -webkit-border-radius: 10px;
     -moz-border-radius: 10px;

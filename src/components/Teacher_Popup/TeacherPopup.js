@@ -3,6 +3,8 @@ import "./TeacherPopup.css";
 import ReactPlayer from "react-player";
 import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
+import { FaSquareCheck } from "react-icons/fa6";
+import { IoIosPlayCircle } from "react-icons/io";
 
 const TeacherPopup = ({ data, setShowPopup }) => {
   // const subjects = data?.subject?.toString()?.split(",");
@@ -27,9 +29,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
             </div>
             <div className="popup_mid">
               <h2>{data?.FullName ? data?.FullName : data.name}</h2>
-              {/* <p style={{ color: "var(--textGray)", fontWeight: "500" }}>
-                50000+ Students Taught
-              </p> */}
+
               <p
                 style={{
                   display: "flex",
@@ -44,6 +44,11 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                   {data?.subject ? data?.subject.toString()?.split(",")[0] : ""}
                 </span>
               </p>
+
+              <div className="play-demo">
+                <IoIosPlayCircle className="play-demo-icon" />
+                <p>PLAY DEMO</p>
+              </div>
             </div>
             <div className="popup_right">
               <MdOutlineClose
@@ -54,7 +59,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
           </div>
 
           <div className="teacher_popup_lower">
-            {data?.demoVideo && data?.demoVideo !== "" ? (
+            {/* {data?.demoVideo && data?.demoVideo !== "" ? (
               <div className="teacher_intro">
                 <h2>Introduction</h2>
                 <ReactPlayer
@@ -66,29 +71,25 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               </div>
             ) : (
               ""
-            )}
+            )} */}
 
             {!arr.includes(data?.qualification) && (
               <>
                 {" "}
                 <h2>Experience & Expertise</h2>
-                {/* <h2>Expertise</h2> */}
                 <div className="lower_popup_description">
-                  {/* <p>
-  {subjects && subjects.map((subject, index) => (
-    <span key={index}>{subject} <br></br></span>
-  ))}
-</p> */}
                   {/* <p>{data?.subject} </p> */}
                   <p>
                     <ul
                       style={{
-                        listStyleType: "disclosure-closed",
                         lineHeight: 2,
                       }}
                     >
                       {parts?.map((part, index) => (
-                        <li style={{ listStyle: "disc" }}>
+                        <li>
+                          <FaSquareCheck
+                            style={{ color: "var(--primaryColor)" }}
+                          />
                           {part.trim()}
                           {index !== parts?.length - 1 && " "}
                         </li>

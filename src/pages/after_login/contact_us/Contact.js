@@ -26,7 +26,7 @@ const Contact = () => {
           <div className="contactus_wrapper">
             <h1 data-aos="fade-left">Feel Free To Message US At</h1>
 
-            <div className="contact_box" data-aos="fade-up">
+            <div className="contact_box" data-aos="fade-left">
               <IoIosMail className="contact_mail_icon" />
               <h3>Mail us at </h3>
               <p style={{ borderBottom: "1px solid black" }}>

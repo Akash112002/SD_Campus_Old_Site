@@ -265,6 +265,7 @@
 
   .banner > p > img {
     height: 100px;
+    border-radius: 6px;
   }
 
   .course_box_upper > h1 {

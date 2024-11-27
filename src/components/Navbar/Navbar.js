@@ -100,7 +100,7 @@ const Navbar = ({ from, campaign }) => {
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       if (searchResult == "") {
-        toast.dismiss()
+        toast.dismiss();
         toast("Enter Something");
       } else {
         navigate(`/search/${searchText}`);
@@ -374,7 +374,6 @@ const Navbar = ({ from, campaign }) => {
                   sx={{ height: 35, width: 35, cursor: "pointer" }}
                   src={details.profilePhoto ?? avatar}
                 />{" "}
-
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
@@ -406,7 +405,7 @@ const Navbar = ({ from, campaign }) => {
                 horizontal: "left",
               }}
               sx={{ padding: "10px" }}
-              style={{ marginLeft: '2.5rem', marginTop: '0.5rem' }}
+              style={{ marginLeft: "2.5rem", marginTop: "0.5rem" }}
             >
               {isLoggedIn !== null && (
                 <>

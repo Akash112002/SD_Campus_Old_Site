@@ -61,10 +61,10 @@ const TodayClasses = ({ todayClasses }) => {
         );
       }
     } else if (curr_date <= startDate) {
-      toast.dismiss()
+      toast.dismiss();
       toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
     }
@@ -74,52 +74,57 @@ const TodayClasses = ({ todayClasses }) => {
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
     {
       banner: lectureImg,
       lecture_title: "International Organisations: basic knowledge 2",
-      time: "18:00 PM to 19:00 PM",
+      starting_time: "5:19 AM",
+      ending_time: "6:19 PM",
     },
   ];
-
-  console.log("resssss", todayClasses);
 
   function getTimeDifference(startTime, endTime) {
     // Parse the time strings into Date objects
     const parseTime = (timeStr) => {
-      const [time, modifier] = timeStr.split(' ');
-      let [hours, minutes] = time.split(':').map(Number);
+      const [time, modifier] = timeStr.split(" ");
+      let [hours, minutes] = time.split(":").map(Number);
 
-      if (modifier === 'PM' && hours !== 12) {
+      if (modifier === "PM" && hours !== 12) {
         hours += 12;
       }
-      if (modifier === 'AM' && hours === 12) {
+      if (modifier === "AM" && hours === 12) {
         hours = 0;
       }
 
@@ -138,12 +143,6 @@ const TodayClasses = ({ todayClasses }) => {
 
     return `${diffHours}h ${diffMinutes}m `;
   }
-
-  // Example usage
-  const startTime = "05:19 PM";
-  const endTime = "08:45 PM";
-  // const diff = getTimeDifference(startTime, endTime);
-
 
   return (
     <>
@@ -185,8 +184,10 @@ const TodayClasses = ({ todayClasses }) => {
                       ) : (
                         <p>
                           <IoMdTime />
-                          {getTimeDifference(item?.starting_time, item?.ending_time)}
-
+                          {getTimeDifference(
+                            item?.starting_time,
+                            item?.ending_time
+                          )}
                         </p>
                       )}
 
@@ -196,9 +197,11 @@ const TodayClasses = ({ todayClasses }) => {
                       </p>
                     </div>
                     <h2>
-                      {item?.lecture_title
+                      {item?.lecture_title?.slice(0, 28)}
+                      {item?.lecture_title?.length > 28 ? ".." : ""}
+                      {/* {item?.lecture_title
                         ? item?.lecture_title
-                        : item?.llecture_title}
+                        : item?.llecture_title} */}
                     </h2>
                     <p>
                       By:{" "}
