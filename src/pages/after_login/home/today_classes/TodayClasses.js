@@ -203,7 +203,7 @@ const TodayClasses = ({ todayClasses }) => {
                     <p>
                       By:{" "}
                       <span style={{ color: "var(--primaryColor)" }}>
-                        {item?.teacher?.FullName}
+                        {item?.teacher?.FullName ? item?.teacher?.FullName : item?.teacher?.name}
                       </span>
                     </p>
                   </div>
