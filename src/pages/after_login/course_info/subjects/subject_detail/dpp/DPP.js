@@ -45,7 +45,7 @@ const DPP = ({ subjectData }) => {
 
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
   const [selectedPdf, setSelectedPdf] = useState(-1);
   const defaultLayoutPluginInstance = defaultLayoutPlugin();

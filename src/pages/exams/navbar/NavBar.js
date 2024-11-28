@@ -97,7 +97,6 @@ const NavBar = () => {
             <SearchIcon />
           </div> */}
 
-
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
@@ -119,7 +118,7 @@ const NavBar = () => {
                   alignItems: "center",
                   marginLeft: "10px",
                   cursor: "pointer",
-                  color: "var(--secondaryColor)",
+                  color: "var(--primaryColor)",
                   fontWeight: "600",
                 }}
                 className="hover_menu li_exams"

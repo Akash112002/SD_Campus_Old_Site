@@ -1,7 +1,7 @@
 .quiz_suibmit_btn > button {
   border: none;
   outline: none;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   font-size: 0.9rem;
   font-weight: 500;
@@ -87,7 +87,7 @@
 }
 
 .yes {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 @media (max-width: 500px) {

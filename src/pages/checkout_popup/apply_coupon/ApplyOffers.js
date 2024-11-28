@@ -44,6 +44,7 @@ const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoup
       verifyCoupon(data);
 
     } else {
+      toast.dismiss()
       toast.error("Enter Valid Coupon");
     }
   };

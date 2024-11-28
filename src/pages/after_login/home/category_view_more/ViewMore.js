@@ -18,7 +18,7 @@ const ViewMore = () => {
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
 
       {/* <MyCourses from='after-login' /> */}
       <div>
@@ -30,9 +30,12 @@ const ViewMore = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
-          <div className="view_more_wrapper">
+          <div
+            className="view_more_wrapper"
+            style={{ padding: isSidebarExpanded && "0rem 7rem" }}
+          >
             <CourseExamBox
               from="after-login"
               courses={courses?.data?.batches}

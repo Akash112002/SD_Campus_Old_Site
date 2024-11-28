@@ -5,6 +5,8 @@
   align-items: flex-start;
   width: 100%;
   /* background: #f2ecff; */
+  margin-top: 4rem;
+  margin-bottom: 4rem;
 }
 
 .top_educators_wrapper > h1 {
@@ -80,8 +82,7 @@
 }
 
 .educator_profile img {
-  height: 10rem;
-  margin-top: -5px;
+  height: 9rem;
 }
 
 .details {
@@ -90,7 +91,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   width: 100%;
   border-radius: 6px;

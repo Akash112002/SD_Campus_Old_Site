@@ -56,10 +56,10 @@
 
 .get_started_btn > button {
   outline: none;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   font-weight: 600;
-  padding: 0.8rem 3rem;
+  padding: 0.9rem 3rem;
   margin-top: 1.5rem;
   border: none;
   border-radius: 6px;

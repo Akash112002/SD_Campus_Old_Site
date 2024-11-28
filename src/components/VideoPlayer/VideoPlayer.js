@@ -10,7 +10,7 @@ import Grid from "@material-ui/core/Grid";
 import Paper from "@material-ui/core/Paper";
 import screenful from "screenfull";
 import Controls from "./components/Controls";
-import logo from '../../assets/logo.png'
+import logo from "../../assets/logo.png";
 
 const useStyles = makeStyles((theme) => ({
   playerWrapper: {
@@ -299,7 +299,6 @@ function VideoPlayer({ link, type, title }) {
   const elapsedTime =
     timeDisplayFormat == "normal"
       ? format(currentTime)
-
       : `-${format(duration - currentTime)}`;
 
   const totalDuration = format(duration);
@@ -329,10 +328,9 @@ function VideoPlayer({ link, type, title }) {
         // disableGutters={type == "Recorded" && widthOfscreen < 428}
         // disableGutters={widthOfscreen < 428}
         disableGutters={true}
-
+        style={{ borderRadius: "10px" }}
       >
         <div
-
           onMouseMove={handleMouseMove}
           onMouseLeave={hanldeMouseLeave}
           ref={playerContainerRef}
@@ -343,13 +341,14 @@ function VideoPlayer({ link, type, title }) {
                 ? widthOfscreen < 426
                   ? "400px"
                   : "620px"
-                : widthOfscreen < 787 ? '450px' : "600px",
+                : widthOfscreen < 787
+                ? "450px"
+                : "600px",
             // borderRadius: '20px',
-            overflow: 'hidden'
+            overflow: "hidden",
           }}
         >
           <ReactPlayer
-
             ref={playerRef}
             width="100%"
             height="100%"

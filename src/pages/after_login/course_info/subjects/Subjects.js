@@ -71,7 +71,7 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
   ];
   const navigate = useNavigate()
   if (!localStorage.getItem('isLoggedIn')) {
-    navigate('/login')
+    navigate(`/login?source=${window?.location?.href}`)
   }
   return (
     <>
@@ -95,7 +95,8 @@ const Subjects = ({ batchId, batchSlug, data, from }) => {
                     batchSlug: batchSlug,
                     subjectId: item?.id,
                     batchName: data?.batchName,
-                    subjectName: item?.title
+                    subjectName: item?.title,
+                    data: data
                   }
                 })
               }

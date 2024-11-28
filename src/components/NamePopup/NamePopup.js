@@ -24,6 +24,7 @@ const NamePopup = ({ setShowPopups }) => {
       if (name?.name !== "") {
         updateUserName(name?.name, "");
       } else {
+        toast.dismiss()
         toast.error("Name can't be empty.");
       }
     }
@@ -34,6 +35,7 @@ const NamePopup = ({ setShowPopups }) => {
     if (name?.name !== "") {
       updateUserName(name?.name, "");
     } else {
+      toast.dismiss()
       toast.error("Name can't be empty");
     }
   };

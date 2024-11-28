@@ -5,11 +5,10 @@ import SideBar from "../../components/Sidebar/SideBar";
 import { useNavigate } from "react-router-dom";
 
 const AfterLogin = () => {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   useEffect(() => {
-
-    navigate('/learning/home/0')
-  }, [])
+    navigate("/learning/home/0");
+  }, []);
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
@@ -19,8 +18,6 @@ const AfterLogin = () => {
         {" "}
         <SideBar />
       </div>
-
-
     </>
   );
 };

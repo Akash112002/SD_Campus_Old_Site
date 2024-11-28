@@ -49,17 +49,17 @@ const Header = ({ data, img }) => {
     if (utm_campaign) {
       Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
     } else {
-      Cookies.set("utm_campaign", "", { expires: 7 });
+      Cookies.set("utm_campaign", "sdcampusweb", { expires: 7 });
     }
     if (utm_source) {
       Cookies.set("utm_source", utm_source, { expires: 7 });
     } else {
-      Cookies.set("utm_source", "", { expires: 7 });
+      Cookies.set("utm_source", window.location.href, { expires: 7 });
     }
     if (utm_medium) {
       Cookies.set("utm_medium", utm_medium, { expires: 7 });
     } else {
-      Cookies.set("utm_medium", "", { expires: 7 });
+      Cookies.set("utm_medium", window.location.href, { expires: 7 });
     }
   }, [utm_campaign, utm_source, utm_medium]);
 
@@ -129,9 +129,11 @@ const Header = ({ data, img }) => {
           counselling_number: details?.phoneNumber,
         });
       } else {
+        toast.dismiss()
         toast.error("Pls provide Name and mobile number");
       }
     } else {
+      toast.dismiss()
       toast.error("Please Verify Your Number");
     }
   };

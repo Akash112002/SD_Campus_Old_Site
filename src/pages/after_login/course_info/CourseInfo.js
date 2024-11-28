@@ -10,7 +10,12 @@ import { IoShareSocialOutline } from "react-icons/io5";
 
 const CourseInfo = ({ from, test }) => {
   const location = useLocation();
-  const { getMyCoursesByBatchId, myCourseByBatchId, todayClasses, getTodayClasses } = useContext(CoursesData);
+  const {
+    getMyCoursesByBatchId,
+    myCourseByBatchId,
+    todayClasses,
+    getTodayClasses,
+  } = useContext(CoursesData);
 
   const { slug } = useParams();
   useEffect(() => {
@@ -20,7 +25,7 @@ const CourseInfo = ({ from, test }) => {
 
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
   //share modal
@@ -43,13 +48,23 @@ const CourseInfo = ({ from, test }) => {
             <div className="tab_header_upper">
               {" "}
               <h1> {myCourseByBatchId?.batchName}</h1>
-              <IoShareSocialOutline className="tab_header_share_icon" onClick={() => {
-                setShowShareModal(!showShareModal)
-              }} />
+              <IoShareSocialOutline
+                className="tab_header_share_icon"
+                onClick={() => {
+                  setShowShareModal(!showShareModal);
+                }}
+              />
             </div>
 
             <div className="multiple_tab_container">
-              <MultipleTabs test={test} data={myCourseByBatchId} from={from} slug={slug} showShareModal={showShareModal} setShowShareModal={setShowShareModal} />
+              <MultipleTabs
+                test={test}
+                data={myCourseByBatchId}
+                from={from}
+                slug={slug}
+                showShareModal={showShareModal}
+                setShowShareModal={setShowShareModal}
+              />
             </div>
           </div>
         </div>

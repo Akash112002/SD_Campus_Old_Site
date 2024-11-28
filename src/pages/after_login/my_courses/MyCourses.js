@@ -31,11 +31,14 @@ const MyCourses = ({ from }) => {
       // getCourses();
 
       getMyCourses();
-      if (window.innerWidth < 450) { getBanner('', 'APP'); }
-      else { getBanner('', 'WEB'); }
+      if (window.innerWidth < 450) {
+        getBanner("", "APP");
+      } else {
+        getBanner("", "WEB");
+      }
       getRecommendedCourses();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 
@@ -73,10 +76,7 @@ const MyCourses = ({ from }) => {
         )}
         <Wrapper>
           <div className="mycourses">
-            <div
-              className="after_login_lower_container"
-              style={{ padding: "10px" }}
-            >
+            <div className="after_login_lower_container">
               {" "}
               {from == "after-login" && <AfterLoginTabs from={from} />}
             </div>
@@ -155,14 +155,14 @@ const MyCourses = ({ from }) => {
             )}
           </div>
 
-          <div className="youtube_free_courses">
+          {/* <div className="youtube_free_courses">
             <VideoBox
               yt_title="Free Learning"
               view="View All"
               setDemoVideoLink={setDemoVideoLink}
               setShowDemoVideo={setShowDemoVideo}
             />
-          </div>
+          </div> */}
         </Wrapper>
       </div>
     </>

@@ -11,6 +11,30 @@
   z-index: 1000;
 }
 
+.video_popup_close {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  cursor: pointer;
+  font-size: 20px;
+  background-color: white;
+  border-radius: 20px;
+  padding: 5px;
+  height: 30px;
+  width: 30px;
+}
+
+.teacher-popup-modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60%;
+  height: 80%;
+  border-radius: 20px;
+  padding: 10px;
+}
+
 .teacher_popup {
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -22,6 +46,31 @@
   width: 30rem;
   height: 30rem;
   overflow: scroll;
+}
+
+.popup_left > img {
+  border-radius: 10px 10px 0px 0px;
+}
+
+.play-demo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--primaryColor);
+  width: 8rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: white;
+}
+
+.play-demo-icon {
+  font-size: 1.5rem;
+  color: white;
+}
+
+.play-demo > p {
+  font-size: 0.8rem;
 }
 
 .teacher_popup_upper {
@@ -53,20 +102,22 @@
 .teacher_popup_lower {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-start;
+  justify-content: flex-start;
   margin-top: 1rem;
-  padding: 5px;
+  padding: 3px 1.5rem;
 }
 
 .lower_popup_description {
-  margin-top: 2rem;
+  margin-top: 1rem;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
   gap: 1rem;
   font-weight: 500;
   color: var(--textGray);
-  margin-bottom: 2rem;
+  margin-bottom: 1rem;
   width: 90%;
 }
 
@@ -80,18 +131,30 @@
 }
 
 .teacher_intro > h2 {
-  border-bottom: 2px solid var(--secondaryColor);
+  border-bottom: 2px solid var(--primaryColor);
   font-weight: 600;
   display: inline-flex;
   margin-bottom: 1rem;
-  justify-content: center;
-  align-items: center;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 .teacher_popup_lower > h2 {
-  border-bottom: 2px solid var(--secondaryColor);
+  border-bottom: 2px solid var(--primaryColor);
   font-weight: 600;
   margin-top: 1rem;
+}
+
+.lower_popup_description > p > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (max-width: 768px) {
+  .teacher-popup-modal {
+    width: 85%;
+  }
 }
 
 @media (max-width: 550px) {
@@ -104,6 +167,9 @@
     max-height: 120px;
   }
 
+  .teacher-popup-modal {
+    width: 95%;
+  }
   .popup_mid > h2 {
     font-size: 1.3rem;
   }

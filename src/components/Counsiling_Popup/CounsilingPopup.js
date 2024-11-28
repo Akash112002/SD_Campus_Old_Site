@@ -20,17 +20,17 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
     if (utm_campaign) {
       Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
     } else {
-      Cookies.set("utm_campaign", "", { expires: 7 });
+      Cookies.set("utm_campaign", "cta_form", { expires: 7 });
     }
     if (utm_source) {
       Cookies.set("utm_source", utm_source, { expires: 7 });
     } else {
-      Cookies.set("utm_source", "", { expires: 7 });
+      Cookies.set("utm_source", "sdcampusweb", { expires: 7 });
     }
     if (utm_medium) {
       Cookies.set("utm_medium", utm_medium, { expires: 7 });
     } else {
-      Cookies.set("utm_medium", "", { expires: 7 });
+      Cookies.set("utm_medium", "cta_form", { expires: 7 });
     }
   }, [utm_campaign, utm_source, utm_medium]);
 
@@ -52,9 +52,9 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
-      utm_campaign: course?.batchName || title || utm_campaign,
-      utm_source: course?.batchName || utm_source,
-      utm_medium: utm_medium,
+      utm_campaign: course?.batchName || title || Cookies.get('utm_campaign'),
+      utm_source: course?.batchName || Cookies.get('utm_source'),
+      utm_medium: Cookies.get('utm_medium'),
     }));
   }, [utm_campaign, utm_source, utm_medium]);
 

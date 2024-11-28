@@ -33,6 +33,7 @@ export default function NameModal({ updateName, setUpdateName }) {
         if (name.trim() === '') {
             // Display an error message or take appropriate action for empty input
             // console.error('Name cannot be empty');
+            toast.dismiss()
             toast.error("Please Enter Your Name")
             return;
         }

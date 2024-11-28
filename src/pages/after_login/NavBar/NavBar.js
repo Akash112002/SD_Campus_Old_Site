@@ -14,8 +14,13 @@ import NotificationsNoneIcon from "@mui/icons-material/NotificationsNone";
 import Badge from "@mui/material/Badge";
 import Stack from "@mui/material/Stack";
 import MobileSidebar from "../../../components/Sidebar/MobileSidebar";
+import { Avatar } from "@mui/material";
+import avatar from "../../../assets/avatar2.png";
+import { FaRegUser } from "react-icons/fa";
+import { BiBookReader } from "react-icons/bi";
+import { MdOutlineLogout } from "react-icons/md";
 
-const NavBar = ({ from }) => {
+const NavBar = ({ from, width }) => {
   const {
     getAllCategory,
     category,
@@ -108,6 +113,7 @@ const NavBar = ({ from }) => {
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       if (searchResult == "") {
+        toast.dismiss()
         toast("Enter Something");
       } else {
         navigate(`/search/${searchText}`);
@@ -148,29 +154,49 @@ const NavBar = ({ from }) => {
     localStorage.removeItem("isLoggedIn");
     localStorage.removeItem("token");
     window.location.reload();
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   };
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
   const toggleSidebar = () => {
     setSidebarExpanded(!isSidebarExpanded);
   };
 
+  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth > 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth > 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <>
-      <nav className="navbar1" style={{ position: "sticky" }}>
+      <div
+        className="navbar1"
+        style={{
+          position: "sticky",
+          marginLeft: isSmallScreen && `${width}px`,
+        }}
+      >
         <div className="sidebar-toggle-button" onClick={toggleSidebar}>
           {/* {isSidebarExpanded ? <FaTimes /> : <FaBars />} */}
         </div>
         <div className="left_section2">
-          {from !== "after-login" && (
+          {/* {from !== "after-login" && (
             <div
               className="hamburger hamnew"
               onClick={() => setOpenMenu(!menuOpen)}
             >
-              {/* <HiMenu style={{ fontSize: "35px" }} /> */}
+         
               <img src={hamburgerMenu} alt="hamburgermenu" />
             </div>
-          )}
+          )} */}
 
           <div className="mob-sidebar">
             {" "}
@@ -178,10 +204,10 @@ const NavBar = ({ from }) => {
           </div>
           <div className="logo">
             <NavLink className="title newlogo" to="/">
-              <img src={logo} alt="logo"></img>
+              {/* <img src={logo} alt="logo"></img> */}
             </NavLink>
           </div>
-          <div className="explore_exam_btn">
+          <div className="explore_exam_btn explore2">
             <DropdownOption
               selectedCategory={selectedCategory}
               setSelectedCategory={setSelectedCategory}
@@ -254,7 +280,7 @@ const NavBar = ({ from }) => {
                               backgroundColor: item?.isRead ? "" : "#f5e6fe",
                               borderLeft: item?.isRead
                                 ? ""
-                                : "2px solid var(--secondaryColor)",
+                                : "2px solid var(--primaryColor)",
                             }}
                             onClick={() => {
                               handleNotificationRead(item?.id);
@@ -306,7 +332,7 @@ const NavBar = ({ from }) => {
                 className="login_link"
                 to={`/login?ref=${window.location.href}`}
               >
-                <p className="reg_btn">SignUp</p>
+                <p className="reg_btn">Register/Login</p>
               </NavLink>
             </div>
           )}
@@ -323,17 +349,19 @@ const NavBar = ({ from }) => {
                   gap: "5px",
                 }}
               >
-                <AccountCircleIcon
+
+                <p style={{ fontWeight: "600" }} className="name-in-navbar">
+                  {"Hi, "}
+                  {name ? name?.split(" ")[0] : "Me"}
+                </p>
+                <Avatar
                   className="after-login-user-icon"
                   aria-describedby={id}
                   variant="contained"
                   onClick={handleClick}
-                  sx={{ fontSize: 30, cursor: "pointer" }}
-                />{" "}
-                <p style={{ fontWeight: "600" }} className="name-in-navbar">
-                  {" "}
-                  {name ? name?.split(" ")[0] : "Me"}
-                </p>
+                  sx={{ width: 35, height: 35, cursor: "pointer" }}
+                  src={details.profilePhoto ?? avatar}
+                ></Avatar>
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
                 <NavLink className="login_link" >
@@ -364,6 +392,7 @@ const NavBar = ({ from }) => {
                 vertical: "bottom",
                 horizontal: "left",
               }}
+              style={{ marginLeft: '2.5rem', marginTop: '0.5rem' }}
             >
               {isLoggedIn !== null && (
                 <>
@@ -378,6 +407,10 @@ const NavBar = ({ from }) => {
                       padding: "10px",
                       fontWeight: "500",
                       cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "6px",
                     }}
                     onClick={() => {
                       if (from == "after-login") {
@@ -387,6 +420,7 @@ const NavBar = ({ from }) => {
                       }
                     }}
                   >
+                    <FaRegUser />
                     My Profile
                   </Typography>
                   <Typography
@@ -394,6 +428,10 @@ const NavBar = ({ from }) => {
                       padding: "8px",
                       fontWeight: "500",
                       cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "8px",
+                      marginBottom: "6px",
                     }}
                     onClick={() => {
                       if (from == "after-login") {
@@ -403,10 +441,21 @@ const NavBar = ({ from }) => {
                       }
                     }}
                   >
-                    My Courses
+                    <BiBookReader /> My Courses
                   </Typography>
                   <div className="login_signup" onClick={handleLogout}>
-                    <p style={{ color: "#fff" }}>Logout</p>
+                    <p
+                      style={{
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        marginBottom: "6px",
+                      }}
+                    >
+                      <MdOutlineLogout />
+                      Logout
+                    </p>
                   </div>
                 </>
               )}
@@ -418,7 +467,7 @@ const NavBar = ({ from }) => {
             <Search_Popup searchResult={searchResult} />
           </div>
         )}
-      </nav>
+      </div>
     </>
   );
 };

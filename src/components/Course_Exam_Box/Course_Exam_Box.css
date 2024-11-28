@@ -118,8 +118,10 @@
   -ms-border-radius: 6px;
   -o-border-radius: 6px;
   font-weight: 600;
-  background: #f5e6fe;
+  border: 1px solid var(--primaryColor);
+  color: var(--primaryColor);
   cursor: pointer;
+  background: #fff;
 }
 
 .courses_btns > .buy_now {
@@ -133,7 +135,7 @@
   -o-border-radius: 6px;
   font-weight: 600;
 
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   cursor: pointer;
 }

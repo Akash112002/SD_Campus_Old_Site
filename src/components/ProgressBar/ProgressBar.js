@@ -21,8 +21,8 @@ const ProgressBar = () => {
       borderRadius: 5,
       backgroundColor:
         theme.palette.mode === "light"
-          ? "var(--secondaryColor)"
-          : "var(--secondaryColor)",
+          ? "var(--primaryColor)"
+          : "var(--primaryColor)",
     },
   }));
 

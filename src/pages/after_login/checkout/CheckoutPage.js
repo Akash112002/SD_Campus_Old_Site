@@ -42,8 +42,7 @@ const CheckoutPage = () => {
     getBatchDetailsById(batchSlug);
   }, []);
 
-
-  const location = useLocation()
+  const location = useLocation();
 
   const makePayment = () => {
     let amount;
@@ -57,7 +56,8 @@ const CheckoutPage = () => {
               (verifyCouponResponse?.data?.couponValue / 100)
             )
             : parseFloat(
-              location?.state?.selectedValidity?.salePrice - verifyCouponResponse?.data?.couponValue
+              location?.state?.selectedValidity?.salePrice -
+              verifyCouponResponse?.data?.couponValue
             );
       } else {
         amount = parseFloat(location?.state?.selectedValidity?.salePrice);
@@ -84,7 +84,7 @@ const CheckoutPage = () => {
       couponId: CouponId,
     };
     if (location?.state?.selectedValidity) {
-      dataForGenerate.validityId = location?.state?.selectedValidity?.id
+      dataForGenerate.validityId = location?.state?.selectedValidity?.id;
     }
     // console.log(dataForGenerate)
     if (amount !== 0) {
@@ -112,6 +112,7 @@ const CheckoutPage = () => {
     if (couponCode !== "") {
       verifyCoupon(data);
     } else {
+      toast.dismiss()
       toast.error("Enter Valid Coupon");
     }
   };
@@ -123,12 +124,11 @@ const CheckoutPage = () => {
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
 
-
   return (
     <>
       <>
         <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-        <NavBar />
+        <NavBar width={isSidebarExpanded ? 250 : 93} />
         <Toaster />
 
         {/* <MyCourses from='after-login' /> */}
@@ -141,7 +141,7 @@ const CheckoutPage = () => {
                 ? "after-login-mid open-sidebar"
                 : "after-login-mid closed-sidebar"
             }
-            style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+            style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
             {" "}
             <div className="checkout_wrapper2">
@@ -171,7 +171,7 @@ const CheckoutPage = () => {
                 </span>{" "}
                 {">"}{" "}
                 <span
-                  style={{ color: "var(--secondaryColor)", cursor: "pointer" }}
+                  style={{ color: "var(--primaryColor)", cursor: "pointer" }}
                 >
                   Checkout{" "}
                 </span>
@@ -227,7 +227,8 @@ const CheckoutPage = () => {
                               - ₹{" "}
                               {verifyCouponResponse?.data?.couponType ==
                                 "percentage"
-                                ? (location?.state?.selectedValidity?.salePrice *
+                                ? (location?.state?.selectedValidity
+                                  ?.salePrice *
                                   verifyCouponResponse?.data?.couponValue) /
                                 100
                                 : verifyCouponResponse?.data?.couponValue}
@@ -274,21 +275,26 @@ const CheckoutPage = () => {
                               ? verifyCouponResponse?.data?.couponType ==
                                 "percentage"
                                 ? (
-                                  location?.state?.selectedValidity?.salePrice -
-                                  (location?.state?.selectedValidity?.salePrice *
+                                  location?.state?.selectedValidity
+                                    ?.salePrice -
+                                  (location?.state?.selectedValidity
+                                    ?.salePrice *
                                     verifyCouponResponse?.data?.couponValue) /
                                   100
                                 ).toFixed(2)
                                 : location?.state?.selectedValidity?.salePrice -
                                 verifyCouponResponse?.data?.couponValue
-                              : location?.state?.selectedValidity?.salePrice) < 0
+                              : location?.state?.selectedValidity?.salePrice) <
+                              0
                               ? 0
                               : verifyCouponResponse?.status
                                 ? verifyCouponResponse?.data?.couponType ==
                                   "percentage"
                                   ? (
-                                    location?.state?.selectedValidity?.salePrice -
-                                    (location?.state?.selectedValidity?.salePrice *
+                                    location?.state?.selectedValidity
+                                      ?.salePrice -
+                                    (location?.state?.selectedValidity
+                                      ?.salePrice *
                                       verifyCouponResponse?.data?.couponValue) /
                                     100
                                   ).toFixed(2)

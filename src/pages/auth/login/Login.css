@@ -91,6 +91,7 @@
 .login_right_img > img {
   width: 5rem;
   border-radius: 8px;
+  cursor: pointer;
   /* margin-bottom: 3rem; */
 }
 
@@ -111,7 +112,7 @@
   height: 50px !important;
   flex-shrink: 0 !important;
   border-radius: 50px !important;
-  background: var(--Primary--Color, rgba(150, 3, 242, 0.75)) !important;
+  background: var(--primaryColor) !important;
   text-transform: capitalize !important;
   font-size: 1.1rem !important;
 }

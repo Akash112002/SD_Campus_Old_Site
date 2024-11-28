@@ -36,11 +36,11 @@
   font-weight: 600;
   cursor: pointer;
 
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   padding: 10px 15px;
 }
 .laptop_btn > button > a {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .info_upper > h2 {
@@ -121,8 +121,8 @@ ol > li {
     background: #fff;
     font-weight: 600;
     cursor: pointer;
-    color: var(--secondaryColor);
-    border: 1px solid var(--secondaryColor);
+    color: var(--primaryColor);
+    border: 1px solid var(--primaryColor);
     padding: 10px 15px;
     margin-top: 1rem;
     margin-left: 3rem;
@@ -146,8 +146,8 @@ ol > li {
     background: #fff;
     font-weight: 600;
     cursor: pointer;
-    color: var(--secondaryColor);
-    border: 1px solid var(--secondaryColor);
+    color: var(--primaryColor);
+    border: 1px solid var(--primaryColor);
     padding: 10px;
     margin-top: 1rem;
     margin-left: 2rem;

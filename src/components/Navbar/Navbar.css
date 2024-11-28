@@ -48,6 +48,7 @@
   border-radius: 50%;
   cursor: pointer;
 }
+
 .gift_container > a > img {
   width: 1.8rem;
 }
@@ -88,19 +89,31 @@
   align-items: center;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
+  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+    margin-left: -2rem !important;
+  }
+}
+
+@media (max-width: 500px) {
   .gift_container > img {
     height: 20px;
     width: 20px;
   }
+
   .right_section {
-    gap: 5px;
+    gap: 8px;
+  }
+
+  .navbar-username-text {
+    font-size: 0.9rem !important;
   }
 }
 
 @media (max-width: 345px) {
   .navbar-username {
     flex-direction: column !important;
+    display: none;
   }
 
   .navbar-username-text {
@@ -139,7 +152,7 @@
   width: 15rem;
   box-sizing: border-box;
   padding: 10.5px 12px;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   border-radius: 50px;
   outline: none;
   transition: width 0.3s ease;
@@ -162,7 +175,7 @@
   cursor: pointer;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
@@ -177,7 +190,7 @@
 .login_signup {
   display: flex;
   align-items: center;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   padding: 12px 15px;
   border-radius: 4px;
   -webkit-border-radius: 4px;
@@ -235,12 +248,12 @@
 
   25% {
     opacity: 1;
-    color: var(--secondaryColor);
+    color: var(--primaryColor);
   }
 
   75% {
     opacity: 1;
-    color: var(--secondaryColor);
+    color: var(--primaryColor);
   }
 
   100% {
@@ -283,7 +296,7 @@
 
 @media (max-width: 768px) {
   .login_signup > p {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .navbar {
@@ -371,7 +384,7 @@
 
   .mobile_search > input {
     padding: 8px 20px !important;
-    border: 1px solid var(--secondaryColor);
+    border: 1px solid var(--primaryColor);
     border-radius: 20px;
     -webkit-border-radius: 2;
     -moz-border-radius: 2;
@@ -395,6 +408,7 @@
     width: 36px;
     display: none;
   }
+
   .gift_container > a > img {
     width: 1.4rem;
     height: 1.4rem;
@@ -413,6 +427,7 @@
   .logo img {
     width: 2.6rem !important;
   }
+
   .left_section {
     gap: 13px;
   }
@@ -426,6 +441,7 @@
   .login_signup > a > p {
     font-size: 9px;
   }
+
   .left_section {
     gap: 8px;
   }

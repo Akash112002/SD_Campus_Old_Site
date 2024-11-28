@@ -110,7 +110,8 @@ const EMI_Plan = ({
           <div className="emi_plan_header">
             {" "}
             <h1>
-              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your Preparation
+              <span style={{ color: "#E4174F" }}>Best Plan</span> For Your
+              Preparation
             </h1>
             <p
               style={{
@@ -121,7 +122,7 @@ const EMI_Plan = ({
               }}
             >
               {" "}
-              <span style={{ color: "var(--secondaryColor)" }}>
+              <span style={{ color: "var(--primaryColor)" }}>
                 {" "}
                 <LuBadgePercent className="emi_icon" />
               </span>
@@ -253,6 +254,7 @@ const EMI_Plan = ({
                           }, 1500);
                         } else {
                           if (selectedPlan == "") {
+                            toast.dismiss()
                             toast.error("Please select a plan first");
                           } else {
                             let helper =
@@ -292,7 +294,7 @@ const EMI_Plan = ({
                 Need mentor assistance?{" "}
                 <span
                   style={{
-                    color: "var(--secondaryColor)",
+                    color: "var(--primaryColor)",
                     fontWeight: "600",
                     cursor: "pointer",
                   }}

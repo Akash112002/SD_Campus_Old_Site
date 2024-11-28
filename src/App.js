@@ -79,10 +79,12 @@ import RedirectHandlerAfterlogin from "./handler/RedirectHandlerAfterlogin";
 import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
 import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
+import Category from "./pages/auth/category/Category";
+import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
 
 const App = () => {
   useEffect(() => {
-    Aos.init({ duration: 1000, once: true });
+    Aos.init({ duration: 600, once: true });
   }, []);
 
   useEffect(() => {
@@ -223,7 +225,7 @@ const App = () => {
             path="/:slug/:subCategorySlug/view-all"
             element={<ViewAll />}
           />
-          <Route path="/stream" element={<Stream />} />
+          <Route path="/stream" element={<Category />} />
           {/* <Route path="/my-courses" element={<MyCourses />} /> */}
           <Route path="/my-courses/:slug" element={<CourseInfo />} />
           <Route path="/subject-details" element={<SubjectDetails />} />
@@ -348,9 +350,10 @@ const App = () => {
           <Route path="/preparation/bpsc-exam" element={<CampaignPage />} />
           <Route path="/preparation/ugc-net-exam" element={<UGC_Net />} />
           <Route path="/preparation/jbt-exam" element={<JBT_Exam />} />
+          <Route path="/cat" element={<Category />} />
         </Routes>
 
-        <Whatsapp />
+        {/* <Whatsapp /> */}
       </div>
     </>
   );

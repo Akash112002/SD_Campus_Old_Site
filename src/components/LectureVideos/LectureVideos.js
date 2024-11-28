@@ -7,9 +7,10 @@ import moment from "moment";
 import toast, { Toaster } from "react-hot-toast";
 import NotFound from "../NotFound/NotFound";
 import { pushToDataLayer } from "../../gtm/gtm";
+import lectureImg from "../../assets/lecture_default.jpg";
 
 function parseDate(dateString) {
-  const [day, month, year, hour, minute, second] = dateString.split(/[- :]/);
+  const [day, month, year, hour, minute, second] = dateString?.split(/[- :]/);
   return new Date(year, month - 1, day, hour, minute, second);
 }
 
@@ -34,7 +35,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
   }
 
   const handleClick = (e, item) => {
-
     e.preventDefault();
     const d = new Date();
     const curr_date = new Date();
@@ -47,15 +47,11 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
     });
     pushToDataLayer({
       event: "view_lecture",
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
 
       lecture_title: item?.lectureTitle,
-      lecture_type: item?.lecture_type
+      lecture_type: item?.lecture_type,
       // current_stream_id: item?.id,
-
-
-
-
     });
     if (curr_date >= startDate) {
       if (item?.lecture_type == "TWOWAY") {
@@ -75,8 +71,10 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
         window.open(`/learning/live-lecture/${batchSlug}/${hasKeyText}/1`);
       }
     } else if (curr_date <= startDate) {
+      toast.dismiss();
       toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
+      toast.dismiss();
       toast.error("Time exceeded..");
       // window.open(`/live/${item?.commonName}`)
     }
@@ -100,8 +98,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
               );
               return (
                 <NavLink key={index} onClick={(e) => handleClick(e, item)}>
-                  <div className="yt_box" key={index}>
-                    {/* <img src={ytposter} alt="ytPoster" /> */}
+                  {/* <div className="yt_box" key={index}>
                     <div style={{ height: "40%" }}>
                       <img
                         src={playbtn}
@@ -116,10 +113,6 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                     </div>
                     <div className="yt_description" style={{ height: "60%" }}>
                       <h1 style={{ color: "#000" }}>
-                        {/* {item.lectureTitle
-                          ? item?.lectureTitle
-                          : item?.lecture_title} */}
-
                         {item.lectureTitle?.slice(0, 65)}
                         {item.lectureTitle?.length > 65 ? "..." : ""}
                       </h1>
@@ -138,21 +131,54 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                             </span>
                           </span>
                         </div>
-                        {/* <div className="right_descrip">
-                          <span>
-                          {" "}
-                          By : {" "}
-                          <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                        </span>
-                          <span style={{ display: item?.duration === 0 ? 'none' : 'block' }}>
-                          <GoClock /> {item?.duration} min.
-                        </span>
-                        </div> */}
                       </div>
-                      {/* 
-                    <p>
-                      By: <span className="primary_color">{item?.teacher?.name !== "" ? item?.teacher?.name : "To Be Assigned"}</span>
-                    </p> */}
+                    </div>
+                  </div> */}
+
+                  <div className="lecture-box" key={index}>
+                    {/* <img src={ytposter} alt="ytPoster" /> */}
+                    <div style={{ position: "relative" }}>
+                      {/* <img
+                        src={
+                          item?.teacher?.profilePhoto
+                            ? item?.teacher?.profilePhoto
+                            : lectureImg
+                        }
+                        alt="banner"
+                        className="main-lecture-img purchase-lec-banner"
+                      /> */}
+
+                      <img
+                        src={item?.banner ? item?.banner : lectureImg}
+                        alt="banner"
+                        className="main-lecture-img purchase-lec-banner"
+                      />
+                    </div>
+                    <div className="lecture-descrip" style={{ height: "60%" }}>
+                      <h1 style={{ color: "#000" }}>
+                        {" "}
+                        {item.lectureTitle?.slice(0, 55)}
+                        {item.lectureTitle?.length > 55 ? "..." : ""}
+                      </h1>
+                      <div className="lecture-descrip-lower">
+                        <div className="lec-right-descrip">
+                          {" "}
+                          <span>
+                            By:{" "}
+                            <span style={{ color: "var(--primaryColor)" }}>
+                              {item?.teacher?.name}{" "}
+                            </span>
+                            {/* <span style={{ color: "#000" }}>
+                              {item?.teacher ? item?.teacher : ""}
+                            </span> */}
+                          </span>
+                        </div>
+                        <div className="lec-left-descrip">
+                          <span style={{ color: "#000" }}>
+                            {formatDateTime(item?.starting_date)}{" "}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </NavLink>

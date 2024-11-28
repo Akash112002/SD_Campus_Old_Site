@@ -18,100 +18,123 @@ const Banner = ({ banner, from }) => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
-
-
-  const { setSelectedCategory, setSelectedCategoryId, selectedCategoryId, setDropDownCategory, getBanner, dropdownCategory } = useContext(CoursesData)
+  const {
+    setSelectedCategory,
+    setSelectedCategoryId,
+    selectedCategoryId,
+    setDropDownCategory,
+    getBanner,
+    dropdownCategory,
+  } = useContext(CoursesData);
   useEffect(() => {
-    if (window.innerWidth < 450) { getBanner(selectedCategoryId, 'APP'); }
-    else { getBanner(selectedCategoryId, 'WEB'); }
-
+    if (window.innerWidth < 450) {
+      getBanner(selectedCategoryId, "APP");
+    } else {
+      getBanner(selectedCategoryId, "WEB");
+    }
   }, [dropdownCategory]);
-
-
-
 
   return (
     <>
       <div>
         <Slider {...settings}>
           {banner?.map((item, index) => {
-
             return (
               <div className="banner" key={index}>
                 {item && (
                   <p
                     onClick={() => {
-                      if (from == 'after-login') {
-                        if (item?.link == 'batch' || item?.link == 'category') {
+                      if (from == "after-login") {
+                        if (item?.link == "batch" || item?.link == "category") {
                           setSelectedCategory(item?.categoryDetails?.title);
-                          setSelectedCategoryId(item?.categoryDetails?.id)
-                          setDropDownCategory(item?.categoryDetails?.slug)
-                          localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
-                          localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
-                          localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
+                          setSelectedCategoryId(item?.categoryDetails?.id);
+                          setDropDownCategory(item?.categoryDetails?.slug);
+                          localStorage.setItem(
+                            "currentCategoryName",
+                            item?.categoryDetails?.title
+                          );
+                          localStorage.setItem(
+                            "currentCategoryId",
+                            item?.categoryDetails?.id
+                          );
+                          localStorage.setItem(
+                            "currentCategorySlug",
+                            item?.categoryDetails?.slug
+                          );
 
-
-                          navigate(`/learning/${item.link === "batch"
-                            ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
-                            : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
+                          navigate(
+                            `/learning/${
+                              item.link === "batch"
+                                ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                                : item.link === "category"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
                                 ? `${item.linkWith}`
                                 : "#"
-                            }`)
-                        }
-                        else {
-                          if (item?.linkWith !== '') {
-                            window.open(item?.linkWith)
+                            }`
+                          );
+                        } else {
+                          if (item?.linkWith !== "") {
+                            window.open(item?.linkWith);
                           }
                         }
                       } else {
-                        if (item?.link == 'batch' || item?.link == 'category') {
+                        if (item?.link == "batch" || item?.link == "category") {
                           setSelectedCategory(item?.categoryDetails?.title);
-                          setSelectedCategoryId(item?.categoryDetails?.id)
-                          setDropDownCategory(item?.categoryDetails?.slug)
-                          localStorage.setItem('currentCategoryName', item?.categoryDetails?.title)
-                          localStorage.setItem('currentCategoryId', item?.categoryDetails?.id)
-                          localStorage.setItem('currentCategorySlug', item?.categoryDetails?.slug)
+                          setSelectedCategoryId(item?.categoryDetails?.id);
+                          setDropDownCategory(item?.categoryDetails?.slug);
+                          localStorage.setItem(
+                            "currentCategoryName",
+                            item?.categoryDetails?.title
+                          );
+                          localStorage.setItem(
+                            "currentCategoryId",
+                            item?.categoryDetails?.id
+                          );
+                          localStorage.setItem(
+                            "currentCategorySlug",
+                            item?.categoryDetails?.slug
+                          );
 
-                          navigate(`/${item.link === "batch"
-                            ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
-                            : item.link === "category"
-                              ? `${item.categoryDetails?.slug}`
-                              : item.link === "link"
+                          navigate(
+                            `/${
+                              item.link === "batch"
+                                ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                                : item.link === "category"
+                                ? `${item.categoryDetails?.slug}`
+                                : item.link === "link"
                                 ? `${item.linkWith}`
                                 : "#"
-                            }`)
+                            }`
+                          );
+                        } else {
+                          if (item?.linkWith !== "") {
+                            window.open(item?.linkWith);
+                          }
                         }
-                        else {
-                          if (item?.linkWith !== '') { window.open(item?.linkWith) }
-                        }
-
                       }
                     }}
                     href={
                       item.link === "batch"
                         ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                         : item.link === "category"
-                          ? `${item.categoryDetails?.slug}`
-                          : item.link === "link"
-                            ? `${item.linkWith}`
-                            : "#"
+                        ? `${item.categoryDetails?.slug}`
+                        : item.link === "link"
+                        ? `${item.linkWith}`
+                        : "#"
                     }
                     target={item.link === "link" ? "_blank" : "_self"}
                   >
                     <img src={item?.url} alt={item.title} />
                   </p>
-                )
-                }
+                )}
               </div>
-
             );
           })}
-        </Slider >
-      </div >
+        </Slider>
+      </div>
     </>
   );
 };

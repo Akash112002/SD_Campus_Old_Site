@@ -30,7 +30,6 @@ const ViewAll = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-
   const { slug, subCategorySlug } = useParams();
   useEffect(() => {
     if (["", null, undefined].includes(subCategorySlug)) {
@@ -243,8 +242,8 @@ const ViewAll = () => {
                     filter == "all"
                       ? courses?.data?.batches
                       : filter == "free"
-                        ? freeCoursesData
-                        : paidCoursesData
+                      ? freeCoursesData
+                      : paidCoursesData
                   }
                   slug={slug}
                   from="course"

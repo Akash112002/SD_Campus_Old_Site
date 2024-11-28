@@ -28,7 +28,7 @@ const ReferEarn = () => {
   return (
     <>
       {" "}
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
         {" "}
@@ -39,7 +39,7 @@ const ReferEarn = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="refer-earn_wrapper">
             <div className="refer-earn_container">
@@ -48,7 +48,7 @@ const ReferEarn = () => {
                   <span style={{ fontWeight: "600" }}>Earn Cash</span> upto{" "}
                   <span
                     style={{
-                      color: "var(--secondaryColor)",
+                      color: "var(--primaryColor)",
                       fontWeight: "600",
                     }}
                   >
@@ -115,7 +115,7 @@ const ReferEarn = () => {
                         If your friend purchases{" "}
                         <span
                           style={{
-                            color: "var(--secondaryColor)",
+                            color: "var(--primaryColor)",
                             fontWeight: "600",
                           }}
                         >

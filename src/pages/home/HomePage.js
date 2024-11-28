@@ -31,6 +31,10 @@ import NamePopup from "../../components/NamePopup/NamePopup";
 import PushNoti from "../../components/NotificationPopup/PushNoti";
 import { pushToDataLayer } from "../../gtm/gtm";
 import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
+import { useSearchParams } from "react-router-dom";
+import Cookies from "js-cookie";
+import NewAccordian from "../../components/Accordian/NewAccordian";
+import TestimonialNew from "./testimonial/TestimonialNew";
 
 const HomePage = () => {
   const [clicked, setClicked] = useState("All");
@@ -64,6 +68,7 @@ const HomePage = () => {
     //     setUpdateName(true);
     //   }
     // }, 3000);
+
     setTimeout(() => {
       if (isStreamAdded?.length == 0) {
         setUpdateStream(true);
@@ -107,7 +112,6 @@ const HomePage = () => {
   let first = false;
   useEffect(() => {
     if (!first) {
-
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -121,6 +125,29 @@ const HomePage = () => {
       });
     }
   }, []);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  let utm_campaign = searchParams.get("utm_campaign");
+  let utm_source = searchParams.get("utm_source");
+  let utm_medium = searchParams.get("utm_medium");
+
+  useEffect(() => {
+    if (utm_campaign) {
+      Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
+    } else {
+      Cookies.set("utm_campaign", "cta_form", { expires: 7 });
+    }
+    if (utm_source) {
+      Cookies.set("utm_source", utm_source, { expires: 7 });
+    } else {
+      Cookies.set("utm_source", "sdcampusweb", { expires: 7 });
+    }
+    if (utm_medium) {
+      Cookies.set("utm_medium", utm_medium, { expires: 7 });
+    } else {
+      Cookies.set("utm_medium", "cta_form", { expires: 7 });
+    }
+  }, [utm_campaign, utm_source, utm_medium]);
   return (
     <>
       <div className="home-scroll">
@@ -192,11 +219,12 @@ const HomePage = () => {
         />
         <NameModal updateName={updateName} setUpdateName={setUpdateName} />
 
-
         {/* Popups */}
 
         <div className="email-notifi-home-page">
-          {showPopups?.category && <CategoryPopup setShowPopups={setShowPopups} />}
+          {showPopups?.category && (
+            <CategoryPopup setShowPopups={setShowPopups} />
+          )}
           {showPopups?.email && (
             <EmailNotifiPopup setShowPopups={setShowPopups} />
           )}
@@ -224,12 +252,11 @@ const HomePage = () => {
           </Wrapper>
         </section>
 
-        <section className="quality_courses_section">
+        <section className="why_sd_section">
           <Wrapper>
-            <QualityCourse />
+            <WhySD />
           </Wrapper>
         </section>
-
         {/* <section className="top_courses">
         <Wrapper>
           <TopCourses
@@ -256,9 +283,9 @@ const HomePage = () => {
           </div>
         </section>
 
-        <section className="why_sd_section">
+        <section className="quality_courses_section">
           <Wrapper>
-            <WhySD />
+            <QualityCourse />
           </Wrapper>
         </section>
 
@@ -328,9 +355,15 @@ const HomePage = () => {
         </section>
         <section className="testimonials_section">
           <Wrapper>
-            <Testimonial />
+            <TestimonialNew />
           </Wrapper>
         </section>
+
+        <div>
+          <Wrapper>
+            <NewAccordian />
+          </Wrapper>
+        </div>
 
         {/* <section className="learning_junction_section">
         <Wrapper>
@@ -340,7 +373,7 @@ const HomePage = () => {
 
         <Wrapper> {/* <YT_Player /> */}</Wrapper>
 
-        <Cookie />
+        {/* <Cookie /> */}
         <Footer />
       </div>
     </>

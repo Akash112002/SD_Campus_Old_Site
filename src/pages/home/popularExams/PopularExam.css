@@ -89,7 +89,7 @@
 .language {
   font-size: 12px;
   background: #f5e6ff;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   width: 100%;
   display: flex;
   align-items: center;
@@ -108,7 +108,7 @@
   outline: none;
   border: none;
   padding: 10px 40px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: var(--textWhite);
   border-radius: 5px;
   -webkit-border-radius: 5px;
@@ -127,7 +127,7 @@
 }
 
 .popular_upper_part > p {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
   cursor: pointer;
 }

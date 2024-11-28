@@ -1,6 +1,6 @@
 .wallet_wrapper {
   padding: 1.5rem;
-  background: #f5e6fe;
+  background: #fff;
   min-height: 92vh;
 }
 
@@ -38,6 +38,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  box-shadow: 1px 2px 10px 1px rgba(38, 38, 38, 0.1);
 }
 
 .wallet_balance > img {
@@ -52,7 +53,7 @@
 
 .wallet_left > h1 {
   font-size: 2rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
 }
 
@@ -61,8 +62,8 @@
 }
 
 .wallet_left > button {
-  background: var(--secondaryColor);
-  border: 1px solid var(--secondaryColor);
+  background: var(--primaryColor);
+  border: 1px solid var(--primaryColor);
   color: #fff;
   outline: none;
   padding: 0.6rem 1.2rem;
@@ -96,6 +97,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  box-shadow: 1px 2px 10px 1px rgba(38, 38, 38, 0.1);
 }
 
 .help_friends_left > img {
@@ -148,7 +150,7 @@
 }
 
 .transaction_history_box {
-  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  box-shadow: 1px 2px 10px 1px rgba(38, 38, 38, 0.1);
   padding: 1.5rem 2rem;
   display: flex;
   align-items: center;

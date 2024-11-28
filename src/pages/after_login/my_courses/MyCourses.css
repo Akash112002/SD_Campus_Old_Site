@@ -1,5 +1,5 @@
 .mycourses_wrapper {
-  background: #f2ecff;
+  background: #fff;
   min-height: 90vh;
 }
 
@@ -34,7 +34,7 @@
 }
 
 .mycourses_box {
-  width: 280px;
+  width: 282px;
   border: 2px solid #eee;
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -66,7 +66,7 @@
 .mycourses_box > div > button {
   outline: none;
   border: none;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 10px 20px;
   margin-bottom: 6px;

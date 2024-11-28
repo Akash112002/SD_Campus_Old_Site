@@ -76,7 +76,7 @@
 .box_left_upper {
   margin-top: 5px;
   background: #f5e6fe;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
   display: inline-flex;
   padding: 5px 10px;
@@ -96,8 +96,8 @@
 
 .article_readmore_btn {
   outline: none;
-  border: 1px solid var(--secondaryColor);
-  background: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  background: var(--primaryColor);
   color: #fff;
   padding: 8px 25px;
   border-radius: 3px;

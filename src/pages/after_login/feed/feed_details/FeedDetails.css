@@ -168,7 +168,7 @@
 .cmnt_box_btn {
   height: 45px;
   width: 45px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   display: flex;
   justify-content: center;
