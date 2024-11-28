@@ -13,7 +13,7 @@ const style2 = {
 };
 
 const NotFound = ({ title, from }) => {
-  console.log(from);
+
   return (
     <>
       <div className="not_found_wrapper">

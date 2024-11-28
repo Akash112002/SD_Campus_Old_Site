@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import SideBar from "../../../../components/Sidebar/SideBar";
 // import CourseDetails from "../../../course_details/CourseDetails"
 import NavBar from "../../NavBar/NavBar";
@@ -25,6 +25,22 @@ const Adhayayan = () => {
     }
   }, []);
 
+
+  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth <= 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
+
   return (
     <>
       <>
@@ -43,7 +59,7 @@ const Adhayayan = () => {
             }
             style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
-            <div style={{ padding: isSidebarExpanded && "0rem 7rem" }}>
+            <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}>
               {" "}
               <Home todayClasses={todayClasses} from="after-login" />
             </div>
