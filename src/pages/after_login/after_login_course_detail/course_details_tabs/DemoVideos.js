@@ -74,7 +74,6 @@ const DemoVideos = ({
                       alt="playicon"
                     />
                     <p>{course?.data?.batchName}</p>
-                    {/* <p>By: {item?.name}</p> */}
                   </div>
                   <div className="freedemo_right">
                     {/* <img

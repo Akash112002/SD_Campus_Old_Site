@@ -73,10 +73,11 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${isSidebarExpanded
-            ? "open open-responsive visible"
-            : "not-open-responsive"
-            }`}
+          className={`sidebar3 ${
+            isSidebarExpanded
+              ? "open open-responsive visible"
+              : "not-open-responsive"
+          }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -382,7 +383,7 @@ const SideBar = () => {
                   </li>
                   <Divider />
                   <div className="vande">
-                    <h2>!! Vande Matram !!</h2>
+                    <h2>!! वंदे मातरम् !!</h2>
                     <p>
                       Made With <IoHeart style={{ color: "red" }} /> in India
                     </p>

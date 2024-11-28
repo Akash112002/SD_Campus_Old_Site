@@ -57,14 +57,11 @@ export default function CourseDetailsTabs({
   showPopup,
   setShowPopup,
   value,
-  setValue
+  setValue,
 }) {
-
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
-
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -108,7 +105,13 @@ export default function CourseDetailsTabs({
         />
       </CustomTabPanel> */}
       <CustomTabPanel value={value} index={1}>
-        <StudyMaterials course={course} setShow={setShow} show={show} setValue={setValue} selectedValidity={selectedValidity} />
+        <StudyMaterials
+          course={course}
+          setShow={setShow}
+          show={show}
+          setValue={setValue}
+          selectedValidity={selectedValidity}
+        />
       </CustomTabPanel>
       <CustomTabPanel value={value} index={2}>
         <DemoVideos
