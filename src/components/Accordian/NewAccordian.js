@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import AccordionItem from "./AccordianItem";
 import "./NewAccordian.css";
 
-
 const faqs = [
   {
     question: "What courses do you offer?",
@@ -128,13 +127,10 @@ const NewAccordian = ({ title, data }) => {
       setFaqcontent(campaign2_faq2);
     } else if (title === "JBT") {
       setFaqcontent(campaign2_faq3);
-    }
-    else {
-      setFaqcontent(data)
+    } else {
+      setFaqcontent(data ? data : faqs);
     }
   }, [title, data]);
-
-
 
   return (
     <>
@@ -142,7 +138,7 @@ const NewAccordian = ({ title, data }) => {
         <div className="row justify-content-center">
           <div className="col-md-8 mt-2">
             <div className="card">
-              <div className="card-body">
+              <div className="card-body" style={{ marginBottom: "2rem" }}>
                 <h4 className="faq-title">
                   {title
                     ? "Have Any Questions?"

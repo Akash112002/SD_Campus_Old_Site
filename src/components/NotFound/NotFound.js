@@ -8,12 +8,12 @@ const style1 = {
   borderColor: "var(--campSecondary)",
 };
 const style2 = {
-  color: "var(--secondaryColor)",
-  borderColor: "var(--secondaryColor)",
+  color: "var(--primaryColor)",
+  borderColor: "var(--primaryColor)",
 };
 
 const NotFound = ({ title, from }) => {
-  console.log(from);
+
   return (
     <>
       <div className="not_found_wrapper">

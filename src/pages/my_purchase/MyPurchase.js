@@ -64,7 +64,7 @@ const MyPurchase = ({ from }) => {
     if (isLoggedIn) {
       myPurchase();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 

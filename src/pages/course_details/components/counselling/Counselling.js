@@ -22,17 +22,17 @@ const Counselling = ({ course, from, setOpen, title }) => {
     if (utm_campaign) {
       Cookies.set("utm_campaign", utm_campaign, { expires: 7 });
     } else {
-      Cookies.set("utm_campaign", "", { expires: 7 });
+      Cookies.set("utm_campaign", Cookies.get('utm_campaign'), { expires: 7 });
     }
     if (utm_source) {
       Cookies.set("utm_source", utm_source, { expires: 7 });
     } else {
-      Cookies.set("utm_source", "", { expires: 7 });
+      Cookies.set("utm_source", Cookies.get('utm_source'), { expires: 7 });
     }
     if (utm_medium) {
       Cookies.set("utm_medium", utm_medium, { expires: 7 });
     } else {
-      Cookies.set("utm_medium", "", { expires: 7 });
+      Cookies.set("utm_medium", Cookies.get('utm_medium'), { expires: 7 });
     }
   }, [utm_campaign, utm_source, utm_medium]);
 
@@ -114,6 +114,7 @@ const Counselling = ({ course, from, setOpen, title }) => {
         utm_medium: utm_medium,
       });
     } else {
+      toast.dismiss()
       toast.error("Fill all the required details");
     }
   };

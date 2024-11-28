@@ -4,7 +4,7 @@
   flex-direction: column;
   align-items: center;
   min-height: 91vh;
-  background: #f5e6fe;
+  background: #fff;
 }
 
 .contactus_wrapper > h1 {
@@ -37,7 +37,7 @@
 
 .contact_mail_icon {
   font-size: 3.8rem;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .contact_box > img {
@@ -67,7 +67,7 @@
 
   .contact_mail_icon {
     font-size: 2.5rem;
-    color: var(--secondaryColor);
+    color: var(--primaryColor);
   }
 
   .contact_box > img {

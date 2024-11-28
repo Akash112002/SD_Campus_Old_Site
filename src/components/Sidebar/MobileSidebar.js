@@ -43,7 +43,7 @@ export default function MobileSidebar() {
       title: "Test Series",
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
-    { title: "Store", nav: "https://store.sdcampus.com/" },
+    { title: "Publication", nav: "https://sdpublication.com/" },
     { title: "Refer Earn", nav: "/learning/refer/7" },
     { title: "Wallet", nav: "/learning/wallet/8" },
     { title: "Feeds", nav: "/learning/feed/9" },
@@ -119,7 +119,7 @@ export default function MobileSidebar() {
                 <ListItemIcon>
                   {(item?.title == "Exams" ||
                     item?.title == "Test Series" ||
-                    item?.title == "Store") && <GoLinkExternal />}
+                    item?.title == "Publication") && <GoLinkExternal />}
                 </ListItemIcon>
               </span>
             </ListItemButton>

@@ -22,21 +22,18 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
 
   const toggleAccordion = () => {
     pushToDataLayer({
-      ecommerce: null,  // Clear the previous ecommerce object.
+      ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "view_course_description",
-      batchName: data?.batchName
-
-
-
+      batchName: data?.batchName,
     });
     setExpanded(!expanded);
   };
 
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
   const [showShareModalLink, setShowShareModalLink] = useState("");
@@ -83,6 +80,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   navigator.clipboard.writeText(`${window.location.host}
                   /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
                     }`);
+                  toast.dismiss()
                   toast.success("Copied");
                 }}
               />
@@ -100,24 +98,25 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 <button
                   onClick={() => {
                     pushToDataLayer({
-                      ecommerce: null,  // Clear the previous ecommerce object.
+                      ecommerce: null, // Clear the previous ecommerce object.
                     });
                     pushToDataLayer({
                       event: "download_course_planner",
-                      batchName: data?.batchName
-
-
-
+                      batchName: data?.batchName,
                     });
                   }}
-                  style={{ display: "flex", alignItems: "center", gap: "5px" }}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "5px",
+                    marginRight: "10px",
+                  }}
                 >
                   <MdOutlineFileDownload
                     size={18}
-                    style={{ color: "var(--secondaryColor)" }}
+                    style={{ color: "var(--primaryColor)" }}
                   />
                   <a
-
                     href={data?.planner?.fileLoc}
                     download={data?.planner?.fileLoc}
                   >
@@ -127,10 +126,10 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 </button>
               ) : (
                 ""
-              )}
+              )}{" "}
               {!expanded ? (
                 <KeyboardArrowDownIcon
-                  sx={{ color: "#b042f5" }}
+                  sx={{ color: "#000" }}
                   onClick={toggleAccordion}
                 />
               ) : (
@@ -186,12 +185,17 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
         </div>
 
         <div>
-          {" "}
-          <TodayClasses todayClasses={data?.todayLectures} />
+          {data?.todayLectures?.length > 0 &&
+            <TodayClasses todayClasses={data?.todayLectures} />
+          }
         </div>
 
         <div>
-          <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
+          {
+            data?.upcomingLectures?.length > 0 &&
+            <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
+          }
+
         </div>
       </div>
     </>

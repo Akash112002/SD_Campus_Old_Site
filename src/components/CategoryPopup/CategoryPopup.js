@@ -1,32 +1,31 @@
 import React, { useContext, useEffect, useState } from "react";
 import "../EmailPopup/EmailPopup.css";
 import { IoMdClose } from "react-icons/io";
-import '../CategoryPopup/CategoryPopup.css'
+import "../CategoryPopup/CategoryPopup.css";
 import { CoursesData } from "../../context/courses/Courses";
 
 const CategoryPopup = ({ setShowPopups }) => {
-
   //context data
-  const { getAllCategory, category, updateUserStream } = useContext(CoursesData)
+  const { getAllCategory, category, updateUserStream } =
+    useContext(CoursesData);
 
   //selected category stream
-  const [selectedStream, setSelectedStream] = useState()
+  const [selectedStream, setSelectedStream] = useState();
 
   //api call
   useEffect(() => {
     getAllCategory();
-  }, [])
+  }, []);
 
   //setting category
   const handleStreamList = (data) => {
-    setSelectedStream(data?.name)
-
-  }
+    setSelectedStream(data?.name);
+  };
 
   //handle confirm
   const handleConfirm = () => {
     updateUserStream(selectedStream);
-  }
+  };
   return (
     <>
       {" "}
@@ -41,52 +40,58 @@ const CategoryPopup = ({ setShowPopups }) => {
             <h1>Choose Your Category</h1>
             <IoMdClose
               className="noti-close-icon"
-            //   onClick={() =>
-            //     setShowPopups({
-            //       email: false,
-            //       addEmail: false,
-            //       name: false,
-            //       pushNotification: false,
-            //     })
-            //   }
+              //   onClick={() =>
+              //     setShowPopups({
+              //       email: false,
+              //       addEmail: false,
+              //       name: false,
+              //       pushNotification: false,
+              //     })
+              //   }
             />
           </div>
           <div className="emailnoti-lower">
             {/* <img src={emailIcon} alt="icon" /> */}
             <div className="category-list">
               {category?.data?.map((item, index) => {
-                console.log(selectedStream)
-                console.log(item?.name)
-                console.log(item?.name == selectedStream)
+                console.log(selectedStream);
+                console.log(item?.name);
+                console.log(item?.name == selectedStream);
                 return (
-                  <p onClick={() => {
-                    handleStreamList(item);
-                  }} key={index}
-                    className={`${item?.name == selectedStream ? 'selected-stream' : ''}`}
-                  >{item?.name}</p>
-                )
+                  <p
+                    onClick={() => {
+                      handleStreamList(item);
+                    }}
+                    key={index}
+                    className={`${
+                      item?.name == selectedStream ? "selected-stream" : ""
+                    }`}
+                  >
+                    {item?.name}
+                  </p>
+                );
               })}
             </div>
             <button
               className="addemail-btn"
               onClick={() => {
-                handleConfirm()
+                handleConfirm();
                 setShowPopups({
                   category: false,
                   email: false,
                   addEmail: true,
                   name: false,
                   pushNotification: false,
-                })
+                });
               }}
-            //   onClick={() =>
-            //     setShowPopups({
-            //       email: false,
-            //       addEmail: true,
-            //       name: false,
-            //       pushNotification: false,
-            //     })
-            //   }
+              //   onClick={() =>
+              //     setShowPopups({
+              //       email: false,
+              //       addEmail: true,
+              //       name: false,
+              //       pushNotification: false,
+              //     })
+              //   }
             >
               CONFIRM
             </button>

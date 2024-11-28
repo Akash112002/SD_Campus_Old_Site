@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import "./Result.css";
 import resultImg from "../../../assets/sainik_school_result.png";
+import upResult from "../../../assets/up_police.jpg";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
@@ -18,7 +19,7 @@ const Result = () => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
-  const result_category = ["SAINIK SCHOOL"];
+  const result_category = ["SAINIK SCHOOL", "UP POLICE"];
 
   const handleDivClick = (index) => {
     setSelectedDiv(index);
@@ -36,8 +37,9 @@ const Result = () => {
           {result_category.map((item, index) => (
             <div key={index} className="category_item">
               <p
-                className={`selectable-p ${selectedDiv === index ? "selected-p" : ""
-                  }`}
+                className={`selectable-p ${
+                  selectedDiv === index ? "selected-p" : ""
+                }`}
                 onClick={() => handleDivClick(index)}
               >
                 {item}
@@ -49,11 +51,11 @@ const Result = () => {
         <div className="result_pic" data-aos="fade-up">
           <Slider {...settings}>
             <div className="result_img">
+              <img src={upResult} alt="result" />{" "}
+            </div>
+            <div className="result_img">
               <img src={resultImg} alt="result" />{" "}
             </div>
-            {/* <div className="result_img">
-              <img src={resultImg} alt="result" />{" "}
-            </div> */}
           </Slider>
         </div>
       </div>
@@ -66,7 +68,7 @@ const CustomPrevArrow = (props) => {
     <div className="custom-prev-arrow" onClick={props.onClick}>
       {/* Your custom left arrow icon or content */}
       <span className="left_arrow">
-        <FaAngleLeft />
+        <FaAngleLeft style={{ color: "var(--primaryColor)" }} />
       </span>
     </div>
   );
@@ -77,7 +79,7 @@ const CustomNextArrow = (props) => {
     <div className="custom-next-arrow" onClick={props.onClick}>
       {/* Your custom right arrow icon or content */}
       <span className="right_arrow result_right_arrow">
-        <FaAngleRight />
+        <FaAngleRight style={{ color: "var(--primaryColor)" }} />
       </span>
     </div>
   );

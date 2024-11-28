@@ -9,7 +9,7 @@ const AboutUs = () => {
 
   return (
     <>
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}
         <SideBar />
@@ -20,7 +20,7 @@ const AboutUs = () => {
               : "after-login-mid closed-sidebar"
           }
           style={{
-            marginLeft: isSidebarExpanded ? "270px" : "100px",
+            marginLeft: isSidebarExpanded ? "250px" : "95px",
           }}
         >
           <div className="aboutus_wrapper">

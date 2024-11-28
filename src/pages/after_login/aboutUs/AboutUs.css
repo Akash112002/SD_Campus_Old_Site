@@ -14,6 +14,7 @@
 .aboutus_wrapper > p {
   color: var(--textGray);
   font-size: 1.1rem;
+  line-height: 1.5rem;
 }
 
 @media (max-width: 500px) {

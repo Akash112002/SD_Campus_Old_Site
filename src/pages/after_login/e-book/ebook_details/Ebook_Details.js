@@ -378,7 +378,7 @@ const Ebook_Details = ({ from, ebooks }) => {
                               </span>
                               <AiFillStar
                                 size={30}
-                                style={{ color: "var(--secondaryColor)" }}
+                                style={{ color: "var(--primaryColor)" }}
                               />
                             </div>
                             <p className="rating_count">

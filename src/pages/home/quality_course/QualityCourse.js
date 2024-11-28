@@ -1,10 +1,11 @@
 import React from "react";
 import "./QualityCourse.css";
 import quality from "../../../assets/quality.png";
-import learner_img from '../../../assets/learner_img.png'
+import learner_img from "../../../assets/learner_img.png";
 import { MdAutoStories } from "react-icons/md";
 import arrow from "../../../assets/arrow.png";
 import { Link, useNavigate } from "react-router-dom";
+import Cookies from "js-cookie";
 
 const QualityCourse = () => {
   const navigate = useNavigate();
@@ -28,7 +29,14 @@ const QualityCourse = () => {
             <div className="get_started_btn">
               <button
                 onClick={() => {
-                  if (!localStorage?.getItem('isLoggedIn')) { navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}`); }
+                  if (!localStorage?.getItem("isLoggedIn")) {
+                    Cookies.set("utm_source", "sdcampusweb");
+                    navigate(
+                      `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=get-started_home-page`
+                    );
+                  } else {
+                    navigate("/learning/home/1")
+                  }
                 }}
                 className="btn-three"
               >

@@ -70,11 +70,11 @@
 
 .ebook-btns > .explore_now {
   background: #f5e6fe;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .ebook-btns > .buy_now {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
 }
 
@@ -105,12 +105,12 @@
 
 .ebook-chap,
 .ebook-lang {
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   padding: 4px;
   border-radius: 4px;
   font-size: 0.7rem;
   margin-bottom: 5px;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .ebook-lang {
@@ -134,7 +134,7 @@
 }
 
 .key-icon {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   width: 10%;
 }
 
@@ -163,7 +163,7 @@
 }
 
 .ebook-price {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
 }
 
 .ebook-discount {
@@ -183,7 +183,7 @@
   -ms-border-radius: 6px;
   -o-border-radius: 6px;
   font-weight: 600;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   width: 100%;
   cursor: pointer;

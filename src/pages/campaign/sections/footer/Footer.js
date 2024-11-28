@@ -55,7 +55,7 @@ const Footer = () => {
             </div>
             <div className="footer_courses2">
               <h3>Products</h3>
-              <NavLink to="/login">
+              <NavLink to={`/login?source=${window?.location?.href}`}>
                 <p>Live Classes</p>
               </NavLink>
               <NavLink to="https://exams.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp">

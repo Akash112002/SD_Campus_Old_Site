@@ -50,7 +50,7 @@ const Shishak = () => {
 
   return (
     <>
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}
         <SideBar />
@@ -60,7 +60,7 @@ const Shishak = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           {" "}
           <div className="shishak_wrapper">
@@ -75,7 +75,7 @@ const Shishak = () => {
                     {" "}
                     <h1>
                       !! Your{" "}
-                      <span style={{ color: "var(--secondaryColor)" }}>
+                      <span style={{ color: "var(--primaryColor)" }}>
                         Apna Shikshak
                       </span>{" "}
                       is just one click away !!
@@ -167,7 +167,7 @@ const Shishak = () => {
                           alignItems: "center",
                           gap: "6px",
                           fontSize: "0.9rem",
-                          color: "var(--secondaryColor)",
+                          color: "var(--primaryColor)",
                         }}
                       >
                         <IoPlayOutline />

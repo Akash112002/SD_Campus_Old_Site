@@ -3,12 +3,12 @@
   margin-bottom: 1rem;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   gap: 1rem;
   width: 100%;
   overflow-x: auto;
   white-space: nowrap;
-  flex-direction: column;
+  /* flex-direction: column; */
 }
 
 .category_conatiner::-webkit-scrollbar {
@@ -72,8 +72,8 @@
 }
 
 .selected-p {
-  border: 1px solid var(--secondaryColor);
-  background: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  background: var(--primaryColor);
   color: #fff;
 }
 

@@ -59,7 +59,7 @@ const Notes = ({ subjectData }) => {
 
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
 
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
@@ -84,7 +84,7 @@ const Notes = ({ subjectData }) => {
       <div className="notes_wrapper">
         <Wrapper>
           <div className="pdf_download_container">
-            {notesOfBatch.map((item, index) => (
+            {notesOfBatch?.length > 0 ? notesOfBatch.map((item, index) => (
               <div className="pdf_download_box" key={index}>
                 <p className="pdf_heading">{item.title}</p>
                 <p style={{ border: "1px solid #efefef" }}></p>
@@ -138,7 +138,7 @@ const Notes = ({ subjectData }) => {
                   );
                 })}
               </div>
-            ))}
+            )) : 'No Notes available!'}
           </div>
         </Wrapper>
       </div>

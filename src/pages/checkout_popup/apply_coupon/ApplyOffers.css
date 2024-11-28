@@ -38,30 +38,30 @@
   justify-content: space-between;
 }
 
-.coupon_code>h3 {
+.coupon_code > h3 {
   font-size: 14px;
   font-weight: 700;
 }
 
-.coupon_code>input {
+.coupon_code > input {
   border: none;
   outline: none;
   font-weight: 600;
 }
 
-.coupon_code>P {
+.coupon_code > P {
   font-size: 14px;
   color: #e3bdfc;
   font-weight: bold;
 }
 
-.applyoffer_left_side>h3 {
+.applyoffer_left_side > h3 {
   margin-top: 0.8rem;
   font-size: 17px;
   font-weight: 700;
 }
 
-.applyoffer_right_side>h3 {
+.applyoffer_right_side > h3 {
   font-size: 17px;
   font-weight: 700;
 }
@@ -91,12 +91,12 @@
   padding: 10px 10px;
 }
 
-.coupon_upper>.coupon_code,
+.coupon_upper > .coupon_code,
 .apply_coupon_btn {
   font-size: 11px;
   background: #faf2fe;
   border: 1px dashed var(--primaryColor);
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   padding: 2px 8px;
   border-radius: 50px;
   font-weight: 600;
@@ -107,15 +107,15 @@
 }
 
 .apply_coupon_btn {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
   font-size: 12px;
   padding: 4px 10px;
 }
 
-.coupon_lower>.coupon_discount {
+.coupon_lower > .coupon_discount {
   font-size: 11px;
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   font-weight: 600;
 }
 
@@ -131,7 +131,7 @@
   /* margin-top: 0.8rem; */
 }
 
-.course_details_info>img {
+.course_details_info > img {
   width: -webkit-fill-available;
   /* height: max-content; */
 }
@@ -143,13 +143,13 @@
   margin-bottom: 0.5rem;
 }
 
-.order_description>p {
+.order_description > p {
   font-size: 18px;
   font-weight: 600;
 }
 
 .validity {
-  color: var(--secondaryColor);
+  color: var(--primaryColor);
   padding: 10px 2rem;
   background: #fff;
   cursor: pointer;
@@ -159,7 +159,7 @@
 }
 
 .validity:hover {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
 }
 
@@ -167,7 +167,7 @@
   margin-top: 0.8rem;
 }
 
-.payable_amount>h3 {
+.payable_amount > h3 {
   font-weight: 600;
   font-size: 17px;
 }
@@ -218,7 +218,7 @@
   padding: 5px 6px;
 }
 
-.order_description>.payable_price {
+.order_description > .payable_price {
   font-weight: 600;
   color: #000;
   font-size: 20px;

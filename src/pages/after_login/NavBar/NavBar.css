@@ -1,6 +1,6 @@
 .navbar1 {
   display: flex;
-  width: 100%;
+  /* width: 100%; */
   padding: 0.8rem 6rem;
   align-items: center;
   justify-content: space-between;
@@ -17,7 +17,7 @@
   cursor: pointer;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   border-radius: 50%;
   -webkit-border-radius: 50%;
   -moz-border-radius: 50%;
@@ -29,7 +29,9 @@
   cursor: pointer;
 }
 
-/* .sksh {
+/* 
+.explore2 {
+  margin-left: 7rem;
 } */
 
 .search_popp {
@@ -119,7 +121,7 @@
   margin-bottom: 10px;
   width: 100%;
   border-radius: 10px;
-  /* border-left: 2px solid var(--secondaryColor); */
+  /* border-left: 2px solid var(--primaryColor); */
   box-shadow: 0px 3px 5px rgba(0, 0, 0, 0.1);
 }
 
@@ -206,7 +208,7 @@
 
   .name-dropdown {
     display: block;
-    padding: 0px;
+    padding: 10px 20px;
   }
 
   .after-login-name {

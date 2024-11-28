@@ -100,9 +100,7 @@ const CenterDetail = () => {
             <div className="course_header_upper">
               <h1>
                 SD CAMPUS -{" "}
-                <span style={{ color: "var(--secondaryColor)" }}>
-                  Ghaziabad
-                </span>
+                <span style={{ color: "var(--primaryColor)" }}>Ghaziabad</span>
               </h1>
               <p>
                 <CiLocationOn className="header_icon" />
@@ -146,7 +144,7 @@ const CenterDetail = () => {
           <div className="center_why_sd">
             <h1>
               Why{" "}
-              <span style={{ color: "var(--secondaryColor)" }}>SD Campus?</span>
+              <span style={{ color: "var(--primaryColor)" }}>SD Campus?</span>
             </h1>
             <p>
               SD Campus is India’s premier learning platform for students in

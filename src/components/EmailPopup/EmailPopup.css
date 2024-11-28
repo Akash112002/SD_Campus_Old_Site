@@ -44,7 +44,7 @@
 .addemail-popup-lower > button {
   width: 100%;
   padding: 12px;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   border: none;
   outline: none;
   color: #fff;
@@ -79,6 +79,6 @@
 }
 
 .category-list > p:hover {
-  border: 1px solid var(--secondaryColor);
-  color: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  color: var(--primaryColor);
 }

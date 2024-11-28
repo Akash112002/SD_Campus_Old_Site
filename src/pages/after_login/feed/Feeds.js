@@ -12,6 +12,7 @@ import { Avatar, CircularProgress, Stack } from "@mui/material";
 import toast, { Toaster } from "react-hot-toast";
 import Pagination from "@mui/material/Pagination";
 import Loader from "../../../components/Loader/Loader";
+import { FaRegComment } from "react-icons/fa";
 
 const Feeds = () => {
   //loader
@@ -40,7 +41,7 @@ const Feeds = () => {
   return (
     <>
       {" "}
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
         {" "}
@@ -52,8 +53,8 @@ const Feeds = () => {
               : "after-login-mid closed-sidebar"
           }
           style={{
-            marginLeft: isSidebarExpanded ? "270px" : "100px",
-            background: "#f5e6fe",
+            marginLeft: isSidebarExpanded ? "250px" : "100px",
+            background: "#fff",
             paddingBottom: "20px",
           }}
         >
@@ -98,8 +99,10 @@ const Feeds = () => {
                               likeOrRemoveLike(item?.id);
 
                               if (!item?.isLiked) {
+                                toast.dismiss()
                                 toast.success("Liked the post");
                               } else {
+                                toast.dismiss()
                                 toast.success("Like removed");
                               }
                             }}
@@ -121,7 +124,7 @@ const Feeds = () => {
                               navigate(`/learning/feed-details/${item?.id}`);
                             }}
                           >
-                            <GoCommentDiscussion className="feed_icon" />
+                            <FaRegComment className="feed_icon" />
                             {item.comments?.count}
                           </div>
                         </div>

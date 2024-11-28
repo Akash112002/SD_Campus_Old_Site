@@ -2,7 +2,7 @@
   display: flex;
   align-items: center;
   background: transparent;
-  border: 1px solid var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
   padding: 12px 15px;
   border-radius: 4px;
   -webkit-border-radius: 4px;
@@ -128,7 +128,7 @@
 }
 
 .explore_right {
-  border-left: 1px solid var(--secondaryColor);
+  border-left: 1px solid var(--primaryColor);
   transition: all 0.3s ease;
   width: 25rem;
   background: #f8f8f8;
@@ -155,8 +155,8 @@
 }
 
 .explore-right-inner > p:hover {
-  border: 1px solid var(--secondaryColor);
-  color: var(--secondaryColor);
+  border: 1px solid var(--primaryColor);
+  color: var(--primaryColor);
 }
 
 @media (max-width: 700px) {

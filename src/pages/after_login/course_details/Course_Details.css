@@ -38,7 +38,7 @@
   -ms-border-radius: 7px;
   -o-border-radius: 7px;
   font-weight: 600;
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: white;
   cursor: pointer;
   width: 100%;

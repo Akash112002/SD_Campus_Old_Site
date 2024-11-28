@@ -11,11 +11,12 @@ import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../../gtm/gtm";
+import Doubt from "../course_info/doubt/Doubt";
 
 function CustomTabPanel(props) {
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
   const { children, value, index, ...other } = props;
 
@@ -49,32 +50,48 @@ function a11yProps(index) {
   };
 }
 
-export default function MultipleTabs({ data, test, from, slug, setShowShareModal, showShareModal }) {
+export default function MultipleTabs({
+  data,
+  test,
+  from,
+  slug,
+  setShowShareModal,
+  showShareModal,
+}) {
   const [value, setValue] = React.useState(0);
   const handleChange = (event, newValue) => {
+    // console.log('newValue', newValue)
     setValue(newValue);
-  }
+  };
 
   React.useEffect(() => {
     pushToDataLayer({
-      ecommerce: null,  // Clear the previous ecommerce object.
+      ecommerce: null, // Clear the previous ecommerce object.
     });
     pushToDataLayer({
       event: "select_purchased_batch_tab",
-      active_purchased_batch_tab: value == 0 ? 'Info' : value == 1 ? 'Lectures' : value == 2 ? 'Tests' : 'Announcements',
-      isLoggedIn: localStorage?.getItem('isLoggedIn'),
-
-
-
+      active_purchased_batch_tab:
+        value == 0
+          ? "Info"
+          : value == 1
+            ? "Lectures"
+            : value == 2
+              ? "Tests"
+              : "Announcements",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
-  }, [value])
+  }, [value]);
   //handling test tab
   React.useEffect(() => {
-
     if (test) {
-      setValue(2)
+      setValue(2);
     }
-  }, [test])
+  }, [test]);
+
+
+
+  // console.log('data?.batchFeatures', data?.batchFeatures)
+  // console.log(data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature))))
 
   return (
     <>
@@ -91,18 +108,54 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              <Tab label="Lectures" {...a11yProps(1)} />
-              <Tab label="Tests" {...a11yProps(2)} />
+              {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature)))?.map((item, index) => {
 
-              <Tab label="Announcements" {...a11yProps(3)} />
+                return <Tab label={item?.feature} sx={{ textTransform: 'capitalize' }} {...a11yProps(index + 1)} onClick={() => { setValue(index + 1) }} />
+              })}
+
+
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'lecture') && < Tab label="Lectures" {...a11yProps(1)} onClick={() => { setValue(1) }} />} */}
+              {/* {true && < Tab label="Lectures" {...a11yProps(1)} />} */}
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'quiz') && <Tab label="Tests" {...a11yProps(2)} onClick={() => { setValue(2) }} />} */}
+              {/* {true && <Tab label="Tests" {...a11yProps(2)} />} */}
+
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'announcementt') && <Tab label="Announcements" {...a11yProps(3)} onClick={() => { setValue(3) }} />} */}
+              {/* {true && <Tab label="Announcements" {...a11yProps(3)} />} */}
+              {/* {data?.batchFeatures?.find(item => item?.feature == 'community') && <Tab label="Community" {...a11yProps(4)} onClick={() => { setValue(4) }} />} */}
+              {/* {true && <Tab label="Community" {...a11yProps(4)} />} */}
             </Tabs>
           </Box>
         </Box>
-      </div>
+      </div >
 
-      <div>
+      <div style={{ position: "relative" }}>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <Info data={data} setShowShareModal={setShowShareModal} showShareModal={showShareModal} />
+          <Info
+            data={data}
+            setShowShareModal={setShowShareModal}
+            showShareModal={showShareModal}
+          />
+        </CustomTabPanel>
+        {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature)))?.map((item, index) => {
+
+          return (<CustomTabPanel value={value} index={index + 1} style={{ width: "100%" }}>
+            {item?.feature == 'lecture' && <Subjects
+              batchId={data?.batchId}
+              batchSlug={data?.slug}
+              data={data}
+              from={from}
+            />}
+            {item?.feature == 'quiz' && <Quizzes batchId={data?.batchId} />}
+            {item?.feature == 'announcement' && <Announcements batchSlug={data?.slug} data={data} />}
+            {item?.feature == 'community' && <Doubt batchId={data?.batchId} batchSlug={data?.slug} />}
+          </CustomTabPanel>)
+        })}
+        {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
+          <Info
+            data={data}
+            setShowShareModal={setShowShareModal}
+            showShareModal={showShareModal}
+          />
         </CustomTabPanel>
         <CustomTabPanel value={value} index={1}>
           <Subjects
@@ -116,9 +169,14 @@ export default function MultipleTabs({ data, test, from, slug, setShowShareModal
           <Quizzes batchId={data?.batchId} />
         </CustomTabPanel>
 
+
         <CustomTabPanel value={value} index={3}>
           <Announcements batchSlug={data?.slug} data={data} />
         </CustomTabPanel>
+
+        <CustomTabPanel value={value} index={4}>
+          <Doubt batchId={data?.batchId} batchSlug={data?.slug} />
+        </CustomTabPanel> */}
       </div>
     </>
   );

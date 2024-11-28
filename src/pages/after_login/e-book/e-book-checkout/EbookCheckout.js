@@ -164,7 +164,7 @@ const EbookCheckout = () => {
     <>
       <>
         <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-        <NavBar />
+        <NavBar width={isSidebarExpanded ? 250 : 93} />
         <Toaster />
 
         {/* <MyCourses from='after-login' /> */}
@@ -177,7 +177,7 @@ const EbookCheckout = () => {
                 ? "after-login-mid open-sidebar"
                 : "after-login-mid closed-sidebar"
             }
-            style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+            style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
             {" "}
             {loading ? (
@@ -219,7 +219,7 @@ const EbookCheckout = () => {
                   {">"}{" "}
                   <span
                     style={{
-                      color: "var(--secondaryColor)",
+                      color: "var(--primaryColor)",
                       cursor: "pointer",
                     }}
                   >

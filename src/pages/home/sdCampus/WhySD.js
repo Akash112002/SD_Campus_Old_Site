@@ -1,22 +1,25 @@
 import React, { useState, useEffect } from "react";
 import "./WhySD.css";
-import teachingimg from "../../../assets/teachingimg.png";
-import tab from "../../../assets/tabview.png";
-import phone from "../../../assets/phoneview.png";
 import ArrowCircleRightOutlinedIcon from "@mui/icons-material/ArrowCircleRightOutlined";
 import Slider from "react-slick";
 import { pushToDataLayer } from "../../../gtm/gtm";
-
+import p1 from "../../../assets/why sd/1.png";
+import p2 from "../../../assets/why sd/2.png";
+import p3 from "../../../assets/why sd/3.png";
+import p4 from "../../../assets/why sd/4.png";
+import p5 from "../../../assets/why sd/5.png";
+import p6 from "../../../assets/why sd/6.png";
+import mainimg from "../../../assets/whysd.png";
+import { useNavigate } from "react-router-dom";
 const WhySD = () => {
-  const videoUrls = [
-    "https://www.youtube.com/embed/nj0BDbqmy9k",
-    "https://www.youtube.com/embed/EFyAN4NyX04",
-    "https://www.youtube.com/embed/9-W3vHU8pkA",
-    "https://www.youtube.com/embed/rnh0961GmJM",
-    "https://www.youtube.com/embed/bNg-p69Ueh8",
-    // Add more video URLs here as needed
-  ];
-
+  // const videoUrls = [
+  //   "https://www.youtube.com/embed/nj0BDbqmy9k",
+  //   "https://www.youtube.com/embed/EFyAN4NyX04",
+  //   "https://www.youtube.com/embed/9-W3vHU8pkA",
+  //   "https://www.youtube.com/embed/rnh0961GmJM",
+  //   "https://www.youtube.com/embed/bNg-p69Ueh8",
+  // ];
+  const navigate = useNavigate()
   const settings = {
     infinite: true,
     autoplay: true,
@@ -26,17 +29,60 @@ const WhySD = () => {
     arrows: false,
   };
 
-  const [randomVideoUrl, setRandomVideoUrl] = useState("");
+  const points = [
+    {
+      id: 0,
+      img: p1,
+      title: "Live & Scheduled Lectures",
+    },
 
-  useEffect(() => {
-    // Function to get a random item from an array
-    const getRandomItem = (array) => {
-      return array[Math.floor(Math.random() * array.length)];
-    };
+    {
+      id: 1,
+      img: p2,
+      title: "Live One to One Doubt Solving Sessions",
+    },
+    {
+      id: 2,
+      img: p3,
+      title: "Expert Faculty Team",
+    },
+    {
+      id: 3,
+      img: p4,
+      title: "Daily Practice Papers",
+    },
+    {
+      id: 4,
+      img: p5,
+      title: "Complete Structured Study Material",
+    },
+    {
+      id: 5,
+      img: p6,
+      title: "Subject Wise Mock Test",
+    },
+  ];
 
-    // Set a random video URL when the component mounts
-    setRandomVideoUrl(getRandomItem(videoUrls));
-  }, []); // Empty dependency array ensures this runs only once on mount
+  const bgColors = [
+    "#FEFFC5",
+    "#F2ECFF",
+    "#D2FFD6",
+    "#FEFFC5",
+    "#F2ECFF",
+    "#F2ECFF",
+  ];
+
+  // const [randomVideoUrl, setRandomVideoUrl] = useState("");
+
+  // useEffect(() => {
+  //   // Function to get a random item from an array
+  //   const getRandomItem = (array) => {
+  //     return array[Math.floor(Math.random() * array.length)];
+  //   };
+
+  //   // Set a random video URL when the component mounts
+  //   setRandomVideoUrl(getRandomItem(videoUrls));
+  // }, []); // Empty dependency array ensures this runs only once on mount
 
   return (
     <>
@@ -53,32 +99,26 @@ const WhySD = () => {
             ></iframe>
           </div> */}
 
-          <Slider {...settings}>
+          {/* <Slider {...settings}>
             {videoUrls?.map((item, index) => {
               return (
                 <div className="banner" key={index}>
-                  <div className="frame_cont"
+                  <div
+                    className="frame_cont"
                     onClick={() => {
-
                       pushToDataLayer({
                         ecommerce: null, // Clear the previous ecommerce object.
                       });
                       pushToDataLayer({
-
-
                         event: "view_demo_video",
-                        isLoggedIn: localStorage?.getItem('isLoggedIn'),
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
                         demo_video_url: item,
 
-                        ecommerce: {
-
-
-                        },
+                        ecommerce: {},
                       });
                     }}
                   >
                     <iframe
-
                       id="frame"
                       src={item}
                       title="YouTube video player"
@@ -90,12 +130,10 @@ const WhySD = () => {
                 </div>
               );
             })}
-          </Slider>
-          <div>
-            {/* <img src={tab} alt="" className="float_device tablet" />
-            <img src={phone} alt="" className="float_device phone" /> */}
-          </div>
-        </div >
+          </Slider> */}
+
+          <img src={mainimg} alt="" />
+        </div>
         <div className="right_side" data-aos="fade-up">
           <div className="sd_detail">
             <h1>
@@ -108,43 +146,29 @@ const WhySD = () => {
               {/* <br></br>
               <strong>We Provide</strong> */}
             </p>
-            <div className="points">
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Live & Scheduled Lectures
-              </p>
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Live One to One Doubt Solving Sessions
-              </p>
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Daily Practice Papers
-              </p>
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Expert Faculty Team
-              </p>
-              {/* <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Subject Wise Mock Test
-              </p> */}
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Complete Structured Study Material
-              </p>
-              {/* <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Individual Progress Tracking
-              </p>
-              <p>
-                <ArrowCircleRightOutlinedIcon style={{ color: "#b042f5" }} />
-                Comprehensive Syllabus Coverage & Practice
-              </p> */}
+
+            <div className="why-sd-points">
+              {points.map((item, index) => (
+                <div key={index} className="point-box">
+                  <span style={{ backgroundColor: bgColors[index] }}>
+                    <img src={item.img} alt="p1" />
+                  </span>
+                  <p>{item.title}</p>
+                </div>
+              ))}
             </div>
           </div>
+
+          <button onClick={() => {
+
+            if (localStorage.getItem('isLoggedIn')) {
+              navigate('/learning/home/0')
+            } else {
+              navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=why_sd_home-page`)
+            }
+          }}>get started</button>
         </div>
-      </div >
+      </div>
     </>
   );
 };

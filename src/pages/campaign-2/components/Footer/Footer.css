@@ -78,7 +78,7 @@ footer {
 }
 
 .socials > a:hover {
-  background: var(--secondaryColor);
+  background: var(--primaryColor);
   color: #fff;
 }
 

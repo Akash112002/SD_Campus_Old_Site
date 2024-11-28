@@ -15,7 +15,7 @@ function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
-    navigate("/login");
+    navigate(`/login?source=${window?.location?.href}`);
   }
   return (
     <div
@@ -67,6 +67,7 @@ export default function SubjectTabs({ subjectData, from }) {
 
     });
   }, [value])
+
   return (
     <>
       <div>
@@ -90,24 +91,28 @@ export default function SubjectTabs({ subjectData, from }) {
               variant="scrollable"
               scrollButtons="auto"
             >
-              <Tab label="Lecture Videos" {...a11yProps(0)} />
-              <Tab label="Notes" {...a11yProps(1)} />
-              <Tab label="DPP" {...a11yProps(2)} />
+              {subjectData?.data?.batchFeatures && subjectData?.data?.batchFeatures?.filter(i => ['lecture', 'dpp', 'note']?.includes((i?.feature)))?.map((item, index) => {
+
+                return <Tab label={item?.feature} sx={{ textTransform: 'capitalize' }} {...a11yProps(index)} onClick={() => { setValue(index) }} />
+              })}
+
             </Tabs>
           </Box>
         </Box>
       </div>
 
       <div>
-        <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
-          <LectureVideos from={from} subjectData={subjectData} />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={1}>
-          <Notes subjectData={subjectData} />
-        </CustomTabPanel>
-        <CustomTabPanel value={value} index={2}>
-          <DPP subjectData={subjectData} />
-        </CustomTabPanel>
+
+        {subjectData?.data?.batchFeatures && subjectData?.data?.batchFeatures?.filter(i => ['lecture', 'dpp', 'note']?.includes((i?.feature)))?.map((item, index) => {
+
+          return (<CustomTabPanel value={value} index={index} style={{ width: "100%" }}>
+
+            {item?.feature == 'lecture' && <LectureVideos from={from} subjectData={subjectData} />}
+            {item?.feature == 'note' && <Notes subjectData={subjectData} />}
+            {item?.feature == 'dpp' && <DPP subjectData={subjectData} />}
+          </CustomTabPanel>)
+        })}
+
       </div>
     </>
   );

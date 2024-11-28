@@ -14,6 +14,7 @@ import { Avatar, CircularProgress, Stack } from "@mui/material";
 import { Cancel } from "@material-ui/icons";
 import Wrapper from "../../../../components/Wrapper/Wrapper";
 import Loader from "../../../../components/Loader/Loader";
+import { FaRegComment } from "react-icons/fa";
 
 const FeedDetails = () => {
   //user profile
@@ -143,7 +144,7 @@ const FeedDetails = () => {
 
   return (
     <>
-      <NavBar from="after-login" />
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
         {" "}
@@ -155,7 +156,7 @@ const FeedDetails = () => {
                 ? "after-login-mid open-sidebar"
                 : "after-login-mid closed-sidebar"
             }
-            style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+            style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
           >
             <div className="feed_details_wrapper">
               <Wrapper>
@@ -225,7 +226,7 @@ const FeedDetails = () => {
                           {postData?.likeCounts}
                         </div>
                         <div className="post_comments">
-                          <GoCommentDiscussion className="feed_icon" />
+                          <FaRegComment className="feed_icon" />
                           {postComments?.comments?.count}
                         </div>
                       </div>
@@ -423,7 +424,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                            Math.ceil(postComments?.comments?.count / 10) ? (
+                          Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {

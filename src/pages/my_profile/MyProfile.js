@@ -49,7 +49,7 @@ const MyProfile = ({ from }) => {
     if (isLoggedIn) {
       myProfile();
     } else {
-      navigate("/login");
+      navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 
@@ -88,7 +88,7 @@ const MyProfile = ({ from }) => {
       </Modal>
       <div className="my_profile_wrapper">
         <Wrapper>
-          <p style={{ fontWeight: "500", marginTop: "1rem" }}>
+          <p style={{ fontWeight: "500" }}>
             <span
               style={{ cursor: "pointer" }}
               onClick={() => {
@@ -101,7 +101,25 @@ const MyProfile = ({ from }) => {
             >
               Home
             </span>{" "}
-            {">"} <span className="primary_color">My Profile</span>
+            <svg
+              width="12"
+              height="12"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <g clipPath="url(#arrow_svg__a)">
+                <path
+                  d="M6.586 6.001 4.111 3.526l.707-.707L8 6.001 4.818 9.183l-.707-.707 2.475-2.475Z"
+                  fill="#757575"
+                ></path>
+              </g>
+              <defs>
+                <clipPath id="arrow_svg__a">
+                  <path fill="#fff" d="M0 0h12v12H0z"></path>
+                </clipPath>
+              </defs>
+            </svg>{" "}
+            <span className="primary_color">My Profile</span>
           </p>
           <div className="my_profile_container">
             <div className="profile_upper">
@@ -122,7 +140,7 @@ const MyProfile = ({ from }) => {
                   marginTop: "3px",
                 }}
               >
-                {myProfileData?.enrollId}
+                <strong>Enroll Id:</strong> {myProfileData?.enrollId}
               </p>
             </div>
             <div className="profile_lower" onClick={() => handleOpen()}>

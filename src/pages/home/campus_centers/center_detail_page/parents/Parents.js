@@ -47,7 +47,7 @@ export const Parents = () => {
       <div className="parents_wrapper">
         <div className="parents_header">
           <h1>
-            <span style={{ color: "var(--secondaryColor)" }}>Parents</span>
+            <span style={{ color: "var(--primaryColor)" }}>Parents</span>
             , we’ve got you covered
           </h1>
           <p>

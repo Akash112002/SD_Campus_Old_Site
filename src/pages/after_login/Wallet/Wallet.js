@@ -90,7 +90,7 @@ const Wallet = () => {
   return (
     <>
       <Toaster />
-      <NavBar />
+      <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}
         <SideBar />
@@ -100,7 +100,7 @@ const Wallet = () => {
               ? "after-login-mid open-sidebar"
               : "after-login-mid closed-sidebar"
           }
-          style={{ marginLeft: isSidebarExpanded ? "270px" : "100px" }}
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="wallet_wrapper">
             <div className="wallet_container">
@@ -158,7 +158,7 @@ const Wallet = () => {
                     {" "}
                     <img src={pointsImg} alt="helpfriends" />
                     <h2>
-                      <span style={{ color: "var(--secondaryColor)" }}>
+                      <span style={{ color: "var(--primaryColor)" }}>
                         Help your Friends & Earn
                       </span>{" "}
                       points to unlock premium Content{" "}
