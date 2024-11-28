@@ -35,7 +35,7 @@ const Home = ({ from, todayClasses }) => {
     setDropDownCategory,
     banner,
     getBanner,
-    selectedCategoryId,
+    selectedCategoryId, isSidebarExpanded
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -113,7 +113,7 @@ const Home = ({ from, todayClasses }) => {
   const navigate = useNavigate();
   useEffect(() => {
     if (isLoggedIn) {
-      getCourses(dropdownCategory, 4, "CategoryPage");
+      getCourses(dropdownCategory, 10, "CategoryPage");
       if (window.innerWidth < 450) {
         getBanner(selectedCategoryId, "APP");
       } else {
@@ -164,10 +164,9 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${
-                      dropdownCategory == ""
-                        ? courses?.data?.batches?.[0]?.category?.slug
-                        : dropdownCategory
+                    `/learning/home/${dropdownCategory == ""
+                      ? courses?.data?.batches?.[0]?.category?.slug
+                      : dropdownCategory
                     }/view-more/0`
                   )
                 }
@@ -180,7 +179,7 @@ const Home = ({ from, todayClasses }) => {
           <div>
             <CourseExamBox
               from="after-login"
-              courses={courses?.data?.batches}
+              courses={courses?.data?.batches?.slice(0, isSidebarExpanded ? 6 : 10)}
             />
           </div>
         </div>

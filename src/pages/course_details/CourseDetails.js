@@ -110,10 +110,10 @@ const CourseDetails = ({ from_after }) => {
   // const strippedString = course?.data?.description.replace(/(<([^>]+)>)/gi, "");
 
   const handleClickScroll = () => {
-    const element = document.getElementById("emi");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    // const element = document.getElementById("emi");
+    // if (element) {
+    //   element.scrollIntoView({ behavior: "smooth" });
+    // }
   };
 
   const handleClickScrollForCallback = () => {
@@ -197,46 +197,10 @@ const CourseDetails = ({ from_after }) => {
     }
   }, [course]);
 
-  const facilities = [
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
 
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-    {
-      icon: icon,
-      title: "Live & Recorded Classes",
-    },
-  ];
-
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
   return (
     <>
       {from_after !== "after-login" && <Navbar from="courseDetails" />}
@@ -289,7 +253,8 @@ const CourseDetails = ({ from_after }) => {
           })}
         </script>
       </Helmet>
-      <div className="course_details_wrapper">
+      <div className="course_details_wrapper"
+      >
         <Wrapper>
           <div className="course_details_upper_header">
             <div className="course_details_leftside">
