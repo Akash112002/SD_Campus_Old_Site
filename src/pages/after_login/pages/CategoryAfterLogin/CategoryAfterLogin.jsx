@@ -63,7 +63,7 @@ const CategoryAfterLogin = () => {
                             </div> */}
             </div>
 
-            <div>
+            <div style={{ padding: isSidebarExpanded && "0rem 7rem" }}>
               <CourseExamBox
                 from="after-login"
                 source="category-page"
