@@ -1,5 +1,5 @@
 import React, { useContext, useState } from "react";
-import "./DoubtPostModal.css";
+import "./CommunityPostModal.css";
 import { Avatar, Button, Divider, Popover, Typography } from "@mui/material";
 import { IoIosHeart, IoIosHeartDislike, IoIosHeartEmpty } from "react-icons/io";
 import sample from "../../../../assets/after-login-banner.png";
@@ -18,7 +18,7 @@ import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
 
-const DoubtPostModal = ({
+const CommunityPostModal = ({
   prePurchase,
   setShowReport,
   doubtOpen,
@@ -270,4 +270,4 @@ const DoubtPostModal = ({
   );
 };
 
-export default DoubtPostModal;
+export default CommunityPostModal;

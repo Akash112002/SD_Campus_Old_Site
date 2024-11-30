@@ -1,0 +1,273 @@
+import React, { useContext, useState } from "react";
+import "./CommunityPostModal.css";
+import { Avatar, Button, Divider, Popover, Typography } from "@mui/material";
+import { IoIosHeart, IoIosHeartDislike, IoIosHeartEmpty } from "react-icons/io";
+import sample from "../../../../assets/after-login-banner.png";
+import { BsThreeDotsVertical } from "react-icons/bs";
+import { MdOutlineRemoveRedEye } from "react-icons/md";
+import { BiCommentDetail } from "react-icons/bi";
+import { CoursesData } from "../../../../context/courses/Courses";
+import {
+  MdOutlineCancel,
+  MdOutlineDeleteForever,
+  MdOutlineEdit,
+  MdOutlineReportProblem,
+} from "react-icons/md";
+import toast from "react-hot-toast";
+import { RiVerifiedBadgeFill } from "react-icons/ri";
+import ConfirmDialog from "./Confirmation";
+import { FaRegComment } from "react-icons/fa";
+
+const CommunityPostModal = ({
+  prePurchase,
+  setShowReport,
+  doubtOpen,
+  setDoubtOpen,
+  batchId,
+  data,
+  setSelectedCommunity,
+  helperState,
+  setHelperState,
+  isEdit,
+  setIsEdit,
+  setOpen,
+  deleteHelperState,
+  setDeleteHelperState,
+  setImgsrc,
+  setImgopen,
+}) => {
+  const { batchCommunityLikeAndDislike, deleteCommunity } =
+    useContext(CoursesData);
+
+  const handleLikeDislike = async (id) => {
+    if (!prePurchase) {
+      batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
+    } else {
+      toast.dismiss()
+      toast("Purchase Batch to contribute...");
+    }
+  };
+
+  //popover
+  const [anchorEl, setAnchorEl] = useState(null);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClosePopover = () => {
+    setAnchorEl(null);
+  };
+
+  const open = Boolean(anchorEl);
+
+  const popOverItemStyle = {
+    px: 2,
+    py: 0.5,
+    fontSize: "12px",
+    cursor: "pointer",
+    "&:hover": {
+      background: "rgba(0, 0, 0, 0.1)",
+    },
+    display: "flex",
+    alignItems: "center",
+    gap: "5px",
+  };
+
+  const [isExpanded, setIsExpanded] = useState(false);
+
+  const toggleText = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  return (
+    <div className="doubt-post-parent">
+      {deleteHelperState?.data?.id == data?.id && (
+        <ConfirmDialog
+          deleteHelperState={deleteHelperState}
+          setDeleteHelperState={setDeleteHelperState}
+          batchId={batchId}
+        />
+      )}
+      <div className="post-details">
+        <div
+          className="post-details-left"
+          onClick={() => {
+            setSelectedCommunity(data?.id);
+            setDoubtOpen(true);
+          }}
+        >
+          <div className="post-details-left-user-profile">
+            <Avatar src={data?.user?.profilePhoto} />
+          </div>
+          <div className="post-details-left-batch-detail">
+            <div className="post-details-left-batch-name">
+              {data?.user?.name}{" "}
+              {data?.user?.isVerified ? (
+                <RiVerifiedBadgeFill style={{ color: "var(--primaryColor)" }} />
+              ) : (
+                ""
+              )}
+            </div>
+            <div className="post-details-left-user-name">{data?.createdAt}</div>
+          </div>
+        </div>
+
+        <div className="post-details-right">
+          {!prePurchase && (
+            <Button
+              aria-describedby={data?.id}
+              sx={{ background: "transparent" }}
+              onClick={handleClick}
+            >
+              <BsThreeDotsVertical className="feed_icon" />
+            </Button>
+          )}
+          <Popover
+            id={data?.id}
+            open={open}
+            anchorEl={anchorEl}
+            onClose={handleClosePopover}
+            anchorOrigin={{
+              vertical: "bottom",
+              horizontal: "left",
+            }}
+          >
+            {data?.isMyCommunity && (
+              <Typography
+                sx={{
+                  ...popOverItemStyle,
+                  fontSize: "1rem",
+                }}
+                onClick={() => {
+                  setOpen(true);
+                  setIsEdit({ show: true, data: data });
+                }}
+              >
+                <MdOutlineEdit /> Edit{" "}
+              </Typography>
+            )}
+            {data?.isMyCommunity && (
+              <Typography
+                onClick={() => {
+                  setDeleteHelperState({
+                    type: "post",
+                    show: true,
+                    data: data,
+                  });
+                  // deleteCommunity({ batchCommunityId: data?.id, batchId })
+                }}
+                sx={{
+                  ...popOverItemStyle,
+                  fontSize: "1rem",
+                }}
+              >
+                <MdOutlineDeleteForever />
+                Delete
+              </Typography>
+            )}
+            {!data?.isMyCommunity && (
+              <Typography
+                onClick={() => {
+                  setShowReport({ show: true, type: "post", data: data });
+                }}
+                sx={{
+                  ...popOverItemStyle,
+                  fontSize: "1rem",
+                }}
+              >
+                <MdOutlineReportProblem />
+                Report
+              </Typography>
+            )}
+          </Popover>
+        </div>
+      </div>
+      <Divider />
+      <div
+        className="post-title"
+        onClick={() => {
+          setSelectedCommunity(data?.id);
+          setDoubtOpen(true);
+        }}
+      >
+        {isExpanded ? data?.desc : `${data?.desc.slice(0, 200)}...`}
+        {data?.desc.length > 100 && (
+          <span
+            onClick={(e) => {
+              e.stopPropagation();
+              toggleText();
+            }}
+            style={{ color: "var(--primaryColor)" }}
+          >
+            {isExpanded ? "See Less" : "See More"}
+          </span>
+        )}
+      </div>
+      {data?.problemImage !== "" && (
+        <div
+          className="post-content"
+          onClick={() => {
+            setSelectedCommunity(data?.id);
+            setDoubtOpen(true);
+          }}
+        >
+          <img
+            src={data?.problemImage}
+            onClick={(e) => {
+              e.stopPropagation();
+              setImgopen(true);
+              setImgsrc(data?.problemImage);
+            }}
+          />
+        </div>
+      )}
+      <Divider />
+      <div className="post-comments">
+        {/* <div className="post-comments-user-profile">
+          <Avatar />
+        </div>
+        <div className="post-comments-user-comment-box">
+          <div className="post-comments-user-name">
+            Ajay Singh . 5 minutes ago
+          </div>
+          <div className="post-comments-user-comment">
+            Hi, Kindly call at 080-49232873 for purchase related information so
+            that team can help you.
+          </div>
+        </div> */}
+        <div className="doubt-like">
+          {data?.isLiked ? (
+            <IoIosHeart
+              className="doubt_icon heart"
+              onClick={() => handleLikeDislike(data?.id)}
+            />
+          ) : (
+            <IoIosHeartEmpty
+              className="doubt_icon"
+              onClick={() => handleLikeDislike(data?.id)}
+            />
+          )}
+          {data?.likes}{" "}
+        </div>
+        <div className="doubt-view">
+          {" "}
+          <MdOutlineRemoveRedEye className="doubt_icon" />
+          {data?.views}
+        </div>
+
+        <div
+          className="doubt-comment"
+          onClick={() => {
+            setSelectedCommunity(data?.id);
+            setDoubtOpen(true);
+          }}
+        >
+          <FaRegComment className="doubt_icon" />
+          {data?.commentCounts} Comments
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CommunityPostModal;

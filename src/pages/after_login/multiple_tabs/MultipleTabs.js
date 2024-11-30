@@ -11,7 +11,8 @@ import Quizzes from "../course_info/quizzes/Quizzes";
 import Announcements from "../course_info/announcements/Announcements";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../../gtm/gtm";
-import Doubt from "../course_info/doubt/Doubt";
+import Community from "../course_info/doubt/Community";
+import Doubt from "../course_info/doubtbatch/Community";
 
 function CustomTabPanel(props) {
   const navigate = useNavigate();
@@ -108,7 +109,7 @@ export default function MultipleTabs({
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature)))?.map((item, index) => {
+              {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community', 'doubt']?.includes((i?.feature)))?.map((item, index) => {
 
                 return <Tab label={item?.feature} sx={{ textTransform: 'capitalize' }} {...a11yProps(index + 1)} onClick={() => { setValue(index + 1) }} />
               })}
@@ -136,7 +137,7 @@ export default function MultipleTabs({
             showShareModal={showShareModal}
           />
         </CustomTabPanel>
-        {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature)))?.map((item, index) => {
+        {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community', 'doubt']?.includes((i?.feature)))?.map((item, index) => {
 
           return (<CustomTabPanel value={value} index={index + 1} style={{ width: "100%" }}>
             {item?.feature == 'lecture' && <Subjects
@@ -147,9 +148,11 @@ export default function MultipleTabs({
             />}
             {item?.feature == 'quiz' && <Quizzes batchId={data?.batchId} />}
             {item?.feature == 'announcement' && <Announcements batchSlug={data?.slug} data={data} />}
-            {item?.feature == 'community' && <Doubt batchId={data?.batchId} batchSlug={data?.slug} />}
+            {item?.feature == 'community' && <Community batchId={data?.batchId} batchSlug={data?.slug} />}
+            {item?.feature == 'doubt' && <Doubt batchId={data?.batchId} batchSlug={data?.slug} />}
           </CustomTabPanel>)
         })}
+
         {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
           <Info
             data={data}

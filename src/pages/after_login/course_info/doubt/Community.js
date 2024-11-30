@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import "./Doubt.css";
-import DoubtModal from "./DoubtModal";
-import DoubtPostModal from "./DoubtPostModal";
+import "./Community.css";
+import CommunityModal from "./CommunityModal";
+import CommunityPostModal from "./CommunityPostModal";
 import { CoursesData } from "../../../../context/courses/Courses";
-import DoubtDetail from "./DoubtDetail";
+import CommunityDetail from "./CommunityDetail";
 import doubtImg from "../../../../assets/doubt.png";
 import { Toaster } from "react-hot-toast";
 import DoubtPrivacyPolicy from "./DoubtPrivacyPolicy";
@@ -69,7 +69,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
       <Toaster />
       <div className="doubt-container">
         {!prePurchase && (
-          <DoubtDetail
+          <CommunityDetail
             setImgsrc={setImgsrc}
             setImgopen={setImgopen}
 
@@ -102,7 +102,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
           batchDoubts?.data?.communities?.map((item, index) => {
             return (
               <>
-                <DoubtPostModal
+                <CommunityPostModal
                   setImgsrc={setImgsrc}
                   setImgopen={setImgopen}
                   deleteHelperState={deleteHelperState}
@@ -140,7 +140,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
             </Button>{" "}
           </div>
         )}
-        {/* <DoubtPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
+        {/* <CommunityPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}
 
@@ -153,7 +153,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         <div>
           {!prePurchase && (
-            <DoubtModal
+            <CommunityModal
               batchSlug={batchSlug}
               batchId={batchId}
               open={open}

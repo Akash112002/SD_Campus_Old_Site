@@ -1,13 +1,13 @@
 import * as React from "react";
 import Modal from "@mui/material/Modal";
 import { RiQuestionnaireFill } from "react-icons/ri";
-import "./Doubt.css";
+import "./Community";
 import uploadPic from "../../../../assets/uploadpic.png";
 import { IoClose } from "react-icons/io5";
 import { CoursesData } from "../../../../context/courses/Courses";
 import toast from "react-hot-toast";
 
-export default function DoubtModal({
+export default function CommunityModal({
   batchId,
   batchSlug,
   open,

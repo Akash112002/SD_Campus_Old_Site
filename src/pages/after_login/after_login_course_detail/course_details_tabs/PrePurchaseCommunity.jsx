@@ -1,5 +1,5 @@
 import React from 'react'
-import Doubt from '../../course_info/doubt/Doubt'
+import Doubt from '../../course_info/doubt/Community'
 import { useParams } from 'react-router-dom'
 
 const PrePurchaseCommunity = ({ course }) => {

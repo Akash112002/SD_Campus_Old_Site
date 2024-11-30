@@ -1,4 +1,4 @@
-import "./DoubtDetails.css";
+import "./CommunityDetail.css";
 import sample from "../../../../assets/after-login-banner.png";
 import Modal from "@mui/material/Modal";
 import {
@@ -17,8 +17,7 @@ import {
   MdOutlineRemoveRedEye,
   MdOutlineReportProblem,
 } from "react-icons/md";
-import { CgAttachment } from "react-icons/cg";
-import { BiCommentDetail } from "react-icons/bi";
+
 import {
   IoIosArrowRoundBack,
   IoIosHeart,
@@ -38,7 +37,7 @@ import { FaRegComment } from "react-icons/fa";
 import uploadPic from "../../../../assets/uploadpic.png";
 import { FaRegImage } from "react-icons/fa6";
 
-export default function DoubtDetail({
+export default function CommunityDetail({
   setShowReport,
   doubtOpen,
   setDoubtOpen,
