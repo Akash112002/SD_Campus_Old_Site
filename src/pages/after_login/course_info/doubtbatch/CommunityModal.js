@@ -1,7 +1,7 @@
 import * as React from "react";
 import Modal from "@mui/material/Modal";
 import { RiQuestionnaireFill } from "react-icons/ri";
-import "./Community";
+import "./Doubt";
 import uploadPic from "../../../../assets/uploadpic.png";
 import { IoClose } from "react-icons/io5";
 import { CoursesData } from "../../../../context/courses/Courses";
@@ -99,7 +99,7 @@ export default function CommunityModal({
           handleClose();
         }, 500);
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Fill all details..");
       }
     } else if (isEdit?.show) {
@@ -113,7 +113,7 @@ export default function CommunityModal({
           handleClose();
         }, 500);
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Fill all details...");
       }
     }
@@ -142,7 +142,7 @@ export default function CommunityModal({
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
             <div className="upload-container">
-              {/* <select name="subjectId" onChange={onChange}>
+              <select name="subjectId" onChange={onChange}>
                 <option>Select a Subject</option>
                 {subjectOfBatch?.length > 0 ? (
                   subjectOfBatch?.map((item, index) => {
@@ -155,8 +155,8 @@ export default function CommunityModal({
                 ) : (
                   <option>No Subjects</option>
                 )}
-              </select> */}
-              {/* {details?.subjectId !== "" && lecturesOfBatch && (
+              </select>
+              {details?.subjectId !== "" && lecturesOfBatch && (
                 <select name="lectureId" onChange={onChange}>
                   <option>Select a Lecture</option>
                   {lecturesOfBatch?.length > 0 ? (
@@ -171,7 +171,7 @@ export default function CommunityModal({
                     <option>No Subjects</option>
                   )}
                 </select>
-              )} */}
+              )}
 
               <input
                 type="text"

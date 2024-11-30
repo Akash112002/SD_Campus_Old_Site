@@ -22,6 +22,33 @@
   gap: 20px;
 }
 
+.doubt-title {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.doubt-status-resolve {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  background: #c9ffce;
+  color: #008000;
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+
+.doubt-status-pending {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.8rem;
+  background: #ffbc0d;
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 3px;
+}
+
 .feed_icon {
   cursor: pointer;
 }
@@ -68,7 +95,7 @@
   background: #f2ecff;
 }
 
-.post-content>img {
+.post-content > img {
   width: 100%;
   cursor: pointer;
   height: 25rem;
@@ -138,7 +165,7 @@
     width: 90%;
   }
 
-  .post-content>img {
+  .post-content > img {
     width: 100%;
     cursor: pointer;
     height: 100%;

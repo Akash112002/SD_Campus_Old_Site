@@ -132,7 +132,7 @@ export default function CommunityDetail({
         }
       }
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Add Something..");
     }
   };
@@ -285,8 +285,8 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
+      !isEditComment?.replyComment &&
+      isEditComment?.data?.image
   );
 
   console.log(image);

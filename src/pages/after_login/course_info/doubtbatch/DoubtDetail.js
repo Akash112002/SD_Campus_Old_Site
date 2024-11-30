@@ -1,4 +1,4 @@
-import "./CommunityDetail.css";
+import "./DoubtDetail.css";
 import sample from "../../../../assets/after-login-banner.png";
 import Modal from "@mui/material/Modal";
 import {
@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import { BsThreeDotsVertical } from "react-icons/bs";
 import {
+  MdOutlineAccessTimeFilled,
   MdOutlineCancel,
   MdOutlineDeleteForever,
   MdOutlineEdit,
@@ -23,7 +24,7 @@ import {
   IoIosHeart,
   IoIosHeartEmpty,
 } from "react-icons/io";
-import { IoAlertCircleOutline } from "react-icons/io5";
+import { IoAlertCircleOutline, IoCheckmarkCircle } from "react-icons/io5";
 import { IoClose } from "react-icons/io5";
 import { IoMdSend } from "react-icons/io";
 import { useContext, useEffect, useState } from "react";
@@ -132,7 +133,7 @@ export default function CommunityDetail({
         }
       }
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Add Something..");
     }
   };
@@ -285,8 +286,8 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
+      !isEditComment?.replyComment &&
+      isEditComment?.data?.image
   );
 
   console.log(image);
@@ -341,25 +342,17 @@ export default function CommunityDetail({
                 </Tooltip>
               </div>
             </div>
-            <Divider />
+            {/* <Divider /> */}
 
             <div className="post-content-middle">
               {" "}
               <div className="post-title detail-post-title">
-                {isExpanded
-                  ? batchCommunityData?.data?.desc
-                  : `${batchCommunityData?.data?.desc.slice(0, 250)}...`}
-                {batchCommunityData?.data?.desc.length > 100 && (
-                  <span
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      toggleText();
-                    }}
-                    style={{ color: "var(--primaryColor)" }}
-                  >
-                    {isExpanded ? "See Less" : "See More"}
-                  </span>
-                )}
+                <p style={{ color: "var(--primaryColor)" }}>
+                  English|SHAKTI Batch for english
+                </p>
+                <p style={{ marginTop: "10px" }}>
+                  24 Questions or 7 Question ke answer kay hai?
+                </p>
               </div>
               {batchCommunityData?.data?.problemImage !== "" && (
                 <div
@@ -398,20 +391,26 @@ export default function CommunityDetail({
                 )}{" "}
                 {batchCommunityData?.data?.likes}
               </div>
-              <div className="doubt-view">
-                {" "}
-                <MdOutlineRemoveRedEye className="doubt_icon" />{" "}
-                {batchCommunityData?.data?.views}
-              </div>
-
               <div className="doubt-comment">
                 <FaRegComment className="doubt_icon" />
                 {batchCommunityCommentsData?.data?.comments?.length}
                 {/* {batchCommunityData?.data?.} */}
               </div>
+
+              <div className="doubt-status-resolve">
+                {" "}
+                <IoCheckmarkCircle />
+                Resolved
+              </div>
+
+              <div className="doubt-status-pending">
+                {" "}
+                <MdOutlineAccessTimeFilled />
+                Pending
+              </div>
             </div>
 
-            <Divider />
+            {/* <Divider /> */}
             <div className="doubt-detail-lower">
               {true && batchCommunityCommentsData?.data && (
                 <div className="doubt-detail-cmnts main-comments">

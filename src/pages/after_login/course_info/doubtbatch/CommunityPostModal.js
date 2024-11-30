@@ -17,6 +17,8 @@ import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
+import { IoCheckmarkCircle } from "react-icons/io5";
+import { MdOutlineAccessTimeFilled } from "react-icons/md";
 
 const CommunityPostModal = ({
   prePurchase,
@@ -43,7 +45,7 @@ const CommunityPostModal = ({
     if (!prePurchase) {
       batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast("Purchase Batch to contribute...");
     }
   };
@@ -182,26 +184,18 @@ const CommunityPostModal = ({
           </Popover>
         </div>
       </div>
-      <Divider />
+
       <div
-        className="post-title"
+        className="post-title doubt-title"
         onClick={() => {
           setSelectedCommunity(data?.id);
           setDoubtOpen(true);
         }}
       >
-        {isExpanded ? data?.desc : `${data?.desc.slice(0, 200)}...`}
-        {data?.desc.length > 100 && (
-          <span
-            onClick={(e) => {
-              e.stopPropagation();
-              toggleText();
-            }}
-            style={{ color: "var(--primaryColor)" }}
-          >
-            {isExpanded ? "See Less" : "See More"}
-          </span>
-        )}
+        <p style={{ color: "var(--primaryColor)" }}>
+          English|SHAKTI Batch for english
+        </p>
+        <p>24 Questions or 7 Question ke answer kay hai?</p>
       </div>
       {data?.problemImage !== "" && (
         <div
@@ -249,12 +243,6 @@ const CommunityPostModal = ({
           )}
           {data?.likes}{" "}
         </div>
-        <div className="doubt-view">
-          {" "}
-          <MdOutlineRemoveRedEye className="doubt_icon" />
-          {data?.views}
-        </div>
-
         <div
           className="doubt-comment"
           onClick={() => {
@@ -264,6 +252,17 @@ const CommunityPostModal = ({
         >
           <FaRegComment className="doubt_icon" />
           {data?.commentCounts} Comments
+        </div>
+        <div className="doubt-status-resolve">
+          {" "}
+          <IoCheckmarkCircle />
+          Resolved
+        </div>
+
+        <div className="doubt-status-pending">
+          {" "}
+          <MdOutlineAccessTimeFilled />
+          Pending
         </div>
       </div>
     </div>

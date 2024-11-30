@@ -1,9 +1,9 @@
 import React, { useContext, useEffect, useState } from "react";
-import "./Community.css";
+import "./Doubt.css";
 import CommunityModal from "./CommunityModal";
 import CommunityPostModal from "./CommunityPostModal";
 import { CoursesData } from "../../../../context/courses/Courses";
-import CommunityDetail from "./CommunityDetail";
+import CommunityDetail from "./DoubtDetail";
 import doubtImg from "../../../../assets/doubt.png";
 import { Toaster } from "react-hot-toast";
 import DoubtPrivacyPolicy from "./DoubtPrivacyPolicy";
@@ -13,6 +13,7 @@ import InfiniteScroll from "react-infinite-scroller";
 import { Button } from "@mui/material";
 import { FaAngleDown } from "react-icons/fa";
 import ImgModal from "./ImgModal";
+import DoubtDetail from "./DoubtDetail";
 
 const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //modal state
@@ -69,10 +70,9 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
       <Toaster />
       <div className="doubt-container">
         {!prePurchase && (
-          <CommunityDetail
+          <DoubtDetail
             setImgsrc={setImgsrc}
             setImgopen={setImgopen}
-
             deleteHelperState={deleteHelperState}
             setDeleteHelperState={setDeleteHelperState}
             setShowReport={setShowReport}
