@@ -14,6 +14,7 @@ import BeforePurchaseNotes from "../before_purchase_notes/BeforePurchaseNotes";
 import BeforePurchaseDpp from "../before_purchase_dpp/BeforePurchaseDpp";
 import { Padding } from "@mui/icons-material";
 import PrePurchaseCommunity from "../course_details_tabs/PrePurchaseCommunity";
+import PrePurchaseDoubt from "../course_details_tabs/PrePurchaseDoubt";
 import BeforePurchaseAnnoucements from "../before_purchase_announcement/BeforePurchaseAnnouncement";
 import BeforePurchaseQuiz from "../before_purchase_quiz/BeforePurchaseQuiz";
 
@@ -168,6 +169,7 @@ export default function BeforePurchaseTabs({
         )}
 
         {show?.type == "community" && <PrePurchaseCommunity course={course} />}
+        {show?.type == "doubt" && <PrePurchaseDoubt course={course} />}
         {show?.type == "announcement" && (
           <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
         )}
