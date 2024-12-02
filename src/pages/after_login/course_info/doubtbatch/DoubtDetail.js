@@ -52,7 +52,7 @@ export default function CommunityDetail({
   setDeleteHelperState,
   setImgsrc,
   setImgopen,
-  batchData
+  batchData,
 }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => {
@@ -290,9 +290,11 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
+      !isEditComment?.replyComment &&
+      isEditComment?.data?.image
   );
+
+  console.log("likee dataa", particularBatchDoubtData);
 
   console.log(image);
   return (
@@ -319,13 +321,15 @@ export default function CommunityDetail({
             <div className="post-details">
               <div className="post-details-left">
                 <div className="post-details-left-user-profile">
-                  <Avatar src={particularBatchDoubtData?.data?.user?.profilePhoto} />
+                  <Avatar
+                    src={particularBatchDoubtData?.data?.user?.profilePhoto}
+                  />
                 </div>
                 <div className="post-details-left-batch-detail">
                   <div className="post-details-left-batch-name">
                     {particularBatchDoubtData?.data?.user?.name}
 
-                    {particularBatchDoubtData?.data?.isVerified && (
+                    {!particularBatchDoubtData?.data?.isVerified && (
                       <RiVerifiedBadgeFill
                         style={{ color: "var(--primaryColor)" }}
                       />
@@ -352,11 +356,14 @@ export default function CommunityDetail({
               {" "}
               <div className="post-title detail-post-title">
                 <p style={{ color: "var(--primaryColor)" }}>
-                  {particularBatchDoubtData?.data?.subject}| {batchData?.batchName}
+                  {particularBatchDoubtData?.data?.subject}|{" "}
+                  {batchData?.batchName}
                 </p>
-                {particularBatchDoubtData?.data?.desc !== '' && <p style={{ marginTop: "10px" }}>
-                  {particularBatchDoubtData?.data?.desc}
-                </p>}
+                {particularBatchDoubtData?.data?.desc !== "" && (
+                  <p style={{ marginTop: "10px" }}>
+                    {particularBatchDoubtData?.data?.desc}
+                  </p>
+                )}
               </div>
               {particularBatchDoubtData?.data?.problemImage !== "" && (
                 <div
@@ -401,17 +408,19 @@ export default function CommunityDetail({
                 {/* {particularBatchDoubtData?.data?.} */}
               </div>
 
-              {particularBatchDoubtData?.data?.isResolved ? < div className="doubt-status-resolve">
-                {" "}
-                <IoCheckmarkCircle />
-                Resolved
-              </div> :
-
+              {particularBatchDoubtData?.data?.isResolved ? (
+                <div className="doubt-status-resolve">
+                  {" "}
+                  <IoCheckmarkCircle />
+                  Resolved
+                </div>
+              ) : (
                 <div className="doubt-status-pending">
                   {" "}
                   <MdOutlineAccessTimeFilled />
                   Pending
-                </div>}
+                </div>
+              )}
             </div>
 
             {/* <Divider /> */}
@@ -873,7 +882,7 @@ export default function CommunityDetail({
             </div>
           )}
         </div>
-      </Modal >
-    </div >
+      </Modal>
+    </div>
   );
 }
