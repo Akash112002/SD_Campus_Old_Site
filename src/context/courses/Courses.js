@@ -174,7 +174,7 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   //create campaign
-  const [createCampaignData, setCreateCampaignData] = useState()
+  const [createCampaignData, setCreateCampaignData] = useState();
   const createCampaign = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -193,10 +193,9 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setCreateCampaignData(res?.data)
+        setCreateCampaignData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
           pushToDataLayer({
@@ -215,7 +214,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
   //create campaign
-  const [sendOtpToPhoneData, setsendOtpToPhone] = useState()
+  const [sendOtpToPhoneData, setsendOtpToPhone] = useState();
   const sendOtpToPhone = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -234,10 +233,9 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setsendOtpToPhone(res?.data)
+        setsendOtpToPhone(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
           localStorage.setItem("token", res?.data?.data);
@@ -256,7 +254,6 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-
 
   //getEbooks
   const [ebooks, setEbooks] = useState();
@@ -1432,8 +1429,10 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -1967,7 +1966,6 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
 
-
     const data = { ...details };
     axios
       .post(
@@ -1978,8 +1976,9 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
-          setTimeout(() => { navigate('/learning/my-courses/1') }, 1000)
-
+          setTimeout(() => {
+            navigate("/learning/my-courses/1");
+          }, 1000);
         } else {
           toast.error(res?.data?.msg);
         }
@@ -2354,18 +2353,16 @@ export const CoursesDataContext = ({ children }) => {
   const signup = (details, from, ref, source) => {
     // const previousPageBase = previousPageURL?.split("?")[0];
 
+    let refSplit = ref ? ref?.split("learning/")[1] : "";
 
-    let refSplit = ref ? ref?.split('learning/')[1] : '';
-
-    if (source !== 'login-drawer' && source) {
+    if (source !== "login-drawer" && source) {
       if (source == `${window.location.origin}/`) {
-        Cookies.set('utm_campaign', 'home-page')
-        Cookies.set('utm_medium', 'home-page')
+        Cookies.set("utm_campaign", "home-page");
+        Cookies.set("utm_medium", "home-page");
         // Cookies.set('utm_source', 'home-page')
       } else {
-
-        Cookies.set('utm_medium', source)
-        Cookies.set('utm_campaign', source)
+        Cookies.set("utm_medium", source);
+        Cookies.set("utm_campaign", source);
       }
     }
 
@@ -2373,16 +2370,15 @@ export const CoursesDataContext = ({ children }) => {
     var utm_medium = Cookies.get("utm_medium");
     var utm_source = Cookies.get("utm_source");
 
-
     if (utm_campaign == "" || !utm_campaign) {
-      Cookies.set(utm_campaign, refSplit)
+      Cookies.set(utm_campaign, refSplit);
       utm_campaign = refSplit;
     }
     if (utm_medium == "" || !utm_medium) {
       utm_medium = refSplit;
     }
     if (utm_source == "" || !utm_source) {
-      utm_source = 'sdcampusweb';
+      utm_source = "sdcampusweb";
     }
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2398,7 +2394,7 @@ export const CoursesDataContext = ({ children }) => {
       utm_medium: utm_medium,
       utm_source: utm_source,
     };
-    console.log(data)
+    console.log(data);
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,
@@ -2473,7 +2469,7 @@ export const CoursesDataContext = ({ children }) => {
       .then((res) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
-          localStorage.setItem('token', res?.data?.data)
+          localStorage.setItem("token", res?.data?.data);
 
           // localStorage.setItem('isLoggedIn', true)
           // navigate('/')
@@ -2493,7 +2489,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //verify OTP
-  const [verifyOtpData, setVerifyOtp] = useState()
+  const [verifyOtpData, setVerifyOtp] = useState();
   const verifyOtp = (otp, ref, from = "") => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -2514,7 +2510,7 @@ export const CoursesDataContext = ({ children }) => {
         // var previousPageURL = document.refrer;
 
         if (res?.data?.status) {
-          setVerifyOtp(res?.data)
+          setVerifyOtp(res?.data);
           toast.success(res?.data?.msg);
           localStorage.setItem("token", res?.data?.data?.token);
           localStorage.setItem("details", JSON.stringify(res?.data?.data));
@@ -2525,7 +2521,6 @@ export const CoursesDataContext = ({ children }) => {
           pushToDataLayer({
             event: "verify_otp",
             user_info: {
-
               otp: otp,
               token: res?.data?.data?.token,
             },
@@ -2537,16 +2532,16 @@ export const CoursesDataContext = ({ children }) => {
           localStorage.removeItem("isOtpAccess");
 
           if (
-            ((res?.data?.data?.name == "Name") |
-              (res?.data?.data?.name == "")) && ref !== 'campaign'
+            (res?.data?.data?.name == "Name") | (res?.data?.data?.name == "") &&
+            ref !== "campaign"
           ) {
             navigate(`/name?ref=${ref}`);
           } else {
-            if (ref == "null" || !ref && ref !== 'campaign') {
+            if (ref == "null" || (!ref && ref !== "campaign")) {
               navigate("/learning/my-courses/1");
             } else {
-
-              if (from !== "sidebar" && from !== 'campaign') window.location.replace(ref);
+              if (from !== "sidebar" && from !== "campaign")
+                window.location.replace(ref);
               setDrawerOpen(false);
               // window.location.replace(ref);
             }
@@ -2957,7 +2952,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [announcementsOfBatch, setAnnouncementsOfBatch] = useState()
+  const [announcementsOfBatch, setAnnouncementsOfBatch] = useState();
   const getAnnouncementsOfBatch = async (batchSlug) => {
     setLoading(true);
     const token = localStorage.getItem("token");
@@ -2982,7 +2977,6 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-
 
   const [loadingForTwoWay, setLoadingForTwoWay] = useState(true);
   const getLectureById = async (id, slug, from = "") => {
@@ -3039,7 +3033,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [quizDetailsOfBatch, setQuizDetailsOfBatch] = useState()
+  const [quizDetailsOfBatch, setQuizDetailsOfBatch] = useState();
   const getQuizDetailsOfBatchId = async (id) => {
     setLoading(true);
     const token = localStorage.getItem("token");
@@ -3077,8 +3071,10 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3103,8 +3099,10 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3262,7 +3260,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [prePurchaseSubject, setPrePurchaseSubject] = useState()
+  const [prePurchaseSubject, setPrePurchaseSubject] = useState();
   const getSubjectDetailsOfBatch = async (batchSlug) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3278,7 +3276,6 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchSlug: batchSlug,
-
           },
           headers: {
             "content-type": "application/json",
@@ -3293,7 +3290,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [prePurchaseLecture, setPrePurchaseLecture] = useState()
+  const [prePurchaseLecture, setPrePurchaseLecture] = useState();
   const getLectureDetailsOfSubject = async (batchSlug, subjectId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3309,8 +3306,7 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchSlug: batchSlug,
-            subjectId: subjectId
-
+            subjectId: subjectId,
           },
           headers: {
             "content-type": "application/json",
@@ -3325,7 +3321,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [prePurchaseNotes, setPrePurchaseNotes] = useState()
+  const [prePurchaseNotes, setPrePurchaseNotes] = useState();
   const getNoteDetails = async (batchSlug, subjectId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3341,8 +3337,7 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchSlug: batchSlug,
-            subjectId: subjectId
-
+            subjectId: subjectId,
           },
           headers: {
             "content-type": "application/json",
@@ -3357,7 +3352,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [prePurchaseDpp, setPrePurchaseDpp] = useState()
+  const [prePurchaseDpp, setPrePurchaseDpp] = useState();
   const getDppDetails = async (batchSlug, subjectId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3373,8 +3368,7 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchSlug: batchSlug,
-            subjectId: subjectId
-
+            subjectId: subjectId,
           },
           headers: {
             "content-type": "application/json",
@@ -3389,9 +3383,8 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [batchDoubts, setBatchDoubts] = useState()
+  const [batchDoubts, setBatchDoubts] = useState();
   const getBatchDoubts = async (batchId, page, pageSize) => {
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3408,7 +3401,6 @@ export const CoursesDataContext = ({ children }) => {
             batchId: batchId,
             page: page ?? 1,
             pageSize: pageSize ?? 10,
-
           },
           headers: {
             "content-type": "application/json",
@@ -3423,7 +3415,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [batchCommunityData, setBatchCommunityData] = useState()
+  const [batchCommunityData, setBatchCommunityData] = useState();
   const getBatchCommunity = async (batchId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3439,8 +3431,6 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchCommunityId: batchId,
-
-
           },
           headers: {
             "content-type": "application/json",
@@ -3455,7 +3445,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [particularBatchDoubtData, setParticularBatchDoubtData] = useState()
+  const [particularBatchDoubtData, setParticularBatchDoubtData] = useState();
   const getDoubt = async (batchId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3471,8 +3461,6 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchDoubtId: batchId,
-
-
           },
           headers: {
             "content-type": "application/json",
@@ -3487,7 +3475,7 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const [batchDoubtData, setBatchDoubtData] = useState()
+  const [batchDoubtData, setBatchDoubtData] = useState();
   const getDoubtsOfBatch = async (batchId) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -3500,8 +3488,8 @@ export const CoursesDataContext = ({ children }) => {
     const data = {
       batchId: batchId,
       page: 1,
-      pageSize: 10
-    }
+      pageSize: 10,
+    };
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getBatchDoubts`,
@@ -3509,9 +3497,7 @@ export const CoursesDataContext = ({ children }) => {
           params: {
             batchId: batchId,
             page: 1,
-            pageSize: 10
-
-
+            pageSize: 10,
           },
           headers: {
             "content-type": "application/json",
@@ -3527,22 +3513,19 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
 
-  const [createDoubtData, setCreateDoubtData] = useState()
+  const [createDoubtData, setCreateDoubtData] = useState();
   const createDoubt = (details, file) => {
-
-
     const token = localStorage.getItem("token");
 
     const formdata = new FormData();
     formdata.append("batchId", details?.batchId);
 
-    formdata.append('file', file);
+    formdata.append("file", file);
 
     // formdata.append('batchId', details?.batchId);
     // formdata.append('lectureId', details?.lectureId);
     // formdata.append('subjectId', details?.subjectId);
-    formdata.append('desc', details?.desc);
-
+    formdata.append("desc", details?.desc);
 
     const authToken = token;
     const config = {
@@ -3561,43 +3544,42 @@ export const CoursesDataContext = ({ children }) => {
           headers: {
             "content-type": "multipart/form-data",
             Authorization: `Bearer ${authToken}`,
-          }
+          },
         }
       )
       .then((res) => {
-        setCreateDoubtData(res?.data)
+        setCreateDoubtData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          getBatchDoubts(details?.batchId, 1, 10)
+          getBatchDoubts(details?.batchId, 1, 10);
           if (file) {
-            toast.success("Your Post will shown in community after the approval")
-          } else { toast.success(res?.data?.msg); }
-
+            toast.success(
+              "Your Post will shown in community after the approval"
+            );
+          } else {
+            toast.success(res?.data?.msg);
+          }
         }
 
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [createDoubtBatchData, setCreateDoubtbatchData] = useState()
+  const [createDoubtBatchData, setCreateDoubtbatchData] = useState();
   const createDoubtBatch = (details, file) => {
-
-
     const token = localStorage.getItem("token");
 
     const formdata = new FormData();
     formdata.append("batchId", details?.batchId);
 
-    formdata.append('file', file);
+    formdata.append("file", file);
 
     // formdata.append('batchId', details?.batchId);
-    formdata.append('lectureId', details?.lectureId);
-    formdata.append('subjectId', details?.subjectId);
-    formdata.append('desc', details?.desc);
-
+    formdata.append("lectureId", details?.lectureId);
+    formdata.append("subjectId", details?.subjectId);
+    formdata.append("desc", details?.desc);
 
     const authToken = token;
     const config = {
@@ -3616,41 +3598,42 @@ export const CoursesDataContext = ({ children }) => {
           headers: {
             "content-type": "multipart/form-data",
             Authorization: `Bearer ${authToken}`,
-          }
+          },
         }
       )
       .then((res) => {
-        setCreateDoubtbatchData(res?.data)
+        setCreateDoubtbatchData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          // getBatchDoubts(details?.batchId, 1, 10)
+          getDoubtsOfBatch(details?.batchId, 1, 10);
           if (file) {
-            toast.success("Your Post will shown in community after the approval")
-          } else { toast.success(res?.data?.msg); }
-
+            toast.success(
+              "Your Post will shown in community after the approval"
+            );
+          } else {
+            toast.success(res?.data?.msg);
+          }
         }
 
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [createBatchCommunityCommentsData, setCreateBatchCommunityCommentsData] = useState()
+  const [
+    createBatchCommunityCommentsData,
+    setCreateBatchCommunityCommentsData,
+  ] = useState();
   const createBatchCommunityComments = (details, file) => {
-
-
     const token = localStorage.getItem("token");
 
-    const formdata = new FormData()
+    const formdata = new FormData();
     if (file) {
-      formdata.append('file', file)
+      formdata.append("file", file);
     }
-    formdata.append('msg', details?.msg)
-    formdata.append('batchCommunityId', details?.batchCommunityId)
-
-
+    formdata.append("msg", details?.msg);
+    formdata.append("batchCommunityId", details?.batchCommunityId);
 
     const authToken = token;
     const config = {
@@ -3668,13 +3651,16 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setCreateBatchCommunityCommentsData(res?.data)
+        setCreateBatchCommunityCommentsData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
           toast.success(res?.data?.msg);
         }
 
@@ -3682,20 +3668,17 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [createBatchDoubtCommentsData, setcreateBatchDoubtCommentsData] = useState()
+  const [createBatchDoubtCommentsData, setcreateBatchDoubtCommentsData] =
+    useState();
   const createBatchDoubtComment = (details, file) => {
-
-
     const token = localStorage.getItem("token");
 
-    const formdata = new FormData()
+    const formdata = new FormData();
     if (file) {
-      formdata.append('file', file)
+      formdata.append("file", file);
     }
-    formdata.append('msg', details?.msg)
-    formdata.append('batchDoubtId', details?.batchDoubtId)
-
-
+    formdata.append("msg", details?.msg);
+    formdata.append("batchDoubtId", details?.batchDoubtId);
 
     const authToken = token;
     const config = {
@@ -3713,13 +3696,12 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setcreateBatchDoubtCommentsData(res?.data)
+        setcreateBatchDoubtCommentsData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          getDoubt(details?.batchDoubtId)
+          getDoubt(details?.batchDoubtId);
           // getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
           toast.success(res?.data?.msg);
         }
@@ -3728,14 +3710,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [reportCommunityData, setReportCommunity] = useState()
+  const [reportCommunityData, setReportCommunity] = useState();
   const reportCommunity = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3753,13 +3730,11 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setReportCommunity(res?.data)
+        setReportCommunity(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
         }
 
@@ -3767,14 +3742,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [reportDoubtData, setReportDoubt] = useState()
+  const [reportDoubtData, setReportDoubt] = useState();
   const reportDoubt = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3792,13 +3762,11 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setReportDoubt(res?.data)
+        setReportDoubt(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
         }
 
@@ -3806,14 +3774,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [reportCommentData, setReportComment] = useState()
+  const [reportCommentData, setReportComment] = useState();
   const reportComment = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3831,13 +3794,11 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setReportComment(res?.data)
+        setReportComment(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
         }
 
@@ -3845,14 +3806,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [reportDoubtCommentData, setreportDoubtComment] = useState()
+  const [reportDoubtCommentData, setreportDoubtComment] = useState();
   const reportDoubtComment = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3870,13 +3826,11 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setreportDoubtComment(res?.data)
+        setreportDoubtComment(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
         }
 
@@ -3885,12 +3839,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
   const reportReplyComment = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3911,10 +3860,8 @@ export const CoursesDataContext = ({ children }) => {
         // setReportComment(res?.data)
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           toast.success(res?.data?.msg);
         }
 
@@ -3922,14 +3869,10 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [batchCommunityLikeAndDislikeData, setBatchCommunityLikeAndDislike] = useState()
+  const [batchCommunityLikeAndDislikeData, setBatchCommunityLikeAndDislike] =
+    useState();
   const batchCommunityLikeAndDislike = (details, batchId) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3947,16 +3890,15 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setBatchCommunityLikeAndDislike(res?.data)
+        setBatchCommunityLikeAndDislike(res?.data);
         if (!res?.data?.status) {
-
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          if (batchId !== '') { getBatchDoubts(batchId, 1, 10) }
-          else {
-            getBatchCommunity(details?.batchCommunityId)
+          if (batchId !== "") {
+            getBatchDoubts(batchId, 1, 10);
+          } else {
+            getBatchCommunity(details?.batchCommunityId);
           }
 
           toast.success(res?.data?.msg);
@@ -3966,14 +3908,10 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [batchDoubtLikeAndDislikeData, setBatchDoubtLikeAndDislike] = useState()
+  const [batchDoubtLikeAndDislikeData, setBatchDoubtLikeAndDislike] =
+    useState();
   const batchDoubtLikeAndDislike = (details, batchId) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -3991,16 +3929,15 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setBatchDoubtLikeAndDislike(res?.data)
+        setBatchDoubtLikeAndDislike(res?.data);
         if (!res?.data?.status) {
-
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          if (batchId !== '') { getDoubtsOfBatch(batchId, 1, 10) }
-          else {
-            getBatchCommunity(details?.batchCommunityId)
+          if (batchId !== "") {
+            getDoubtsOfBatch(batchId, 1, 10);
+          } else {
+            getDoubt(details?.batchDoubtId);
           }
 
           toast.success(res?.data?.msg);
@@ -4010,14 +3947,9 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
-  const [replyToCommentsCommunity, setReplyToCommentsCommunity] = useState()
+  const [replyToCommentsCommunity, setReplyToCommentsCommunity] = useState();
   const replyToCommentsBatchCommunity = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -4035,15 +3967,16 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setReplyToCommentsCommunity(res?.data)
+        setReplyToCommentsCommunity(res?.data);
         if (!res?.data?.status) {
-
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
-
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
 
           toast.success(res?.data?.msg);
         }
@@ -4054,14 +3987,10 @@ export const CoursesDataContext = ({ children }) => {
   };
 
   //community comments
-  const [batchCommunityCommentsData, setBatchCommunityCommentsData] = useState()
+  const [batchCommunityCommentsData, setBatchCommunityCommentsData] =
+    useState();
   const getCommunityComments = (details) => {
-
-
     const token = localStorage.getItem("token");
-
-
-
 
     const authToken = token;
     const config = {
@@ -4080,7 +4009,6 @@ export const CoursesDataContext = ({ children }) => {
             batchCommunityId: details?.batchCommunityId,
             page: details?.page,
             pageSize: details?.pageSize,
-
           },
           headers: {
             "content-type": "application/json",
@@ -4090,13 +4018,11 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-        setBatchCommunityCommentsData(res?.data)
+        setBatchCommunityCommentsData(res?.data);
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
-
         }
         if (res?.data?.status) {
-
           // toast.success(res?.data?.msg);
         }
 
@@ -4130,7 +4056,11 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Deleted...");
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
         }
         // setBanner(res?.data);
       })
@@ -4160,7 +4090,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Deleted...");
-          getDoubt(details?.batchCommunityId)
+          getDoubt(details?.batchCommunityId);
         }
         // setBanner(res?.data);
       })
@@ -4189,14 +4119,17 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           toast.success("Comment Deleted...");
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
         }
         // setBanner(res?.data);
       })
       .catch((e) => toast.error("Not a user"));
   };
   const deleteCommunity = (details) => {
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -4214,7 +4147,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-
         if (!res?.data?.status) {
           getBatchDoubts(details?.batchId, 1, 10);
           toast.error(res?.data?.msg);
@@ -4229,7 +4161,6 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
   const deleteBatchDoubt = (details) => {
-
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -4247,7 +4178,6 @@ export const CoursesDataContext = ({ children }) => {
         config
       )
       .then((res) => {
-
         if (!res?.data?.status) {
           getDoubtsOfBatch(details?.batchId, 1, 10);
           toast.error(res?.data?.msg);
@@ -4262,7 +4192,6 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
-
   //update comment
   const editComment = (details) => {
     const token = localStorage.getItem("token");
@@ -4274,7 +4203,7 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { commentId: details?.commentId, msg: details?.msg };
-    console.log('damy=t', data)
+    console.log("damy=t", data);
     axios
       .put(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editComment`,
@@ -4286,13 +4215,15 @@ export const CoursesDataContext = ({ children }) => {
 
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
-
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -4318,13 +4249,11 @@ export const CoursesDataContext = ({ children }) => {
 
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
-          getDoubt(details?.batchCommunityId)
-
+          getDoubt(details?.batchCommunityId);
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -4338,7 +4267,7 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { replyCommentId: details?.replyCommentId, msg: details?.msg };
-    console.log('damy=t', data)
+    console.log("damy=t", data);
     axios
       .put(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editReplyComment`,
@@ -4351,12 +4280,15 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
 
-          getCommunityComments({ batchCommunityId: details?.batchCommunityId, page: 1, pageSize: 10 })
+          getCommunityComments({
+            batchCommunityId: details?.batchCommunityId,
+            page: 1,
+            pageSize: 10,
+          });
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -4364,9 +4296,11 @@ export const CoursesDataContext = ({ children }) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const formdata = new FormData();
-    if (file) { formdata.append('file', file); }
-    formdata.append('batchCommunityId', details?.batchCommunityId);
-    formdata.append('desc', details?.desc);
+    if (file) {
+      formdata.append("file", file);
+    }
+    formdata.append("batchCommunityId", details?.batchCommunityId);
+    formdata.append("desc", details?.desc);
 
     const config = {
       headers: {
@@ -4386,15 +4320,18 @@ export const CoursesDataContext = ({ children }) => {
 
         if (res?.data?.status) {
           if (file) {
-            toast.success("Your Post will shown in community after the approval")
-          } else { toast.success(res?.data?.msg); }
+            toast.success(
+              "Your Post will shown in community after the approval"
+            );
+          } else {
+            toast.success(res?.data?.msg);
+          }
 
-          getBatchDoubts(details?.batchId, 1, 10)
+          getBatchDoubts(details?.batchId, 1, 10);
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -4402,9 +4339,11 @@ export const CoursesDataContext = ({ children }) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const formdata = new FormData();
-    if (file) { formdata.append('file', file); }
-    formdata.append('batchDoubtId', details?.batchCommunityId);
-    formdata.append('desc', details?.desc);
+    if (file) {
+      formdata.append("file", file);
+    }
+    formdata.append("batchDoubtId", details?.batchCommunityId);
+    formdata.append("desc", details?.desc);
 
     const config = {
       headers: {
@@ -4424,15 +4363,18 @@ export const CoursesDataContext = ({ children }) => {
 
         if (res?.data?.status) {
           if (file) {
-            toast.success("Your Post will shown in community after the approval")
-          } else { toast.success(res?.data?.msg); }
+            toast.success(
+              "Your Post will shown in community after the approval"
+            );
+          } else {
+            toast.success(res?.data?.msg);
+          }
 
-          getDoubtsOfBatch(details?.batchId, 1, 10)
+          getDoubtsOfBatch(details?.batchId, 1, 10);
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
-
       })
       .catch((e) => console.log(e));
   };
@@ -4689,7 +4631,7 @@ export const CoursesDataContext = ({ children }) => {
     particularBatchDoubtData,
     deleteDoubtComment,
     editBatchDoubt,
-    editDoubtComment
+    editDoubtComment,
   };
 
   return (
