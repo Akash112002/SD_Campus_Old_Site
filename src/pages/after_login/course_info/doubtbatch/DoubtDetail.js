@@ -238,12 +238,15 @@ export default function CommunityDetail({
       if (!isEditComment?.replyComment) {
         // setImage(isEditComment?.data?.image)
         setEditImage(isEditComment?.data?.image);
-        setMsg(isEditComment?.data?.cmntsMsg);
+        setMsg(isEditComment?.data?.msg);
       } else if (isEditComment?.replyComment) {
-        setMsg(isEditComment?.data?.cmntsMsg);
+        setMsg(isEditComment?.data?.msg);
       }
     }
   }, [isEditComment]);
+
+
+
 
   //comment delete
   const handleCommentdelete = (item) => {
