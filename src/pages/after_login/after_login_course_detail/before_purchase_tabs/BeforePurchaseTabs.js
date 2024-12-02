@@ -91,7 +91,8 @@ export default function BeforePurchaseTabs({
                 onClick={() => {
                   if (
                     show?.type == "community" ||
-                    show?.type == "announcement"
+                    show?.type == "announcement" ||
+                    show?.type == "doubt"
                   ) {
                     setShow({
                       classes: false,
@@ -111,7 +112,9 @@ export default function BeforePurchaseTabs({
                 }}
                 className="back-arrow-btn"
               />
-              {show?.type == "community" || show?.type == "announcement"
+              {show?.type == "community" ||
+              show?.type == "announcement" ||
+              show?.type == "doubt"
                 ? "Go Back"
                 : "All Lectures"}{" "}
             </h1>
