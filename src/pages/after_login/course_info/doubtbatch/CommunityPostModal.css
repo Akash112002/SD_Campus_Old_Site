@@ -162,12 +162,32 @@
 
 @media (max-width: 550px) {
   .doubt-post-parent {
-    width: 90%;
+    width: 95%;
   }
 
   .post-content > img {
     width: 100%;
     cursor: pointer;
     height: 100%;
+  }
+
+  .post-details-left-batch-name {
+    font-size: 12px;
+  }
+
+  .doubt-status-resolve {
+    font-size: 0.7rem;
+    border-radius: 3px;
+  }
+
+  .doubt-status-pending {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.7rem;
+    background: #ffbc0d;
+    color: #fff;
+    padding: 5px 8px;
+    border-radius: 3px;
   }
 }

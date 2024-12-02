@@ -68,7 +68,7 @@
   background: #f2ecff;
 }
 
-.post-content>img {
+.post-content > img {
   width: 100%;
   cursor: pointer;
   height: 25rem;
@@ -135,12 +135,16 @@
 
 @media (max-width: 550px) {
   .doubt-post-parent {
-    width: 90%;
+    width: 95%;
   }
 
-  .post-content>img {
+  .post-content > img {
     width: 100%;
     cursor: pointer;
     height: 100%;
+  }
+
+  .post-details-left-batch-name {
+    font-size: 12px;
   }
 }
