@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Doubt.css";
-import CommunityModal from "./CommunityModal";
-import CommunityPostModal from "./CommunityPostModal";
+import DoubtModal from "./DoubtModal";
+// import CommunityPostModal from "./DoubtPostModal";
 import { CoursesData } from "../../../../context/courses/Courses";
 import CommunityDetail from "./DoubtDetail";
 import doubtImg from "../../../../assets/doubt.png";
@@ -14,8 +14,10 @@ import { Button } from "@mui/material";
 import { FaAngleDown } from "react-icons/fa";
 import ImgModal from "./ImgModal";
 import DoubtDetail from "./DoubtDetail";
+// import DoubtModal from "./DoubtModal";
+import DoubtPostModal from "./DoubtPostModal";
 
-const Doubt = ({ batchId, batchSlug, prePurchase }) => {
+const Doubt = ({ batchId, batchSlug, prePurchase, batchData }) => {
   //modal state
   const [open, setOpen] = React.useState(false);
 
@@ -36,7 +38,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   const [doubtPrivacyPolicy, setDoubtPrivacyPolicy] = useState(false);
 
   //context
-  const { getBatchDoubts, batchDoubts } = useContext(CoursesData);
+  const { getDoubtsOfBatch, batchDoubtData } = useContext(CoursesData);
 
   //report
   const [showReport, setShowReport] = useState({ show: false, type: "" });
@@ -44,15 +46,15 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //loading
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    if (batchDoubts) {
+    if (batchDoubtData) {
       setLoading(false);
     }
-  }, [batchDoubts]);
+  }, [batchDoubtData]);
 
   //api call
   useEffect(() => {
     if (batchId) {
-      getBatchDoubts(batchId, page, 6);
+      getDoubtsOfBatch(batchId, page, 6);
     }
   }, [batchId, helperState, page]);
 
@@ -65,12 +67,15 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   });
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
+
+  console.log(batchData)
   return (
     <>
       <Toaster />
       <div className="doubt-container">
         {!prePurchase && (
           <DoubtDetail
+            batchData={batchData}
             setImgsrc={setImgsrc}
             setImgopen={setImgopen}
             deleteHelperState={deleteHelperState}
@@ -98,11 +103,12 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         {loading ? (
           <Loader />
-        ) : batchDoubts?.data?.communities?.length > 0 ? (
-          batchDoubts?.data?.communities?.map((item, index) => {
+        ) : batchDoubtData?.data?.doubts?.length > 0 ? (
+          batchDoubtData?.data?.doubts?.map((item, index) => {
             return (
               <>
-                <CommunityPostModal
+                <DoubtPostModal
+                  batchData={batchData}
                   setImgsrc={setImgsrc}
                   setImgopen={setImgopen}
                   deleteHelperState={deleteHelperState}
@@ -133,7 +139,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
             </div>
           </div>
         )}
-        {batchDoubts?.data?.communities?.length > 6 && (
+        {batchDoubtData?.data?.doubts?.length > 6 && (
           <div className="loader-infinite ">
             <Button onClick={() => setPage(page + 1)}>
               Show More <FaAngleDown />
@@ -153,7 +159,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         <div>
           {!prePurchase && (
-            <CommunityModal
+            <DoubtModal
               batchSlug={batchSlug}
               batchId={batchId}
               open={open}

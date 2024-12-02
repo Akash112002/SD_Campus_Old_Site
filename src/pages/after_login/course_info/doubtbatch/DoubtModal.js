@@ -7,7 +7,7 @@ import { IoClose } from "react-icons/io5";
 import { CoursesData } from "../../../../context/courses/Courses";
 import toast from "react-hot-toast";
 
-export default function CommunityModal({
+export default function DoubtModal({
   batchId,
   batchSlug,
   open,
@@ -15,23 +15,24 @@ export default function CommunityModal({
   isEdit,
   setIsEdit,
 }) {
+
+
   //context
   const {
-    createDoubt,
-    createDoubtData,
+    createDoubtBatch,
     getSubjectOfBatch,
     subjectOfBatch,
     lecturesOfBatch,
     getLecturesOfSubject,
-    editCommunity,
+    editBatchDoubt,
   } = React.useContext(CoursesData);
 
   //form input
   const [details, setDetails] = React.useState({
     // batchId: batchId,
-    // subjectId: "",
+    subjectId: "",
     desc: "",
-    // lectureId: "",
+    lectureId: "",
   });
 
   //fetching subject
@@ -93,7 +94,7 @@ export default function CommunityModal({
   const onSubmit = () => {
     if (!isEdit?.show) {
       if (details?.desc !== "") {
-        createDoubt({ ...details, batchId }, file);
+        createDoubtBatch({ ...details, batchId }, file);
         // handleClose()
         setTimeout(() => {
           handleClose();
@@ -104,7 +105,7 @@ export default function CommunityModal({
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
-        editCommunity(
+        editBatchDoubt(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
           file
         );
@@ -182,6 +183,8 @@ export default function CommunityModal({
               />
 
               <div className="upload-container">
+
+
                 <label className="upload-label">Attach Photos (Optional)</label>
 
                 <div

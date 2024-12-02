@@ -20,7 +20,8 @@ import { FaRegComment } from "react-icons/fa";
 import { IoCheckmarkCircle } from "react-icons/io5";
 import { MdOutlineAccessTimeFilled } from "react-icons/md";
 
-const CommunityPostModal = ({
+const DoubtPostModal = ({
+  batchData,
   prePurchase,
   setShowReport,
   doubtOpen,
@@ -38,12 +39,12 @@ const CommunityPostModal = ({
   setImgsrc,
   setImgopen,
 }) => {
-  const { batchCommunityLikeAndDislike, deleteCommunity } =
+  const { batchDoubtLikeAndDislike, deleteBatchDoubt } =
     useContext(CoursesData);
 
   const handleLikeDislike = async (id) => {
     if (!prePurchase) {
-      batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
+      batchDoubtLikeAndDislike({ batchDoubtId: id }, batchId);
     } else {
       toast.dismiss();
       toast("Purchase Batch to contribute...");
@@ -134,7 +135,7 @@ const CommunityPostModal = ({
               horizontal: "left",
             }}
           >
-            {data?.isMyCommunity && (
+            {data?.isMyDoubt && (
               <Typography
                 sx={{
                   ...popOverItemStyle,
@@ -148,7 +149,7 @@ const CommunityPostModal = ({
                 <MdOutlineEdit /> Edit{" "}
               </Typography>
             )}
-            {data?.isMyCommunity && (
+            {data?.isMyDoubt && (
               <Typography
                 onClick={() => {
                   setDeleteHelperState({
@@ -156,7 +157,7 @@ const CommunityPostModal = ({
                     show: true,
                     data: data,
                   });
-                  // deleteCommunity({ batchCommunityId: data?.id, batchId })
+                  // deleteBatchDoubt({ batchCommunityId: data?.id, batchId })
                 }}
                 sx={{
                   ...popOverItemStyle,
@@ -167,7 +168,7 @@ const CommunityPostModal = ({
                 Delete
               </Typography>
             )}
-            {!data?.isMyCommunity && (
+            {!data?.isMyDoubt && (
               <Typography
                 onClick={() => {
                   setShowReport({ show: true, type: "post", data: data });
@@ -193,9 +194,9 @@ const CommunityPostModal = ({
         }}
       >
         <p style={{ color: "var(--primaryColor)" }}>
-          English|SHAKTI Batch for english
+          {data?.subject} | {batchData?.batchName}
         </p>
-        <p>24 Questions or 7 Question ke answer kay hai?</p>
+        {data?.desc !== '' && <p>{data?.desc}</p>}
       </div>
       {data?.problemImage !== "" && (
         <div
@@ -251,22 +252,22 @@ const CommunityPostModal = ({
           }}
         >
           <FaRegComment className="doubt_icon" />
-          {data?.commentCounts} Comments
+          {data?.totalComments}
         </div>
-        <div className="doubt-status-resolve">
+        {data?.isResolved ? <div className="doubt-status-resolve">
           {" "}
           <IoCheckmarkCircle />
           Resolved
-        </div>
-
-        <div className="doubt-status-pending">
+        </div> : <div className="doubt-status-pending">
           {" "}
           <MdOutlineAccessTimeFilled />
           Pending
-        </div>
+        </div>}
+
+
       </div>
     </div>
   );
 };
 
-export default CommunityPostModal;
+export default DoubtPostModal;

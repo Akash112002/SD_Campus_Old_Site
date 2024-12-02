@@ -18,7 +18,7 @@ const style = {
 };
 const ReportBox = ({ setShowReport, showReport }) => {
   //context
-  const { reportCommunity, reportComment, reportReplyComment } =
+  const { reportDoubt, reportDoubtComment, reportReplyComment } =
     useContext(CoursesData);
 
   //reason state
@@ -49,11 +49,11 @@ const ReportBox = ({ setShowReport, showReport }) => {
         }${reason?.textField}`;
 
       if (showReport?.type == "post") {
-        reportCommunity({ id: showReport?.data?.id, reason: reasonText });
+        reportDoubt({ id: showReport?.data?.id, reason: reasonText });
         setReason({ radioField: -1, textField: "" });
       }
       if (showReport?.type == "comment") {
-        reportComment({ id: showReport?.data?.commentId, reason: reasonText });
+        reportDoubtComment({ id: showReport?.data?.commentId, reason: reasonText });
         setReason({ radioField: -1, textField: "" });
       }
       if (showReport?.type == "replyComment") {

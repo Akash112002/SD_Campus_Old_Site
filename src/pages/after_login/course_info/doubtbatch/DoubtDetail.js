@@ -52,6 +52,7 @@ export default function CommunityDetail({
   setDeleteHelperState,
   setImgsrc,
   setImgopen,
+  batchData
 }) {
   const handleOpen = () => setDoubtOpen(true);
   const handleClose = () => {
@@ -60,18 +61,18 @@ export default function CommunityDetail({
   };
 
   const {
-    createBatchCommunityComments,
-    getBatchCommunity,
-    batchCommunityData,
+    createBatchDoubtComment,
+    getDoubt,
+    particularBatchDoubtData,
     batchCommunityCommentsData,
     getCommunityComments,
-    batchCommunityLikeAndDislike,
+    batchDoubtLikeAndDislike,
     replyToCommentsBatchCommunity,
-    deleteCommentBatchCommunity,
+    deleteDoubtComment,
     deleteReplyCommentCommunity,
     // replyToCommentsCommunity,
     editReplyComment,
-    editComment,
+    editDoubtComment,
   } = useContext(CoursesData);
 
   //image
@@ -90,10 +91,10 @@ export default function CommunityDetail({
     if (msg !== "" || image) {
       if (!isEditComment?.show) {
         if (replyComment == -1) {
-          createBatchCommunityComments(
+          createBatchDoubtComment(
             {
               msg: msg,
-              batchCommunityId: selectedCommunity,
+              batchDoubtId: selectedCommunity,
             },
             file
           );
@@ -113,16 +114,16 @@ export default function CommunityDetail({
           editReplyComment({
             replyCommentId: isEditComment?.data?.replyId,
             msg,
-            batchCommunityId: batchCommunityData?.data?.id,
+            batchCommunityId: particularBatchDoubtData?.data?.id,
           });
           setIsEditComment({ show: false, data: {}, replyComment: false });
           setMsg("");
         } else {
-          editComment(
+          editDoubtComment(
             {
               commentId: isEditComment?.data?.commentId,
               msg,
-              batchCommunityId: batchCommunityData?.data?.id,
+              batchCommunityId: particularBatchDoubtData?.data?.id,
             },
             file
           );
@@ -140,18 +141,18 @@ export default function CommunityDetail({
 
   useEffect(() => {
     if (selectedCommunity !== -1) {
-      getBatchCommunity(selectedCommunity);
-      getCommunityComments({
-        batchCommunityId: selectedCommunity,
-        page: 1,
-        pageSize: 10,
-      });
+      getDoubt(selectedCommunity);
+      // getCommunityComments({
+      //   batchCommunityId: selectedCommunity,
+      //   page: 1,
+      //   pageSize: 10,
+      // });
     }
   }, [selectedCommunity]);
 
-  //handle lik and dislike
+  //handle like and dislike
   const handleLikeDislike = (id) => {
-    batchCommunityLikeAndDislike({ batchCommunityId: id }, "");
+    batchDoubtLikeAndDislike({ batchDoubtId: id }, "");
   };
 
   //user info
@@ -213,7 +214,7 @@ export default function CommunityDetail({
 
   //fetching new replies
   useEffect(() => {
-    // console.log('me callled', batchCommunityCommentsData)
+    // console.log('me callled', particularBatchDoubtData)
     if (batchCommunityCommentsData) {
       if (replies?.show) {
         batchCommunityCommentsData?.data?.comments?.map((item, index) => {
@@ -246,7 +247,7 @@ export default function CommunityDetail({
 
   //comment delete
   const handleCommentdelete = (item) => {
-    deleteCommentBatchCommunity({
+    deleteDoubtComment({
       batchCommunityId: selectedCommunity,
       commentId: item?.commentId,
     });
@@ -286,8 +287,8 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-      !isEditComment?.replyComment &&
-      isEditComment?.data?.image
+    !isEditComment?.replyComment &&
+    isEditComment?.data?.image
   );
 
   console.log(image);
@@ -315,20 +316,20 @@ export default function CommunityDetail({
             <div className="post-details">
               <div className="post-details-left">
                 <div className="post-details-left-user-profile">
-                  <Avatar src={batchCommunityData?.data?.user?.profilePhoto} />
+                  <Avatar src={particularBatchDoubtData?.data?.user?.profilePhoto} />
                 </div>
                 <div className="post-details-left-batch-detail">
                   <div className="post-details-left-batch-name">
-                    {batchCommunityData?.data?.user?.name}
+                    {particularBatchDoubtData?.data?.user?.name}
 
-                    {batchCommunityData?.data?.isVerified && (
+                    {particularBatchDoubtData?.data?.isVerified && (
                       <RiVerifiedBadgeFill
                         style={{ color: "var(--primaryColor)" }}
                       />
                     )}
                   </div>
                   <div className="post-details-left-user-name">
-                    {batchCommunityData?.data?.createdAt}
+                    {particularBatchDoubtData?.data?.createdAt}
                   </div>
                 </div>
               </div>
@@ -348,23 +349,23 @@ export default function CommunityDetail({
               {" "}
               <div className="post-title detail-post-title">
                 <p style={{ color: "var(--primaryColor)" }}>
-                  English|SHAKTI Batch for english
+                  {particularBatchDoubtData?.data?.subject}| {batchData?.batchName}
                 </p>
-                <p style={{ marginTop: "10px" }}>
-                  24 Questions or 7 Question ke answer kay hai?
-                </p>
+                {particularBatchDoubtData?.data?.desc !== '' && <p style={{ marginTop: "10px" }}>
+                  {particularBatchDoubtData?.data?.desc}
+                </p>}
               </div>
-              {batchCommunityData?.data?.problemImage !== "" && (
+              {particularBatchDoubtData?.data?.problemImage !== "" && (
                 <div
                   className="post-content"
                   onClick={() => setDoubtOpen(true)}
                 >
                   <img
-                    src={batchCommunityData?.data?.problemImage}
+                    src={particularBatchDoubtData?.data?.problemImage}
                     onClick={(e) => {
                       e.stopPropagation();
                       setImgopen(true);
-                      setImgsrc(batchCommunityData?.data?.problemImage);
+                      setImgsrc(particularBatchDoubtData?.data?.problemImage);
                     }}
                   />
                 </div>
@@ -374,53 +375,53 @@ export default function CommunityDetail({
             <Divider />
             <div className="post-comments">
               <div className="doubt-like">
-                {batchCommunityData?.data?.isLiked ? (
+                {particularBatchDoubtData?.data?.isLiked ? (
                   <IoIosHeart
                     className="doubt_icon heart"
                     onClick={() =>
-                      handleLikeDislike(batchCommunityData?.data?.id)
+                      handleLikeDislike(particularBatchDoubtData?.data?.id)
                     }
                   />
                 ) : (
                   <IoIosHeartEmpty
                     className="doubt_icon"
                     onClick={() =>
-                      handleLikeDislike(batchCommunityData?.data?.id)
+                      handleLikeDislike(particularBatchDoubtData?.data?.id)
                     }
                   />
                 )}{" "}
-                {batchCommunityData?.data?.likes}
+                {particularBatchDoubtData?.data?.likes}
               </div>
               <div className="doubt-comment">
                 <FaRegComment className="doubt_icon" />
-                {batchCommunityCommentsData?.data?.comments?.length}
-                {/* {batchCommunityData?.data?.} */}
+                {particularBatchDoubtData?.data?.comments?.length}
+                {/* {particularBatchDoubtData?.data?.} */}
               </div>
 
-              <div className="doubt-status-resolve">
+              {particularBatchDoubtData?.data?.isResolved ? < div className="doubt-status-resolve">
                 {" "}
                 <IoCheckmarkCircle />
                 Resolved
-              </div>
+              </div> :
 
-              <div className="doubt-status-pending">
-                {" "}
-                <MdOutlineAccessTimeFilled />
-                Pending
-              </div>
+                <div className="doubt-status-pending">
+                  {" "}
+                  <MdOutlineAccessTimeFilled />
+                  Pending
+                </div>}
             </div>
 
             {/* <Divider /> */}
             <div className="doubt-detail-lower">
-              {true && batchCommunityCommentsData?.data && (
+              {true && particularBatchDoubtData?.data && (
                 <div className="doubt-detail-cmnts main-comments">
                   <h2>
                     Comments(
-                    {batchCommunityCommentsData?.data?.comments?.length})
+                    {particularBatchDoubtData?.data?.comments?.length})
                   </h2>
 
-                  {batchCommunityCommentsData?.data?.comments?.length > 0 ? (
-                    batchCommunityCommentsData?.data?.comments?.map(
+                  {particularBatchDoubtData?.data?.comments?.length > 0 ? (
+                    particularBatchDoubtData?.data?.comments?.map(
                       (item, index) => {
                         return (
                           <div
@@ -456,7 +457,7 @@ export default function CommunityDetail({
                                     </span>
                                   </div>
                                   <div className="post-comments-user-comment cmnt-with-img">
-                                    {item?.cmntsMsg}
+                                    {item?.msg}
                                     {item?.image !== "" && item?.image && (
                                       <img
                                         src={item?.image}
@@ -469,7 +470,7 @@ export default function CommunityDetail({
                                       />
                                     )}
                                   </div>
-                                  <div className="reply-action-container">
+                                  {/* <div className="reply-action-container">
                                     <div
                                       onClick={() =>
                                         handleReplyToComments(item)
@@ -498,7 +499,7 @@ export default function CommunityDetail({
                                     >
                                       {item?.replies?.length} Replies
                                     </div>
-                                  </div>
+                                  </div> */}
                                 </div>
 
                                 <Button
@@ -590,7 +591,7 @@ export default function CommunityDetail({
                           setReplyComment(-1)
                           setReplies({ show: false, replies: [] })
                         }} />Replies</h2> */}
-                                  {/* {batchCommunityCommentsData?.data?.comments?.length > 0 ? */}
+                                  {/* {particularBatchDoubtData?.data?.comments?.length > 0 ? */}
                                   {replies?.replies?.length > 0 ? (
                                     replies?.replies?.map((i, index) => {
                                       return (
@@ -869,7 +870,7 @@ export default function CommunityDetail({
             </div>
           )}
         </div>
-      </Modal>
-    </div>
+      </Modal >
+    </div >
   );
 }

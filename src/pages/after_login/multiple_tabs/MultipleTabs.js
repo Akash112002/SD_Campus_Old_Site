@@ -75,10 +75,10 @@ export default function MultipleTabs({
         value == 0
           ? "Info"
           : value == 1
-          ? "Lectures"
-          : value == 2
-          ? "Tests"
-          : "Announcements",
+            ? "Lectures"
+            : value == 2
+              ? "Tests"
+              : "Announcements",
       isLoggedIn: localStorage?.getItem("isLoggedIn"),
     });
   }, [value]);
@@ -88,6 +88,8 @@ export default function MultipleTabs({
       setValue(2);
     }
   }, [test]);
+
+
 
   // console.log('data?.batchFeatures', data?.batchFeatures)
   // console.log(data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community']?.includes((i?.feature))))
@@ -107,29 +109,11 @@ export default function MultipleTabs({
               scrollButtons="auto"
             >
               <Tab label="Info" {...a11yProps(0)} />
-              {data?.batchFeatures &&
-                data?.batchFeatures
-                  ?.filter((i) =>
-                    [
-                      "lecture",
-                      "quiz",
-                      "announcement",
-                      "community",
-                      "doubt",
-                    ]?.includes(i?.feature)
-                  )
-                  ?.map((item, index) => {
-                    return (
-                      <Tab
-                        label={item?.feature}
-                        sx={{ textTransform: "capitalize" }}
-                        {...a11yProps(index + 1)}
-                        onClick={() => {
-                          setValue(index + 1);
-                        }}
-                      />
-                    );
-                  })}
+              {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community', 'doubt']?.includes((i?.feature)))?.map((item, index) => {
+
+                return <Tab label={item?.feature} sx={{ textTransform: 'capitalize' }} {...a11yProps(index + 1)} onClick={() => { setValue(index + 1) }} />
+              })}
+
 
               {/* {data?.batchFeatures?.find(item => item?.feature == 'lecture') && < Tab label="Lectures" {...a11yProps(1)} onClick={() => { setValue(1) }} />} */}
               {/* {true && < Tab label="Lectures" {...a11yProps(1)} />} */}
@@ -143,7 +127,7 @@ export default function MultipleTabs({
             </Tabs>
           </Box>
         </Box>
-      </div>
+      </div >
 
       <div style={{ position: "relative" }}>
         <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
@@ -153,47 +137,21 @@ export default function MultipleTabs({
             showShareModal={showShareModal}
           />
         </CustomTabPanel>
-        {data?.batchFeatures &&
-          data?.batchFeatures
-            ?.filter((i) =>
-              [
-                "lecture",
-                "quiz",
-                "announcement",
-                "community",
-                "doubt",
-              ]?.includes(i?.feature)
-            )
-            ?.map((item, index) => {
-              return (
-                <CustomTabPanel
-                  value={value}
-                  index={index + 1}
-                  style={{ width: "100%" }}
-                >
-                  {item?.feature == "lecture" && (
-                    <Subjects
-                      batchId={data?.batchId}
-                      batchSlug={data?.slug}
-                      data={data}
-                      from={from}
-                    />
-                  )}
-                  {item?.feature == "quiz" && (
-                    <Quizzes batchId={data?.batchId} />
-                  )}
-                  {item?.feature == "announcement" && (
-                    <Announcements batchSlug={data?.slug} data={data} />
-                  )}
-                  {item?.feature == "community" && (
-                    <Community batchId={data?.batchId} batchSlug={data?.slug} />
-                  )}
-                  {item?.feature == "doubt" && (
-                    <Doubt batchId={data?.batchId} batchSlug={data?.slug} />
-                  )}
-                </CustomTabPanel>
-              );
-            })}
+        {data?.batchFeatures && data?.batchFeatures?.filter(i => ['lecture', 'quiz', 'announcement', 'community', 'doubt']?.includes((i?.feature)))?.map((item, index) => {
+
+          return (<CustomTabPanel value={value} index={index + 1} style={{ width: "100%" }}>
+            {item?.feature == 'lecture' && <Subjects
+              batchId={data?.batchId}
+              batchSlug={data?.slug}
+              data={data}
+              from={from}
+            />}
+            {item?.feature == 'quiz' && <Quizzes batchId={data?.batchId} />}
+            {item?.feature == 'announcement' && <Announcements batchSlug={data?.slug} data={data} />}
+            {item?.feature == 'community' && <Community batchId={data?.batchId} batchSlug={data?.slug} />}
+            {item?.feature == 'doubt' && <Doubt batchId={data?.batchId} batchSlug={data?.slug} batchData={data} />}
+          </CustomTabPanel>)
+        })}
 
         {/* <CustomTabPanel value={value} index={0} style={{ width: "100%" }}>
           <Info

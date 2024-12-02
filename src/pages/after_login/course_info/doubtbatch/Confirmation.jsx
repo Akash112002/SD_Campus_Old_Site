@@ -34,7 +34,7 @@ const ConfirmDialog = ({
   batchId,
   setDeleteHelperState,
 }) => {
-  const { deleteCommunity } = useContext(CoursesData);
+  const { deleteBatchDoubt } = useContext(CoursesData);
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -48,7 +48,7 @@ const ConfirmDialog = ({
       handleReplyCommentDelete(deleteHelperState?.data);
     } else if (deleteHelperState?.type == "post") {
       setDeleteHelperState({ type: "", show: false, data: "" });
-      deleteCommunity({
+      deleteBatchDoubt({
         batchCommunityId: deleteHelperState?.data?.id,
         batchId,
       });
