@@ -125,8 +125,8 @@ export default function CommunityModal({
   return (
     <div>
       {show && <button onClick={handleOpen} className="ask-btn">
-        Post Something
         <RiQuestionnaireFill className="doubt-icon" />
+        Post Something
       </button>}
       <Modal
         open={open}

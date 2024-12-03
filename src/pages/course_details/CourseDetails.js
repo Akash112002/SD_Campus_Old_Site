@@ -218,6 +218,14 @@ const CourseDetails = ({ from_after }) => {
       })
     }
     else {
+      Cookies.set(
+        "utm_medium",
+        window?.location?.href
+      );
+      Cookies.set(
+        "utm_source",
+        window?.location?.href
+      );
       setDrawerOpen(true);
     }
   }

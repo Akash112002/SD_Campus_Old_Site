@@ -126,8 +126,8 @@ export default function DoubtModal({
   return (
     <div>
       {show && <button onClick={handleOpen} className="ask-btn">
-        Post Something
         <RiQuestionnaireFill className="doubt-icon" />
+        Ask a Doubt
       </button>}
       <Modal
         open={open}

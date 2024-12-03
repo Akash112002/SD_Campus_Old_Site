@@ -65,7 +65,27 @@ const TodayClasses = ({ todayClasses }) => {
       toast.error(`Lecture is scheduled for ${item?.starting_date}`);
     } else {
       toast.dismiss();
-      toast.error("Time exceeded..");
+      // toast.error("Time exceeded..");
+      if (item?.lecture_type == "TWOWAY") {
+        window.open(
+          `/live-class/${item?._id}/${item?.batchDetails?.batchSlug}`
+        );
+        // window.open('https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share&pli=1')
+      }
+
+      if (item?.lecture_type == "YT") {
+        let secretKey = "SDCAMPUS";
+        let hashKey = CryptoJS.AES.encrypt(
+          String(item?._id),
+          secretKey
+        ).toString();
+        const hasKeyText = CryptoJS.enc.Base64.stringify(
+          CryptoJS.enc.Utf8.parse(hashKey)
+        );
+        window.open(
+          `/learning/live-lecture/${item?.batchDetails?.batchSlug}/${hasKeyText}/1`
+        );
+      }
       // window.open(`/live/${item?.commonName}`)
     }
   };
