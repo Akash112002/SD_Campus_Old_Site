@@ -138,9 +138,7 @@ export default function DoubtModal({
         <div className="ask-doubt-wrapper">
           <div className="upload-wrapper">
             <div className="ask-modal-header">
-              <h1>
-                {isEdit?.show ? "Update Post details" : " Create a Post"}{" "}
-              </h1>
+              <h1>{isEdit?.show ? "Update Doubt details" : " Ask a Doubt"} </h1>
               <IoClose className="doubt-icon" onClick={handleClose} />
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
