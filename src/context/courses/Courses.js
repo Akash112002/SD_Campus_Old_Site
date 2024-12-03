@@ -2392,7 +2392,7 @@ export const CoursesDataContext = ({ children }) => {
       utm_medium: utm_medium,
       utm_source: utm_source,
     };
-    console.log(data);
+
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/signup`,

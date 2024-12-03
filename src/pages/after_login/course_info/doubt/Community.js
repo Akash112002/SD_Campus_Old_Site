@@ -79,12 +79,20 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
       <Toaster />
 
       <div className="doubt-container">
-        <Chip label="All Communities" onClick={() => handleClick(false)} sx={{
-          background: myCommunity && 'none', border: myCommunity && '1px solid lightgray'
+        {!prePurchase && <> <Chip label="All Communities" onClick={() => handleClick(false)} sx={{
+          background: !myCommunity ? "var(--primaryColor)" : 'none',
+          border: myCommunity && "1px solid var(--primaryColor)",
+
+          color: !myCommunity ? "#fff" : 'var(--primaryColor)',
+          mr: 1
+
         }} />
-        < Chip label="My Communities" onClick={() => handleClick(true)} sx={{
-          background: !myCommunity && 'none', border: !myCommunity && '1px solid lightgray'
-        }} />
+          < Chip label="My Communities" onClick={() => handleClick(true)} sx={{
+            background: myCommunity ? "var(--primaryColor)" : "none",
+            border: !myCommunity && "1px solid var(--primaryColor)",
+
+            color: myCommunity ? "#fff" : 'var(--primaryColor)',
+          }} /></>}
         {!prePurchase && (
           <CommunityDetail
             setImgsrc={setImgsrc}

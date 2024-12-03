@@ -62,8 +62,9 @@ export default function BeforePurchaseTabs({
   show,
   course,
   selectedValidity,
+  setValue
 }) {
-  const [value, setValue] = React.useState(0);
+  // const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -89,6 +90,7 @@ export default function BeforePurchaseTabs({
             <h1 className="before-purchase-h1">
               <IoArrowBack
                 onClick={() => {
+                  setValue(1)
                   if (
                     show?.type == "community" ||
                     show?.type == "announcement" ||

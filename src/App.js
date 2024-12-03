@@ -282,10 +282,10 @@ const App = () => {
             path="/learning/:slug/:subCategorySlug"
             element={<RedirectHandlerAfterlogin />}
           />
-          <Route
+          {/* <Route
             path="/learning/:slug/:subCategorySlug"
             element={<RedirectHandlerAfterlogin />}
-          />
+          /> */}
           {/* <Route
             path="/learning/:categorySlug/:batchSlug"
             element={<CourseDetailsAfterLogin />}

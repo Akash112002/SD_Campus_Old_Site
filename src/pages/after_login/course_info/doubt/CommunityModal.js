@@ -52,6 +52,7 @@ export default function CommunityModal({
   React.useEffect(() => {
     if (isEdit?.show) {
       setDetails({ desc: isEdit?.data?.desc });
+      setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
     }
     if (lecturesOfBatch) {
       // console.log(lecturesOfBatch);
@@ -196,7 +197,7 @@ export default function CommunityModal({
                           isEdit?.show
                             ? isEdit?.data?.problemImage == ""
                               ? image
-                              : isEdit?.data?.problemImage
+                              : image
                             : image
                         }
                         alt="Uploaded"
@@ -215,7 +216,7 @@ export default function CommunityModal({
                         isEdit?.show
                           ? isEdit?.data?.problemImage == ""
                             ? uploadPic
-                            : isEdit?.data?.problemImage
+                            : image
                           : uploadPic
                       }
                       alt="uploadpic"

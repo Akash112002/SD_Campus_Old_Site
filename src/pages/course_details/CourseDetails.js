@@ -202,7 +202,25 @@ const CourseDetails = ({ from_after }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  console.log("resssss", course?.data?.demoVideo);
+
+
+  const handleBatchFeature = (data) => {
+
+    if (localStorage.getItem('isLoggedIn')) {
+      localStorage.setItem('index', 0)
+      navigate(`/learning/${slug}/${subCategorySlug}`, {
+        state: {
+          data: {
+            value: 1,
+            type: data?.type
+          }
+        }
+      })
+    }
+    else {
+      setDrawerOpen(true);
+    }
+  }
 
   return (
     <>
@@ -453,7 +471,10 @@ const CourseDetails = ({ from_after }) => {
 
                 <div className="course-detail-facility-container">
                   {course?.data?.batchFeatures.map((item, index) => (
-                    <div className="course-detail-facility-box" key={index}>
+                    item?.feature !== 'quiz' && <div className="course-detail-facility-box" key={index} onClick={() => {
+
+                      handleBatchFeature({ type: item?.feature })
+                    }}>
                       <img src={item.icon} alt="icon" />
                       <p>
                         {item.feature == "lecture" && "Live & Recorded Classes"}
@@ -527,9 +548,8 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -560,7 +580,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+                  parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}

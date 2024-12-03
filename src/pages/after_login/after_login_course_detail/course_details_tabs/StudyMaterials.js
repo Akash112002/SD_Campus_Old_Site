@@ -1,11 +1,5 @@
 import React from "react";
-import { FaRegAddressCard } from "react-icons/fa";
-import { FaRegNoteSticky } from "react-icons/fa6";
-import {
-  MdOutlineCampaign,
-  MdOutlineNoteAlt,
-  MdOutlineRule,
-} from "react-icons/md";
+
 
 const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) => {
 
@@ -34,6 +28,7 @@ const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) =
             )?.map((item, index) => {
               return (
                 <div
+                  key={index}
                   className="study_box"
                   onClick={() => {
                     if (item?.feature == 'community' || item?.feature == 'doubt' || item?.feature == 'announcement') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }

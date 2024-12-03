@@ -129,6 +129,7 @@ const SubCategory = ({ data, from }) => {
           {data?.subCategories?.map((item, idx) => {
             return (
               <div
+                key={idx}
                 className={index == item?.slug ? "active_sub_cat" : ""}
                 onClick={() => {
                   setIndex(item?.slug);
