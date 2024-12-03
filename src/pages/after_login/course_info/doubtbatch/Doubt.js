@@ -16,19 +16,23 @@ import ImgModal from "./ImgModal";
 import DoubtDetail from "./DoubtDetail";
 // import DoubtModal from "./DoubtModal";
 import DoubtPostModal from "./DoubtPostModal";
-import Chip from '@mui/material/Chip';
+import Chip from "@mui/material/Chip";
 
-
-const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => {
+const Doubt = ({
+  batchId,
+  batchSlug,
+  prePurchase,
+  batchData,
+  setLockModal,
+}) => {
   //modal state
   const [open, setOpen] = React.useState(false);
 
-
   //type of posts
-  const [myDoubts, setMyDoubts] = useState(false)
+  const [myDoubts, setMyDoubts] = useState(false);
   const handleClick = (type) => {
-    setMyDoubts(type)
-  }
+    setMyDoubts(type);
+  };
 
   //pagination
   const [page, setPage] = useState(1);
@@ -47,7 +51,12 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
   const [doubtPrivacyPolicy, setDoubtPrivacyPolicy] = useState(false);
 
   //context
-  const { getDoubtsOfBatch, batchDoubtData, getMyBatchDoubts, myBatchDoubtData } = useContext(CoursesData);
+  const {
+    getDoubtsOfBatch,
+    batchDoubtData,
+    getMyBatchDoubts,
+    myBatchDoubtData,
+  } = useContext(CoursesData);
 
   //report
   const [showReport, setShowReport] = useState({ show: false, type: "" });
@@ -81,19 +90,26 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
 
-
-
   return (
     <>
       <Toaster />
       <div className="doubt-container">
-
-        <Chip label="All Doubts" onClick={() => handleClick(false)} sx={{
-          background: myDoubts && 'none', border: myDoubts && '1px solid lightgray'
-        }} />
-        < Chip label="My Doubts" onClick={() => handleClick(true)} sx={{
-          background: !myDoubts && 'none', border: !myDoubts && '1px solid lightgray'
-        }} />
+        <Chip
+          label="All Doubts"
+          onClick={() => handleClick(false)}
+          sx={{
+            background: myDoubts && "none",
+            border: myDoubts && "1px solid lightgray",
+          }}
+        />
+        <Chip
+          label="My Doubts"
+          onClick={() => handleClick(true)}
+          sx={{
+            background: !myDoubts && "none",
+            border: !myDoubts && "1px solid lightgray",
+          }}
+        />
         {!prePurchase && (
           <DoubtDetail
             batchData={batchData}
@@ -124,32 +140,35 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
 
         {loading ? (
           <Loader />
-        ) : (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length > 0 ? (
-          (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.map((item, index) => {
-            return (
-              <>
-                <DoubtPostModal
-                  setLockModal={setLockModal}
-                  batchData={batchData}
-                  setImgsrc={setImgsrc}
-                  setImgopen={setImgopen}
-                  deleteHelperState={deleteHelperState}
-                  setDeleteHelperState={setDeleteHelperState}
-                  prePurchase={prePurchase}
-                  setShowReport={setShowReport}
-                  setIsEdit={setIsEdit}
-                  setOpen={setOpen}
-                  isEdit={isEdit}
-                  helperState={helperState}
-                  setHelperState={setHelperState}
-                  batchId={batchId}
-                  data={item}
-                  setSelectedCommunity={setSelectedCommunity}
-                  setDoubtOpen={setDoubtOpen}
-                />
-              </>
-            );
-          })
+        ) : (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts
+            ?.length > 0 ? (
+          (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.map(
+            (item, index) => {
+              return (
+                <>
+                  <DoubtPostModal
+                    setLockModal={setLockModal}
+                    batchData={batchData}
+                    setImgsrc={setImgsrc}
+                    setImgopen={setImgopen}
+                    deleteHelperState={deleteHelperState}
+                    setDeleteHelperState={setDeleteHelperState}
+                    prePurchase={prePurchase}
+                    setShowReport={setShowReport}
+                    setIsEdit={setIsEdit}
+                    setOpen={setOpen}
+                    isEdit={isEdit}
+                    helperState={helperState}
+                    setHelperState={setHelperState}
+                    batchId={batchId}
+                    data={item}
+                    setSelectedCommunity={setSelectedCommunity}
+                    setDoubtOpen={setDoubtOpen}
+                  />
+                </>
+              );
+            }
+          )
         ) : (
           <div className="create-doubt-container">
             <div className="create-doubt">
@@ -161,7 +180,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
             </div>
           </div>
         )}
-        {(myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length > 6 && (
+        {(myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length >
+          6 && (
           <div className="loader-infinite ">
             <Button onClick={() => setPage(page + 1)}>
               Show More <FaAngleDown />
@@ -182,7 +202,10 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
         <div>
           {!prePurchase && (
             <DoubtModal
-              show={(myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length > 0}
+              show={
+                (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts
+                  ?.length > 0
+              }
               batchSlug={batchSlug}
               batchId={batchId}
               open={open}
