@@ -16,6 +16,8 @@ export default function DoubtModal({
   setIsEdit,
   show
 }) {
+
+
   //context
   const {
     createDoubtBatch,
@@ -92,11 +94,7 @@ export default function DoubtModal({
 
   const onSubmit = () => {
     if (!isEdit?.show) {
-      if (
-        details?.desc !== "" &&
-        details?.lectureId !== "" &&
-        details?.subjectId !== ""
-      ) {
+      if (details?.desc !== "" && details?.lectureId !== '' && details?.subjectId !== '') {
         createDoubtBatch({ ...details, batchId }, file);
         // handleClose()
         setTimeout(() => {
@@ -139,21 +137,35 @@ export default function DoubtModal({
         <div className="ask-doubt-wrapper">
           <div className="upload-wrapper">
             <div className="ask-modal-header">
-              <h1>{isEdit?.show ? "Update Doubt details" : " Ask a Doubt"} </h1>
+              <h1>
+                {isEdit?.show ? "Update Post details" : " Create a Post"}{" "}
+              </h1>
               <IoClose className="doubt-icon" onClick={handleClose} />
             </div>
             <p style={{ border: "1px solid #efefef" }}></p>
             <div className="upload-container">
-              {!isEdit?.show && (
-                <>
-                  {" "}
-                  <select name="subjectId" onChange={onChange}>
-                    <option>Select a Subject</option>
-                    {subjectOfBatch?.length > 0 ? (
-                      subjectOfBatch?.map((item, index) => {
+              {!isEdit?.show && <>  <select name="subjectId" onChange={onChange}>
+                <option>Select a Subject</option>
+                {subjectOfBatch?.length > 0 ? (
+                  subjectOfBatch?.map((item, index) => {
+                    return (
+                      <option key={index} value={item?.id}>
+                        {item?.title}
+                      </option>
+                    );
+                  })
+                ) : (
+                  <option>No Subjects</option>
+                )}
+              </select>
+                {details?.subjectId !== "" && lecturesOfBatch && (
+                  <select name="lectureId" onChange={onChange}>
+                    <option>Select a Lecture</option>
+                    {lecturesOfBatch?.length > 0 ? (
+                      lecturesOfBatch?.map((item, index) => {
                         return (
-                          <option key={index} value={item?.id}>
-                            {item?.title}
+                          <option key={index} value={item?._id}>
+                            {item?.lectureTitle}
                           </option>
                         );
                       })
@@ -161,24 +173,7 @@ export default function DoubtModal({
                       <option>No Subjects</option>
                     )}
                   </select>
-                  {details?.subjectId !== "" && lecturesOfBatch && (
-                    <select name="lectureId" onChange={onChange}>
-                      <option>Select a Lecture</option>
-                      {lecturesOfBatch?.length > 0 ? (
-                        lecturesOfBatch?.map((item, index) => {
-                          return (
-                            <option key={index} value={item?._id}>
-                              {item?.lectureTitle}
-                            </option>
-                          );
-                        })
-                      ) : (
-                        <option>No Subjects</option>
-                      )}
-                    </select>
-                  )}
-                </>
-              )}
+                )}</>}
 
               <input
                 type="text"
@@ -189,6 +184,8 @@ export default function DoubtModal({
               />
 
               <div className="upload-container">
+
+
                 <label className="upload-label">Attach Photos (Optional)</label>
 
                 <div
