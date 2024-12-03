@@ -81,8 +81,12 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
 
+<<<<<<< HEAD
 
 
+=======
+  console.log(batchData);
+>>>>>>> 01c4b8efd853022af90ca0b3c1cacd0661fcbc7f
   return (
     <>
       <Toaster />
@@ -154,9 +158,9 @@ const Doubt = ({ batchId, batchSlug, prePurchase, batchData, setLockModal }) => 
           <div className="create-doubt-container">
             <div className="create-doubt">
               <img src={doubtImg} alt="doubt-img" />
-              <p>No Posts Found!</p>
+              <p>No Any Doubt!</p>
               {!prePurchase && (
-                <button onClick={() => setOpen(true)}>Create Post</button>
+                <button onClick={() => setOpen(true)}>Ask a Doubt</button>
               )}
             </div>
           </div>
