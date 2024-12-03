@@ -94,22 +94,32 @@ const Doubt = ({
     <>
       <Toaster />
       <div className="doubt-container">
-        <Chip
-          label="All Doubts"
-          onClick={() => handleClick(false)}
-          sx={{
-            background: myDoubts && "none",
-            border: myDoubts && "1px solid lightgray",
-          }}
-        />
-        <Chip
-          label="My Doubts"
-          onClick={() => handleClick(true)}
-          sx={{
-            background: !myDoubts && "none",
-            border: !myDoubts && "1px solid lightgray",
-          }}
-        />
+        <div className="filter-chip">
+          {" "}
+          <Chip
+            label="All Doubts"
+            onClick={() => handleClick(false)}
+            sx={{
+              // background: !myDoubts && "none",
+              // border: myDoubts && "1px solid var(--primarColor)",
+              background: "var(--primaryColor)",
+              color: "#fff",
+              border: "1px solid var(--primaryColor)",
+            }}
+          />
+          <Chip
+            label="My Doubts"
+            onClick={() => handleClick(true)}
+            sx={{
+              // background: !myDoubts && "none",
+              // border: !myDoubts && "1px solid var(--primaryColor)",
+              background: "var(--primaryColor)",
+              color: "#fff",
+              border: "1px solid var(--primaryColor)",
+            }}
+          />
+        </div>
+
         {!prePurchase && (
           <DoubtDetail
             batchData={batchData}
