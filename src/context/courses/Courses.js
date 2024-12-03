@@ -1429,10 +1429,8 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3071,10 +3069,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3099,10 +3095,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3508,6 +3502,80 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         setBatchDoubtData(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [myBatchDoubtData, setMyBatchDoubtData] = useState();
+  const getMyBatchDoubts = async (batchId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = {
+      batchId: batchId,
+      page: 1,
+      pageSize: 10,
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getMyBatchDoubts`,
+        {
+          params: {
+            batchId: batchId,
+            page: 1,
+            pageSize: 10,
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setMyBatchDoubtData(res?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
+  const [myCommunities, setMyBatchCommunitiesData] = useState();
+  const getBatchMyCommunities = async (batchId) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = {
+      batchId: batchId,
+      page: 1,
+      pageSize: 10,
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getBatchMyCommunities`,
+        {
+          params: {
+            batchId: batchId,
+            page: 1,
+            pageSize: 10,
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setMyBatchCommunitiesData(res?.data);
         setLoading(false);
       })
       .catch((e) => console.log(e));
@@ -4632,6 +4700,10 @@ export const CoursesDataContext = ({ children }) => {
     deleteDoubtComment,
     editBatchDoubt,
     editDoubtComment,
+    getMyBatchDoubts,
+    myBatchDoubtData,
+    getBatchMyCommunities,
+    myCommunities
   };
 
   return (

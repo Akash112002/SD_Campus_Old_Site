@@ -113,8 +113,8 @@ export default function BeforePurchaseTabs({
                 className="back-arrow-btn"
               />
               {show?.type == "community" ||
-              show?.type == "announcement" ||
-              show?.type == "doubt"
+                show?.type == "announcement" ||
+                show?.type == "doubt"
                 ? "Go Back"
                 : "All Lectures"}{" "}
             </h1>
@@ -171,8 +171,19 @@ export default function BeforePurchaseTabs({
           />
         )}
 
-        {show?.type == "community" && <PrePurchaseCommunity course={course} />}
-        {show?.type == "doubt" && <PrePurchaseDoubt course={course} />}
+        {show?.type == "community" && <PrePurchaseCommunity
+          course={course}
+          subjectId={subjectId}
+          lockModal={lockModal}
+          setLockModal={setLockModal}
+          selectedValidity={selectedValidity}
+        />}
+        {show?.type == "doubt" && <PrePurchaseDoubt
+          subjectId={subjectId}
+          lockModal={lockModal}
+          setLockModal={setLockModal}
+          selectedValidity={selectedValidity}
+          course={course} />}
         {show?.type == "announcement" && (
           <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
         )}

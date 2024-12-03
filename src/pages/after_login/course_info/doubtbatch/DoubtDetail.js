@@ -290,8 +290,8 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-      !isEditComment?.replyComment &&
-      isEditComment?.data?.image
+    !isEditComment?.replyComment &&
+    isEditComment?.data?.image
   );
 
   console.log("likee dataa", particularBatchDoubtData);
@@ -356,8 +356,8 @@ export default function CommunityDetail({
               {" "}
               <div className="post-title detail-post-title">
                 <p style={{ color: "var(--primaryColor)" }}>
-                  {particularBatchDoubtData?.data?.subject}|{" "}
-                  {batchData?.batchName}
+                  {particularBatchDoubtData?.data?.lectureName} |{" "}{particularBatchDoubtData?.data?.subject}
+
                 </p>
                 {particularBatchDoubtData?.data?.desc !== "" && (
                   <p style={{ marginTop: "10px" }}>

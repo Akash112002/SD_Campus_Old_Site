@@ -14,6 +14,7 @@ export default function CommunityModal({
   setOpen,
   isEdit,
   setIsEdit,
+  show
 }) {
   //context
   const {
@@ -122,10 +123,10 @@ export default function CommunityModal({
 
   return (
     <div>
-      <button onClick={handleOpen} className="ask-btn">
+      {show && <button onClick={handleOpen} className="ask-btn">
         Post Something
         <RiQuestionnaireFill className="doubt-icon" />
-      </button>
+      </button>}
       <Modal
         open={open}
         onClose={handleClose}

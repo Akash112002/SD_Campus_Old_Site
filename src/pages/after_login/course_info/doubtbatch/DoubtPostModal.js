@@ -38,6 +38,7 @@ const DoubtPostModal = ({
   setDeleteHelperState,
   setImgsrc,
   setImgopen,
+  setLockModal
 }) => {
   const { batchDoubtLikeAndDislike, deleteBatchDoubt } =
     useContext(CoursesData);
@@ -47,6 +48,7 @@ const DoubtPostModal = ({
       batchDoubtLikeAndDislike({ batchDoubtId: id }, batchId);
     } else {
       toast.dismiss();
+      setLockModal(true)
       toast("Purchase Batch to contribute...");
     }
   };
@@ -194,7 +196,7 @@ const DoubtPostModal = ({
         }}
       >
         <p style={{ color: "var(--primaryColor)" }}>
-          {data?.subject} | {batchData?.batchName}
+          {data?.lectureName} | {data?.subject}
         </p>
         {data?.desc !== '' && <p>{data?.desc}</p>}
       </div>

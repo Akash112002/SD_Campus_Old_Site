@@ -10,16 +10,22 @@ import DoubtPrivacyPolicy from "./DoubtPrivacyPolicy";
 import Loader from "../../../../components/Loader/Loader";
 import ReportBox from "./ReportBox";
 import InfiniteScroll from "react-infinite-scroller";
-import { Button } from "@mui/material";
+import { Button, Chip } from "@mui/material";
 import { FaAngleDown } from "react-icons/fa";
 import ImgModal from "./ImgModal";
 
-const Doubt = ({ batchId, batchSlug, prePurchase }) => {
+const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
   //modal state
   const [open, setOpen] = React.useState(false);
 
   //pagination
   const [page, setPage] = useState(1);
+
+  //type of posts
+  const [myCommunity, setMyCommunities] = useState(false)
+  const handleClick = (type) => {
+    setMyCommunities(type)
+  }
 
   //Edit
   const [isEdit, setIsEdit] = useState({ show: false, data: {} });
@@ -35,7 +41,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   const [doubtPrivacyPolicy, setDoubtPrivacyPolicy] = useState(false);
 
   //context
-  const { getBatchDoubts, batchDoubts } = useContext(CoursesData);
+  const { getBatchDoubts, batchDoubts, getBatchMyCommunities, myCommunities } = useContext(CoursesData);
 
   //report
   const [showReport, setShowReport] = useState({ show: false, type: "" });
@@ -43,17 +49,21 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   //loading
   const [loading, setLoading] = useState(true);
   useEffect(() => {
-    if (batchDoubts) {
+    if (batchDoubts || myCommunities) {
       setLoading(false);
     }
-  }, [batchDoubts]);
+  }, [batchDoubts, myCommunities]);
 
   //api call
   useEffect(() => {
     if (batchId) {
-      getBatchDoubts(batchId, page, 6);
+      if (myCommunity) {
+        getBatchMyCommunities(batchId, page, 6);
+      } else {
+        getBatchDoubts(batchId, page, 6);
+      }
     }
-  }, [batchId, helperState, page]);
+  }, [batchId, helperState, page, myCommunity]);
 
   const [selectedCommunity, setSelectedCommunity] = React.useState(-1);
 
@@ -67,7 +77,14 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
   return (
     <>
       <Toaster />
+
       <div className="doubt-container">
+        <Chip label="All Communities" onClick={() => handleClick(false)} sx={{
+          background: myCommunity && 'none', border: myCommunity && '1px solid lightgray'
+        }} />
+        < Chip label="My Communities" onClick={() => handleClick(true)} sx={{
+          background: !myCommunity && 'none', border: !myCommunity && '1px solid lightgray'
+        }} />
         {!prePurchase && (
           <CommunityDetail
             setImgsrc={setImgsrc}
@@ -98,11 +115,12 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
 
         {loading ? (
           <Loader />
-        ) : batchDoubts?.data?.communities?.length > 0 ? (
-          batchDoubts?.data?.communities?.map((item, index) => {
+        ) : (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 0 ? (
+          (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.map((item, index) => {
             return (
               <>
                 <CommunityPostModal
+                  setLockModal={setLockModal}
                   setImgsrc={setImgsrc}
                   setImgopen={setImgopen}
                   deleteHelperState={deleteHelperState}
@@ -133,7 +151,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
             </div>
           </div>
         )}
-        {batchDoubts?.data?.communities?.length > 6 && (
+        {(myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 6 && (
           <div className="loader-infinite ">
             <Button onClick={() => setPage(page + 1)}>
               Show More <FaAngleDown />
@@ -154,6 +172,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase }) => {
         <div>
           {!prePurchase && (
             <CommunityModal
+              show={(myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 0}
               batchSlug={batchSlug}
               batchId={batchId}
               open={open}

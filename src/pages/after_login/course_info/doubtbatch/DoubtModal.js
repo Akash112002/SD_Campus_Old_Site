@@ -14,6 +14,7 @@ export default function DoubtModal({
   setOpen,
   isEdit,
   setIsEdit,
+  show
 }) {
 
 
@@ -123,10 +124,10 @@ export default function DoubtModal({
 
   return (
     <div>
-      <button onClick={handleOpen} className="ask-btn">
+      {show && <button onClick={handleOpen} className="ask-btn">
         Post Something
         <RiQuestionnaireFill className="doubt-icon" />
-      </button>
+      </button>}
       <Modal
         open={open}
         onClose={handleClose}
