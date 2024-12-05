@@ -144,6 +144,7 @@ const DoubtPostModal = ({
                   fontSize: "1rem",
                 }}
                 onClick={() => {
+                  setAnchorEl(null)
                   setOpen(true);
                   setIsEdit({ show: true, data: data });
                 }}
@@ -154,6 +155,7 @@ const DoubtPostModal = ({
             {data?.isMyDoubt && (
               <Typography
                 onClick={() => {
+                  setAnchorEl(null)
                   setDeleteHelperState({
                     type: "post",
                     show: true,
@@ -173,6 +175,7 @@ const DoubtPostModal = ({
             {!data?.isMyDoubt && (
               <Typography
                 onClick={() => {
+                  setAnchorEl(null)
                   setShowReport({ show: true, type: "post", data: data });
                 }}
                 sx={{

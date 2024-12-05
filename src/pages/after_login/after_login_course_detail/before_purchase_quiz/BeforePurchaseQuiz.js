@@ -1,8 +1,12 @@
 import React from 'react'
+import Quizzes from '../../course_info/quizzes/Quizzes'
 
-const BeforePurchaseQuiz = () => {
+const BeforePurchaseQuiz = ({ course }) => {
+    // console.log('Course', course)
     return (
-        <div>BeforePurchaseQuiz</div>
+        <div>
+            <Quizzes batchId={course?.data?.id} />
+        </div>
     )
 }
 

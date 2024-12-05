@@ -536,6 +536,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-edit"
                                         onClick={() => {
+                                          setAnchorEl(null)
                                           setIsEditComment({
                                             show: true,
                                             data: item,
@@ -555,6 +556,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-delete"
                                         onClick={() => {
+                                          setAnchorEl(null)
                                           setDeleteHelperState({
                                             type: "comment",
                                             data: item,
@@ -577,7 +579,8 @@ export default function CommunityDetail({
                                       <Typography
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          console.log("SHOoooo", item);
+                                          setAnchorEl(null)
+
                                           setShowReport({
                                             show: true,
                                             type: "comment",

@@ -142,6 +142,7 @@ const CommunityPostModal = ({
                 }}
                 onClick={() => {
                   setOpen(true);
+                  setAnchorEl(null);
                   setIsEdit({ show: true, data: data });
                 }}
               >
@@ -151,6 +152,7 @@ const CommunityPostModal = ({
             {data?.isMyCommunity && (
               <Typography
                 onClick={() => {
+                  setAnchorEl(null);
                   setDeleteHelperState({
                     type: "post",
                     show: true,
@@ -170,6 +172,7 @@ const CommunityPostModal = ({
             {!data?.isMyCommunity && (
               <Typography
                 onClick={() => {
+                  setAnchorEl(null);
                   setShowReport({ show: true, type: "post", data: data });
                 }}
                 sx={{
