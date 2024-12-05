@@ -54,11 +54,16 @@ export default function DoubtModal({
     if (isEdit?.show) {
       setDetails({ desc: isEdit?.data?.desc });
       setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+      setImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+    }
+    else {
+      setFile(null)
+      setImage(null)
     }
     if (lecturesOfBatch) {
       // console.log(lecturesOfBatch);
     }
-  }, [lecturesOfBatch, isEdit]);
+  }, [lecturesOfBatch, isEdit, open]);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => {
@@ -85,6 +90,7 @@ export default function DoubtModal({
   };
   const handleRemoveImage = () => {
     setImage(null);
+    setFile(null);
   };
 
   //handling inputs
@@ -93,6 +99,8 @@ export default function DoubtModal({
     setDetails((prev) => ({ ...prev, [name]: value }));
   };
 
+
+  console.log('file', file)
   const onSubmit = () => {
     if (!isEdit?.show) {
       if (details?.desc !== "" && details?.lectureId !== '' && details?.subjectId !== '') {
@@ -107,6 +115,7 @@ export default function DoubtModal({
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
+
         editBatchDoubt(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
           file

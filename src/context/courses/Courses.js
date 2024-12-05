@@ -4367,6 +4367,9 @@ export const CoursesDataContext = ({ children }) => {
     if (file) {
       formdata.append("file", file);
     }
+    // else {
+    //   formdata.append('file', '')
+    // }
     formdata.append("batchCommunityId", details?.batchCommunityId);
     formdata.append("desc", details?.desc);
 
@@ -4410,6 +4413,9 @@ export const CoursesDataContext = ({ children }) => {
     if (file) {
       formdata.append("file", file);
     }
+    //  else {
+    //   formdata.append('file', '')
+    // }
     formdata.append("batchDoubtId", details?.batchCommunityId);
     formdata.append("desc", details?.desc);
 

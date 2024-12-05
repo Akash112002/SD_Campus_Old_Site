@@ -53,11 +53,17 @@ export default function CommunityModal({
     if (isEdit?.show) {
       setDetails({ desc: isEdit?.data?.desc });
       setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+      setImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+
+    }
+    else {
+      setFile(null)
+      setImage(null)
     }
     if (lecturesOfBatch) {
       // console.log(lecturesOfBatch);
     }
-  }, [lecturesOfBatch, isEdit]);
+  }, [lecturesOfBatch, isEdit, open]);
 
   const handleOpen = () => setOpen(true);
   const handleClose = () => {
@@ -84,6 +90,7 @@ export default function CommunityModal({
   };
   const handleRemoveImage = () => {
     setImage(null);
+    setFile(null);
   };
 
   //handling inputs

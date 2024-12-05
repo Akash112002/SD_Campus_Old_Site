@@ -46,7 +46,7 @@ const CommunityPostModal = ({
     } else {
       toast.dismiss();
       setLockModal(true)
-      toast("Purchase Batch to contribute...");
+      // toast("Purchase Batch to contribute...");
     }
   };
 

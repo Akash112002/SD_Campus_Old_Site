@@ -62,7 +62,7 @@ const TodayClasses = ({ todayClasses }) => {
       }
     } else if (curr_date <= startDate) {
       toast.dismiss();
-      toast.error(`Lecture is scheduled for ${item?.starting_date}`);
+      toast.error(`Lecture is scheduled for ${item?.starting_time}`);
     } else {
       toast.dismiss();
       // toast.error("Time exceeded..");
