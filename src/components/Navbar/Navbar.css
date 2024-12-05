@@ -90,8 +90,12 @@
 }
 
 @media (max-width: 768px) {
+  .gift_container {
+    display: none;
+  }
+
   .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
-    margin-left: -2rem !important;
+    margin-left: -1.5rem !important;
   }
 }
 
@@ -102,10 +106,18 @@
   }
 
   .right_section {
-    gap: 8px;
+    gap: 5px;
   }
 
   .navbar-username-text {
+    font-size: 0.9rem !important;
+  }
+
+  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+    margin-left: -2rem !important;
+  }
+
+  .css-3bmhjh-MuiPaper-root-MuiPopover-paper p {
     font-size: 0.9rem !important;
   }
 }
@@ -118,6 +130,10 @@
 
   .navbar-username-text {
     font-size: 0.6rem !important;
+  }
+
+  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+    margin-left: -2.5rem !important;
   }
 }
 

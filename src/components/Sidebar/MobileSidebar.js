@@ -10,7 +10,7 @@ import ListItemText from "@mui/material/ListItemText";
 import { RiMenu2Fill } from "react-icons/ri";
 
 import { GoLinkExternal } from "react-icons/go";
-import HomeIcon from "@mui/icons-material/Home";
+import { GoHome } from "react-icons/go";
 import AutoStoriesIcon from "@mui/icons-material/AutoStories";
 import StickyNote2Icon from "@mui/icons-material/StickyNote2";
 import LaptopChromebookIcon from "@mui/icons-material/LaptopChromebook";
@@ -22,6 +22,16 @@ import FeedIcon from "@mui/icons-material/Feed";
 import CallIcon from "@mui/icons-material/Call";
 import InfoIcon from "@mui/icons-material/Info";
 import { useNavigate } from "react-router-dom";
+import { IoHeart, IoReceiptOutline } from "react-icons/io5";
+import { Divider } from "@mui/material";
+import {
+  MdOutlineAutoStories,
+  MdOutlineErrorOutline,
+  MdOutlinePayments,
+  MdOutlinePhone,
+  MdOutlineShoppingCartCheckout,
+} from "react-icons/md";
+import { PiBookBookmark } from "react-icons/pi";
 
 export default function MobileSidebar() {
   const [state, setState] = React.useState({
@@ -34,7 +44,7 @@ export default function MobileSidebar() {
   const upper_menus = [
     { title: "Home", nav: "/learning/home/0" },
     { title: "My Courses", nav: "/learning/my-courses/1" },
-    { title: "E-Book", nav: "/learning/e-book/3" },
+
     {
       title: "Exams",
       nav: "https://exams.sdcampus.com?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
@@ -99,17 +109,16 @@ export default function MobileSidebar() {
           >
             <ListItemButton>
               <ListItemIcon>
-                {index === 0 && <HomeIcon />}
-                {index === 1 && <AutoStoriesIcon />}
-                {index === 2 && <LaptopChromebookIcon />}
-                {index === 3 && <PendingActionsIcon />}
-                {index === 4 && <StickyNote2Icon />}
-                {index === 5 && <LocalGroceryStoreIcon />}
-                {index === 6 && <LocalAtmIcon />}
-                {index === 7 && <AccountBalanceWalletIcon />}
-                {index === 8 && <FeedIcon />}
-                {index === 9 && <CallIcon />}
-                {index === 10 && <InfoIcon />}
+                {index === 0 && <GoHome />}
+                {index === 1 && <MdOutlineAutoStories />}
+                {index === 2 && <PendingActionsIcon />}
+                {index === 3 && <PiBookBookmark />}
+                {index === 4 && <MdOutlineShoppingCartCheckout />}
+                {index === 5 && <LocalAtmIcon />}
+                {index === 6 && <MdOutlinePayments />}
+                {index === 7 && <IoReceiptOutline />}
+                {index === 8 && <MdOutlinePhone />}
+                {index === 9 && <MdOutlineErrorOutline />}
               </ListItemIcon>
               <span
                 style={{ display: "flex", alignItems: "center", gap: "10px" }}
@@ -126,6 +135,13 @@ export default function MobileSidebar() {
           </ListItem>
         ))}
       </List>
+      <Divider />
+      <div className="vande">
+        <h2>!! वंदे मातरम् !!</h2>
+        <p>
+          Made With <IoHeart style={{ color: "red" }} /> in India
+        </p>
+      </div>
       {/* <Divider /> */}
       {/* <List>
         {lower_menus.map((text, index) => (

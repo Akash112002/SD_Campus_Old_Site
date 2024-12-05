@@ -191,7 +191,8 @@
   font-size: 17px;
   display: flex;
   align-items: center;
-  margin-top: -1.6rem;
+  position: fixed;
+  bottom: 13%;
 }
 .reply-to > p {
   background-color: var(--primaryColor);
