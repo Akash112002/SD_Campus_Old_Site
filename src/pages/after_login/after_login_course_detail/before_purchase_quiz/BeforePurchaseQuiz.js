@@ -5,7 +5,7 @@ const BeforePurchaseQuiz = ({ course }) => {
     // console.log('Course', course)
     return (
         <div>
-            <Quizzes batchId={course?.data?.id} />
+            <Quizzes batchId={course?.data?.id} prePurchase={true} />
         </div>
     )
 }

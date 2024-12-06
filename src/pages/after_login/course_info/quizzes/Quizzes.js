@@ -4,16 +4,20 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { NavLink, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-const Quizzes = ({ batchId }) => {
+const Quizzes = ({ batchId, prePurchase }) => {
 
 
   //slug of batch
   const { slug } = useParams()
 
-  const { getQuizByBatch, quizDetails } = useContext(CoursesData);
+  const { getQuizByBatch, quizDetails, getQuizDetailsOfBatchIdPrePurchase, quizDetailsOfBatchPrepurchase } = useContext(CoursesData);
   useEffect(() => {
-    getQuizByBatch(batchId);
-  }, []);
+    if (prePurchase) {
+      getQuizDetailsOfBatchIdPrePurchase(batchId)
+    } else {
+      getQuizByBatch(batchId);
+    }
+  }, [prePurchase]);
   const navigate = useNavigate();
   if (!localStorage.getItem("isLoggedIn")) {
     navigate(`/login?source=${window?.location?.href}`);

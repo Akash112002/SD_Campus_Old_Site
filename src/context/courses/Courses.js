@@ -3056,6 +3056,31 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  const [quizDetailsOfBatchPrepurchase, setQuizDetailsOfBatchPrepurchase] = useState();
+  const getQuizDetailsOfBatchIdPrePurchase = async (id) => {
+    setLoading(true);
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/getQuizDetailsOfBatchId/${id}`,
+        config
+      )
+      .then((res) => {
+        // setBlog(res?.data?.data);
+
+        setQuizDetailsOfBatchPrepurchase(res?.data?.data);
+        setLoading(false);
+      })
+      .catch((e) => console.log(e));
+  };
   const getPaidCourses = async (stream, limit, subCategorySlug) => {
     // setLoading(true)
     const token = localStorage.getItem("token");
@@ -4692,6 +4717,9 @@ export const CoursesDataContext = ({ children }) => {
     getAnnouncementsOfBatch,
     announcementsOfBatch,
     getQuizDetailsOfBatchId,
+    getQuizDetailsOfBatchIdPrePurchase,
+
+    quizDetailsOfBatchPrepurchase,
     quizDetailsOfBatch,
     createDoubtBatch,
     getDoubtsOfBatch,

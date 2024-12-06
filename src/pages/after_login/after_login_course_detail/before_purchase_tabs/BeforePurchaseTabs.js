@@ -95,7 +95,7 @@ export default function BeforePurchaseTabs({
                     show?.type == "community" ||
                     show?.type == "announcement" ||
                     show?.type == "doubt"
-                    // || show?.type == "quiz"
+                    || show?.type == "quiz"
                   ) {
                     setShow({
                       classes: false,
@@ -118,7 +118,7 @@ export default function BeforePurchaseTabs({
               {show?.type == "community" ||
                 show?.type == "announcement" ||
                 show?.type == "doubt"
-                // || show?.type == "quiz"
+                || show?.type == "quiz"
                 ? "Go Back"
                 : "All Lectures"}{" "}
             </h1>
@@ -191,7 +191,7 @@ export default function BeforePurchaseTabs({
         {show?.type == "announcement" && (
           <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
         )}
-        {/* {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={subCategorySlug} course={course} />} */}
+        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={subCategorySlug} course={course} />}
         {/* </CustomTabPanel> */}
       </div>
     </>
