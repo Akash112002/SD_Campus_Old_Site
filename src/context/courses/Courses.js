@@ -4385,15 +4385,18 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const editCommunity = (details, file) => {
+  const editCommunity = (details, file, problemImage) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const formdata = new FormData();
-    if (file) {
+    if (file && file !== '') {
       formdata.append("file", file);
     }
+    if (problemImage) {
+      formdata.append('problemImage', problemImage)
+    }
     // else {
-    //   formdata.append('file', '')
+    //   formdata.append('problemImage', file)
     // }
     formdata.append("batchCommunityId", details?.batchCommunityId);
     formdata.append("desc", details?.desc);
@@ -4431,12 +4434,15 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
-  const editBatchDoubt = (details, file) => {
+  const editBatchDoubt = (details, file, problemImage) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const formdata = new FormData();
     if (file) {
       formdata.append("file", file);
+    }
+    if (problemImage) {
+      formdata.append('problemImage', problemImage)
     }
     //  else {
     //   formdata.append('file', '')

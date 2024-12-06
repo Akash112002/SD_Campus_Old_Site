@@ -53,8 +53,10 @@ export default function DoubtModal({
   React.useEffect(() => {
     if (isEdit?.show) {
       setDetails({ desc: isEdit?.data?.desc });
-      setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+      // setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
       setImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
+      setProblemImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : -1)
+
     }
     else {
       setFile(null)
@@ -76,6 +78,7 @@ export default function DoubtModal({
 
   const [image, setImage] = React.useState(null);
   const [file, setFile] = React.useState(null);
+  const [problemImage, setProblemImage] = React.useState(-1);
 
   const handleImageUpload = (event) => {
     const file = event.target.files[0];
@@ -91,6 +94,7 @@ export default function DoubtModal({
   const handleRemoveImage = () => {
     setImage(null);
     setFile(null);
+    setProblemImage('')
   };
 
   //handling inputs
@@ -100,7 +104,7 @@ export default function DoubtModal({
   };
 
 
-  console.log('file', file)
+
   const onSubmit = () => {
     if (!isEdit?.show) {
       if (details?.desc !== "" && details?.lectureId !== '' && details?.subjectId !== '') {
@@ -118,7 +122,7 @@ export default function DoubtModal({
 
         editBatchDoubt(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
-          file
+          file, problemImage
         );
         // handleClose()
         setTimeout(() => {
