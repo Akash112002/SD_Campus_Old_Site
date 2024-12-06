@@ -191,7 +191,12 @@ export default function BeforePurchaseTabs({
         {show?.type == "announcement" && (
           <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
         )}
-        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={subCategorySlug} course={course} />}
+        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={subCategorySlug} course={course}
+          setLockModal={setLockModal}
+          lockModal={lockModal}
+
+          selectedValidity={selectedValidity}
+        />}
         {/* </CustomTabPanel> */}
       </div>
     </>

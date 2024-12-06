@@ -4,11 +4,15 @@ import Wrapper from "../../../../components/Wrapper/Wrapper";
 import { NavLink, useParams } from "react-router-dom";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
-const Quizzes = ({ batchId, prePurchase }) => {
+import LockPopupModal from "../../after_login_course_detail/lock-popup/LockPopup";
+const Quizzes = ({ batchId, prePurchase, setLockModal,
+  lockModal,
+  course,
+  selectedValidity, }) => {
 
 
   //slug of batch
-  const { slug } = useParams()
+  const { slug } = useParams();
 
   const { getQuizByBatch, quizDetails, getQuizDetailsOfBatchIdPrePurchase, quizDetailsOfBatchPrepurchase } = useContext(CoursesData);
   useEffect(() => {
@@ -23,16 +27,15 @@ const Quizzes = ({ batchId, prePurchase }) => {
     navigate(`/login?source=${window?.location?.href}`);
   }
 
-
-
   return (
     <>
       <div className="quiz_wrapper">
+        {prePurchase && <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='Community' selectedValidity={selectedValidity} course={course} />}
         <Wrapper>
-          <h1 className="quiz_title">All Tests</h1>
+          <h1 className="quiz_title">All Quizes</h1>
           <div className="quiz_container">
-            {quizDetails?.not_attempted?.length > 0
-              ? quizDetails?.not_attempted?.map((item, index) => (
+            {(prePurchase ? quizDetailsOfBatchPrepurchase?.not_attempted : quizDetails?.not_attempted)?.length > 0
+              ? (prePurchase ? quizDetailsOfBatchPrepurchase?.not_attempted : quizDetails?.not_attempted)?.map((item, index) => (
                 <div className="quiz_box" key={index}>
                   <div className="quiz_left_upper">
                     <div>
@@ -71,18 +74,27 @@ const Quizzes = ({ batchId, prePurchase }) => {
                       </div>
                     </div>
 
-                    <NavLink
-                      to={`/quiz-description/${item?.id}/${slug}`}
+                    <a
+                    // to={`/quiz-description/${item?.id}/${slug}`}
                     // to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US"
                     >
                       <div className="quiz_right">
                         <button
-                        // onClick={() => navigate(`/quiz-page/${item?._id}`)}
+                          onClick={() => {
+                            if (prePurchase) {
+                              if (index == 0) { navigate(`/quiz-description/${item?.id}/${slug}`) }
+
+                            }
+                            else {
+
+                              navigate(`/quiz-description/${item?.id}/${slug}`)
+                            }
+                          }}
                         >
                           Start Test
                         </button>
                       </div>
-                    </NavLink>
+                    </a>
                   </div>
 
                   <div className="left_lower">
@@ -107,7 +119,7 @@ const Quizzes = ({ batchId, prePurchase }) => {
               : "Test Not Found"}
           </div>
 
-          {quizDetails?.is_attempted?.length > 0 && (
+          {!prePurchase && quizDetails?.is_attempted?.length > 0 && (
             <div>
               <h2 className="quiz_title" style={{ marginTop: "2rem" }}>
                 Attempted Quiz

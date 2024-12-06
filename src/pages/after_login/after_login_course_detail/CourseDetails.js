@@ -111,7 +111,8 @@ const CourseDetails = ({ from, list }) => {
       if (
         location?.state?.data?.type == "community" ||
         location?.state?.data?.type == "announcement" ||
-        location?.state?.data?.type == "doubt"
+        location?.state?.data?.type == "doubt" ||
+        location?.state?.data?.type == "quiz"
       ) {
         setShow({ classes: false, home: false, lecture: true, type: location?.state?.data?.type })
       } else {

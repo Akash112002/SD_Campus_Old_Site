@@ -24,6 +24,12 @@
   cursor: pointer;
 }
 
+.planner-laptop {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .laptop_btn {
   display: flex;
   align-items: center;
@@ -101,6 +107,10 @@ ol > li {
     font-size: 1.3rem;
   }
 
+  .planner-laptop {
+    display: none;
+  }
+
   .info_upper > button {
     padding: 10px;
   }
@@ -125,11 +135,6 @@ ol > li {
     border: 1px solid var(--primaryColor);
     padding: 10px 15px;
     margin-top: 1rem;
-    margin-left: 3rem;
-  }
-
-  .laptop_btn {
-    display: none;
   }
 }
 
@@ -150,7 +155,6 @@ ol > li {
     border: 1px solid var(--primaryColor);
     padding: 10px;
     margin-top: 1rem;
-    margin-left: 2rem;
   }
 }
 

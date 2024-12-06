@@ -84,61 +84,67 @@ const Notes = ({ subjectData }) => {
       <div className="notes_wrapper">
         <Wrapper>
           <div className="pdf_download_container">
-            {notesOfBatch?.length > 0 ? notesOfBatch.map((item, index) => (
-              <div className="pdf_download_box" key={index}>
-                <p className="pdf_heading">{item.title}</p>
-                <p style={{ border: "1px solid #efefef" }}></p>
-                {item?.res?.map((resItem, index2) => {
-                  return (
-                    <div className="pdf_box">
-                      <div className="pdf_left">
-                        <img src={pdfIcon} alt="icon" />
-                        <div key={index2}>
-                          <p className="pdf_title">{resItem?.resource_title}</p>
-                          <p className="pdf_size">{resItem?.file?.fileSize}</p>
-                        </div>
-                      </div>
-                      <div className="pdf_right">
-                        {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
-
-                        {isOpen && selectedPdf == index && (
-                          <div
-                            className="modal-wrapper"
-                            onClick={handleOverlayClick}
-                          >
-                            <div className="modal-container">
-                              <IoClose
-                                className="close-button"
-                                onClick={closeModal}
-                              />
-                              {resItem.file.fileLoc &&
-                                resItem.file.fileLoc !== "" ? (
-                                <Viewer
-                                  fileUrl={resItem?.file?.fileLoc}
-                                  plugins={[defaultLayoutPluginInstance]}
-                                />
-                              ) : (
-                                ""
-                              )}
+            {notesOfBatch?.length > 0
+              ? notesOfBatch.map((item, index) => (
+                  <div className="pdf_download_box" key={index}>
+                    <p className="pdf_heading">{item.title}</p>
+                    <p style={{ border: "1px solid #efefef" }}></p>
+                    {item?.res?.map((resItem, index2) => {
+                      return (
+                        <div className="pdf_box">
+                          <div className="pdf_left">
+                            <img src={pdfIcon} alt="icon" />
+                            <div key={index2}>
+                              <p className="pdf_title">
+                                {resItem?.resource_title}
+                              </p>
+                              <p className="pdf_size">
+                                {resItem?.file?.fileSize}
+                              </p>
                             </div>
                           </div>
-                        )}
-                        <span
-                          style={{ cursor: "pointer", marginLeft: "20px" }}
-                          onClick={() => {
-                            setSelectedPdf(index);
-                            openModal();
-                          }}
-                        >
-                          <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
-                        </span>
-                        {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )) : 'No Notes available!'}
+                          <div className="pdf_right">
+                            {/* <img src={downloadIcon ?? ""} alt="icon" onClick={() => handleDownload(resItem?.file?.fileLoc)} /> */}
+
+                            {isOpen && selectedPdf == index && (
+                              <div
+                                className="modal-wrapper"
+                                onClick={handleOverlayClick}
+                              >
+                                <div className="modal-container">
+                                  <IoClose
+                                    className="close-button"
+                                    onClick={closeModal}
+                                  />
+                                  {resItem.file.fileLoc &&
+                                  resItem.file.fileLoc !== "" ? (
+                                    <Viewer
+                                      fileUrl={resItem?.file?.fileLoc}
+                                      plugins={[defaultLayoutPluginInstance]}
+                                    />
+                                  ) : (
+                                    ""
+                                  )}
+                                </div>
+                              </div>
+                            )}
+                            <span
+                              style={{ cursor: "pointer", marginLeft: "20px" }}
+                              onClick={() => {
+                                setSelectedPdf(index);
+                                openModal();
+                              }}
+                            >
+                              <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                            </span>
+                            {/* <span style={{ cursor: 'pointer', marginLeft: '20px' }} onClick={toggleFullScreen}>{fullScreen ? "Exit Full Screen" : ""}</span> */}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ))
+              : "No Notes available!"}
           </div>
         </Wrapper>
       </div>

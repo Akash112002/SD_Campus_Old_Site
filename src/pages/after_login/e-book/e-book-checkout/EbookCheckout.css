@@ -1,6 +1,6 @@
 .checkout_wrapper2 {
   padding: 2rem;
-  background: #f2ecff;
+  background: #fff;
   height: 100vh;
   width: 100%;
 }
@@ -130,4 +130,30 @@
   font-size: 0.9rem;
   color: var(--primaryColor);
   cursor: pointer;
+}
+@media (max-width: 768px) {
+  .checkout_container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .checkout_left,
+  .checkout_payment_box {
+    width: 100%;
+  }
+
+  .checkout_payment {
+    width: 100%;
+  }
+
+  .checkout_left_upper {
+    padding: 15px;
+  }
+
+  .checkout_left_upper > h1 {
+    font-size: 1.2rem;
+  }
+  .checkout_payment_box > h2 {
+    font-size: 1.2rem;
+  }
 }

@@ -479,7 +479,7 @@ const CourseDetails = ({ from_after }) => {
 
                 <div className="course-detail-facility-container">
                   {course?.data?.batchFeatures.map((item, index) => (
-                    item?.feature !== 'quiz' && <div className="course-detail-facility-box" key={index} onClick={() => {
+                    <div className="course-detail-facility-box" key={index} onClick={() => {
 
                       handleBatchFeature({ type: item?.feature })
                     }}>

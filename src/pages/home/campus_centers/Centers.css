@@ -96,6 +96,7 @@
   }
   .center_upper > h1 {
     font-size: 1.4rem;
+    text-align: left;
   }
 }
 
@@ -145,6 +146,6 @@
   .center-img > img {
     width: 100%;
     border-radius: 10px;
-    height: 15rem;
+    height: 16rem;
   }
 }
