@@ -81,6 +81,7 @@ import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 import Category from "./pages/auth/category/Category";
 import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
+import ShortLearning from "./pages/after_login/short_learning/ShortLearning";
 
 const App = () => {
   useEffect(() => {
@@ -268,6 +269,10 @@ const App = () => {
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route
+            path="/learning/short-learning/:index"
+            element={<ShortLearning />}
+          />
           <Route path="/learning/e-book/:index" element={<E_Book />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
           <Route path="/learning/about-us/:index" element={<AboutUs />} />

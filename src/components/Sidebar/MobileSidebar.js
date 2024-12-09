@@ -30,6 +30,7 @@ import {
   MdOutlinePayments,
   MdOutlinePhone,
   MdOutlineShoppingCartCheckout,
+  MdPlayLesson,
 } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
 
@@ -54,6 +55,7 @@ export default function MobileSidebar() {
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
+    { title: "Short-Learning", nav: "https://sdpublication.com/" },
     { title: "Refer Earn", nav: "/learning/refer/7" },
     { title: "Wallet", nav: "/learning/wallet/8" },
     { title: "Feeds", nav: "/learning/feed/9" },
@@ -114,11 +116,12 @@ export default function MobileSidebar() {
                 {index === 2 && <PendingActionsIcon />}
                 {index === 3 && <PiBookBookmark />}
                 {index === 4 && <MdOutlineShoppingCartCheckout />}
-                {index === 5 && <LocalAtmIcon />}
-                {index === 6 && <MdOutlinePayments />}
-                {index === 7 && <IoReceiptOutline />}
-                {index === 8 && <MdOutlinePhone />}
-                {index === 9 && <MdOutlineErrorOutline />}
+                {index === 5 && <MdPlayLesson />}
+                {index === 6 && <LocalAtmIcon />}
+                {index === 7 && <MdOutlinePayments />}
+                {index === 8 && <IoReceiptOutline />}
+                {index === 9 && <MdOutlinePhone />}
+                {index === 10 && <MdOutlineErrorOutline />}
               </ListItemIcon>
               <span
                 style={{ display: "flex", alignItems: "center", gap: "10px" }}
