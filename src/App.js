@@ -80,6 +80,7 @@ import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
 import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 import Category from "./pages/auth/category/Category";
+import MicroLearning from './pages/after_login/pages/MicroLearning/MicroLearning'
 import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
 
 const App = () => {
@@ -308,6 +309,11 @@ const App = () => {
             exact
             path="/learning/feed-details/:postId"
             element={<FeedDetails />}
+          />
+          <Route
+            exact
+            path="/learning/micro-learning/:videoId"
+            element={<MicroLearning />}
           />
           <Route
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
