@@ -4483,6 +4483,38 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+
+  //Quick-Learning 
+  const [shortVideosData, setShortVideosData] = useState()
+  const getShortVideos = async () => {
+
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/learning/getShortVideos?page=1&pageSize=10`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+
+          setShortVideosData(res?.data?.data)
+        } else {
+          toast.error(res?.data?.msg)
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
   //twoway
   const [tranportState, setTranportState] = useState("");
   let contextData = {
@@ -4743,7 +4775,9 @@ export const CoursesDataContext = ({ children }) => {
     getMyBatchDoubts,
     myBatchDoubtData,
     getBatchMyCommunities,
-    myCommunities
+    myCommunities,
+    getShortVideos,
+    shortVideosData
   };
 
   return (

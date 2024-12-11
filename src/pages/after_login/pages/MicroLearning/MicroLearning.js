@@ -9,20 +9,13 @@ import MicroLearningPlayer from "../../../../components/MicroLearningPlayer/Micr
 import { useSwipeable } from "react-swipeable";
 
 
-const videoData = [
-    { id: 0, src: "https://www.w3schools.com/html/mov_bbb.mp4" },
-    { id: 1, src: "https://www.w3schools.com/html/movie.mp4" },
-    { id: 2, src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" },
-    { id: 3, src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" },
-    { id: 4, src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" },
-    { id: 5, src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" },
-    { id: 6, src: "https://samplelib.com/lib/preview/mp4/sample-5s.mp4" },
-];
+
 
 const MicroLearning = () => {
     const {
-        isSidebarExpanded,
-        getTodayClasses,
+        getShortVideos,
+        shortVideosData,
+        isSidebarExpanded
     } = useContext(CoursesData);
 
     const { videoId } = useParams(); // Get the current video ID from the URL
@@ -31,23 +24,40 @@ const MicroLearning = () => {
 
 
     useEffect(() => {
-        const index = videoData.findIndex((video) => video.id == videoId);
-        if (index !== -1) {
-            setCurrentIndex(index);
-        } else {
-            navigate(`/learning/micro-learning/${videoData[0].id}`); // Redirect to the first video if ID is invalid
+        if (shortVideosData) {
+            const index = shortVideosData?.shorts?.find((video) => video.id == videoId);
+            console.log(index)
+
+            if (index) {
+                shortVideosData?.shorts?.map((video, i) => video.id == videoId ? setCurrentIndexNumber(i) : '');
+
+                setCurrentIndex(index?.id)
+            } else {
+
+                setCurrentIndex(shortVideosData?.shorts[0].id)
+                setCurrentIndexNumber(0)
+                navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
+            }
         }
-    }, [videoId, navigate]);
+
+    }, [videoId, navigate, shortVideosData]);
     const isLoggedIn = localStorage.getItem("isLoggedIn");
     useEffect(() => {
         if (isLoggedIn) {
-            //Today Classes
-            getTodayClasses();
+            getShortVideos()
+
         } else {
             navigate(`/login?source=${window?.location?.href}`);
         }
     }, []);
 
+
+    useEffect(() => {
+        if (shortVideosData) {
+
+            console.log('data', shortVideosData)
+        }
+    }, [shortVideosData])
 
     const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
 
@@ -62,19 +72,21 @@ const MicroLearning = () => {
             window.removeEventListener("resize", handleResize);
         };
     }, []);
-    const [currentIndex, setCurrentIndex] = useState(parseInt(videoId));
+    const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
+    const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
+    console.log('Current', currentIndex, currentIndexNumber)
 
 
     // const handleSwipe = (direction) => {
-    //     if (direction === "UP" && currentIndex < videoData.length - 1) {
+    //     if (direction === "UP" && currentIndex < shortVideosData?.shorts?.length - 1) {
     //         const newIndex = currentIndex + 1;
     //         setCurrentIndex(newIndex);
-    //         console.log('woker', `/learning/micro-learning/${videoData[newIndex].id}`)
-    //         navigate(`/learning/micro-learning/${videoData[newIndex].id}`);
+    //         console.log('woker', `/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`)
+    //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
     //     } else if (direction === "DOWN" && currentIndex > 0) {
     //         const newIndex = currentIndex - 1;
     //         setCurrentIndex(newIndex);
-    //         navigate(`/learning/micro-learning/${videoData[newIndex].id}`);
+    //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
     //     }
     // };
 
@@ -83,20 +95,23 @@ const MicroLearning = () => {
 
     // Update URL when the index changes
     useEffect(() => {
-        navigate(`/learning/micro-learning/${videoData[currentIndex].id}`);
+        navigate(`/learning/micro-learning/${currentIndex}`);
     }, [currentIndex, navigate]);
 
     // Handle swipe gestures
     const swipeHandlers = useSwipeable({
         onSwipedUp: () => {
-            if (currentIndex < videoData.length - 1) {
-                setCurrentIndex((prevIndex) => prevIndex + 1);
+            if (currentIndexNumber < shortVideosData?.shorts?.length - 1) {
+                setCurrentIndexNumber((prevIndex) => prevIndex + 1);
+                setCurrentIndex(shortVideosData?.shorts[currentIndexNumber + 1]?.id);
             }
         },
         onSwipedDown: () => {
-            if (currentIndex > 0) {
-                setCurrentIndex((prevIndex) => prevIndex - 1);
+            if (currentIndexNumber > 0) {
+                setCurrentIndexNumber((prevIndex) => prevIndex - 1);
+                setCurrentIndex(shortVideosData?.shorts[currentIndexNumber - 1]?.id);
             }
+
         },
         preventDefaultTouchmoveEvent: true,
         trackMouse: true, // Enable swipe gestures with mouse
@@ -106,24 +121,45 @@ const MicroLearning = () => {
     const loadVideoOnView = (index) => {
         const videoElement = videoRefs.current[index];
         if (videoElement && videoElement.getBoundingClientRect().top < window.innerHeight) {
-            videoElement.src = videoData[index].src; // Set video src to start loading
+            videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Set video src to start loading
         }
     };
 
     useEffect(() => {
         // Check visibility of the video each time currentIndex changes
-        loadVideoOnView(currentIndex);
+        loadVideoOnView(currentIndexNumber);
     }, [currentIndex]);
 
+    const containerRef = useRef(null);
+
+    // useEffect(() => {
+    //     const container = containerRef.current;
+    //     if (container) {
+    //         container.scrollTo({
+    //             top: currentIndex * container.offsetHeight,
+    //             behavior: "smooth",
+    //         });
+    //     }
+    // }, [currentIndexNumber]);
+
+    const [inViewData, setInViewData] = useState(false)
+
+    useEffect(() => {
+        if (inViewData) {
+            console.log('inView', inViewData)
+            // setCurrentIndexNumber
+
+        }
+    }, [inViewData])
 
     return (
         <>
             <>
 
-                {/* <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} /> */}
+                <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
 
 
-                {/* <div>
+                <div>
 
                     <SideBar />
                     <div
@@ -134,58 +170,63 @@ const MicroLearning = () => {
                         }
                         style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
                     >
-                        <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}> */}
+                        <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}>
 
-                <div>
-                    <div
-                        {...swipeHandlers}
-                        style={{
-                            // height: "70vh",
+                            <div>
+                                <div
+                                    {...swipeHandlers}
+                                    ref={containerRef}
+                                    style={{
+                                        // height: "70vh",
 
-                            padding: '20px 0',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            width: '100%',
-                            // width: "100vw",
-                            // overflow: "scroll",
-                            overflow: 'hidden',
-                            position: "relative",
-                            height: '100vh'
+                                        padding: '20px 0',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        width: '100%',
+                                        // width: "100vw",
+                                        // overflow: "scroll",
+                                        position: 'relative',
+                                        overflowY: "scroll",
+                                        scrollSnapType: "y mandatory",
+
+                                        height: '100vh'
 
 
 
-                        }}
-                    >
-                        {videoData.map((video, index) => (
-                            <div
-                                key={video.id}
-                                style={{
-                                    marginBottom: '30px',
-                                    // display: index === currentIndex ? "block" : "none",
-                                    position: "absolute",
-                                    top: `${(index - currentIndex) * 75 + ((index - currentIndex) !== 0 ? 10 : 10)}vh`,
-                                    left: '40%',
-                                    height: "70vh",
-                                    width: "100vw",
-                                    transform: `scale(${index === currentIndex ? 1 : 0.9})`,
-                                    zIndex: index === currentIndex ? 10 : 5,
-                                    transition: "top 0.3s, transform 0.3s",
-                                    opacity: index === currentIndex ? 1 : 0.7,
-                                    // height: "100vh",
-                                    maxWidth: "350px",
-                                    borderRadius: '30px'
-                                }}
-                            >
-                                <MicroLearningPlayer src={video.src} ref={(el) => videoRefs.current[index] = el} />
+                                    }}
+                                >
+                                    {shortVideosData?.shorts?.map((video, index) => (
+                                        <div
+                                            key={video.id}
+                                            style={{
+                                                marginBottom: '30px',
+                                                scrollSnapAlign: "start",
+                                                // display: index === currentIndex ? "block" : "none",
+                                                position: "absolute",
+                                                top: `${(index - currentIndexNumber) * 75 + ((index - currentIndexNumber) !== 0 ? 10 : 10)}vh`,
+                                                left: '40%',
+                                                height: "70vh",
+                                                // width: "100vw",
+                                                transform: `scale(${index === currentIndexNumber ? 1 : 0.9})`,
+                                                zIndex: index === currentIndexNumber ? 10 : 5,
+                                                transition: "top 0.3s, transform 0.3s",
+                                                opacity: index === currentIndexNumber ? 1 : 0.7,
+                                                // height: "100vh",
+                                                maxWidth: "350px",
+                                                borderRadius: '30px',
+                                                background: 'black'
+                                            }}
+                                        >
+                                            <MicroLearningPlayer setInViewData={setInViewData} key={index} currInd={{ ind: index, show: index === currentIndexNumber }} setCurrentIndex={setCurrentIndex} setCurrentIndexNumber={setCurrentIndexNumber} data={video} src={video?.urls} ref={(el) => videoRefs.current[index] = el} />
+                                        </div>
+                                    ))}
+                                </div>
                             </div>
-                        ))}
-                    </div>
-                </div>
-                {/* </div>
-                    </div>
-                </div> */}
+                        </div>
+                    </div >
+                </div >
             </>
         </>
     );
