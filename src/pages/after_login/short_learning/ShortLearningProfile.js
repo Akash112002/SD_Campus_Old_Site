@@ -9,7 +9,7 @@ import logo from "../../../assets/short-learning/learnLogo.png";
 import reel1 from "../../../assets/short-learning/reel.png";
 import reel2 from "../../../assets/short-learning/reel2.png";
 
-const ShortLearning = () => {
+const ShortLearningProfile = () => {
   const allPosts = [
     {
       poster: reel1,
@@ -23,6 +23,21 @@ const ShortLearning = () => {
     },
     {
       poster: reel1,
+      title: "Most Powerful Batch for JNV EXAM",
+      views: "3.5",
+    },
+    {
+      poster: reel2,
+      title: "Most Powerful Batch for JNV EXAM",
+      views: "3.5",
+    },
+    {
+      poster: reel2,
+      title: "Most Powerful Batch for JNV EXAM",
+      views: "3.5",
+    },
+    {
+      poster: reel2,
       title: "Most Powerful Batch for JNV EXAM",
       views: "3.5",
     },
@@ -89,20 +104,24 @@ const ShortLearning = () => {
                     <div key={index}>
                       <div className="reel-container">
                         {" "}
-                        <img src={item.poster} alt="poster" />
-                        <div className="reel-detail">
+                        <div className="main-page-img-container">
                           {" "}
-                          <p>{item.title}</p>
-                          <p
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: "4px",
-                            }}
-                          >
-                            <IoEye />
-                            {item.views}K
-                          </p>
+                          <img src={item.poster} alt="poster" />
+                          <div className="black-shadow2"></div>
+                          <div className="reel-detail">
+                            {" "}
+                            <p>{item.title}</p>
+                            <p
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "4px",
+                              }}
+                            >
+                              <IoEye />
+                              {item.views}K
+                            </p>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -117,4 +136,4 @@ const ShortLearning = () => {
   );
 };
 
-export default ShortLearning;
+export default ShortLearningProfile;

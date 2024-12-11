@@ -22,7 +22,7 @@
   padding: 2rem;
   background: #f2ecff;
   border-radius: 10px;
-  width: 42rem;
+  width: 45rem;
 }
 
 .short-right {
@@ -96,14 +96,17 @@
   border: 1px solid #dfdfdf;
   border-radius: 5px;
   margin-top: 2rem;
-  width: 42rem;
+  width: 45rem;
+  box-shadow: 1px 2px 10px 1px rgba(111, 110, 110, 0.1);
 }
 
 .learning-posts {
   padding: 10px;
   display: flex;
-  justify-content: space-between;
+  gap: 5px;
   flex-wrap: wrap;
+  height: 25rem;
+  overflow: scroll;
 }
 
 .reel-container {
@@ -112,16 +115,23 @@
 .reel-detail {
   position: absolute;
   font-size: 0.8rem;
-  bottom: 0;
-  padding: 5px;
+  bottom: 5px;
+  padding: 10px;
   display: flex;
   flex-direction: column;
   gap: 5px;
-  background: #000;
-  opacity: 50%;
   border-radius: 0px 0px 5px 5px;
 }
 
+.black-shadow2 {
+  background: #000;
+  opacity: 30%;
+  position: absolute;
+  height: 5rem;
+  width: 100%;
+  bottom: 3px;
+  border-radius: 0px 0px 20px 20px;
+}
 .reel-detail > p {
   opacity: 100%;
   color: #fff;
