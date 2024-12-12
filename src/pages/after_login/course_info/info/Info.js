@@ -151,7 +151,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
               <div className="info_lower">
                 {/* <img src={data?.banner} alt="poster" /> */}
 
-                <div className="info_description">
+                <div className="info_description ">
                   <p>Start Date : {data?.startingDate}</p>
                   <p> Duration : {data?.duration} Days </p>
                   <p>Batch Details:</p>

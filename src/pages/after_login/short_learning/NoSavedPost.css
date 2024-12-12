@@ -1,0 +1,30 @@
+.saved-post-wrapper {
+  padding: 1rem 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+}
+
+.saved-box-lower {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  padding: 4rem;
+  gap: 1rem;
+}
+
+.saved-box {
+  width: 34rem;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+}
+
+.saved-box-lower > img {
+  width: 8rem;
+}
+
+.saved-box-upper {
+  padding: 1rem;
+}

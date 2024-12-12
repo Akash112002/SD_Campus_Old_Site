@@ -17,8 +17,11 @@ import Tooltip from "@mui/material/Tooltip";
 import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { MdPlayLesson } from "react-icons/md";
+
 import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
+import { PlayLesson } from "@mui/icons-material";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -232,6 +235,31 @@ const SideBar = () => {
                         </Tooltip>
                       </Link>
                     </li>
+
+                    <li
+                      style={{
+                        borderBottom: index2 == 6 ? "2px solid #b042f5" : "",
+                        background: index2 == 6 ? "#F2ECFF" : "",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => {
+                        setPage("Short Learning");
+                        localStorage.setItem("index", 10);
+                        navigate("/learning/short-learning/6");
+                      }}
+                    >
+                      {" "}
+                      <Link style={{ color: index2 == 6 ? "#b042f5" : "#000" }}>
+                        {" "}
+                        <MdPlayLesson
+                          className="drawer_icon"
+                          style={{ color: index2 == 6 ? "#b042f5" : "#000" }}
+                        />
+                        <Tooltip title="Micro Learning" placement="right-end">
+                          Short-Learning
+                        </Tooltip>
+                      </Link>
+                    </li>
                     {/* <li
             onClick={() => {
               navigate("/learning/library/5");
@@ -375,12 +403,12 @@ const SideBar = () => {
 
                     {/* <li><LuArrowLeftFromLine className="left-icon" /></li> */}
                   </ul>{" "}
-                  <li className="shrink-arrow">
+                  {/* <li className="shrink-arrow">
                     <LuArrowLeftFromLine
                       onClick={() => toggleSidebar()}
                       className="left-icon"
                     />
-                  </li>
+                  </li> */}
                   <Divider />
                   <div className="vande">
                     <h2>!! वंदे मातरम् !!</h2>
@@ -517,6 +545,18 @@ const SideBar = () => {
                         {" "}
                         <Link>
                           <MdOutlineShoppingCartCheckout
+                            className="drawer_icon"
+                            style={{ color: index2 == 5 ? "#b042f5" : "#000" }}
+                          />
+                        </Link>
+                      </Tooltip>
+                    </li>
+
+                    <li>
+                      <Tooltip title="Micro Learning" placement="right-end">
+                        {" "}
+                        <Link>
+                          <MdPlayLesson
                             className="drawer_icon"
                             style={{ color: index2 == 5 ? "#b042f5" : "#000" }}
                           />

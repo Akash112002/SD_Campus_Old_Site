@@ -83,6 +83,11 @@ import Category from "./pages/auth/category/Category";
 import MicroLearning from './pages/after_login/pages/MicroLearning/MicroLearning'
 import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
 
+import MainPage from "./pages/after_login/short_learning/MainPage";
+import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearningProfile";
+import SavedPost from "./pages/after_login/short_learning/NoSavedPost";
+import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
+
 const App = () => {
   useEffect(() => {
     Aos.init({ duration: 600, once: true });
@@ -269,6 +274,15 @@ const App = () => {
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route
+            path="/learning/short-learning/:index"
+            element={<MainPage />}
+          />
+          <Route
+            path="/learning/learning-profile/:index"
+            element={<ShortLearningProfile />}
+          />
+          <Route path="/learning/saved-post/:index" element={<NoSavedPost />} />
           <Route path="/learning/e-book/:index" element={<E_Book />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
           <Route path="/learning/about-us/:index" element={<AboutUs />} />
