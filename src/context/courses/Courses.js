@@ -4079,6 +4079,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
+
   //community comments
   const [batchCommunityCommentsData, setBatchCommunityCommentsData] =
     useState();
@@ -4296,7 +4297,7 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { commentId: details?.commentId, msg: details?.msg };
-    console.log("damy=t", data);
+
     axios
       .put(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/editComment`,
@@ -4515,6 +4516,35 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   //Quick-Learning 
+  const [savedShortVideosData, setSavedShortVideosData] = useState()
+  const mySaved = async () => {
+
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/learning/mySaved?page=1&pageSize=10`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+
+          setSavedShortVideosData(res?.data?.data)
+        } else {
+          toast.error(res?.data?.msg)
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //Quick-Learning 
   const [shortVideosDataByChannel, setShortVideosDataByChannel] = useState()
   const getShortVideosByChannel = async (data) => {
 
@@ -4543,11 +4573,40 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  //Quick-Learning 
+  const [particularShortVideo, setparticularShortVideosData] = useState()
+  const getShortVideoDetails = async (data) => {
+
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/learning/getShortVideoDetails?shortId=${data?.shortId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+
+          setparticularShortVideosData(res?.data?.data)
+        } else {
+          toast.error(res?.data?.msg)
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   const [channelProfileData, setChannelProfileData] = useState()
   const channelProfile = async (data) => {
 
 
-    console.log("channnel", data)
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -4571,6 +4630,130 @@ export const CoursesDataContext = ({ children }) => {
         }
       })
       .catch((e) => console.log(e));
+  };
+
+  //save or unsave short
+  const makeSaveOrUnsave = (details, from) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { shortId: details?.shortId };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/makeSaveOrUnsave`,
+        data,
+        config
+      )
+      .then((res) => {
+
+        if (!res?.data?.status) {
+          if (details?.from == 'feed') {
+            getShortVideos()
+          }
+          else if (details?.from == 'single') {
+            getShortVideoDetails({ shortId: details?.shortId })
+          }
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          if (details?.from == 'feed') {
+            getShortVideos()
+          }
+          else if (details?.from == 'single') {
+            getShortVideoDetails({ shortId: details?.shortId })
+          }
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //like or remove like short
+  const likeOrRemoveLikeOfShort = (details, from) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { shortId: details?.shortId };
+
+    console.log('fom', from)
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/likeOrRemoveLikeOfShort`,
+        data,
+        config
+      )
+      .then((res) => {
+
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+          if (details?.from == 'feed') {
+            getShortVideos()
+          }
+          else if (details?.from == 'single') {
+            getShortVideoDetails({ shortId: details?.shortId })
+          }
+        }
+        if (res?.data?.status) {
+          if (details?.from == 'feed') {
+            getShortVideos()
+          }
+          else if (details?.from == 'single') {
+            getShortVideoDetails({ shortId: details?.shortId })
+          }
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  //subscribe or unsubscribe like short
+  const channelSubscribeOrUnSubscribe = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { channelId: details?.channelId };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/channelSubscribeOrUnSubscribe`,
+        data,
+        config
+      )
+      .then((res) => {
+
+        channelProfile({ channelId: data?.channelId })
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          getShortVideos()
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
   };
 
   //twoway
@@ -4839,7 +5022,14 @@ export const CoursesDataContext = ({ children }) => {
     getShortVideosByChannel,
     shortVideosDataByChannel,
     channelProfile,
-    channelProfileData
+    channelProfileData,
+    makeSaveOrUnsave,
+    savedShortVideosData,
+    mySaved,
+    particularShortVideo,
+    getShortVideoDetails,
+    likeOrRemoveLikeOfShort,
+    channelSubscribeOrUnSubscribe
   };
 
   return (

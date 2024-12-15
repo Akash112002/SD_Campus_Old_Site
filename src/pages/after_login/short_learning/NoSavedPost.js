@@ -4,6 +4,7 @@ import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import noSave from "../../../assets/short-learning/nosave.png";
+import SavedPosts from "./SavedPosts";
 
 const NoSavedPost = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
@@ -25,9 +26,10 @@ const NoSavedPost = () => {
               <div className="saved-box">
                 <div className="saved-box-upper">All Saved Posts </div>
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
+
                 <div className="saved-box-lower">
-                  <img src={noSave} alt="nosave" />
-                  <p>No Save Post Found!</p>
+                  <SavedPosts url={noSave} />
+
                 </div>
               </div>
             </div>

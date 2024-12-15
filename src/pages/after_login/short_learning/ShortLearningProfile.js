@@ -5,11 +5,19 @@ import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";
 import { PiShareFatLight } from "react-icons/pi";
 import { IoEye } from "react-icons/io5";
-import logo from "../../../assets/short-learning/learnLogo.png";
-import reel1 from "../../../assets/short-learning/reel.png";
-import reel2 from "../../../assets/short-learning/reel2.png";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import Loader from "../../../components/Loader/Loader";
+import toast, { Toaster } from "react-hot-toast"; import {
+  FacebookShareButton,
+  TwitterShareButton,
+  WhatsappShareButton,
+} from "react-share";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FaFacebookSquare } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
+import { FaWhatsappSquare } from "react-icons/fa";
+
 
 const ShortLearningProfile = () => {
 
@@ -17,13 +25,11 @@ const ShortLearningProfile = () => {
   //channel id from url
   const { channelId } = useParams()
 
-  console.log('ehlllllll')
 
-  console.log('channelId', channelId)
   //context
   const { getShortVideosByChannel,
     shortVideosDataByChannel, channelProfile,
-    channelProfileData } = useContext(CoursesData)
+    channelProfileData, channelSubscribeOrUnSubscribe } = useContext(CoursesData)
 
   //fetching post
   useEffect(() => {
@@ -37,53 +43,91 @@ const ShortLearningProfile = () => {
   const [loading, setLoading] = useState(true)
   useEffect(() => {
     if (shortVideosDataByChannel || channelProfileData) {
-      console.log('Data', shortVideosDataByChannel)
+
       setLoading(false)
     }
   }, [shortVideosDataByChannel, channelProfileData])
 
 
-  const allPosts = [
-    {
-      poster: reel1,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel2,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel1,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel2,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel2,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel2,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-    {
-      poster: reel2,
-      title: "Most Powerful Batch for JNV EXAM",
-      views: "3.5",
-    },
-  ];
+  //handleSubOrUnsub
+  const handleSubOrUnsub = () => {
+    channelSubscribeOrUnSubscribe({ channelId: channelId })
+  }
+
+  const navigate = useNavigate()
+
+
+  //share
+  const [showShareModal, setShowShareModal] = useState(false);
+  const [showShareModalLink, setShowShareModalLink] = useState({ url: '', title: '' });
 
   const { isSidebarExpanded } = useContext(CoursesData);
   return (
     <>
+      {showShareModal && (
+        <div className="share_modal" style={{}}>
+          <CancelIcon
+            className="share_modal_cancel"
+            onClick={() => {
+              setShowShareModal(false);
+            }}
+          />
+          {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+          <div className="share_platforms">
+            <div>
+              {" "}
+              <WhatsappShareButton
+                url={showShareModalLink?.url}
+                title={showShareModalLink?.title}
+                separator="Download Now : "
+                className="Demo__some-network__share-button"
+              >
+                <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                Whatsapp
+              </WhatsappShareButton>
+            </div>
+            <div>
+              {" "}
+              <TwitterShareButton
+                url={showShareModalLink?.url}
+                title={showShareModalLink?.title}
+                separator=":"
+                className="Demo__some-network__share-button"
+              >
+                <RiTwitterXFill className="link_share_icon " />{" "}
+                Twitter
+              </TwitterShareButton>
+            </div>
+            <div>
+              {" "}
+              <FacebookShareButton
+                url={showShareModalLink?.url}
+                title={showShareModalLink?.title}
+                separator=":"
+                className="Demo__some-network__share-button"
+              >
+                <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                Facebook
+              </FacebookShareButton>
+            </div>
+            <div>
+              {" "}
+              Copy Link
+              <ContentCopyIcon
+                className="refer_icon refer_copy_icon"
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    showShareModalLink?.url
+                  );
+                  toast.dismiss();
+                  toast.success("Copied");
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+      <Toaster />
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>
         <SideBar />
@@ -126,23 +170,34 @@ const ShortLearningProfile = () => {
                       <p>Likes</p>
                     </div>
                   </div>
-                  <button>Follow</button>
+                  <button onClick={() => { handleSubOrUnsub() }}>{channelProfileData?.isSubscribe ? "Follwing" : "Follow"}</button>
                 </div>
-                <PiShareFatLight className="learning-share-btn" />
+                <PiShareFatLight className="learning-share-btn" onClick={() => {
+                  if (!showShareModal) {
+                    setShowShareModal(true);
+                    setShowShareModalLink({ url: channelProfileData?.shareLink?.link, title: channelProfileData?.shareLink?.text })
+                  }
+                  else {
+                    setShowShareModal(false)
+                    setShowShareModalLink({ url: '', title: '' })
+                  }
+                }} />
               </div>
               <div className="short-learning-lower">
                 <div className="lower-header1">
-                  <h2>All posts (50)</h2>
+                  <h2>All posts ({shortVideosDataByChannel?.shorts?.length})</h2>
                 </div>
                 <p style={{ border: "1px solid #dfdfdf" }}> </p>
                 <div className="learning-posts">
-                  {allPosts.map((item, index) => (
-                    <div key={index}>
+                  {shortVideosDataByChannel?.shorts?.map((item, index) => (
+                    <div key={index} style={{ cursor: 'pointer' }} onClick={() => { navigate(`/learning/short-learning/short/${item?.id}`) }}>
                       <div className="reel-container">
                         {" "}
                         <div className="main-page-img-container">
                           {" "}
-                          <img src={item.poster} alt="poster" />
+                          <video src={item?.urls[2]?.url} style={{ borderRadius: '5px' }} />
+
+                          {/* <img src={item.poster} alt="poster" /> */}
                           <div className="black-shadow2"></div>
                           <div className="reel-detail">
                             {" "}
@@ -155,7 +210,7 @@ const ShortLearningProfile = () => {
                               }}
                             >
                               <IoEye />
-                              {item.views}K
+                              {item.views}
                             </p>
                           </div>
                         </div>

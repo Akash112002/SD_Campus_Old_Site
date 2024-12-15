@@ -1,14 +1,38 @@
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useContext } from "react";
 import { useInView } from "react-intersection-observer";
-
 import './MicroLearningPlayer.css'
 import { HiSpeakerWave, HiSpeakerXMark } from "react-icons/hi2";
 import { FaPlay } from "react-icons/fa6";
+import { useNavigate } from "react-router-dom";
+import { IoEye } from "react-icons/io5";
+import { IoMdHeartEmpty } from "react-icons/io";
+import { IoMdHeart } from "react-icons/io";
+import { FaRegComment } from "react-icons/fa";
+import { PiShareFatLight } from "react-icons/pi";
+import { MdBookmark, MdOutlineBookmarkBorder } from "react-icons/md";
+import { BsThreeDots } from "react-icons/bs";
+import { CoursesData } from "../../context/courses/Courses";
+import toast from "react-hot-toast";
+import {
+    FacebookShareButton,
+    TwitterShareButton,
+    WhatsappShareButton,
+} from "react-share";
+import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import CancelIcon from "@mui/icons-material/Cancel";
+import { FaFacebookSquare } from "react-icons/fa";
+import { RiTwitterXFill } from "react-icons/ri";
+import { FaWhatsappSquare } from "react-icons/fa";
 
 
 
 
-const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber, currInd, setInViewData }, ref) => {
+
+const MicroLearningPlayer = ({ src, data, from, currentIndex, setCurrentIndexNumber, currInd, setInViewData }, ref) => {
+
+    const navigate = useNavigate()
+
+
 
     const [isPlaying, setIsPlaying] = useState(true);
     const [isMuted, setIsMuted] = useState(false);
@@ -16,6 +40,35 @@ const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber
     const [reff, inView] = useInView({
         threshold: 0.6, // Play video when at least 50% visible
     });
+
+
+    //share
+    const [showShareModal, setShowShareModal] = useState(false);
+    const [showShareModalLink, setShowShareModalLink] = useState({ url: '', title: '', id: '' });
+
+
+
+
+
+    const {
+        makeSaveOrUnsave,
+        likeOrRemoveLikeOfShort
+    } = useContext(CoursesData);
+
+    //save or unsave short
+    const handleSaveOrUnsave = (id) => {
+
+        makeSaveOrUnsave({ shortId: id, from })
+    }
+    //save or unsave short
+    const handleLikeOrRemoveLikeOfShort = (id) => {
+
+
+        likeOrRemoveLikeOfShort({ shortId: id, from: from })
+    }
+
+
+
 
     useEffect(() => {
 
@@ -126,84 +179,216 @@ const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber
 
 
     return (
-        <div
-            ref={reff}
-            style={{
-                height: "75vh",
-                // width: "20%",
-                position: "relative",
-                overflow: "hidden",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: '10px',
-                background: 'black'
-            }}
-        >
-            <video
-                ref={videoRef}
-                src={videoUrl}
-                style={{
-                    height: "100%",
-                    width: "100%",
-                    objectFit: "contain",
-                    // borderRadius: '10px'
-                }}
-                muted={isMuted}
-                loop
-                playsInline
-                onClick={handleVideoClick}
-            />
-            {/* Pause/Play Icon */}
-            {!isPlaying && (
-                <div
-                    style={{
-                        position: "absolute",
-                        color: "white",
-                        fontSize: "50px",
-                        backgroundColor: "rgba(0, 0, 0, 0.5)",
-                        borderRadius: "50%",
-                        padding: "20px",
-                        cursor: "pointer",
-                        animation: "fadeInOut 0.3s ease-in-out",
-                    }}
-                    onClick={handleVideoClick}
-                >
-                    <FaPlay />
-                </div>
-            )}
+        <>
 
-            {/* Top-right sound toggle */}
-            <div
-                style={{
-                    position: "absolute",
-                    top: 20,
-                    right: 20,
-                    background: "rgba(0, 0, 0, 0.5)",
-                    borderRadius: "50%",
-                    padding: "10px",
-                    cursor: "pointer",
-                }}
-                onClick={toggleMute}
-            >
-                <span style={{ color: "white", fontSize: "20px" }}>
-                    {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
-                </span>
-            </div>
 
             <div
+                ref={reff}
                 style={{
-                    position: "absolute",
-                    bottom: 30,
-                    right: 20,
+                    height: "83vh",
+
+                    position: "relative",
+                    overflow: "hidden",
                     display: "flex",
-                    flexDirection: "column",
                     alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: '10px',
+                    // background: 'black'
                 }}
             >
+                <div style={{ width: '360px', position: 'relative' }}>
+                    <video
+                        ref={videoRef}
+                        src={videoUrl}
+                        style={{
+                            height: "100%",
+                            width: "100%",
+                            objectFit: "contain",
+                            borderRadius: '10px'
+                        }}
+                        muted={isMuted}
+                        loop
+                        playsInline
+                        onClick={handleVideoClick}
+                    />
+                    {/* Pause/Play Icon */}
+                    {!isPlaying && (
+                        <div
+                            style={{
+                                position: "absolute",
+                                color: "white",
+                                fontSize: "50px",
+                                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                                borderRadius: "50%",
+                                padding: "20px",
+                                cursor: "pointer",
+                                // zIndex: '20',
+                                top: '40%',
+                                right: '40%',
+                                width: '70px',
+                                height: '70px',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                animation: "fadeInOut 0.3s ease-in-out",
+                            }}
+                            onClick={handleVideoClick}
+                        >
+                            <FaPlay />
+                        </div>
+                    )}
 
+                    {/* Top-right sound toggle */}
+                    <div
+                        style={{
+                            position: "absolute",
+                            top: 20,
+                            right: 20,
+                            background: "rgba(0, 0, 0, 0.5)",
+                            borderRadius: "50%",
+                            padding: "10px",
+                            cursor: "pointer",
+                        }}
+                        onClick={toggleMute}
+                    >
+                        <span style={{ color: "white", fontSize: "20px" }}>
+                            {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
+                        </span>
+                    </div>
+
+                    <div
+                        style={{
+                            position: "absolute",
+                            bottom: 30,
+                            right: 20,
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                        }}
+                    >
+
+                    </div>
+                </div>
+
+
+
+                <div className="learning-box-right">
+
+                    <div>
+                        {" "}
+                        <IoEye className="micro-learning-icon" />
+                        <p>{data?.views}</p>
+                    </div>
+
+                    <div>
+                        {" "}
+                        {data?.isLiked ? <IoMdHeart className="micro-learning-icon" onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)} /> : <IoMdHeartEmpty onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)} className="micro-learning-icon" />}
+                        <p>{data?.likes}</p>
+                    </div>
+
+                    <div>
+                        {" "}
+                        <FaRegComment className="micro-learning-icon" />
+                        <p>{data?.commentCounts}</p>
+                    </div>
+
+                    <div>
+                        {" "}
+                        <PiShareFatLight className="micro-learning-icon" onClick={() => {
+                            if (!showShareModal) {
+                                setShowShareModal(true);
+                                setShowShareModalLink({ url: data?.shareLink?.link, title: data?.shareLink?.text, id: data?.id })
+                            }
+                            else {
+                                setShowShareModal(false)
+                                setShowShareModalLink({ url: '', title: '', id: '' })
+                            }
+                        }} />
+                        <p>{data?.shareCount}</p>
+                    </div>
+
+                    {showShareModal && data.id == showShareModalLink?.id && (
+                        <div className="share_modal" style={{}}>
+                            <CancelIcon
+                                className="share_modal_cancel"
+                                onClick={() => {
+                                    setShowShareModal(false);
+                                }}
+                            />
+                            {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+                            <div className="share_platforms">
+                                <div>
+                                    {" "}
+                                    <WhatsappShareButton
+                                        url={showShareModalLink?.url}
+                                        title={showShareModalLink?.title}
+                                        separator="Download Now : "
+                                        className="Demo__some-network__share-button"
+                                    >
+                                        <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                                        Whatsapp
+                                    </WhatsappShareButton>
+                                </div>
+                                <div>
+                                    {" "}
+                                    <TwitterShareButton
+                                        url={showShareModalLink?.url}
+                                        title={showShareModalLink?.title}
+                                        separator=":"
+                                        className="Demo__some-network__share-button"
+                                    >
+                                        <RiTwitterXFill className="link_share_icon " />{" "}
+                                        Twitter
+                                    </TwitterShareButton>
+                                </div>
+                                <div>
+                                    {" "}
+                                    <FacebookShareButton
+                                        url={showShareModalLink?.url}
+                                        title={showShareModalLink?.title}
+                                        separator=":"
+                                        className="Demo__some-network__share-button"
+                                    >
+                                        <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                                        Facebook
+                                    </FacebookShareButton>
+                                </div>
+                                <div>
+                                    {" "}
+                                    Copy Link
+                                    <ContentCopyIcon
+                                        className="refer_icon refer_copy_icon"
+                                        onClick={() => {
+                                            navigator.clipboard.writeText(
+                                                showShareModalLink?.url
+                                            );
+                                            toast.dismiss();
+                                            toast.success("Copied");
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    )}
+
+                    <div
+                        onClick={() => {
+                            // navigate("/learning/saved-post/10");
+                        }}
+                    >
+                        {" "}
+                        {data?.isSaved ? <MdBookmark onClick={() => handleSaveOrUnsave(data?.id)} className="micro-learning-icon" /> : <MdOutlineBookmarkBorder onClick={() => handleSaveOrUnsave(data?.id)} className="micro-learning-icon" />}
+                        <p>Save</p>
+                    </div>
+                    <div>
+                        {" "}
+                        <BsThreeDots className="micro-learning-icon" onClick={() => {
+                            navigate("/learning/saved-post/10");
+                        }} />
+                    </div>
+                </div>
             </div>
-        </div>
+        </>
     )
 }
 

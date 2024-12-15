@@ -15,33 +15,10 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import { useNavigate, useParams } from "react-router-dom";
 import { useSwipeable } from "react-swipeable";
 import MicroLearningPlayer from "../../../components/MicroLearningPlayer/MicroLearningPlayer";
+import { ToastBar, Toaster } from "react-hot-toast";
 
 
 const MainPage = () => {
-  const microLearning = [
-    {
-      poster: poster1,
-      pp: logo,
-      title: "SD Campus Offical",
-      descrip: "🙏Happy Dhanteras💥💥",
-    },
-    {
-      poster: poster1,
-      pp: logo,
-      title: "SD Campus Offical",
-      descrip: "🙏Happy Dhanteras💥💥",
-    },
-    {
-      poster: poster1,
-      pp: logo,
-      title: "SD Campus Offical",
-      descrip: "🙏Happy Dhanteras💥💥",
-    },
-  ];
-
-
-
-
 
 
 
@@ -53,6 +30,7 @@ const MainPage = () => {
     getShortVideos,
     shortVideosData,
     isSidebarExpanded,
+    makeSaveOrUnsave
 
   } = useContext(CoursesData);
 
@@ -61,10 +39,13 @@ const MainPage = () => {
   const videoRefs = useRef([]);
 
 
+
+
+
   useEffect(() => {
     if (shortVideosData) {
       const index = shortVideosData?.shorts?.find((video) => video.id == videoId);
-      console.log(index)
+
 
       if (index) {
         shortVideosData?.shorts?.map((video, i) => video.id == videoId ? setCurrentIndexNumber(i) : '');
@@ -89,11 +70,12 @@ const MainPage = () => {
     }
   }, []);
 
-
+  const [savedDetail, setSavedDetails] = useState({ id: '', state: false })
   useEffect(() => {
     if (shortVideosData) {
+      let arr = shortVideosData.shorts?.map((i) => ({ id: i.id, isSaved: i.isSaved }))
+      setSavedDetails(arr)
 
-      console.log('data', shortVideosData)
     }
   }, [shortVideosData])
 
@@ -190,8 +172,11 @@ const MainPage = () => {
     }
   }, [inViewData])
 
+
+
   return (
     <>
+      <Toaster />
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>
         <SideBar />
@@ -209,10 +194,10 @@ const MainPage = () => {
                 <div className="learning-box" key={index}>
                   <div className="learning-box-left">
                     <div className="learning-img-container">
-                      {" "} <MicroLearningPlayer setInViewData={setInViewData} key={index} currInd={{ ind: index, show: index === currentIndexNumber }} setCurrentIndex={setCurrentIndex} setCurrentIndexNumber={setCurrentIndexNumber} data={video} src={video?.urls} ref={(el) => videoRefs.current[index] = el} />
+                      {" "} <MicroLearningPlayer from='feed' setInViewData={setInViewData} key={index} currInd={{ ind: index, show: index === currentIndexNumber }} setCurrentIndex={setCurrentIndex} setCurrentIndexNumber={setCurrentIndexNumber} data={video} src={video?.urls} ref={(el) => videoRefs.current[index] = el} />
 
                       {/* <img src={video.poster} alt="poster" /> */}
-                      <div className="black-shadow"></div>
+                      <div className="black-shadow" style={{ width: '360px' }}></div>
                       <div className="learnig-descrip">
                         <div
                           onClick={() => {
@@ -228,7 +213,7 @@ const MainPage = () => {
                       </div>
                     </div>
                   </div>
-                  <div className="learning-box-right">
+                  {/* <div className="learning-box-right">
                     <div>
                       {" "}
                       <IoEye className="micro-learning-icon" />
@@ -255,18 +240,20 @@ const MainPage = () => {
 
                     <div
                       onClick={() => {
-                        navigate("/learning/saved-post/10");
+                       
                       }}
                     >
                       {" "}
-                      {video?.isSaved ? <MdBookmark /> : <MdOutlineBookmarkBorder className="micro-learning-icon" />}
+                      {savedDetail[index]?.isSaved ? <MdBookmark onClick={() => handleSaveOrUnsave(video?.id, index, savedDetail[index]?.isSaved)} className="micro-learning-icon" /> : <MdOutlineBookmarkBorder onClick={() => handleSaveOrUnsave(video?.id, index, savedDetail[index]?.isSaved)} className="micro-learning-icon" />}
                       <p>Save</p>
                     </div>
                     <div>
                       {" "}
-                      <BsThreeDots className="micro-learning-icon" />
+                      <BsThreeDots className="micro-learning-icon" onClick={() => {
+                        navigate("/learning/saved-post/10");
+                      }} />
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               ))}
             </div>

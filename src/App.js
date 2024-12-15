@@ -87,6 +87,7 @@ import MainPage from "./pages/after_login/short_learning/MainPage";
 import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearningProfile";
 import SavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
+import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
 
 const App = () => {
   useEffect(() => {
@@ -277,6 +278,11 @@ const App = () => {
           <Route
             path="/learning/short-learning/:index"
             element={<MainPage />}
+          />
+          <Route
+            exact={true}
+            path="/learning/short-learning/short/:shortId"
+            element={<ParticularVideo />}
           />
           <Route
             path="/learning/learning-profile/:channelId"
