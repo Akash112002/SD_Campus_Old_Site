@@ -1,18 +1,21 @@
-import React, { useContext } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./MainPage.css";
 import { IoEye } from "react-icons/io5";
 import { IoMdHeartEmpty } from "react-icons/io";
 import { IoMdHeart } from "react-icons/io";
 import { FaRegComment } from "react-icons/fa";
 import { PiShareFatLight } from "react-icons/pi";
-import { MdOutlineBookmarkBorder } from "react-icons/md";
+import { MdBookmark, MdOutlineBookmarkBorder } from "react-icons/md";
 import { BsThreeDots } from "react-icons/bs";
 import { CoursesData } from "../../../context/courses/Courses";
 import poster1 from "../../../assets/short-learning/video1.png";
 import logo from "../../../assets/short-learning/learnLogo.png";
 import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { useSwipeable } from "react-swipeable";
+import MicroLearningPlayer from "../../../components/MicroLearningPlayer/MicroLearningPlayer";
+
 
 const MainPage = () => {
   const microLearning = [
@@ -36,8 +39,156 @@ const MainPage = () => {
     },
   ];
 
+
+
+
+
+
+
+
+
+
+
+  const {
+    getShortVideos,
+    shortVideosData,
+    isSidebarExpanded,
+
+  } = useContext(CoursesData);
+
+  const { videoId } = useParams(); // Get the current video ID from the URL
   const navigate = useNavigate();
-  const { isSidebarExpanded } = useContext(CoursesData);
+  const videoRefs = useRef([]);
+
+
+  useEffect(() => {
+    if (shortVideosData) {
+      const index = shortVideosData?.shorts?.find((video) => video.id == videoId);
+      console.log(index)
+
+      if (index) {
+        shortVideosData?.shorts?.map((video, i) => video.id == videoId ? setCurrentIndexNumber(i) : '');
+
+        setCurrentIndex(index?.id)
+      } else {
+
+        setCurrentIndex(shortVideosData?.shorts[0].id)
+        setCurrentIndexNumber(0)
+        // navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
+      }
+    }
+
+  }, [videoId, navigate, shortVideosData]);
+  const isLoggedIn = localStorage.getItem("isLoggedIn");
+  useEffect(() => {
+    if (isLoggedIn) {
+      getShortVideos()
+
+    } else {
+      navigate(`/login?source=${window?.location?.href}`);
+    }
+  }, []);
+
+
+  useEffect(() => {
+    if (shortVideosData) {
+
+      console.log('data', shortVideosData)
+    }
+  }, [shortVideosData])
+
+  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsSmallScreen(window.innerWidth <= 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+  const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
+  const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
+  // console.log('Current', currentIndex, currentIndexNumber)
+
+
+  // const handleSwipe = (direction) => {
+  //     if (direction === "UP" && currentIndex < shortVideosData?.shorts?.length - 1) {
+  //         const newIndex = currentIndex + 1;
+  //         setCurrentIndex(newIndex);
+  //         console.log('woker', `/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`)
+  //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
+  //     } else if (direction === "DOWN" && currentIndex > 0) {
+  //         const newIndex = currentIndex - 1;
+  //         setCurrentIndex(newIndex);
+  //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
+  //     }
+  // };
+
+  // console.log(currentIndex)
+
+
+  // Update URL when the index changes
+  useEffect(() => {
+    // navigate(`/learning/micro-learning/${currentIndex}`);
+  }, [currentIndex, navigate]);
+
+  // Handle swipe gestures
+  const swipeHandlers = useSwipeable({
+    onSwipedUp: () => {
+      if (currentIndexNumber < shortVideosData?.shorts?.length - 1) {
+        setCurrentIndexNumber((prevIndex) => prevIndex + 1);
+        setCurrentIndex(shortVideosData?.shorts[currentIndexNumber + 1]?.id);
+      }
+    },
+    onSwipedDown: () => {
+      if (currentIndexNumber > 0) {
+        setCurrentIndexNumber((prevIndex) => prevIndex - 1);
+        setCurrentIndex(shortVideosData?.shorts[currentIndexNumber - 1]?.id);
+      }
+
+    },
+    preventDefaultTouchmoveEvent: true,
+    trackMouse: true, // Enable swipe gestures with mouse
+  });
+
+  // Lazy loading video when it comes into view
+  const loadVideoOnView = (index) => {
+    const videoElement = videoRefs.current[index];
+    if (videoElement && videoElement.getBoundingClientRect().top < window.innerHeight) {
+      videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Set video src to start loading
+    }
+  };
+
+  useEffect(() => {
+    // Check visibility of the video each time currentIndex changes
+    loadVideoOnView(currentIndexNumber);
+  }, [currentIndex]);
+
+  const containerRef = useRef(null);
+
+  // useEffect(() => {
+  //     const container = containerRef.current;
+  //     if (container) {
+  //         container.scrollTo({
+  //             top: currentIndex * container.offsetHeight,
+  //             behavior: "smooth",
+  //         });
+  //     }
+  // }, [currentIndexNumber]);
+
+  const [inViewData, setInViewData] = useState(false)
+
+  useEffect(() => {
+    if (inViewData) {
+      console.log('inView', inViewData)
+      // setCurrentIndexNumber
+
+    }
+  }, [inViewData])
 
   return (
     <>
@@ -54,24 +205,26 @@ const MainPage = () => {
         >
           <div className="main-wrapper">
             <div className="main-container">
-              {microLearning.map((item, index) => (
+              {shortVideosData?.shorts?.map((video, index) => (
                 <div className="learning-box" key={index}>
                   <div className="learning-box-left">
                     <div className="learning-img-container">
-                      {" "}
-                      <img src={item.poster} alt="poster" />
+                      {" "} <MicroLearningPlayer setInViewData={setInViewData} key={index} currInd={{ ind: index, show: index === currentIndexNumber }} setCurrentIndex={setCurrentIndex} setCurrentIndexNumber={setCurrentIndexNumber} data={video} src={video?.urls} ref={(el) => videoRefs.current[index] = el} />
+
+                      {/* <img src={video.poster} alt="poster" /> */}
                       <div className="black-shadow"></div>
                       <div className="learnig-descrip">
                         <div
                           onClick={() => {
-                            navigate("/learning/learning-profile/6");
+                            localStorage.setItem('index', 6)
+                            navigate(`/learning/learning-profile/${video?.channel?.id}`);
                           }}
                         >
                           {" "}
-                          <img src={item.pp} />
-                          <h2>{item.title}</h2>
+                          <img src={video.pp} />
+                          <h2>{video.title}</h2>
                         </div>
-                        <p>{item.descrip}</p>
+                        <p>{video.description}</p>
                       </div>
                     </div>
                   </div>
@@ -79,25 +232,25 @@ const MainPage = () => {
                     <div>
                       {" "}
                       <IoEye className="micro-learning-icon" />
-                      <p>Views</p>
+                      <p>{video?.views}</p>
                     </div>
 
                     <div>
                       {" "}
-                      <IoMdHeartEmpty className="micro-learning-icon" />
-                      <p>1.5K</p>
+                      {video?.isLiked ? <IoMdHeart className="micro-learning-icon" /> : <IoMdHeartEmpty className="micro-learning-icon" />}
+                      <p>{video?.likes}</p>
                     </div>
 
                     <div>
                       {" "}
                       <FaRegComment className="micro-learning-icon" />
-                      <p>500</p>
+                      <p>{video?.commentCounts}</p>
                     </div>
 
                     <div>
                       {" "}
                       <PiShareFatLight className="micro-learning-icon" />
-                      <p>Share</p>
+                      <p>{video?.shareCount}</p>
                     </div>
 
                     <div
@@ -106,7 +259,7 @@ const MainPage = () => {
                       }}
                     >
                       {" "}
-                      <MdOutlineBookmarkBorder className="micro-learning-icon" />
+                      {video?.isSaved ? <MdBookmark /> : <MdOutlineBookmarkBorder className="micro-learning-icon" />}
                       <p>Save</p>
                     </div>
                     <div>

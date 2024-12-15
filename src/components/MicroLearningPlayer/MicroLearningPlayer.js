@@ -2,6 +2,8 @@ import React, { useRef, useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 import './MicroLearningPlayer.css'
+import { HiSpeakerWave, HiSpeakerXMark } from "react-icons/hi2";
+import { FaPlay } from "react-icons/fa6";
 
 
 
@@ -167,20 +169,10 @@ const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber
                     }}
                     onClick={handleVideoClick}
                 >
-                    ▶️
+                    <FaPlay />
                 </div>
             )}
-            <div
-                style={{
-                    position: "absolute",
-                    bottom: 30,
-                    left: 20,
-                    color: "white",
-                }}
-            >
-                <h4 style={{ margin: 0 }}>{data?.title}</h4>
-                <p style={{ margin: 0 }}>{data?.description} </p>
-            </div>
+
             {/* Top-right sound toggle */}
             <div
                 style={{
@@ -195,7 +187,7 @@ const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber
                 onClick={toggleMute}
             >
                 <span style={{ color: "white", fontSize: "20px" }}>
-                    {isMuted ? "🔇" : "🔊"}
+                    {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
                 </span>
             </div>
 
@@ -209,10 +201,7 @@ const MicroLearningPlayer = ({ src, data, setCurrentIndex, setCurrentIndexNumber
                     alignItems: "center",
                 }}
             >
-                <button style={{ marginBottom: 10, background: "none", border: "none", color: "white" }}>{data?.views} 👁️</button>
-                <button style={{ marginBottom: 10, background: "none", border: "none", color: "white" }}>{data?.likes} {data?.isLiked ? '❤️' : '♡'}</button>
-                <button style={{ marginBottom: 10, background: "none", border: "none", color: "white" }}>{data?.commenCount}💬</button>
-                <button style={{ background: "none", border: "none", color: "white" }}>{data?.shareCount}🔗</button>
+
             </div>
         </div>
     )

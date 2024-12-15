@@ -320,7 +320,7 @@ export default function CommunityDetail({
                   <div className="post-details-left-batch-name">
                     {batchCommunityData?.data?.user?.name}
 
-                    {batchCommunityData?.data?.isVerified && (
+                    {batchCommunityData?.data?.user?.isVerified && (
                       <RiVerifiedBadgeFill
                         style={{ color: "var(--primaryColor)" }}
                       />
