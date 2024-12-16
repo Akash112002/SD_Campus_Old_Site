@@ -17,67 +17,56 @@ import { useSwipeable } from "react-swipeable";
 import MicroLearningPlayer from "../../../components/MicroLearningPlayer/MicroLearningPlayer";
 import { ToastBar, Toaster } from "react-hot-toast";
 
-
 const MainPage = () => {
-
-
-
-
-
-
-
   const {
     getShortVideos,
     shortVideosData,
     isSidebarExpanded,
-    makeSaveOrUnsave
-
+    makeSaveOrUnsave,
   } = useContext(CoursesData);
 
   const { videoId } = useParams(); // Get the current video ID from the URL
   const navigate = useNavigate();
   const videoRefs = useRef([]);
 
-
-
-
-
   useEffect(() => {
     if (shortVideosData) {
-      const index = shortVideosData?.shorts?.find((video) => video.id == videoId);
-
+      const index = shortVideosData?.shorts?.find(
+        (video) => video.id == videoId
+      );
 
       if (index) {
-        shortVideosData?.shorts?.map((video, i) => video.id == videoId ? setCurrentIndexNumber(i) : '');
+        shortVideosData?.shorts?.map((video, i) =>
+          video.id == videoId ? setCurrentIndexNumber(i) : ""
+        );
 
-        setCurrentIndex(index?.id)
+        setCurrentIndex(index?.id);
       } else {
-
-        setCurrentIndex(shortVideosData?.shorts[0].id)
-        setCurrentIndexNumber(0)
+        setCurrentIndex(shortVideosData?.shorts[0].id);
+        setCurrentIndexNumber(0);
         // navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
       }
     }
-
   }, [videoId, navigate, shortVideosData]);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   useEffect(() => {
     if (isLoggedIn) {
-      getShortVideos()
-
+      getShortVideos();
     } else {
       navigate(`/login?source=${window?.location?.href}`);
     }
   }, []);
 
-  const [savedDetail, setSavedDetails] = useState({ id: '', state: false })
+  const [savedDetail, setSavedDetails] = useState({ id: "", state: false });
   useEffect(() => {
     if (shortVideosData) {
-      let arr = shortVideosData.shorts?.map((i) => ({ id: i.id, isSaved: i.isSaved }))
-      setSavedDetails(arr)
-
+      let arr = shortVideosData.shorts?.map((i) => ({
+        id: i.id,
+        isSaved: i.isSaved,
+      }));
+      setSavedDetails(arr);
     }
-  }, [shortVideosData])
+  }, [shortVideosData]);
 
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
 
@@ -96,7 +85,6 @@ const MainPage = () => {
   const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
   // console.log('Current', currentIndex, currentIndexNumber)
 
-
   // const handleSwipe = (direction) => {
   //     if (direction === "UP" && currentIndex < shortVideosData?.shorts?.length - 1) {
   //         const newIndex = currentIndex + 1;
@@ -111,7 +99,6 @@ const MainPage = () => {
   // };
 
   // console.log(currentIndex)
-
 
   // Update URL when the index changes
   useEffect(() => {
@@ -131,7 +118,6 @@ const MainPage = () => {
         setCurrentIndexNumber((prevIndex) => prevIndex - 1);
         setCurrentIndex(shortVideosData?.shorts[currentIndexNumber - 1]?.id);
       }
-
     },
     preventDefaultTouchmoveEvent: true,
     trackMouse: true, // Enable swipe gestures with mouse
@@ -140,7 +126,10 @@ const MainPage = () => {
   // Lazy loading video when it comes into view
   const loadVideoOnView = (index) => {
     const videoElement = videoRefs.current[index];
-    if (videoElement && videoElement.getBoundingClientRect().top < window.innerHeight) {
+    if (
+      videoElement &&
+      videoElement.getBoundingClientRect().top < window.innerHeight
+    ) {
       videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Set video src to start loading
     }
   };
@@ -162,17 +151,14 @@ const MainPage = () => {
   //     }
   // }, [currentIndexNumber]);
 
-  const [inViewData, setInViewData] = useState(false)
+  const [inViewData, setInViewData] = useState(false);
 
   useEffect(() => {
     if (inViewData) {
-      console.log('inView', inViewData)
+      console.log("inView", inViewData);
       // setCurrentIndexNumber
-
     }
-  }, [inViewData])
-
-
+  }, [inViewData]);
 
   return (
     <>
@@ -194,15 +180,33 @@ const MainPage = () => {
                 <div className="learning-box" key={index}>
                   <div className="learning-box-left">
                     <div className="learning-img-container">
-                      {" "} <MicroLearningPlayer from='feed' setInViewData={setInViewData} key={index} currInd={{ ind: index, show: index === currentIndexNumber }} setCurrentIndex={setCurrentIndex} setCurrentIndexNumber={setCurrentIndexNumber} data={video} src={video?.urls} ref={(el) => videoRefs.current[index] = el} />
-
+                      {" "}
+                      <MicroLearningPlayer
+                        from="feed"
+                        setInViewData={setInViewData}
+                        key={index}
+                        currInd={{
+                          ind: index,
+                          show: index === currentIndexNumber,
+                        }}
+                        setCurrentIndex={setCurrentIndex}
+                        setCurrentIndexNumber={setCurrentIndexNumber}
+                        data={video}
+                        src={video?.urls}
+                        ref={(el) => (videoRefs.current[index] = el)}
+                      />
                       {/* <img src={video.poster} alt="poster" /> */}
-                      <div className="black-shadow" style={{ width: '360px' }}></div>
+                      <div
+                        className="black-shadow"
+                        style={{ width: "360px" }}
+                      ></div>
                       <div className="learnig-descrip">
                         <div
                           onClick={() => {
-                            localStorage.setItem('index', 6)
-                            navigate(`/learning/learning-profile/${video?.channel?.id}`);
+                            localStorage.setItem("index", 6);
+                            navigate(
+                              `/learning/learning-profile/${video?.channel?.id}`
+                            );
                           }}
                         >
                           {" "}
@@ -252,6 +256,7 @@ const MainPage = () => {
                       <BsThreeDots className="micro-learning-icon" onClick={() => {
                         navigate("/learning/saved-post/10");
                       }} />
+                      
                     </div>
                   </div> */}
                 </div>

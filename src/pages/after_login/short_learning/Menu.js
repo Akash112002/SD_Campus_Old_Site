@@ -1,0 +1,83 @@
+import * as React from "react";
+import Button from "@mui/material/Button";
+import Menu from "@mui/material/Menu";
+import "./Menu.css";
+import MenuItem from "@mui/material/MenuItem";
+import { BsThreeDots } from "react-icons/bs";
+import { IoClose } from "react-icons/io5";
+import { MdBookmark, MdOutlineContentCopy } from "react-icons/md";
+import { MdReportGmailerrorred } from "react-icons/md";
+import { MdOutlinePolicy } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
+
+export default function BasicMenu() {
+  const [anchorEl, setAnchorEl] = React.useState(null);
+  const open = Boolean(anchorEl);
+  const handleClick = (event) => {
+    setAnchorEl(event.currentTarget);
+  };
+  const navigate = useNavigate();
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
+
+  return (
+    <div>
+      {/* <Button
+        id="basic-button"
+        aria-controls={open ? "basic-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        onClick={handleClick}
+      > */}
+      <div
+        id="basic-button"
+        aria-controls={open ? "basic-menu" : undefined}
+        aria-haspopup="true"
+        aria-expanded={open ? "true" : undefined}
+        onClick={handleClick}
+      >
+        {" "}
+        <BsThreeDots className="micro-learning-icon" />
+      </div>
+      {/* </Button> */}
+      <Menu
+        id="basic-menu"
+        anchorEl={anchorEl}
+        open={open}
+        onClose={handleClose}
+        MenuListProps={{
+          "aria-labelledby": "basic-button",
+        }}
+        style={{ padding: "0px" }}
+      >
+        <div className="menu-item">
+          <div className="menu-item-upper">
+            <p>Options</p> <IoClose onClick={handleClose} />
+          </div>
+          <p style={{ border: "1px solid #efefef" }}> </p>
+          <div className="menu-item-lower">
+            <div
+              onClick={() => {
+                navigate("/learning/saved-post/10");
+              }}
+            >
+              <p>View Saved</p> <MdBookmark />
+            </div>
+            <p style={{ border: "1px solid #efefef" }}> </p>
+            <div>
+              <p>Report</p> <MdReportGmailerrorred />
+            </div>
+            <p style={{ border: "1px solid #efefef" }}> </p>
+            <div>
+              <p>Policy</p> <MdOutlinePolicy />
+            </div>
+          </div>
+        </div>
+        {/* <MenuItem onClick={handleClose}>Profile</MenuItem>
+        <MenuItem onClick={handleClose}>My account</MenuItem>
+        <MenuItem onClick={handleClose}>Logout</MenuItem> */}
+      </Menu>
+    </div>
+  );
+}

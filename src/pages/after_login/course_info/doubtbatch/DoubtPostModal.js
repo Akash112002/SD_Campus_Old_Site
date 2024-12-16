@@ -38,7 +38,7 @@ const DoubtPostModal = ({
   setDeleteHelperState,
   setImgsrc,
   setImgopen,
-  setLockModal
+  setLockModal,
 }) => {
   const { batchDoubtLikeAndDislike, deleteBatchDoubt } =
     useContext(CoursesData);
@@ -48,7 +48,7 @@ const DoubtPostModal = ({
       batchDoubtLikeAndDislike({ batchDoubtId: id }, batchId);
     } else {
       toast.dismiss();
-      setLockModal(true)
+      setLockModal(true);
       // toast("Purchase Batch to contribute...");
     }
   };
@@ -144,7 +144,7 @@ const DoubtPostModal = ({
                   fontSize: "1rem",
                 }}
                 onClick={() => {
-                  setAnchorEl(null)
+                  setAnchorEl(null);
                   setOpen(true);
                   setIsEdit({ show: true, data: data });
                 }}
@@ -155,7 +155,7 @@ const DoubtPostModal = ({
             {data?.isMyDoubt && (
               <Typography
                 onClick={() => {
-                  setAnchorEl(null)
+                  setAnchorEl(null);
                   setDeleteHelperState({
                     type: "post",
                     show: true,
@@ -175,7 +175,7 @@ const DoubtPostModal = ({
             {!data?.isMyDoubt && (
               <Typography
                 onClick={() => {
-                  setAnchorEl(null)
+                  setAnchorEl(null);
                   setShowReport({ show: true, type: "post", data: data });
                 }}
                 sx={{
@@ -201,7 +201,7 @@ const DoubtPostModal = ({
         <p style={{ color: "var(--primaryColor)" }}>
           {data?.lectureName} | {data?.subject}
         </p>
-        {data?.desc !== '' && <p>{data?.desc}</p>}
+        {data?.desc !== "" && <p>{data?.desc}</p>}
       </div>
       {data?.problemImage !== "" && (
         <div
@@ -259,17 +259,19 @@ const DoubtPostModal = ({
           <FaRegComment className="doubt_icon" />
           {data?.totalComments}
         </div>
-        {data?.isResolved ? <div className="doubt-status-resolve">
-          {" "}
-          <IoCheckmarkCircle />
-          Resolved
-        </div> : <div className="doubt-status-pending">
-          {" "}
-          <MdOutlineAccessTimeFilled />
-          Pending
-        </div>}
-
-
+        {data?.isResolved ? (
+          <div className="doubt-status-resolve">
+            {" "}
+            <IoCheckmarkCircle />
+            Resolved
+          </div>
+        ) : (
+          <div className="doubt-status-pending">
+            {" "}
+            <MdOutlineAccessTimeFilled />
+            Pending
+          </div>
+        )}
       </div>
     </div>
   );

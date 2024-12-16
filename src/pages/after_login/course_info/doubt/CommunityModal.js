@@ -14,7 +14,7 @@ export default function CommunityModal({
   setOpen,
   isEdit,
   setIsEdit,
-  show
+  show,
 }) {
   //context
   const {
@@ -53,12 +53,13 @@ export default function CommunityModal({
     if (isEdit?.show) {
       setDetails({ desc: isEdit?.data?.desc });
       // setFile(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
-      setImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null)
-      setProblemImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : -1)
-    }
-    else {
-      setFile(null)
-      setImage(null)
+      setImage(isEdit?.data?.problemImage ? isEdit?.data?.problemImage : null);
+      setProblemImage(
+        isEdit?.data?.problemImage ? isEdit?.data?.problemImage : -1
+      );
+    } else {
+      setFile(null);
+      setImage(null);
     }
     if (lecturesOfBatch) {
       // console.log(lecturesOfBatch);
@@ -92,7 +93,7 @@ export default function CommunityModal({
   const handleRemoveImage = () => {
     setImage(null);
     setFile(null);
-    setProblemImage('')
+    setProblemImage("");
   };
 
   //handling inputs
@@ -110,21 +111,22 @@ export default function CommunityModal({
           handleClose();
         }, 500);
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Fill all details..");
       }
     } else if (isEdit?.show) {
       if (details?.desc !== "") {
         editCommunity(
           { ...details, batchCommunityId: isEdit?.data?.id, batchId },
-          file, problemImage
+          file,
+          problemImage
         );
         // handleClose()
         setTimeout(() => {
           handleClose();
         }, 500);
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Fill all details...");
       }
     }
@@ -133,10 +135,12 @@ export default function CommunityModal({
 
   return (
     <div>
-      {show && <button onClick={handleOpen} className="ask-btn">
-        <RiQuestionnaireFill className="doubt-icon" />
-        Post Something
-      </button>}
+      {show && (
+        <button onClick={handleOpen} className="ask-btn">
+          <RiQuestionnaireFill className="doubt-icon" />
+          Post Something
+        </button>
+      )}
       <Modal
         open={open}
         onClose={handleClose}

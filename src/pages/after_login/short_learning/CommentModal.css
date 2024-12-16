@@ -1,0 +1,24 @@
+.comment-modal-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30rem;
+  background: #fff;
+  border: none;
+  outline: none;
+  border-radius: 10px;
+}
+
+.comment-modal-upper {
+  padding: 10px;
+}
+
+.main-comments2 {
+  overflow: scroll;
+  height: 35rem;
+}
+
+.rep-cmnt-to {
+  bottom: 14% !important;
+}
