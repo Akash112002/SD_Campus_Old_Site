@@ -3761,6 +3761,47 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  //short comment
+  const [
+    shortCommentsData,
+    setShortCommentsData,
+  ] = useState();
+  const addCommentToShort = (details) => {
+    const token = localStorage.getItem("token");
+
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+
+    const data = { ...details }
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/addCommentToShort`,
+        data,
+        config
+      )
+      .then((res) => {
+        setShortCommentsData(res?.data);
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          getCommentsShorts({ shortId: details.shortId, page: 1, pageSize: 10 })
+
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
   const [createBatchDoubtCommentsData, setcreateBatchDoubtCommentsData] =
     useState();
   const createBatchDoubtComment = (details, file) => {
@@ -3824,6 +3865,37 @@ export const CoursesDataContext = ({ children }) => {
       )
       .then((res) => {
         setReportCommunity(res?.data);
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const reportShort = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { shortId: details?.shortId, reason: details?.reason };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/reportShort`,
+        data,
+        config
+      )
+      .then((res) => {
+
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
         }
@@ -3899,6 +3971,37 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  const reportCommentShort = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { commentId: details?.id, reason: details?.reason };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/reportComment`,
+        data,
+        config
+      )
+      .then((res) => {
+
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
   const [reportDoubtCommentData, setreportDoubtComment] = useState();
   const reportDoubtComment = (details) => {
     const token = localStorage.getItem("token");
@@ -3946,6 +4049,37 @@ export const CoursesDataContext = ({ children }) => {
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportReplyComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // setReportComment(res?.data)
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const reportReplyCommentShort = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { replyCommentId: details?.id, reason: details?.reason };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/reportReplyComment`,
         data,
         config
       )
@@ -4078,6 +4212,41 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  const [replyToCommentsShortsData, setReplyToCommentsShorts] = useState();
+  const replyToCommentsShorts = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { msg: details?.msg, commentId: details?.commentId, replyTo: details?.replyId };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/replyToComments`,
+        data,
+        config
+      )
+      .then((res) => {
+        setReplyToCommentsShorts(res?.data);
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+
+          getCommentsShorts({ shortId: details.shortId, page: details?.page, pageSize: details?.pageSize })
+
+          toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
 
 
   //community comments
@@ -4124,6 +4293,50 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => toast.error("Not a user"));
   };
+  //community comments
+  const [shortComments, setShortsCommentsData] =
+    useState();
+  const getCommentsShorts = (details) => {
+    const token = localStorage.getItem("token");
+
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/getComments`,
+        {
+          params: {
+            shortId: details?.shortId,
+            page: details?.page,
+            pageSize: details?.pageSize,
+          },
+          headers: {
+            "content-type": "application/json",
+            Authorization: `Bearer ${authToken}`,
+          },
+        },
+        config
+      )
+      .then((res) => {
+        setShortsCommentsData(res?.data);
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          // toast.success(res?.data?.msg);
+        }
+
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
 
   //delete comment
 
@@ -4155,6 +4368,37 @@ export const CoursesDataContext = ({ children }) => {
             page: 1,
             pageSize: 10,
           });
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteCommentShorts = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/deleteComment?commentId=${details?.commentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          getCommentsShorts({ shortId: details.shortId, page: 1, pageSize: 10 })
+
+          toast.success("Comment Deleted...");
+
         }
         // setBanner(res?.data);
       })
@@ -4218,6 +4462,36 @@ export const CoursesDataContext = ({ children }) => {
             page: 1,
             pageSize: 10,
           });
+        }
+        // setBanner(res?.data);
+      })
+      .catch((e) => toast.error("Not a user"));
+  };
+  const deleteReplyCommentShorts = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { ...details };
+
+    axios
+      .delete(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/deleteReplyComment?replyCommentId=${details?.replyCommentId}`,
+
+        config
+      )
+      .then((res) => {
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+        if (res?.data?.status) {
+          toast.success("Comment Deleted...");
+          getCommentsShorts({ shortId: details.shortId, page: 1, pageSize: 10 })
+
         }
         // setBanner(res?.data);
       })
@@ -4321,6 +4595,8 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+
+
   const editDoubtComment = (details) => {
     const token = localStorage.getItem("token");
     const authToken = token;
@@ -4382,6 +4658,99 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const editShortComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { commentId: details?.commentId, msg: details?.msg };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/editComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+          getCommentsShorts({ shortId: details.shortId, page: 1, pageSize: 10 })
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  const editShortReplyComment = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { replyCommentId: details?.replyCommentId, msg: details?.msg };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/editReplyComment`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          toast.success(res?.data?.msg);
+          getCommentsShorts({ shortId: details.shortId, page: 1, pageSize: 10 })
+
+        }
+        if (!res?.data?.status) {
+          toast.error(res?.data?.msg);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+  //view reel
+  const viewed = (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = { shortId: details?.shortId };
+
+    axios
+      .post(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/viewed`,
+        data,
+        config
+      )
+      .then((res) => {
+        // var previousPageURL = document.refrer;
+
+        if (res?.data?.status) {
+          // toast.success(res?.data?.msg);
+
+
+        }
+        if (!res?.data?.status) {
+          // toast.error(res?.data?.msg);
         }
       })
       .catch((e) => console.log(e));
@@ -5029,7 +5398,20 @@ export const CoursesDataContext = ({ children }) => {
     particularShortVideo,
     getShortVideoDetails,
     likeOrRemoveLikeOfShort,
-    channelSubscribeOrUnSubscribe
+    channelSubscribeOrUnSubscribe,
+    addCommentToShort,
+    shortCommentsData,
+    getCommentsShorts,
+    shortComments,
+    replyToCommentsShorts,
+    deleteCommentShorts,
+    deleteReplyCommentShorts,
+    editShortComment,
+    editShortReplyComment,
+    viewed,
+    reportReplyCommentShort,
+    reportCommentShort,
+    reportShort
   };
 
   return (

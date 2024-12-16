@@ -55,7 +55,7 @@ const MicroLearningPlayer = (
     id: "",
   });
 
-  const { makeSaveOrUnsave, likeOrRemoveLikeOfShort } = useContext(CoursesData);
+  const { makeSaveOrUnsave, likeOrRemoveLikeOfShort, viewed } = useContext(CoursesData);
 
   //save or unsave short
   const handleSaveOrUnsave = (id) => {
@@ -69,6 +69,8 @@ const MicroLearningPlayer = (
   useEffect(() => {
     if (videoRef.current) {
       if (inView) {
+        viewed({ shortId: data?.id })
+
         if (currInd?.show) {
           setInViewData({ data: data, currInd: currInd.ind });
           // setCurrentIndex(data?.id)
@@ -283,7 +285,7 @@ const MicroLearningPlayer = (
           <div>
             {" "}
             {/* <FaRegComment className="micro-learning-icon" /> */}
-            <CommentModal />
+            <CommentModal data={data} />
             <p>{data?.commentCounts}</p>
           </div>
 
