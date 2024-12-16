@@ -5,7 +5,7 @@ import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
 import Home from "../../home/Home";
 import { useNavigate } from "react-router-dom";
-
+import { HeadProvider, Title, } from "react-head";
 const Adhayayan = () => {
   const {
     setSidebarExpanded,
@@ -43,30 +43,32 @@ const Adhayayan = () => {
 
   return (
     <>
-      <>
-        <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
-        <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
+      <HeadProvider>
+        <Title>Learning - SD Campus </Title>
+      </HeadProvider>
+      <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
+      <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
 
-        {/* <MyCourses from='after-login' /> */}
-        <div>
-          {" "}
-          <SideBar />
-          <div
-            className={
-              isSidebarExpanded
-                ? "after-login-mid open-sidebar"
-                : "after-login-mid closed-sidebar"
-            }
-            style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
-          >
-            <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}>
-              {" "}
-              <Home todayClasses={todayClasses} from="after-login" />
-            </div>
+      {/* <MyCourses from='after-login' /> */}
+      <div>
+        {" "}
+        <SideBar />
+        <div
+          className={
+            isSidebarExpanded
+              ? "after-login-mid open-sidebar"
+              : "after-login-mid closed-sidebar"
+          }
+          style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
+        >
+          <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}>
+            {" "}
+            <Home todayClasses={todayClasses} from="after-login" />
           </div>
         </div>
-      </>
+      </div>
     </>
+
   );
 };
 export default Adhayayan;
