@@ -3,15 +3,13 @@ import { useInView } from "react-intersection-observer";
 import "./MicroLearningPlayer.css";
 import { HiSpeakerWave, HiSpeakerXMark } from "react-icons/hi2";
 import { FaPlay } from "react-icons/fa6";
-import { useNavigate } from "react-router-dom";
+
 import { IoEyeOutline } from "react-icons/io5";
 
 import { IoMdHeartEmpty } from "react-icons/io";
 import { IoMdHeart } from "react-icons/io";
-import { FaRegComment } from "react-icons/fa";
 import { PiShareFatLight } from "react-icons/pi";
 import { MdBookmark, MdOutlineBookmarkBorder } from "react-icons/md";
-import { BsThreeDots } from "react-icons/bs";
 import { CoursesData } from "../../context/courses/Courses";
 import toast from "react-hot-toast";
 import {
@@ -36,12 +34,10 @@ const MicroLearningPlayer = (
     currentIndex,
     setCurrentIndexNumber,
     currInd,
-    setInViewData,
+
   },
   ref
 ) => {
-  const navigate = useNavigate();
-
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(false);
   const videoRef = useRef(null);
@@ -78,7 +74,7 @@ const MicroLearningPlayer = (
         viewed({ shortId: data?.id });
 
         if (currInd?.show) {
-          setInViewData({ data: data, currInd: currInd.ind });
+
           // setCurrentIndex(data?.id)
           // setCurrentIndexNumber(currInd.ind)
         }
