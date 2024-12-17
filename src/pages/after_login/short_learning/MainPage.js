@@ -215,7 +215,7 @@ const MainPage = () => {
                           }}
                         >
                           {" "}
-                          <img src={video.pp} />
+                          <img src={video.channel.profile} />
                           <h2>{video.title}</h2>
                         </div>
                         <p>{video.description}</p>
