@@ -16,10 +16,10 @@
   gap: 1rem;
 }
 
-.learning-img-container>img {
+/* .learning-img-container > img {
   width: 25rem;
   border-radius: 20px;
-}
+} */
 
 .learning-box-right {
   display: flex;
@@ -42,20 +42,6 @@
   font-size: 1.4rem;
 }
 
-.learning-img-container {
-  position: relative;
-}
-
-.black-shadow {
-  background: #000;
-  opacity: 30%;
-  position: absolute;
-  height: 8rem;
-  width: 100%;
-  bottom: 3px;
-  border-radius: 0px 0px 20px 20px;
-}
-
 .learnig-descrip {
   display: flex;
   flex-direction: column;
@@ -66,18 +52,18 @@
   color: #fff;
 }
 
-.learnig-descrip>div>img {
+.learnig-descrip > div > img {
   width: 2rem;
   border-radius: 50%;
 }
 
-.learnig-descrip>div {
+.learnig-descrip > div {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
 
-.learnig-descrip>div>h2 {
+.learnig-descrip > div > h2 {
   font-size: 1rem;
 }

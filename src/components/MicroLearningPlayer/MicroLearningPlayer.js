@@ -174,19 +174,7 @@ const MicroLearningPlayer = (
 
   return (
     <>
-      <div
-        ref={reff}
-        style={{
-          height: "86vh",
-          position: "relative",
-          overflow: "hidden",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          borderRadius: "10px",
-          // background: 'black'
-        }}
-      >
+      <div ref={reff} className="micro-learnng-container">
         <div style={{ width: "360px", position: "relative" }}>
           <video
             ref={videoRef}
@@ -195,7 +183,7 @@ const MicroLearningPlayer = (
               height: "100%",
               width: "100%",
               objectFit: "contain",
-              borderRadius: "10px",
+              borderRadius: "20px",
             }}
             muted={isMuted}
             loop
@@ -208,12 +196,11 @@ const MicroLearningPlayer = (
               style={{
                 position: "absolute",
                 color: "white",
-                fontSize: "50px",
+                fontSize: "48px",
                 backgroundColor: "rgba(0, 0, 0, 0.5)",
                 borderRadius: "50%",
                 padding: "20px",
                 cursor: "pointer",
-                // zIndex: '20',
                 top: "40%",
                 right: "40%",
                 width: "70px",
@@ -225,7 +212,7 @@ const MicroLearningPlayer = (
               }}
               onClick={handleVideoClick}
             >
-              <FaPlay />
+              <FaPlay style={{ marginLeft: "5px" }} />
             </div>
           )}
 
@@ -239,6 +226,11 @@ const MicroLearningPlayer = (
               borderRadius: "50%",
               padding: "10px",
               cursor: "pointer",
+              height: "50px",
+              width: "50px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
             onClick={toggleMute}
           >
@@ -272,6 +264,7 @@ const MicroLearningPlayer = (
               <IoMdHeart
                 className="micro-learning-icon"
                 onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
+                style={{ color: "red" }}
               />
             ) : (
               <IoMdHeartEmpty

@@ -18,10 +18,10 @@ import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { MdPlayLesson } from "react-icons/md";
-
 import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
 import { PlayLesson } from "@mui/icons-material";
+import homeIcon from "../../assets/svg-icons/Learning.svg";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -117,10 +117,17 @@ const SideBar = () => {
                     >
                       <Link style={{ color: index2 == 0 ? "#b042f5" : "#000" }}>
                         {" "}
-                        <GoHome
+                        {/* <GoHome
                           className="drawer_icon"
                           style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
-                        />{" "}
+                        />{" "} */}
+                        <img
+                          src={homeIcon}
+                          alt="learning"
+                          className="drawer_icon"
+                          // style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
+                          // style={{ color: "blue" }}
+                        />
                         <Tooltip title="Home" placement="right-end">
                           Home
                         </Tooltip>
@@ -256,7 +263,7 @@ const SideBar = () => {
                           style={{ color: index2 == 6 ? "#b042f5" : "#000" }}
                         />
                         <Tooltip title="Micro Learning" placement="right-end">
-                          Short-Learning
+                          Micro-Learning
                         </Tooltip>
                       </Link>
                     </li>
