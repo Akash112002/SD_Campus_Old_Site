@@ -36,10 +36,13 @@ const ViewMore = () => {
             className="view_more_wrapper"
             style={{ padding: isSidebarExpanded && "0rem 7rem" }}
           >
-            <CourseExamBox
-              from="after-login"
-              courses={courses?.data?.batches}
-            />
+            <div className="viewmore-upper">
+              <h1>Offering Courses</h1>
+              <CourseExamBox
+                from="after-login"
+                courses={courses?.data?.batches}
+              />
+            </div>
           </div>
         </div>
       </div>

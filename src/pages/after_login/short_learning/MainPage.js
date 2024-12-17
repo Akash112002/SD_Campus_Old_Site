@@ -179,6 +179,7 @@ const MainPage = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="main-wrapper">
+            <>akash</>
             <div className="main-container">
               {shortVideosData?.shorts?.map((video, index) => (
                 <div className="learning-box" key={index}>

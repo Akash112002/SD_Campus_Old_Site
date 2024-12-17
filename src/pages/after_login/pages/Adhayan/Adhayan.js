@@ -5,7 +5,7 @@ import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
 import Home from "../../home/Home";
 import { useNavigate } from "react-router-dom";
-import { HeadProvider, Title, } from "react-head";
+import { HeadProvider, Title } from "react-head";
 const Adhayayan = () => {
   const {
     setSidebarExpanded,
@@ -25,7 +25,6 @@ const Adhayayan = () => {
     }
   }, []);
 
-
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
 
   useEffect(() => {
@@ -39,7 +38,6 @@ const Adhayayan = () => {
       window.removeEventListener("resize", handleResize);
     };
   }, []);
-
 
   return (
     <>
@@ -61,14 +59,17 @@ const Adhayayan = () => {
           }
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
-          <div style={{ padding: (isSidebarExpanded && !isSmallScreen) && "0rem 7rem" }}>
+          <div
+            style={{
+              padding: isSidebarExpanded && !isSmallScreen && "0rem 6rem",
+            }}
+          >
             {" "}
             <Home todayClasses={todayClasses} from="after-login" />
           </div>
         </div>
       </div>
     </>
-
   );
 };
 export default Adhayayan;

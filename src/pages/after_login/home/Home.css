@@ -81,7 +81,7 @@
 
 .after_login_view_more {
   color: var(--primaryColor);
-  font-weight: 600;
+
   cursor: pointer;
 }
 
@@ -281,6 +281,13 @@
 
 .help_icon {
   font-size: 1.2rem;
+}
+
+.home-courses-wrapper {
+  padding: 15px;
+  box-shadow: 1px 2px 10px 1px rgba(58, 58, 58, 0.1);
+  border-radius: 10px;
+  margin-top: 2rem;
 }
 
 @media (max-width: 1024px) {
