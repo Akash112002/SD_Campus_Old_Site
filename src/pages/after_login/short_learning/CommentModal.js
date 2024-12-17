@@ -17,7 +17,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import { CgMailReply } from "react-icons/cg";
 import ConfirmDialog from "./Confirmation";
 
-export default function CommentModal({ data }) {
+export default function CommentModal({ data, setShowReport, showReport }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
@@ -324,11 +324,11 @@ export default function CommentModal({ data }) {
                                       e.stopPropagation();
                                       setAnchorEl(null);
 
-                                      // setShowReport({
-                                      //   show: true,
-                                      //   type: "comment",
-                                      //   data: item,
-                                      // });
+                                      setShowReport({
+                                        show: true,
+                                        type: "comment",
+                                        data: item,
+                                      });
                                     }}
                                     sx={{
                                       ...popOverItemStyle,
@@ -447,11 +447,11 @@ export default function CommentModal({ data }) {
                                       {!i?.isMyReply && (
                                         <Typography
                                           onClick={() => {
-                                            // setShowReport({
-                                            //   show: true,
-                                            //   type: "replyComment",
-                                            //   data: i,
-                                            // });
+                                            setShowReport({
+                                              show: true,
+                                              type: "replyComment",
+                                              data: i,
+                                            });
                                           }}
                                           sx={{
                                             ...popOverItemStyle,

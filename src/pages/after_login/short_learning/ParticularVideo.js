@@ -8,7 +8,7 @@ import Navbar from '../../../components/Navbar/Navbar'
 import MicroLearningPlayer from '../../../components/MicroLearningPlayer/MicroLearningPlayer'
 
 
-const ParticularVideo = ({ isEditComment, setIsEditComment }) => {
+const ParticularVideo = () => {
 
 
 

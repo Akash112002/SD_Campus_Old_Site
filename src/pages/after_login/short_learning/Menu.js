@@ -10,7 +10,7 @@ import { MdReportGmailerrorred } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 
-export default function BasicMenu() {
+export default function BasicMenu({ showReport, setShowReport, data }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -65,7 +65,10 @@ export default function BasicMenu() {
               <p>View Saved</p> <MdBookmark />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
-            <div>
+            <div onClick={() => {
+              setShowReport({ show: true, type: "post", data: data });
+              handleClose()
+            }}>
               <p>Report</p> <MdReportGmailerrorred />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>

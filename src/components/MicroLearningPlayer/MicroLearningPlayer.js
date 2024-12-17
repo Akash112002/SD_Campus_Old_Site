@@ -25,6 +25,7 @@ import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
 import Menu from "../../pages/after_login/short_learning/Menu";
 import CommentModal from "../../pages/after_login/short_learning/CommentModal";
+import ReportBox from "../../pages/after_login/short_learning/ReportBox";
 
 const MicroLearningPlayer = (
   {
@@ -56,6 +57,9 @@ const MicroLearningPlayer = (
   });
 
   const { makeSaveOrUnsave, likeOrRemoveLikeOfShort, viewed } = useContext(CoursesData);
+
+  //report
+  const [showReport, setShowReport] = useState({ show: false, type: "" });
 
   //save or unsave short
   const handleSaveOrUnsave = (id) => {
@@ -172,8 +176,10 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
+  console.log('SHow report', showReport)
   return (
     <>
+      <ReportBox showReport={showReport} setShowReport={setShowReport} />
       <div
         ref={reff}
         style={{
@@ -285,7 +291,7 @@ const MicroLearningPlayer = (
           <div>
             {" "}
             {/* <FaRegComment className="micro-learning-icon" /> */}
-            <CommentModal data={data} />
+            <CommentModal data={data} showReport={showReport} setShowReport={setShowReport} />
             <p>{data?.commentCounts}</p>
           </div>
 
@@ -400,7 +406,7 @@ const MicroLearningPlayer = (
             />
           </div> */}
           <div>
-            <Menu />
+            <Menu showReport={showReport} setShowReport={setShowReport} data={data} />
           </div>
         </div>
       </div>

@@ -3886,7 +3886,7 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken}`,
       },
     };
-    const data = { shortId: details?.shortId, reason: details?.reason };
+    const data = { shortId: details?.id, reason: details?.reason };
 
     axios
       .post(
