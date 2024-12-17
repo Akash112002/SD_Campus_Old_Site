@@ -9,6 +9,7 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
+import { HeadProvider, Title } from "react-head";
 
 const Wallet = () => {
   //wallet details
@@ -89,6 +90,10 @@ const Wallet = () => {
 
   return (
     <>
+
+      <HeadProvider>
+        <Title>Wallet - SD Campus </Title>
+      </HeadProvider>
       <Toaster />
       <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>

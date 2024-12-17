@@ -17,6 +17,7 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import { FaFacebookSquare } from "react-icons/fa";
 import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
+import { HeadProvider, Title } from "react-head";
 
 
 const ShortLearningProfile = () => {
@@ -64,6 +65,9 @@ const ShortLearningProfile = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
   return (
     <>
+      <HeadProvider>
+        <Title>Channel - SD Campus </Title>
+      </HeadProvider>
       {showShareModal && (
         <div className="share_modal" style={{}}>
           <CancelIcon

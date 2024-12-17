@@ -288,15 +288,7 @@ export default function CommunityDetail({
     setImage(null);
   };
 
-  console.log(
-    isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
-  );
 
-  console.log("likee dataa", particularBatchDoubtData);
-
-  console.log(image);
   return (
     <div className="doubt-detail">
       <ConfirmDialog

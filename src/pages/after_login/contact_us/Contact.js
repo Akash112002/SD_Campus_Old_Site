@@ -6,11 +6,15 @@ import wpIcon from "../../../assets/wp.png";
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
+import { HeadProvider, Title } from "react-head";
 
 const Contact = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
   return (
     <>
+      <HeadProvider>
+        <Title>Contact Us - SD Campus </Title>
+      </HeadProvider>
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}

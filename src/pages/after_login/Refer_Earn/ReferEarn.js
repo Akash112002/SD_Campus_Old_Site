@@ -16,6 +16,7 @@ import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
+import { HeadProvider, Title } from "react-head";
 
 const ReferEarn = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
@@ -27,6 +28,10 @@ const ReferEarn = () => {
   const mobileNumber = JSON.parse(localStorage?.getItem("details"));
   return (
     <>
+
+      <HeadProvider>
+        <Title>Refer & Earn - SD Campus </Title>
+      </HeadProvider>
       {" "}
       <NavBar width={isSidebarExpanded ? 250 : 93} />
       <Toaster />

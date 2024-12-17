@@ -13,6 +13,7 @@ import toast, { Toaster } from "react-hot-toast";
 import Pagination from "@mui/material/Pagination";
 import Loader from "../../../components/Loader/Loader";
 import { FaRegComment } from "react-icons/fa";
+import { HeadProvider, Title } from "react-head";
 
 const Feeds = () => {
   //loader
@@ -40,6 +41,9 @@ const Feeds = () => {
 
   return (
     <>
+      <HeadProvider>
+        <Title>Feed - SD Campus </Title>
+      </HeadProvider>
       {" "}
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <Toaster />

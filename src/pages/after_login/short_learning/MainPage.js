@@ -16,6 +16,7 @@ import { useNavigate, useParams } from "react-router-dom";
 import { useSwipeable } from "react-swipeable";
 import MicroLearningPlayer from "../../../components/MicroLearningPlayer/MicroLearningPlayer";
 import { ToastBar, Toaster } from "react-hot-toast";
+import { HeadProvider, Title } from "react-head";
 
 const MainPage = () => {
   const {
@@ -162,6 +163,9 @@ const MainPage = () => {
 
   return (
     <>
+      <HeadProvider>
+        <Title>Quick Learning - SD Campus </Title>
+      </HeadProvider>
       <Toaster />
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>

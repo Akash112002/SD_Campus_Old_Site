@@ -11,9 +11,11 @@ import icon1 from "../../assets/icon1.png";
 import icon2 from "../../assets/icon2.png";
 import MyMapComponent from "./Map";
 import MapContainer from "./Map";
+
 const ContactUs = () => {
   return (
     <>
+
       <Navbar />
       <div className="contact_us">
         <img src={poster1} alt="contactBanner" className="contactBanner" />
