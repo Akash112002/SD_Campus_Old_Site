@@ -4,7 +4,8 @@ import "./MicroLearningPlayer.css";
 import { HiSpeakerWave, HiSpeakerXMark } from "react-icons/hi2";
 import { FaPlay } from "react-icons/fa6";
 import { useNavigate } from "react-router-dom";
-import { IoEye } from "react-icons/io5";
+import { IoEyeOutline } from "react-icons/io5";
+
 import { IoMdHeartEmpty } from "react-icons/io";
 import { IoMdHeart } from "react-icons/io";
 import { FaRegComment } from "react-icons/fa";
@@ -56,7 +57,8 @@ const MicroLearningPlayer = (
     id: "",
   });
 
-  const { makeSaveOrUnsave, likeOrRemoveLikeOfShort, viewed } = useContext(CoursesData);
+  const { makeSaveOrUnsave, likeOrRemoveLikeOfShort, viewed } =
+    useContext(CoursesData);
 
   //report
   const [showReport, setShowReport] = useState({ show: false, type: "" });
@@ -73,7 +75,7 @@ const MicroLearningPlayer = (
   useEffect(() => {
     if (videoRef.current) {
       if (inView) {
-        viewed({ shortId: data?.id })
+        viewed({ shortId: data?.id });
 
         if (currInd?.show) {
           setInViewData({ data: data, currInd: currInd.ind });
@@ -176,7 +178,6 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
-
   return (
     <>
       <ReportBox showReport={showReport} setShowReport={setShowReport} />
@@ -202,6 +203,7 @@ const MicroLearningPlayer = (
               width: "100%",
               objectFit: "contain",
               borderRadius: "20px",
+              cursor: "pointer",
             }}
             muted={isMuted}
             loop
@@ -242,17 +244,17 @@ const MicroLearningPlayer = (
               right: 20,
               background: "rgba(0, 0, 0, 0.5)",
               borderRadius: "50%",
-              padding: "10px",
+              //   padding: "10px",
               cursor: "pointer",
-              height: "50px",
-              width: "50px",
+              height: "40px",
+              width: "40px",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
             }}
             onClick={toggleMute}
           >
-            <span style={{ color: "white", fontSize: "20px" }}>
+            <span style={{ color: "white", fontSize: "15px" }}>
               {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
             </span>
           </div>
@@ -272,7 +274,7 @@ const MicroLearningPlayer = (
         <div className="learning-box-right">
           <div>
             {" "}
-            <IoEye className="micro-learning-icon" />
+            <IoEyeOutline className="micro-learning-icon" />
             <p>{data?.views}</p>
           </div>
 
@@ -296,7 +298,11 @@ const MicroLearningPlayer = (
           <div>
             {" "}
             {/* <FaRegComment className="micro-learning-icon" /> */}
-            <CommentModal data={data} showReport={showReport} setShowReport={setShowReport} />
+            <CommentModal
+              data={data}
+              showReport={showReport}
+              setShowReport={setShowReport}
+            />
             <p>{data?.commentCounts}</p>
           </div>
 
@@ -411,7 +417,11 @@ const MicroLearningPlayer = (
             />
           </div> */}
           <div>
-            <Menu showReport={showReport} setShowReport={setShowReport} data={data} />
+            <Menu
+              showReport={showReport}
+              setShowReport={setShowReport}
+              data={data}
+            />
           </div>
         </div>
       </div>

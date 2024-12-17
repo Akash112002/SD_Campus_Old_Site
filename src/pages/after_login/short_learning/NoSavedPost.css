@@ -8,13 +8,13 @@
 
 .saved-box-lower {
   display: flex;
-  /* justify-content: center; */
-  align-items: center;
+  align-items: flex-start;
   flex-direction: column;
-  /* padding: 1rem; */
   gap: 1rem;
-  height: 60vh;
+  padding: 1rem;
+  height: 33rem;
   overflow: scroll;
+  width: 100%;
 }
 
 .saved-box {
@@ -23,10 +23,12 @@
   border-radius: 10px;
 }
 
-.saved-box-lower>img {
+.saved-box-lower > img {
   width: 8rem;
 }
 
 .saved-box-upper {
   padding: 1rem;
+  font-weight: 600;
+  font-size: 1.3rem;
 }

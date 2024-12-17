@@ -29,7 +29,6 @@ const NoSavedPost = () => {
 
                 <div className="saved-box-lower">
                   <SavedPosts url={noSave} />
-
                 </div>
               </div>
             </div>

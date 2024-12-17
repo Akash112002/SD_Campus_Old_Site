@@ -117,17 +117,17 @@ const SideBar = () => {
                     >
                       <Link style={{ color: index2 == 0 ? "#b042f5" : "#000" }}>
                         {" "}
-                        {/* <GoHome
+                        <GoHome
                           className="drawer_icon"
                           style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
-                        />{" "} */}
-                        <img
+                        />{" "}
+                        {/* <img
                           src={homeIcon}
                           alt="learning"
                           className="drawer_icon"
-                          // style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
-                          // style={{ color: "blue" }}
-                        />
+                          style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
+                          style={{ color: "blue" }}
+                        /> */}
                         <Tooltip title="Home" placement="right-end">
                           Home
                         </Tooltip>

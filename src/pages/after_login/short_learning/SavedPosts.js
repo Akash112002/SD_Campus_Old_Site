@@ -6,67 +6,82 @@ import { IoEye } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
 
 const SavedPosts = ({ url }) => {
-
   //context
-  const { savedShortVideosData,
-    mySaved } = useContext(CoursesData)
+  const { savedShortVideosData, mySaved } = useContext(CoursesData);
 
   //api call
   useEffect(() => {
-    mySaved()
-  }, [])
-
+    mySaved();
+  }, []);
 
   //loading
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     if (savedShortVideosData) {
-      setLoading(false)
+      setLoading(false);
     }
-  }, [savedShortVideosData])
+  }, [savedShortVideosData]);
 
-
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
-
     <>
       <div>
         {loading && <Loader />}
         <div className="saved-post-parent">
-          {!loading && (savedShortVideosData?.shorts?.length > 0 ? savedShortVideosData?.shorts?.map((item, index) => {
-            return (<>
-              <div key={index} style={{ width: '31%' }} onClick={() => {
-                navigate(`/learning/short-learning/short/${item?.id}`)
-              }}>
-                <div className="reel-container">
-                  {" "}
-                  <div className="main-page-img-container">
-                    {" "}
-                    <video src={item?.urls[2]?.url} style={{ borderRadius: '5px' }} />
-
-                    {/* <img src={item.poster} alt="poster" /> */}
-                    <div className="black-shadow2"></div>
-                    <div className="reel-detail">
-                      {" "}
-                      <p>{item.title}</p>
-                      <p
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "4px",
-                        }}
-                      >
-                        <IoEye />
-                        {item.views}
-                      </p>
+          {!loading &&
+            (savedShortVideosData?.shorts?.length > 0 ? (
+              savedShortVideosData?.shorts?.map((item, index) => {
+                return (
+                  <>
+                    <div
+                      key={index}
+                      style={{ width: "100%" }}
+                      onClick={() => {
+                        navigate(`/learning/short-learning/short/${item?.id}`);
+                      }}
+                    >
+                      <div className="reel-container">
+                        {" "}
+                        <div className="main-page-img-container">
+                          {" "}
+                          <video
+                            src={item?.urls[2]?.url}
+                            style={{ borderRadius: "5px" }}
+                          />
+                          {/* <img src={item.poster} alt="poster" /> */}
+                          <div className="black-shadow2"></div>
+                          <div className="reel-detail">
+                            {" "}
+                            <p>{item.title}</p>
+                            <p
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "4px",
+                              }}
+                            >
+                              <IoEye />
+                              {item.views}
+                            </p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                </div>
+                  </>
+                );
+              })
+            ) : (
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                }}
+              >
+                <img src={url} alt="nosave" style={{ width: "8rem" }} />
+                <p>No Save Post Found!</p>
               </div>
-            </>)
-          }) : <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}><img src={url} alt="nosave" style={{ width: '8rem' }} />
-            <p>No Save Post Found!</p></div>)}
+            ))}
         </div>
       </div>
     </>
