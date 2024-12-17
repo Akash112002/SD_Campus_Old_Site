@@ -232,7 +232,6 @@ const CourseDetails = ({ from_after }) => {
 
   return (
     <>
-      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -260,28 +259,7 @@ const CourseDetails = ({ from_after }) => {
         <Meta name="twitter:description" content={course?.data?.batchName} />
         <Meta name=" twitter:image" content={course?.data?.banner} />
       </HeadProvider>
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "http://schema.org/",
-            "@type": "Course",
-            name: `${course?.data?.batchName}`,
-            image: course?.data?.banner,
-            description: course?.data?.description,
-            url: location.href,
-            offers: {
-              "@type": "Offer",
-              priceCurrency: `INR`,
-              price: course?.data?.discount,
-              availability: `In Stock`,
-              seller: {
-                "@type": "Organization",
-                name: "SD Campus",
-              },
-            },
-          })}
-        </script>
-      </Helmet>
+      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_upper_header">
