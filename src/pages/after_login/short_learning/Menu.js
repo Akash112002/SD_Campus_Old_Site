@@ -59,16 +59,19 @@ export default function BasicMenu({ showReport, setShowReport, data }) {
           <div className="menu-item-lower">
             <div
               onClick={() => {
-                navigate("/learning/saved-post/10");
+                localStorage.setItem("index", 6);
+                navigate("/learning/saved-post/6");
               }}
             >
               <p>View Saved</p> <MdBookmark />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
-            <div onClick={() => {
-              setShowReport({ show: true, type: "post", data: data });
-              handleClose()
-            }}>
+            <div
+              onClick={() => {
+                setShowReport({ show: true, type: "post", data: data });
+                handleClose();
+              }}
+            >
               <p>Report</p> <MdReportGmailerrorred />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
