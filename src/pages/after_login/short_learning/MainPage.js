@@ -17,6 +17,11 @@ import { useSwipeable } from "react-swipeable";
 import MicroLearningPlayer from "../../../components/MicroLearningPlayer/MicroLearningPlayer";
 import { ToastBar, Toaster } from "react-hot-toast";
 import { HeadProvider, Title } from "react-head";
+import { IoMdArrowRoundBack } from "react-icons/io";
+import Stack from "@mui/material/Stack";
+import { Skeleton } from "@mui/material";
+import upIcon from "../../../assets/short-learning/shorts-up.svg";
+import downIcon from "../../../assets/short-learning/shorts-down.svg";
 
 const MainPage = () => {
   const {
@@ -29,6 +34,7 @@ const MainPage = () => {
   const { videoId } = useParams(); // Get the current video ID from the URL
   const navigate = useNavigate();
   const videoRefs = useRef([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (shortVideosData) {
@@ -47,6 +53,7 @@ const MainPage = () => {
         setCurrentIndexNumber(0);
         // navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
       }
+      setLoading(false);
     }
   }, [videoId, navigate, shortVideosData]);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
@@ -179,93 +186,90 @@ const MainPage = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="main-wrapper">
-            <>akash</>
+            <div className="up-arrow-container">
+              <img src={upIcon} alt="" />
+            </div>
             <div className="main-container">
-              {shortVideosData?.shorts?.map((video, index) => (
-                <div className="learning-box" key={index}>
-                  <div className="learning-box-left">
-                    <div className="learning-img-container">
-                      {" "}
-                      <MicroLearningPlayer
-                        from="feed"
-                        setInViewData={setInViewData}
-                        key={index}
-                        currInd={{
-                          ind: index,
-                          show: index === currentIndexNumber,
-                        }}
-                        setCurrentIndex={setCurrentIndex}
-                        setCurrentIndexNumber={setCurrentIndexNumber}
-                        data={video}
-                        src={video?.urls}
-                        ref={(el) => (videoRefs.current[index] = el)}
+              {loading && (
+                <div>
+                  <Skeleton
+                    variant="rectangular"
+                    width={320}
+                    height={600}
+                    sx={{ borderRadius: "10px" }}
+                  />
+
+                  <div>
+                    <div
+                      style={{
+                        display: "flex",
+                        width: "100%",
+                        alignItems: "center",
+                        gap: "10px",
+                        marginTop: "5px",
+                      }}
+                    >
+                      <Skeleton variant="circular" width={40} height={40} />
+                      <Skeleton
+                        variant="text"
+                        sx={{ fontSize: "1rem" }}
+                        style={{ width: "100%" }}
                       />
-                      {/* <img src={video.poster} alt="poster" /> */}
+                    </div>
+                    <Skeleton variant="text" sx={{ fontSize: "1rem" }} />
+                  </div>
+                </div>
+              )}
+              {!loading &&
+                shortVideosData?.shorts?.map((video, index) => (
+                  <div className="learning-box" key={index}>
+                    <div className="learning-box-left">
                       <div
-                        className="black-shadow"
-                        style={{ width: "360px" }}
-                      ></div>
-                      <div className="learnig-descrip">
-                        <div
-                          onClick={() => {
-                            localStorage.setItem("index", 6);
-                            navigate(
-                              `/learning/learning-profile/${video?.channel?.id}`
-                            );
+                        className="learning-img-container"
+                        style={{ marginTop: "2rem" }}
+                      >
+                        {" "}
+                        <MicroLearningPlayer
+                          from="feed"
+                          setInViewData={setInViewData}
+                          key={index}
+                          currInd={{
+                            ind: index,
+                            show: index === currentIndexNumber,
                           }}
-                        >
-                          {" "}
-                          <img src={video.channel.profile} />
-                          <h2>{video.title}</h2>
+                          setCurrentIndex={setCurrentIndex}
+                          setCurrentIndexNumber={setCurrentIndexNumber}
+                          data={video}
+                          src={video?.urls}
+                          ref={(el) => (videoRefs.current[index] = el)}
+                        />
+                        {/* <img src={video.poster} alt="poster" /> */}
+                        <div
+                          className="black-shadow"
+                          style={{ width: "360px" }}
+                        ></div>
+                        <div className="learnig-descrip">
+                          <div
+                            onClick={() => {
+                              localStorage.setItem("index", 6);
+                              navigate(
+                                `/learning/learning-profile/${video?.channel?.id}`
+                              );
+                            }}
+                          >
+                            {" "}
+                            <img src={video.channel.profile} />
+                            <h2>{video.title}</h2>
+                          </div>
+                          <p>{video.description}</p>
                         </div>
-                        <p>{video.description}</p>
                       </div>
                     </div>
                   </div>
-                  {/* <div className="learning-box-right">
-                    <div>
-                      {" "}
-                      <IoEye className="micro-learning-icon" />
-                      <p>{video?.views}</p>
-                    </div>
-
-                    <div>
-                      {" "}
-                      {video?.isLiked ? <IoMdHeart className="micro-learning-icon" /> : <IoMdHeartEmpty className="micro-learning-icon" />}
-                      <p>{video?.likes}</p>
-                    </div>
-
-                    <div>
-                      {" "}
-                      <FaRegComment className="micro-learning-icon" />
-                      <p>{video?.commentCounts}</p>
-                    </div>
-
-                    <div>
-                      {" "}
-                      <PiShareFatLight className="micro-learning-icon" />
-                      <p>{video?.shareCount}</p>
-                    </div>
-
-                    <div
-                      onClick={() => {
-                       
-                      }}
-                    >
-                      {" "}
-                      {savedDetail[index]?.isSaved ? <MdBookmark onClick={() => handleSaveOrUnsave(video?.id, index, savedDetail[index]?.isSaved)} className="micro-learning-icon" /> : <MdOutlineBookmarkBorder onClick={() => handleSaveOrUnsave(video?.id, index, savedDetail[index]?.isSaved)} className="micro-learning-icon" />}
-                      <p>Save</p>
-                    </div>
-                    <div>
-                      {" "}
-                      <BsThreeDots className="micro-learning-icon" onClick={() => {
-                        navigate("/learning/saved-post/10");
-                      }} />
-                      
-                    </div>
-                  </div> */}
-                </div>
-              ))}
+                ))}
+            </div>
+            <div className="down-arrow-container">
+              <img src={downIcon} alt="downicon" />
             </div>
           </div>
         </div>

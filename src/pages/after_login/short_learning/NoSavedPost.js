@@ -5,9 +5,13 @@ import SideBar from "../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import noSave from "../../../assets/short-learning/nosave.png";
 import SavedPosts from "./SavedPosts";
+import { IoMdArrowRoundBack } from "react-icons/io";
+import { useNavigate } from "react-router-dom";
 
 const NoSavedPost = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
+
+  const navigate = useNavigate();
   return (
     <>
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
@@ -22,6 +26,12 @@ const NoSavedPost = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="saved-post-wrapper">
+            <div className="back-btn">
+              <IoMdArrowRoundBack
+                className="back-arrow-btn"
+                onClick={() => navigate(-1)}
+              />
+            </div>{" "}
             <div className="saved-post-container">
               <div className="saved-box">
                 <div className="saved-box-upper">All Saved Posts </div>

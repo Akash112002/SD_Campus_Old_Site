@@ -3,6 +3,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  position: relative;
 }
 
 .short-left {
@@ -37,7 +38,7 @@
   padding: 1.5rem 2rem;
   background: #f2ecff;
   border-radius: 10px;
-  width: 53rem;
+  width: 57rem;
 }
 
 .short-right {
@@ -114,7 +115,7 @@
   border: 1px solid #dfdfdf;
   border-radius: 5px;
   margin-top: 2rem;
-  width: 53rem;
+  width: 57rem;
   box-shadow: 1px 2px 10px 1px rgba(111, 110, 110, 0.1);
 }
 
@@ -158,4 +159,21 @@
 .reel-detail > p {
   opacity: 100%;
   color: #fff;
+}
+
+.share_modal3 {
+  position: absolute;
+  height: 250px;
+  width: 170px;
+  border: 1px solid lightgray;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  right: 15%;
+  top: 12%;
+  background-color: white;
+  box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
+  z-index: 100;
 }

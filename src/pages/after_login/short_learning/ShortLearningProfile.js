@@ -20,6 +20,7 @@ import { RiTwitterXFill } from "react-icons/ri";
 import { FaWhatsappSquare } from "react-icons/fa";
 import { TbShare3 } from "react-icons/tb";
 import { HeadProvider, Title } from "react-head";
+import { IoMdArrowRoundBack } from "react-icons/io";
 
 const ShortLearningProfile = () => {
   //channel id from url
@@ -71,7 +72,7 @@ const ShortLearningProfile = () => {
         <Title>Channel - SD Campus </Title>
       </HeadProvider>
       {showShareModal && (
-        <div className="share_modal" style={{}}>
+        <div className="share_modal3" style={{}}>
           <CancelIcon
             className="share_modal_cancel"
             onClick={() => {
@@ -146,6 +147,12 @@ const ShortLearningProfile = () => {
             <Loader />
           ) : (
             <div className="short-learning-wrapper">
+              <div className="back-btn">
+                <IoMdArrowRoundBack
+                  className="back-arrow-btn"
+                  onClick={() => navigate(-1)}
+                />
+              </div>
               <div className="short-learning-container">
                 <div className="short-learning-upper">
                   <div className="short-left">
@@ -243,7 +250,7 @@ const ShortLearningProfile = () => {
                             {" "}
                             <video
                               src={item?.urls[2]?.url}
-                              style={{ borderRadius: "5px" }}
+                              style={{ borderRadius: "5px", height: "19rem" }}
                             />
                             {/* <img src={item.poster} alt="poster" /> */}
                             <div className="black-shadow2"></div>

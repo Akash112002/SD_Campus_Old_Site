@@ -4,6 +4,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import Loader from "../../../components/Loader/Loader";
 import { IoEye } from "react-icons/io5";
 import { useNavigate } from "react-router-dom";
+import { IoMdArrowRoundBack } from "react-icons/io";
 
 const SavedPosts = ({ url }) => {
   //context
@@ -41,7 +42,6 @@ const SavedPosts = ({ url }) => {
                       }}
                     >
                       <div className="reel-container">
-                        {" "}
                         <div className="main-page-img-container">
                           {" "}
                           <video

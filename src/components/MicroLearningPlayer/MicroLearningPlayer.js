@@ -184,14 +184,14 @@ const MicroLearningPlayer = (
       <div
         ref={reff}
         style={{
-          height: "86vh",
+          //   height: "86vh",
           position: "relative",
           overflow: "hidden",
           display: "flex",
-          alignItems: "center",
           justifyContent: "center",
           borderRadius: "10px",
           // background: 'black'
+          marginTop: "1rems",
         }}
       >
         <div style={{ width: "360px", position: "relative" }}>
@@ -328,7 +328,7 @@ const MicroLearningPlayer = (
           </div>
 
           {showShareModal && data.id == showShareModalLink?.id && (
-            <div className="share_modal" style={{}}>
+            <div className="share_modal2" style={{}}>
               <CancelIcon
                 className="share_modal_cancel"
                 onClick={() => {
