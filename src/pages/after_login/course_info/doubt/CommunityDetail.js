@@ -285,10 +285,9 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
+      !isEditComment?.replyComment &&
+      isEditComment?.data?.image
   );
-
 
   return (
     <div className="doubt-detail">
@@ -524,7 +523,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-edit"
                                         onClick={() => {
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
                                           setIsEditComment({
                                             show: true,
                                             data: item,
@@ -544,7 +543,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-delete"
                                         onClick={() => {
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
                                           setDeleteHelperState({
                                             type: "comment",
                                             data: item,
@@ -567,7 +566,7 @@ export default function CommunityDetail({
                                       <Typography
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
                                           setShowReport({
                                             show: true,
                                             type: "comment",
@@ -668,7 +667,7 @@ export default function CommunityDetail({
                                                 {i?.isMyReplyComment && (
                                                   <Typography
                                                     onClick={() => {
-                                                      setAnchorElReply(null)
+                                                      setAnchorElReply(null);
                                                       setIsEditComment({
                                                         show: true,
                                                         data: i,
@@ -687,7 +686,7 @@ export default function CommunityDetail({
                                                   <Typography
                                                     onClick={(e) => {
                                                       e.stopPropagation();
-                                                      setAnchorElReply(null)
+                                                      setAnchorElReply(null);
 
                                                       setDeleteHelperState({
                                                         type: "replyComment",
@@ -711,7 +710,7 @@ export default function CommunityDetail({
                                                 {!i?.isMyReplyComment && (
                                                   <Typography
                                                     onClick={() => {
-                                                      setAnchorElReply(null)
+                                                      setAnchorElReply(null);
 
                                                       setShowReport({
                                                         show: true,
