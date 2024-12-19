@@ -361,14 +361,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                   "utm_medium",
                                   `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
                                 );
-                                console.log(
-                                  "utm_medium",
-                                  `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
-                                );
-                                console.log(
-                                  "utm_source",
-                                  `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
-                                );
+
                                 Cookies.set(
                                   "utm_source",
                                   `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`

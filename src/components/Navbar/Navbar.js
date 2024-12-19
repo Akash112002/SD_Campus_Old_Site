@@ -394,7 +394,7 @@ const Navbar = ({ from, campaign }) => {
             </>
           )} */}
 
-          <div style={{ padding: "10px" }}>
+          <div>
             <Popover
               id={id}
               open={open}
@@ -464,7 +464,7 @@ const Navbar = ({ from, campaign }) => {
                   </Typography>
                   <div
                     className="login_signup  "
-                    style={{ padding: "10px 10px" }}
+                    style={{ padding: "10px" }}
                     onClick={handleLogout}
                   >
                     <p

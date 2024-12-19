@@ -3,12 +3,16 @@ import "./AboutUs.css";
 import NavBar from "../NavBar/NavBar";
 import SideBar from "../../../components/Sidebar/SideBar";
 import { CoursesData } from "../../../context/courses/Courses";
+import { HeadProvider, Title } from "react-head";
 
 const AboutUs = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
 
   return (
     <>
+      <HeadProvider>
+        <Title>About Us - SD Campus </Title>
+      </HeadProvider>
       <NavBar width={isSidebarExpanded ? 250 : 93} />
       <div>
         {" "}

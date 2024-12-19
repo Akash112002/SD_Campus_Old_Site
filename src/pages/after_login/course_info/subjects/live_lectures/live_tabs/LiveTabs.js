@@ -111,27 +111,27 @@ export default function LiveTabs({
             <Tab
               icon={<TbFileDescription className="tab_icon" />}
               label="Comments"
-              {...a11yProps(1)}
+              {...a11yProps(lectureDetails?.LiveOrRecorded == "Recorded" && 1)}
               className="custom-tab"
             />
           )}
           <Tab
             icon={<MdOutlineSnippetFolder className="tab_icon" />}
             label="Resources"
-            {...a11yProps(2)}
+            {...a11yProps(lectureDetails?.LiveOrRecorded == "Recorded" ? 2 : 1)}
             className="custom-tab"
           />
           <Tab
             icon={<FaRegStar className="tab_icon" />}
             label="Rating"
-            {...a11yProps(3)}
+            {...a11yProps(lectureDetails?.LiveOrRecorded == "Recorded" ? 3 : 2)}
             onClick={() => setModalOpen(true)}
             className="custom-tab"
           />
           <Tab
             icon={<IoWarningOutline className="tab_icon" />}
             label="Report"
-            {...a11yProps(4)}
+            {...a11yProps(lectureDetails?.LiveOrRecorded == "Recorded" ? 4 : 3)}
             className="custom-tab"
           />
         </Tabs>
@@ -139,7 +139,7 @@ export default function LiveTabs({
       <CustomTabPanel value={value} index={0}>
         <LiveInfo lectureDetails={lectureDetails} />
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={1}>
+      <CustomTabPanel value={value} index={lectureDetails?.LiveOrRecorded == "Recorded" && 1}>
         {!isChatVisible && lectureDetails?.LiveOrRecorded == "Recorded" && (
           <div className="chat-box">
             <div className="inner_chat" style={{
@@ -673,7 +673,7 @@ export default function LiveTabs({
           </div>
         )}
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={2}>
+      <CustomTabPanel value={value} index={lectureDetails?.LiveOrRecorded == "Recorded" ? 2 : 1}>
         {lectureDetails?.material?.fileLoc || lectureDetails?.dpp?.fileLoc ? (
           <div className="live_dpp_pdf">
             {lectureDetails?.material?.fileName && (
@@ -697,7 +697,7 @@ export default function LiveTabs({
           </div>
         )}
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={3}>
+      <CustomTabPanel value={value} index={lectureDetails?.LiveOrRecorded == "Recorded" ? 3 : 2}>
         <ReviewModal
           modalOpen={modalOpen}
           setModalOpen={setModalOpen}
@@ -705,7 +705,7 @@ export default function LiveTabs({
           setValue={setValue}
         />
       </CustomTabPanel>
-      <CustomTabPanel value={value} index={4}>
+      <CustomTabPanel value={value} index={lectureDetails?.LiveOrRecorded == "Recorded" ? 4 : 3}>
         <Report lectureDetails={lectureDetails} />
       </CustomTabPanel>
     </Box>

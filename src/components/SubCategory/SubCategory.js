@@ -1,8 +1,10 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./SubCategory.css";
 import { useNavigate, useParams } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { CoursesData } from "../../context/courses/Courses";
+import { FaCircleChevronLeft } from "react-icons/fa6";
+import { FaCircleChevronRight } from "react-icons/fa6";
 
 const SubCategory = ({ data, from }) => {
   //slugs
@@ -80,11 +82,27 @@ const SubCategory = ({ data, from }) => {
   }, [subCategorySlug]);
 
   //navigation
+  const containerRef = useRef(null);
+  const handleArrowClick = (direction) => {
+    if (!data?.subCategories?.length) return;
+
+    const newIndex = direction === "left" ? Math.max(index - 1, -1) : Math.min(index + 1, data.subCategories.length - 1);
+    setIndex(newIndex);
+
+    const targetElement = containerRef.current.querySelectorAll(".sub_cat_parent > div")[newIndex + 1]; // +1 for "All"
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth", inline: "center" });
+    }
+  };
   const navigate = useNavigate();
   return (
     <>
+      <div className="category-left-icon" onClick={() => handleArrowClick("left")}>
+        {" "}
+        <FaCircleChevronLeft className="category-left-icon" />
+      </div>
       {data?.subCategories?.length > 0 && (
-        <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`}>
+        <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`} ref={containerRef}>
           <div
             className={index == -1 ? "active_sub_cat" : ""}
             onClick={() => {
@@ -129,6 +147,7 @@ const SubCategory = ({ data, from }) => {
           {data?.subCategories?.map((item, idx) => {
             return (
               <div
+                key={idx}
                 className={index == item?.slug ? "active_sub_cat" : ""}
                 onClick={() => {
                   setIndex(item?.slug);
@@ -163,7 +182,13 @@ const SubCategory = ({ data, from }) => {
                     navigate(
                       `/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
                       }`,
-                      { state: { id: item?.id, name: item?.title, from: 'sub' } }
+                      {
+                        state: {
+                          id: item?.id,
+                          name: item?.title,
+                          from: "sub",
+                        },
+                      }
                     );
                   }
                 }}
@@ -174,6 +199,9 @@ const SubCategory = ({ data, from }) => {
           })}
         </div>
       )}
+      <div className="category-right-icon" onClick={() => handleArrowClick("right")}>
+        <FaCircleChevronRight />
+      </div>
     </>
   );
 };

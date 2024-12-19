@@ -70,8 +70,8 @@ const DropdownOption = ({
           }}
         >
           {selectedCategory != "" &&
-            selectedCategory !== "All" &&
-            selectedCategory !== null
+          selectedCategory !== "All" &&
+          selectedCategory !== null
             ? selectedCategory
             : "All Courses"}{" "}
           <ArrowDropDownIcon className="arrow_down" />
@@ -194,9 +194,10 @@ const DropdownOption = ({
                                     setSelectedCategoryId(item?.id);
                                     setDropDownCategory(item?.slug);
                                     navigate(
-                                      `/learning/${item?.slug !== ""
-                                        ? item?.slug
-                                        : "category"
+                                      `/learning/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
                                       }`,
                                       {
                                         state: {
@@ -207,9 +208,10 @@ const DropdownOption = ({
                                     );
                                   } else {
                                     navigate(
-                                      `/${item?.slug !== ""
-                                        ? item?.slug
-                                        : "category"
+                                      `/${
+                                        item?.slug !== ""
+                                          ? item?.slug
+                                          : "category"
                                       }`,
                                       {
                                         state: {
@@ -229,8 +231,8 @@ const DropdownOption = ({
                             {item?.subCategories?.length > 0 && (
                               <div>
                                 {show &&
-                                  window.innerWidth < 500 &&
-                                  subCategoryShow?.data?.id == item?.id ? (
+                                window.innerWidth < 500 &&
+                                subCategoryShow?.data?.id == item?.id ? (
                                   <FaAngleDown
                                     className="explore-icon"
                                     onClick={() => {
@@ -331,14 +333,16 @@ const DropdownOption = ({
                                                 subCategoryShow?.data?.slug
                                               );
                                               navigate(
-                                                `/learning/${subCategoryShow?.data
-                                                  ?.slug !== ""
-                                                  ? subCategoryShow?.data
-                                                    ?.slug
-                                                  : "category"
-                                                }/${item?.slug !== ""
-                                                  ? item?.slug
-                                                  : "category"
+                                                `/learning/${
+                                                  subCategoryShow?.data
+                                                    ?.slug !== ""
+                                                    ? subCategoryShow?.data
+                                                        ?.slug
+                                                    : "category"
+                                                }/${
+                                                  item?.slug !== ""
+                                                    ? item?.slug
+                                                    : "category"
                                                 }`,
                                                 {
                                                   state: {
@@ -349,14 +353,16 @@ const DropdownOption = ({
                                               );
                                             } else {
                                               navigate(
-                                                `/${subCategoryShow?.data
-                                                  ?.slug !== ""
-                                                  ? subCategoryShow?.data
-                                                    ?.slug
-                                                  : "category"
-                                                }/${i?.slug !== ""
-                                                  ? i?.slug
-                                                  : "category"
+                                                `/${
+                                                  subCategoryShow?.data
+                                                    ?.slug !== ""
+                                                    ? subCategoryShow?.data
+                                                        ?.slug
+                                                    : "category"
+                                                }/${
+                                                  i?.slug !== ""
+                                                    ? i?.slug
+                                                    : "category"
                                                 }`,
                                                 {
                                                   state: {
@@ -441,19 +447,23 @@ const DropdownOption = ({
                                   subCategoryShow?.data?.slug
                                 );
                                 navigate(
-                                  `/learning/${subCategoryShow?.data?.slug !== ""
-                                    ? subCategoryShow?.data?.slug
-                                    : "category"
-                                  }/${item?.slug !== "" ? item?.slug : "category"
+                                  `/learning/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );
                               } else {
                                 navigate(
-                                  `/${subCategoryShow?.data?.slug !== ""
-                                    ? subCategoryShow?.data?.slug
-                                    : "category"
-                                  }/${item?.slug !== "" ? item?.slug : "category"
+                                  `/${
+                                    subCategoryShow?.data?.slug !== ""
+                                      ? subCategoryShow?.data?.slug
+                                      : "category"
+                                  }/${
+                                    item?.slug !== "" ? item?.slug : "category"
                                   }`,
                                   { state: { id: item?.id, name: item?.name } }
                                 );

@@ -3,7 +3,7 @@ import SideBar from "../../../../components/Sidebar/SideBar";
 import "./ViewMore.css";
 import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
-import { useParams } from "react-router-dom";
+import { useLocation, useParams } from "react-router-dom";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
 
 const ViewMore = () => {
@@ -15,6 +15,9 @@ const ViewMore = () => {
   useEffect(() => {
     getCourses(slug);
   }, []);
+
+  const location = useLocation()
+
   return (
     <>
       <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
@@ -36,10 +39,13 @@ const ViewMore = () => {
             className="view_more_wrapper"
             style={{ padding: isSidebarExpanded && "0rem 7rem" }}
           >
-            <CourseExamBox
-              from="after-login"
-              courses={courses?.data?.batches}
-            />
+            <div className="viewmore-upper">
+              <h1>Offering Courses {location.state.category !== '' && `for ${location.state.category}`}</h1>
+              <CourseExamBox
+                from="after-login"
+                courses={courses?.data?.batches}
+              />
+            </div>
           </div>
         </div>
       </div>

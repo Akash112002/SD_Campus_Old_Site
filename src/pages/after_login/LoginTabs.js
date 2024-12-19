@@ -6,7 +6,7 @@ import Typography from "@mui/material/Typography";
 import Box from "@mui/material/Box";
 import PaidCourses from "./After_login_courses/PaidCourses";
 import FreeCourses from "./After_login_courses/FreeCourses";
-import '../../pages/after_login/my_courses/MyCourses.css'
+import "../../pages/after_login/my_courses/MyCourses.css";
 import { pushToDataLayer } from "../../gtm/gtm";
 
 function CustomTabPanel(props) {
@@ -49,17 +49,16 @@ export default function AfterLoginTabs({ from }) {
     setValue(newValue);
   };
   React.useEffect(() => {
-
     if (value) {
       pushToDataLayer({
-        ecommerce: null,  // Clear the previous ecommerce object.
+        ecommerce: null, // Clear the previous ecommerce object.
       });
       pushToDataLayer({
         event: "select_batch_type",
-        active_batch_type: value == 0 ? 'Paid Courses' : 'Free Courses'
+        active_batch_type: value == 0 ? "Paid Courses" : "Free Courses",
       });
     }
-  }, [value])
+  }, [value]);
 
   return (
     <Box sx={{ width: "100%" }}>
@@ -70,11 +69,20 @@ export default function AfterLoginTabs({ from }) {
           aria-label="basic tabs example"
           textColor="secondary"
           indicatorColor="secondary"
-        // sx={{ width: '100px' }}
+          centered
+          // sx={{ width: '100px' }}
         >
           {/* <Tab label="All" {...a11yProps(0)} /> */}
-          <Tab label="Paid Courses" {...a11yProps(0)} className="after-login-mycourses-tab" />
-          <Tab label="Free Courses" {...a11yProps(1)} className="after-login-mycourses-tab" />
+          <Tab
+            label="Paid Courses"
+            {...a11yProps(0)}
+            className="after-login-mycourses-tab"
+          />
+          <Tab
+            label="Free Courses"
+            {...a11yProps(1)}
+            className="after-login-mycourses-tab"
+          />
         </Tabs>
       </Box>
       {/* <CustomTabPanel value={value} index={0}>

@@ -1,6 +1,7 @@
 .courses_description_wrapper {
   margin-top: 2rem;
 }
+
 .courses_description_container {
   display: flex;
   justify-content: space-between;
@@ -15,12 +16,12 @@
   width: 30%;
 }
 
-.courses_description_wrapper > h1 {
+.courses_description_wrapper>h1 {
   font-weight: 600;
   font-size: 1.6rem;
 }
 
-.course_description_left > .course_description {
+.course_description_left>.course_description {
   margin-top: 2rem;
   font-size: 1.1rem;
   box-shadow: 0px 0px 8px 1px rgba(113, 112, 112, 0.1);
@@ -30,21 +31,21 @@
   -ms-border-radius: 5px;
   -o-border-radius: 5px;
   padding: 1rem 2rem;
-  color: var(--textGray);
+  /* color: var(--textGray); */
   font-weight: 500;
 }
 
-.course_description > h1 {
+.course_description>h1 {
   font-size: 1.6rem;
   font-weight: 600;
   color: var(--primaryColor);
 }
 
-.course_description > p {
+.course_description>p {
   margin-bottom: 1rem;
 }
 
-.course_description > ol {
+.course_description>ol {
   margin-left: 2rem;
   margin-bottom: 2rem;
 }
@@ -65,11 +66,12 @@
   gap: 0.7rem;
   text-align: center;
 }
-.free_counselling_up > h2 {
+
+.free_counselling_up>h2 {
   font-weight: 600;
 }
 
-.free_counselling_up > p {
+.free_counselling_up>p {
   font-weight: 500;
 }
 
@@ -80,7 +82,7 @@
   gap: 1rem;
 }
 
-.free_counselling_down > input {
+.free_counselling_down>input {
   padding: 0.8rem;
   outline: none;
   border-radius: 5px;
@@ -183,11 +185,11 @@
     width: 100%;
   }
 
-  .courses_description_wrapper > h1 {
+  .courses_description_wrapper>h1 {
     font-size: 1.3rem;
   }
 
-  .courses_description_wrapper > .course_description {
+  .courses_description_wrapper>.course_description {
     font-size: 0.9rem;
   }
 
@@ -195,13 +197,13 @@
     margin-top: -1px;
   }
 
-  .course_description > h1 {
+  .course_description>h1 {
     font-size: 1.3rem;
   }
 }
 
 @media (max-width: 550px) {
-  .course_description > p {
+  .course_description>p {
     font-size: 1rem;
   }
 
@@ -211,7 +213,7 @@
 }
 
 @media (max-width: 350px) {
-  .course_description > p {
+  .course_description>p {
     font-size: 0.9rem;
   }
 

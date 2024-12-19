@@ -35,7 +35,8 @@ const Home = ({ from, todayClasses }) => {
     setDropDownCategory,
     banner,
     getBanner,
-    selectedCategoryId, isSidebarExpanded
+    selectedCategoryId,
+    isSidebarExpanded,
   } = useContext(CoursesData);
 
   const handleSubscribeClick = (subscribeLink) => () => {
@@ -149,7 +150,7 @@ const Home = ({ from, todayClasses }) => {
         {todayClasses?.length > 0 && (
           <TodayClasses todayClasses={todayClasses} />
         )}
-        <div className="offering_courses_wrapper">
+        <div className="offering_courses_wrapper home-courses-wrapper">
           <div>
             <h1>
               Offering Courses{" "}
@@ -167,7 +168,12 @@ const Home = ({ from, todayClasses }) => {
                     `/learning/home/${dropdownCategory == ""
                       ? courses?.data?.batches?.[0]?.category?.slug
                       : dropdownCategory
-                    }/view-more/0`
+                    }/view-more/0`, {
+                    state: {
+                      category: courses?.data?.batches?.[0]?.category?.title
+                      , dropdownCategory: dropdownCategory
+                    }
+                  }
                   )
                 }
               >
@@ -179,7 +185,10 @@ const Home = ({ from, todayClasses }) => {
           <div>
             <CourseExamBox
               from="after-login"
-              courses={courses?.data?.batches?.slice(0, isSidebarExpanded ? 6 : 10)}
+              courses={courses?.data?.batches?.slice(
+                0,
+                isSidebarExpanded ? 6 : 10
+              )}
             />
           </div>
         </div>

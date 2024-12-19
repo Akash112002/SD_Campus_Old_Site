@@ -1,11 +1,5 @@
 import React from "react";
-import { FaRegAddressCard } from "react-icons/fa";
-import { FaRegNoteSticky } from "react-icons/fa6";
-import {
-  MdOutlineCampaign,
-  MdOutlineNoteAlt,
-  MdOutlineRule,
-} from "react-icons/md";
+
 
 const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) => {
 
@@ -30,13 +24,14 @@ const StudyMaterials = ({ setShow, show, course, setValue, selectedValidity }) =
 
           <div className="study_container">
             {course?.data?.batchFeatures?.filter((i) =>
-              ["lecture", "note", "dpp", "announcement", "community"]?.includes(i?.feature)
+              ["lecture", "note", "dpp", "announcement", "community", "doubt", "quiz"]?.includes(i?.feature)
             )?.map((item, index) => {
               return (
                 <div
+                  key={index}
                   className="study_box"
                   onClick={() => {
-                    if (item?.feature == 'community' || item?.feature == 'announcement') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }
+                    if (item?.feature == 'community' || item?.feature == 'doubt' || item?.feature == 'announcement' || item?.feature == 'quiz') { setShow({ classes: false, home: false, lecture: true, type: item?.feature }) }
 
                     else {
                       setShow({ classes: true, home: false, lecture: false, type: item?.feature })

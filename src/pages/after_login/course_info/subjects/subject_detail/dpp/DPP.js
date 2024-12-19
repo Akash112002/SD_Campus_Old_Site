@@ -66,7 +66,10 @@ const DPP = ({ subjectData }) => {
                       <img src={pdfIcon} alt="icon" />
                       <div>
                         <p className="dpp_title">
-                          {item?.res[0]?.resource_title}
+                          {item?.res[0]?.resource_title?.slice(0, 25)}
+                          {item?.res[0]?.resource_title?.length > 25
+                            ? ".."
+                            : ""}
                         </p>
                         <p className="dpp_size">
                           {item?.res[0]?.file?.fileSize}
@@ -84,12 +87,15 @@ const DPP = ({ subjectData }) => {
                               className="close-button"
                               onClick={closeModal}
                             />
-                            {item.res[0].file.fileLoc && item.res[0].file.fileLoc !== "" ? <Viewer
-                              fileUrl={item.res[0].file.fileLoc}
-                              plugins={[defaultLayoutPluginInstance]}
-                            /> : ""
-                            }
-
+                            {item.res[0].file.fileLoc &&
+                            item.res[0].file.fileLoc !== "" ? (
+                              <Viewer
+                                fileUrl={item.res[0].file.fileLoc}
+                                plugins={[defaultLayoutPluginInstance]}
+                              />
+                            ) : (
+                              ""
+                            )}
                           </div>
                         </div>
                       )}
@@ -100,7 +106,9 @@ const DPP = ({ subjectData }) => {
                           openModal();
                         }}
                       >
-                        <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                        <RemoveRedEyeIcon
+                          sx={{ color: "#b142f5", fontSize: "1.2rem" }}
+                        />
                       </span>
                     </div>
                   </div>

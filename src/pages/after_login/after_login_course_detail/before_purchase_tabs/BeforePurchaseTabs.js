@@ -14,6 +14,7 @@ import BeforePurchaseNotes from "../before_purchase_notes/BeforePurchaseNotes";
 import BeforePurchaseDpp from "../before_purchase_dpp/BeforePurchaseDpp";
 import { Padding } from "@mui/icons-material";
 import PrePurchaseCommunity from "../course_details_tabs/PrePurchaseCommunity";
+import PrePurchaseDoubt from "../course_details_tabs/PrePurchaseDoubt";
 import BeforePurchaseAnnoucements from "../before_purchase_announcement/BeforePurchaseAnnouncement";
 import BeforePurchaseQuiz from "../before_purchase_quiz/BeforePurchaseQuiz";
 
@@ -61,8 +62,9 @@ export default function BeforePurchaseTabs({
   show,
   course,
   selectedValidity,
+  setValue
 }) {
-  const [value, setValue] = React.useState(0);
+  // const [value, setValue] = React.useState(0);
 
   const handleChange = (event, newValue) => {
     setValue(newValue);
@@ -88,9 +90,12 @@ export default function BeforePurchaseTabs({
             <h1 className="before-purchase-h1">
               <IoArrowBack
                 onClick={() => {
+                  setValue(1)
                   if (
                     show?.type == "community" ||
-                    show?.type == "announcement"
+                    show?.type == "announcement" ||
+                    show?.type == "doubt"
+                    || show?.type == "quiz"
                   ) {
                     setShow({
                       classes: false,
@@ -110,7 +115,10 @@ export default function BeforePurchaseTabs({
                 }}
                 className="back-arrow-btn"
               />
-              {show?.type == "community" || show?.type == "announcement"
+              {show?.type == "community" ||
+                show?.type == "announcement" ||
+                show?.type == "doubt"
+                || show?.type == "quiz"
                 ? "Go Back"
                 : "All Lectures"}{" "}
             </h1>
@@ -167,11 +175,28 @@ export default function BeforePurchaseTabs({
           />
         )}
 
-        {show?.type == "community" && <PrePurchaseCommunity course={course} />}
+        {show?.type == "community" && <PrePurchaseCommunity
+          course={course}
+          subjectId={subjectId}
+          lockModal={lockModal}
+          setLockModal={setLockModal}
+          selectedValidity={selectedValidity}
+        />}
+        {show?.type == "doubt" && <PrePurchaseDoubt
+          subjectId={subjectId}
+          lockModal={lockModal}
+          setLockModal={setLockModal}
+          selectedValidity={selectedValidity}
+          course={course} />}
         {show?.type == "announcement" && (
           <BeforePurchaseAnnoucements batchSlug={subCategorySlug} />
         )}
-        {/* {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={batchSlug} />} */}
+        {show?.type == 'quiz' && <BeforePurchaseQuiz batchSlug={subCategorySlug} course={course}
+          setLockModal={setLockModal}
+          lockModal={lockModal}
+
+          selectedValidity={selectedValidity}
+        />}
         {/* </CustomTabPanel> */}
       </div>
     </>

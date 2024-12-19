@@ -74,13 +74,15 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                   setShowShareModal(!showShareModal);
                   setShowShareModalLink(
                     `${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
+                  /${data?.categoryDetails?.slug || "category"}/${
+                      data?.slug || "batch-name"
                     }`
                   );
                   navigator.clipboard.writeText(`${window.location.host}
-                  /${data?.categoryDetails?.slug || "category"}/${data?.slug || "batch-name"
-                    }`);
-                  toast.dismiss()
+                  /${data?.categoryDetails?.slug || "category"}/${
+                    data?.slug || "batch-name"
+                  }`);
+                  toast.dismiss();
                   toast.success("Copied");
                 }}
               />
@@ -105,12 +107,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                       batchName: data?.batchName,
                     });
                   }}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "5px",
-                    marginRight: "10px",
-                  }}
+                  className="planner-laptop"
                 >
                   <MdOutlineFileDownload
                     size={18}
@@ -154,7 +151,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
               <div className="info_lower">
                 {/* <img src={data?.banner} alt="poster" /> */}
 
-                <div className="info_description">
+                <div className="info_description ">
                   <p>Start Date : {data?.startingDate}</p>
                   <p> Duration : {data?.duration} Days </p>
                   <p>Batch Details:</p>
@@ -163,7 +160,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                     className="course_description"
                     dangerouslySetInnerHTML={{ __html: data?.description }}
                   />
-                  <div className="phone_btn">
+                  <div className="phone_btn" style={{ padding: "0px" }}>
                     <button
                       style={{
                         display: "flex",
@@ -172,7 +169,11 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                       }}
                     >
                       <MdOutlineFileDownload size={18} />
-                      <a href={data?.planner?.fileLoc} download="My_File.pdf">
+                      <a
+                        href={data?.planner?.fileLoc}
+                        download="My_File.pdf"
+                        style={{ color: "var(--primaryColor)" }}
+                      >
                         {" "}
                         Download Course Planner{" "}
                       </a>
@@ -185,17 +186,15 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
         </div>
 
         <div>
-          {data?.todayLectures?.length > 0 &&
+          {data?.todayLectures?.length > 0 && (
             <TodayClasses todayClasses={data?.todayLectures} />
-          }
+          )}
         </div>
 
         <div>
-          {
-            data?.upcomingLectures?.length > 0 &&
+          {data?.upcomingLectures?.length > 0 && (
             <UpcomingClasses upcomingClasses={data?.upcomingLectures} />
-          }
-
+          )}
         </div>
       </div>
     </>

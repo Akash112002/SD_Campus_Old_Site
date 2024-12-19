@@ -65,7 +65,7 @@
 }
 
 .top_educators_yt_container {
-  padding: 2rem 10px;
+  padding: 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
@@ -357,6 +357,7 @@
 
   .top_educators_yt_container {
     align-items: center;
+    justify-content: center;
   }
 
   .bottom_header_upper > h1 {

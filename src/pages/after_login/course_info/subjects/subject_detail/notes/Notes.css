@@ -136,10 +136,39 @@
   .modal-container {
     height: 70%;
   }
+  .pdf_download_box {
+    width: 95%;
+  }
+
+  .notes_wrapper {
+    padding: 15px 10px;
+  }
+
+  .pdf_left > img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .pdf_right > img {
+    width: 1.5rem;
+  }
+  .pdf_title {
+    font-size: 0.9rem;
+  }
+
+  .eye-btn {
+    font-size: 1.1rem;
+  }
 }
 
 @media (max-width: 380px) {
   .pdf_download_container {
     grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  }
+}
+
+@media (max-width: 350px) {
+  .pdf_download_box {
+    width: 85%;
   }
 }

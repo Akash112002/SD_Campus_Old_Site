@@ -5,6 +5,7 @@ import NavBar from "../../NavBar/NavBar";
 import MyCourses from "../../my_courses/MyCourses";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
+import { HeadProvider, Title } from "react-head";
 
 const MyCoursesAfterLogin = () => {
   const { isSidebarExpanded, loadingForMyCourse, attemptQuiz } =
@@ -28,6 +29,9 @@ const MyCoursesAfterLogin = () => {
   }, [data]);
   return (
     <>
+      <HeadProvider>
+        <Title>My Courses - SD Campus </Title>
+      </HeadProvider>
       <>
         <div className="after_login_wrapper">{/* <MyDrawer /> */}</div>
         <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
