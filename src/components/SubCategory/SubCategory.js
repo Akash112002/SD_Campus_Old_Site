@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import "./SubCategory.css";
 import { useNavigate, useParams } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
@@ -82,15 +82,27 @@ const SubCategory = ({ data, from }) => {
   }, [subCategorySlug]);
 
   //navigation
+  const containerRef = useRef(null);
+  const handleArrowClick = (direction) => {
+    if (!data?.subCategories?.length) return;
+
+    const newIndex = direction === "left" ? Math.max(index - 1, -1) : Math.min(index + 1, data.subCategories.length - 1);
+    setIndex(newIndex);
+
+    const targetElement = containerRef.current.querySelectorAll(".sub_cat_parent > div")[newIndex + 1]; // +1 for "All"
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth", inline: "center" });
+    }
+  };
   const navigate = useNavigate();
   return (
     <>
-      <div className="category-left-icon">
+      <div className="category-left-icon" onClick={() => handleArrowClick("left")}>
         {" "}
         <FaCircleChevronLeft className="category-left-icon" />
       </div>
       {data?.subCategories?.length > 0 && (
-        <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`}>
+        <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`} ref={containerRef}>
           <div
             className={index == -1 ? "active_sub_cat" : ""}
             onClick={() => {
@@ -162,15 +174,13 @@ const SubCategory = ({ data, from }) => {
                     setSelectedCategoryId(data?.id);
                     setDropDownCategory(data?.slug);
                     navigate(
-                      `/learning/${
-                        data?.slug !== "" ? data?.slug : "category"
+                      `/learning/${data?.slug !== "" ? data?.slug : "category"
                       }/${item?.slug !== "" ? item?.slug : "category"}`,
                       { state: { id: item?.id, name: item?.name } }
                     );
                   } else {
                     navigate(
-                      `/${data?.slug !== "" ? data?.slug : "category"}/${
-                        item?.slug !== "" ? item?.slug : "category"
+                      `/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
                       }`,
                       {
                         state: {
@@ -189,7 +199,7 @@ const SubCategory = ({ data, from }) => {
           })}
         </div>
       )}
-      <div className="category-right-icon">
+      <div className="category-right-icon" onClick={() => handleArrowClick("right")}>
         <FaCircleChevronRight />
       </div>
     </>
