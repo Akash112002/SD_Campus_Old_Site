@@ -1,6 +1,7 @@
 .mycourses_wrapper {
   background: #fff;
   min-height: 90vh;
+  margin-top: 10px;
 }
 
 .mycourses_wrapper > img {

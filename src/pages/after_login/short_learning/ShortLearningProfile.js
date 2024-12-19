@@ -163,7 +163,12 @@ const ShortLearningProfile = () => {
                   <div className="short-right">
                     <h1>{channelProfileData?.name}</h1>
                     <p className="short-learning-descrip">
-                      {channelProfileData?.description}{" "}
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: channelProfileData?.description,
+                        }}
+                      ></div>
+
                       <span
                         style={{
                           color: "var(--primaryColor)",

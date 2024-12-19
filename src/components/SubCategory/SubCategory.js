@@ -3,6 +3,8 @@ import "./SubCategory.css";
 import { useNavigate, useParams } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { CoursesData } from "../../context/courses/Courses";
+import { FaCircleChevronLeft } from "react-icons/fa6";
+import { FaCircleChevronRight } from "react-icons/fa6";
 
 const SubCategory = ({ data, from }) => {
   //slugs
@@ -83,6 +85,10 @@ const SubCategory = ({ data, from }) => {
   const navigate = useNavigate();
   return (
     <>
+      <div className="category-left-icon">
+        {" "}
+        <FaCircleChevronLeft className="category-left-icon" />
+      </div>
       {data?.subCategories?.length > 0 && (
         <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`}>
           <div
@@ -156,15 +162,23 @@ const SubCategory = ({ data, from }) => {
                     setSelectedCategoryId(data?.id);
                     setDropDownCategory(data?.slug);
                     navigate(
-                      `/learning/${data?.slug !== "" ? data?.slug : "category"
+                      `/learning/${
+                        data?.slug !== "" ? data?.slug : "category"
                       }/${item?.slug !== "" ? item?.slug : "category"}`,
                       { state: { id: item?.id, name: item?.name } }
                     );
                   } else {
                     navigate(
-                      `/${data?.slug !== "" ? data?.slug : "category"}/${item?.slug !== "" ? item?.slug : "category"
+                      `/${data?.slug !== "" ? data?.slug : "category"}/${
+                        item?.slug !== "" ? item?.slug : "category"
                       }`,
-                      { state: { id: item?.id, name: item?.title, from: 'sub' } }
+                      {
+                        state: {
+                          id: item?.id,
+                          name: item?.title,
+                          from: "sub",
+                        },
+                      }
                     );
                   }
                 }}
@@ -175,6 +189,9 @@ const SubCategory = ({ data, from }) => {
           })}
         </div>
       )}
+      <div className="category-right-icon">
+        <FaCircleChevronRight />
+      </div>
     </>
   );
 };

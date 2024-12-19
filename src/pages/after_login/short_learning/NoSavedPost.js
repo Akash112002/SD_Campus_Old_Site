@@ -26,15 +26,17 @@ const NoSavedPost = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="saved-post-wrapper">
-            <div className="back-btn">
-              <IoMdArrowRoundBack
-                className="back-arrow-btn"
-                onClick={() => navigate(-1)}
-              />
-            </div>{" "}
             <div className="saved-post-container">
               <div className="saved-box">
-                <div className="saved-box-upper">All Saved Posts </div>
+                <div className="saved-box-upper">
+                  <div className="back-btn">
+                    <IoMdArrowRoundBack
+                      className="back-arrow-btn2"
+                      onClick={() => navigate(-1)}
+                    />
+                  </div>{" "}
+                  All Saved Posts{" "}
+                </div>
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
 
                 <div className="saved-box-lower">

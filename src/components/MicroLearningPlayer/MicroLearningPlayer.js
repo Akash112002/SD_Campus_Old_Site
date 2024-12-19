@@ -27,15 +27,7 @@ import CommentModal from "../../pages/after_login/short_learning/CommentModal";
 import ReportBox from "../../pages/after_login/short_learning/ReportBox";
 
 const MicroLearningPlayer = (
-  {
-    src,
-    data,
-    from,
-    currentIndex,
-    setCurrentIndexNumber,
-    currInd,
-
-  },
+  { src, data, from, currentIndex, setCurrentIndexNumber, currInd },
   ref
 ) => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -74,7 +66,6 @@ const MicroLearningPlayer = (
         viewed({ shortId: data?.id });
 
         if (currInd?.show) {
-
           // setCurrentIndex(data?.id)
           // setCurrentIndexNumber(currInd.ind)
         }
@@ -181,6 +172,7 @@ const MicroLearningPlayer = (
         ref={reff}
         style={{
           //   height: "86vh",
+          //   height: "40rem",
           position: "relative",
           overflow: "hidden",
           display: "flex",

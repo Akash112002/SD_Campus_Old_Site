@@ -11,13 +11,9 @@ import { Skeleton } from "@mui/material";
 import upIcon from "../../../assets/short-learning/shorts-up.svg";
 import downIcon from "../../../assets/short-learning/shorts-down.svg";
 
-
 const MainPage = () => {
-  const {
-    getShortVideos,
-    shortVideosData,
-    isSidebarExpanded
-  } = useContext(CoursesData);
+  const { getShortVideos, shortVideosData, isSidebarExpanded } =
+    useContext(CoursesData);
 
   const { videoId } = useParams(); // Get the current video ID from the URL
   const navigate = useNavigate();
@@ -64,11 +60,8 @@ const MainPage = () => {
     }
   }, [shortVideosData]);
 
-
   const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
   const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
-
-
 
   // Lazy loading video when it comes into view
   const loadVideoOnView = (index) => {
@@ -88,12 +81,12 @@ const MainPage = () => {
 
   const containerRef = useRef(null);
 
-
-
-
   const next = () => {
     const container = containerRef.current;
-    if (!container || currentIndexNumber >= shortVideosData?.shorts?.length - 1) {
+    if (
+      !container ||
+      currentIndexNumber >= shortVideosData?.shorts?.length - 1
+    ) {
       return; // No more videos
     }
 
@@ -104,7 +97,7 @@ const MainPage = () => {
     const scrollPosition = newIndex * container.offsetHeight;
     container.scrollTo({
       top: scrollPosition,
-      behavior: 'smooth', // Smooth scroll behavior
+      behavior: "smooth", // Smooth scroll behavior
     });
   };
 
@@ -121,7 +114,7 @@ const MainPage = () => {
     const scrollPosition = newIndex * container.offsetHeight;
     container.scrollTo({
       top: scrollPosition,
-      behavior: 'smooth', // Smooth scroll behavior
+      behavior: "smooth", // Smooth scroll behavior
     });
   };
   const handleScroll = () => {
@@ -136,10 +129,6 @@ const MainPage = () => {
       setCurrentIndexNumber(newIndex);
     }
   };
-
-
-
-
 
   return (
     <>
@@ -159,21 +148,24 @@ const MainPage = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="main-wrapper">
-            <div className="up-arrow-container" onClick={() => {
-              prev()
-            }}>
+            <div
+              className="up-arrow-container"
+              onClick={() => {
+                prev();
+              }}
+            >
               <img src={upIcon} alt="" />
             </div>
-            <div className="main-container"
+            <div
+              className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
-
-              style={{
-                height: "100vh",
-                overflowY: "scroll",
-                scrollSnapType: "y mandatory",
-                position: "relative",
-              }}
+              // style={{
+              //   height: "100vh",
+              //   overflowY: "scroll",
+              //   scrollSnapType: "y mandatory",
+              //   position: "relative",
+              // }}
             >
               {loading && (
                 <div>
@@ -208,7 +200,7 @@ const MainPage = () => {
 
               {!loading &&
                 shortVideosData?.shorts?.map((video, index) => (
-                  <div className="learning-box" key={index}  >
+                  <div className="learning-box" key={index}>
                     <div className="learning-box-left">
                       <div
                         className="learning-img-container"
@@ -217,7 +209,6 @@ const MainPage = () => {
                         {" "}
                         <MicroLearningPlayer
                           from="feed"
-
                           key={index}
                           currInd={{
                             ind: index,
@@ -244,26 +235,35 @@ const MainPage = () => {
                             }}
                           >
                             {" "}
-                            <img src={video.channel.profile} alt="channel_logo" />
+                            <img
+                              src={video.channel.profile}
+                              alt="channel_logo"
+                            />
                             <h2>{video.title}</h2>
                           </div>
-                          <p>{video.description}</p>
+
+                          <div
+                            dangerouslySetInnerHTML={{
+                              __html: video.description,
+                            }}
+                          />
                         </div>
                       </div>
                     </div>
                   </div>
                 ))}
-
             </div>
-            <div className="down-arrow-container" onClick={() => {
-
-              next()
-            }}>
+            <div
+              className="down-arrow-container"
+              onClick={() => {
+                next();
+              }}
+            >
               <img src={downIcon} alt="downicon" />
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

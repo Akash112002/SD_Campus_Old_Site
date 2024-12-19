@@ -35,7 +35,7 @@ const Contact = () => {
               <h3>Mail us at </h3>
               <p style={{ borderBottom: "1px solid black" }}>
                 {" "}
-                info@sdcampus.co.in
+                support@sdcampus.co.in
               </p>
               <h3>Phone</h3>
               <p>+91-7428394519, +91-7428186291</p>

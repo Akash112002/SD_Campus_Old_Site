@@ -16,7 +16,9 @@
   transition: all 0.4s;
   overflow-x: scroll;
 }
-
+.sub-cat-container {
+  position: relative;
+}
 .sub_cat_parent > div {
   flex: 1;
   height: 100%;
@@ -46,7 +48,10 @@
 .sub_cat_parent > div:hover {
   background-color: #b042f50f;
 }
-
+.category-left-icon,
+.category-right-icon {
+  color: var(--primaryColor);
+}
 @media (max-width: 768px) {
   .sub_cat_parent {
     width: 100%;
