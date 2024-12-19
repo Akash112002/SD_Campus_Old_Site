@@ -38,7 +38,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 1px 2px 10px 1px rgba(38, 38, 38, 0.1);
+  box-shadow: 1px 2px 10px 1px rgba(74, 74, 74, 0.1);
 }
 
 .wallet_balance > img {
@@ -97,7 +97,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
-  box-shadow: 1px 2px 10px 1px rgba(38, 38, 38, 0.1);
+  box-shadow: 1px 2px 10px 1px rgba(88, 88, 88, 0.1);
 }
 
 .help_friends_left > img {

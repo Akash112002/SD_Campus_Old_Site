@@ -19,12 +19,6 @@
   object-fit: contain;
 }
 
-.short-left > .short-left-img > img {
-  /* width: 13rem;
-  height: 13rem; */
-  /* border-radius: 50%; */
-}
-
 .short-learning-container {
   display: flex;
   flex-direction: column;
