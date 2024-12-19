@@ -424,7 +424,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                          Math.ceil(postComments?.comments?.count / 10) ? (
+                            Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {
@@ -504,7 +504,7 @@ const FeedDetails = () => {
                       value={comment}
                       onChange={handleChange}
                       onKeyDown={(e) => {
-                        if (e.key === "Enter") handlerFuntion();
+                        if (e.key == "Enter") handlerFuntion();
                       }}
                     />
                   </div>

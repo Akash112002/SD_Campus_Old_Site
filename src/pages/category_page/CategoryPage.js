@@ -724,7 +724,7 @@ const CategoryPage = ({ title, from }) => {
                   <p
                     onClick={() => {
                       window.open(
-                        `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                        `https://sdpublication.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
                       );
                     }}
                   >
