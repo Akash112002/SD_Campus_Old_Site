@@ -160,12 +160,12 @@ const MainPage = () => {
               className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
-              // style={{
-              //   height: "100vh",
-              //   overflowY: "scroll",
-              //   scrollSnapType: "y mandatory",
-              //   position: "relative",
-              // }}
+            // style={{
+            //   height: "100vh",
+            //   overflowY: "scroll",
+            //   scrollSnapType: "y mandatory",
+            //   position: "relative",
+            // }}
             >
               {loading && (
                 <div>
@@ -236,17 +236,12 @@ const MainPage = () => {
                           >
                             {" "}
                             <img
-                              src={video.channel.profile}
+                              src={video?.channel?.profile}
                               alt="channel_logo"
                             />
-                            <h2>{video.title}</h2>
+                            <h2>{video?.channel?.name} </h2>
                           </div>
-
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: video.description,
-                            }}
-                          />
+                          <p className="video_title">{video?.title}</p>
                         </div>
                       </div>
                     </div>

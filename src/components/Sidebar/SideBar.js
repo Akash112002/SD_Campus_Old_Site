@@ -17,7 +17,7 @@ import Tooltip from "@mui/material/Tooltip";
 import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
-import { MdPlayLesson } from "react-icons/md";
+import { MdPlayLesson, MdSlowMotionVideo } from "react-icons/md";
 import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
 import { PlayLesson } from "@mui/icons-material";
@@ -76,11 +76,10 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -158,6 +157,32 @@ const SideBar = () => {
                       </Link>
                     </li>
 
+                    <li
+                      style={{
+                        borderBottom: index2 == 6 ? "2px solid #b042f5" : "",
+                        background: index2 == 6 ? "#F2ECFF" : "",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => {
+                        setPage("Short Learning");
+                        localStorage.setItem("index", 10);
+                        navigate("/learning/short-learning/6");
+                      }}
+                    >
+                      {" "}
+                      <Link style={{ color: index2 == 6 ? "#b042f5" : "#000" }}>
+                        {" "}
+                        <MdSlowMotionVideo
+                          className="drawer_icon"
+                          style={{ color: index2 == 6 ? "#b042f5" : "#000" }}
+                        />
+                        <Tooltip title="Quick Learning" placement="right-end">
+                          Quick-Learning
+                        </Tooltip>
+                      </Link>
+                      <span className="new_feature"> New</span>
+                    </li>
+                    <Divider />
                     {/* <li
                       onClick={() => {
                         navigate("/learning/e-book/3");
@@ -243,30 +268,7 @@ const SideBar = () => {
                       </Link>
                     </li>
 
-                    <li
-                      style={{
-                        borderBottom: index2 == 6 ? "2px solid #b042f5" : "",
-                        background: index2 == 6 ? "#F2ECFF" : "",
-                        borderRadius: "5px",
-                      }}
-                      onClick={() => {
-                        setPage("Short Learning");
-                        localStorage.setItem("index", 10);
-                        navigate("/learning/short-learning/6");
-                      }}
-                    >
-                      {" "}
-                      <Link style={{ color: index2 == 6 ? "#b042f5" : "#000" }}>
-                        {" "}
-                        <MdPlayLesson
-                          className="drawer_icon"
-                          style={{ color: index2 == 6 ? "#b042f5" : "#000" }}
-                        />
-                        <Tooltip title="Micro Learning" placement="right-end">
-                          Micro-Learning
-                        </Tooltip>
-                      </Link>
-                    </li>
+                    <Divider />
                     {/* <li
             onClick={() => {
               navigate("/learning/library/5");

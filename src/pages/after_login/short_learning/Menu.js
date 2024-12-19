@@ -53,7 +53,7 @@ export default function BasicMenu({ showReport, setShowReport, data }) {
       >
         <div className="menu-item">
           <div className="menu-item-upper">
-            <p>Options</p> <IoClose onClick={handleClose} />
+            <p></p> <IoClose onClick={handleClose} />
           </div>
           <p style={{ border: "1px solid #efefef" }}> </p>
           <div className="menu-item-lower">
@@ -76,7 +76,7 @@ export default function BasicMenu({ showReport, setShowReport, data }) {
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
             <div>
-              <p>Policy</p> <MdOutlinePolicy />
+              <p>Chat Policy</p> <MdOutlinePolicy />
             </div>
           </div>
         </div>

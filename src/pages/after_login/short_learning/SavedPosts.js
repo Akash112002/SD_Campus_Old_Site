@@ -33,12 +33,9 @@ const SavedPosts = ({ url }) => {
               savedShortVideosData?.shorts?.map((item, index) => {
                 return (
                   <>
-                    <div
-                      key={index}
-                      style={{ width: "100%" }}
-                      onClick={() => {
-                        navigate(`/learning/short-learning/short/${item?.id}`);
-                      }}
+                    <div key={index} onClick={() => {
+                      navigate(`/learning/short-learning/short/${item?.id}`);
+                    }}
                     >
                       <div className="reel-container">
                         {" "}

@@ -28,11 +28,11 @@ const Footer = () => {
             <div className="call_us1">
               <h3>Call us for</h3>
               <p> Support & Counseling</p>
-              <NavLink to="tel:+917428394524">
+              <NavLink to="tel:+91 7428394524">
                 <p>+91 7428394524</p>
               </NavLink>
-              <NavLink to="mailto:info@sdempire.co.in">
-                <p>info@sdempire.co.in</p>
+              <NavLink to="mailto:support@sdempire.co.in">
+                <p>support@sdempire.co.in</p>
               </NavLink>
 
               <p>(Mon to Sun 9:30AM to 6:30PM)</p>
@@ -169,7 +169,11 @@ const Footer = () => {
                   capabilities, which is why we create such a wonderful and
                   unique curriculum that is the best fit for every student.
                 </p>
-                <img src={playstore} alt="logo" className="footer-playstore" />
+                <img src={playstore} onClick={() => {
+                  window.open(
+                    `https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                  );
+                }} alt="logo" className="footer-playstore" />
                 <div>
                   {" "}
                   <p className="follow">FOLLOW US:</p>

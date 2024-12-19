@@ -196,7 +196,7 @@ const ShortLearningProfile = () => {
                       <span>│</span>
                       <div>
                         <h2>{channelProfileData?.subscriberCount}</h2>
-                        <p>Subscriber</p>
+                        <p>Followers</p>
                       </div>
                     </div>
                     <button

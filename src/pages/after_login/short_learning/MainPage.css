@@ -74,22 +74,26 @@
   color: #fff;
 }
 
-.learnig-descrip > div > img {
+.learnig-descrip>div>img {
   width: 2rem;
   border-radius: 50%;
   height: 2rem;
   width: 2rem;
 }
 
-.learnig-descrip > div {
+.learnig-descrip>div {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
 
-.learnig-descrip > div > h2 {
+.learnig-descrip>div>h2 {
   font-size: 1rem;
+}
+
+.video_title {
+  font-size: 0.7rem;
 }
 
 .up-arrow-container {
@@ -113,6 +117,7 @@
   width: 8rem;
   z-index: 5000;
 }
+
 .down-arrow-container {
   position: fixed;
   display: flex;
