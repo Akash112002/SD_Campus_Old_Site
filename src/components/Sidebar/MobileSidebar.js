@@ -55,7 +55,7 @@ export default function MobileSidebar() {
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
-    { title: "Short-Learning", nav: "https://sdpublication.com/" },
+    { title: "Short-Learning", nav: "/learning/short-learning/6" },
     { title: "Refer Earn", nav: "/learning/refer/7" },
     { title: "Wallet", nav: "/learning/wallet/8" },
     { title: "Feeds", nav: "/learning/feed/9" },
