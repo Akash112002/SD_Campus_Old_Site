@@ -168,20 +168,7 @@ const MicroLearningPlayer = (
   return (
     <>
       <ReportBox showReport={showReport} setShowReport={setShowReport} />
-      <div
-        ref={reff}
-        style={{
-          //   height: "86vh",
-          //   height: "40rem",
-          position: "relative",
-          overflow: "hidden",
-          display: "flex",
-          justifyContent: "center",
-          borderRadius: "10px",
-          // background: 'black'
-          marginTop: "1rems",
-        }}
-      >
+      <div ref={reff} className="micro-learning-wrapper">
         <div style={{ width: "360px", position: "relative" }}>
           <video
             ref={videoRef}

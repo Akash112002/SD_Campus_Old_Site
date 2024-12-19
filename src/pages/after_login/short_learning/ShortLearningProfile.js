@@ -149,7 +149,7 @@ const ShortLearningProfile = () => {
             <div className="short-learning-wrapper">
               <div className="back-btn">
                 <IoMdArrowRoundBack
-                  className="back-arrow-btn"
+                  className="back-arrow-btn2"
                   onClick={() => navigate(-1)}
                 />
               </div>
@@ -168,7 +168,7 @@ const ShortLearningProfile = () => {
                           __html: channelProfileData?.description,
                         }}
                       ></div>
-
+                      {/* 
                       <span
                         style={{
                           color: "var(--primaryColor)",
@@ -176,7 +176,7 @@ const ShortLearningProfile = () => {
                         }}
                       >
                         more
-                      </span>
+                      </span> */}
                     </p>
                     <div className="learning-detail">
                       <div>
@@ -195,7 +195,7 @@ const ShortLearningProfile = () => {
                       </div>
                       <span>│</span>
                       <div>
-                        <h2>1.1K</h2>
+                        <h2>{channelProfileData?.subscriberCount}</h2>
                         <p>Subscriber</p>
                       </div>
                     </div>
@@ -255,7 +255,7 @@ const ShortLearningProfile = () => {
                             {" "}
                             <video
                               src={item?.urls[2]?.url}
-                              style={{ borderRadius: "5px", height: "19rem" }}
+                              style={{ borderRadius: "5px", height: "22rem" }}
                             />
                             {/* <img src={item.poster} alt="poster" /> */}
                             <div className="black-shadow2"></div>
