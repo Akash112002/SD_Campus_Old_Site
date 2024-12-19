@@ -21,6 +21,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import Cookies from "js-cookie";
 import TestimonialNew from "../home/testimonial/TestimonialNew";
 import lectureImg from "../../assets/lecture_default.jpg";
+import ValidityModal from "../../components/ValidityPopup/ValidityPopup";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -187,32 +188,23 @@ const CourseDetails = ({ from_after }) => {
     window.scrollTo(0, 0);
   }, []);
 
-
   const handleBatchFeature = (data) => {
-
-    if (localStorage.getItem('isLoggedIn')) {
-      localStorage.setItem('index', 0)
+    if (localStorage.getItem("isLoggedIn")) {
+      localStorage.setItem("index", 0);
       navigate(`/learning/${slug}/${subCategorySlug}`, {
         state: {
           data: {
             value: 1,
-            type: data?.type
-          }
-        }
-      })
-    }
-    else {
-      Cookies.set(
-        "utm_medium",
-        window?.location?.href
-      );
-      Cookies.set(
-        "utm_source",
-        window?.location?.href
-      );
+            type: data?.type,
+          },
+        },
+      });
+    } else {
+      Cookies.set("utm_medium", window?.location?.href);
+      Cookies.set("utm_source", window?.location?.href);
       setDrawerOpen(true);
     }
-  }
+  };
 
   return (
     <>
@@ -441,10 +433,13 @@ const CourseDetails = ({ from_after }) => {
 
                 <div className="course-detail-facility-container">
                   {course?.data?.batchFeatures.map((item, index) => (
-                    <div className="course-detail-facility-box" key={index} onClick={() => {
-
-                      handleBatchFeature({ type: item?.feature })
-                    }}>
+                    <div
+                      className="course-detail-facility-box"
+                      key={index}
+                      onClick={() => {
+                        handleBatchFeature({ type: item?.feature });
+                      }}
+                    >
                       <img src={item.icon} alt="icon" />
                       <p>
                         {item.feature == "lecture" && "Live & Recorded Classes"}
@@ -518,8 +513,9 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -544,13 +540,14 @@ const CourseDetails = ({ from_after }) => {
                     </p>
                   );
                 })}
+                <ValidityModal />
               </div>
             </div>
             <div className="course_details_lower_right tab-phone">
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                  parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}

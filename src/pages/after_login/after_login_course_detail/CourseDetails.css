@@ -395,6 +395,22 @@
   font-size: 1.1rem;
 }
 
+.select-validity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f2ecff;
+  padding: 10px;
+}
+
+.select-validity > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.9rem;
+  color: var(--primaryColor);
+}
+
 @media (max-width: 1040px) {
   .course_details_data > div {
     width: 10rem;

@@ -35,10 +35,12 @@ import BeforePurchaseClass from "./before_purchase_classes/BeforePurchaseClass";
 import BeforePurchaseLecture from "./before_purchase_lecture/BeforePurchaseLecture";
 import BeforePurchaseTabs from "./before_purchase_tabs/BeforePurchaseTabs";
 import CourseDetailsTabs from "./course_details_tabs/CourseDetailsTabs";
+import { MdOutlineCalendarMonth } from "react-icons/md";
+import { MdOutlineSyncAlt } from "react-icons/md";
+import ValidityPopup from "../ValidityPopup/ValidityPopup";
 
 const CourseDetails = ({ from, list }) => {
   const { subCategorySlug } = useParams();
-
 
   const {
     getBatchDetailsById,
@@ -91,19 +93,14 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
-
-
   const location = useLocation();
 
   const [show, setShow] = useState({
     classes: false,
     home: true,
     lecture: false,
-    type: ''
+    type: "",
   });
-
-
-
 
   //for pre-login feature navigation
   useEffect(() => {
@@ -114,18 +111,26 @@ const CourseDetails = ({ from, list }) => {
         location?.state?.data?.type == "doubt" ||
         location?.state?.data?.type == "quiz"
       ) {
-        setShow({ classes: false, home: false, lecture: true, type: location?.state?.data?.type })
+        setShow({
+          classes: false,
+          home: false,
+          lecture: true,
+          type: location?.state?.data?.type,
+        });
       } else {
-        setShow({ classes: true, home: false, lecture: false, type: location?.state?.data?.type })
+        setShow({
+          classes: true,
+          home: false,
+          lecture: false,
+          type: location?.state?.data?.type,
+        });
       }
     }
-  }, [location])
+  }, [location]);
 
   let title = "Start preparing today ";
 
   //validity
-
-
 
   const [selectedValidity, setSelectedValidity] = useState({});
 
@@ -150,8 +155,6 @@ const CourseDetails = ({ from, list }) => {
 
   //subject
   const [subjectId, setSubjectId] = useState(false);
-
-
 
   const [value, setValue] = useState(location?.data?.value ?? 0);
   return (
@@ -206,7 +209,7 @@ const CourseDetails = ({ from, list }) => {
               style={{ cursor: "pointer" }}
               onClick={() => {
                 navigator.clipboard.writeText(showShareModalLink);
-                toast.dismiss()
+                toast.dismiss();
                 toast.success("Copied");
               }}
             >
@@ -341,9 +344,7 @@ const CourseDetails = ({ from, list }) => {
                 showDemoVideo={showDemoVideo}
                 demoVideo={demoVideo}
                 setDemoVideo={setDemoVideo}
-                selectedValidity={
-                  selectedValidity
-                }
+                selectedValidity={selectedValidity}
                 setSelectedValidity={setSelectedValidity}
                 show={show}
                 setShow={setShow}
@@ -390,7 +391,8 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${
+                          subCategorySlug || "batch-name"
                         }`
                       );
                     }}
@@ -405,10 +407,6 @@ const CourseDetails = ({ from, list }) => {
                   width={400}
                 />
                 <div className="course_box_description">
-                  <h1>
-                    {/* {item.batchName?.slice(0, 25)}
-                  {item.batchName?.length > 25 ? "..." : ""} */}
-                  </h1>
                   <p
                     style={{
                       display: "flex",
@@ -421,7 +419,7 @@ const CourseDetails = ({ from, list }) => {
                       Targeted Batch for {course?.data?.categoryDetails?.title}
                     </p>
                   </p>
-                  <p>
+                  {/* <p>
                     <span
                       style={{
                         display: "flex",
@@ -442,17 +440,32 @@ const CourseDetails = ({ from, list }) => {
                         </span>
                       </span>
                     </span>
-                  </p>
+                  </p> */}
+
+                  <div className="select-validity">
+                    <div>
+                      <MdOutlineCalendarMonth /> <p>6 Months</p>
+                    </div>
+                    <div>
+                      <ValidityPopup />
+                    </div>
+                  </div>
 
                   <p className="price_discount">
                     {!course?.data?.paid && (
                       <p className="course_price">Free</p>
                     )}
-
                     {course?.data?.paid && (
                       <p className="course_price">
-                        {/* ₹{course?.data?.discount} */}₹
-                        {selectedValidity?.salePrice}
+                        {/* ₹{course?.data?.discount} */}
+                        <span
+                          style={{
+                            color: "var(--primaryColor)",
+                            fontSize: "1.2rem",
+                          }}
+                        >
+                          ₹{selectedValidity?.salePrice}
+                        </span>{" "}
                         <span>
                           <del> ₹{selectedValidity?.regularPrice}</del>
                         </span>
@@ -461,13 +474,14 @@ const CourseDetails = ({ from, list }) => {
 
                     {course?.data?.paid && (
                       <p className="course_discount">
+                        (
                         {(
                           ((selectedValidity?.regularPrice -
                             selectedValidity?.salePrice) /
                             selectedValidity?.regularPrice) *
                           100
                         ).toFixed(0)}
-                        % Off
+                        % Off)
                       </p>
                     )}
                   </p>
@@ -493,14 +507,19 @@ const CourseDetails = ({ from, list }) => {
             </div>
 
             {showPopup && (
-
-              < TeacherPopup data={staffData} setShowPopup={setShowPopup} />
+              <TeacherPopup data={staffData} setShowPopup={setShowPopup} />
             )}
           </div>
         )}
 
         {show.classes && (
-          <BeforePurchaseClass setShow={setShow} setSubjectId={setSubjectId} setValue={setValue} value={value} show={show} />
+          <BeforePurchaseClass
+            setShow={setShow}
+            setSubjectId={setSubjectId}
+            setValue={setValue}
+            value={value}
+            show={show}
+          />
         )}
         {show.lecture && (
           <BeforePurchaseTabs
