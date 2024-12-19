@@ -38,6 +38,8 @@ import CourseDetailsTabs from "./course_details_tabs/CourseDetailsTabs";
 
 const CourseDetails = ({ from, list }) => {
   const { subCategorySlug } = useParams();
+
+
   const {
     getBatchDetailsById,
     course,
@@ -89,6 +91,10 @@ const CourseDetails = ({ from, list }) => {
   const [showShareModal, setShowShareModal] = useState(false);
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
+
+
+  const location = useLocation();
+
   const [show, setShow] = useState({
     classes: false,
     home: true,
@@ -96,11 +102,31 @@ const CourseDetails = ({ from, list }) => {
     type: ''
   });
 
+
+
+
+  //for pre-login feature navigation
+  useEffect(() => {
+    if (location?.state?.data) {
+      if (
+        location?.state?.data?.type == "community" ||
+        location?.state?.data?.type == "announcement" ||
+        location?.state?.data?.type == "doubt" ||
+        location?.state?.data?.type == "quiz"
+      ) {
+        setShow({ classes: false, home: false, lecture: true, type: location?.state?.data?.type })
+      } else {
+        setShow({ classes: true, home: false, lecture: false, type: location?.state?.data?.type })
+      }
+    }
+  }, [location])
+
   let title = "Start preparing today ";
 
   //validity
 
-  const location = useLocation();
+
+
   const [selectedValidity, setSelectedValidity] = useState({});
 
   useEffect(() => {
@@ -127,7 +153,7 @@ const CourseDetails = ({ from, list }) => {
 
 
 
-  const [value, setValue] = useState(0);
+  const [value, setValue] = useState(location?.data?.value ?? 0);
   return (
     <>
       <Toaster />
@@ -478,6 +504,7 @@ const CourseDetails = ({ from, list }) => {
         )}
         {show.lecture && (
           <BeforePurchaseTabs
+            setValue={setValue}
             course={course}
             selectedValidity={selectedValidity}
             show={show}

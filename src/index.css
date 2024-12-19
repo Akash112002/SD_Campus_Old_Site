@@ -37,27 +37,6 @@ a {
   text-decoration: none;
 }
 
-/* ::-webkit-scrollbar {
-  width: 0;
-  display: none;
-} */
-
-/* ::-webkit-scrollbar {
-  width: 12px;
-  background: var(--primaryColor);
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--primaryColor);
-  border-radius: 10px;
-  height: 10px;
-} */
-
 body::-webkit-scrollbar {
   width: 0;
   display: none;
@@ -114,14 +93,6 @@ li {
   list-style-type: none;
 }
 
-/* h1 {
-  font-weight: 500 !important;
-}
-
-p {
-  font-weight: 400 !important;
-} */
-
 .css-1r2bn3-JoySvgIcon-rooMuiSvgIcon-root {
   color: white !important;
 }
@@ -130,12 +101,8 @@ p {
   color: #000000 !important;
 }
 
-.css-3bmhjh-MuiPaper-root-MuiPopover-paper {
-  margin-left: -1rem !important;
-}
-
 .MuiPopover-paper {
-  padding: 10px !important;
+  padding: 6px !important;
 }
 
 .css-18rhzfs {

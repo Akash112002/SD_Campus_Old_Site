@@ -27,14 +27,14 @@ const Latest_Articles = ({ blog }) => {
           <Meta property="og:type" content="website" />
           <Meta property="og:title" content="SD Campus Exams: Get All the Government Exam Notifications at One Click" />
           <Meta property="og:description" content="If you’re preparing for school entrance examinations like JNV and Sainik School or you are preparing for government exams SSC, Defence, Teaching, Police, etc then follow SD Campus to get free content, mock tests, and live lectures. Follow SD Campus Exams to get all the exam notifications and get ahead of everyone." />
-          <Meta property="og:image" content="https://www.sdcampus.com/feature_image.png" />
+          <Meta property="og:image" content="https://static.sdcampus.com/assets/app_download_1732957227.png" />
           <Meta property="og:image:width" content="560" />
           <Meta property="og:image:height" content="292" />
           <Meta property="og:url" content={window.location.href} />
           <Meta name="twitter:card" content="summary_large_image" />
           <Meta name="twitter:title" content="SD Campus Exams: Get All the Government Exam Notifications at One Click" />
           <Meta name="twitter:description" content="If you’re preparing for school entrance examinations like JNV and Sainik School or you are preparing for government exams SSC, Defence, Teaching, Police, etc then follow SD Campus to get free content, mock tests, and live lectures. Follow SD Campus Exams to get all the exam notifications and get ahead of everyone." />
-          <Meta name=" twitter:image" content="https://www.sdcampus.com/feature_image.png" />
+          <Meta name=" twitter:image" content="https://static.sdcampus.com/assets/app_download_1732957227.png" />
 
         </HeadProvider>
 

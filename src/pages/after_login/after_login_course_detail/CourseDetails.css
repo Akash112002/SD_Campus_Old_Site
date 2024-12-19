@@ -98,24 +98,24 @@
   margin-top: 10px;
 }
 
-.info_description {
+.info_description1 {
   font-size: 1.1rem;
   line-height: 2rem;
   color: var(--textGray);
   text-align: left;
 }
 
-.info_description > div {
+.info_description1 > div {
   width: 100% !important;
   padding: 2rem !important;
   margin: 0 auto;
 }
 
-.info_description img {
+.info_description1 img {
   width: 100%;
 }
 
-.info_description h2 {
+.info_description1 h2 {
   font-size: 1.4rem;
   margin-top: 8px;
   color: #000;
@@ -196,6 +196,7 @@
   -o-border-radius: 10px;
   padding: 1rem;
   cursor: pointer;
+  width: 250px;
 }
 
 .course_details_demo_videos {
@@ -211,12 +212,14 @@
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  width: 100%;
 }
 
 .freedemo_left > p {
   width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: hidden; /* Hides overflow content */
+  text-overflow: ellipsis; /* Adds "..." for overflow text */
+  white-space: nowrap;
 }
 
 .freedemo_left > img {
@@ -440,7 +443,7 @@
     font-size: 0.9rem;
   }
 
-  .info_description {
+  .info_description1 {
     font-size: 0.9rem;
   }
 
@@ -499,7 +502,7 @@
     font-size: 0.8rem;
   }
 
-  .info_description {
+  .info_description1 {
     font-size: 0.8rem;
   }
 
@@ -552,5 +555,19 @@
 @media (max-width: 550px) {
   .before-purchase-h1 {
     font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .course_details_data > div {
+    width: 80%;
+  }
+
+  .study_box > img {
+    width: 2.5rem;
+  }
+
+  .study_box > p {
+    font-size: 0.7rem;
   }
 }

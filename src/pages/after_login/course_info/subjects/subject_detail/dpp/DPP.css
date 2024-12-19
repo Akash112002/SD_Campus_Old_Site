@@ -65,16 +65,51 @@
 
 .dpp_title {
   font-weight: 500;
+  word-wrap: break-word;
+  white-space: normal;
+  overflow: hidden;
 }
 
 @media (max-width: 550px) {
   .dpp_download_container {
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   }
+  .dpp_title {
+    font-size: 0.8rem;
+  }
+
+  .dpp_left > img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .dpp_download_box {
+    width: 95%;
+  }
+
+  .dpp_wrapper {
+    padding: 1rem 10px;
+  }
+  .dpp_box {
+    padding: 10px;
+  }
 }
 
 @media (max-width: 380px) {
   .dpp_download_container {
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  }
+
+  .dpp_download_box {
+    width: 80%;
+  }
+
+  .dpp_left > img {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .dpp_title {
+    font-size: 0.7rem;
   }
 }

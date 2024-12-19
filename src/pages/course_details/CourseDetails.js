@@ -1,8 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./CourseDetails.css";
 import Wrapper from "../../components/Wrapper/Wrapper";
-import Testimonial from "../home/testimonial/Testimonial";
-import { AiOutlineWhatsApp, AiOutlineCloudDownload } from "react-icons/ai";
 import DiscountBanner from "./discount_banner/DiscountBanner";
 import CoursesDescription from "./courses_description/CoursesDescription";
 import Navbar from "../../components/Navbar/Navbar";
@@ -10,32 +8,18 @@ import Footer from "../../components/Footer/Footer";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import TopEducators from "../home/topEducators/TopEducators";
-import { Helmet } from "react-helmet-async";
 import { HeadProvider, Title, Link, Meta } from "react-head";
-import { FaRegCalendarAlt } from "react-icons/fa";
-import { MdOutlineAssignmentInd } from "react-icons/md";
-import { MdOutlineCastForEducation } from "react-icons/md";
 import EMI_Plan from "./emi_plan/EMI_Plan";
-// import JSXSchema from "jsx-schema";
-import Faq from "../courses/asked_Ques/Faq";
-import { IoLanguageSharp } from "react-icons/io5";
 import Modal from "@mui/material/Modal";
 import Container from "@mui/material/Container";
 import CloseIcon from "@mui/icons-material/Close";
-import playbtn from "../../assets/YT/playbtn.png";
 import VideoPlayer from "../../components/VideoPlayer/VideoPlayer";
 import BookBox from "../../components/Book_box/BookBox";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import { pushToDataLayer } from "../../gtm/gtm";
-import { IoMdTime } from "react-icons/io";
-import { MdOutlineLiveTv } from "react-icons/md";
-import Tooltip from "@mui/material/Tooltip";
-import { FaChromecast } from "react-icons/fa";
 import Cookies from "js-cookie";
 import TestimonialNew from "../home/testimonial/TestimonialNew";
-import icon from "../../assets/icon.png";
-import LectureVideos from "../../components/LectureVideos/LectureVideos";
 import lectureImg from "../../assets/lecture_default.jpg";
 
 const CourseDetails = ({ from_after }) => {
@@ -202,11 +186,36 @@ const CourseDetails = ({ from_after }) => {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  console.log("resssss", course?.data?.demoVideo);
+
+
+  const handleBatchFeature = (data) => {
+
+    if (localStorage.getItem('isLoggedIn')) {
+      localStorage.setItem('index', 0)
+      navigate(`/learning/${slug}/${subCategorySlug}`, {
+        state: {
+          data: {
+            value: 1,
+            type: data?.type
+          }
+        }
+      })
+    }
+    else {
+      Cookies.set(
+        "utm_medium",
+        window?.location?.href
+      );
+      Cookies.set(
+        "utm_source",
+        window?.location?.href
+      );
+      setDrawerOpen(true);
+    }
+  }
 
   return (
     <>
-      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -234,28 +243,7 @@ const CourseDetails = ({ from_after }) => {
         <Meta name="twitter:description" content={course?.data?.batchName} />
         <Meta name=" twitter:image" content={course?.data?.banner} />
       </HeadProvider>
-      <Helmet>
-        <script type="application/ld+json">
-          {JSON.stringify({
-            "@context": "http://schema.org/",
-            "@type": "Course",
-            name: `${course?.data?.batchName}`,
-            image: course?.data?.banner,
-            description: course?.data?.description,
-            url: location.href,
-            offers: {
-              "@type": "Offer",
-              priceCurrency: `INR`,
-              price: course?.data?.discount,
-              availability: `In Stock`,
-              seller: {
-                "@type": "Organization",
-                name: "SD Campus",
-              },
-            },
-          })}
-        </script>
-      </Helmet>
+      {from_after !== "after-login" && <Navbar from="courseDetails" />}
       <div className="course_details_wrapper">
         <Wrapper>
           <div className="course_details_upper_header">
@@ -453,7 +441,10 @@ const CourseDetails = ({ from_after }) => {
 
                 <div className="course-detail-facility-container">
                   {course?.data?.batchFeatures.map((item, index) => (
-                    <div className="course-detail-facility-box" key={index}>
+                    <div className="course-detail-facility-box" key={index} onClick={() => {
+
+                      handleBatchFeature({ type: item?.feature })
+                    }}>
                       <img src={item.icon} alt="icon" />
                       <p>
                         {item.feature == "lecture" && "Live & Recorded Classes"}
@@ -527,9 +518,8 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -560,7 +550,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+                  parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}

@@ -80,7 +80,14 @@ import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
 import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 import Category from "./pages/auth/category/Category";
+
 import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
+
+import MainPage from "./pages/after_login/short_learning/MainPage";
+import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearningProfile";
+import SavedPost from "./pages/after_login/short_learning/NoSavedPost";
+import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
+import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
 
 const App = () => {
   useEffect(() => {
@@ -268,6 +275,20 @@ const App = () => {
           />
           <Route path="/learning/shikshak/:index" element={<Shishak />} />
           <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route
+            path="/learning/short-learning/:index"
+            element={<MainPage />}
+          />
+          <Route
+            exact={true}
+            path="/learning/short-learning/short/:shortId"
+            element={<ParticularVideo />}
+          />
+          <Route
+            path="/learning/learning-profile/:channelId"
+            element={<ShortLearningProfile />}
+          />
+          <Route path="/learning/saved-post/:index" element={<NoSavedPost />} />
           <Route path="/learning/e-book/:index" element={<E_Book />} />
           <Route path="/learning/wallet/:index" element={<Wallet />} />
           <Route path="/learning/about-us/:index" element={<AboutUs />} />
@@ -282,10 +303,10 @@ const App = () => {
             path="/learning/:slug/:subCategorySlug"
             element={<RedirectHandlerAfterlogin />}
           />
-          <Route
+          {/* <Route
             path="/learning/:slug/:subCategorySlug"
             element={<RedirectHandlerAfterlogin />}
-          />
+          /> */}
           {/* <Route
             path="/learning/:categorySlug/:batchSlug"
             element={<CourseDetailsAfterLogin />}
@@ -309,6 +330,7 @@ const App = () => {
             path="/learning/feed-details/:postId"
             element={<FeedDetails />}
           />
+
           <Route
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
             element={<LiveLecture />}
@@ -353,7 +375,7 @@ const App = () => {
           <Route path="/cat" element={<Category />} />
         </Routes>
 
-        {/* <Whatsapp /> */}
+        <Whatsapp />
       </div>
     </>
   );

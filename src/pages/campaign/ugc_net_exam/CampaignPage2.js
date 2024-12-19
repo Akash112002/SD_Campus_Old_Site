@@ -68,7 +68,7 @@ const CampaignPage2 = () => {
         />
         <Meta
           property="og:image"
-          content="https://www.sdcampus.com/feature_image.png"
+          content="https://static.sdcampus.com/assets/app_download_1732957227.png"
         />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
@@ -84,7 +84,7 @@ const CampaignPage2 = () => {
         />
         <Meta
           name="twitter:image"
-          content="https://www.sdcampus.com/feature_image.png"
+          content="https://static.sdcampus.com/assets/app_download_1732957227.png"
         />
       </HeadProvider>
       <Toaster />

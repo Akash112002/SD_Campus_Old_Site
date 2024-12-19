@@ -1,6 +1,6 @@
 .checkout_wrapper2 {
   padding: 2rem;
-  background: #f2ecff;
+  background: #fff;
   height: 100vh;
   width: 100%;
 }
@@ -31,12 +31,16 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  box-shadow: 1px 2px 10px 1px rgba(65, 64, 64, 0.1);
 }
 
 .checkout_left_upper > h1 {
   font-size: 1.4rem;
   font-weight: 600;
   width: 70%;
+  overflow: hidden; /* Hides overflow content */
+  text-overflow: ellipsis; /* Adds "..." for overflow text */
+  white-space: nowrap;
 }
 
 .checkout_left_upper > p {
@@ -66,6 +70,7 @@
   -moz-border-radius: 10px;
   -ms-border-radius: 10px;
   -o-border-radius: 10px;
+  box-shadow: 1px 2px 10px 1px rgba(65, 64, 64, 0.1);
 }
 
 .checkout_payment_box > h2 {
@@ -129,4 +134,19 @@
   font-size: 0.9rem;
   color: var(--primaryColor);
   cursor: pointer;
+}
+@media (max-width: 768px) {
+  .checkout_container {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .checkout_left,
+  .checkout_payment_box {
+    width: 100%;
+  }
+
+  .checkout_payment {
+    width: 100%;
+  }
 }

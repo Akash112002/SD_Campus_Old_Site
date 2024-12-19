@@ -1,6 +1,9 @@
 import React from "react";
 import { IoMdCalendar, IoMdTime } from "react-icons/io";
-import { MdOutlineDownloadForOffline, MdOutlineSubscriptions } from "react-icons/md";
+import {
+  MdOutlineDownloadForOffline,
+  MdOutlineSubscriptions,
+} from "react-icons/md";
 
 const Info = ({ course }) => {
   return (
@@ -15,7 +18,7 @@ const Info = ({ course }) => {
           >
             Batch Info
           </h2>
-          <p className="info_description">
+          <p className="info_description1">
             <div
               dangerouslySetInnerHTML={{
                 __html: course?.data?.description,

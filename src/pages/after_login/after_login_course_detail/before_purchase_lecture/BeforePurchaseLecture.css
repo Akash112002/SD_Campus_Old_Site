@@ -147,6 +147,11 @@
     font-size: 1.1em;
     margin-top: 5px;
   }
+
+  .before_class_container {
+    justify-content: center;
+    align-items: center;
+  }
 }
 
 @media (max-width: 550px) {
@@ -185,5 +190,9 @@
 @media (max-width: 350px) {
   .before_classes_inner > h2 {
     font-size: 1.1rem;
+  }
+
+  .lecture-box {
+    width: 240px;
   }
 }

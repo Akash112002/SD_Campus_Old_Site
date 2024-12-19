@@ -17,8 +17,11 @@ import Tooltip from "@mui/material/Tooltip";
 import { LuArrowRightFromLine } from "react-icons/lu";
 import { LuArrowLeftFromLine } from "react-icons/lu";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { MdPlayLesson, MdSlowMotionVideo } from "react-icons/md";
 import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
+import { PlayLesson } from "@mui/icons-material";
+import homeIcon from "../../assets/svg-icons/Learning.svg";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -73,11 +76,10 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -118,6 +120,13 @@ const SideBar = () => {
                           className="drawer_icon"
                           style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
                         />{" "}
+                        {/* <img
+                          src={homeIcon}
+                          alt="learning"
+                          className="drawer_icon"
+                          style={{ color: index2 == 0 ? "#b042f5" : "#000" }}
+                          style={{ color: "blue" }}
+                        /> */}
                         <Tooltip title="Home" placement="right-end">
                           Home
                         </Tooltip>
@@ -148,6 +157,32 @@ const SideBar = () => {
                       </Link>
                     </li>
 
+                    <li
+                      style={{
+                        borderBottom: index2 == 6 ? "2px solid #b042f5" : "",
+                        background: index2 == 6 ? "#F2ECFF" : "",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => {
+                        setPage("Short Learning");
+                        localStorage.setItem("index", 10);
+                        navigate("/learning/short-learning/6");
+                      }}
+                    >
+                      {" "}
+                      <Link style={{ color: index2 == 6 ? "#b042f5" : "#000" }}>
+                        {" "}
+                        <MdSlowMotionVideo
+                          className="drawer_icon"
+                          style={{ color: index2 == 6 ? "#b042f5" : "#000" }}
+                        />
+                        <Tooltip title="Quick Learning" placement="right-end">
+                          Quick-Learning
+                        </Tooltip>
+                      </Link>
+                      <span className="new_feature"> New</span>
+                    </li>
+                    <Divider />
                     {/* <li
                       onClick={() => {
                         navigate("/learning/e-book/3");
@@ -232,6 +267,8 @@ const SideBar = () => {
                         </Tooltip>
                       </Link>
                     </li>
+
+                    <Divider />
                     {/* <li
             onClick={() => {
               navigate("/learning/library/5");
@@ -375,12 +412,12 @@ const SideBar = () => {
 
                     {/* <li><LuArrowLeftFromLine className="left-icon" /></li> */}
                   </ul>{" "}
-                  <li className="shrink-arrow">
+                  {/* <li className="shrink-arrow">
                     <LuArrowLeftFromLine
                       onClick={() => toggleSidebar()}
                       className="left-icon"
                     />
-                  </li>
+                  </li> */}
                   <Divider />
                   <div className="vande">
                     <h2>!! वंदे मातरम् !!</h2>
@@ -517,6 +554,18 @@ const SideBar = () => {
                         {" "}
                         <Link>
                           <MdOutlineShoppingCartCheckout
+                            className="drawer_icon"
+                            style={{ color: index2 == 5 ? "#b042f5" : "#000" }}
+                          />
+                        </Link>
+                      </Tooltip>
+                    </li>
+
+                    <li>
+                      <Tooltip title="Micro Learning" placement="right-end">
+                        {" "}
+                        <Link>
+                          <MdPlayLesson
                             className="drawer_icon"
                             style={{ color: index2 == 5 ? "#b042f5" : "#000" }}
                           />

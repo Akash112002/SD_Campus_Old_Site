@@ -113,7 +113,7 @@ const NavBar = ({ from, width }) => {
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       if (searchResult == "") {
-        toast.dismiss()
+        toast.dismiss();
         toast("Enter Something");
       } else {
         navigate(`/search/${searchText}`);
@@ -217,7 +217,7 @@ const NavBar = ({ from, width }) => {
           </div>
         </div>
 
-        <div className="right_section">
+        <div className="right_section" style={{ gap: "1.2rem" }}>
           {/* <div className="search_container" style={{ width: "230px" }}>
             <div className="search-box">
               <input
@@ -267,7 +267,7 @@ const NavBar = ({ from, width }) => {
               <div
                 className="notification-dropdown"
                 onClick={handleClickOutside}
-              // ref={popupRef}
+                // ref={popupRef}
               >
                 <ul>
                   {notifications?.length > 0 ? (
@@ -349,7 +349,6 @@ const NavBar = ({ from, width }) => {
                   gap: "5px",
                 }}
               >
-
                 <p style={{ fontWeight: "600" }} className="name-in-navbar">
                   {"Hi, "}
                   {name ? name?.split(" ")[0] : "Me"}
@@ -392,12 +391,12 @@ const NavBar = ({ from, width }) => {
                 vertical: "bottom",
                 horizontal: "left",
               }}
-              style={{ marginLeft: '2.5rem', marginTop: '0.5rem' }}
+              style={{ marginLeft: "2.5rem", marginTop: "0.5rem" }}
             >
               {isLoggedIn !== null && (
                 <>
                   <Typography
-                    sx={{ p: 2, fontWeight: "500" }}
+                    sx={{ fontWeight: "500" }}
                     className="name-dropdown"
                   >
                     {name ? name.split(" ")[0] : "Me"}
@@ -431,7 +430,6 @@ const NavBar = ({ from, width }) => {
                       display: "flex",
                       alignItems: "center",
                       gap: "8px",
-                      marginBottom: "6px",
                     }}
                     onClick={() => {
                       if (from == "after-login") {
@@ -450,7 +448,6 @@ const NavBar = ({ from, width }) => {
                         display: "flex",
                         alignItems: "center",
                         gap: "8px",
-                        marginBottom: "6px",
                       }}
                     >
                       <MdOutlineLogout />
