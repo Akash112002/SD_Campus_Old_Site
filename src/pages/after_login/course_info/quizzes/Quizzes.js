@@ -78,11 +78,11 @@ const Quizzes = ({
     return currentDate >= givenDate;
   }
 
-
   const handleQuizStart = (item) => {
 
     if (isCurrentTimeGreaterThan(item?.quiz_created_at)) { navigate(`/quiz-description/${item?.id}/${slug}`) }
     else {
+      toast.dismiss()
       toast.error(`Quiz will start at ${formatDateTime(item?.quiz_created_at)}`)
     }
   }
