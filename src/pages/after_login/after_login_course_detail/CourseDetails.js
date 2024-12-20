@@ -463,7 +463,7 @@ const CourseDetails = ({ from, list }) => {
                       <MdOutlineCalendarMonth /> <p>{selectedValidity?.month} months</p>
                     </div>
                     <div>
-                      {batchPlanData && <ValidityPopup data={batchPlanData} subCategorySlug={subCategorySlug} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='after-login' />}
+                      {batchPlanData && batchPlanData?.length > 1 && <ValidityPopup data={batchPlanData} subCategorySlug={subCategorySlug} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='after-login' />}
                     </div>
                   </div>
 

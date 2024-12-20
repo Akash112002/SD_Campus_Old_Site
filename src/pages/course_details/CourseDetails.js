@@ -557,7 +557,7 @@ const CourseDetails = ({ from_after }) => {
                   );
                 })}
                 <div>
-                  {batchPlanData && <ValidityModal freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
+                  {batchPlanData && batchPlanData?.length > 1 && <ValidityModal freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
                 </div>
               </div>
             </div>
