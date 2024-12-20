@@ -1,5 +1,5 @@
 import React from "react";
-import ValidityModal from "../../../../components/ValidityPopup/ValidityPopup";
+// import ValidityModal from "../../../../components/ValidityPopup/ValidityPopup";
 
 const Validity = ({ course, selectedValidity, setSelectedValidity }) => {
   return (
@@ -22,8 +22,8 @@ const Validity = ({ course, selectedValidity, setSelectedValidity }) => {
                   key={index}
                   style={{
                     background:
-                      item?.id == selectedValidity?.id && "var(--primaryColor)",
-                    color: item?.id == selectedValidity?.id && "white",
+                      (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) && "var(--primaryColor)",
+                    color: (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) && "white",
                   }}
                   onClick={() => {
                     setSelectedValidity(item);
@@ -33,7 +33,7 @@ const Validity = ({ course, selectedValidity, setSelectedValidity }) => {
                 </p>
               ))}
 
-              <ValidityModal />
+              {/* <ValidityModal /> */}
             </div>
           </div>
         )}

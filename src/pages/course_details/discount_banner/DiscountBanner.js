@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
 import "./DiscountBanner.css";
 import CheckoutPopup from "../../checkout_popup/CheckoutPopup";
+import ValidityModal from "../../after_login/ValidityPopup/ValidityPopup";
 
-const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity }) => {
+const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity, data, batchPlanData, setSelectedValidity }) => {
   const [isFixed, setIsFixed] = useState(false);
 
   // console.log('IN DISCOUNT ', emiInstallment)
-
+  const [validityState, setValidityState] = useState(false)
   useEffect(() => {
     const handleScroll = () => {
       const scrollPosition = window.scrollY;
@@ -48,7 +49,11 @@ const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment,
 
         </div> */}
         <div className="discount_right">
-          <CheckoutPopup course={course} selectedValidity={selectedValidity} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />
+          <div>
+            {batchPlanData && <ValidityModal state={validityState} setValidityState={setValidityState} data={batchPlanData} course={data} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='checkout' />}
+          </div>
+
+          <CheckoutPopup course={course} selectedValidity={selectedValidity} validityState={validityState} setValidityState={setValidityState} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />
         </div>
       </div>
     </>

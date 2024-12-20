@@ -31,7 +31,9 @@ function SimpleDialog(props) {
         <StepperBox coupon={props?.coupon}
           selectedValidity={props?.selectedValidity} course={props?.course}
           makePayment={props?.makePayment} from={props?.from}
-          emiInstallment={props.emiInstallment} />
+          emiInstallment={props.emiInstallment}
+          setValidityState={props.setValidityState}
+          validityState={props.validityState} />
       </div>
     </Dialog>
   );
@@ -43,7 +45,7 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity }) => {
+const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity, validityState, setValidityState }) => {
   // const [open, setOpen] = React.useState(payModal ? payModal : false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
   // console.log('line45', course)
@@ -115,6 +117,8 @@ const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, 
           onClose={handleClose}
           course={course}
           selectedValidity={selectedValidity}
+          setValidityState={setValidityState}
+          validityState={validityState}
           coupon={coupon}
           from={from}
         />

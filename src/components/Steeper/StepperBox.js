@@ -10,7 +10,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 
 const steps = ["Apply Offers", "Payments"];
 
-const StepperBox = ({ coupon, course, from, selectedValidity }) => {
+const StepperBox = ({ coupon, course, from, selectedValidity, setValidityState, validityState }) => {
 
 
   const [activeStep, setActiveStep] = React.useState(0);
@@ -235,7 +235,7 @@ const StepperBox = ({ coupon, course, from, selectedValidity }) => {
             <React.Fragment>
               {activeStep === 0 &&
                 <ApplyCoupon coupon={coupon} selectedCoupon={selectedCoupon} setSelectedCoupon={setSelectedCoupon}
-                  course={course} selectedValidity={selectedValidity} from={from} emiInstallment={emiInstallment} />}
+                  course={course} selectedValidity={selectedValidity} setValidityState={setValidityState} validityState={validityState} from={from} emiInstallment={emiInstallment} />}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
 
               <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>

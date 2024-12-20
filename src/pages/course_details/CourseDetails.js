@@ -21,7 +21,8 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import Cookies from "js-cookie";
 import TestimonialNew from "../home/testimonial/TestimonialNew";
 import lectureImg from "../../assets/lecture_default.jpg";
-import ValidityModal from "../../components/ValidityPopup/ValidityPopup";
+import ValidityModal from "../after_login/ValidityPopup/ValidityPopup";
+
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -59,6 +60,8 @@ const CourseDetails = ({ from_after }) => {
     storeProducts,
     getAllStoreProduct,
     setDrawerOpen,
+    getBatchPlan,
+    batchPlanData
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -205,6 +208,20 @@ const CourseDetails = ({ from_after }) => {
       setDrawerOpen(true);
     }
   };
+
+
+  //getBatchPlan
+  useEffect(() => {
+
+
+
+    if (course?.data?.id) {
+
+      getBatchPlan({ batchId: course.data.id })
+    }
+  }, [course])
+
+
 
   return (
     <>
@@ -513,9 +530,8 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -528,9 +544,9 @@ const CourseDetails = ({ from_after }) => {
                       key={index}
                       style={{
                         background:
-                          item?.id == selectedValidity?.id &&
+                          (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) &&
                           "var(--primaryColor)",
-                        color: item?.id == selectedValidity?.id && "white",
+                        color: (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) && "white",
                       }}
                       onClick={() => {
                         setSelectedValidity(item);
@@ -540,14 +556,16 @@ const CourseDetails = ({ from_after }) => {
                     </p>
                   );
                 })}
-                <ValidityModal />
+                <div>
+                  {batchPlanData && <ValidityModal freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
+                </div>
               </div>
             </div>
             <div className="course_details_lower_right tab-phone">
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+                  parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -689,6 +707,8 @@ const CourseDetails = ({ from_after }) => {
       <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
+            setSelectedValidity={setSelectedValidity}
+            batchPlanData={batchPlanData}
             emiInstallment={emiInstallment}
             course={course?.data}
             selectedValidity={selectedValidity}
@@ -696,6 +716,7 @@ const CourseDetails = ({ from_after }) => {
             setOpen={setOpen}
             open={open}
             from={from}
+            data={course}
           />
         </Wrapper>
       </div>

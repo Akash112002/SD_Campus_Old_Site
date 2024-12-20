@@ -46,9 +46,11 @@ const CourseDetails = ({ from, list }) => {
     getBatchDetailsById,
     course,
     getLecturesByBatchId,
-    lectures,
+
     staff,
     getAllStaff,
+    getBatchPlan,
+    batchPlanData
   } = useContext(CoursesData);
   const [showPopup, setShowPopup] = useState(false);
   const [size, setSize] = useState(0);
@@ -157,6 +159,21 @@ const CourseDetails = ({ from, list }) => {
   const [subjectId, setSubjectId] = useState(false);
 
   const [value, setValue] = useState(location?.data?.value ?? 0);
+
+
+  //getBatchPlan
+  useEffect(() => {
+
+
+
+    if (course?.data?.id) {
+
+      getBatchPlan({ batchId: course.data.id })
+    }
+  }, [course])
+
+
+  useEffect(() => { }, [])
   return (
     <>
       <Toaster />
@@ -391,8 +408,7 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${
-                          subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
                         }`
                       );
                     }}
@@ -444,10 +460,10 @@ const CourseDetails = ({ from, list }) => {
 
                   <div className="select-validity">
                     <div>
-                      <MdOutlineCalendarMonth /> <p>6 Months</p>
+                      <MdOutlineCalendarMonth /> <p>{selectedValidity?.month} months</p>
                     </div>
                     <div>
-                      <ValidityPopup />
+                      {batchPlanData && <ValidityPopup data={batchPlanData} subCategorySlug={subCategorySlug} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='after-login' />}
                     </div>
                   </div>
 

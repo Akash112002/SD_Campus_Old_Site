@@ -5,7 +5,7 @@ import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
 // import { padding } from "@mui/system";
 
-const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoupon, course, from }) => {
+const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoupon, course, from, setValidityState, validityState }) => {
 
 
   const [couponReset, setCouponReset] = useState(true);
@@ -68,7 +68,9 @@ const ApplyCoupon = ({ coupon, selectedValidity, selectedCoupon, setSelectedCoup
               <img src={course?.banner} alt="poster" />
               <span className="order_description">
                 <p>{course?.batchName}</p>
-                <p className="validity">(Validity {selectedValidity?.month} Months)</p>
+                <p className="validity" onClick={() => {
+                  setValidityState(!validityState)
+                }}>(Validity {selectedValidity?.month} Months)</p>
                 <p className="payable_price">
                   ₹ {selectedValidity?.salePrice}
                   <span style={{ fontSize: "11px" }}> {""}

@@ -5125,6 +5125,36 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => toast.error("Not a user"));
   };
 
+
+  //batch-plan
+  const [batchPlanData, setBatchPlanData] = useState()
+  const getBatchPlan = async (details) => {
+
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken ? authToken : ""}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/user/getBatchPlan?batchId=${details?.batchId}`,
+        config
+      )
+      .then((res) => {
+        if (res.data.status) {
+
+          setBatchPlanData(res?.data?.data)
+        } else {
+          toast.error(res?.data?.msg)
+        }
+      })
+      .catch((e) => console.log(e));
+  };
   //twoway
   const [tranportState, setTranportState] = useState("");
   let contextData = {
@@ -5411,7 +5441,8 @@ export const CoursesDataContext = ({ children }) => {
     viewed,
     reportReplyCommentShort,
     reportCommentShort,
-    reportShort
+    reportShort, getBatchPlan,
+    batchPlanData
   };
 
   return (
