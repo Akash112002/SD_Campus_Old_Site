@@ -1,7 +1,7 @@
 import Button from "@mui/material/Button";
 import React, { useEffect } from "react";
 import Modal from "@mui/material/Modal";
-import "./ValidityPopup.css";
+import "../../../components/ValidityPopup/ValidityPopup.css";
 import { IoClose } from "react-icons/io5";
 import bulbIcon from "../../../assets/bulb.svg";
 import available from "../../../assets/available.png";

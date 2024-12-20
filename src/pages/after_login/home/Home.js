@@ -165,15 +165,17 @@ const Home = ({ from, todayClasses }) => {
                 className="after_login_view_more"
                 onClick={() =>
                   navigate(
-                    `/learning/home/${dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
-                    }/view-more/0`, {
-                    state: {
-                      category: courses?.data?.batches?.[0]?.category?.title
-                      , dropdownCategory: dropdownCategory
+                    `/learning/home/${
+                      dropdownCategory == ""
+                        ? courses?.data?.batches?.[0]?.category?.slug
+                        : dropdownCategory
+                    }/view-more/0`,
+                    {
+                      state: {
+                        category: courses?.data?.batches?.[0]?.category?.title,
+                        dropdownCategory: dropdownCategory,
+                      },
                     }
-                  }
                   )
                 }
               >

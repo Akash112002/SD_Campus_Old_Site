@@ -71,7 +71,7 @@ body::-webkit-scrollbar {
 
 .after_login_channel_Container::-webkit-scrollbar {
   width: 1px;
-  height: 10px;
+  height: 3px;
   /* background: var(--primaryColor); */
 }
 

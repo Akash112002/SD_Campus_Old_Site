@@ -90,7 +90,6 @@ const Wallet = () => {
 
   return (
     <>
-
       <HeadProvider>
         <Title>Wallet - SD Campus </Title>
       </HeadProvider>
@@ -189,7 +188,7 @@ const Wallet = () => {
                           >
                             {item?.action == "add"
                               ? "Reward Added"
-                              : "Amount Withdrawl"}
+                              : "Amount Withdrawal"}
                           </p>
                           <p className="reward_via">Via {item?.reason}</p>
                           <p className="reward_date">

@@ -28,11 +28,9 @@ const ReferEarn = () => {
   const mobileNumber = JSON.parse(localStorage?.getItem("details"));
   return (
     <>
-
       <HeadProvider>
         <Title>Refer & Earn - SD Campus </Title>
-      </HeadProvider>
-      {" "}
+      </HeadProvider>{" "}
       <NavBar width={isSidebarExpanded ? 250 : 93} />
       <Toaster />
       <div>
@@ -57,7 +55,7 @@ const ReferEarn = () => {
                       fontWeight: "600",
                     }}
                   >
-                    ₹10000
+                    ₹1000
                   </span>{" "}
                   in your bank account for{" "}
                   <span style={{ fontWeight: "600" }}>Every Friend</span> you

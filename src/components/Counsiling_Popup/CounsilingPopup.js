@@ -52,9 +52,9 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
-      utm_campaign: course?.batchName || title || Cookies.get('utm_campaign'),
-      utm_source: course?.batchName || Cookies.get('utm_source'),
-      utm_medium: Cookies.get('utm_medium'),
+      utm_campaign: course?.batchName || title || Cookies.get("utm_campaign"),
+      utm_source: course?.batchName || Cookies.get("utm_source"),
+      utm_medium: Cookies.get("utm_medium"),
     }));
   }, [utm_campaign, utm_source, utm_medium]);
 

@@ -19,6 +19,9 @@
   display: inline-flex;
   gap: 0.6rem;
 }
+.top_educators_yt > h1 {
+  font-size: 1.6rem;
+}
 
 .details_batch {
   padding: 0.7rem;
@@ -444,7 +447,9 @@
     gap: 10px;
     padding: 10px 0px;
   }
-
+  .top_educators_yt > h1 {
+    font-size: 1.4rem;
+  }
   .course_details_lower_left > h2 {
     font-size: 1.3rem;
   }

@@ -127,61 +127,65 @@ const BeforePurchaseLecture = ({
             <div className="before_class_container">
               {prePurchaseLecture?.data?.length > 0
                 ? prePurchaseLecture?.data?.map((item, index) => (
-                  <div
-                    className="lecture-box"
-                    key={index}
-                    onClick={() => {
-                      if (index == 0) {
-                        setLink(item?.link);
-                        setOpen(true);
-                      } else {
-                        setLockModal(true);
-                      }
-                    }}
-                  >
-                    {/* <img src={ytposter} alt="ytPoster" /> */}
-                    <div style={{ position: "relative" }}>
-                      <img
-                        src={item.banner ?? lectureImg}
-                        alt="banner"
-                        className="main-lecture-img"
-                      />
-
-                      {!index == 0 && (
-                        <img
-                          src={lockLecture}
-                          alt="lockbutton"
-                          className="lock-lec-btn"
-                        />
-                      )}
-                    </div>
                     <div
-                      className="lecture-descrip"
-                      style={{ height: "60%" }}
+                      className="lecture-box"
+                      key={index}
+                      onClick={() => {
+                        if (index == 0) {
+                          setLink(item?.link);
+                          setOpen(true);
+                        } else {
+                          setLockModal(true);
+                        }
+                      }}
                     >
-                      <h1 style={{ color: "#000" }}>{item?.title}</h1>
-                      <div className="lecture-descrip-lower">
-                        <div className="lec-right-descrip">
+                      {/* <img src={ytposter} alt="ytPoster" /> */}
+                      <div style={{ position: "relative" }}>
+                        <img
+                          src={item.banner ?? lectureImg}
+                          alt="banner"
+                          className="main-lecture-img"
+                        />
+
+                        {!index == 0 && (
+                          <img
+                            src={lockLecture}
+                            alt="lockbutton"
+                            className="lock-lec-btn"
+                          />
+                        )}
+                      </div>
+                      <div
+                        className="lecture-descrip"
+                        style={{ height: "60%" }}
+                      >
+                        <h1 style={{ color: "#000" }}>
                           {" "}
-                          <span>
-                            By:{" "}
-                            <span style={{ color: "var(--primaryColor)" }}>
-                              {item?.teacher ? item?.teacher : ""}
-                            </span>
-                            {/* <span style={{ color: "#000" }}>
+                          {item.title?.slice(0, 35)}
+                          {item.title?.length > 35 ? ".." : ""}
+                        </h1>
+                        <div className="lecture-descrip-lower">
+                          <div className="lec-right-descrip">
+                            {" "}
+                            <span>
+                              By:{" "}
+                              <span style={{ color: "var(--primaryColor)" }}>
+                                {item?.teacher ? item?.teacher : ""}
+                              </span>
+                              {/* <span style={{ color: "#000" }}>
                               {item?.teacher ? item?.teacher : ""}
                             </span> */}
-                          </span>
-                        </div>
-                        <div className="lec-left-descrip">
-                          <span style={{ color: "#000" }}>
-                            {formatDateTime(item?.startDateTime)}
-                          </span>
+                            </span>
+                          </div>
+                          <div className="lec-left-descrip">
+                            <span style={{ color: "#000" }}>
+                              {formatDateTime(item?.startDateTime)}
+                            </span>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))
+                  ))
                 : "No Lecture"}
             </div>
           ) : (

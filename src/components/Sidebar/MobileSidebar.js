@@ -31,6 +31,7 @@ import {
   MdOutlinePhone,
   MdOutlineShoppingCartCheckout,
   MdPlayLesson,
+  MdSlowMotionVideo,
 } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
 
@@ -55,7 +56,7 @@ export default function MobileSidebar() {
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
-    { title: "Short-Learning", nav: "/learning/short-learning/6" },
+    { title: "Quick-Learning", nav: "/learning/short-learning/6" },
     { title: "Refer Earn", nav: "/learning/refer/7" },
     { title: "Wallet", nav: "/learning/wallet/8" },
     { title: "Feeds", nav: "/learning/feed/9" },
@@ -116,7 +117,7 @@ export default function MobileSidebar() {
                 {index === 2 && <PendingActionsIcon />}
                 {index === 3 && <PiBookBookmark />}
                 {index === 4 && <MdOutlineShoppingCartCheckout />}
-                {index === 5 && <MdPlayLesson />}
+                {index === 5 && <MdSlowMotionVideo />}
                 {index === 6 && <LocalAtmIcon />}
                 {index === 7 && <MdOutlinePayments />}
                 {index === 8 && <IoReceiptOutline />}
@@ -132,6 +133,10 @@ export default function MobileSidebar() {
                   {(item?.title == "Exams" ||
                     item?.title == "Test Series" ||
                     item?.title == "Publication") && <GoLinkExternal />}
+
+                  {item.title == "Quick-Learning" && (
+                    <span className="new_feature"> New</span>
+                  )}
                 </ListItemIcon>
               </span>
             </ListItemButton>
