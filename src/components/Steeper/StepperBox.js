@@ -126,8 +126,8 @@ const StepperBox = ({ coupon, course, from, selectedValidity, setValidityState, 
       // totalAmount: 1.1,
       couponId: CouponId,
     };
-    if (selectedValidity?.id !== '') {
-      dataForGenerate.validityId = selectedValidity?.id
+    if (selectedValidity?.id !== '' || selectedValidity?.validityId !== '') {
+      dataForGenerate.validityId = selectedValidity?.id ? selectedValidity?.id : selectedValidity?.validityId
     }
 
 
