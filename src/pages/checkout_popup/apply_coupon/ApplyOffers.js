@@ -3,6 +3,7 @@ import "./ApplyOffers.css";
 import { CoursesData } from "../../../context/courses/Courses";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
+import { MdOutlineSyncAlt } from "react-icons/md";
 // import { padding } from "@mui/system";
 
 const ApplyCoupon = ({
@@ -66,50 +67,73 @@ const ApplyCoupon = ({
     <>
       <Toaster />
       <div className="applyoffer_wrapper">
-        <div className="applyoffer_right_side">
-          <h3>Order Details</h3>
+        <div className="applyoffer_left">
+          <div className="course_details_info2">
+            <img src={course?.banner} alt="poster" />
+            <span className="checkout-order-description">
+              <h2>{course?.batchName}</h2>
 
-          <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
-          <div className="order_detail">
-            <div className="course_details_info">
-              <img src={course?.banner} alt="poster" />
-              <span className="order_description">
-                <p>{course?.batchName}</p>
-                <p
-                  className="validity"
-                  onClick={() => {
-                    setValidityState(!validityState);
+              <p className="payable_price">
+                <span
+                  style={{ fontWeight: "600", color: "var(--primaryColor)" }}
+                >
+                  ₹ {selectedValidity?.salePrice}
+                </span>
+                <span style={{ fontSize: "12px", color: "var(--textGray)" }}>
+                  {" "}
+                  {""}
+                  <del>₹ {selectedValidity?.regularPrice}</del>
+                </span>{" "}
+                <span
+                  style={{
+                    color: "#1E7026",
+                    fontSize: "11px",
+                    background: "#C1FFB1",
+                    padding: "5px 10px",
+                    borderRadius: "3px",
+                    paddingTop: "5px",
+                    marginLeft: "5px",
                   }}
                 >
-                  (Validity {selectedValidity?.month} Months)
-                </p>
-                <p className="payable_price">
-                  ₹ {selectedValidity?.salePrice}
-                  <span style={{ fontSize: "11px" }}>
-                    {" "}
-                    {""}
-                    {/* ₹  {course?.amount * (1 - course?.discount / 100)} */}
-                    <del>₹ {selectedValidity?.regularPrice}</del>
-                  </span>{" "}
-                  <span style={{ color: "#4CAF50", fontSize: "15px" }}>
-                    {(
-                      ((selectedValidity?.regularPrice -
-                        selectedValidity?.salePrice) /
-                        selectedValidity?.regularPrice) *
-                      100
-                    ).toFixed(0)}
-                    % OFF
-                  </span>
-                </p>
-              </span>
+                  {(
+                    ((selectedValidity?.regularPrice -
+                      selectedValidity?.salePrice) /
+                      selectedValidity?.regularPrice) *
+                    100
+                  ).toFixed(0)}
+                  % OFF
+                </span>
+              </p>
+            </span>
+            <div className="validity2">
+              <p>
+                <span style={{ color: "var(--textGray)" }}>
+                  Batch Valid for 6 months Till{" "}
+                  <span style={{ color: "black" }}>19Dec 2025</span>
+                </span>
+              </p>
+              <p
+                onClick={() => {
+                  setValidityState(!validityState);
+                }}
+              >
+                {" "}
+                <MdOutlineSyncAlt />
+                Change Validity{" "}
+              </p>
             </div>
+          </div>
+        </div>
+        <div className="applyoffer_right_side">
+          <h3>Payment Summary</h3>
+
+          <div className="order_detail">
             <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
             <div className="payable_amount">
-              <h3>Payable Amount</h3>
               <div className="subtotal">
                 <span className="subtotal_upper">
                   <div className="subtotal_left">
-                    <p>Subtotal </p>
+                    <p>Total Amount </p>
                     {selectedCoupon?.name && (
                       <p className="discount_cuopan_name">
                         Discount(Coupon {selectedCoupon?.name})
@@ -128,10 +152,7 @@ const ApplyCoupon = ({
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
-                {from !== "emi" && (
-                  <p style={{ border: "1px solid #eeee" }}></p>
-                )}
-                {/* <span className="subtotal_lower"> */}
+
                 {from !== "emi" && (
                   <div className="coupon_applied">
                     <LocalOfferIcon
@@ -183,10 +204,14 @@ const ApplyCoupon = ({
                     </p>
                   </div>
                 )}
-                {/* </span> */}
-                <p style={{ border: "1px solid #eeee" }}></p>
+              </div>
+              <div style={{ width: "100%" }}>
+                {" "}
+                <p
+                  style={{ border: "1px solid #eeee", marginBottom: "5px" }}
+                ></p>
                 <span className="subtotal_lower">
-                  <p>To Pay</p>
+                  <p>Payable Amount</p>
                   <p>
                     ₹
                     {from !== "emi"
@@ -219,7 +244,6 @@ const ApplyCoupon = ({
                 </span>
               </div>
             </div>
-            {/* <button className="">Continue</button> */}
           </div>
         </div>
       </div>

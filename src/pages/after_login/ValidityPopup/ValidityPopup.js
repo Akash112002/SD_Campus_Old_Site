@@ -1,7 +1,7 @@
 import Button from "@mui/material/Button";
 import React, { useEffect } from "react";
 import Modal from "@mui/material/Modal";
-import "../../../components/ValidityPopup/ValidityPopup.css";
+import "./ValidityPopup.css";
 import { IoClose } from "react-icons/io5";
 import bulbIcon from "../../../assets/bulb.svg";
 import available from "../../../assets/available.png";
@@ -10,17 +10,26 @@ import recomm from "../../../assets/recomm.svg";
 import { MdOutlineSyncAlt } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 
-export default function ValidityModal({ data, course, state, selectedValidity, setSelectedValidity, subCategorySlug, from, handleClickOpen, freePurchaseCourses }) {
+export default function ValidityModal({
+  data,
+  course,
+  state,
+  selectedValidity,
+  setSelectedValidity,
+  subCategorySlug,
+  from,
+  handleClickOpen,
+  freePurchaseCourses,
+}) {
   const [open, setOpen] = React.useState(true);
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-
   useEffect(() => {
-    if (from == 'checkout') {
-      setOpen(state)
+    if (from == "checkout") {
+      setOpen(state);
     }
-  }, [state])
+  }, [state]);
   const planNames = [
     "2-Way Live Classes",
     "Recorded Lectures",
@@ -34,8 +43,7 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
     "24*7 Help & Support",
   ];
 
-
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   return (
     <div>
@@ -68,11 +76,20 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
           <div className="validity-modal-lower">
             <div className="plans-button">
               {data?.map((item, index) => {
-                return <button ey={index} className="beginner" onClick={() => { setSelectedValidity(item) }}>
-                  {item?.name}
-                  {item?.isRecommended &&
-                    <img src={recomm} alt="recomm" className="recomm-img" />
-                  }</button>
+                return (
+                  <button
+                    key={index}
+                    className="beginner"
+                    onClick={() => {
+                      setSelectedValidity(item);
+                    }}
+                  >
+                    {item?.name}
+                    {!item?.isRecommended && (
+                      <img src={recomm} alt="recomm" className="recomm-img" />
+                    )}
+                  </button>
+                );
               })}
 
               {/* <button className="achiever">Achiever</button> */}
@@ -92,26 +109,30 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
                 </div>
               </div>
               <div className="validity-middle-right">
-
                 {data?.map((item, index) => {
-                  return <div key={index} className="sixmnths">
-                    <h2>
-                      {" "}
-                      {item?.month}<br /> Months
-                    </h2>
-                    <span className="validity-img-container">
-                      {item?.features?.map((i, ind) => (
-                        <>
-                          {i?.isEnable ? (<img src={available} alt="available" />) : (<img
-                            className="notavailable"
-                            src={notAvailable}
-                            alt="notAvailable"
-                          />)}
-                        </>
-                      ))}
+                  return (
+                    <div key={index} className="sixmnths">
+                      <h2>
+                        {" "}
+                        {item?.month}
+                        <br /> Months
+                      </h2>
+                      <span className="validity-img-container">
+                        {item?.features?.map((i, ind) => (
+                          <>
+                            {i?.isEnable ? (
+                              <img src={available} alt="available" />
+                            ) : (
+                              <img
+                                className="notavailable"
+                                src={notAvailable}
+                                alt="notAvailable"
+                              />
+                            )}
+                          </>
+                        ))}
 
-
-                      {/* <img src={available} alt="available" />{" "}
+                        {/* <img src={available} alt="available" />{" "}
                       <img src={available} alt="available" />
                       <img src={available} alt="available" />
                       <img src={available} alt="available" />
@@ -124,8 +145,9 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
                         src={notAvailable}
                         alt="notAvailable"
                       /> */}
-                    </span>
-                  </div>
+                      </span>
+                    </div>
+                  );
                 })}
 
                 {/* <div className="twemonts">
@@ -169,7 +191,8 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
               <div className="keypoint">
                 <img src={bulbIcon} alt="bulbIcon" />
                 <p>
-                  Discover the benefits of {course?.data?.batchName} {selectedValidity?.month} Months{" "}
+                  Discover the benefits of {course?.data?.batchName}{" "}
+                  {selectedValidity?.month} Months{" "}
                   <span
                     style={{
                       color: "#FECD3D",
@@ -188,45 +211,53 @@ export default function ValidityModal({ data, course, state, selectedValidity, s
             <div className="validity-modal-bottom">
               <div>
                 <span>
-                  <h2 className="validity-modal-price"> ₹{selectedValidity?.salePrice}</h2>
+                  <h2 className="validity-modal-price">
+                    {" "}
+                    ₹{selectedValidity?.salePrice}
+                  </h2>
                   <p style={{ color: "var(--textGray)" }}>
                     <del> ₹{selectedValidity?.regularPrice}</del>
                   </p>
                 </span>
-                <p className="validity-off">(
+                <p className="validity-off">
+                  (
                   {(
                     ((selectedValidity?.regularPrice -
                       selectedValidity?.salePrice) /
                       selectedValidity?.regularPrice) *
                     100
                   ).toFixed(0)}
-                  % Off)</p>
+                  % Off)
+                </p>
               </div>
-              <button className="validity-modal-butNow" onClick={() => {
-                if (from == 'after-login') {
-                  navigate(
-                    `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`,
-                    {
-                      state: {
-                        selectedValidity: selectedValidity,
-                      },
+              <button
+                className="validity-modal-butNow"
+                onClick={() => {
+                  if (from == "after-login") {
+                    navigate(
+                      `/learning/${course?.data?.categoryDetails?.slug}/${subCategorySlug}/checkout`,
+                      {
+                        state: {
+                          selectedValidity: selectedValidity,
+                        },
+                      }
+                    );
+                  } else if (from == "pre-login") {
+                    if (course?.data?.amount == 0) {
+                      freePurchaseCourses(course?.data?.id);
+                      setTimeout(() => {
+                        navigate("/learning/my-courses/1");
+                      }, 1500);
+                    } else {
+                      handleClickOpen();
                     }
-                  );
-                }
-                else if (from == 'pre-login') {
-                  if (course?.data?.amount == 0) {
-                    freePurchaseCourses(course?.data?.id);
-                    setTimeout(() => {
-                      navigate("/learning/my-courses/1");
-                    }, 1500);
-                  } else {
-                    handleClickOpen();
+                  } else if (from == "checkout") {
+                    handleClose();
                   }
-                }
-                else if (from == 'checkout') {
-                  handleClose()
-                }
-              }}>Buy Now</button>
+                }}
+              >
+                Buy Now
+              </button>
             </div>
           </div>
         </div>

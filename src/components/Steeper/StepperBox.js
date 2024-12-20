@@ -7,6 +7,7 @@ import { CoursesData } from "../../context/courses/Courses";
 import toast, { Toaster } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { Divider } from "@mui/material";
 
 const steps = ["Apply Offers", "Payments"];
 
@@ -236,16 +237,10 @@ const StepperBox = ({
                 />
               )}
               {/* {activeStep === 1 && <Payment setSelectedCoupon={setSelectedCoupon} />} */}
+              <p style={{ border: "1px solid #efefef", marginTop: "15px" }}></p>
+              <Box sx={{ pt: 2, display: "flex", justifyContent: "center" }}>
+                <Box />
 
-              <Box sx={{ display: "flex", flexDirection: "row", pt: 2 }}>
-                <Box sx={{ flex: "1 1 auto" }} />
-                {/* <button
-                  onClick={handleNext}
-                  sx={{ mr: 1 }}
-                  className="next_button"
-                >
-                  Next
-                </button> */}
                 {activeStep !== steps.length &&
                   (completed[activeStep] ? (
                     <p
@@ -266,13 +261,9 @@ const StepperBox = ({
                       }}
                       className="continue_button"
                     >
-                      {/* {completedSteps() === totalSteps() - 1
-                        ? "Finish"
-                        : "Make Payment"} */}
                       Make Payment
                     </button>
                   ))}
-                {/* <button onClick={() => makePayment()}> Pay</button> */}
               </Box>
             </React.Fragment>
           )}

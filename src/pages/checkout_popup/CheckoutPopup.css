@@ -5,7 +5,7 @@
   background: var(--primaryColor);
   color: #fff;
   font-weight: 500;
-  /* font-family: "segoe UI"; */
+
   border-radius: 5px;
   -webkit-border-radius: 5px;
   -moz-border-radius: 5px;
@@ -14,15 +14,15 @@
   cursor: pointer;
 }
 
-/* .buy_now {
-  display: flex;
+.applyoffer_left {
   width: 100%;
-} */
-
+}
+.checkout_wrapper {
+  /* width: 400% !important; */
+}
 .popup_wrapper {
   padding: 20px;
-  /* height: 29rem; */
-  width: 37.5rem;
+  width: 100%;
   overflow-x: hidden;
 }
 
@@ -83,5 +83,12 @@
 
   .checkout_title {
     font-size: 18px;
+  }
+  .checkout-order-description {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .checkout-order-description > h2 {
+    width: 100%;
   }
 }

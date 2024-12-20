@@ -174,8 +174,9 @@
 
 .course_details_lower_left > div {
   display: flex;
-  align-items: flex-start !important;
+
   gap: 10px;
+  align-items: center;
 }
 
 .batch_educator {

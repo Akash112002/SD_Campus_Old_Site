@@ -10,7 +10,6 @@
   margin-top: -0.8rem;
 }
 
-.continue_button,
 .next_button,
 .backtooffers {
   border: none;
@@ -26,6 +25,16 @@
   -ms-border-radius: 50px;
   -o-border-radius: 50px;
   cursor: pointer;
+}
+
+.continue_button {
+  background: var(--primaryColor);
+  padding: 10px 2rem;
+  cursor: pointer;
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  text-transform: uppercase;
 }
 
 .steps_label {
