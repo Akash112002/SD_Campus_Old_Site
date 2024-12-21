@@ -1,5 +1,4 @@
-import Button from "@mui/material/Button";
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Modal from "@mui/material/Modal";
 import "./ValidityPopup.css";
 import { IoClose } from "react-icons/io5";
@@ -12,6 +11,8 @@ import { useNavigate } from "react-router-dom";
 import Tooltip from "@mui/material/Tooltip";
 import { IconButton } from "@mui/material";
 import { IoIosInformationCircleOutline } from "react-icons/io";
+import { MdOutlineClose } from "react-icons/md";
+import VideoPlayer from "../../../components/VideoPlayer/VideoPlayer";
 
 export default function ValidityModal({
   data,
@@ -63,8 +64,31 @@ export default function ValidityModal({
     }
   }, [selectedValidity, data]);
 
+
+  const [demoVideo, setDemoVideo] = useState(false);
+  const [showDemoVideo, setShowDemoVideo] = useState(false);
+  const handleCloseDemo = () => {
+    setShowDemoVideo(false)
+    setDemoVideo(false)
+  }
+  // console.log(showDemoVideo, demoVideo)
+
   return (
     <div>
+      <Modal
+        open={showDemoVideo}
+        onClose={handleCloseDemo}
+        aria-labelledby="modal-modal-title"
+        aria-describedby="modal-modal-description"
+      >
+        <div className="teacher-popup-modal">
+          <MdOutlineClose
+            onClick={handleCloseDemo}
+            className="video_popup_close"
+          />
+          <VideoPlayer link={demoVideo} type="Recorded" title="Demo Videos" />
+        </div>
+      </Modal>
       {from !== "checkout" && from !== "pre-login" && (
         <div
           onClick={handleOpen}
@@ -131,7 +155,8 @@ export default function ValidityModal({
                       <div className="select-radio">
                         {" "}
                         <label class="custom-radio">
-                          <input type="radio" name="option" value="1" />
+                          <input type="radio" name="option" value="1" checked={(item?.validityId == selectedValidity.validityId ||
+                            item?.validityId == selectedValidity?.id)} />
                           <span class="radio-circle"></span>
                         </label>
                       </div>
@@ -155,14 +180,14 @@ export default function ValidityModal({
                     <span className="key-feature-container">
                       {" "}
                       <p key={index}>{item?.featureName}</p>
-                      <Tooltip title="Delete">
+                      {item?.info !== '' && <Tooltip title={item?.info}>
                         <IconButton
                           style={{ color: "#dfdfdf", fontSize: "15px" }}
                         >
                           {" "}
                           <IoIosInformationCircleOutline />
                         </IconButton>
-                      </Tooltip>
+                      </Tooltip>}
                     </span>
                   ))}
                 </div>
@@ -260,12 +285,13 @@ export default function ValidityModal({
                 </div> */}
               </div>
             </div>
-            <div style={{ padding: "0px 15px" }}>
+            {course?.data?.demoVideo?.length > 0 && <div style={{ padding: "0px 15px" }}>
               {" "}
               <div className="keypoint">
                 <img src={bulbIcon} alt="bulbIcon" />
                 <p>
-                  Discover the benefits of {course?.data?.batchName}{" "}
+                  {/* Discover the benefits of {course?.data?.batchName}{" "} */}
+                  Discover the benefits of {selectedValidity?.name}{" "}
                   {selectedValidity?.month} Months{" "}
                   <span
                     style={{
@@ -274,12 +300,16 @@ export default function ValidityModal({
                       borderBottom: "1px solid #efcd3d",
                       fontSize: "0.8rem",
                     }}
+                    onClick={() => {
+                      setDemoVideo(course?.data?.demoVideo[0])
+                      setShowDemoVideo(true)
+                    }}
                   >
                     Know More
                   </span>{" "}
                 </p>
               </div>
-            </div>
+            </div>}
 
             <p style={{ border: "1px solid #D9D9D9" }}></p>
             <div className="validity-modal-bottom">

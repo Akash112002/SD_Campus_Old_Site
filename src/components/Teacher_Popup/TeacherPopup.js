@@ -1,13 +1,10 @@
 import React, { useState } from "react";
 import "./TeacherPopup.css";
-import ReactPlayer from "react-player";
 import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
 import { FaSquareCheck } from "react-icons/fa6";
 import { IoIosPlayCircle } from "react-icons/io";
 import VideoPlayer from "../VideoPlayer/VideoPlayer";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Modal from "@mui/material/Modal";
 
 const style = {

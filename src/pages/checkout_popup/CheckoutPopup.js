@@ -7,6 +7,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router";
 
+
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
 function SimpleDialog(props) {
@@ -79,7 +80,7 @@ const CheckoutPopup = ({
   const { getCoupons, coupon, initiatePayment, freePurchaseCourses } =
     useContext(CoursesData);
 
-  useEffect(() => {}, []);
+  useEffect(() => { }, []);
 
   useEffect(() => {
     getCoupons();

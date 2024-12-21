@@ -173,7 +173,7 @@ const CourseDetails = ({ from, list }) => {
   }, [course])
 
 
-  useEffect(() => { }, [])
+
   return (
     <>
       <Toaster />

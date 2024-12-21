@@ -222,9 +222,9 @@ const CourseDetails = ({ from_after }) => {
   }, [course])
 
 
-  const [validityState, setValidityState] = useState(false)
+  const [validityState, setValidityState] = useState(true)
 
-  console.log(validityState)
+
   return (
     <>
       <HeadProvider>
