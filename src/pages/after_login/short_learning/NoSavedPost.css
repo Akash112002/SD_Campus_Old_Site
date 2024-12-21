@@ -18,9 +18,9 @@
 }
 
 .saved-box {
-  width: 52rem;
   border: 1px solid #dfdfdf;
   border-radius: 10px;
+  width: 100%;
 }
 
 .saved-box-lower > img {

@@ -158,6 +158,21 @@ const ShortLearningProfile = () => {
                   <div className="short-left">
                     <div className="short-left-img">
                       <img src={channelProfileData?.profile} alt="logo" />
+                      <TbShare3
+                        className="learning-share-btn mobile-profile-share"
+                        onClick={() => {
+                          if (!showShareModal) {
+                            setShowShareModal(true);
+                            setShowShareModalLink({
+                              url: channelProfileData?.shareLink?.link,
+                              title: channelProfileData?.shareLink?.text,
+                            });
+                          } else {
+                            setShowShareModal(false);
+                            setShowShareModalLink({ url: "", title: "" });
+                          }
+                        }}
+                      />
                     </div>
                   </div>
                   <div className="short-right">
@@ -167,6 +182,7 @@ const ShortLearningProfile = () => {
                         dangerouslySetInnerHTML={{
                           __html: channelProfileData?.description,
                         }}
+                        style={{ fontSize: "1.1rem" }}
                       ></div>
                       {/* 
                       <span
@@ -216,7 +232,7 @@ const ShortLearningProfile = () => {
                     </button>
                   </div>
                   <TbShare3
-                    className="learning-share-btn"
+                    className="learning-share-btn laptop-profile-share"
                     onClick={() => {
                       if (!showShareModal) {
                         setShowShareModal(true);

@@ -41,11 +41,11 @@ const SavedPosts = ({ url }) => {
                     >
                       <div className="reel-container">
                         {" "}
-                        <div className="main-page-img-container">
+                        <div className="saved-page-video-container">
                           {" "}
                           <video
                             src={item?.urls[2]?.url}
-                            style={{ borderRadius: "5px" }}
+                            className="saved-particular-video"
                           />
                           {/* <img src={item.poster} alt="poster" /> */}
                           <div className="black-shadow2"></div>

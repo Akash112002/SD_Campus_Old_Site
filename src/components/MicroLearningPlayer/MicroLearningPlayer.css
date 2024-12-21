@@ -58,5 +58,17 @@
 
   .learning-box-right {
     gap: 12px;
+    position: absolute;
+    right: 12px;
+    bottom: 25px;
+    color: #fff !important;
+    z-index: 1000;
+  }
+  .learning-box-right > div {
+    color: #fff !important;
+  }
+
+  .micro-learning-icon {
+    color: #fff;
   }
 }
