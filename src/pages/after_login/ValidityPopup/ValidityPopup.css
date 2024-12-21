@@ -26,33 +26,7 @@
   gap: 2rem;
   cursor: pointer;
   padding: 15px 20px;
-}
-.validity-close-icon {
-  font-size: 1.4rem;
-  cursor: pointer;
-}
-
-.validity-modal-middle {
-  width: 100%;
-  display: flex;
-  padding: 15px 20px;
-  justify-content: space-between;
-}
-
-.validity-middle-left {
-  width: 35%;
-}
-
-.validity-middle-left div {
-  display: flex;
-  margin-top: 1.5rem;
-  margin-bottom: 1rem;
-  flex-direction: column;
-  gap: 1.2rem;
-}
-
-.validity-middle-left > div > p {
-  font-size: 0.9rem;
+  overflow-x: scroll;
 }
 
 .plans-button button {
@@ -63,6 +37,8 @@
   text-transform: uppercase;
   cursor: pointer;
   transition: all ease 0.3s;
+  padding: 15px 3rem;
+  width: 12rem;
 }
 
 .plans-button button:hover {
@@ -90,6 +66,34 @@
   width: 3.2rem;
 }
 
+.validity-close-icon {
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.validity-modal-middle {
+  width: 100%;
+  display: flex;
+  padding: 15px 20px;
+  justify-content: space-between;
+}
+
+.validity-middle-left {
+  width: 45%;
+}
+
+.validity-middle-left div {
+  display: flex;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.validity-middle-left > div > p {
+  font-size: 0.9rem;
+}
+
 .validity-middle-right {
   width: 50%;
   display: flex;
@@ -98,7 +102,6 @@
 }
 
 .validity-middle-right div {
-  border: 1px solid #eee;
   padding: 10px 20px;
   width: 100%;
   border-radius: 6px;
@@ -116,8 +119,6 @@
 .validity-middle-left > h2 {
   font-weight: normal;
   font-size: 1rem;
-  border-bottom: 1px solid #fff;
-  width: 35%;
 }
 
 .keypoint {
@@ -151,11 +152,62 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.3rem;
+  gap: 1.6rem;
 }
 
 .eighteenmnths {
   border: 1px solid #fecd3d !important;
+}
+
+.select-radio {
+  position: absolute;
+  bottom: -15px;
+  left: 45%;
+}
+
+.custom-radio input[type="radio"] {
+  display: none;
+}
+.custom-radio {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.radio-circle {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #17171c;
+  border-radius: 50%;
+  margin-right: 10px;
+  position: relative;
+  background-color: #fff;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-circle {
+  background-color: #fecd3d;
+  border-color: #1b1b21;
+}
+
+.custom-radio input[type="radio"]:checked + .radio-circle::after {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  background-color: #fecd3d;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.custom-radio:hover .radio-circle {
+  border-color: #fecd3d;
 }
 
 .validity-modal-bottom {
@@ -194,7 +246,11 @@
 .validity-modal-price {
   font-size: 1.3rem;
 }
-
+.key-feature-container {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
 @media (max-width: 768px) {
   .validity-modal-upper > h1 {
     font-size: 1.1rem;
@@ -212,6 +268,10 @@
     width: 25rem;
   }
 
+  .key-feature-container > p {
+    font-size: 0.7rem;
+  }
+
   .validity-modal-upper > h1 {
     font-size: 1rem;
   }
@@ -222,7 +282,6 @@
 
   .plans-button button {
     font-size: 0.7rem;
-    padding: 12px;
   }
   .validity-modal-bottom > button {
     padding: 5px 2.3rem;
@@ -271,7 +330,7 @@
 
   .plans-button button {
     font-size: 0.7rem;
-    padding: 8px;
+
     border-radius: 5px;
   }
   .validity-modal-bottom > button {

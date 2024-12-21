@@ -9,6 +9,9 @@ import notAvailable from "../../../assets/notavailable.png";
 import recomm from "../../../assets/recomm.svg";
 import { MdOutlineSyncAlt } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import Tooltip from "@mui/material/Tooltip";
+import { IconButton } from "@mui/material";
+import { IoIosInformationCircleOutline } from "react-icons/io";
 
 export default function ValidityModal({
   data,
@@ -20,14 +23,17 @@ export default function ValidityModal({
   from,
   handleClickOpen,
   freePurchaseCourses,
-  setValidityState, validityState
+  setValidityState,
+  validityState,
 }) {
   const [open, setOpen] = React.useState(true);
   const handleOpen = () => setOpen(true);
   const handleClose = () => {
     setOpen(false);
-    if (from == 'pre-login') { setValidityState(false) }
-  }
+    if (from == "pre-login") {
+      setValidityState(false);
+    }
+  };
 
   // Create refs for each validity section
   const validityRefs = useRef([]);
@@ -36,11 +42,10 @@ export default function ValidityModal({
     if (from == "checkout") {
       setOpen(state);
     }
-    if (from == 'pre-login') {
-      setOpen(validityState)
+    if (from == "pre-login") {
+      setOpen(validityState);
     }
   }, [state, validityState]);
-
 
   const navigate = useNavigate();
 
@@ -60,19 +65,21 @@ export default function ValidityModal({
 
   return (
     <div>
-      {from !== 'checkout' && from !== 'pre-login' && <div
-        onClick={handleOpen}
-        style={{
-          color: "var(--primaryColor)",
-          display: "flex",
-          alignItems: "center",
-          gap: "5px",
-          cursor: "pointer",
-        }}
-      >
-        <MdOutlineSyncAlt />
-        Change Validity{" "}
-      </div>}
+      {from !== "checkout" && from !== "pre-login" && (
+        <div
+          onClick={handleOpen}
+          style={{
+            color: "var(--primaryColor)",
+            display: "flex",
+            alignItems: "center",
+            gap: "5px",
+            cursor: "pointer",
+          }}
+        >
+          <MdOutlineSyncAlt />
+          Change Validity{" "}
+        </div>
+      )}
       <Modal
         open={open}
         onClose={handleClose}
@@ -90,19 +97,46 @@ export default function ValidityModal({
             <div className="plans-button">
               {data?.map((item, index) => {
                 return (
-                  <button
-                    key={index}
-                    className="beginner"
-                    style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
-                    onClick={() => {
-                      setSelectedValidity(item);
-                    }}
-                  >
-                    {item?.name}
-                    {item?.isRecommended && (
-                      <img src={recomm} alt="recomm" className="recomm-img" />
-                    )}
-                  </button>
+                  <>
+                    <div style={{ position: "relative" }}>
+                      {" "}
+                      <button
+                        key={index}
+                        className="beginner"
+                        style={{
+                          backgroundColor:
+                            (item?.validityId == selectedValidity.validityId ||
+                              item?.validityId == selectedValidity?.id) &&
+                            "#D2FFD6",
+
+                          border:
+                            (item?.validityId == selectedValidity.validityId ||
+                              item?.validityId == selectedValidity?.id) &&
+                            "2px solid #fecd3d",
+                        }}
+                        onClick={() => {
+                          setSelectedValidity(item);
+                        }}
+                      >
+                        {item?.name}
+                        {item?.isRecommended && (
+                          <img
+                            src={recomm}
+                            alt="recomm"
+                            className="recomm-img"
+                          />
+                        )}
+                      </button>
+                      {/* <input type="radio" className="select-radio" /> */}
+                      <div className="select-radio">
+                        {" "}
+                        <label class="custom-radio">
+                          <input type="radio" name="option" value="1" />
+                          <span class="radio-circle"></span>
+                        </label>
+                      </div>
+                    </div>
+                  </>
                 );
               })}
 
@@ -118,7 +152,18 @@ export default function ValidityModal({
                 <div>
                   {" "}
                   {data[0]?.features?.map((item, index) => (
-                    <p key={index}>{item?.featureName}</p>
+                    <span className="key-feature-container">
+                      {" "}
+                      <p key={index}>{item?.featureName}</p>
+                      <Tooltip title="Delete">
+                        <IconButton
+                          style={{ color: "#dfdfdf", fontSize: "15px" }}
+                        >
+                          {" "}
+                          <IoIosInformationCircleOutline />
+                        </IconButton>
+                      </Tooltip>
+                    </span>
                   ))}
                 </div>
               </div>
@@ -130,7 +175,16 @@ export default function ValidityModal({
                       key={index}
                       className="sixmnths"
                       onClick={() => setSelectedValidity(item)}
-                      style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
+                      style={{
+                        backgroundColor:
+                          (item?.validityId == selectedValidity.validityId ||
+                            item?.validityId == selectedValidity?.id) &&
+                          "#101015",
+                        border:
+                          (item?.validityId == selectedValidity.validityId ||
+                            item?.validityId == selectedValidity?.id) &&
+                          "1px solid #fecd3d",
+                      }}
                     >
                       <h2>
                         {" "}
