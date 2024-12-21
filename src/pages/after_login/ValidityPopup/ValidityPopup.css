@@ -3,7 +3,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 37rem;
+  width: 40rem;
   background: #17171c;
   color: #fff;
   border-radius: 10px;
@@ -16,9 +16,10 @@
   padding: 15px 20px;
 }
 
-.validity-modal-upper > h1 {
+.validity-modal-upper>h1 {
   font-size: 1.2rem;
 }
+
 .plans-button {
   width: 100%;
   display: flex;
@@ -61,9 +62,9 @@
 
 .recomm-img {
   position: absolute;
-  top: -4px;
+  top: -9px;
   right: 30%;
-  width: 3.2rem;
+  width: 6rem;
 }
 
 .validity-close-icon {
@@ -90,7 +91,7 @@
   gap: 10px;
 }
 
-.validity-middle-left > div > p {
+.validity-middle-left>div>p {
   font-size: 0.9rem;
 }
 
@@ -102,7 +103,7 @@
 }
 
 .validity-middle-right div {
-  padding: 10px 20px;
+  padding: 10px 30px;
   width: 100%;
   border-radius: 6px;
   background: #1b1b21;
@@ -116,7 +117,7 @@
   text-align: center;
 }
 
-.validity-middle-left > h2 {
+.validity-middle-left>h2 {
   font-weight: normal;
   font-size: 1rem;
 }
@@ -147,6 +148,7 @@
 .notavailable {
   width: 0.6rem !important;
 }
+
 .validity-img-container {
   display: flex;
   flex-direction: column;
@@ -168,6 +170,7 @@
 .custom-radio input[type="radio"] {
   display: none;
 }
+
 .custom-radio {
   display: flex;
   align-items: center;
@@ -188,12 +191,12 @@
   transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
-.custom-radio input[type="radio"]:checked + .radio-circle {
+.custom-radio input[type="radio"]:checked+.radio-circle {
   background-color: #fecd3d;
   border-color: #1b1b21;
 }
 
-.custom-radio input[type="radio"]:checked + .radio-circle::after {
+.custom-radio input[type="radio"]:checked+.radio-circle::after {
   content: "";
   display: block;
   width: 10px;
@@ -217,7 +220,7 @@
   padding: 15px 20px;
 }
 
-.validity-modal-bottom > button {
+.validity-modal-bottom>button {
   padding: 5px 3rem;
   border-radius: 5px;
   background: var(--primaryColor);
@@ -227,7 +230,7 @@
   cursor: pointer;
 }
 
-.validity-modal-bottom > div > span {
+.validity-modal-bottom>div>span {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -246,13 +249,20 @@
 .validity-modal-price {
   font-size: 1.3rem;
 }
+
 .key-feature-container {
   display: flex;
   align-items: center;
   gap: 2px;
 }
+
+.key-feature-container>p {
+  font-weight: normal !important;
+  font-size: 0.9rem;
+}
+
 @media (max-width: 768px) {
-  .validity-modal-upper > h1 {
+  .validity-modal-upper>h1 {
     font-size: 1.1rem;
   }
 
@@ -268,11 +278,11 @@
     width: 25rem;
   }
 
-  .key-feature-container > p {
+  .key-feature-container>p {
     font-size: 0.7rem;
   }
 
-  .validity-modal-upper > h1 {
+  .validity-modal-upper>h1 {
     font-size: 1rem;
   }
 
@@ -283,20 +293,24 @@
   .plans-button button {
     font-size: 0.7rem;
   }
-  .validity-modal-bottom > button {
+
+  .validity-modal-bottom>button {
     padding: 5px 2.3rem;
   }
 
   .validity-middle-right {
     overflow-y: scroll;
   }
+
   .validity-img-container {
     gap: 1.4rem;
   }
+
   .recomm-img {
     right: 20%;
     width: 4rem;
   }
+
   .keypoint {
     font-size: 0.8rem;
     padding: 10px;
@@ -309,7 +323,7 @@
     width: 95%;
   }
 
-  .validity-modal-upper > h1 {
+  .validity-modal-upper>h1 {
     font-size: 0.8rem;
   }
 
@@ -333,7 +347,8 @@
 
     border-radius: 5px;
   }
-  .validity-modal-bottom > button {
+
+  .validity-modal-bottom>button {
     padding: 5px 1.7rem;
     font-size: 0.8rem;
   }
@@ -341,6 +356,7 @@
   .validity-middle-right {
     overflow-y: scroll;
   }
+
   .validity-img-container {
     gap: 1.4rem;
   }
@@ -348,23 +364,28 @@
   .validity-middle-left {
     width: 42%;
   }
-  .validity-middle-left > h2 {
+
+  .validity-middle-left>h2 {
     font-size: 0.8rem;
   }
-  .validity-middle-left > div > p {
+
+  .validity-middle-left>div>p {
     font-size: 0.8rem;
   }
-  .validity-middle-left > div {
+
+  .validity-middle-left>div {
     gap: 1.4rem;
   }
 
   .validity-middle-right h2 {
     font-size: 0.9rem;
   }
+
   .keypoint {
     font-size: 0.6rem;
     padding: 10px;
   }
+
   .validity-modal-middle {
     gap: 1rem;
   }
@@ -378,15 +399,18 @@
   .validity-modal-upper {
     padding: 12px 10px;
   }
+
   .validity-modal-price {
     font-size: 1.1rem;
   }
+
   .validity-off {
     font-size: 0.5rem;
 
     width: 3rem;
   }
-  .validity-modal-bottom > button {
+
+  .validity-modal-bottom>button {
     padding: 5px 1.5rem;
     font-size: 0.7rem;
   }

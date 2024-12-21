@@ -173,16 +173,16 @@ export default function ValidityModal({
             </div>
             <div className="validity-modal-middle">
               <div className="validity-middle-left">
-                <h2>Features</h2>
+                <h2>Package includes</h2>
                 <div>
                   {" "}
                   {data[0]?.features?.map((item, index) => (
                     <span className="key-feature-container">
                       {" "}
                       <p key={index}>{item?.featureName}</p>
-                      {item?.info !== '' && <Tooltip title={item?.info}>
+                      {item?.info !== '' && <Tooltip title={item?.info} placement="right">
                         <IconButton
-                          style={{ color: "#dfdfdf", fontSize: "15px" }}
+                          style={{ color: "#dfdfdf", fontSize: "13px" }}
                         >
                           {" "}
                           <IoIosInformationCircleOutline />
