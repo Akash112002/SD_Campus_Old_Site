@@ -1,5 +1,5 @@
 import Button from "@mui/material/Button";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Modal from "@mui/material/Modal";
 import "./ValidityPopup.css";
 import { IoClose } from "react-icons/io5";
@@ -26,9 +26,11 @@ export default function ValidityModal({
   const handleOpen = () => setOpen(true);
   const handleClose = () => {
     setOpen(false);
-
     if (from == 'pre-login') { setValidityState(false) }
   }
+
+  // Create refs for each validity section
+  const validityRefs = useRef([]);
 
   useEffect(() => {
     if (from == "checkout") {
@@ -41,6 +43,20 @@ export default function ValidityModal({
 
 
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const selectedIndex = data.findIndex(
+      (item) =>
+        item.validityId === selectedValidity.validityId ||
+        item.validityId === selectedValidity?.id
+    );
+    if (selectedIndex !== -1 && validityRefs.current[selectedIndex]) {
+      validityRefs.current[selectedIndex].scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+  }, [selectedValidity, data]);
 
   return (
     <div>
@@ -109,7 +125,12 @@ export default function ValidityModal({
               <div className="validity-middle-right">
                 {data?.map((item, index) => {
                   return (
-                    <div key={index} className="sixmnths" style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
+                    <div
+                      ref={(el) => (validityRefs.current[index] = el)}
+                      key={index}
+                      className="sixmnths"
+                      onClick={() => setSelectedValidity(item)}
+                      style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
                     >
                       <h2>
                         {" "}
