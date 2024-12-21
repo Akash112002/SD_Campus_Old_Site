@@ -50,7 +50,7 @@ const DiscountBanner = ({ course, payModal, setOpen, open, from, emiInstallment,
         </div> */}
         <div className="discount_right">
           <div>
-            {batchPlanData && <ValidityModal state={validityState} setValidityState={setValidityState} data={batchPlanData} course={data} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='checkout' />}
+            {batchPlanData && batchPlanData?.length > 1 && < ValidityModal state={validityState} setValidityState={setValidityState} data={batchPlanData} course={data} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='checkout' />}
           </div>
 
           <CheckoutPopup course={course} selectedValidity={selectedValidity} validityState={validityState} setValidityState={setValidityState} payModal={payModal} setOpen={setOpen} open={open} from={from} emiInstallment={emiInstallment} />

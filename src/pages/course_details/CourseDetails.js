@@ -222,7 +222,9 @@ const CourseDetails = ({ from_after }) => {
   }, [course])
 
 
+  const [validityState, setValidityState] = useState(false)
 
+  console.log(validityState)
   return (
     <>
       <HeadProvider>
@@ -550,6 +552,7 @@ const CourseDetails = ({ from_after }) => {
                       }}
                       onClick={() => {
                         setSelectedValidity(item);
+                        setValidityState(true)
                       }}
                     >
                       {item?.month} Months
@@ -557,7 +560,7 @@ const CourseDetails = ({ from_after }) => {
                   );
                 })}
                 <div>
-                  {batchPlanData && batchPlanData?.length > 1 && <ValidityModal freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
+                  {batchPlanData && batchPlanData?.length > 1 && <ValidityModal setValidityState={setValidityState} validityState={validityState} freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
                 </div>
               </div>
             </div>

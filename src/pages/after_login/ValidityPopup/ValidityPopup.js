@@ -20,34 +20,31 @@ export default function ValidityModal({
   from,
   handleClickOpen,
   freePurchaseCourses,
+  setValidityState, validityState
 }) {
   const [open, setOpen] = React.useState(true);
   const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
+  const handleClose = () => {
+    setOpen(false);
+
+    if (from == 'pre-login') { setValidityState(false) }
+  }
 
   useEffect(() => {
     if (from == "checkout") {
       setOpen(state);
     }
-  }, [state]);
-  const planNames = [
-    "2-Way Live Classes",
-    "Recorded Lectures",
-    "DPPs and Notes",
-    "Quiz and Tests",
-    "Community",
-    "Announcement",
-    "Doubt Solve",
-    "1:1 Mentorship",
-    "Switch Batch anytime",
-    "24*7 Help & Support",
-  ];
+    if (from == 'pre-login') {
+      setOpen(validityState)
+    }
+  }, [state, validityState]);
+
 
   const navigate = useNavigate();
 
   return (
     <div>
-      <div
+      {from !== 'checkout' && from !== 'pre-login' && <div
         onClick={handleOpen}
         style={{
           color: "var(--primaryColor)",
@@ -59,7 +56,7 @@ export default function ValidityModal({
       >
         <MdOutlineSyncAlt />
         Change Validity{" "}
-      </div>
+      </div>}
       <Modal
         open={open}
         onClose={handleClose}
@@ -80,12 +77,13 @@ export default function ValidityModal({
                   <button
                     key={index}
                     className="beginner"
+                    style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
                     onClick={() => {
                       setSelectedValidity(item);
                     }}
                   >
                     {item?.name}
-                    {!item?.isRecommended && (
+                    {item?.isRecommended && (
                       <img src={recomm} alt="recomm" className="recomm-img" />
                     )}
                   </button>
@@ -111,7 +109,8 @@ export default function ValidityModal({
               <div className="validity-middle-right">
                 {data?.map((item, index) => {
                   return (
-                    <div key={index} className="sixmnths">
+                    <div key={index} className="sixmnths" style={{ backgroundColor: (item?.validityId == selectedValidity.validityId || item?.validityId == selectedValidity?.id) && 'red' }}
+                    >
                       <h2>
                         {" "}
                         {item?.month}
