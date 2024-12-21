@@ -71,7 +71,11 @@ const ApplyCoupon = ({
           <div className="course_details_info2">
             <img src={course?.banner} alt="poster" />
             <span className="checkout-order-description">
-              <h2>{course?.batchName}</h2>
+              <h2>
+                {" "}
+                {course?.batchName?.slice(0, 28)}
+                {course?.batchName?.length > 28 ? ".." : ""}
+              </h2>
 
               <p className="payable_price">
                 <span

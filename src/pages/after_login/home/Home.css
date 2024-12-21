@@ -329,6 +329,24 @@
   .join_us > h2 {
     font-size: 1.2rem;
   }
+
+  .home-courses-wrapper {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .after_login_channel_box > img {
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    width: 4rem;
+  }
+
+  .after_login_channel_box > h2 {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 320px) {
