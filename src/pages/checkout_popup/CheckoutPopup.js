@@ -22,7 +22,7 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open} className="checkout_wrapper">
+    <Dialog onClose={handleClose} open={open} className="checkout_wrapper" >
       <div className="dialogbox_header">
         <h2 className="checkout_title">Checkout</h2>
         <CloseIcon onClick={onClickClose} className="close_btn" />
@@ -87,21 +87,21 @@ const CheckoutPopup = ({
   }, []);
   // console.log(coupon)
   const makePayment = () => {
-    let amount = 100;
+    // let amount = 100;
 
-    const dataForGenerate = {
-      products: ["6517bf8396ca3c9d6cbc7236"],
-      totalAmount: amount.toFixed(2),
-      // totalAmount: 1.1,
-      // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
-      couponId: null,
-      // couponId: "657697aab5400554eec28060",
-      // addressId: addressId?.id,
-      addressId: null,
-    };
+    // const dataForGenerate = {
+    //   products: ["6517bf8396ca3c9d6cbc7236"],
+    //   totalAmount: amount.toFixed(2),
+    //   // totalAmount: 1.1,
+    //   // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
+    //   couponId: null,
+    //   // couponId: "657697aab5400554eec28060",
+    //   // addressId: addressId?.id,
+    //   addressId: null,
+    // };
 
-    // if (addressId !== "") {
-    initiatePayment(dataForGenerate);
+    // // if (addressId !== "") {
+    // initiatePayment(dataForGenerate);
     // } else {
     // toast.error("Select Address");
     // }

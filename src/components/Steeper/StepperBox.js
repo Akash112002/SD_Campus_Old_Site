@@ -42,26 +42,26 @@ const StepperBox = ({
     const newActiveStep =
       isLastStep() && !allStepsCompleted()
         ? // It's the last step, but not all steps have been completed,
-          // find the first step that has been completed
-          steps.findIndex((step, i) => !(i in completed))
+        // find the first step that has been completed
+        steps.findIndex((step, i) => !(i in completed))
         : activeStep + 1;
     setActiveStep(newActiveStep);
   };
 
-  const handleBack = () => {
-    setActiveStep((prevActiveStep) => prevActiveStep - 1);
-  };
+  // const handleBack = () => {
+  //   setActiveStep((prevActiveStep) => prevActiveStep - 1);
+  // };
 
-  const handleStep = (step) => () => {
-    setActiveStep(step);
-  };
+  // const handleStep = (step) => () => {
+  //   setActiveStep(step);
+  // };
 
-  const handleComplete = () => {
-    const newCompleted = completed;
-    newCompleted[activeStep] = true;
-    setCompleted(newCompleted);
-    handleNext();
-  };
+  // const handleComplete = () => {
+  //   const newCompleted = completed;
+  //   newCompleted[activeStep] = true;
+  //   setCompleted(newCompleted);
+  //   handleNext();
+  // };
 
   const handleReset = () => {
     setActiveStep(0);
@@ -92,14 +92,14 @@ const StepperBox = ({
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
             ? parseFloat(selectedValidity?.salePrice) -
-              parseFloat(
-                selectedValidity?.salePrice *
-                  (verifyCouponResponse?.data?.couponValue / 100)
-              )
+            parseFloat(
+              selectedValidity?.salePrice *
+              (verifyCouponResponse?.data?.couponValue / 100)
+            )
             : parseFloat(
-                selectedValidity?.salePrice -
-                  verifyCouponResponse?.data?.couponValue
-              );
+              selectedValidity?.salePrice -
+              verifyCouponResponse?.data?.couponValue
+            );
       } else {
         amount = parseFloat(selectedValidity?.salePrice);
       }
@@ -240,8 +240,16 @@ const StepperBox = ({
               <p style={{ border: "1px solid #efefef", marginTop: "15px" }}></p>
               <Box sx={{ pt: 2, display: "flex", justifyContent: "center" }}>
                 <Box />
-
-                {activeStep !== steps.length &&
+                <button
+                  onClick={() => {
+                    makePayment();
+                    // handleComplete();
+                  }}
+                  className="continue_button"
+                >
+                  Make Paymentt
+                </button>
+                {/* {activeStep !== steps.length &&
                   (completed[activeStep] ? (
                     <p
                       sx={{
@@ -261,9 +269,9 @@ const StepperBox = ({
                       }}
                       className="continue_button"
                     >
-                      Make Payment
+                      Make Paymentt
                     </button>
-                  ))}
+                  ))} */}
               </Box>
             </React.Fragment>
           )}

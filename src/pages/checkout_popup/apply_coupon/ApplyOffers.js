@@ -62,6 +62,19 @@ const ApplyCoupon = ({
 
     setCouponCode(value.toUpperCase());
   };
+
+
+  //new validity date
+  const addMonthsToDate = (monthsToAdd) => {
+    const currentDate = new Date();
+    currentDate.setMonth(currentDate.getMonth() + monthsToAdd);
+
+    const options = { day: '2-digit', month: 'short', year: 'numeric' };
+    const formattedDate = currentDate.toLocaleDateString('en-US', options);
+
+    // Format to remove separators like commas, e.g., "19 Dec 2025" -> "19Dec2025"
+    return formattedDate.replace(/\s+/g, '');
+  };
   // console.log('emiInstall', emiInstallment)
   return (
     <>
@@ -112,8 +125,8 @@ const ApplyCoupon = ({
             <div className="validity2">
               <p>
                 <span style={{ color: "var(--textGray)" }}>
-                  Batch Valid for 6 months Till{" "}
-                  <span style={{ color: "black" }}>19Dec 2025</span>
+                  Batch Valid for {selectedValidity?.month} months Till{" "}
+                  <span style={{ color: "black" }}>{addMonthsToDate(selectedValidity?.month)}</span>
                 </span>
               </p>
               <p
@@ -202,8 +215,8 @@ const ApplyCoupon = ({
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
                         ? (selectedValidity?.salePrice *
-                            verifyCouponResponse?.data?.couponValue) /
-                          100
+                          verifyCouponResponse?.data?.couponValue) /
+                        100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
@@ -220,29 +233,29 @@ const ApplyCoupon = ({
                     ₹
                     {from !== "emi"
                       ? (verifyCouponResponse?.status
-                          ? verifyCouponResponse?.data?.couponType ==
-                            "percentage"
-                            ? (
-                                selectedValidity?.salePrice -
-                                (selectedValidity?.salePrice *
-                                  verifyCouponResponse?.data?.couponValue) /
-                                  100
-                              ).toFixed(2)
-                            : selectedValidity?.salePrice -
-                              verifyCouponResponse?.data?.couponValue
-                          : selectedValidity?.salePrice) < 0
+                        ? verifyCouponResponse?.data?.couponType ==
+                          "percentage"
+                          ? (
+                            selectedValidity?.salePrice -
+                            (selectedValidity?.salePrice *
+                              verifyCouponResponse?.data?.couponValue) /
+                            100
+                          ).toFixed(2)
+                          : selectedValidity?.salePrice -
+                          verifyCouponResponse?.data?.couponValue
+                        : selectedValidity?.salePrice) < 0
                         ? 0
                         : verifyCouponResponse?.status
-                        ? verifyCouponResponse?.data?.couponType == "percentage"
-                          ? (
+                          ? verifyCouponResponse?.data?.couponType == "percentage"
+                            ? (
                               selectedValidity?.salePrice -
                               (selectedValidity?.salePrice *
                                 verifyCouponResponse?.data?.couponValue) /
-                                100
+                              100
                             ).toFixed(2)
-                          : selectedValidity?.salePrice -
+                            : selectedValidity?.salePrice -
                             verifyCouponResponse?.data?.couponValue
-                        : selectedValidity?.salePrice
+                          : selectedValidity?.salePrice
                       : emiInstallment.toFixed(1)}
                   </p>
                 </span>
