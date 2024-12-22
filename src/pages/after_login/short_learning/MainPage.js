@@ -160,12 +160,12 @@ const MainPage = () => {
               className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
-              // style={{
-              //   height: "100vh",
-              //   overflowY: "scroll",
-              //   scrollSnapType: "y mandatory",
-              //   position: "relative",
-              // }}
+            // style={{
+            //   height: "100vh",
+            //   overflowY: "scroll",
+            //   scrollSnapType: "y mandatory",
+            //   position: "relative",
+            // }}
             >
               {loading && (
                 <div>
@@ -223,7 +223,7 @@ const MainPage = () => {
                         {/* <img src={video.poster} alt="poster" /> */}
                         <div
                           className="black-shadow"
-                          style={{ width: "360px" }}
+                        // style={{ width: "360px" }}
                         ></div>
                         <div className="learnig-descrip">
                           <div

@@ -9,6 +9,7 @@
     transform: scale(1);
   }
 }
+
 .micro-learning-wrapper {
   position: relative;
   overflow: hidden;
@@ -26,7 +27,8 @@
   opacity: 30%;
   position: absolute;
   height: 8rem;
-  width: 100%;
+  /* width: 100%; */
+  width: 360px;
   bottom: 2px;
   border-radius: 0px 0px 18px 18px;
 }
@@ -49,10 +51,15 @@
 }
 
 @media (max-width: 550px) {
+  .black-shadow {
+    width: 100%;
+  }
+
   .micro-learning-icon {
     font-size: 1.2rem;
   }
-  .learning-box-right > div > p {
+
+  .learning-box-right>div>p {
     font-size: 0.9rem;
   }
 
@@ -64,7 +71,8 @@
     color: #fff !important;
     z-index: 1000;
   }
-  .learning-box-right > div {
+
+  .learning-box-right>div {
     color: #fff !important;
   }
 

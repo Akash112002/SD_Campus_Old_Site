@@ -34,7 +34,6 @@
 
 .learning-box {
   height: 100vh;
-
   scroll-snap-align: start;
 }
 
@@ -74,21 +73,21 @@
   color: #fff;
 }
 
-.learnig-descrip > div > img {
+.learnig-descrip>div>img {
   width: 2rem;
   border-radius: 50%;
   height: 2rem;
   width: 2rem;
 }
 
-.learnig-descrip > div {
+.learnig-descrip>div {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
 
-.learnig-descrip > div > h2 {
+.learnig-descrip>div>h2 {
   font-size: 1rem;
 }
 
@@ -135,6 +134,12 @@
     left: 39%;
   }
 
+  .learning-box {
+
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
   .up-arrow-container,
   .down-arrow-container img {
     width: 7rem;
@@ -159,7 +164,15 @@
   .down-arrow-container {
     display: none;
   }
+
   .main-wrapper {
     padding: 8px;
+  }
+}
+
+@media (max-width: 350px) {
+  .learning-box {
+    margin-top: 0;
+    margin-bottom: 0;
   }
 }
