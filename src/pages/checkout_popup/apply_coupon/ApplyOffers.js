@@ -63,17 +63,16 @@ const ApplyCoupon = ({
     setCouponCode(value.toUpperCase());
   };
 
-
   //new validity date
   const addMonthsToDate = (monthsToAdd) => {
     const currentDate = new Date();
     currentDate.setMonth(currentDate.getMonth() + monthsToAdd);
 
-    const options = { day: '2-digit', month: 'short', year: 'numeric' };
-    const formattedDate = currentDate.toLocaleDateString('en-US', options);
+    const options = { day: "2-digit", month: "short", year: "numeric" };
+    const formattedDate = currentDate.toLocaleDateString("en-US", options);
 
     // Format to remove separators like commas, e.g., "19 Dec 2025" -> "19Dec2025"
-    return formattedDate.replace(/\s+/g, '');
+    return formattedDate.replace(/\s+/g, "");
   };
 
 
@@ -128,7 +127,9 @@ const ApplyCoupon = ({
               <p>
                 <span style={{ color: "var(--textGray)" }}>
                   Batch Valid for {selectedValidity?.month} months Till{" "}
-                  <span style={{ color: "black" }}>{addMonthsToDate(selectedValidity?.month)}</span>
+                  <span style={{ color: "black" }}>
+                    {addMonthsToDate(selectedValidity?.month)}
+                  </span>
                 </span>
               </p>
               <p
@@ -148,16 +149,25 @@ const ApplyCoupon = ({
 
           <div className="order_detail">
             <p style={{ border: "1px solid #eeee", marginTop: "5px" }}></p>
-            <div className="payable_amount">
+            <div
+              className="payable_amount"
+              style={{
+                display: "flex",
+                height: "100%",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexDirection: "column",
+              }}
+            >
               <div className="subtotal">
                 <span className="subtotal_upper">
                   <div className="subtotal_left">
                     <p>Total Amount </p>
-                    {selectedCoupon?.name && (
+                    {/* {selectedCoupon?.name && (
                       <p className="discount_cuopan_name">
                         Discount(Coupon {selectedCoupon?.name})
                       </p>
-                    )}
+                    )} */}
                   </div>
 
                   <div className="subtotal_right">
@@ -171,6 +181,12 @@ const ApplyCoupon = ({
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
+
+                <div className="checkout-popup-discount">
+                  {" "}
+                  <p>Discount</p>
+                  <p style={{ color: "#1E7026" }}>-₹16500</p>
+                </div>
 
                 {from !== "emi" && (
                   <div className="coupon_applied">
@@ -217,8 +233,8 @@ const ApplyCoupon = ({
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
                         ? (selectedValidity?.salePrice *
-                          verifyCouponResponse?.data?.couponValue) /
-                        100
+                            verifyCouponResponse?.data?.couponValue) /
+                          100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
@@ -235,29 +251,29 @@ const ApplyCoupon = ({
                     ₹
                     {from !== "emi"
                       ? (verifyCouponResponse?.status
-                        ? verifyCouponResponse?.data?.couponType ==
-                          "percentage"
-                          ? (
-                            selectedValidity?.salePrice -
-                            (selectedValidity?.salePrice *
-                              verifyCouponResponse?.data?.couponValue) /
-                            100
-                          ).toFixed(2)
-                          : selectedValidity?.salePrice -
-                          verifyCouponResponse?.data?.couponValue
-                        : selectedValidity?.salePrice) < 0
+                          ? verifyCouponResponse?.data?.couponType ==
+                            "percentage"
+                            ? (
+                                selectedValidity?.salePrice -
+                                (selectedValidity?.salePrice *
+                                  verifyCouponResponse?.data?.couponValue) /
+                                  100
+                              ).toFixed(2)
+                            : selectedValidity?.salePrice -
+                              verifyCouponResponse?.data?.couponValue
+                          : selectedValidity?.salePrice) < 0
                         ? 0
                         : verifyCouponResponse?.status
-                          ? verifyCouponResponse?.data?.couponType == "percentage"
-                            ? (
+                        ? verifyCouponResponse?.data?.couponType == "percentage"
+                          ? (
                               selectedValidity?.salePrice -
                               (selectedValidity?.salePrice *
                                 verifyCouponResponse?.data?.couponValue) /
-                              100
+                                100
                             ).toFixed(2)
-                            : selectedValidity?.salePrice -
+                          : selectedValidity?.salePrice -
                             verifyCouponResponse?.data?.couponValue
-                          : selectedValidity?.salePrice
+                        : selectedValidity?.salePrice
                       : emiInstallment.toFixed(1)}
                   </p>
                 </span>

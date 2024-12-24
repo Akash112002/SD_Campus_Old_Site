@@ -392,7 +392,9 @@ const CategoryPage = ({ title, from }) => {
                   </defs>
                 </svg>
                 <span
-                  className={`${from == "sub" ? "" : "primary_color"}`}
+                  className={`${
+                    from == "sub" ? "" : "primary_color sub-cat-navigation"
+                  }`}
                   style={{ textTransform: "capitalize", cursor: "pointer" }}
                   onClick={() => {
                     // setIndex(-1);
@@ -484,10 +486,7 @@ const CategoryPage = ({ title, from }) => {
                   </svg>
                 )}
                 {from == "sub" && (
-                  <span
-                    className="primary_color"
-                    style={{ textTransform: "capitalize" }}
-                  >
+                  <span className="primary_color ">
                     {/* {courses?.data?.batches?.length !== 0
                     ? courses?.data?.batches[0]?.category?.title
                     : slug} */}

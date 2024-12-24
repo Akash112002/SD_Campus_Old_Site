@@ -194,6 +194,9 @@
     right: 10%;
     top: 12%;
   }
+  .short-learning-container {
+    width: 95%;
+  }
 }
 
 @media (max-width: 550px) {

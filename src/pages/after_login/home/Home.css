@@ -305,12 +305,12 @@
 
 @media (max-width: 500px) {
   .offering_courses_wrapper > div > h1 {
-    font-size: 1rem;
-    width: 75%;
+    font-size: 0.9rem;
+    width: 80%;
   }
 
   .chanel_top_title {
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     text-align: center;
   }
 
@@ -333,6 +333,9 @@
   .home-courses-wrapper {
     padding: 0;
     box-shadow: none;
+  }
+  .social_media > img {
+    width: 3.5rem;
   }
 
   .after_login_channel_box > img {

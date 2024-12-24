@@ -7,7 +7,6 @@ import CloseIcon from "@mui/icons-material/Close";
 import { CoursesData } from "../../context/courses/Courses";
 import { useNavigate } from "react-router";
 
-
 const emails = ["username@gmail.com", "user02@gmail.com"];
 
 function SimpleDialog(props) {
@@ -22,7 +21,12 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open} className="checkout_wrapper" >
+    <Dialog
+      onClose={handleClose}
+      open={open}
+      className="checkout_wrapper"
+      style={{ padding: "15px" }}
+    >
       <div className="dialogbox_header">
         <h2 className="checkout_title">Checkout</h2>
         <CloseIcon onClick={onClickClose} className="close_btn" />
@@ -80,7 +84,7 @@ const CheckoutPopup = ({
   const { getCoupons, coupon, initiatePayment, freePurchaseCourses } =
     useContext(CoursesData);
 
-  useEffect(() => { }, []);
+  useEffect(() => {}, []);
 
   useEffect(() => {
     getCoupons();
@@ -88,7 +92,6 @@ const CheckoutPopup = ({
   // console.log(coupon)
   const makePayment = () => {
     // let amount = 100;
-
     // const dataForGenerate = {
     //   products: ["6517bf8396ca3c9d6cbc7236"],
     //   totalAmount: amount.toFixed(2),
@@ -99,7 +102,6 @@ const CheckoutPopup = ({
     //   // addressId: addressId?.id,
     //   addressId: null,
     // };
-
     // // if (addressId !== "") {
     // initiatePayment(dataForGenerate);
     // } else {

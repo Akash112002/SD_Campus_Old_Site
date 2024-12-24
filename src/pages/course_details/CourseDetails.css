@@ -409,6 +409,7 @@
 
   .course_details_lower_right {
     margin-top: 1rem;
+    align-items: flex-end;
   }
 
   .course_details_lower_right > div > button {
@@ -477,6 +478,7 @@
 
   .course_details_lower_right {
     justify-content: center;
+    align-items: center;
   }
 
   .course_details_option_container {

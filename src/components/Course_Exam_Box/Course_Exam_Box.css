@@ -169,7 +169,7 @@
 
 @media (max-width: 550px) {
   .quality_courses {
-    height: 100vh;
+    height: 85vh;
     flex-direction: column;
     overflow-y: auto;
   }
