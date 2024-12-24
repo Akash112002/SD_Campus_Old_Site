@@ -50,7 +50,7 @@ const CourseDetails = ({ from, list }) => {
     staff,
     getAllStaff,
     getBatchPlan,
-    batchPlanData
+    batchPlanData,
   } = useContext(CoursesData);
   const [showPopup, setShowPopup] = useState(false);
   const [size, setSize] = useState(0);
@@ -160,19 +160,12 @@ const CourseDetails = ({ from, list }) => {
 
   const [value, setValue] = useState(location?.data?.value ?? 0);
 
-
   //getBatchPlan
   useEffect(() => {
-
-
-
     if (course?.data?.id) {
-
-      getBatchPlan({ batchId: course.data.id })
+      getBatchPlan({ batchId: course.data.id });
     }
-  }, [course])
-
-
+  }, [course]);
 
   return (
     <>
@@ -399,7 +392,8 @@ const CourseDetails = ({ from, list }) => {
               <div className="quality_course_box ">
                 <div className="course_box_upper">
                   <h1 style={{ textOverflow: "ellipsis" }}>
-                    {course?.data?.batchName}
+                    {course?.data?.batchName?.slice(0, 28)}
+                    {course?.data?.batchName?.length > 28 ? ".." : ""}
                   </h1>
 
                   <div
@@ -408,7 +402,8 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${
+                          subCategorySlug || "batch-name"
                         }`
                       );
                     }}
@@ -460,10 +455,20 @@ const CourseDetails = ({ from, list }) => {
 
                   <div className="select-validity">
                     <div>
-                      <MdOutlineCalendarMonth /> <p>{selectedValidity?.month} months</p>
+                      <MdOutlineCalendarMonth />{" "}
+                      <p>{selectedValidity?.month} months</p>
                     </div>
                     <div>
-                      {batchPlanData && batchPlanData?.length > 1 && <ValidityPopup data={batchPlanData} subCategorySlug={subCategorySlug} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='after-login' />}
+                      {batchPlanData && batchPlanData?.length > 1 && (
+                        <ValidityPopup
+                          data={batchPlanData}
+                          subCategorySlug={subCategorySlug}
+                          course={course}
+                          setSelectedValidity={setSelectedValidity}
+                          selectedValidity={selectedValidity}
+                          from="after-login"
+                        />
+                      )}
                     </div>
                   </div>
 

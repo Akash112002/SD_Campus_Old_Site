@@ -177,13 +177,13 @@
   padding: 10px;
   border-radius: 5px;
 }
-.payable_amount {
+/* .payable_amount {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
   height: 100%;
-}
+} */
 .payable_amount > h3 {
   font-weight: 600;
   font-size: 17px;

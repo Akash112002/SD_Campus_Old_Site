@@ -80,7 +80,7 @@
   .floating-icon > img {
     position: fixed;
     bottom: 1rem;
-    right: 1.8rem;
+    right: 1rem;
     width: 3.2rem;
   }
 
@@ -99,5 +99,8 @@
     padding: 15px;
     width: 85%;
     justify-content: center;
+  }
+  .call-on-wp {
+    font-size: 0.9rem;
   }
 }

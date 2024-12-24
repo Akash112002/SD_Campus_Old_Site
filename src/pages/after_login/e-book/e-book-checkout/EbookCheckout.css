@@ -153,9 +153,21 @@
   }
 
   .checkout_left_upper > h1 {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   .checkout_payment_box > h2 {
-    font-size: 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .checkout_wrapper2 {
+    padding: 15px;
+  }
+
+  .checkout_left_upper > p {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primaryColor);
   }
 }

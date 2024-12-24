@@ -315,7 +315,10 @@ const EbookCheckout = () => {
                           </div>
 
                           <p style={{ border: "1px solid #dfdfdf" }}></p>
-                          <div className="payable_amount">
+                          <div
+                            className="payable_amount"
+                            style={{ display: "flex", alignItems: "center" }}
+                          >
                             <p>Payable Amount</p>
                             <p>
                               ₹{" "}

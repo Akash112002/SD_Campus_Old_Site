@@ -572,6 +572,10 @@
   .before-purchase-h1 {
     font-size: 1.2rem;
   }
+
+  .info_description1 > div {
+    padding: 10px !important;
+  }
 }
 
 @media (max-width: 375px) {
