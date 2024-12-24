@@ -2232,10 +2232,20 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = details;
+    // const data = {
+    //   batchId: "66d5aaa1ee3a7b3945052f27"
+    //   , couponId: "676673f519b52825c655d385"
+    //   , amount: "1.0"
+    //   , utm_campaign: "new_payment"
+    //   , utm_medium: "new_payment"
+    //   , utm_source: "newpayment"
+    //   , validityId: "6766700f19b52825c655d358"
+    // };
 
     axios
       .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
+        // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/purchase/initiateCoursePayment`,
         data,
         config
       )
@@ -2391,6 +2401,7 @@ export const CoursesDataContext = ({ children }) => {
       utm_campaign: utm_campaign,
       utm_medium: utm_medium,
       utm_source: utm_source,
+      platform: 'website'
     };
 
     axios
@@ -5150,7 +5161,7 @@ export const CoursesDataContext = ({ children }) => {
 
           setBatchPlanData(res?.data?.data)
         } else {
-          toast.error(res?.data?.msg)
+          // toast.error(res?.data?.msg)
         }
       })
       .catch((e) => console.log(e));

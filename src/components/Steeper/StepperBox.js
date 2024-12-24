@@ -106,6 +106,7 @@ const StepperBox = ({
     } else {
       amount = emiInstallment;
     }
+    // amount = parseFloat(2);
 
     let CouponId = verifyCouponResponse?.status
       ? verifyCouponResponse?.data?.id
@@ -114,7 +115,8 @@ const StepperBox = ({
     let dataForGenerate = {
       batchId: course?.id,
       // validityId: selectedValidity?.id ?? '',
-      totalAmount: amount?.toFixed(2),
+      amount: amount.toFixed(2),
+      coins: 0,
       isEmi: from !== "emi" ? false : true,
       noOfInstallments: from !== "emi" ? "" : selectedPlan,
       eachInstallmentAmount: from !== "emi" ? "" : emiInstallment,
@@ -122,6 +124,7 @@ const StepperBox = ({
       utm_campaign: "",
       utm_medium: "",
       utm_source: "",
+      platform: "website",
       // totalAmount: 1.1,
       couponId: CouponId,
     };
@@ -247,7 +250,7 @@ const StepperBox = ({
                   }}
                   className="continue_button"
                 >
-                  Make Paymentt
+                  Make Payment
                 </button>
                 {/* {activeStep !== steps.length &&
                   (completed[activeStep] ? (

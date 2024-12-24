@@ -75,7 +75,9 @@ const ApplyCoupon = ({
     // Format to remove separators like commas, e.g., "19 Dec 2025" -> "19Dec2025"
     return formattedDate.replace(/\s+/g, '');
   };
-  // console.log('emiInstall', emiInstallment)
+
+
+
   return (
     <>
       <Toaster />
