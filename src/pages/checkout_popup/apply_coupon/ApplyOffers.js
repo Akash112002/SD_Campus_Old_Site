@@ -161,11 +161,11 @@ const ApplyCoupon = ({
                 <span className="subtotal_upper">
                   <div className="subtotal_left">
                     <p>Total Amount </p>
-                    {selectedCoupon?.name && (
+                    {/* {selectedCoupon?.name && (
                       <p className="discount_cuopan_name">
                         Discount(Coupon {selectedCoupon?.name})
                       </p>
-                    )}
+                    )} */}
                   </div>
 
                   <div className="subtotal_right">
@@ -179,6 +179,12 @@ const ApplyCoupon = ({
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
                   </div>
                 </span>
+
+                <div className="checkout-popup-discount">
+                  {" "}
+                  <p>Discount</p>
+                  <p style={{ color: "#1E7026" }}>-₹16500</p>
+                </div>
 
                 {from !== "emi" && (
                   <div className="coupon_applied">

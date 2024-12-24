@@ -18,6 +18,16 @@
   box-shadow: 1px 2px 10px 1px rgba(88, 88, 88, 0.1);
 }
 
+.checkout-popup-discount {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  padding: 5px;
+}
+
 .coupon_code {
   display: flex;
   align-items: center;
@@ -176,6 +186,14 @@
   background: #f2ecff;
   padding: 10px;
   border-radius: 5px;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.validity2 > p {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 /* .payable_amount {
   display: flex;
@@ -197,10 +215,15 @@
 .subtotal_upper {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   padding: 5px;
   margin-bottom: 0.5rem;
+}
+
+.css-1t1j96h-MuiPaper-root-MuiDialog-paper {
+  width: 55rem !important;
+  max-width: 100% !important;
 }
 
 .discount_cuopan_name {
@@ -275,6 +298,11 @@
 
   .applyoffer_left_side {
     width: 100%;
+  }
+
+  .css-1t1j96h-MuiPaper-root-MuiDialog-paper {
+    width: 100% !important;
+    max-width: 480px !important;
   }
 }
 

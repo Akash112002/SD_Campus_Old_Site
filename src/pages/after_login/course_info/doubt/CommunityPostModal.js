@@ -35,7 +35,7 @@ const CommunityPostModal = ({
   setDeleteHelperState,
   setImgsrc,
   setImgopen,
-  setLockModal
+  setLockModal,
 }) => {
   const { batchCommunityLikeAndDislike, deleteCommunity } =
     useContext(CoursesData);
@@ -45,7 +45,7 @@ const CommunityPostModal = ({
       batchCommunityLikeAndDislike({ batchCommunityId: id }, batchId);
     } else {
       toast.dismiss();
-      setLockModal(true)
+      setLockModal(true);
       // toast("Purchase Batch to contribute...");
     }
   };
