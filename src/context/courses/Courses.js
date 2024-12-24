@@ -3790,6 +3790,16 @@ export const CoursesDataContext = ({ children }) => {
     };
 
     const data = { ...details }
+
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "add_comment_short",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      shortId: details?.shortId,
+      msg: details?.msg
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/addCommentToShort`,
@@ -3994,6 +4004,16 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { commentId: details?.id, reason: details?.reason };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "report_comment_short",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      commentId: details?.id,
+      reason: details?.reason
+    });
+
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/reportComment`,
@@ -4088,6 +4108,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { replyCommentId: details?.id, reason: details?.reason };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "report_comment_short",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      replyCommentId: details?.id,
+      reason: details?.reason
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/reportReplyComment`,
@@ -4745,6 +4774,15 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { shortId: details?.shortId };
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "short_viewed",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      short_id: details?.shortId,
+    });
+
 
     axios
       .post(
@@ -5025,6 +5063,14 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { shortId: details?.shortId };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "short_saved",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      shortId: details?.shortId
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/makeSaveOrUnsave`,
@@ -5069,7 +5115,14 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { shortId: details?.shortId };
 
-    console.log('fom', from)
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "short_liked",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      shortId: details?.shortId
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/likeOrRemoveLikeOfShort`,
@@ -5114,6 +5167,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { channelId: details?.channelId };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "short_channel_followed",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      channelId: details?.channelId,
+
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/channelSubscribeOrUnSubscribe`,

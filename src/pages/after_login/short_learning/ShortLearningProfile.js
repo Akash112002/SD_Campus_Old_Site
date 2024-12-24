@@ -21,6 +21,7 @@ import { FaWhatsappSquare } from "react-icons/fa";
 import { TbShare3 } from "react-icons/tb";
 import { HeadProvider, Title } from "react-head";
 import { IoMdArrowRoundBack } from "react-icons/io";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const ShortLearningProfile = () => {
   //channel id from url
@@ -235,6 +236,15 @@ const ShortLearningProfile = () => {
                     className="learning-share-btn laptop-profile-share"
                     onClick={() => {
                       if (!showShareModal) {
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event: "short_channel_shared",
+                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                          url: channelProfileData?.shareLink?.link,
+                          title: channelProfileData?.shareLink?.text
+                        });
                         setShowShareModal(true);
                         setShowShareModalLink({
                           url: channelProfileData?.shareLink?.link,

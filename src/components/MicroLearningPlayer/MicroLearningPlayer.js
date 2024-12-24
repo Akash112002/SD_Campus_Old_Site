@@ -25,9 +25,10 @@ import { FaWhatsappSquare } from "react-icons/fa";
 import Menu from "../../pages/after_login/short_learning/Menu";
 import CommentModal from "../../pages/after_login/short_learning/CommentModal";
 import ReportBox from "../../pages/after_login/short_learning/ReportBox";
+import { pushToDataLayer } from "../../gtm/gtm";
 
 const MicroLearningPlayer = (
-  { src, data, from, currentIndex, setCurrentIndexNumber, currInd },
+  { src, data, from, currentIndex, setCurrentIndexNumber, currInd, shortLearningPolicy, setShortLearningPrivacyPolicy, },
   ref
 ) => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -287,6 +288,16 @@ const MicroLearningPlayer = (
               className="micro-learning-icon"
               onClick={() => {
                 if (!showShareModal) {
+
+                  pushToDataLayer({
+                    ecommerce: null, // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "short_shared",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                    url: data?.shareLink?.link,
+                    title: data?.shareLink?.text,
+                  });
                   setShowShareModal(true);
                   setShowShareModalLink({
                     url: data?.shareLink?.link,
@@ -393,6 +404,8 @@ const MicroLearningPlayer = (
           </div> */}
           <div>
             <Menu
+              setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
+              shortLearningPolicy={shortLearningPolicy}
               showReport={showReport}
               setShowReport={setShowReport}
               data={data}

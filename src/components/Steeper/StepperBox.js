@@ -42,8 +42,8 @@ const StepperBox = ({
     const newActiveStep =
       isLastStep() && !allStepsCompleted()
         ? // It's the last step, but not all steps have been completed,
-          // find the first step that has been completed
-          steps.findIndex((step, i) => !(i in completed))
+        // find the first step that has been completed
+        steps.findIndex((step, i) => !(i in completed))
         : activeStep + 1;
     setActiveStep(newActiveStep);
   };
@@ -92,14 +92,14 @@ const StepperBox = ({
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
             ? parseFloat(selectedValidity?.salePrice) -
-              parseFloat(
-                selectedValidity?.salePrice *
-                  (verifyCouponResponse?.data?.couponValue / 100)
-              )
+            parseFloat(
+              selectedValidity?.salePrice *
+              (verifyCouponResponse?.data?.couponValue / 100)
+            )
             : parseFloat(
-                selectedValidity?.salePrice -
-                  verifyCouponResponse?.data?.couponValue
-              );
+              selectedValidity?.salePrice -
+              verifyCouponResponse?.data?.couponValue
+            );
       } else {
         amount = parseFloat(selectedValidity?.salePrice);
       }

@@ -10,6 +10,8 @@ import { HeadProvider, Title } from "react-head";
 import { Skeleton } from "@mui/material";
 import upIcon from "../../../assets/short-learning/shorts-up.svg";
 import downIcon from "../../../assets/short-learning/shorts-down.svg";
+import ShortLearningPolicy from "./ShortLearningPolicy";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const MainPage = () => {
   const { getShortVideos, shortVideosData, isSidebarExpanded } =
@@ -130,6 +132,9 @@ const MainPage = () => {
     }
   };
 
+
+  //privacyPolicy
+  const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
   return (
     <>
       <HeadProvider>
@@ -198,6 +203,12 @@ const MainPage = () => {
                 </div>
               )}
 
+              <div>
+                <ShortLearningPolicy
+                  setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
+                  shortLearningPolicy={shortLearningPolicy}
+                />
+              </div>
               {!loading &&
                 shortVideosData?.shorts?.map((video, index) => (
                   <div className="learning-box" key={index}>
@@ -208,6 +219,8 @@ const MainPage = () => {
                       >
                         {" "}
                         <MicroLearningPlayer
+                          setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
+                          shortLearningPolicy={shortLearningPolicy}
                           from="feed"
                           key={index}
                           currInd={{
@@ -229,6 +242,14 @@ const MainPage = () => {
                           <div
                             onClick={() => {
                               localStorage.setItem("index", 6);
+                              pushToDataLayer({
+                                ecommerce: null, // Clear the previous ecommerce object.
+                              });
+                              pushToDataLayer({
+                                event: "short_channel_viewed",
+                                isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                                channelId: video?.channel?.id
+                              });
                               navigate(
                                 `/learning/learning-profile/${video?.channel?.id}`
                               );

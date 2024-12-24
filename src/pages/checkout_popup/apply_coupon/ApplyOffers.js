@@ -175,7 +175,7 @@ const ApplyCoupon = ({
                       {" "}
                       &nbsp;₹{" "}
                       {from !== "emi"
-                        ? selectedValidity?.salePrice
+                        ? selectedValidity?.regularPrice
                         : emiInstallment?.toFixed(1)}{" "}
                     </p>
                     {selectedCoupon?.name && <p>-₹ {selectedCoupon?.value}</p>}
@@ -185,7 +185,7 @@ const ApplyCoupon = ({
                 <div className="checkout-popup-discount">
                   {" "}
                   <p>Discount</p>
-                  <p style={{ color: "#1E7026" }}>-₹16500</p>
+                  <p style={{ color: "#1E7026" }}>-₹{selectedValidity?.regularPrice - selectedValidity?.salePrice}</p>
                 </div>
 
                 {from !== "emi" && (
@@ -233,8 +233,8 @@ const ApplyCoupon = ({
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
                         ? (selectedValidity?.salePrice *
-                            verifyCouponResponse?.data?.couponValue) /
-                          100
+                          verifyCouponResponse?.data?.couponValue) /
+                        100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
@@ -251,29 +251,29 @@ const ApplyCoupon = ({
                     ₹
                     {from !== "emi"
                       ? (verifyCouponResponse?.status
-                          ? verifyCouponResponse?.data?.couponType ==
-                            "percentage"
-                            ? (
-                                selectedValidity?.salePrice -
-                                (selectedValidity?.salePrice *
-                                  verifyCouponResponse?.data?.couponValue) /
-                                  100
-                              ).toFixed(2)
-                            : selectedValidity?.salePrice -
-                              verifyCouponResponse?.data?.couponValue
-                          : selectedValidity?.salePrice) < 0
+                        ? verifyCouponResponse?.data?.couponType ==
+                          "percentage"
+                          ? (
+                            selectedValidity?.salePrice -
+                            (selectedValidity?.salePrice *
+                              verifyCouponResponse?.data?.couponValue) /
+                            100
+                          ).toFixed(2)
+                          : selectedValidity?.salePrice -
+                          verifyCouponResponse?.data?.couponValue
+                        : selectedValidity?.salePrice) < 0
                         ? 0
                         : verifyCouponResponse?.status
-                        ? verifyCouponResponse?.data?.couponType == "percentage"
-                          ? (
+                          ? verifyCouponResponse?.data?.couponType == "percentage"
+                            ? (
                               selectedValidity?.salePrice -
                               (selectedValidity?.salePrice *
                                 verifyCouponResponse?.data?.couponValue) /
-                                100
+                              100
                             ).toFixed(2)
-                          : selectedValidity?.salePrice -
+                            : selectedValidity?.salePrice -
                             verifyCouponResponse?.data?.couponValue
-                        : selectedValidity?.salePrice
+                          : selectedValidity?.salePrice
                       : emiInstallment.toFixed(1)}
                   </p>
                 </span>

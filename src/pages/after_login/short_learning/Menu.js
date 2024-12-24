@@ -10,7 +10,7 @@ import { MdReportGmailerrorred } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 
-export default function BasicMenu({ showReport, setShowReport, data }) {
+export default function BasicMenu({ showReport, setShowReport, data, shortLearningPolicy, setShortLearningPrivacyPolicy, }) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -75,7 +75,7 @@ export default function BasicMenu({ showReport, setShowReport, data }) {
               <p>Report</p> <MdReportGmailerrorred />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
-            <div>
+            <div onClick={() => setShortLearningPrivacyPolicy(!shortLearningPolicy)}>
               <p>Chat Policy</p> <MdOutlinePolicy />
             </div>
           </div>

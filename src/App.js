@@ -309,7 +309,7 @@ const App = () => {
           /> */}
           {/* <Route
             path="/learning/:categorySlug/:batchSlug"
-            element={<CourseDetailsAfterLogin />}
+            element={<  DetailsAfterLogin />}
           /> */}
           <Route
             path="/learning/subject-details"
