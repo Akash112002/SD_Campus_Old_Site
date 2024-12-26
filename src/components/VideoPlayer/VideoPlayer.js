@@ -144,8 +144,7 @@ const format = (seconds) => {
 
 let count = 0;
 
-function VideoPlayer({ link, type, title }) {
-
+function VideoPlayer({ link, type, title, source }) {
   const classes = useStyles();
   const [showControls, setShowControls] = useState(false);
   // const [count, setCount] = useState(0);
@@ -338,15 +337,19 @@ function VideoPlayer({ link, type, title }) {
           className={classes.playerWrapper}
           style={{
             height:
+              // source == "knowmore"
+              //   ? "40rem"
+              //   :
               type == "Recorded"
                 ? widthOfscreen < 426
                   ? "400px"
                   : "620px"
                 : widthOfscreen < 787
-                  ? "450px"
-                  : "600px",
+                ? "450px"
+                : "600px",
             // borderRadius: '20px',
             overflow: "hidden",
+            // width: source == "knowmore" ? "40rem" : "100%",
           }}
         >
           <ReactPlayer
