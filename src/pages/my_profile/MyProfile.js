@@ -167,7 +167,8 @@ const MyProfile = ({ from }) => {
                 className="lower_profile_box"
                 onClick={() => {
                   if (from == "after-login") {
-                    navigate("/learning/my-courses/1");
+                    localStorage.setItem('index', 1)
+                    navigate("/learning/my-courses");
                   } else {
                     navigate("/my-courses");
                   }

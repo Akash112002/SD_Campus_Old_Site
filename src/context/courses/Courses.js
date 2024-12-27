@@ -1975,7 +1975,8 @@ export const CoursesDataContext = ({ children }) => {
         if (res?.data?.status) {
           toast.success(res?.data?.msg);
           setTimeout(() => {
-            navigate("/learning/my-courses/1");
+            localStorage.setItem('index', 1)
+            navigate("/learning/my-courses");
           }, 1000);
         } else {
           toast.error(res?.data?.msg);
@@ -2547,7 +2548,8 @@ export const CoursesDataContext = ({ children }) => {
             navigate(`/name?ref=${ref}`);
           } else {
             if (ref == "null" || (!ref && ref !== "campaign")) {
-              navigate("/learning/my-courses/1");
+              localStorage.setItem('index', 1)
+              navigate("/learning/my-courses");
             } else {
               if (from !== "sidebar" && from !== "campaign")
                 window.location.replace(ref);
@@ -3168,13 +3170,15 @@ export const CoursesDataContext = ({ children }) => {
           toast.success(res?.data?.msg);
           setTimeout(() => {
             // setLoading(false)
-            navigate("/learning/my-courses/1");
+            localStorage.setItem('index', 1)
+            navigate("/learning/my-courses");
           }, 1500);
         } else {
           toast.error(res?.data?.msg);
           setTimeout(() => {
             // setLoading(false)
-            navigate("/learning/my-courses/1");
+            localStorage.setItem('index', 1)
+            navigate("/learning/my-courses");
           }, 1500);
         }
         // setBanner(res?.data);
@@ -3631,6 +3635,7 @@ export const CoursesDataContext = ({ children }) => {
     // formdata.append('subjectId', details?.subjectId);
     formdata.append("desc", details?.desc);
 
+
     const authToken = token;
     const config = {
       headers: {
@@ -3639,6 +3644,15 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { ...details };
+
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "commuity_created",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchId: details?.batchId,
+    });
 
     axios
       .post(
@@ -3738,6 +3752,16 @@ export const CoursesDataContext = ({ children }) => {
     }
     formdata.append("msg", details?.msg);
     formdata.append("batchCommunityId", details?.batchCommunityId);
+
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "add_comment_community",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchCommunityId: details?.batchCommunityId,
+      batchId: details?.batchId,
+    });
 
     const authToken = token;
     const config = {
@@ -3878,6 +3902,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { batchCommunityId: details?.id, reason: details?.reason };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "report_community",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchCommunityId: details?.id,
+      reason: details?.reason
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportCommunity`,
@@ -3973,6 +4006,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { commentId: details?.id, reason: details?.reason };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "report_comment_community",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      commentId: details?.id,
+      reason: details?.reason
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportComment`,
@@ -4076,7 +4118,15 @@ export const CoursesDataContext = ({ children }) => {
       },
     };
     const data = { replyCommentId: details?.id, reason: details?.reason };
-
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "report_comment_short",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      commentId: details?.id,
+      reason: details?.reason
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/reportReplyComment`,
@@ -4150,6 +4200,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "commuity_liked",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchId: batchId,
+      batchCommunityId: details.batchCommunityId
+    });
     axios
       .post(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/batchCommunityLikeAndDislike`,
@@ -4391,6 +4450,16 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "commuity_comment_delete",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchId: details?.batchId,
+      commentId: details.commentId,
+      batchCommunityId: details.batchCommunityId,
+    });
     axios
       .delete(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteComment?commentId=${details?.commentId}`,
@@ -4485,6 +4554,16 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "commuity_comment_delete",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchId: details?.batchId,
+      commentId: details.replyCommentId,
+      batchCommunityId: details.batchCommunityId,
+    });
     axios
       .delete(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteReplyComment?replyCommentId=${details?.replyCommentId}`,
@@ -4548,6 +4627,15 @@ export const CoursesDataContext = ({ children }) => {
     };
     const data = { ...details };
 
+    pushToDataLayer({
+      ecommerce: null, // Clear the previous ecommerce object.
+    });
+    pushToDataLayer({
+      event: "commuity_delete",
+      isLoggedIn: localStorage?.getItem("isLoggedIn"),
+      batchId: details?.batchId,
+      batchCommunityId: details.batchCommunityId
+    });
     axios
       .delete(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/deleteCommunity?batchCommunityId=${details?.batchCommunityId}`,
@@ -4906,7 +4994,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //Quick-Learning 
   const [shortVideosData, setShortVideosData] = useState()
-  const getShortVideos = async () => {
+  const getShortVideos = async ({ details }) => {
 
 
     const token = localStorage.getItem("token");
@@ -4920,7 +5008,7 @@ export const CoursesDataContext = ({ children }) => {
     axios
       .get(
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/learning/getShortVideos?page=1&pageSize=10`,
+        }/learning/getShortVideos?page=${details?.page}&pageSize=${details?.pageSize}`,
         config
       )
       .then((res) => {

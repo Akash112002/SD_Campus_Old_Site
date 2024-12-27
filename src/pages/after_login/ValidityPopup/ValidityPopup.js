@@ -350,7 +350,8 @@ export default function ValidityModal({
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
-                        navigate("/learning/my-courses/1");
+                        localStorage.setItem('index', 1)
+                        navigate("/learning/my-courses");
                       }, 1500);
                     } else {
                       handleClickOpen();

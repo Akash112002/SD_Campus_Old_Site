@@ -93,6 +93,7 @@ export default function CommunityDetail({
             {
               msg: msg,
               batchCommunityId: selectedCommunity,
+              batchId: batchId
             },
             file
           );
@@ -204,15 +205,14 @@ export default function CommunityDetail({
       replyComment: false,
     });
   }, [doubtOpen]);
-  const handleReplyToComments = (item) => {
-    // setReplies({ show: true, replies: item?.replies })
 
+
+  const handleReplyToComments = (item) => {
     setReplyComment(item);
   };
 
   //fetching new replies
   useEffect(() => {
-    // console.log('me callled', batchCommunityCommentsData)
     if (batchCommunityCommentsData) {
       if (replies?.show) {
         batchCommunityCommentsData?.data?.comments?.map((item, index) => {
@@ -248,6 +248,7 @@ export default function CommunityDetail({
     deleteCommentBatchCommunity({
       batchCommunityId: selectedCommunity,
       commentId: item?.commentId,
+      batchId: batchId
     });
   };
 
@@ -256,6 +257,7 @@ export default function CommunityDetail({
     deleteReplyCommentCommunity({
       batchCommunityId: selectedCommunity,
       replyCommentId: item?.replyId,
+      batchId: batchId
     });
   };
 
@@ -285,8 +287,8 @@ export default function CommunityDetail({
 
   console.log(
     isEditComment?.show &&
-      !isEditComment?.replyComment &&
-      isEditComment?.data?.image
+    !isEditComment?.replyComment &&
+    isEditComment?.data?.image
   );
 
   return (

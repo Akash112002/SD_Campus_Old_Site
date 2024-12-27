@@ -272,7 +272,7 @@ const HomePage = () => {
 
         <section className="course_cta">
           <div>
-            <UseModal></UseModal>
+            <UseModal from='home' />
           </div>
         </section>
 

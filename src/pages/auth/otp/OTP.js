@@ -10,7 +10,7 @@ import toast, { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../context/courses/Courses";
 import Loader from "../../../components/Loader/Loader";
 
-let correctOTP = 123456;
+
 const OTP = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
@@ -48,9 +48,9 @@ const OTP = () => {
     }
   }, []);
 
-  // console.log('seconds', seconds)
 
-  const { verifyOtp, resendOtp, loading } = useContext(CoursesData);
+
+  const { verifyOtp, resendOtp } = useContext(CoursesData);
 
   const location = useLocation();
 
@@ -70,7 +70,7 @@ const OTP = () => {
   return (
     <div className="otp_wrapper">
       <div className="otp_container">
-        {loading && (
+        {/* {loading && (
           <div
             style={{
               position: "absolute",
@@ -84,7 +84,7 @@ const OTP = () => {
           >
             <Loader />
           </div>
-        )}
+        )} */}
         <Toaster />
         <div className="otp_left">
           <img src={login_bg} />

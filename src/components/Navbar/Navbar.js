@@ -456,7 +456,8 @@ const Navbar = ({ from, campaign }) => {
                         isLoggedIn: localStorage?.getItem("isLoggedIn"),
                         ecommerce: {},
                       });
-                      navigate("/learning/my-courses/1");
+                      localStorage.setItem('index', 1)
+                      navigate("/learning/my-courses");
                     }}
                   >
                     <BiBookReader />

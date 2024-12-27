@@ -215,7 +215,10 @@ const MyDrawer = () => {
         My Profile
       </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-profile")}>My Profile</MenuItem> */}
-      <MenuItem onClick={() => navigate("/learning/my-courses/1")}>
+      <MenuItem onClick={() => {
+        localStorage.setItem('index', 1)
+        navigate("/learning/my-courses")
+      }}>
         My Courses
       </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-courses")}>My Courses</MenuItem> */}

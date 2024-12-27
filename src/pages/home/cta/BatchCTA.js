@@ -14,19 +14,20 @@ import { CoursesData } from '../../../context/courses/Courses';
 // ];
 
 const STORAGE_KEY = 'modalsShown';
+const STORAGE_KEY_CATEGORY = 'modalsShownCategory';
 
-export default function UseModal() {
+export default function UseModal({ from }) {
     const [open, setOpen] = useState(false);
     const [currentCtaIndex, setCurrentCtaIndex] = useState(0);
     const { ctaBanner } = useContext(CoursesData);
 
     useEffect(() => {
 
-        const modalsShown = localStorage.getItem(STORAGE_KEY);
+        const modalsShown = localStorage.getItem(from == 'home' ? STORAGE_KEY : STORAGE_KEY_CATEGORY);
         const timer = setTimeout(() => {
             if (!modalsShown) {
                 setOpen(true);
-                localStorage.setItem(STORAGE_KEY, 'true');
+                localStorage.setItem(from == 'home' ? STORAGE_KEY : STORAGE_KEY_CATEGORY, 'true');
             }
         }, 5000); // Delay of 3 seconds
 
@@ -40,7 +41,7 @@ export default function UseModal() {
     }, []);
 
     const clearLocalStorage = () => {
-        localStorage.removeItem(STORAGE_KEY);
+        localStorage.removeItem(from == 'home' ? STORAGE_KEY : STORAGE_KEY_CATEGORY);
     };
 
     const handleClose = () => {
@@ -53,6 +54,7 @@ export default function UseModal() {
             }
         }, 5000); // Delay of 5 seconds after closing the modal
     };
+
 
     return (
         <React.Fragment>

@@ -189,6 +189,7 @@ const StepperBox = ({
     } else {
       freePurchaseCourses(course?.id);
       setTimeout(() => {
+        localStorage.setItem('index', 1)
         navigate("/learning/my-courses");
       }, 1500);
     }

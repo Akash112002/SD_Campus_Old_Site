@@ -44,8 +44,8 @@ export default function MobileSidebar() {
   });
 
   const upper_menus = [
-    { title: "Home", nav: "/learning/home/0" },
-    { title: "My Courses", nav: "/learning/my-courses/1" },
+    { title: "Home", nav: "/learning/home" },
+    { title: "My Courses", nav: "/learning/my-courses" },
 
     {
       title: "Exams",
@@ -56,12 +56,12 @@ export default function MobileSidebar() {
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
-    { title: "Quick-Learning", nav: "/learning/short-learning/6" },
-    { title: "Refer Earn", nav: "/learning/refer/7" },
-    { title: "Wallet", nav: "/learning/wallet/8" },
-    { title: "Feeds", nav: "/learning/feed/9" },
-    { title: "Contact US", nav: "/learning/contact-us/10" },
-    { title: "About US", nav: "/learning/about-us/11" },
+    { title: "Quick-Learning", nav: "/learning/short-learning" },
+    { title: "Refer Earn", nav: "/learning/refer" },
+    { title: "Wallet", nav: "/learning/wallet" },
+    { title: "Feeds", nav: "/learning/feed" },
+    { title: "Contact US", nav: "/learning/contact-us" },
+    { title: "About US", nav: "/learning/about-us" },
   ];
 
   const lower_menus = [

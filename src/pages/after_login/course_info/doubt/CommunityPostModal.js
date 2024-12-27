@@ -17,6 +17,7 @@ import toast from "react-hot-toast";
 import { RiVerifiedBadgeFill } from "react-icons/ri";
 import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const CommunityPostModal = ({
   prePurchase,
@@ -96,6 +97,15 @@ const CommunityPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "commuity_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <div className="post-details-left-user-profile">
@@ -193,6 +203,15 @@ const CommunityPostModal = ({
         onClick={() => {
           setSelectedCommunity(data?.id);
           setDoubtOpen(true);
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "commuity_viewed",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            batchId: batchId,
+            batchCommunityId: data.id
+          });
         }}
       >
         {isExpanded ? data?.desc : `${data?.desc.slice(0, 200)}...`}
@@ -214,6 +233,15 @@ const CommunityPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "commuity_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <img
@@ -265,6 +293,15 @@ const CommunityPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "commuity_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <FaRegComment className="doubt_icon" />

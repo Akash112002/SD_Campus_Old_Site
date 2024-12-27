@@ -162,7 +162,8 @@ const WhySD = () => {
           <button onClick={() => {
 
             if (localStorage.getItem('isLoggedIn')) {
-              navigate('/learning/home/0')
+              localStorage.setItem('index', 0)
+              navigate('/learning/home')
             } else {
               navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=why_sd_home-page`)
             }

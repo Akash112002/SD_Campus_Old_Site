@@ -268,15 +268,15 @@ const App = () => {
           <Route path="/teaching-exams-coaching" element={<Campaign4 />} />
           {/* AFTER LOGIN ROUTES */}
           <Route exact path="/learning" element={<AfterLogin />} />
-          <Route path="/learning/home/:index" element={<Adhayayan />} />
+          <Route path="/learning/home" element={<Adhayayan />} />
           <Route
             path="/learning/home/:slug/view-more/:index"
             element={<ViewMore />}
           />
-          <Route path="/learning/shikshak/:index" element={<Shishak />} />
-          <Route path="/learning/refer/:index" element={<ReferEarn />} />
+          <Route path="/learning/shikshak" element={<Shishak />} />
+          <Route path="/learning/refer" element={<ReferEarn />} />
           <Route
-            path="/learning/short-learning/:index"
+            path="/learning/short-learning"
             element={<MainPage />}
           />
           <Route
@@ -317,7 +317,7 @@ const App = () => {
           />
           {/* <Route path="/learning/subject-details" element={<SubjectDetails />} /> */}
           <Route
-            path="/learning/my-courses/:index"
+            path="/learning/my-courses"
             element={<MyCoursesAfterLogin />}
           />
           <Route

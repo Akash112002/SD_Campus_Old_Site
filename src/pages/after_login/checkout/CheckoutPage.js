@@ -94,7 +94,8 @@ const CheckoutPage = () => {
     } else {
       freePurchaseCourses(course?.data?.id);
       setTimeout(() => {
-        navigate("/learning/my-courses/1");
+        localStorage.setItem('index', 1)
+        navigate("/learning/my-courses");
       }, 1500);
     }
   };

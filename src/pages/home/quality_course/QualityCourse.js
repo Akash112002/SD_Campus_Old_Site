@@ -35,7 +35,8 @@ const QualityCourse = () => {
                       `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=get-started_home-page`
                     );
                   } else {
-                    navigate("/learning/home/1")
+                    localStorage.setItem('index', 0)
+                    navigate("/learning/home")
                   }
                 }}
                 className="btn-three"
