@@ -1,9 +1,8 @@
 import React, { useContext, useState } from "react";
 import "./ReferEarn.css";
-import referImg from "../../../assets/refercoin.png";
+import referImg from "../../../assets/earncash.png";
 import { IoShareSocialOutline } from "react-icons/io5";
 import inviteFriendLogo from "../../../assets/invitefriend.png";
-import { MdContentCopy } from "react-icons/md";
 import { MdOutlineCampaign } from "react-icons/md";
 import { MdOutlineGroupAdd } from "react-icons/md";
 import { GiReceiveMoney } from "react-icons/gi";
@@ -11,12 +10,13 @@ import { FaWhatsapp } from "react-icons/fa6";
 import toast, { Toaster } from "react-hot-toast";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import { Tooltip } from "@mui/material";
-
 import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { HeadProvider, Title } from "react-head";
+import earncashbanner from "../../../assets/earncashbanner.png";
+import { MdOutlineAccountBalanceWallet } from "react-icons/md";
 
 const ReferEarn = () => {
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
@@ -63,8 +63,24 @@ const ReferEarn = () => {
                 </h1>
                 <img src={referImg} alt="referCoin" />
               </div>
+              <figure>
+                <img src={earncashbanner} alt="earchcashbanner" />
+              </figure>
 
               <div className="share_invite" data-aos="fade-left">
+                <div className="total-reward">
+                  <div>
+                    <MdOutlineAccountBalanceWallet className="reward-icon" />
+                    <h3>Total Rewards Earn</h3>
+                  </div>
+
+                  <p style={{ border: "1px solid #dfdfdf" }}></p>
+
+                  <div className="redeem-ammount">
+                    <h2>₹ 0 </h2>
+                    <button>Redeem Now</button>
+                  </div>
+                </div>
                 <div className="share_code_box">
                   <h2>Share Your Referral Code</h2>
                   <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -103,35 +119,6 @@ const ReferEarn = () => {
                       <IoShareSocialOutline className="refer_icon refer_share_icon" />
                     </div>
                   </div>
-                </div>
-                <div className="invite_friends_box">
-                  <h3>Invite Your Yaari</h3>
-                  <p style={{ border: "1px solid #dfdfdf" }}></p>
-                  <div className="get_cash">
-                    <img src={inviteFriendLogo} alt="" />
-                    <div className="get_cash_rightside">
-                      <p>
-                        <span style={{ fontWeight: "600" }}>Get ₹1000</span>{" "}
-                        Cash
-                      </p>
-                      <p>
-                        If your friend purchases{" "}
-                        <span
-                          style={{
-                            color: "var(--primaryColor)",
-                            fontWeight: "600",
-                          }}
-                        >
-                          Offline/Online SD Campus
-                        </span>{" "}
-                      </p>
-                    </div>
-                  </div>
-                  <p className="invite_text">
-                    Your friends gets ₹1000 Cashback on First Offline/Online
-                    Batch
-                  </p>
-                  <p className="t_c_text">Terms & Conditions</p>
                 </div>
               </div>
 

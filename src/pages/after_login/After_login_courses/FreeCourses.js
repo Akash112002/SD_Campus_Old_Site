@@ -26,7 +26,7 @@ const FreeCourses = ({ from }) => {
   let loaderArr = [1, 2, 3, 4];
   return (
     <>
-      <div>
+      <div className="after-login-mycourse-wrapper">
         {" "}
         <div className="new_courses_container">
           <Wrapper>

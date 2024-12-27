@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./AfterLogin.css";
 import PropTypes from "prop-types";
 import Tabs from "@mui/material/Tabs";
 import Tab from "@mui/material/Tab";
@@ -8,6 +9,7 @@ import PaidCourses from "./After_login_courses/PaidCourses";
 import FreeCourses from "./After_login_courses/FreeCourses";
 import "../../pages/after_login/my_courses/MyCourses.css";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { useNavigate } from "react-router-dom";
 
 function CustomTabPanel(props) {
   const { children, value, index, ...other } = props;
@@ -45,6 +47,8 @@ function a11yProps(index) {
 export default function AfterLoginTabs({ from }) {
   const [value, setValue] = React.useState(0);
 
+  const navigate = useNavigate();
+
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
@@ -62,32 +66,32 @@ export default function AfterLoginTabs({ from }) {
 
   return (
     <Box sx={{ width: "100%" }}>
-      <Box sx={{ borderBottom: 1, borderColor: "divider" }}>
-        <Tabs
-          value={value}
-          onChange={handleChange}
-          aria-label="basic tabs example"
-          textColor="secondary"
-          indicatorColor="secondary"
-          centered
-          // sx={{ width: '100px' }}
-        >
-          {/* <Tab label="All" {...a11yProps(0)} /> */}
-          <Tab
-            label="Paid Courses"
-            {...a11yProps(0)}
-            className="after-login-mycourses-tab"
-          />
-          <Tab
-            label="Free Courses"
-            {...a11yProps(1)}
-            className="after-login-mycourses-tab"
-          />
-        </Tabs>
-      </Box>
-      {/* <CustomTabPanel value={value} index={0}>
-        <AllCourses from={from} />
-      </CustomTabPanel> */}
+      <Box>
+        <div className="after-login-mycourse-tab">
+          <div>
+            <h1>My Courses</h1>{" "}
+          </div>
+
+          <Tabs
+            value={value}
+            onChange={handleChange}
+            aria-label="basic tabs example"
+            textColor="secondary"
+            indicatorColor="secondary"
+          >
+            <Tab
+              label="Paid Courses"
+              {...a11yProps(0)}
+              className="after-login-mycourses-tab"
+            />
+            <Tab
+              label="Free Courses"
+              {...a11yProps(1)}
+              className="after-login-mycourses-tab"
+            />
+          </Tabs>
+        </div>
+      </Box>{" "}
       <CustomTabPanel value={value} index={0}>
         <PaidCourses from={from} />
       </CustomTabPanel>

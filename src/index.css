@@ -17,7 +17,6 @@
   --dimBlack: #333333;
   --textWhite: #ffffff;
   --textGray: #626262;
-
   --campPrimary: #27005d;
   --campSecondary: #ff0060;
   --sectionBg: #ebffcf;
@@ -106,5 +105,5 @@ li {
 }
 
 .css-18rhzfs {
-  border-radius: 0px !important;
+  border-radius: 0 !important;
 }
