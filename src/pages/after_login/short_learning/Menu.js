@@ -60,7 +60,7 @@ export default function BasicMenu({ showReport, setShowReport, data, shortLearni
             <div
               onClick={() => {
                 localStorage.setItem("index", 6);
-                navigate("/learning/saved-post/6");
+                navigate("/learning/saved-post");
               }}
             >
               <p>View Saved</p> <MdBookmark />

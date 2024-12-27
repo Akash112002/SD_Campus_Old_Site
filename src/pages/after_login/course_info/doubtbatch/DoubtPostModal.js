@@ -19,6 +19,7 @@ import ConfirmDialog from "./Confirmation";
 import { FaRegComment } from "react-icons/fa";
 import { IoCheckmarkCircle } from "react-icons/io5";
 import { MdOutlineAccessTimeFilled } from "react-icons/md";
+import { pushToDataLayer } from "../../../../gtm/gtm";
 
 const DoubtPostModal = ({
   batchData,
@@ -99,6 +100,15 @@ const DoubtPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "doubt_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <div className="post-details-left-user-profile">
@@ -196,6 +206,15 @@ const DoubtPostModal = ({
         onClick={() => {
           setSelectedCommunity(data?.id);
           setDoubtOpen(true);
+          pushToDataLayer({
+            ecommerce: null, // Clear the previous ecommerce object.
+          });
+          pushToDataLayer({
+            event: "doubt_viewed",
+            isLoggedIn: localStorage?.getItem("isLoggedIn"),
+            batchId: batchId,
+            batchCommunityId: data.id
+          });
         }}
       >
         <p style={{ color: "var(--primaryColor)" }}>
@@ -209,6 +228,15 @@ const DoubtPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "doubt_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <img
@@ -254,6 +282,15 @@ const DoubtPostModal = ({
           onClick={() => {
             setSelectedCommunity(data?.id);
             setDoubtOpen(true);
+            pushToDataLayer({
+              ecommerce: null, // Clear the previous ecommerce object.
+            });
+            pushToDataLayer({
+              event: "doubt_viewed",
+              isLoggedIn: localStorage?.getItem("isLoggedIn"),
+              batchId: batchId,
+              batchCommunityId: data.id
+            });
           }}
         >
           <FaRegComment className="doubt_icon" />

@@ -101,7 +101,7 @@ const CommunityPostModal = ({
               ecommerce: null, // Clear the previous ecommerce object.
             });
             pushToDataLayer({
-              event: "commuity_viewed",
+              event: "community_viewed",
               isLoggedIn: localStorage?.getItem("isLoggedIn"),
               batchId: batchId,
               batchCommunityId: data.id
@@ -207,7 +207,7 @@ const CommunityPostModal = ({
             ecommerce: null, // Clear the previous ecommerce object.
           });
           pushToDataLayer({
-            event: "commuity_viewed",
+            event: "community_viewed",
             isLoggedIn: localStorage?.getItem("isLoggedIn"),
             batchId: batchId,
             batchCommunityId: data.id
@@ -237,7 +237,7 @@ const CommunityPostModal = ({
               ecommerce: null, // Clear the previous ecommerce object.
             });
             pushToDataLayer({
-              event: "commuity_viewed",
+              event: "community_viewed",
               isLoggedIn: localStorage?.getItem("isLoggedIn"),
               batchId: batchId,
               batchCommunityId: data.id
@@ -297,7 +297,7 @@ const CommunityPostModal = ({
               ecommerce: null, // Clear the previous ecommerce object.
             });
             pushToDataLayer({
-              event: "commuity_viewed",
+              event: "community_viewed",
               isLoggedIn: localStorage?.getItem("isLoggedIn"),
               batchId: batchId,
               batchCommunityId: data.id

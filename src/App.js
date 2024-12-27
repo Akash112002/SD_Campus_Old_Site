@@ -288,14 +288,14 @@ const App = () => {
             path="/learning/learning-profile/:channelId"
             element={<ShortLearningProfile />}
           />
-          <Route path="/learning/saved-post/:index" element={<NoSavedPost />} />
+          <Route path="/learning/saved-post" element={<NoSavedPost />} />
           <Route path="/learning/e-book/:index" element={<E_Book />} />
-          <Route path="/learning/wallet/:index" element={<Wallet />} />
-          <Route path="/learning/about-us/:index" element={<AboutUs />} />
-          <Route path="/learning/contact-us/:index" element={<Contact />} />
-          <Route path="/learning/feed/:index" element={<Feeds />} />
+          <Route path="/learning/wallet" element={<Wallet />} />
+          <Route path="/learning/about-us" element={<AboutUs />} />
+          <Route path="/learning/contact-us" element={<Contact />} />
+          <Route path="/learning/feed" element={<Feeds />} />
           <Route
-            path="/learning/privacy-policy/:index"
+            path="/learning/privacy-policy"
             element={<Privacy_Policy />}
           />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />

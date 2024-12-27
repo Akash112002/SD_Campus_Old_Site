@@ -95,6 +95,7 @@ export default function CommunityDetail({
             {
               msg: msg,
               batchDoubtId: selectedCommunity,
+              batchId: batchId
             },
             file
           );
@@ -106,6 +107,7 @@ export default function CommunityDetail({
             msg: msg,
             commentId: replyComment?.commentId,
             batchCommunityId: selectedCommunity,
+            batchId: batchId
           });
           setMsg("");
         }
@@ -253,6 +255,7 @@ export default function CommunityDetail({
     deleteDoubtComment({
       batchCommunityId: selectedCommunity,
       commentId: item?.commentId,
+      batchId: batchId
     });
   };
 
@@ -261,6 +264,7 @@ export default function CommunityDetail({
     deleteReplyCommentCommunity({
       batchCommunityId: selectedCommunity,
       replyCommentId: item?.replyId,
+      batchId: batchId
     });
   };
 
