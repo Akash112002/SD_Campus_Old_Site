@@ -132,7 +132,6 @@ const MainPage = () => {
     }
   };
 
-
   //privacyPolicy
   const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
   return (
@@ -154,23 +153,15 @@ const MainPage = () => {
         >
           <div className="main-wrapper">
             <div
-              className="up-arrow-container"
-              onClick={() => {
-                prev();
-              }}
-            >
-              <img src={upIcon} alt="" />
-            </div>
-            <div
               className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
-            // style={{
-            //   height: "100vh",
-            //   overflowY: "scroll",
-            //   scrollSnapType: "y mandatory",
-            //   position: "relative",
-            // }}
+              // style={{
+              //   height: "100vh",
+              //   overflowY: "scroll",
+              //   scrollSnapType: "y mandatory",
+              //   position: "relative",
+              // }}
             >
               {loading && (
                 <div>
@@ -209,82 +200,97 @@ const MainPage = () => {
                   shortLearningPolicy={shortLearningPolicy}
                 />
               </div>
-              {!loading &&
-                shortVideosData?.shorts?.map((video, index) => (
-                  <div className="learning-box" key={index}>
-                    <div className="learning-box-left">
-                      <div
-                        className="learning-img-container"
-                        style={{ marginTop: "2rem" }}
-                      >
-                        {" "}
-                        <MicroLearningPlayer
-                          setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
-                          shortLearningPolicy={shortLearningPolicy}
-                          from="feed"
-                          key={index}
-                          currInd={{
-                            ind: index,
-                            show: index === currentIndexNumber,
-                          }}
-                          setCurrentIndex={setCurrentIndex}
-                          setCurrentIndexNumber={setCurrentIndexNumber}
-                          data={video}
-                          src={video?.urls}
-                          ref={(el) => (videoRefs.current[index] = el)}
-                        />
-                        {/* <img src={video.poster} alt="poster" /> */}
-                        <div
-                          className="black-shadow"
-                        // style={{ width: "360px" }}
-                        ></div>
-                        <div className="learnig-descrip">
-                          <div
-                            onClick={() => {
-                              localStorage.setItem("index", 6);
-                              pushToDataLayer({
-                                ecommerce: null, // Clear the previous ecommerce object.
-                              });
-                              pushToDataLayer({
-                                event: "short_channel_viewed",
-                                isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                                channelId: video?.channel?.id
-                              });
-                              navigate(
-                                `/learning/learning-profile/${video?.channel?.id}`
-                              );
-                            }}
-                          >
-                            {" "}
-                            <img
-                              src={video?.channel?.profile}
-                              alt="channel_logo"
-                            />
-                            <h2 style={{ fontSize: "0.9rem", width: "85%" }}>
-                              {/* {video.title} */}
-                              {video?.channel?.name}
-                            </h2>
-                          </div>
 
-                          <div
-                            dangerouslySetInnerHTML={{
-                              __html: video.description,
+              <div>
+                <div
+                  className="up-arrow-container"
+                  onClick={() => {
+                    prev();
+                  }}
+                >
+                  <img src={upIcon} alt="" />
+                </div>{" "}
+                {!loading &&
+                  shortVideosData?.shorts?.map((video, index) => (
+                    <div className="learning-box" key={index}>
+                      <div className="learning-box-left">
+                        <div
+                          className="learning-img-container"
+                          style={{ marginTop: "2rem" }}
+                        >
+                          {" "}
+                          <MicroLearningPlayer
+                            setShortLearningPrivacyPolicy={
+                              setShortLearningPrivacyPolicy
+                            }
+                            shortLearningPolicy={shortLearningPolicy}
+                            from="feed"
+                            key={index}
+                            currInd={{
+                              ind: index,
+                              show: index === currentIndexNumber,
                             }}
-                            style={{ fontSize: "0.8rem", width: "85%" }}
+                            setCurrentIndex={setCurrentIndex}
+                            setCurrentIndexNumber={setCurrentIndexNumber}
+                            data={video}
+                            src={video?.urls}
+                            ref={(el) => (videoRefs.current[index] = el)}
                           />
+                          {/* <img src={video.poster} alt="poster" /> */}
+                          <div
+                            className="black-shadow"
+                            // style={{ width: "360px" }}
+                          ></div>
+                          <div className="learnig-descrip">
+                            <div
+                              onClick={() => {
+                                localStorage.setItem("index", 6);
+                                pushToDataLayer({
+                                  ecommerce: null, // Clear the previous ecommerce object.
+                                });
+                                pushToDataLayer({
+                                  event: "short_channel_viewed",
+                                  isLoggedIn:
+                                    localStorage?.getItem("isLoggedIn"),
+                                  channelId: video?.channel?.id,
+                                });
+                                navigate(
+                                  `/learning/learning-profile/${video?.channel?.id}`
+                                );
+                              }}
+                            >
+                              {" "}
+                              <img
+                                src={video?.channel?.profile}
+                                alt="channel_logo"
+                              />
+                              <h2 style={{ fontSize: "0.9rem", width: "85%" }}>
+                                {/* {video.title} */}
+                                {video?.channel?.name}
+                              </h2>
+                            </div>
+                            <div
+                              style={{
+                                fontSize: "0.8rem",
+                                width: "100%",
+                              }}
+                            >
+                              {video?.title}
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-            </div>
-            <div
-              className="down-arrow-container"
-              onClick={() => {
-                next();
-              }}
-            >
-              <img src={downIcon} alt="downicon" />
+                  ))}
+                <div
+                  className="down-arrow-container"
+                  onClick={() => {
+                    next();
+                  }}
+                >
+                  <img src={downIcon} alt="downicon" />
+                </div>
+              </div>
             </div>
           </div>
         </div>

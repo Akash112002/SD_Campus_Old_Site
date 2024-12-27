@@ -13,6 +13,7 @@ import { IconButton } from "@mui/material";
 import { IoIosInformationCircleOutline } from "react-icons/io";
 import { MdOutlineClose } from "react-icons/md";
 import VideoPlayer from "../../../components/VideoPlayer/VideoPlayer";
+import ValidityDemo from "./ValidityDemo";
 
 export default function ValidityModal({
   data,
@@ -64,18 +65,25 @@ export default function ValidityModal({
     }
   }, [selectedValidity, data]);
 
-
   const [demoVideo, setDemoVideo] = useState(false);
   const [showDemoVideo, setShowDemoVideo] = useState(false);
   const handleCloseDemo = () => {
-    setShowDemoVideo(false)
-    setDemoVideo(false)
-  }
+    setShowDemoVideo(false);
+    setDemoVideo(false);
+    console.log("sssssss", showDemoVideo);
+  };
   // console.log(showDemoVideo, demoVideo)
 
   return (
     <div>
-      <Modal
+      <ValidityDemo
+        setDemoVideo={setDemoVideo}
+        setShowDemoVideo={setShowDemoVideo}
+        showDemoVideo={showDemoVideo}
+        demoVideo={demoVideo}
+        handleCloseDemo={handleCloseDemo}
+      />
+      {/* <Modal
         open={showDemoVideo}
         onClose={handleCloseDemo}
         aria-labelledby="modal-modal-title"
@@ -86,9 +94,14 @@ export default function ValidityModal({
             onClick={handleCloseDemo}
             className="video_popup_close"
           />
-          <VideoPlayer link={demoVideo} type="Recorded" title="Demo Videos" />
+          <VideoPlayer
+            source="knowmore"
+            link={demoVideo}
+            type="Recorded"
+            title="Demo Videos"
+          />
         </div>
-      </Modal>
+      </Modal> */}
       {from !== "checkout" && from !== "pre-login" && (
         <div
           onClick={handleOpen}
@@ -152,13 +165,36 @@ export default function ValidityModal({
                         )}
                       </button>
                       {/* <input type="radio" className="select-radio" /> */}
-                      <div className="select-radio">
-                        {" "}
+                      {/* <div className="select-radio">
                         <label class="custom-radio">
-                          <input type="radio" name="option" value="1" checked={(item?.validityId == selectedValidity.validityId ||
-                            item?.validityId == selectedValidity?.id)} />
+                          <input
+                            type="radio"
+                            name="option"
+                            value="1"
+                            checked={
+                              item?.validityId == selectedValidity.validityId ||
+                              item?.validityId == selectedValidity?.id
+                            }
+                          />
                           <span class="radio-circle"></span>
                         </label>
+                      </div> */}
+                      <div class="custom-checkbox-container">
+                        <input
+                          type="checkbox"
+                          name="option"
+                          value="1"
+                          id="customCheckbox"
+                          class="custom-checkbox"
+                          checked={
+                            item?.validityId == selectedValidity.validityId ||
+                            item?.validityId == selectedValidity?.id
+                          }
+                        />
+                        <label
+                          for="customCheckbox"
+                          class="custom-label"
+                        ></label>
                       </div>
                     </div>
                   </>
@@ -180,14 +216,16 @@ export default function ValidityModal({
                     <span className="key-feature-container">
                       {" "}
                       <p key={index}>{item?.featureName}</p>
-                      {item?.info !== '' && <Tooltip title={item?.info} placement="right">
-                        <IconButton
-                          style={{ color: "#dfdfdf", fontSize: "13px" }}
-                        >
-                          {" "}
-                          <IoIosInformationCircleOutline />
-                        </IconButton>
-                      </Tooltip>}
+                      {item?.info !== "" && (
+                        <Tooltip title={item?.info} placement="right">
+                          <IconButton
+                            style={{ color: "#dfdfdf", fontSize: "13px" }}
+                          >
+                            {" "}
+                            <IoIosInformationCircleOutline />
+                          </IconButton>
+                        </Tooltip>
+                      )}
                     </span>
                   ))}
                 </div>
@@ -285,31 +323,33 @@ export default function ValidityModal({
                 </div> */}
               </div>
             </div>
-            {course?.data?.demoVideo?.length > 0 && <div style={{ padding: "0px 15px" }}>
-              {" "}
-              <div className="keypoint">
-                <img src={bulbIcon} alt="bulbIcon" />
-                <p>
-                  {/* Discover the benefits of {course?.data?.batchName}{" "} */}
-                  Discover the benefits of {selectedValidity?.name}{" "}
-                  {selectedValidity?.month} Months{" "}
-                  <span
-                    style={{
-                      color: "#FECD3D",
-                      cursor: "pointer",
-                      borderBottom: "1px solid #efcd3d",
-                      fontSize: "0.8rem",
-                    }}
-                    onClick={() => {
-                      setDemoVideo(course?.data?.demoVideo[0])
-                      setShowDemoVideo(true)
-                    }}
-                  >
-                    Know More
-                  </span>{" "}
-                </p>
+            {course?.data?.demoVideo?.length > 0 && (
+              <div style={{ padding: "0px 15px" }}>
+                {" "}
+                <div className="keypoint">
+                  <img src={bulbIcon} alt="bulbIcon" />
+                  <p>
+                    {/* Discover the benefits of {course?.data?.batchName}{" "} */}
+                    Discover the benefits of {selectedValidity?.name}{" "}
+                    {selectedValidity?.month} Months{" "}
+                    <span
+                      style={{
+                        color: "#FECD3D",
+                        cursor: "pointer",
+                        borderBottom: "1px solid #efcd3d",
+                        fontSize: "0.8rem",
+                      }}
+                      onClick={() => {
+                        setDemoVideo(course?.data?.demoVideo[0]);
+                        setShowDemoVideo(true);
+                      }}
+                    >
+                      Know More
+                    </span>{" "}
+                  </p>
+                </div>
               </div>
-            </div>}
+            )}
 
             <p style={{ border: "1px solid #D9D9D9" }}></p>
             <div className="validity-modal-bottom">

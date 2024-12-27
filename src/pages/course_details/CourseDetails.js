@@ -23,7 +23,6 @@ import TestimonialNew from "../home/testimonial/TestimonialNew";
 import lectureImg from "../../assets/lecture_default.jpg";
 import ValidityModal from "../after_login/ValidityPopup/ValidityPopup";
 
-
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
 
@@ -61,7 +60,7 @@ const CourseDetails = ({ from_after }) => {
     getAllStoreProduct,
     setDrawerOpen,
     getBatchPlan,
-    batchPlanData
+    batchPlanData,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -209,21 +208,14 @@ const CourseDetails = ({ from_after }) => {
     }
   };
 
-
   //getBatchPlan
   useEffect(() => {
-
-
-
     if (course?.data?.id) {
-
-      getBatchPlan({ batchId: course.data.id })
+      getBatchPlan({ batchId: course.data.id });
     }
-  }, [course])
+  }, [course]);
 
-
-  const [validityState, setValidityState] = useState(true)
-
+  const [validityState, setValidityState] = useState(true);
 
   return (
     <>
@@ -532,8 +524,9 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -546,13 +539,17 @@ const CourseDetails = ({ from_after }) => {
                       key={index}
                       style={{
                         background:
-                          (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) &&
+                          (item?.id == selectedValidity?.id ||
+                            item?.id == selectedValidity?.validityId) &&
                           "var(--primaryColor)",
-                        color: (item?.id == selectedValidity?.id || item?.id == selectedValidity?.validityId) && "white",
+                        color:
+                          (item?.id == selectedValidity?.id ||
+                            item?.id == selectedValidity?.validityId) &&
+                          "white",
                       }}
                       onClick={() => {
                         setSelectedValidity(item);
-                        setValidityState(true)
+                        setValidityState(true);
                       }}
                     >
                       {item?.month} Months
@@ -560,7 +557,19 @@ const CourseDetails = ({ from_after }) => {
                   );
                 })}
                 <div>
-                  {batchPlanData && batchPlanData?.length > 1 && <ValidityModal setValidityState={setValidityState} validityState={validityState} freePurchaseCourses={freePurchaseCourses} handleClickOpen={handleClickOpen} data={batchPlanData} course={course} setSelectedValidity={setSelectedValidity} selectedValidity={selectedValidity} from='pre-login' />}
+                  {batchPlanData && batchPlanData?.length > 1 && (
+                    <ValidityModal
+                      setValidityState={setValidityState}
+                      validityState={validityState}
+                      freePurchaseCourses={freePurchaseCourses}
+                      handleClickOpen={handleClickOpen}
+                      data={batchPlanData}
+                      course={course}
+                      setSelectedValidity={setSelectedValidity}
+                      selectedValidity={selectedValidity}
+                      from="pre-login"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -568,7 +577,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                  parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}

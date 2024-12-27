@@ -18,6 +18,12 @@
   border-radius: 10px;
 }
 
+.micro-video-container {
+  width: 360px;
+  position: relative;
+  margin-top: 2.5rem;
+}
+
 .learning-img-container {
   position: relative;
 }
@@ -26,7 +32,7 @@
   background: #000;
   opacity: 30%;
   position: absolute;
-  height: 8rem;
+  height: 9rem;
   /* width: 100%; */
   width: 360px;
   bottom: 2px;
@@ -55,11 +61,15 @@
     width: 100%;
   }
 
+  .micro-video-container {
+    margin-top: 1.5rem;
+  }
+
   .micro-learning-icon {
     font-size: 1.2rem;
   }
 
-  .learning-box-right>div>p {
+  .learning-box-right > div > p {
     font-size: 0.9rem;
   }
 
@@ -72,7 +82,7 @@
     z-index: 1000;
   }
 
-  .learning-box-right>div {
+  .learning-box-right > div {
     color: #fff !important;
   }
 

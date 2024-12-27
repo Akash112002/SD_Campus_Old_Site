@@ -75,8 +75,6 @@ const ApplyCoupon = ({
     return formattedDate.replace(/\s+/g, "");
   };
 
-
-
   return (
     <>
       <Toaster />
@@ -92,25 +90,34 @@ const ApplyCoupon = ({
               </h2>
 
               <p className="payable_price">
-                <span
-                  style={{ fontWeight: "600", color: "var(--primaryColor)" }}
-                >
-                  ₹ {selectedValidity?.salePrice}
-                </span>
-                <span style={{ fontSize: "12px", color: "var(--textGray)" }}>
+                <div>
                   {" "}
-                  {""}
-                  <del>₹ {selectedValidity?.regularPrice}</del>
-                </span>{" "}
+                  <span
+                    style={{ fontWeight: "600", color: "var(--primaryColor)" }}
+                  >
+                    ₹ {selectedValidity?.salePrice}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: "12px",
+                      color: "var(--textGray)",
+                      marginBottom: "10px",
+                    }}
+                  >
+                    {" "}
+                    {""}
+                    <del>₹ {selectedValidity?.regularPrice}</del>
+                  </span>{" "}
+                </div>
+
                 <span
                   style={{
                     color: "#1E7026",
                     fontSize: "11px",
                     background: "#C1FFB1",
-                    padding: "5px 10px",
+                    padding: "5px",
                     borderRadius: "3px",
-                    paddingTop: "5px",
-                    marginLeft: "5px",
+                    paddingLeft: "10px",
                   }}
                 >
                   {(
@@ -185,7 +192,11 @@ const ApplyCoupon = ({
                 <div className="checkout-popup-discount">
                   {" "}
                   <p>Discount</p>
-                  <p style={{ color: "#1E7026" }}>-₹{selectedValidity?.regularPrice - selectedValidity?.salePrice}</p>
+                  <p style={{ color: "#1E7026" }}>
+                    -₹
+                    {selectedValidity?.regularPrice -
+                      selectedValidity?.salePrice}
+                  </p>
                 </div>
 
                 {from !== "emi" && (
@@ -233,8 +244,8 @@ const ApplyCoupon = ({
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
                         ? (selectedValidity?.salePrice *
-                          verifyCouponResponse?.data?.couponValue) /
-                        100
+                            verifyCouponResponse?.data?.couponValue) /
+                          100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
@@ -251,29 +262,29 @@ const ApplyCoupon = ({
                     ₹
                     {from !== "emi"
                       ? (verifyCouponResponse?.status
-                        ? verifyCouponResponse?.data?.couponType ==
-                          "percentage"
-                          ? (
-                            selectedValidity?.salePrice -
-                            (selectedValidity?.salePrice *
-                              verifyCouponResponse?.data?.couponValue) /
-                            100
-                          ).toFixed(2)
-                          : selectedValidity?.salePrice -
-                          verifyCouponResponse?.data?.couponValue
-                        : selectedValidity?.salePrice) < 0
+                          ? verifyCouponResponse?.data?.couponType ==
+                            "percentage"
+                            ? (
+                                selectedValidity?.salePrice -
+                                (selectedValidity?.salePrice *
+                                  verifyCouponResponse?.data?.couponValue) /
+                                  100
+                              ).toFixed(2)
+                            : selectedValidity?.salePrice -
+                              verifyCouponResponse?.data?.couponValue
+                          : selectedValidity?.salePrice) < 0
                         ? 0
                         : verifyCouponResponse?.status
-                          ? verifyCouponResponse?.data?.couponType == "percentage"
-                            ? (
+                        ? verifyCouponResponse?.data?.couponType == "percentage"
+                          ? (
                               selectedValidity?.salePrice -
                               (selectedValidity?.salePrice *
                                 verifyCouponResponse?.data?.couponValue) /
-                              100
+                                100
                             ).toFixed(2)
-                            : selectedValidity?.salePrice -
+                          : selectedValidity?.salePrice -
                             verifyCouponResponse?.data?.couponValue
-                          : selectedValidity?.salePrice
+                        : selectedValidity?.salePrice
                       : emiInstallment.toFixed(1)}
                   </p>
                 </span>

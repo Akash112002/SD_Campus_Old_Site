@@ -28,7 +28,16 @@ import ReportBox from "../../pages/after_login/short_learning/ReportBox";
 import { pushToDataLayer } from "../../gtm/gtm";
 
 const MicroLearningPlayer = (
-  { src, data, from, currentIndex, setCurrentIndexNumber, currInd, shortLearningPolicy, setShortLearningPrivacyPolicy, },
+  {
+    src,
+    data,
+    from,
+    currentIndex,
+    setCurrentIndexNumber,
+    currInd,
+    shortLearningPolicy,
+    setShortLearningPrivacyPolicy,
+  },
   ref
 ) => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -170,7 +179,7 @@ const MicroLearningPlayer = (
     <>
       <ReportBox showReport={showReport} setShowReport={setShowReport} />
       <div ref={reff} className="micro-learning-wrapper">
-        <div style={{ width: "360px", position: "relative" }}>
+        <div className="micro-video-container">
           <video
             ref={videoRef}
             src={videoUrl}
@@ -288,7 +297,6 @@ const MicroLearningPlayer = (
               className="micro-learning-icon"
               onClick={() => {
                 if (!showShareModal) {
-
                   pushToDataLayer({
                     ecommerce: null, // Clear the previous ecommerce object.
                   });
