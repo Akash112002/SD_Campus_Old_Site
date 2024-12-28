@@ -101,8 +101,8 @@ const CategoryPage = ({ title, from }) => {
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 });
-    getCTABanners("category", "");
-  }, []);
+    if (courses) { getCTABanners("category", selectedCategoryId); }
+  }, [courses]);
   useEffect(() => {
     getAllCategory();
   }, [slug]);
@@ -234,6 +234,8 @@ const CategoryPage = ({ title, from }) => {
       element.scrollIntoView({ behavior: "smooth" });
     }
   }, [slug, subCategorySlug]);
+
+
 
   return (
     <>
@@ -371,7 +373,7 @@ const CategoryPage = ({ title, from }) => {
           <section className="course_cta">
 
             <div>
-              <UseModal from='category' />
+              <UseModal from='category' courses={courses} />
             </div>
           </section>
           <div className="bottom_header_wrapper">
