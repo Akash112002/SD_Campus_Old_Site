@@ -22,21 +22,21 @@ const MainPage = () => {
   const videoRefs = useRef([]);
   const [loading, setLoading] = useState(true);
   const [shortVideos, setShortVideos] = useState([]);
-  const [lastVideo, setlastVideo] = useState({});
+  const [lastVideo, setlastVideo] = useState({})
 
   useEffect(() => {
     if (shortVideosData) {
-      setShortVideos((prev) => [...prev, ...shortVideosData?.shorts]);
-      setlastVideo(
-        shortVideosData?.shorts[shortVideosData?.shorts?.length - 1]
-      );
+      setShortVideos(prev => ([...prev, ...shortVideosData?.shorts]))
+      setlastVideo(shortVideosData?.shorts[shortVideosData?.shorts?.length - 1])
     }
-  }, [shortVideosData]);
-  console.log(shortVideos);
+  }, [shortVideosData])
+
 
   useEffect(() => {
     if (shortVideos) {
-      const index = shortVideos?.find((video) => video.id == videoId);
+      const index = shortVideos?.find(
+        (video) => video.id == videoId
+      );
 
       if (index) {
         shortVideos?.map((video, i) =>
@@ -53,11 +53,12 @@ const MainPage = () => {
     }
   }, [videoId, navigate, shortVideos, shortVideosData]);
 
-  const [page, setPage] = useState(1);
+
+  const [page, setPage] = useState(1)
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   useEffect(() => {
     if (isLoggedIn) {
-      setIncrement(true);
+      setIncrement(true)
       getShortVideos({ page: page, pageSize: 10 });
     } else {
       navigate(`/login?source=${window?.location?.href}`);
@@ -98,7 +99,10 @@ const MainPage = () => {
 
   const next = () => {
     const container = containerRef.current;
-    if (!container || currentIndexNumber >= shortVideos?.length - 1) {
+    if (
+      !container ||
+      currentIndexNumber >= shortVideos?.length - 1
+    ) {
       return; // No more videos
     }
 
@@ -142,21 +146,21 @@ const MainPage = () => {
     }
   };
 
-  const [inViewData, setInViewData] = useState({});
-  const [increment, setIncrement] = useState(true);
+
+  const [inViewData, setInViewData] = useState({})
+  const [increment, setIncrement] = useState(true)
+
 
   useEffect(() => {
     if (inViewData) {
-      if (
-        inViewData?.id == lastVideo?.id &&
-        increment &&
-        shortVideos?.length > 9
-      ) {
-        setIncrement(false);
-        setPage(page + 1);
+
+      if (inViewData?.id == lastVideo?.id && increment && shortVideos?.length > 9) {
+        setIncrement(false)
+        setPage(page + 1)
       }
     }
-  }, [inViewData]);
+
+  }, [inViewData])
   //privacyPolicy
   const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
   return (
@@ -189,12 +193,12 @@ const MainPage = () => {
               className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
-              // style={{
-              //   height: "100vh",
-              //   overflowY: "scroll",
-              //   scrollSnapType: "y mandatory",
-              //   position: "relative",
-              // }}
+            // style={{
+            //   height: "100vh",
+            //   overflowY: "scroll",
+            //   scrollSnapType: "y mandatory",
+            //   position: "relative",
+            // }}
             >
               {loading && (
                 <div>
@@ -244,9 +248,7 @@ const MainPage = () => {
                         {" "}
                         <MicroLearningPlayer
                           setInViewData={setInViewData}
-                          setShortLearningPrivacyPolicy={
-                            setShortLearningPrivacyPolicy
-                          }
+                          setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
                           shortLearningPolicy={shortLearningPolicy}
                           from="feed"
                           key={index}
@@ -263,7 +265,7 @@ const MainPage = () => {
                         {/* <img src={video.poster} alt="poster" /> */}
                         <div
                           className="black-shadow"
-                          // style={{ width: "360px" }}
+                        // style={{ width: "360px" }}
                         ></div>
                         <div className="learnig-descrip">
                           <div
@@ -275,7 +277,7 @@ const MainPage = () => {
                               pushToDataLayer({
                                 event: "short_channel_viewed",
                                 isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                                channelId: video?.channel?.id,
+                                channelId: video?.channel?.id
                               });
                               navigate(
                                 `/learning/learning-profile/${video?.channel?.id}`
@@ -293,9 +295,10 @@ const MainPage = () => {
                             </h2>
                           </div>
 
-                          <div style={{ fontSize: "0.8rem", width: "85%" }}>
-                            {video?.title}
-                          </div>
+                          <div
+
+                            style={{ fontSize: "0.8rem", width: "85%" }}
+                          >{video?.title}</div>
                         </div>
                       </div>
                     </div>
