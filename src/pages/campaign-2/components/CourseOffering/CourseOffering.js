@@ -22,33 +22,33 @@ const CourseOffering = () => {
         <Wrapper>
           <div className="course-offer-container">
             <div className="course-offer-left">
-              <img src={img} alt="img" />
+              <img src={img} alt="img" loading="lazy" />
             </div>
             <div className="course-offer-right">
               <h1>BPSC Exam Course Offering</h1>
               <div className="offer-features">
                 <span>
-                  <img src={live} alt="icon" />
+                  <img src={live} alt="icon" loading="lazy" />
                   <p>Complete LIVE Preparation</p>
                 </span>
                 <span>
-                  <img src={syllabus} alt="icon" />
+                  <img src={syllabus} alt="icon" loading="lazy" />
                   <p>Based on the Latest Exam Pattern & Syllabus</p>
                 </span>
                 <span>
-                  <img src={guidence} alt="icon" />
+                  <img src={guidence} alt="icon" loading="lazy" />
                   <p>Guidance Session</p>
                 </span>
                 <span>
-                  <img src={practice} alt="icon" />
+                  <img src={practice} alt="icon" loading="lazy" />
                   <p>Practice Questions & Structured Study Notes</p>
                 </span>
                 <span>
-                  <img src={testseries} alt="icon" />
+                  <img src={testseries} alt="icon" loading="lazy" />
                   <p>Fully Solved PYQ's & Mock Test Series</p>
                 </span>
                 <span>
-                  <img src={twoway} alt="icon" />
+                  <img src={twoway} alt="icon" loading="lazy" />
                   <p>Two way communication</p>
                 </span>
               </div>

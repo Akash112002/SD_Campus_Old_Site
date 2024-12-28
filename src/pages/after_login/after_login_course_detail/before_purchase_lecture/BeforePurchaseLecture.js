@@ -145,6 +145,7 @@ const BeforePurchaseLecture = ({
                           src={item.banner ?? lectureImg}
                           alt="banner"
                           className="main-lecture-img"
+                          loading="lazy"
                         />
 
                         {!index == 0 && (
@@ -152,6 +153,7 @@ const BeforePurchaseLecture = ({
                             src={lockLecture}
                             alt="lockbutton"
                             className="lock-lec-btn"
+                            loading="lazy"
                           />
                         )}
                       </div>
@@ -201,7 +203,7 @@ const BeforePurchaseLecture = ({
               }}
             >
               <div className="no-dpp">
-                <img src={lectureIcon} alt="dpp" />
+                <img src={lectureIcon} alt="dpp" loading="lazy" />
                 <p>No Lecture Available</p>
               </div>
             </div>

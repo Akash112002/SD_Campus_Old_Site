@@ -176,7 +176,7 @@ const Header = ({ data, img }) => {
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img1} alt="icon" />
+                      <img src={data?.img1} alt="icon" loading="lazy" />
                     </span>
 
                     <p>{data?.text1}</p>
@@ -184,14 +184,14 @@ const Header = ({ data, img }) => {
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img2} alt="icon" />
+                      <img src={data?.img2} alt="icon" loading="lazy" />
                     </span>
                     <p>{data?.text2}</p>
                   </div>
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img3} alt="icon" />
+                      <img src={data?.img3} alt="icon" loading="lazy" />
                     </span>
                     <p>{data?.text3}</p>
                   </div>
@@ -199,13 +199,18 @@ const Header = ({ data, img }) => {
                     <div>
                       <span>
                         {" "}
-                        <img src={data?.img4} alt="icon" />
+                        <img src={data?.img4} alt="icon" loading="lazy" />
                       </span>
                       <p>{data?.text4}</p>
                     </div>
                   )}
                 </div>{" "}
-                <img src={img.img} alt="teachers" className="group-laptop " />
+                <img
+                  src={img.img}
+                  alt="teachers"
+                  className="group-laptop "
+                  loading="lazy"
+                />
               </div>
             </div>
             <div className="camp-header-right">
@@ -336,18 +341,16 @@ const Header = ({ data, img }) => {
                   >
                     SUBMIT
                   </button>
-
-                  {/* 
-                  {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
-                    toast.error('Please verify your number')
-                  }}>SUBMIT</button>} */}
                 </div>
-                {/* <button onClick={handleCTA}>Submit</button> */}
-                {/* <p>*30 Seat Remaning Only*</p> */}
               </div>
             </div>
           </div>
-          <img src={img.img} alt="teachers" className=" group-phone " />
+          <img
+            src={img.img}
+            alt="teachers"
+            className=" group-phone "
+            loading="lazy"
+          />
         </Wrapper>
       </div>
     </>

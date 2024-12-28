@@ -76,10 +76,11 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${isSidebarExpanded
-            ? "open open-responsive visible"
-            : "not-open-responsive"
-            }`}
+          className={`sidebar3 ${
+            isSidebarExpanded
+              ? "open open-responsive visible"
+              : "not-open-responsive"
+          }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -92,6 +93,7 @@ const SideBar = () => {
                       alt="logo"
                       className="sidebarlogo"
                       onClick={() => navigate("/")}
+                      loading="lazy"
                     />
                   </div>
                   <p
@@ -438,6 +440,7 @@ const SideBar = () => {
                       alt="logo"
                       className="sidebarlogo"
                       onClick={() => navigate("/")}
+                      loading="lazy"
                     />
                   </div>{" "}
                   <p

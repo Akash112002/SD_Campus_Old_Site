@@ -198,7 +198,11 @@ const Ebook_Details = ({ from, ebooks }) => {
             />
             <div className="ebook_detail_left" data-aos="fade-left">
               <div className="ebook_img_container">
-                <img src={specificEbook?.featuredImage} alt="mainimg" />
+                <img
+                  src={specificEbook?.featuredImage}
+                  alt="mainimg"
+                  loading="lazy"
+                />
                 {/* <div className="ebook_lower_img">
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />

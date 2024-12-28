@@ -11,7 +11,7 @@ const Blog = () => {
   useEffect(() => {
     getBlog();
 
-    getAllBlogs()
+    getAllBlogs();
   }, []);
   // console.log(blog?.data)
   return (
@@ -41,6 +41,7 @@ const Blog = () => {
                     src={item?.img}
                     alt="Featured Image"
                     style={{ height: "70%" }}
+                    loading="lazy"
                   />
                   <Typography sx={{ fontSize: "15px", textAlign: "center" }}>
                     {item?.title?.rendered}

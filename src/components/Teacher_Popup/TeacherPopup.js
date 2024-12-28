@@ -59,6 +59,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 alt=""
                 style={{ height: "120px" }}
                 className="faculty_pupupimg"
+                loading="lazy"
               />
             </div>
             <div className="popup_mid">

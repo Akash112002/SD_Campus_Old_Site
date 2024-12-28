@@ -13,11 +13,10 @@ const style2 = {
 };
 
 const NotFound = ({ title, from }) => {
-
   return (
     <>
       <div className="not_found_wrapper">
-        <img src={notfoundimg} alt="notfound"></img>
+        <img src={notfoundimg} alt="notfound" loading="lazy"></img>
         <p className="notfound_text">No {title} Found!</p>
         <NavLink to="/">
           <button

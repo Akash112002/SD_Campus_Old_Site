@@ -147,7 +147,7 @@ const Notes = ({ subjectData }) => {
               ))
             ) : (
               <div className="no-dpp">
-                <img src={notesIcon} alt="dpp" />
+                <img src={notesIcon} alt="dpp" loading="lazy" />
                 <p>No Notes Available</p>
               </div>
             )}

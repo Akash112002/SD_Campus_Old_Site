@@ -420,7 +420,11 @@ function VideoPlayer({ link, type, title, source }) {
                 }}
                 elevation={3}
               >
-                <img crossOrigin="anonymous" src={bookmark.image} />
+                <img
+                  crossOrigin="anonymous"
+                  src={bookmark.image}
+                  loading="lazy"
+                />
                 <Typography variant="body2" align="center">
                   bookmark at {bookmark.display}
                 </Typography>
