@@ -230,7 +230,10 @@ export default function ValidityModal({
                   ))}
                 </div>
               </div>
-              <div className="validity-middle-right">
+              <div
+                className="validity-middle-right"
+                style={{ background: "#1b1b21" }}
+              >
                 {data?.map((item, index) => {
                   return (
                     <div
@@ -247,6 +250,7 @@ export default function ValidityModal({
                           (item?.validityId == selectedValidity.validityId ||
                             item?.validityId == selectedValidity?.id) &&
                           "1px solid #fecd3d",
+                        border: "1px solid #17171c;",
                       }}
                     >
                       <h2>

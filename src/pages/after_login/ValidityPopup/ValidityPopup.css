@@ -86,10 +86,10 @@
 
 .validity-middle-left div {
   display: flex;
-  margin-top: 2.5rem;
+  margin-top: 2rem;
   margin-bottom: 1rem;
   flex-direction: column;
-  gap: 10px;
+  gap: 1.5rem;
 }
 
 .validity-middle-left > div > p {
@@ -107,9 +107,8 @@
   padding: 10px 30px;
   width: 100%;
   border-radius: 6px;
-  background: #1b1b21;
+
   padding-bottom: 5px;
-  border: 1px solid #17171c;
 }
 
 .validity-middle-right h2 {
@@ -141,6 +140,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
+  border: 1px solid #838282;
 }
 
 .validity-img-container img {
@@ -156,7 +156,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1.6rem;
+  /* gap: 10px; */
   margin-bottom: 10px;
 }
 
@@ -227,60 +227,6 @@
 .custom-checkbox:checked + .custom-label::after {
   opacity: 1;
 }
-
-/* radio button style */
-
-/* .select-radio {
-  position: absolute;
-  bottom: -15px;
-  left: 45%;
-}
-
-.custom-radio input[type="radio"] {
-  display: none;
-}
-
-.custom-radio {
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-  margin-bottom: 8px;
-  font-size: 13px;
-}
-
-.radio-circle {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  border: 2px solid #17171c;
-  border-radius: 50%;
-  margin-right: 10px;
-  position: relative;
-  background-color: #fff;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.custom-radio input[type="radio"]:checked + .radio-circle {
-  background-color: #fecd3d;
-  border-color: #1b1b21;
-}
-
-.custom-radio input[type="radio"]:checked + .radio-circle::after {
-  content: "";
-  display: block;
-  width: 10px;
-  height: 10px;
-  background-color: #fecd3d;
-  border-radius: 50%;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.custom-radio:hover .radio-circle {
-  border-color: #fecd3d;
-} */
 
 .validity-modal-bottom {
   display: flex;
@@ -405,7 +351,7 @@
   }
 
   .validity-img-container {
-    gap: 1.4rem;
+    /* gap: 1.4rem; */
   }
 
   .recomm-img {
@@ -460,7 +406,7 @@
   }
 
   .validity-img-container {
-    gap: 1.4rem;
+    /* gap: 1.4rem; */
   }
 
   .validity-middle-left {
