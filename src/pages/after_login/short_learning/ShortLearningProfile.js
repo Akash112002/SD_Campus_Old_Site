@@ -243,7 +243,7 @@ const ShortLearningProfile = () => {
                           event: "short_channel_shared",
                           isLoggedIn: localStorage?.getItem("isLoggedIn"),
                           url: channelProfileData?.shareLink?.link,
-                          title: channelProfileData?.shareLink?.text
+                          title: channelProfileData?.shareLink?.text,
                         });
                         setShowShareModal(true);
                         setShowShareModalLink({

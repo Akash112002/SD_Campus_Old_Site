@@ -5,6 +5,8 @@ import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
+import Access from "../../../components/Access/Access";
+import JoinUs from "../../../components/Join_us/JoinUs";
 
 const PaidCourses = ({ from }) => {
   const {
@@ -25,7 +27,7 @@ const PaidCourses = ({ from }) => {
   let loaderArr = [1, 2, 3, 4];
   return (
     <>
-      <div>
+      <div className="after-login-mycourse-wrapper">
         <div className="new_courses_container">
           <Wrapper>
             {!loadingForMyCourse ? (
@@ -160,6 +162,8 @@ const PaidCourses = ({ from }) => {
             // slug={slug}
             // from="course"
             /> */}
+            <Access />
+            <JoinUs />
           </Wrapper>
         </div>
       </div>
