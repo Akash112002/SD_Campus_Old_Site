@@ -14,7 +14,7 @@ const EmailNotifiPopup = ({ setShowPopups }) => {
             <IoMdClose className="noti-close-icon" onClick={() => setShowPopups({ email: false, addEmail: false, name: false, pushNotification: false })} />
           </div>
           <div className="emailnoti-lower">
-            <img src={emailIcon} alt="icon" />
+            <img src={emailIcon} alt="icon" loading="lazy" />
             <p>
               Help keep your account secure and you can reset your password if
               you ever need to. Only you will see your number.

@@ -257,15 +257,18 @@ export default function ValidityModal({
                       <span className="validity-img-container">
                         {item?.features?.map((i, ind) => (
                           <>
-                            {i?.isEnable ? (
-                              <img src={available} alt="available" />
-                            ) : (
-                              <img
-                                className="notavailable"
-                                src={notAvailable}
-                                alt="notAvailable"
-                              />
-                            )}
+                            <div key={ind}>
+                              {" "}
+                              {i?.isEnable ? (
+                                <img src={available} alt="available" />
+                              ) : (
+                                <img
+                                  className="notavailable"
+                                  src={notAvailable}
+                                  alt="notAvailable"
+                                />
+                              )}
+                            </div>
                           </>
                         ))}
 
@@ -390,7 +393,7 @@ export default function ValidityModal({
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
-                        localStorage.setItem('index', 1)
+                        localStorage.setItem("index", 1);
                         navigate("/learning/my-courses");
                       }, 1500);
                     } else {

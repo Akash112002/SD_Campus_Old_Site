@@ -5,7 +5,7 @@ import Wrapper from "../../components/Wrapper/Wrapper";
 import Footer from "../../components/Footer/Footer";
 import Testimonial from "../home/testimonial/Testimonial";
 import Faq from "../courses/asked_Ques/Faq";
-import { CircularProgress, MenuItem, Select, Stack } from "@mui/material";
+import { MenuItem, Select } from "@mui/material";
 import Course_Exam_Box from "../../components/Course_Exam_Box/Course_Exam_Box";
 import { CoursesData } from "../../context/courses/Courses";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
@@ -137,10 +137,6 @@ const ViewAll = () => {
         </div>
       ) : (
         <div className="railway_wrapper">
-          {/* <div className="category_banner">
-            {" "}
-            <img src={poster1} alt="banner" />
-          </div> */}
           <section className="hero_section">
             <Banner banner={banner?.data} />
           </section>
@@ -183,22 +179,12 @@ const ViewAll = () => {
                     })
                   }
                 >
-                  {/* {courses?.data?.batches?.length !== 0
-                    ? courses?.data?.batches[0]?.category?.title
-                    : slug} */}
                   {location?.state?.name}
                 </span>
                 {"  "}
-                {/* {">"}{" "}
-                <span className="primary_color">
-                  New{" "}
-                  {location?.state?.from == "test" ? "Test Series" : "Courses"}{" "}
-                  for You
-                </span> */}
               </p>
 
               <div className="search_sort">
-                {/* <Typography>Filter</Typography> */}
                 <Select sx={{ height: "25px", width: "100px" }} value={filter}>
                   <MenuItem value="all" onClick={() => handleTypeChange("all")}>
                     All
@@ -222,21 +208,7 @@ const ViewAll = () => {
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
-              {/* <div className="category_upper">
-                {" "}
-                <h2>
-                  New {location?.state?.from == 'test' ? "Test Series" : 'Courses'}  <span className="primary_color">For You</span>
-                </h2>
-                <p>View All</p>
-              </div> */}
-
               <div className="new_courses_container">
-                {/* <Course_Exam_Box
-                  courses={
-                    location?.state?.from == "test" ? testSeries : courses?.data
-                  }
-                  slug={slug}
-                /> */}
                 <Course_Exam_Box
                   courses={
                     filter == "all"
@@ -248,10 +220,6 @@ const ViewAll = () => {
                   slug={slug}
                   from="course"
                 />
-
-                {/* <Course_Exam_Box /> */}
-                {/* <Course_Exam_Box /> */}
-                {/* <Course_Exam_Box /> */}
               </div>
 
               <div>

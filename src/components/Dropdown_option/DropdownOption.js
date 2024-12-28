@@ -156,7 +156,11 @@ const DropdownOption = ({
                               {" "}
                               <div>
                                 {" "}
-                                <img src={item?.banner} alt="img" />
+                                <img
+                                  src={item?.banner}
+                                  alt="img"
+                                  loading="lazy"
+                                />
                               </div>
                               <div
                                 className="explore-mid"

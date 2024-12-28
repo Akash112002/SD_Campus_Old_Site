@@ -21,7 +21,7 @@ const Header = () => {
               </p>
             </div>
             <div className="exam_header_right" data-aos="fade-left">
-              <img src={examheaderimg} alt="examheader" />
+              <img src={examheaderimg} alt="examheader" loading="lazy" />
             </div>
           </div>
         </Wrapper>

@@ -8,11 +8,14 @@ const BookCounseling = () => {
   const [ctaNumber, setCtaNumber] = useState();
   const { postCTA } = useContext(CoursesData);
   const handleCTA = () => {
-    postCTA({ fullName: '', msg: '', phoneNumber: ctaNumber });
+    postCTA({ fullName: "", msg: "", phoneNumber: ctaNumber });
   };
   return (
     <>
-      <div className="book_counselling_wrapper counseling-wrapper" data-aos="fade-right">
+      <div
+        className="book_counselling_wrapper counseling-wrapper"
+        data-aos="fade-right"
+      >
         <div className="counselling_leftside counseling-left">
           <h1>Book Free Counselling Session with Experts</h1>
           <p>Enter your mobile number and recieve a call from our expert</p>
@@ -40,7 +43,7 @@ const BookCounseling = () => {
           </div>
         </div>
         <div className="counselling_rightside counseling-right">
-          <img src={counselling} alt="counselling" />
+          <img src={counselling} alt="counselling" loading="lazy" />
         </div>
       </div>
     </>

@@ -39,7 +39,7 @@ const Cookie = () => {
       >
         <Wrapper>
           <div className="cookie_container">
-            <img src={cookie} alt="" />
+            <img src={cookie} alt="cookie" loading="lazy" />
             {/* <MdOutlineCookie size={20} className="cookie_icon" /> */}
             <p>
               This website uses cookies to ensure you get the best experience on

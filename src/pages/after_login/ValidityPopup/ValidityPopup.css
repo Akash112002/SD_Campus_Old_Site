@@ -86,7 +86,7 @@
 
 .validity-middle-left div {
   display: flex;
-  margin-top: 1.5rem;
+  margin-top: 2.5rem;
   margin-bottom: 1rem;
   flex-direction: column;
   gap: 10px;
@@ -157,6 +157,7 @@
   align-items: center;
   justify-content: center;
   gap: 1.6rem;
+  margin-bottom: 10px;
 }
 
 .eighteenmnths {

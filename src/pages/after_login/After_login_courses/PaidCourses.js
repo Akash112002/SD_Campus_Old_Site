@@ -35,7 +35,7 @@ const PaidCourses = ({ from }) => {
                 <div className="mycourse_container">
                   {paidMycourses?.length > 0 ? (
                     paidMycourses?.map((item, index) => (
-                      <div className="mycourses_box">
+                      <div className="mycourses_box" key={index}>
                         <img src={item?.banner} alt="cover" />
                         <div className="mycourse_description">
                           <h2>
@@ -106,6 +106,7 @@ const PaidCourses = ({ from }) => {
                 {loaderArr?.map((item, index) => {
                   return (
                     <Stack
+                      key={index}
                       direction="row"
                       sx={{ width: "100%", paddingLeft: "20px" }}
                     >

@@ -163,17 +163,28 @@ const Footer = () => {
             <div className="footer-upper">
               {" "}
               <div className="footer-upper-left">
-                <img src={logo} alt="logo" className="footer-logo" />
+                <img
+                  src={logo}
+                  alt="logo"
+                  className="footer-logo"
+                  loading="lazy"
+                />
                 <p>
                   We understand that every student has different needs and
                   capabilities, which is why we create such a wonderful and
                   unique curriculum that is the best fit for every student.
                 </p>
-                <img src={playstore} onClick={() => {
-                  window.open(
-                    `https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
-                  );
-                }} alt="logo" className="footer-playstore" />
+                <img
+                  src={playstore}
+                  onClick={() => {
+                    window.open(
+                      `https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp`
+                    );
+                  }}
+                  alt="logo"
+                  className="footer-playstore"
+                  loading="lazy"
+                />
                 <div>
                   {" "}
                   <p className="follow">FOLLOW US:</p>

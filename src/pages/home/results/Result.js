@@ -51,10 +51,10 @@ const Result = () => {
         <div className="result_pic" data-aos="fade-up">
           <Slider {...settings}>
             <div className="result_img">
-              <img src={upResult} alt="result" />{" "}
+              <img src={upResult} alt="result" loading="lazy" />{" "}
             </div>
             <div className="result_img">
-              <img src={resultImg} alt="result" />{" "}
+              <img src={resultImg} alt="result" loading="lazy" />{" "}
             </div>
           </Slider>
         </div>

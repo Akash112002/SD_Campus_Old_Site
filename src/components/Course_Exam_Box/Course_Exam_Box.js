@@ -159,6 +159,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         alt="posterImg"
                         height={150}
                         width={400}
+                        loading="lazy"
                       />
                       <div className="course_box_description">
                         <p
@@ -432,6 +433,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       alt="posterImg"
                       height={150}
                       width={400}
+                      loading="lazy"
                     />
                     <div className="course_box_description">
                       <h1>
@@ -653,6 +655,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       alt="posterImg"
                       height={150}
                       width={400}
+                      loading="lazy"
                     />
                     <div className="course_box_description">
                       <h1>

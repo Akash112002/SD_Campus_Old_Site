@@ -29,7 +29,7 @@ const FreeLive = ({ Id }) => {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
-  const { getLecturesByBatchId, lectures } = useContext(CoursesData);
+  const { lectures } = useContext(CoursesData);
 
   useEffect(() => {
     // getLecturesByBatchId(Id);
@@ -102,6 +102,7 @@ const FreeLive = ({ Id }) => {
                           : freeliveimg
                       }
                       alt="freeliveicon"
+                      loading="lazy"
                     />
                   </div>
                 </div>

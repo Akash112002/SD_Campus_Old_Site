@@ -22,7 +22,7 @@ const JoinUs = () => {
           <div className="social_media">
             <img
               src={facebook}
-              alt=""
+              alt="facebook"
               onClick={() => {
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
@@ -36,10 +36,11 @@ const JoinUs = () => {
                   "https://www.facebook.com/sdcampus1?mibextid=b06tZ0"
                 );
               }}
+              loading="lazy"
             />
             <img
               src={instagram}
-              alt=""
+              alt="instagram"
               onClick={() => {
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
@@ -53,10 +54,11 @@ const JoinUs = () => {
                   "https://www.instagram.com/sd_campus/?igshid=MzRlODBiNWFlZA%3D%3D"
                 );
               }}
+              loading="lazy"
             />
             <img
               src={linkedin}
-              alt=""
+              alt="linkedin"
               onClick={() => {
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
@@ -68,10 +70,11 @@ const JoinUs = () => {
                 });
                 window.open("https://www.linkedin.com/company/sd-campus/");
               }}
+              loading="lazy"
             />
             <img
               src={telegram}
-              alt=""
+              alt="telegram"
               onClick={() => {
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
@@ -83,10 +86,11 @@ const JoinUs = () => {
                 });
                 window.open("");
               }}
+              loading="lazy"
             />
             <img
               src={twitter}
-              alt=""
+              alt="twitter"
               onClick={() => {
                 pushToDataLayer({
                   ecommerce: null, // Clear the previous ecommerce object.
@@ -100,6 +104,7 @@ const JoinUs = () => {
                   "https://twitter.com/SdCampus?t=954CVu6lwAprPboG5ca6dw&s=09"
                 );
               }}
+              loading="lazy"
             />
           </div>
         </div>

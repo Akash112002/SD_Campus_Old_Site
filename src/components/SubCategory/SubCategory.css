@@ -21,7 +21,7 @@
   position: relative;
 }
 
-.sub_cat_parent>div {
+.sub_cat_parent > div {
   flex: 1;
   height: 100%;
   width: 100%;
@@ -47,7 +47,7 @@
   padding: 5px 10px;
 }
 
-.sub_cat_parent>div:hover {
+.sub_cat_parent > div:hover {
   background-color: #b042f50f;
 }
 
@@ -67,7 +67,7 @@
     font-size: 0.9rem;
   }
 
-  .sub_cat_parent>div {
+  .sub_cat_parent > div {
     margin-right: 0px;
   }
 }
@@ -82,7 +82,7 @@
     border-radius: 3px;
   }
 
-  .sub_cat_parent>div {
+  .sub_cat_parent > div {
     padding: 12px 5px;
   }
 

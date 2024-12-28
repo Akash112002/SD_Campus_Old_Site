@@ -64,13 +64,13 @@ const TestSeriesDetailsScrollCards = () => {
         <div className="test_details_scroll_container">
           {popular_exams.map((item, index) => (
             <div className="exam_box" key={index}>
-              <img src={item.img} alt="" />
+              <img src={item.img} alt="img" loading="lazy" />
               <h1>{item.exam_name}</h1>
               <div className="test_count">
                 <span style={{ fontWeight: "500" }}>{item.tests}</span> |{" "}
                 <span className="primary_color">1 Free Tests</span>
               </div>
-              {/* <span className="border"></span> */}
+
               <div className="tests">
                 <p>{item.chapter_test}</p>
                 <p>{item.sectional_test}</p>

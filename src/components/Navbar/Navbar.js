@@ -177,7 +177,7 @@ const Navbar = ({ from, campaign }) => {
           </div>
           <div className="logo">
             <NavLink className="title" to="/">
-              <img src={logo} alt="logo"></img>
+              <img src={logo} alt="logo" loading="lazy"></img>
             </NavLink>
           </div>
           <div className="explore_exam_btn">
@@ -294,6 +294,7 @@ const Navbar = ({ from, campaign }) => {
                     ecommerce: {},
                   });
                 }}
+                loading="lazy"
               />
             </NavLink>
           </div>
@@ -456,7 +457,7 @@ const Navbar = ({ from, campaign }) => {
                         isLoggedIn: localStorage?.getItem("isLoggedIn"),
                         ecommerce: {},
                       });
-                      localStorage.setItem('index', 1)
+                      localStorage.setItem("index", 1);
                       navigate("/learning/my-courses");
                     }}
                   >

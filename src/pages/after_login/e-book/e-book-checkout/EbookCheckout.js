@@ -75,13 +75,13 @@ const EbookCheckout = () => {
       amount =
         verifyCouponResponse?.data?.couponType == "percentage"
           ? parseFloat(specificEbook?.salePrice) -
-          parseFloat(
-            specificEbook?.salePrice *
-            (verifyCouponResponse?.data?.couponValue / 100)
-          )
+            parseFloat(
+              specificEbook?.salePrice *
+                (verifyCouponResponse?.data?.couponValue / 100)
+            )
           : parseFloat(
-            specificEbook?.salePrice - verifyCouponResponse?.data?.couponValue
-          );
+              specificEbook?.salePrice - verifyCouponResponse?.data?.couponValue
+            );
     } else {
       amount = parseFloat(specificEbook?.salePrice);
     }
@@ -130,7 +130,7 @@ const EbookCheckout = () => {
     } else {
       freePurchaseCourses(course?.data?.id);
       setTimeout(() => {
-        localStorage.setItem('index', 1)
+        localStorage.setItem("index", 1);
         navigate("/learning/my-courses");
       }, 1500);
     }
@@ -268,7 +268,7 @@ const EbookCheckout = () => {
                               <p>
                                 EXTRA{" "}
                                 {verifyCouponResponse?.data?.couponType ==
-                                  "percentage"
+                                "percentage"
                                   ? `${verifyCouponResponse?.data?.couponValue}%`
                                   : `₹${verifyCouponResponse?.data?.couponValue}`}{" "}
                                 OFF APPLIED
@@ -276,10 +276,10 @@ const EbookCheckout = () => {
                               <p style={{ color: "green " }}>
                                 - ₹{" "}
                                 {verifyCouponResponse?.data?.couponType ==
-                                  "percentage"
+                                "percentage"
                                   ? (specificEbook?.salePrice *
-                                    verifyCouponResponse?.data?.couponValue) /
-                                  100
+                                      verifyCouponResponse?.data?.couponValue) /
+                                    100
                                   : verifyCouponResponse?.data?.couponValue}
                               </p>
                             </div>
@@ -299,20 +299,20 @@ const EbookCheckout = () => {
                             {(verifyCouponResponse
                               ? verifyCouponResponse?.status
                               : verifyCouponResponse || couponReset) && (
-                                <p onClick={handleVerifyCouponCode}>Apply</p>
-                              )}
+                              <p onClick={handleVerifyCouponCode}>Apply</p>
+                            )}
                             {(verifyCouponResponse
                               ? verifyCouponResponse?.status
                               : verifyCouponResponse || !couponReset) && (
-                                <CancelIcon
-                                  style={{ cursor: "pointer" }}
-                                  onClick={() => {
-                                    setCouponReset(true);
-                                    setVerifyCouponResponse("");
-                                    setCouponCode("");
-                                  }}
-                                />
-                              )}
+                              <CancelIcon
+                                style={{ cursor: "pointer" }}
+                                onClick={() => {
+                                  setCouponReset(true);
+                                  setVerifyCouponResponse("");
+                                  setCouponCode("");
+                                }}
+                              />
+                            )}
                           </div>
 
                           <p style={{ border: "1px solid #dfdfdf" }}></p>
@@ -327,29 +327,29 @@ const EbookCheckout = () => {
                                 ? verifyCouponResponse?.data?.couponType ==
                                   "percentage"
                                   ? (
-                                    specificEbook?.salePrice -
-                                    (specificEbook?.salePrice *
-                                      verifyCouponResponse?.data
-                                        ?.couponValue) /
-                                    100
-                                  ).toFixed(2)
-                                  : specificEbook?.salePrice -
-                                  verifyCouponResponse?.data?.couponValue
-                                : specificEbook?.salePrice) < 0
-                                ? 0
-                                : verifyCouponResponse?.status
-                                  ? verifyCouponResponse?.data?.couponType ==
-                                    "percentage"
-                                    ? (
                                       specificEbook?.salePrice -
                                       (specificEbook?.salePrice *
                                         verifyCouponResponse?.data
                                           ?.couponValue) /
-                                      100
+                                        100
                                     ).toFixed(2)
-                                    : specificEbook?.salePrice -
+                                  : specificEbook?.salePrice -
                                     verifyCouponResponse?.data?.couponValue
-                                  : specificEbook?.salePrice}
+                                : specificEbook?.salePrice) < 0
+                                ? 0
+                                : verifyCouponResponse?.status
+                                ? verifyCouponResponse?.data?.couponType ==
+                                  "percentage"
+                                  ? (
+                                      specificEbook?.salePrice -
+                                      (specificEbook?.salePrice *
+                                        verifyCouponResponse?.data
+                                          ?.couponValue) /
+                                        100
+                                    ).toFixed(2)
+                                  : specificEbook?.salePrice -
+                                    verifyCouponResponse?.data?.couponValue
+                                : specificEbook?.salePrice}
                             </p>
                           </div>
                           <button

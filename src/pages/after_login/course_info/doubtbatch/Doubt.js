@@ -96,29 +96,31 @@ const Doubt = ({
       <div className="doubt-container">
         <div className="filter-chip">
           {" "}
-          {!prePurchase && <><Chip
-            label="All Doubts"
-            onClick={() => handleClick(false)}
-            sx={{
-              background: !myDoubts ? "var(--primaryColor)" : 'none',
-              border: myDoubts && "1px solid var(--primaryColor)",
+          {!prePurchase && (
+            <>
+              <Chip
+                label="All Doubts"
+                onClick={() => handleClick(false)}
+                sx={{
+                  background: !myDoubts ? "var(--primaryColor)" : "none",
+                  border: myDoubts && "1px solid var(--primaryColor)",
 
-              color: !myDoubts ? "#fff" : 'var(--primaryColor)',
-              mr: 1
+                  color: !myDoubts ? "#fff" : "var(--primaryColor)",
+                  mr: 1,
+                }}
+              />
+              <Chip
+                label="My Doubts"
+                onClick={() => handleClick(true)}
+                sx={{
+                  background: myDoubts ? "var(--primaryColor)" : "none",
+                  border: !myDoubts && "1px solid var(--primaryColor)",
 
-            }}
-          />
-            <Chip
-              label="My Doubts"
-              onClick={() => handleClick(true)}
-              sx={{
-                background: myDoubts ? "var(--primaryColor)" : "none",
-                border: !myDoubts && "1px solid var(--primaryColor)",
-
-                color: myDoubts ? "#fff" : 'var(--primaryColor)',
-
-              }}
-            /></>}
+                  color: myDoubts ? "#fff" : "var(--primaryColor)",
+                }}
+              />
+            </>
+          )}
         </div>
 
         {!prePurchase && (
@@ -152,12 +154,13 @@ const Doubt = ({
         {loading ? (
           <Loader />
         ) : (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts
-          ?.length > 0 ? (
+            ?.length > 0 ? (
           (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.map(
             (item, index) => {
               return (
                 <>
                   <DoubtPostModal
+                    key={index}
                     setLockModal={setLockModal}
                     batchData={batchData}
                     setImgsrc={setImgsrc}
@@ -193,12 +196,12 @@ const Doubt = ({
         )}
         {(myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length >
           6 && (
-            <div className="loader-infinite ">
-              <Button onClick={() => setPage(page + 1)}>
-                Show More <FaAngleDown />
-              </Button>{" "}
-            </div>
-          )}
+          <div className="loader-infinite ">
+            <Button onClick={() => setPage(page + 1)}>
+              Show More <FaAngleDown />
+            </Button>{" "}
+          </div>
+        )}
         {/* <CommunityPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}

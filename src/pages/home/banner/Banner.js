@@ -127,7 +127,7 @@ const Banner = ({ banner, from }) => {
                     }
                     target={item.link === "link" ? "_blank" : "_self"}
                   >
-                    <img src={item?.url} alt={item.title} />
+                    <img src={item?.url} alt={item.title} loading="lazy" />
                   </p>
                 )}
               </div>

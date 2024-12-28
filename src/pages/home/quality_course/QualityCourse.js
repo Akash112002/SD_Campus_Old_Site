@@ -1,10 +1,9 @@
 import React from "react";
 import "./QualityCourse.css";
-import quality from "../../../assets/quality.png";
 import learner_img from "../../../assets/learner_img.png";
 import { MdAutoStories } from "react-icons/md";
 import arrow from "../../../assets/arrow.png";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Cookies from "js-cookie";
 
 const QualityCourse = () => {
@@ -35,8 +34,8 @@ const QualityCourse = () => {
                       `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=get-started_home-page`
                     );
                   } else {
-                    localStorage.setItem('index', 0)
-                    navigate("/learning/home")
+                    localStorage.setItem("index", 0);
+                    navigate("/learning/home");
                   }
                 }}
                 className="btn-three"
@@ -46,8 +45,13 @@ const QualityCourse = () => {
             </div>
           </div>
           <div className="quality_right">
-            <img src={arrow} alt="" className="arrow_icon" />
-            <img src={learner_img} className="girl_pic" data-aos="flip-left" />
+            <img src={arrow} alt="" className="arrow_icon" loading="lazy" />
+            <img
+              src={learner_img}
+              className="girl_pic"
+              data-aos="flip-left"
+              loading="lazy"
+            />
           </div>
         </div>
       </div>

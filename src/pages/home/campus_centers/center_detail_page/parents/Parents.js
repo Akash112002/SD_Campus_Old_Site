@@ -59,20 +59,11 @@ export const Parents = () => {
         <div className="plan_container">
           {plans.map((item, index) => (
             <div className="plan_box" key={index}>
-              <img src={item.icon} alt="icon1" />
+              <img src={item.icon} alt="icon1" loading="lazy" />
               <h2>{item.title}</h2>
               <p>{item.point1}</p>
               <p>{item.point2}</p>
-              <p>
-                {item.point3}
-                {/* {index === item.length - 1 && (
-                  <img
-                    src={item.payment_method}
-                    alt="paymentMethod"
-                    height="20px"
-                  />
-                )} */}
-              </p>
+              <p>{item.point3}</p>
             </div>
           ))}
         </div>

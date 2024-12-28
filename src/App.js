@@ -22,7 +22,6 @@ import "aos/dist/aos.css";
 import OrderFailed from "./pages/payment/OrderFailed";
 import OrderSuccess from "./pages/payment/OrderSuccess";
 import ViewAll from "./pages/view_all/ViewAll";
-import Stream from "./pages/auth/stream/Stream";
 import CourseInfo from "./pages/after_login/course_info/CourseInfo";
 import SubjectDetails from "./pages/after_login/course_info/subjects/subject_detail/SubjectDetails";
 import LiveLecture from "./pages/after_login/course_info/subjects/live_lectures/LiveLecture";
@@ -80,12 +79,8 @@ import CampaignPage from "./pages/campaign-2/BPSC_EXAM/CampaignPage";
 import JBT_Exam from "./pages/campaign-2/JBT_EXAM/JBT_Exam";
 import UGC_Net from "./pages/campaign-2/UGC_NET/UGC_Net";
 import Category from "./pages/auth/category/Category";
-
-import BeforePurchaseClass from "./pages/after_login/after_login_course_detail/before_purchase_classes/BeforePurchaseClass";
-
 import MainPage from "./pages/after_login/short_learning/MainPage";
 import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearningProfile";
-import SavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
 
@@ -199,11 +194,6 @@ const App = () => {
       <div style={{ width: "100%" }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          {/* {Object.keys(redirectionMap).map(from => (
-            <Route key={from} path={from} exact />
-          ))} */}
-          {/* {redirectUrl && <Route render={() => window.location.replace(redirectUrl)} />} */}
-          {/* <Route exact path="/pdfShow" element={<PdfPreview />} /> */}
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />
@@ -275,10 +265,7 @@ const App = () => {
           />
           <Route path="/learning/shikshak" element={<Shishak />} />
           <Route path="/learning/refer" element={<ReferEarn />} />
-          <Route
-            path="/learning/short-learning"
-            element={<MainPage />}
-          />
+          <Route path="/learning/short-learning" element={<MainPage />} />
           <Route
             exact={true}
             path="/learning/short-learning/short/:shortId"
@@ -294,10 +281,7 @@ const App = () => {
           <Route path="/learning/about-us" element={<AboutUs />} />
           <Route path="/learning/contact-us" element={<Contact />} />
           <Route path="/learning/feed" element={<Feeds />} />
-          <Route
-            path="/learning/privacy-policy"
-            element={<Privacy_Policy />}
-          />
+          <Route path="/learning/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />
           <Route
             path="/learning/:slug/:subCategorySlug"
@@ -330,7 +314,6 @@ const App = () => {
             path="/learning/feed-details/:postId"
             element={<FeedDetails />}
           />
-
           <Route
             path="/learning/live-lecture/:batchSlug/:hashId/:index"
             element={<LiveLecture />}

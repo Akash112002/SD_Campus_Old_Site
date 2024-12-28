@@ -129,11 +129,11 @@ const Header = ({ data, img }) => {
           counselling_number: details?.phoneNumber,
         });
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Pls provide Name and mobile number");
       }
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Please Verify Your Number");
     }
   };
@@ -170,7 +170,7 @@ const Header = ({ data, img }) => {
               </div>
 
               <div className="header-facilities-container">
-                { }
+                {}
                 <div className="header-facilities">
                   {" "}
                   <div>
@@ -243,7 +243,11 @@ const Header = ({ data, img }) => {
                       </option>
                       {category?.data?.length > 0 &&
                         category?.data?.map((item, index) => {
-                          return <option value={item?.id}>{item?.name}</option>;
+                          return (
+                            <option value={item?.id} key={index}>
+                              {item?.name}
+                            </option>
+                          );
                         })}
                     </select>
                     {categorySelected &&
@@ -264,7 +268,11 @@ const Header = ({ data, img }) => {
                               ?.filter((i) => i.id == categorySelected)[0]
                               .subCategories?.map((item, index) => {
                                 return (
-                                  <option onClick={() => { }} value={item?.id}>
+                                  <option
+                                    onClick={() => {}}
+                                    value={item?.id}
+                                    key={index}
+                                  >
                                     {item?.title}
                                   </option>
                                 );
@@ -280,14 +288,14 @@ const Header = ({ data, img }) => {
                       placeholder="Enter Your City* "
                       required
                       name="city"
-                    // onClick={handleOtp}
+                      // onClick={handleOtp}
                     />
                     <input
                       type="text"
                       placeholder="Enter Your State* "
                       required
                       name="state"
-                    // onClick={handleOtp}
+                      // onClick={handleOtp}
                     />
                     {/* <select required onChange={handleChange} name="state">
                       <option value="" disabled selected>

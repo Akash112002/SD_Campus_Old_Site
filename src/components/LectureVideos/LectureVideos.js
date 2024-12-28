@@ -152,6 +152,7 @@ const LectureVideos = ({ lecturesOfBatch, batchSlug, from }) => {
                         src={item?.banner ? item?.banner : lectureImg}
                         alt="banner"
                         className="main-lecture-img purchase-lec-banner"
+                        loading="lazy"
                       />
                     </div>
                     <div className="lecture-descrip" style={{ height: "60%" }}>

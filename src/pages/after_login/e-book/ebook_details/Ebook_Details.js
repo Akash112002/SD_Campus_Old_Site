@@ -450,7 +450,7 @@ const Ebook_Details = ({ from, ebooks }) => {
                       <div className="review_lower">
                         {ebookReviews?.reviews?.map((item, index) => {
                           return (
-                            <div className="review_container">
+                            <div className="review_container" key={index}>
                               <span className="review_user">
                                 <img src={item?.user?.profilePhoto} />{" "}
                                 {item?.user?.name}

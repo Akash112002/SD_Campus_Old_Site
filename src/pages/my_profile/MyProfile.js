@@ -128,8 +128,8 @@ const MyProfile = ({ from }) => {
                   src={myProfileData?.profilePhoto}
                   alt="profile"
                   className="profile_upload_icon"
+                  loading="lazy"
                 />
-                {/* <img src={cameraIcon} alt="camera" className="camera_icon" /> */}
               </div>
 
               <h3>{myProfileData?.FullName}</h3>
@@ -167,7 +167,7 @@ const MyProfile = ({ from }) => {
                 className="lower_profile_box"
                 onClick={() => {
                   if (from == "after-login") {
-                    localStorage.setItem('index', 1)
+                    localStorage.setItem("index", 1);
                     navigate("/learning/my-courses");
                   } else {
                     navigate("/my-courses");

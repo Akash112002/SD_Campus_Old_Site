@@ -51,21 +51,22 @@ const E_Book_Box = ({ from, ebooks }) => {
               <Loader />
             </div>
           ) : (
-            from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
-          ) ? (
+              from == "myebook" ? ebooks.length > 0 : ebooks?.ebooks?.length > 0
+            ) ? (
             (from == "myebook" ? ebooks : ebooks?.ebooks)?.map(
               (item, index) => (
                 // ebooks?.map((item, index) => (
                 <div className="e-book-box" key={index}>
                   {" "}
                   <div className="ebook_box_upper">
-                    <img src={item?.banner} alt="ebookimg" />
+                    <img src={item?.banner} alt="ebookimg" loading="lazy" />
                     {from !== "myebook" ? (
                       <img
                         src={eyeBtn}
                         alt="eyebtn"
                         className="eye-btn"
                         onClick={() => setOpen(true)}
+                        loading="lazy"
                       />
                     ) : (
                       ""
@@ -85,8 +86,8 @@ const E_Book_Box = ({ from, ebooks }) => {
                           {item?.language == "hi"
                             ? "Hindi"
                             : item?.language == "en"
-                              ? "English"
-                              : "Hindi/English"}
+                            ? "English"
+                            : "Hindi/English"}
                         </p>
                         <p className="ebook-chap">
                           <RiBook2Line />

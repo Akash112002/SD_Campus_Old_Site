@@ -153,7 +153,7 @@ const MyDrawer = () => {
   const handleKeyPress = (e) => {
     if (e.key === "Enter") {
       if (searchResult == "") {
-        toast.dismiss()
+        toast.dismiss();
         toast("Enter Something");
       } else {
         navigate(`/search/${searchText}`);
@@ -215,10 +215,12 @@ const MyDrawer = () => {
         My Profile
       </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-profile")}>My Profile</MenuItem> */}
-      <MenuItem onClick={() => {
-        localStorage.setItem('index', 1)
-        navigate("/learning/my-courses")
-      }}>
+      <MenuItem
+        onClick={() => {
+          localStorage.setItem("index", 1);
+          navigate("/learning/my-courses");
+        }}
+      >
         My Courses
       </MenuItem>
       {/* <MenuItem onClick={() => navigate("/my-courses")}>My Courses</MenuItem> */}
@@ -297,6 +299,7 @@ const MyDrawer = () => {
                   src={logo}
                   alt="logo"
                   style={{ marginRight: "1rem", marginLeft: "1rem" }}
+                  loading="lazy"
                 ></img>
               </NavLink>
             </div>

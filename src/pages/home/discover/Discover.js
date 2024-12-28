@@ -60,6 +60,7 @@ const Explore = ({ category, setSelectedCategory }) => {
                     src={item?.banner}
                     alt={`Course ${index}`}
                     className="course_Img"
+                    loading="lazy"
                   />
                 </div>
                 <div className="explore_course_right">
@@ -67,7 +68,9 @@ const Explore = ({ category, setSelectedCategory }) => {
                   <div className="__category_tag">
                     {item?.tags?.length > 0 &&
                       item?.tags?.map((tag, idx) => (
-                        <p className="___cat__tags">{tag}</p>
+                        <p className="___cat__tags" key={idx}>
+                          {tag}
+                        </p>
                       ))}
                   </div>
 
@@ -81,18 +84,6 @@ const Explore = ({ category, setSelectedCategory }) => {
               </div>
             ))}
           </div>
-
-          {/* 
-          {category?.length > 3 && (
-            <div className="course_view_all_btn">
-              <button onClick={toggleShowAll}>
-                {showAll
-                  ? "View Less"
-                  : `View All Categories (${category?.length})`}
-              </button>
-              <hr className="hr-line"></hr>
-            </div>
-          )} */}
         </div>
       </div>
     </>

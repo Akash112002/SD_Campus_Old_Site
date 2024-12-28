@@ -351,6 +351,7 @@ const ChatContainer = ({
                     <div
                       className="msg-reply-container"
                       style={{ display: "flex" }}
+                      key={index}
                     >
                       <Typography
                         onMouseEnter={() => {
@@ -444,7 +445,7 @@ const ChatContainer = ({
                       doubts?.data?.map((item, index) => {
                         return (
                           <>
-                            <div className="ask-doubt-textpart">
+                            <div className="ask-doubt-textpart" key={index}>
                               <div className="textpart-box">
                                 <div className="textpart-upper">
                                   <p>{item?.title} </p>

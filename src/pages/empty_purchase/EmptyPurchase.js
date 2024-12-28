@@ -16,7 +16,7 @@ const EmptyPurchase = () => {
             <span className="primary_color">My Purchase</span>
           </p>
           <div className="EmptyPurchase_container">
-            <img src={purchaseIcon} alt="purchaseicon" />
+            <img src={purchaseIcon} alt="purchaseicon" loading="lazy" />
             <p>No any purchase</p>
             <button>Explore Now</button>
           </div>
