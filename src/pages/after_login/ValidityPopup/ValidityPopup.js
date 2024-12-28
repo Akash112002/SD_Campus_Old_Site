@@ -164,21 +164,6 @@ export default function ValidityModal({
                           />
                         )}
                       </button>
-                      {/* <input type="radio" className="select-radio" /> */}
-                      {/* <div className="select-radio">
-                        <label class="custom-radio">
-                          <input
-                            type="radio"
-                            name="option"
-                            value="1"
-                            checked={
-                              item?.validityId == selectedValidity.validityId ||
-                              item?.validityId == selectedValidity?.id
-                            }
-                          />
-                          <span class="radio-circle"></span>
-                        </label>
-                      </div> */}
                       <div class="custom-checkbox-container">
                         <input
                           type="checkbox"
@@ -200,134 +185,84 @@ export default function ValidityModal({
                   </>
                 );
               })}
-
-              {/* <button className="achiever">Achiever</button> */}
-              {/* <button className="champion">
-                Champion{" "}
-                <img src={recomm} alt="recomm" className="recomm-img" />
-              </button> */}
             </div>
             <div className="validity-modal-middle">
-              <div className="validity-middle-left">
-                <h2>Package includes</h2>
-                <div>
-                  {" "}
-                  {data[0]?.features?.map((item, index) => (
-                    <span className="key-feature-container">
-                      {" "}
-                      <p key={index}>{item?.featureName}</p>
-                      {item?.info !== "" && (
-                        <Tooltip title={item?.info} placement="right">
-                          <IconButton
-                            style={{ color: "#dfdfdf", fontSize: "13px" }}
-                          >
-                            {" "}
-                            <IoIosInformationCircleOutline />
-                          </IconButton>
-                        </Tooltip>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
+              <h2 style={{ fontSize: "1.2rem" }}>Package includes</h2>
               <div
-                className="validity-middle-right"
-                style={{ background: "#1b1b21" }}
+                style={{ padding: "5px", height: "25rem", overflow: "scroll" }}
               >
-                {data?.map((item, index) => {
-                  return (
-                    <div
-                      ref={(el) => (validityRefs.current[index] = el)}
-                      key={index}
-                      className="sixmnths"
-                      onClick={() => setSelectedValidity(item)}
-                      style={{
-                        backgroundColor:
-                          (item?.validityId == selectedValidity.validityId ||
-                            item?.validityId == selectedValidity?.id) &&
-                          "#101015",
-                        border:
-                          (item?.validityId == selectedValidity.validityId ||
-                            item?.validityId == selectedValidity?.id) &&
-                          "1px solid #fecd3d",
-                        border: "1px solid #17171c;",
-                      }}
-                    >
-                      <h2>
-                        {" "}
-                        {item?.month}
-                        <br /> Months
-                      </h2>
-                      <span className="validity-img-container">
-                        {item?.features?.map((i, ind) => (
-                          <>
-                            <div key={ind}>
-                              {" "}
-                              {i?.isEnable ? (
-                                <img src={available} alt="available" />
-                              ) : (
-                                <img
-                                  className="notavailable"
-                                  src={notAvailable}
-                                  alt="notAvailable"
-                                />
-                              )}
-                            </div>
-                          </>
-                        ))}
-
-                        {/* <img src={available} alt="available" />{" "}
-                      <img src={available} alt="available" />
-                      <img src={available} alt="available" />
-                      <img src={available} alt="available" />
-                      <img src={available} alt="available" />
-                      <img src={available} alt="available" />
-                      <img src={available} alt="available" />
-
-                      <img
-                        className="notavailable"
-                        src={notAvailable}
-                        alt="notAvailable"
-                      /> */}
-                      </span>
+                <div className="validity-middle-inner">
+                  {" "}
+                  <div className="validity-middle-left">
+                    <div className="validity-middle-left-inner">
+                      {" "}
+                      {data[0]?.features?.map((item, index) => (
+                        <span className="key-feature-container">
+                          {" "}
+                          <p key={index}>{item?.featureName}</p>
+                          {item?.info !== "" && (
+                            <Tooltip title={item?.info} placement="right">
+                              <IconButton
+                                style={{ color: "#dfdfdf", fontSize: "13px" }}
+                              >
+                                {" "}
+                                <IoIosInformationCircleOutline />
+                              </IconButton>
+                            </Tooltip>
+                          )}
+                        </span>
+                      ))}
                     </div>
-                  );
-                })}
-
-                {/* <div className="twemonts">
-                  <h2>
-                    12 <br /> Months
-                  </h2>
-                  <span className="validity-img-container">
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />{" "}
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                  </span>
+                  </div>
+                  <div
+                    className="validity-middle-right"
+                    style={{ background: "#1b1b21" }}
+                  >
+                    {data?.map((item, index) => {
+                      return (
+                        <div
+                          ref={(el) => (validityRefs.current[index] = el)}
+                          key={index}
+                          className="validity-middle-right-inner"
+                          onClick={() => setSelectedValidity(item)}
+                          style={{
+                            backgroundColor:
+                              (item?.validityId ==
+                                selectedValidity.validityId ||
+                                item?.validityId == selectedValidity?.id) &&
+                              "#101015",
+                            border:
+                              (item?.validityId ==
+                                selectedValidity.validityId ||
+                                item?.validityId == selectedValidity?.id) &&
+                              "1px solid #fecd3d",
+                            border: "1px solid #17171c;",
+                          }}
+                        >
+                          <h2> {item?.month} Months</h2>
+                          <span className="validity-img-container">
+                            {item?.features?.map((i, ind) => (
+                              <>
+                                <div key={ind}>
+                                  {" "}
+                                  {i?.isEnable ? (
+                                    <img src={available} alt="available" />
+                                  ) : (
+                                    <img
+                                      className="notavailable"
+                                      src={notAvailable}
+                                      alt="notAvailable"
+                                    />
+                                  )}
+                                </div>
+                              </>
+                            ))}
+                          </span>
+                        </div>
+                      );
+                    })}
+                  </div>
                 </div>
-                <div className="eighteenmnths">
-                  <h2 style={{ color: "#fecd3d " }}>
-                    18 <br /> Months
-                  </h2>
-                  <span className="validity-img-container">
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />{" "}
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                    <img src={available} alt="available" />
-                  </span>
-                </div> */}
               </div>
             </div>
             {course?.data?.demoVideo?.length > 0 && (
