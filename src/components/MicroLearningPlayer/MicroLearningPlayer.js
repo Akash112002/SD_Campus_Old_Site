@@ -29,6 +29,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 
 const MicroLearningPlayer = (
   {
+    setInViewData,
     src,
     data,
     from,
@@ -76,6 +77,7 @@ const MicroLearningPlayer = (
         viewed({ shortId: data?.id });
 
         if (currInd?.show) {
+          setInViewData(data)
           // setCurrentIndex(data?.id)
           // setCurrentIndexNumber(currInd.ind)
         }

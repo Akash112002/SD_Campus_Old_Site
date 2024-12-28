@@ -21,46 +21,60 @@ const MainPage = () => {
   const navigate = useNavigate();
   const videoRefs = useRef([]);
   const [loading, setLoading] = useState(true);
+  const [shortVideos, setShortVideos] = useState([]);
+  const [lastVideo, setlastVideo] = useState({})
 
   useEffect(() => {
     if (shortVideosData) {
-      const index = shortVideosData?.shorts?.find(
+      setShortVideos(prev => ([...prev, ...shortVideosData?.shorts]))
+      setlastVideo(shortVideosData?.shorts[shortVideosData?.shorts?.length - 1])
+    }
+  }, [shortVideosData])
+  console.log(shortVideos)
+
+  useEffect(() => {
+    if (shortVideos) {
+      const index = shortVideos?.find(
         (video) => video.id == videoId
       );
 
       if (index) {
-        shortVideosData?.shorts?.map((video, i) =>
+        shortVideos?.map((video, i) =>
           video.id == videoId ? setCurrentIndexNumber(i) : ""
         );
 
         setCurrentIndex(index?.id);
       } else {
-        setCurrentIndex(shortVideosData?.shorts[0].id);
+        setCurrentIndex(shortVideos[0]?.id);
         setCurrentIndexNumber(0);
         // navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
       }
       setLoading(false);
     }
-  }, [videoId, navigate, shortVideosData]);
+  }, [videoId, navigate, shortVideos, shortVideosData]);
+
+
+  const [page, setPage] = useState(1)
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   useEffect(() => {
     if (isLoggedIn) {
-      getShortVideos();
+      setIncrement(true)
+      getShortVideos({ page: page, pageSize: 10 });
     } else {
       navigate(`/login?source=${window?.location?.href}`);
     }
-  }, []);
+  }, [page]);
 
   const [savedDetail, setSavedDetails] = useState({ id: "", state: false });
   useEffect(() => {
-    if (shortVideosData) {
-      let arr = shortVideosData.shorts?.map((i) => ({
+    if (shortVideos) {
+      let arr = shortVideos?.map((i) => ({
         id: i.id,
         isSaved: i.isSaved,
       }));
       setSavedDetails(arr);
     }
-  }, [shortVideosData]);
+  }, [shortVideos]);
 
   const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
   const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
@@ -72,7 +86,7 @@ const MainPage = () => {
       videoElement &&
       videoElement.getBoundingClientRect().top < window.innerHeight
     ) {
-      videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Set video src to start loading
+      videoElement.src = shortVideos[index].urls[2]?.src; // Set video src to start loading
     }
   };
 
@@ -87,7 +101,7 @@ const MainPage = () => {
     const container = containerRef.current;
     if (
       !container ||
-      currentIndexNumber >= shortVideosData?.shorts?.length - 1
+      currentIndexNumber >= shortVideos?.length - 1
     ) {
       return; // No more videos
     }
@@ -133,6 +147,20 @@ const MainPage = () => {
   };
 
 
+  const [inViewData, setInViewData] = useState({})
+  const [increment, setIncrement] = useState(true)
+
+
+  useEffect(() => {
+    if (inViewData) {
+
+      if (inViewData?.id == lastVideo?.id && increment && shortVideos?.length > 9) {
+        setIncrement(false)
+        setPage(page + 1)
+      }
+    }
+
+  }, [inViewData])
   //privacyPolicy
   const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
   return (
@@ -210,7 +238,7 @@ const MainPage = () => {
                 />
               </div>
               {!loading &&
-                shortVideosData?.shorts?.map((video, index) => (
+                shortVideos?.map((video, index) => (
                   <div className="learning-box" key={index}>
                     <div className="learning-box-left">
                       <div
@@ -219,6 +247,7 @@ const MainPage = () => {
                       >
                         {" "}
                         <MicroLearningPlayer
+                          setInViewData={setInViewData}
                           setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
                           shortLearningPolicy={shortLearningPolicy}
                           from="feed"

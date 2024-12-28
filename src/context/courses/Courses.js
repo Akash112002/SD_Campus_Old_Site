@@ -5078,7 +5078,7 @@ export const CoursesDataContext = ({ children }) => {
   //Quick-Learning 
   //Quick-Learning 
   const [shortVideosData, setShortVideosData] = useState()
-  const getShortVideos = async ({ details }) => {
+  const getShortVideos = async (details) => {
 
 
     const token = localStorage.getItem("token");
