@@ -5076,8 +5076,11 @@ export const CoursesDataContext = ({ children }) => {
 
 
   //Quick-Learning 
+  //Quick-Learning 
   const [shortVideosData, setShortVideosData] = useState()
   const getShortVideos = async ({ details }) => {
+
+
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -5086,21 +5089,18 @@ export const CoursesDataContext = ({ children }) => {
         Authorization: `Bearer ${authToken ? authToken : ""}`,
       },
     };
-
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/learning/getShortVideos?page=${details?.page}&pageSize=${details?.pageSize}`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/learning/getShortVideos?page=${details?.page}&pageSize=${details?.pageSize}`,
         config
       )
       .then((res) => {
         if (res.data.status) {
-          // Append new videos to the existing ones
-          setShortVideosData((prevData) => ({
-            ...res.data.data,
-            shorts: [...prevData?.shorts || [], ...res.data?.data?.shorts],
-          }));
+
+          setShortVideosData(res?.data?.data)
         } else {
-          toast.error(res?.data?.msg);
+          toast.error(res?.data?.msg)
         }
       })
       .catch((e) => console.log(e));

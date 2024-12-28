@@ -17,33 +17,11 @@ const MainPage = () => {
   const { getShortVideos, shortVideosData, isSidebarExpanded } =
     useContext(CoursesData);
 
-  const { videoId } = useParams();
+  const { videoId } = useParams(); // Get the current video ID from the URL
   const navigate = useNavigate();
   const videoRefs = useRef([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1); // Track current page for infinite scroll
-  const [isFetching, setIsFetching] = useState(false); // To prevent multiple simultaneous fetches
-  const [savedDetail, setSavedDetails] = useState({ id: "", state: false }); // For saved details
-  const [currentIndex, setCurrentIndex] = useState(videoId ?? -1); // Current video index
-  const [currentIndexNumber, setCurrentIndexNumber] = useState(0); // Current index number for scrolling
-  const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false); // Privacy policy state
 
-  // Lazy load the videos when they are in view
-  const loadVideoOnView = (index) => {
-    const videoElement = videoRefs.current[index];
-    if (
-      videoElement &&
-      videoElement.getBoundingClientRect().top < window.innerHeight
-    ) {
-      videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Start loading video
-    }
-  };
-
-  useEffect(() => {
-    loadVideoOnView(currentIndexNumber);
-  }, [currentIndex]);
-
-  // Check if videoId exists and set the current index and load video
   useEffect(() => {
     if (shortVideosData) {
       const index = shortVideosData?.shorts?.find(
@@ -54,54 +32,57 @@ const MainPage = () => {
         shortVideosData?.shorts?.map((video, i) =>
           video.id == videoId ? setCurrentIndexNumber(i) : ""
         );
+
         setCurrentIndex(index?.id);
       } else {
         setCurrentIndex(shortVideosData?.shorts[0].id);
         setCurrentIndexNumber(0);
+        // navigate(`/learning/micro-learning/${shortVideosData?.shorts[0].id}`); // Redirect to the first video if ID is invalid
       }
       setLoading(false);
     }
   }, [videoId, navigate, shortVideosData]);
-
   const isLoggedIn = localStorage.getItem("isLoggedIn");
-
   useEffect(() => {
     if (isLoggedIn) {
-      getShortVideos({ details: { page: currentPage, pageSize: 10 } }); // Fetch initial page
+      getShortVideos();
     } else {
       navigate(`/login?source=${window?.location?.href}`);
     }
-  }, [isLoggedIn, currentPage]);
+  }, []);
 
-  // Handle scrolling to detect when we reach the bottom of the page
-  const handleScroll = () => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    if (container.scrollTop + container.clientHeight >= container.scrollHeight - 50) {
-      if (!isFetching) {
-        setIsFetching(true);
-        setCurrentPage((prevPage) => prevPage + 1); // Increment page for infinite scroll
-      }
-    }
-  };
-
-  const containerRef = useRef(null);
-
-  // Fetch next page when the page changes
+  const [savedDetail, setSavedDetails] = useState({ id: "", state: false });
   useEffect(() => {
-    if (isFetching) {
-      getShortVideos({ details: { page: currentPage, pageSize: 10 } });
-    }
-  }, [currentPage, isFetching, getShortVideos]);
-
-  useEffect(() => {
-    if (isFetching && shortVideosData) {
-      setIsFetching(false); // Reset fetching state when data is loaded
+    if (shortVideosData) {
+      let arr = shortVideosData.shorts?.map((i) => ({
+        id: i.id,
+        isSaved: i.isSaved,
+      }));
+      setSavedDetails(arr);
     }
   }, [shortVideosData]);
 
-  // Handle prev and next navigation for videos
+  const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
+  const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
+
+  // Lazy loading video when it comes into view
+  const loadVideoOnView = (index) => {
+    const videoElement = videoRefs.current[index];
+    if (
+      videoElement &&
+      videoElement.getBoundingClientRect().top < window.innerHeight
+    ) {
+      videoElement.src = shortVideosData?.shorts[index].urls[2]?.src; // Set video src to start loading
+    }
+  };
+
+  useEffect(() => {
+    // Check visibility of the video each time currentIndex changes
+    loadVideoOnView(currentIndexNumber);
+  }, [currentIndex]);
+
+  const containerRef = useRef(null);
+
   const next = () => {
     const container = containerRef.current;
     if (
@@ -138,18 +119,22 @@ const MainPage = () => {
       behavior: "smooth", // Smooth scroll behavior
     });
   };
+  const handleScroll = () => {
+    const container = containerRef.current;
+    if (!container) return;
 
-  // Save details for each video when fetched
-  useEffect(() => {
-    if (shortVideosData) {
-      let arr = shortVideosData.shorts?.map((i) => ({
-        id: i.id,
-        isSaved: i.isSaved,
-      }));
-      setSavedDetails(arr);
+    // Calculate index based on scroll position
+    const newIndex = Math.round(container.scrollTop / container.offsetHeight);
+
+    // Update current index if it's different from the state
+    if (newIndex !== currentIndexNumber) {
+      setCurrentIndexNumber(newIndex);
     }
-  }, [shortVideosData]);
+  };
 
+
+  //privacyPolicy
+  const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
   return (
     <>
       <HeadProvider>
@@ -180,6 +165,12 @@ const MainPage = () => {
               className="main-container"
               ref={containerRef}
               onScroll={handleScroll}
+            // style={{
+            //   height: "100vh",
+            //   overflowY: "scroll",
+            //   scrollSnapType: "y mandatory",
+            //   position: "relative",
+            // }}
             >
               {loading && (
                 <div>
@@ -189,6 +180,7 @@ const MainPage = () => {
                     height={600}
                     sx={{ borderRadius: "10px" }}
                   />
+
                   <div>
                     <div
                       style={{
@@ -225,6 +217,7 @@ const MainPage = () => {
                         className="learning-img-container"
                         style={{ marginTop: "2rem" }}
                       >
+                        {" "}
                         <MicroLearningPlayer
                           setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
                           shortLearningPolicy={shortLearningPolicy}
@@ -240,13 +233,17 @@ const MainPage = () => {
                           src={video?.urls}
                           ref={(el) => (videoRefs.current[index] = el)}
                         />
-                        <div className="black-shadow"></div>
+                        {/* <img src={video.poster} alt="poster" /> */}
+                        <div
+                          className="black-shadow"
+                        // style={{ width: "360px" }}
+                        ></div>
                         <div className="learnig-descrip">
                           <div
                             onClick={() => {
                               localStorage.setItem("index", 6);
                               pushToDataLayer({
-                                ecommerce: null,
+                                ecommerce: null, // Clear the previous ecommerce object.
                               });
                               pushToDataLayer({
                                 event: "short_channel_viewed",
@@ -258,27 +255,26 @@ const MainPage = () => {
                               );
                             }}
                           >
+                            {" "}
                             <img
                               src={video?.channel?.profile}
                               alt="channel_logo"
                             />
                             <h2 style={{ fontSize: "0.9rem", width: "85%" }}>
+                              {/* {video.title} */}
                               {video?.channel?.name}
                             </h2>
                           </div>
 
                           <div
-                            dangerouslySetInnerHTML={{
-                              __html: video.description,
-                            }}
+
                             style={{ fontSize: "0.8rem", width: "85%" }}
-                          />
+                          >{video?.title}</div>
                         </div>
                       </div>
                     </div>
                   </div>
                 ))}
-              {isFetching && <div>Loading more videos...</div>}
             </div>
             <div
               className="down-arrow-container"
