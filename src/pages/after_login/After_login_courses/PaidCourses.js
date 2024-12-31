@@ -7,6 +7,7 @@ import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
 import Access from "../../../components/Access/Access";
 import JoinUs from "../../../components/Join_us/JoinUs";
+import { MdOutlineLockClock } from "react-icons/md";
 
 const PaidCourses = ({ from }) => {
   const {
@@ -71,6 +72,13 @@ const PaidCourses = ({ from }) => {
                                 </span>
                               </span>
                             </span>{" "}
+                          </p>
+
+                          <p className="batch-expire-text">
+                            <span>
+                              <MdOutlineLockClock className="lock-timer" />
+                            </span>
+                            <span>Batch Expiring In 7 Days</span>
                           </p>
                         </div>
                         <div

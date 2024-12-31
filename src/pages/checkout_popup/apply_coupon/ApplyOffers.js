@@ -82,54 +82,39 @@ const ApplyCoupon = ({
         <div className="applyoffer_left">
           <div className="course_details_info2">
             <img src={course?.banner} alt="poster" />
-            <span className="checkout-order-description">
+            <div className="checkout-order-description">
               <h2>
                 {" "}
-                {course?.batchName?.slice(0, 28)}
-                {course?.batchName?.length > 28 ? ".." : ""}
+                {course?.batchName?.slice(0, 70)}
+                {course?.batchName?.length > 70 ? ".." : ""}
               </h2>
 
-              <p className="payable_price">
+              <div className="payable_price">
                 <div>
-                  {" "}
-                  <span
-                    style={{ fontWeight: "600", color: "var(--primaryColor)" }}
-                  >
+                  <span className="checkout-saleprice">
                     ₹ {selectedValidity?.salePrice}
                   </span>
-                  <span
-                    style={{
-                      fontSize: "12px",
-                      color: "var(--textGray)",
-                      marginBottom: "10px",
-                    }}
-                  >
+                  <span className="checkout-regularPrice">
                     {" "}
                     {""}
                     <del>₹ {selectedValidity?.regularPrice}</del>
                   </span>{" "}
                 </div>
 
-                <span
-                  style={{
-                    color: "#1E7026",
-                    fontSize: "11px",
-                    background: "#C1FFB1",
-                    padding: "5px",
-                    borderRadius: "3px",
-                    paddingLeft: "10px",
-                  }}
-                >
-                  {(
-                    ((selectedValidity?.regularPrice -
-                      selectedValidity?.salePrice) /
-                      selectedValidity?.regularPrice) *
-                    100
-                  ).toFixed(0)}
-                  % OFF
-                </span>
-              </p>
-            </span>
+                <div className="checkout-discount-percentage">
+                  <p>
+                    {" "}
+                    {(
+                      ((selectedValidity?.regularPrice -
+                        selectedValidity?.salePrice) /
+                        selectedValidity?.regularPrice) *
+                      100
+                    ).toFixed(0)}
+                    % OFF
+                  </p>
+                </div>
+              </div>
+            </div>
             <div className="validity2">
               <p>
                 <span style={{ color: "var(--textGray)" }}>

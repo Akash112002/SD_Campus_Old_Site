@@ -24,8 +24,8 @@
 .plans-button {
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  /* gap: 2rem; */
+  justify-content: center;
+  gap: 1rem;
   cursor: pointer;
   padding: 15px 20px;
   overflow-x: scroll;
@@ -237,13 +237,14 @@
 }
 
 .validity-modal-bottom > button {
-  padding: 5px 3rem;
+  padding: 0px 2.7rem;
   border-radius: 5px;
   background: var(--primaryColor);
   color: #fff;
   border: none;
   text-transform: uppercase;
   cursor: pointer;
+  font-size: 0.8rem;
 }
 
 .validity-modal-bottom > div > span {

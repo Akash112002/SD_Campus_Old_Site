@@ -29,7 +29,7 @@
 
 .continue_button {
   background: var(--primaryColor);
-  padding: 10px 2rem;
+  padding: 14px 2rem;
   cursor: pointer;
   border: none;
   color: #fff;

@@ -34,6 +34,16 @@
   width: 100%;
 }
 
+.batch-expire-text {
+  display: flex;
+  align-items: center !important;
+  gap: 5px;
+  color: #ff0000 !important;
+}
+
+.lock-timer {
+  font-size: 1rem !important;
+}
 .mycourses_box {
   width: 282px;
   border: 2px solid #eee;

@@ -161,6 +161,7 @@ export default function ValidityModal({
                             src={recomm}
                             alt="recomm"
                             className="recomm-img"
+                            loading="lazy"
                           />
                         )}
                       </button>
@@ -186,6 +187,7 @@ export default function ValidityModal({
                 );
               })}
             </div>
+
             <div className="validity-modal-middle">
               <h2 style={{ fontSize: "1.2rem" }}>Package includes</h2>
               <div
@@ -299,7 +301,7 @@ export default function ValidityModal({
                 <span>
                   <h2 className="validity-modal-price">
                     {" "}
-                    ₹{selectedValidity?.salePrice}
+                    ₹ {selectedValidity?.salePrice}
                   </h2>
                   <p style={{ color: "var(--textGray)" }}>
                     <del> ₹{selectedValidity?.regularPrice}</del>

@@ -66,6 +66,17 @@
   padding: 8px;
 }
 
+.checkout-saleprice {
+  color: var(--primaryColor);
+  font-weight: 600;
+}
+
+.checkout-regularPrice {
+  color: var(--textGray);
+  font-size: 0.9rem;
+  opacity: 80%;
+}
+
 .coupons {
   display: flex;
   flex-direction: column;
@@ -143,12 +154,21 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: 95%;
+  width: 100%;
+  gap: 10px;
 }
 
 .checkout-order-description > h2 {
   font-size: 1rem;
-  width: 90%;
+}
+
+.checkout-discount-percentage > p {
+  color: #1e7026;
+  background: #c1ffb1;
+  font-size: 12px;
+  border-radius: 3px;
+  padding: 5px;
+  width: 4rem;
 }
 
 .order_description {
@@ -224,7 +244,7 @@
 }
 
 .css-1t1j96h-MuiPaper-root-MuiDialog-paper {
-  width: 55rem !important;
+  width: 54rem !important;
   max-width: 100% !important;
 }
 
@@ -260,16 +280,12 @@
   font-size: 18px;
   display: flex;
   flex-direction: column;
-  width: 20%;
-}
-
-.payable_price > div {
-  display: flex;
-  align-items: baseline;
   gap: 2px;
+  width: 100%;
+  align-items: flex-end;
 }
 
-.apply_coupon_btn {
+.css-1t1j96h-MuiPaper-root-MuiDialog-paper .apply_coupon_btn {
   cursor: pointer;
 }
 
@@ -325,8 +341,18 @@
   .applyoffer_right_side > h3 {
     font-size: 14px;
   }
-  .payable_price {
-    width: 30%;
+
+  .checkout-regularPrice {
+    font-size: 0.7rem;
+  }
+  .checkout-saleprice {
+    color: var(--primaryColor);
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .checkout-order-description > h2 {
+    font-size: 0.8rem;
   }
 
   .subtotal_upper {
@@ -355,16 +381,5 @@
 
   .popup_wrapper {
     width: 100%;
-  }
-}
-
-@media (max-width: 400px) {
-  .payable_price {
-    width: 35%;
-  }
-}
-@media (max-width: 350px) {
-  .payable_price {
-    width: 45%;
   }
 }

@@ -5,6 +5,8 @@ import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
+import { MdOutlineLockClock } from "react-icons/md";
+import BatchExpire from "../../../components/Batch_Expire/BatchExpire";
 
 const FreeCourses = ({ from }) => {
   const {
@@ -71,6 +73,13 @@ const FreeCourses = ({ from }) => {
                                 </span>
                               </span>
                             </span>{" "}
+                          </p>
+
+                          <p className="batch-expire-text">
+                            <span>
+                              <MdOutlineLockClock className="lock-timer" />
+                            </span>
+                            <span>Batch Expiring In 7 Days</span>
                           </p>
                         </div>
                         <div
@@ -162,6 +171,8 @@ const FreeCourses = ({ from }) => {
             // slug={slug}
             // from="course"
             /> */}
+
+            <BatchExpire />
           </Wrapper>
         </div>
       </div>
