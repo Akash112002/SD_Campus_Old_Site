@@ -83,6 +83,7 @@ import MainPage from "./pages/after_login/short_learning/MainPage";
 import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearningProfile";
 import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
+import AddValidity from "./pages/after_login/checkout/AddValidity";
 
 const App = () => {
   useEffect(() => {
@@ -334,6 +335,10 @@ const App = () => {
           <Route
             path="/learning/:categorySlug/:batchSlug/checkout"
             element={<CheckoutPage />}
+          />
+          <Route
+            path="/learning/:batchSlug/add-validity"
+            element={<AddValidity />}
           />
           <Route path="/ebook/checkout/:ebookId" element={<EbookCheckout />} />
           <Route

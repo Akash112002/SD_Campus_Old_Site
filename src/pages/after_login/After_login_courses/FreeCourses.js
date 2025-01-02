@@ -6,7 +6,6 @@ import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
 import { MdOutlineLockClock } from "react-icons/md";
-import BatchExpire from "../../../components/Batch_Expire/BatchExpire";
 
 const FreeCourses = ({ from }) => {
   const {
@@ -75,22 +74,26 @@ const FreeCourses = ({ from }) => {
                             </span>{" "}
                           </p>
 
-                          <p className="batch-expire-text">
+                          {item?.daysLeft < 8 && <p className="batch-expire-text">
                             <span>
                               <MdOutlineLockClock className="lock-timer" />
                             </span>
-                            <span>Batch Expiring In 7 Days</span>
-                          </p>
+                            <span>Batch Expiring In {item?.daysLeft} Days</span>
+                          </p>}
                         </div>
                         <div
                           onClick={() => {
                             if (from == "after-login") {
-                              navigate(`/learning/my-courses/c/${item?.slug}`, {
-                                state: {
-                                  id: item?.batchId,
-                                  slug: item?.slug,
-                                },
-                              });
+                              if (item?.daysLeft < 1) {
+                                navigate(`/learning/${item?.slug}/add-validity`)
+                              } else {
+                                navigate(`/learning/my-courses/c/${item?.slug}`, {
+                                  state: {
+                                    id: item?.batchId,
+                                    slug: item?.slug,
+                                  },
+                                });
+                              }
                             } else {
                               navigate(`/my-courses/c/${item?.slug}`, {
                                 state: {
@@ -101,7 +104,7 @@ const FreeCourses = ({ from }) => {
                             }
                           }}
                         >
-                          <button>Let's Study</button>
+                          <button> {item?.daysLeft < 1 ? 'Extend Validity' : "Let's Study"}</button>
                         </div>
                       </div>
                     ))
@@ -172,7 +175,7 @@ const FreeCourses = ({ from }) => {
             // from="course"
             /> */}
 
-            <BatchExpire />
+
           </Wrapper>
         </div>
       </div>

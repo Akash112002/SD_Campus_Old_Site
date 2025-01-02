@@ -373,7 +373,7 @@ const Navbar = ({ from, campaign }) => {
                   onClick={handleClick}
                   className=""
                   sx={{ height: 35, width: 35, cursor: "pointer" }}
-                  src={details.profilePhoto ?? avatar}
+                  src={details?.profilePhoto ?? avatar}
                 />{" "}
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>

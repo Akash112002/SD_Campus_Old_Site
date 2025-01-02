@@ -39,6 +39,7 @@ import { MdOutlineCalendarMonth } from "react-icons/md";
 import { MdOutlineSyncAlt } from "react-icons/md";
 import ValidityPopup from "../ValidityPopup/ValidityPopup";
 
+
 const CourseDetails = ({ from, list }) => {
   const { subCategorySlug } = useParams();
 
@@ -170,6 +171,7 @@ const CourseDetails = ({ from, list }) => {
   return (
     <>
       <Toaster />
+
       {showShareModal && (
         <div className="share_modal_details" style={{ position: "fixed" }}>
           <CancelIcon
@@ -402,8 +404,7 @@ const CourseDetails = ({ from, list }) => {
                       setShowShareModal(!showShareModal);
                       setShowShareModalLink(
                         `${window.location.host}
-                  /${course?.data?.categoryDetails?.slug || "category"}/${
-                          subCategorySlug || "batch-name"
+                  /${course?.data?.categoryDetails?.slug || "category"}/${subCategorySlug || "batch-name"
                         }`
                       );
                     }}
