@@ -1,8 +1,17 @@
 import React from "react";
 import "./BatchExpire.css";
 import bellIcon from "../../assets/bell.svg";
+import { useNavigate, useParams } from "react-router-dom";
 
 const BatchExpire = ({ setShowExpiry, data }) => {
+
+  //navigation to extend validity page
+  const navigate = useNavigate();
+
+  //batch-slug
+  const { slug } = useParams();
+
+
   return (
     <>
       <div className="batch-expire-wrapper">
@@ -16,7 +25,11 @@ const BatchExpire = ({ setShowExpiry, data }) => {
           <p style={{ border: "1px solid #dfdfdf" }}></p>
           <div className="batch-expire-btns">
             <button className="batch-expire-cancel" onClick={() => { setShowExpiry(false) }}>cancel</button>
-            <button className="batch-expire-continue">continue</button>
+            <button className="batch-expire-continue" onClick={() => {
+              // if (data?.daysLeft < 8) {
+              navigate(`/learning/${slug}/add-validity`)
+              // }
+            }}>continue</button>
           </div>
         </div>
       </div>

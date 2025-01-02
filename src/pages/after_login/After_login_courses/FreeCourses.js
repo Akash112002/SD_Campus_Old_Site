@@ -74,11 +74,17 @@ const FreeCourses = ({ from }) => {
                             </span>{" "}
                           </p>
 
-                          {item?.daysLeft < 8 && <p className="batch-expire-text">
+                          {item?.daysLeft < 8 && item?.daysLeft > 0 && <p className="batch-expire-text">
                             <span>
                               <MdOutlineLockClock className="lock-timer" />
                             </span>
                             <span>Batch Expiring In {item?.daysLeft} Days</span>
+                          </p>}
+                          {item?.daysLeft < 1 && <p className="batch-expire-text">
+                            <span>
+                              <MdOutlineLockClock className="lock-timer" />
+                            </span>
+                            <span>Batch Expired </span>
                           </p>}
                         </div>
                         <div

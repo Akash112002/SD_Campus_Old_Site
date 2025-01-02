@@ -9,6 +9,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
 import CancelIcon from "@mui/icons-material/Cancel";
 import { MdOutlineCalendarMonth } from "react-icons/md";
+import ValidityPopup from "../ValidityPopup/ValidityPopup";
 
 const CheckoutPage = () => {
   const payment_summary = [
@@ -32,6 +33,8 @@ const CheckoutPage = () => {
     course,
     verifyCoupon,
     setVerifyCouponResponse,
+    batchPlanData, getBatchPlan
+
   } = useContext(CoursesData);
 
   const navigate = useNavigate();
@@ -51,17 +54,17 @@ const CheckoutPage = () => {
       if (verifyCouponResponse?.status) {
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
-            ? parseFloat(location?.state?.selectedValidity?.salePrice) -
+            ? parseFloat(selectedValidity?.salePrice) -
             parseFloat(
-              location?.state?.selectedValidity?.salePrice *
+              selectedValidity?.salePrice *
               (verifyCouponResponse?.data?.couponValue / 100)
             )
             : parseFloat(
-              location?.state?.selectedValidity?.salePrice -
+              selectedValidity?.salePrice -
               verifyCouponResponse?.data?.couponValue
             );
       } else {
-        amount = parseFloat(location?.state?.selectedValidity?.salePrice);
+        amount = parseFloat(selectedValidity?.salePrice);
       }
     } else {
       amount = emiInstallment;
@@ -85,10 +88,11 @@ const CheckoutPage = () => {
       utm_source: "",
       // totalAmount: 1.1,
       couponId: CouponId,
+      validityId: selectedValidity?.id ? selectedValidity?.id : selectedValidity?.validityId
     };
-    if (location?.state?.selectedValidity) {
-      dataForGenerate.validityId = location?.state?.selectedValidity?.id;
-    }
+    // if (selectedValidity) {
+    //   dataForGenerate.validityId = selectedValidity?.id;
+    // }
     // console.log(dataForGenerate)
     if (amount !== 0) {
       initiatePayment(dataForGenerate);
@@ -127,6 +131,44 @@ const CheckoutPage = () => {
   };
 
   const { setSidebarExpanded, isSidebarExpanded } = useContext(CoursesData);
+
+
+
+
+  //getBatchPlan
+  useEffect(() => {
+
+    if (course?.data?.id) {
+      getBatchPlan({ batchId: course?.data?.id });
+    }
+  }, [course]);
+
+
+
+  //validity
+
+  const [selectedValidity, setSelectedValidity] = useState({});
+
+  useEffect(() => {
+    if (course) {
+      if (course?.data?.validities?.length > 0) {
+        setSelectedValidity(
+          course?.data?.validities[course?.data?.validities?.length - 1]
+        );
+        if (location?.state?.selectedValidity) {
+          setSelectedValidity(location?.state?.selectedValidity);
+        }
+      } else {
+        setSelectedValidity({
+          id: "",
+          salePrice: course?.data?.discount,
+          regularPrice: course?.data?.amount,
+        });
+      }
+    }
+  }, [course]);
+  console.log('selectedValidity', selectedValidity)
+
 
   return (
     <>
@@ -237,13 +279,13 @@ const CheckoutPage = () => {
                         <div className="checkout_product_amount">
                           <p>Product Amount</p>
                           <p style={{ color: "#000" }}>
-                            ₹ {location?.state?.selectedValidity?.regularPrice}
+                            ₹ {selectedValidity?.regularPrice}
                           </p>
                         </div>
                         <div className="checkout_product_amount">
                           <p>Discount</p>
                           <p style={{ color: "#000" }}>
-                            ₹ {location?.state?.selectedValidity?.regularPrice - location?.state?.selectedValidity?.salePrice}
+                            ₹ {selectedValidity?.regularPrice - selectedValidity?.salePrice}
                           </p>
                         </div>
                         {verifyCouponResponse?.status && couponReset && (
@@ -271,7 +313,7 @@ const CheckoutPage = () => {
                               - ₹{" "}
                               {verifyCouponResponse?.data?.couponType ==
                                 "percentage"
-                                ? (location?.state?.selectedValidity
+                                ? (selectedValidity
                                   ?.salePrice *
                                   verifyCouponResponse?.data?.couponValue) /
                                 100
@@ -313,20 +355,21 @@ const CheckoutPage = () => {
                         <div className="select-validity">
                           <div>
                             <MdOutlineCalendarMonth />{" "}
-                            {/* <p>{selectedValidity?.month} months</p> */}
-                            <p>2 Months</p>
+                            <p>{selectedValidity?.month} months</p>
+                            {/* <p>2 Months</p> */}
                           </div>
                           <div>
-                            {/* {batchPlanData && batchPlanData?.length > 1 && (
+                            {batchPlanData && batchPlanData?.length > 1 && (
                               <ValidityPopup
-                              data={batchPlanData}
-                              subCategorySlug={subCategorySlug}
-                              course={course}
-                              setSelectedValidity={setSelectedValidity}
-                              selectedValidity={selectedValidity}
-                              from="after-login"
+                                state={false}
+                                data={batchPlanData}
+                                // subCategorySlug={subCategorySlug}
+                                course={course}
+                                setSelectedValidity={setSelectedValidity}
+                                selectedValidity={selectedValidity}
+                                from="add-validity"
                               />
-                            )} */}
+                            )}
                           </div>
                         </div>
 
@@ -342,32 +385,32 @@ const CheckoutPage = () => {
                               ? verifyCouponResponse?.data?.couponType ==
                                 "percentage"
                                 ? (
-                                  location?.state?.selectedValidity
+                                  selectedValidity
                                     ?.salePrice -
-                                  (location?.state?.selectedValidity
+                                  (selectedValidity
                                     ?.salePrice *
                                     verifyCouponResponse?.data?.couponValue) /
                                   100
                                 ).toFixed(2)
-                                : location?.state?.selectedValidity?.salePrice -
+                                : selectedValidity?.salePrice -
                                 verifyCouponResponse?.data?.couponValue
-                              : location?.state?.selectedValidity?.salePrice) <
+                              : selectedValidity?.salePrice) <
                               0
                               ? 0
                               : verifyCouponResponse?.status
                                 ? verifyCouponResponse?.data?.couponType ==
                                   "percentage"
                                   ? (
-                                    location?.state?.selectedValidity
+                                    selectedValidity
                                       ?.salePrice -
-                                    (location?.state?.selectedValidity
+                                    (selectedValidity
                                       ?.salePrice *
                                       verifyCouponResponse?.data?.couponValue) /
                                     100
                                   ).toFixed(2)
-                                  : location?.state?.selectedValidity?.salePrice -
+                                  : selectedValidity?.salePrice -
                                   verifyCouponResponse?.data?.couponValue
-                                : location?.state?.selectedValidity?.salePrice}
+                                : selectedValidity?.salePrice}
                           </p>
                         </div>
                         <button

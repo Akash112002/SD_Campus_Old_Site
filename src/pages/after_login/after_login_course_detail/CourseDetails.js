@@ -47,7 +47,6 @@ const CourseDetails = ({ from, list }) => {
     getBatchDetailsById,
     course,
     getLecturesByBatchId,
-
     staff,
     getAllStaff,
     getBatchPlan,
@@ -167,6 +166,8 @@ const CourseDetails = ({ from, list }) => {
       getBatchPlan({ batchId: course.data.id });
     }
   }, [course]);
+
+  console.log('selected Validity', selectedValidity)
 
   return (
     <>

@@ -2260,6 +2260,44 @@ export const CoursesDataContext = ({ children }) => {
       })
       .catch((e) => console.log(e));
   };
+  //extend validity
+  const addValidity = async (details) => {
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/x-www-form-urlencoded",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    const data = details;
+    // const data = {
+    //   batchId: "66d5aaa1ee3a7b3945052f27"
+    //   , couponId: "676673f519b52825c655d385"
+    //   , amount: "1.0"
+    //   , utm_campaign: "new_payment"
+    //   , utm_medium: "new_payment"
+    //   , utm_source: "newpayment"
+    //   , validityId: "6766700f19b52825c655d358"
+    // };
+
+    axios
+      .post(
+        // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/payment/initiate_course_payment`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/purchase/addValidity`,
+        data,
+        config
+      )
+      .then((res) => {
+        localStorage.setItem("orderId", res?.data?.orderId);
+
+        setInitiatePaymnetDetails(res?.data);
+
+        setVerifyCouponResponse("");
+        window.location.href = res?.data?.data?.paymentUrl;
+      })
+      .catch((e) => console.log(e));
+  };
 
   const reInitiatePayment = async (id) => {
     const token = localStorage.getItem("token");
@@ -5687,7 +5725,8 @@ export const CoursesDataContext = ({ children }) => {
     reportReplyCommentShort,
     reportCommentShort,
     reportShort, getBatchPlan,
-    batchPlanData
+    batchPlanData,
+    addValidity
   };
 
   return (
