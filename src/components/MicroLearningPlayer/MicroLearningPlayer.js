@@ -179,7 +179,7 @@ const MicroLearningPlayer = (
   }, []);
 
 
-  const [likeState, setLikeState] = useState({ liked: data?.isLiked, id: data?.id })
+  const [likeState, setLikeState] = useState({ liked: data?.isLiked, id: data?.id, count: data?.likes })
   const [savedState, setSavedState] = useState({ saved: data?.isSaved, id: data?.id })
 
 
@@ -285,7 +285,7 @@ const MicroLearningPlayer = (
                   <IoMdHeart
                     className="micro-learning-icon"
                     onClick={() => {
-                      setLikeState({ liked: false, id: data.id })
+                      setLikeState({ liked: false, id: data.id, count: likeState?.count - 1 })
                       handleLikeOrRemoveLikeOfShort(data?.id)
                     }}
                     style={{ color: "red" }}
@@ -298,7 +298,7 @@ const MicroLearningPlayer = (
                   {" "}
                   <IoMdHeartEmpty
                     onClick={() => {
-                      setLikeState({ liked: true, id: data.id })
+                      setLikeState({ liked: true, id: data.id, count: likeState?.count + 1 })
                       handleLikeOrRemoveLikeOfShort(data?.id)
                     }}
                     className="micro-learning-icon"
@@ -306,7 +306,7 @@ const MicroLearningPlayer = (
                 </div>
               </Tooltip>
             )}
-            <p>{data?.likes}</p>
+            {likeState?.id == data?.id && <p>{likeState?.count}</p>}
           </div>
 
           <div>
