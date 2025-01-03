@@ -178,10 +178,15 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
-
-  const [likeState, setLikeState] = useState({ liked: data?.isLiked, id: data?.id, count: data?.likes })
-  const [savedState, setSavedState] = useState({ saved: data?.isSaved, id: data?.id })
-
+  const [likeState, setLikeState] = useState({
+    liked: data?.isLiked,
+    id: data?.id,
+    count: data?.likes,
+  });
+  const [savedState, setSavedState] = useState({
+    saved: data?.isSaved,
+    id: data?.id,
+  });
 
   return (
     <>
@@ -194,6 +199,7 @@ const MicroLearningPlayer = (
             style={{
               height: "100%",
               width: "100%",
+              minHeight: "40rem",
               objectFit: "contain",
               borderRadius: "20px",
               cursor: "pointer",
@@ -285,8 +291,12 @@ const MicroLearningPlayer = (
                   <IoMdHeart
                     className="micro-learning-icon"
                     onClick={() => {
-                      setLikeState({ liked: false, id: data.id, count: likeState?.count - 1 })
-                      handleLikeOrRemoveLikeOfShort(data?.id)
+                      setLikeState({
+                        liked: false,
+                        id: data.id,
+                        count: likeState?.count - 1,
+                      });
+                      handleLikeOrRemoveLikeOfShort(data?.id);
                     }}
                     style={{ color: "red" }}
                   />
@@ -298,8 +308,12 @@ const MicroLearningPlayer = (
                   {" "}
                   <IoMdHeartEmpty
                     onClick={() => {
-                      setLikeState({ liked: true, id: data.id, count: likeState?.count + 1 })
-                      handleLikeOrRemoveLikeOfShort(data?.id)
+                      setLikeState({
+                        liked: true,
+                        id: data.id,
+                        count: likeState?.count + 1,
+                      });
+                      handleLikeOrRemoveLikeOfShort(data?.id);
                     }}
                     className="micro-learning-icon"
                   />
@@ -427,8 +441,8 @@ const MicroLearningPlayer = (
                   {" "}
                   <MdBookmark
                     onClick={() => {
-                      setSavedState({ saved: false, id: data.id })
-                      handleSaveOrUnsave(data?.id)
+                      setSavedState({ saved: false, id: data.id });
+                      handleSaveOrUnsave(data?.id);
                     }}
                     className="micro-learning-icon"
                   />
@@ -439,8 +453,8 @@ const MicroLearningPlayer = (
                 <div className="micro-icon-container">
                   <MdOutlineBookmarkBorder
                     onClick={() => {
-                      setSavedState({ saved: true, id: data.id })
-                      handleSaveOrUnsave(data?.id)
+                      setSavedState({ saved: true, id: data.id });
+                      handleSaveOrUnsave(data?.id);
                     }}
                     className="micro-learning-icon"
                   />

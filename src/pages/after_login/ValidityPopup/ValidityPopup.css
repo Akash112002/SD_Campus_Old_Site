@@ -470,3 +470,84 @@
 .css-78trlr-MuiButtonBase-root-MuiIconButton-root {
   padding: 0 !important;
 }
+
+/* // new css  */
+
+.feature-table-container {
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  background-color: #121212;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  color: #fff;
+}
+
+.feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.feature-table th,
+.feature-table td {
+  padding: 15px;
+  border: 1px solid #2e2e2e;
+}
+
+.feature-table th {
+  background-color: #1e1e1e;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.feature-table tr:nth-child(even) {
+  background-color: #1a1a1a;
+}
+
+.feature-table tr:nth-child(odd) {
+  background-color: #252525;
+}
+
+.feature-table td {
+  font-size: 14px;
+}
+
+.feature-table .checkmark {
+  color: #4caf50;
+  font-size: 18px;
+}
+
+.feature-table .crossmark {
+  color: #f44336;
+  font-size: 18px;
+}
+
+.feature-table th.active,
+.feature-table td.active {
+  color: #121212;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.feature-text {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 5px;
+}
+
+.info-button {
+  color: #fff;
+  font-size: 1.4rem !important;
+}
+
+.info-validiy-icon {
+  color: #d9d9d9;
+}
+
+.feature-text > p {
+  color: #fff;
+}

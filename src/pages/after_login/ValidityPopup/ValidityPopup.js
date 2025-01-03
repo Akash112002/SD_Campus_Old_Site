@@ -9,10 +9,11 @@ import recomm from "../../../assets/recomm.svg";
 import { MdOutlineSyncAlt } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
 import Tooltip from "@mui/material/Tooltip";
-import { IconButton } from "@mui/material";
 import { IoIosInformationCircleOutline } from "react-icons/io";
 import { MdOutlineClose } from "react-icons/md";
 import VideoPlayer from "../../../components/VideoPlayer/VideoPlayer";
+import IconButton from "@mui/material/IconButton";
+import InfoIcon from "@mui/icons-material/Info";
 import ValidityDemo from "./ValidityDemo";
 
 export default function ValidityModal({
@@ -37,11 +38,71 @@ export default function ValidityModal({
     }
   };
 
+  const [activeDuration, setActiveDuration] = useState(null); // State to track active column
+
+  const features = [
+    {
+      name: "2-Way Live Classes",
+      tooltip: "Interact with educators in real time.",
+      available: [true, true, true],
+    },
+    {
+      name: "Recorded Lectures",
+      tooltip: "Access pre-recorded lectures anytime.",
+      available: [true, true, true],
+    },
+    {
+      name: "DPPs and Notes DPPs and Notes DPPs and Notes DPPs and Notes",
+      tooltip: "Daily practice papers and study notes.",
+      available: [true, true, true],
+    },
+    {
+      name: "Quiz and Tests",
+      tooltip: "Participate in quizzes and mock tests.",
+      available: [true, true, true],
+    },
+    {
+      name: "Community",
+      tooltip: "Engage with peers in the learning community.",
+      available: [true, true, true],
+    },
+    {
+      name: "Announcement",
+      tooltip: "Get important updates and announcements.",
+      available: [true, true, true],
+    },
+    {
+      name: "Doubt Solve",
+      tooltip: "Get your doubts cleared by experts.",
+      available: [true, true, true],
+    },
+    {
+      name: "1:1 Mentorship",
+      tooltip: "Personalized guidance from mentors.",
+      available: [false, true, true],
+    },
+    {
+      name: "Switch Batch anytime",
+      tooltip: "Flexibility to switch batches as needed.",
+      available: [false, true, true],
+    },
+    {
+      name: "24*7 Help & Support",
+      tooltip: "Round-the-clock support for any issues.",
+      available: [false, true, true],
+    },
+  ];
+  const handleDurationClick = (index) => {
+    setActiveDuration(index); // Set the clicked duration as active
+  };
+
+  const durations = ["06 Months", "12 Months", "18 Months"];
+
   // Create refs for each validity section
   const validityRefs = useRef([]);
 
   useEffect(() => {
-    if (from == "checkout" || from == 'add-validity') {
+    if (from == "checkout" || from == "add-validity") {
       setOpen(state);
     }
     if (from == "pre-login") {
@@ -186,7 +247,8 @@ export default function ValidityModal({
                 );
               })}
             </div>
-            <div className="validity-modal-middle">
+
+            {/* <div className="validity-modal-middle">
               <h2 style={{ fontSize: "1.2rem" }}>Package includes</h2>
               <div
                 style={{ padding: "5px", height: "25rem", overflow: "scroll" }}
@@ -264,7 +326,65 @@ export default function ValidityModal({
                   </div>
                 </div>
               </div>
+            </div> */}
+
+            <div
+              className="feature-table-container"
+              style={{ height: "25rem", overflow: "scroll" }}
+            >
+              <table className="feature-table">
+                <thead>
+                  <tr>
+                    <th>Features</th>
+                    {durations.map((duration, index) => (
+                      <th
+                        key={index}
+                        className={activeDuration === index ? "active" : ""}
+                        onClick={() => handleDurationClick(index)}
+                      >
+                        {duration}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {features.map((feature, index) => (
+                    <tr key={index}>
+                      <td>
+                        {" "}
+                        <div className="feature-text">
+                          <p> {feature.name}</p>
+
+                          <Tooltip
+                            title={feature.tooltip}
+                            arrow
+                            placement="right"
+                          >
+                            <IconButton style={{ fontSize: "15px" }}>
+                              <IoIosInformationCircleOutline className="info-validiy-icon" />
+                            </IconButton>
+                          </Tooltip>
+                        </div>
+                      </td>
+                      {feature.available.map((isAvailable, subIndex) => (
+                        <td
+                          className={
+                            activeDuration === subIndex ? "active" : ""
+                          }
+                        >
+                          {isAvailable ? (
+                            <span className="checkmark">✔</span>
+                          ) : (
+                            <span className="crossmark">✘</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+
             {course?.data?.demoVideo?.length > 0 && (
               <div style={{ padding: "0px 15px" }}>
                 {" "}
@@ -338,7 +458,7 @@ export default function ValidityModal({
                     } else {
                       handleClickOpen();
                     }
-                  } else if (from == "checkout" || from == 'add-validity') {
+                  } else if (from == "checkout" || from == "add-validity") {
                     handleClose();
                   }
                 }}
