@@ -178,7 +178,10 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
-  console.log("likeeee", data?.isLiked);
+
+  const [likeState, setLikeState] = useState({ liked: data?.isLiked, id: data?.id })
+  const [savedState, setSavedState] = useState({ saved: data?.isSaved, id: data?.id })
+
 
   return (
     <>
@@ -275,13 +278,16 @@ const MicroLearningPlayer = (
 
           <div>
             {" "}
-            {!data?.isLiked ? (
+            {likeState?.id == data?.id && likeState?.liked ? (
               <Tooltip title="Unlike" placement="right">
                 <div className="micro-icon-container">
                   {" "}
                   <IoMdHeart
                     className="micro-learning-icon"
-                    onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
+                    onClick={() => {
+                      setLikeState({ liked: false, id: data.id })
+                      handleLikeOrRemoveLikeOfShort(data?.id)
+                    }}
                     style={{ color: "red" }}
                   />
                 </div>
@@ -291,7 +297,10 @@ const MicroLearningPlayer = (
                 <div className="micro-icon-container">
                   {" "}
                   <IoMdHeartEmpty
-                    onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
+                    onClick={() => {
+                      setLikeState({ liked: true, id: data.id })
+                      handleLikeOrRemoveLikeOfShort(data?.id)
+                    }}
                     className="micro-learning-icon"
                   />
                 </div>
@@ -412,21 +421,27 @@ const MicroLearningPlayer = (
             }}
           >
             {" "}
-            {data?.isSaved ? (
-              <Tooltip title="Remove Bookmark" placement="right">
+            {savedState?.id == data?.id && savedState?.saved ? (
+              <Tooltip title="Unsave" placement="right">
                 <div className="micro-icon-container">
                   {" "}
                   <MdBookmark
-                    onClick={() => handleSaveOrUnsave(data?.id)}
+                    onClick={() => {
+                      setSavedState({ saved: false, id: data.id })
+                      handleSaveOrUnsave(data?.id)
+                    }}
                     className="micro-learning-icon"
                   />
                 </div>
               </Tooltip>
             ) : (
-              <Tooltip title=" Bookmark" placement="right">
+              <Tooltip title="Save" placement="right">
                 <div className="micro-icon-container">
                   <MdOutlineBookmarkBorder
-                    onClick={() => handleSaveOrUnsave(data?.id)}
+                    onClick={() => {
+                      setSavedState({ saved: true, id: data.id })
+                      handleSaveOrUnsave(data?.id)
+                    }}
                     className="micro-learning-icon"
                   />
                 </div>

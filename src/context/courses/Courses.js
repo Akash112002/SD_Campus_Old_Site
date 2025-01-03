@@ -5344,7 +5344,7 @@ export const CoursesDataContext = ({ children }) => {
         if (!res?.data?.status) {
           toast.error(res?.data?.msg);
           if (details?.from == 'feed') {
-            getShortVideos()
+            // getShortVideos()
           }
           else if (details?.from == 'single') {
             getShortVideoDetails({ shortId: details?.shortId })
@@ -5352,7 +5352,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           if (details?.from == 'feed') {
-            getShortVideos()
+            // getShortVideos()
           }
           else if (details?.from == 'single') {
             getShortVideoDetails({ shortId: details?.shortId })
