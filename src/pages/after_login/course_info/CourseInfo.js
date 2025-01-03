@@ -33,14 +33,16 @@ const CourseInfo = ({ from, test }) => {
   const [showShareModal, setShowShareModal] = useState(false);
 
   //expiry Modal
-  const [showExpiry, setShowExpiry] = useState(true)
+  const [showExpiry, setShowExpiry] = useState(true);
 
   return (
     <>
       {from !== "after-login" && <Navbar />}
       {/* {from == 'after-login' && <SideBar />} */}
       {/* {showExpiry && myCourseByBatchId?.daysLeft < 8 && < BatchExpire setShowExpiry={setShowExpiry} data={myCourseByBatchId} />} */}
-      {true && <BatchExpire setShowExpiry={setShowExpiry} data={myCourseByBatchId} />}
+      {true && (
+        <BatchExpire setShowExpiry={setShowExpiry} data={myCourseByBatchId} />
+      )}
       <Wrapper>
         <div className="courseinfo_wrapper">
           <p style={{ fontWeight: "500" }}>

@@ -9,8 +9,15 @@ import { MdBookmark, MdOutlineContentCopy } from "react-icons/md";
 import { MdReportGmailerrorred } from "react-icons/md";
 import { MdOutlinePolicy } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
+import { Tooltip } from "@mui/material";
 
-export default function BasicMenu({ showReport, setShowReport, data, shortLearningPolicy, setShortLearningPrivacyPolicy, }) {
+export default function BasicMenu({
+  showReport,
+  setShowReport,
+  data,
+  shortLearningPolicy,
+  setShortLearningPrivacyPolicy,
+}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const open = Boolean(anchorEl);
   const handleClick = (event) => {
@@ -38,7 +45,12 @@ export default function BasicMenu({ showReport, setShowReport, data, shortLearni
         onClick={handleClick}
       >
         {" "}
-        <BsThreeDots className="micro-learning-icon" />
+        <Tooltip title="More Options" placement="right">
+          <div className="micro-icon-container">
+            {" "}
+            <BsThreeDots className="micro-learning-icon" />
+          </div>
+        </Tooltip>
       </div>
       {/* </Button> */}
       <Menu
@@ -75,7 +87,11 @@ export default function BasicMenu({ showReport, setShowReport, data, shortLearni
               <p>Report</p> <MdReportGmailerrorred />
             </div>
             <p style={{ border: "1px solid #efefef" }}> </p>
-            <div onClick={() => setShortLearningPrivacyPolicy(!shortLearningPolicy)}>
+            <div
+              onClick={() =>
+                setShortLearningPrivacyPolicy(!shortLearningPolicy)
+              }
+            >
               <p>Chat Policy</p> <MdOutlinePolicy />
             </div>
           </div>

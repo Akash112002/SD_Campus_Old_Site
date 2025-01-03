@@ -26,6 +26,7 @@ import Menu from "../../pages/after_login/short_learning/Menu";
 import CommentModal from "../../pages/after_login/short_learning/CommentModal";
 import ReportBox from "../../pages/after_login/short_learning/ReportBox";
 import { pushToDataLayer } from "../../gtm/gtm";
+import { Tooltip } from "@mui/material";
 
 const MicroLearningPlayer = (
   {
@@ -77,7 +78,7 @@ const MicroLearningPlayer = (
         viewed({ shortId: data?.id });
 
         if (currInd?.show) {
-          setInViewData(data)
+          setInViewData(data);
           // setCurrentIndex(data?.id)
           // setCurrentIndexNumber(currInd.ind)
         }
@@ -177,6 +178,8 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
+  console.log("likeeee", data?.isLiked);
+
   return (
     <>
       <ReportBox showReport={showReport} setShowReport={setShowReport} />
@@ -261,23 +264,38 @@ const MicroLearningPlayer = (
         <div className="learning-box-right">
           <div>
             {" "}
-            <IoEyeOutline className="micro-learning-icon" />
+            <Tooltip title="Views" placement="right">
+              <div className="micro-icon-container">
+                {" "}
+                <IoEyeOutline className="micro-learning-icon" />
+              </div>
+            </Tooltip>
             <p>{data?.views}</p>
           </div>
 
           <div>
             {" "}
-            {data?.isLiked ? (
-              <IoMdHeart
-                className="micro-learning-icon"
-                onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
-                style={{ color: "red" }}
-              />
+            {!data?.isLiked ? (
+              <Tooltip title="Unlike" placement="right">
+                <div className="micro-icon-container">
+                  {" "}
+                  <IoMdHeart
+                    className="micro-learning-icon"
+                    onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
+                    style={{ color: "red" }}
+                  />
+                </div>
+              </Tooltip>
             ) : (
-              <IoMdHeartEmpty
-                onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
-                className="micro-learning-icon"
-              />
+              <Tooltip title="Like" placement="right">
+                <div className="micro-icon-container">
+                  {" "}
+                  <IoMdHeartEmpty
+                    onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
+                    className="micro-learning-icon"
+                  />
+                </div>
+              </Tooltip>
             )}
             <p>{data?.likes}</p>
           </div>
@@ -294,39 +312,43 @@ const MicroLearningPlayer = (
           </div>
 
           <div>
-            {" "}
-            <PiShareFatLight
-              className="micro-learning-icon"
-              onClick={() => {
-                if (!showShareModal) {
-                  pushToDataLayer({
-                    ecommerce: null, // Clear the previous ecommerce object.
-                  });
-                  pushToDataLayer({
-                    event: "short_shared",
-                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                    url: data?.shareLink?.link,
-                    title: data?.shareLink?.text,
-                  });
-                  setShowShareModal(true);
-                  setShowShareModalLink({
-                    url: data?.shareLink?.link,
-                    title: data?.shareLink?.text,
-                    id: data?.id,
-                  });
-                } else {
-                  setShowShareModal(false);
-                  setShowShareModalLink({ url: "", title: "", id: "" });
-                }
-              }}
-            />
+            <Tooltip title="Share" placement="right">
+              <div className="micro-icon-container">
+                <PiShareFatLight
+                  className="micro-learning-icon "
+                  onClick={() => {
+                    if (!showShareModal) {
+                      pushToDataLayer({
+                        ecommerce: null, // Clear the previous ecommerce object.
+                      });
+                      pushToDataLayer({
+                        event: "short_shared",
+                        isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                        url: data?.shareLink?.link,
+                        title: data?.shareLink?.text,
+                      });
+                      setShowShareModal(true);
+                      setShowShareModalLink({
+                        url: data?.shareLink?.link,
+                        title: data?.shareLink?.text,
+                        id: data?.id,
+                      });
+                    } else {
+                      setShowShareModal(false);
+                      setShowShareModalLink({ url: "", title: "", id: "" });
+                    }
+                  }}
+                />
+              </div>{" "}
+            </Tooltip>
+
             <p>{data?.shareCount}</p>
           </div>
 
           {showShareModal && data.id == showShareModalLink?.id && (
             <div className="share_modal2" style={{}}>
               <CancelIcon
-                className="share_modal_cancel"
+                className="share_modal_cancel "
                 onClick={() => {
                   setShowShareModal(false);
                 }}
@@ -391,15 +413,24 @@ const MicroLearningPlayer = (
           >
             {" "}
             {data?.isSaved ? (
-              <MdBookmark
-                onClick={() => handleSaveOrUnsave(data?.id)}
-                className="micro-learning-icon"
-              />
+              <Tooltip title="Remove Bookmark" placement="right">
+                <div className="micro-icon-container">
+                  {" "}
+                  <MdBookmark
+                    onClick={() => handleSaveOrUnsave(data?.id)}
+                    className="micro-learning-icon"
+                  />
+                </div>
+              </Tooltip>
             ) : (
-              <MdOutlineBookmarkBorder
-                onClick={() => handleSaveOrUnsave(data?.id)}
-                className="micro-learning-icon"
-              />
+              <Tooltip title=" Bookmark" placement="right">
+                <div className="micro-icon-container">
+                  <MdOutlineBookmarkBorder
+                    onClick={() => handleSaveOrUnsave(data?.id)}
+                    className="micro-learning-icon"
+                  />
+                </div>
+              </Tooltip>
             )}
             <p>Save</p>
           </div>

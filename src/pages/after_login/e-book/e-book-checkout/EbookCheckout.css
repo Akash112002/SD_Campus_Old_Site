@@ -86,11 +86,11 @@
 }
 
 .checkout_product_amount > p {
-  color: var(--textGray);
+  color: #000;
 }
 
 .checkout_product_discount > p {
-  color: var(--textGray);
+  color: #000;
 }
 
 .checkout_payment_lower {

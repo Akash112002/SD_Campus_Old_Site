@@ -318,7 +318,12 @@ const EbookCheckout = () => {
                           <p style={{ border: "1px solid #dfdfdf" }}></p>
                           <div
                             className="payable_amount"
-                            style={{ display: "flex", alignItems: "center" }}
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              color: "#000",
+                              fontWeight: "600",
+                            }}
                           >
                             <p>Payable Amount</p>
                             <p>

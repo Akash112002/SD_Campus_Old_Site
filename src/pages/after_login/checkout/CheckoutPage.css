@@ -89,10 +89,12 @@
 }
 
 .checkout_product_amount > p {
-  color: var(--textGray);
+  color: black;
+  font-weight: bold;
 }
 .checkout_product_discount > p {
-  color: var(--textGray);
+  color: green !important;
+  font-weight: bold;
 }
 
 .checkout_payment_lower {
