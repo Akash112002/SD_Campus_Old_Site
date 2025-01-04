@@ -44,9 +44,9 @@ const ReportBox = ({ setShowReport, showReport }) => {
   //submitting report
   const handleReport = () => {
     if (reason?.radioField !== -1) {
-      console.log(showReport);
-      const reasonText = `${reason?.radioField}${reason?.textField !== "" ? "----Reason:-" : ""
-        }${reason?.textField}`;
+      const reasonText = `${reason?.radioField}${
+        reason?.textField !== "" ? "----Reason:-" : ""
+      }${reason?.textField}`;
 
       if (showReport?.type == "post") {
         reportDoubt({ id: showReport?.data?.id, reason: reasonText });
