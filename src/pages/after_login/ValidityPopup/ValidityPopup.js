@@ -40,63 +40,15 @@ export default function ValidityModal({
 
   const [activeDuration, setActiveDuration] = useState(null); // State to track active column
 
-  const features = [
-    {
-      name: "2-Way Live Classes",
-      tooltip: "Interact with educators in real time.",
-      available: [true, true, true],
-    },
-    {
-      name: "Recorded Lectures",
-      tooltip: "Access pre-recorded lectures anytime.",
-      available: [true, true, true],
-    },
-    {
-      name: "DPPs and Notes DPPs and Notes DPPs and Notes DPPs and Notes",
-      tooltip: "Daily practice papers and study notes.",
-      available: [true, true, true],
-    },
-    {
-      name: "Quiz and Tests",
-      tooltip: "Participate in quizzes and mock tests.",
-      available: [true, true, true],
-    },
-    {
-      name: "Community",
-      tooltip: "Engage with peers in the learning community.",
-      available: [true, true, true],
-    },
-    {
-      name: "Announcement",
-      tooltip: "Get important updates and announcements.",
-      available: [true, true, true],
-    },
-    {
-      name: "Doubt Solve",
-      tooltip: "Get your doubts cleared by experts.",
-      available: [true, true, true],
-    },
-    {
-      name: "1:1 Mentorship",
-      tooltip: "Personalized guidance from mentors.",
-      available: [false, true, true],
-    },
-    {
-      name: "Switch Batch anytime",
-      tooltip: "Flexibility to switch batches as needed.",
-      available: [false, true, true],
-    },
-    {
-      name: "24*7 Help & Support",
-      tooltip: "Round-the-clock support for any issues.",
-      available: [false, true, true],
-    },
-  ];
+
+
+
+
   const handleDurationClick = (index) => {
     setActiveDuration(index); // Set the clicked duration as active
   };
 
-  const durations = ["06 Months", "12 Months", "18 Months"];
+  // const durations = ["06 Months", "12 Months", "18 Months"];
 
   // Create refs for each validity section
   const validityRefs = useRef([]);
@@ -124,6 +76,7 @@ export default function ValidityModal({
         block: "center",
       });
     }
+    setActiveDuration(selectedIndex)
   }, [selectedValidity, data]);
 
   const [demoVideo, setDemoVideo] = useState(false);
@@ -131,9 +84,48 @@ export default function ValidityModal({
   const handleCloseDemo = () => {
     setShowDemoVideo(false);
     setDemoVideo(false);
-    console.log("sssssss", showDemoVideo);
+
   };
-  // console.log(showDemoVideo, demoVideo)
+
+
+  const convertResponseToFeatures = (response) => {
+    const allFeatures = {};
+
+    data.forEach((plan) => {
+      plan.features.forEach((feature) => {
+        const { featureName, info, isEnable } = feature;
+        if (!allFeatures[featureName]) {
+          allFeatures[featureName] = {
+            name: featureName,
+            tooltip: info,
+            available: [],
+          };
+        }
+      });
+    });
+
+
+    data.forEach((plan) => {
+      Object.keys(allFeatures).forEach((featureName) => {
+        const feature = plan.features.find(
+          (f) => f.featureName === featureName
+        );
+        allFeatures[featureName].available.push(feature ? feature.isEnable : false);
+      });
+    });
+
+    // Convert the features object into an array
+    return Object.values(allFeatures);
+  };
+
+  const [features, setFeatures] = useState([])
+
+  useEffect(() => {
+    if (data) {
+      setFeatures(convertResponseToFeatures(data))
+    }
+  }, [data])
+
 
   return (
     <div>
@@ -213,6 +205,7 @@ export default function ValidityModal({
                             "2px solid #fecd3d",
                         }}
                         onClick={() => {
+                          handleDurationClick(index)
                           setSelectedValidity(item);
                         }}
                       >
@@ -336,13 +329,18 @@ export default function ValidityModal({
                 <thead>
                   <tr>
                     <th>Features</th>
-                    {durations.map((duration, index) => (
+                    {data?.map((item, index) => (
                       <th
                         key={index}
-                        className={activeDuration === index ? "active" : ""}
-                        onClick={() => handleDurationClick(index)}
+                        // className={activeDuration === index ? "active" : ""}
+                        className={activeDuration === index ? "active-column" : ""}
+                        style={{ borderBottom: 'none' }}
+                        onClick={() => {
+                          setSelectedValidity(item)
+                          handleDurationClick(index)
+                        }}
                       >
-                        {duration}
+                        {item?.month}
                       </th>
                     ))}
                   </tr>
@@ -355,7 +353,7 @@ export default function ValidityModal({
                         <div className="feature-text">
                           <p> {feature.name}</p>
 
-                          <Tooltip
+                          {feature?.tooltip !== '' && <Tooltip
                             title={feature.tooltip}
                             arrow
                             placement="right"
@@ -363,22 +361,24 @@ export default function ValidityModal({
                             <IconButton style={{ fontSize: "15px" }}>
                               <IoIosInformationCircleOutline className="info-validiy-icon" />
                             </IconButton>
-                          </Tooltip>
+                          </Tooltip>}
                         </div>
                       </td>
-                      {feature.available.map((isAvailable, subIndex) => (
-                        <td
-                          className={
-                            activeDuration === subIndex ? "active" : ""
-                          }
-                        >
-                          {isAvailable ? (
-                            <span className="checkmark">✔</span>
-                          ) : (
-                            <span className="crossmark">✘</span>
-                          )}
-                        </td>
-                      ))}
+                      {
+                        feature.available.map((isAvailable, subIndex) => (
+                          <td
+                            className={
+                              activeDuration === subIndex ? "active-column" : ""
+                            }
+                          >
+                            {isAvailable ? (
+                              <span className="checkmark">✔</span>
+                            ) : (
+                              <span className="crossmark">✘</span>
+                            )}
+                          </td>
+                        ))
+                      }
                     </tr>
                   ))}
                 </tbody>
@@ -468,7 +468,7 @@ export default function ValidityModal({
             </div>
           </div>
         </div>
-      </Modal>
-    </div>
+      </Modal >
+    </div >
   );
 }

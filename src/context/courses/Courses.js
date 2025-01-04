@@ -2370,7 +2370,7 @@ export const CoursesDataContext = ({ children }) => {
     const data = { ...details };
     axios
       .post(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/adminPanel/verifyCoupon`,
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/verifyCoupon`,
         data,
         config
       )
