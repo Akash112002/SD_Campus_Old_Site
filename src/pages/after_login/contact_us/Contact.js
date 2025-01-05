@@ -1,15 +1,70 @@
 import React, { useContext } from "react";
-import { IoIosMail } from "react-icons/io";
 import "./Contact.css";
-import wpIcon from "../../../assets/wp.png";
 
 import SideBar from "../../../components/Sidebar/SideBar";
 import NavBar from "../NavBar/NavBar";
 import { CoursesData } from "../../../context/courses/Courses";
 import { HeadProvider, Title } from "react-head";
+import helpIcon1 from "../../../assets/contactUS/1.png";
+import helpIcon2 from "../../../assets/contactUS/2.png";
+import helpIcon3 from "../../../assets/contactUS/3.png";
+import helpIcon4 from "../../../assets/contactUS/4.png";
+import helpIcon5 from "../../../assets/contactUS/5.png";
+import helpIcon6 from "../../../assets/contactUS/6.png";
+import helpIcon7 from "../../../assets/contactUS/7.png";
+import helpIcon8 from "../../../assets/contactUS/8.png";
+import support from "../../../assets/contactUS/support.png";
+import { MdKeyboardArrowRight } from "react-icons/md";
+import { BiSolidPhoneCall } from "react-icons/bi";
 
 const Contact = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
+
+  const needHelp = [
+    {
+      icon: helpIcon1,
+      title: "Course & Enrolments ",
+    },
+    {
+      icon: helpIcon2,
+      title: "Mock Tests & Quizzes",
+    },
+    {
+      icon: helpIcon3,
+      title: "live Classes ",
+    },
+    {
+      icon: helpIcon4,
+      title: "My Doubts",
+    },
+    {
+      icon: helpIcon5,
+      title: "Orders & payments",
+    },
+    {
+      icon: helpIcon6,
+      title: "Switch Courses",
+    },
+    {
+      icon: helpIcon7,
+      title: "Account Basics",
+    },
+    {
+      icon: helpIcon8,
+      title: "Refunds",
+    },
+  ];
+
+  const bgColors = [
+    "#F2ECFF",
+    "#FFF8E5",
+    "#EEFFF0",
+    "#F2ECFF",
+    "#EEFFF0",
+    "#F2ECFF",
+    "#FFF8E5",
+    "#EEFFF0",
+  ];
   return (
     <>
       <HeadProvider>
@@ -28,28 +83,62 @@ const Contact = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="contactus_wrapper">
-            <h1 data-aos="fade-left">Feel free to message us</h1>
-
-            <div className="contact_box" data-aos="fade-left">
-              <IoIosMail className="contact_mail_icon" />
-              <h3>Mail us at </h3>
-              <p style={{ borderBottom: "1px solid black" }}>
-                {" "}
-                support@sdcampus.co.in
+            {/* <p>
+                <a href="tel:+91 7428394524">+91 7428394524</a>
               </p>
-              <h3>Phone</h3>
-              <p><a href="tel:+91 7428394524">+91 7428394524</a></p>
-              <img src={wpIcon} alt="wpicon" onClick={() => {
-                window.open(
-                  `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
-                );
-              }} />
-              <h3 onClick={() => {
-                window.open(
-                  `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
-                );
-              }}>Whatsapp Us!</h3>
 
+              <h3
+                onClick={() => {
+                  window.open(
+                    `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
+                  );
+                }}
+              >
+                Whatsapp Us!
+              </h3> */}
+
+            <div className="contactus_container">
+              <div className="contactus_upper">
+                <div className="contactus_header">
+                  <h1>Need Help</h1>
+                  <p>Related to any of the below Query:</p>
+                </div>
+                <p style={{ border: "1px solid #efefef" }}></p>
+
+                <div className="contactus_bottom">
+                  {needHelp.map((item, index) => (
+                    <div
+                      className="help-box"
+                      key={index}
+                      style={{ background: bgColors[index] }}
+                    >
+                      <img src={item.icon} alt="icon" loading="lazy" />
+                      <p>{item.title}</p>
+                      <div className="contact-arrow-container">
+                        {" "}
+                        <MdKeyboardArrowRight className="contact-arrow" />
+                      </div>
+                    </div>
+                  ))}{" "}
+                </div>
+              </div>
+              <div className="contactus_lower">
+                <div className="contactus-lower-left">
+                  <h1>Have any question about the courses purchase</h1>
+                  <p>our expert can answer all your questions.</p>
+                  <button>Chat on WhatsApp</button>
+                  <p>
+                    <a href="tel:+91 7428394524">
+                      Call Uss <BiSolidPhoneCall />
+                      +91 7428394524
+                    </a>
+                  </p>
+                </div>
+
+                <div className="contactus-lower-right">
+                  <img src={support} alt="support" loading="lazy" />
+                </div>
+              </div>
             </div>
           </div>
         </div>

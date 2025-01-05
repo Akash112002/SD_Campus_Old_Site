@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect } from "react";
 import "./Banner.css";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";

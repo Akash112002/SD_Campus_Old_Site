@@ -347,7 +347,7 @@ function VideoPlayer({ link, type, title, source }) {
                 : widthOfscreen < 787
                 ? "450px"
                 : "600px",
-            // borderRadius: '20px',
+            borderRadius: "10px",
             overflow: "hidden",
             // width: source == "knowmore" ? "40rem" : "100%",
           }}

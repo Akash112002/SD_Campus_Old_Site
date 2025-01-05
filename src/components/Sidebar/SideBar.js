@@ -22,6 +22,7 @@ import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
 import { PlayLesson } from "@mui/icons-material";
 import homeIcon from "../../assets/svg-icons/Learning.svg";
+import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -293,6 +294,29 @@ const SideBar = () => {
               <Tooltip title="Shishak" placement="right-end">Shishak</Tooltip>
             </Link>
           </li> */}
+                    {/* <li
+                      style={{
+                        borderBottom: index2 == 7 ? "2px solid #b042f5" : "",
+                        background: index2 == 7 ? "#F2ECFF" : "",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => {
+                        setPage("Our Result");
+                        localStorage.setItem("index", 7);
+                        navigate("/learning/our-result");
+                      }}
+                    >
+                      <Link style={{ color: index2 == 7 ? "#b042f5" : "#000" }}>
+                        {" "}
+                        <HiOutlineClipboardDocumentList
+                          className="drawer_icon"
+                          style={{ color: index2 == 7 ? "#b042f5" : "#000" }}
+                        />
+                        <Tooltip title="Result" placement="right-end">
+                          Our Result
+                        </Tooltip>
+                      </Link>
+                    </li> */}
                     <li
                       style={{
                         borderBottom: index2 == 7 ? "2px solid #b042f5" : "",
