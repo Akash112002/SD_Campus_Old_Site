@@ -65,7 +65,7 @@ export default function ValidityModal({
   const navigate = useNavigate();
 
   useEffect(() => {
-    const selectedIndex = data.findIndex(
+    const selectedIndex = data?.findIndex(
       (item) =>
         item.validityId === selectedValidity.validityId ||
         item.validityId === selectedValidity?.id
@@ -122,7 +122,7 @@ export default function ValidityModal({
 
   useEffect(() => {
     if (data) {
-      setFeatures(convertResponseToFeatures(data))
+      // setFeatures(convertResponseToFeatures(data))
     }
   }, [data])
 

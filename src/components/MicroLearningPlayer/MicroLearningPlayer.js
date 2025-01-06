@@ -111,7 +111,7 @@ const MicroLearningPlayer = (
     }
   }, [inView]);
 
-  console.log(isActive)
+
 
   useEffect(() => {
     if (isPlaying) {

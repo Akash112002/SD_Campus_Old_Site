@@ -9,7 +9,7 @@ const OfferingCourses = () => {
   const { dropdownCategory, getCourses, courses, selectedCategoryId } =
     useContext(CoursesData);
 
-  console.log("coursesssss", courses);
+
 
   const navigate = useNavigate();
 
@@ -37,10 +37,9 @@ const OfferingCourses = () => {
             <button
               onClick={() =>
                 navigate(
-                  `/learning/home/${
-                    dropdownCategory == ""
-                      ? courses?.data?.batches?.[0]?.category?.slug
-                      : dropdownCategory
+                  `/learning/home/${dropdownCategory == ""
+                    ? courses?.data?.batches?.[0]?.category?.slug
+                    : dropdownCategory
                   }/view-more/0`,
                   {
                     state: {
