@@ -77,11 +77,10 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -296,21 +295,21 @@ const SideBar = () => {
           </li> */}
                     <li
                       style={{
-                        borderBottom: index2 == 7 ? "2px solid #b042f5" : "",
-                        background: index2 == 7 ? "#F2ECFF" : "",
+                        borderBottom: index2 == 12 ? "2px solid #b042f5" : "",
+                        background: index2 == 12 ? "#F2ECFF" : "",
                         borderRadius: "5px",
                       }}
                       onClick={() => {
                         setPage("Our Result");
-                        localStorage.setItem("index", 7);
+                        localStorage.setItem("index", 12);
                         navigate("/learning/our-result");
                       }}
                     >
-                      <Link style={{ color: index2 == 7 ? "#b042f5" : "#000" }}>
+                      <Link style={{ color: index2 == 12 ? "#b042f5" : "#000" }}>
                         {" "}
                         <HiOutlineClipboardDocumentList
                           className="drawer_icon"
-                          style={{ color: index2 == 7 ? "#b042f5" : "#000" }}
+                          style={{ color: index2 == 12 ? "#b042f5" : "#000" }}
                         />
                         <Tooltip title="Result" placement="right-end">
                           Our Result

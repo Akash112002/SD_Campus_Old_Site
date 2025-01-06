@@ -78,7 +78,10 @@ const ReferEarn = () => {
 
                   <div className="redeem-ammount">
                     <h2>₹ 0 </h2>
-                    <button>Redeem Now</button>
+                    <button onClick={() => {
+                      toast.success('Comming Soon')
+                      // toast.dismiss()
+                    }}>Redeem Now</button>
                   </div>
                 </div>
                 <div className="share_code_box">

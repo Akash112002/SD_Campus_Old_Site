@@ -11,6 +11,7 @@ import "swiper/css/pagination";
 import "swiper/css/effect-coverflow";
 import { CoursesData } from "../../context/courses/Courses";
 import MicroLearningPlayer from "../MicroLearningPlayer/MicroLearningPlayer";
+import { useNavigate } from "react-router-dom";
 
 const LearningSlide = () => {
   const slides = [
@@ -60,7 +61,7 @@ const LearningSlide = () => {
             <p>Short Feel of Your Learning</p>
           </div>
 
-          <button>
+          <button >
             View All
             <MdKeyboardArrowRight />
           </button>
