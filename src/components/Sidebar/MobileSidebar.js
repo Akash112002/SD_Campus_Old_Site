@@ -121,11 +121,11 @@ export default function MobileSidebar() {
                 {index === 4 && <MdOutlineShoppingCartCheckout />}
                 {index === 5 && <MdSlowMotionVideo />}
                 {index === 6 && <HiOutlineClipboardDocumentList />}
-                {index === 6 && <LocalAtmIcon />}
-                {index === 7 && <MdOutlinePayments />}
-                {index === 8 && <IoReceiptOutline />}
-                {index === 9 && <MdOutlinePhone />}
-                {index === 10 && <MdOutlineErrorOutline />}
+                {index === 7 && <LocalAtmIcon />}
+                {index === 8 && <MdOutlinePayments />}
+                {index === 9 && <IoReceiptOutline />}
+                {index === 10 && <MdOutlinePhone />}
+                {index === 11 && <MdOutlineErrorOutline />}
               </ListItemIcon>
               <span
                 style={{ display: "flex", alignItems: "center", gap: "10px" }}
