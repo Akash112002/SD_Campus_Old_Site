@@ -34,6 +34,7 @@ import {
   MdSlowMotionVideo,
 } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
+import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 
 export default function MobileSidebar() {
   const [state, setState] = React.useState({
@@ -57,6 +58,7 @@ export default function MobileSidebar() {
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
     { title: "Quick-Learning", nav: "/learning/short-learning" },
+    // { title: "Our Result", nav: "/learning/our-result" },
     { title: "Refer Earn", nav: "/learning/refer" },
     { title: "Wallet", nav: "/learning/wallet" },
     { title: "Feeds", nav: "/learning/feed" },
@@ -118,6 +120,7 @@ export default function MobileSidebar() {
                 {index === 3 && <PiBookBookmark />}
                 {index === 4 && <MdOutlineShoppingCartCheckout />}
                 {index === 5 && <MdSlowMotionVideo />}
+                {/* {index === 6 && <HiOutlineClipboardDocumentList />} */}
                 {index === 6 && <LocalAtmIcon />}
                 {index === 7 && <MdOutlinePayments />}
                 {index === 8 && <IoReceiptOutline />}

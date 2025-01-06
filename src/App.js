@@ -84,6 +84,7 @@ import ShortLearningProfile from "./pages/after_login/short_learning/ShortLearni
 import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
 import AddValidity from "./pages/after_login/checkout/AddValidity";
+import OurResult from "./pages/after_login/result/OurResult";
 
 const App = () => {
   useEffect(() => {
@@ -281,6 +282,7 @@ const App = () => {
           <Route path="/learning/wallet" element={<Wallet />} />
           <Route path="/learning/about-us" element={<AboutUs />} />
           <Route path="/learning/contact-us" element={<Contact />} />
+          {/* <Route path="/learning/our-result" element={<OurResult />} /> */}
           <Route path="/learning/feed" element={<Feeds />} />
           <Route path="/learning/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />

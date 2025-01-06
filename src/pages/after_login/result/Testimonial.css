@@ -1,0 +1,44 @@
+.result-testi-container {
+  margin-top: 2rem;
+  border: 1px solid #eee;
+  padding: 1rem;
+  border-radius: 10px;
+}
+
+.result-testi-upper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.result-testi-upper > p {
+  font-size: 0.8rem;
+  color: var(--primaryColor);
+}
+.result-testi-upper > h1 {
+  font-size: 1.6rem;
+}
+
+.result-testi-lower {
+  display: flex;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+.result-testi-lower-left > img {
+  width: 20rem;
+}
+
+.result-testi-lower-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.result-testi-lower-right > p {
+  line-height: 2rem;
+  font-size: 1.2rem;
+  color: var(--textGray);
+}
