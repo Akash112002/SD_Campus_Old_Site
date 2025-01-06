@@ -1,47 +1,55 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect, useContext } from "react";
 import "./LearningSlide.css";
-import { MdKeyboardArrowRight } from "react-icons/md";
+import { MdArrowBack, MdArrowForward, MdKeyboardArrowRight } from "react-icons/md";
+import { Swiper, SwiperSlide } from "swiper/react";
+// import { Autoplay, Pagination, EffectCoverflow } from "swiper";
+import { Pagination, Autoplay, EffectCoverflow, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/effect-coverflow";
+import { CoursesData } from "../../context/courses/Courses";
+import MicroLearningPlayer from "../MicroLearningPlayer/MicroLearningPlayer";
 
 const LearningSlide = () => {
   const slides = [
-    "https://via.placeholder.com/300x400?text=Slide+1",
-    "https://via.placeholder.com/300x400?text=Slide+2",
-    "https://via.placeholder.com/300x400?text=Slide+3",
-    "https://via.placeholder.com/300x400?text=Slide+4",
-    "https://via.placeholder.com/300x400?text=Slide+5",
+    "https://via.placeholder.com/400x300?text=Slide+1",
+    "https://via.placeholder.com/400x300?text=Slide+2",
+    "https://via.placeholder.com/400x300?text=Slide+3",
+    "https://via.placeholder.com/400x300?text=Slide+4",
+    "https://via.placeholder.com/400x300?text=Slide+5",
   ];
 
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [dragStart, setDragStart] = useState(0);
-  const [dragEnd, setDragEnd] = useState(0);
-  const carouselRef = useRef(null);
 
-  const handleDragStart = (e) => {
-    setDragStart(e.clientX);
-  };
+  const { getShortVideos, shortVideosData } =
+    useContext(CoursesData);
 
-  const handleDragEnd = (e) => {
-    setDragEnd(e.clientX);
-    if (dragStart > e.clientX + 50) {
-      // Dragging left
-      handleNext();
-    } else if (dragStart < e.clientX - 50) {
-      // Dragging right
-      handlePrev();
-    }
-  };
+  useEffect(() => { getShortVideos({ page: 1, pageSize: 10 }) }, [])
 
-  const handlePrev = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === 0 ? slides.length - 1 : prevIndex - 1
-    );
-  };
 
-  const handleNext = () => {
-    setCurrentIndex((prevIndex) =>
-      prevIndex === slides.length - 1 ? 0 : prevIndex + 1
-    );
-  };
+  useEffect(() => {
+    const handleResize = () => {
+      const swiper = document.querySelector(".swiper").swiper;
+      if (window.innerWidth < 501) swiper.params.slidesPerView = 1;
+      if (window.innerWidth > 501 && window.innerWidth < 724)
+        swiper.params.slidesPerView = 2;
+      if (window.innerWidth > 724) swiper.params.slidesPerView = 2.3;
+      swiper.update();
+    };
+
+    window.addEventListener("resize", handleResize);
+    handleResize();
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+
+
+  const [activeSlideIndex, setActiveSlideIndex] = useState(0);
+
+
+
   return (
     <>
       <div className="learning-slide-container">
@@ -57,32 +65,49 @@ const LearningSlide = () => {
             <MdKeyboardArrowRight />
           </button>
         </div>
-        <p style={{ border: "1px solid #efefef`" }}></p>
+        <p ></p>
         <div className="learning-slide-lower">
-          <div className="carousel-container">
-            <div
-              className="carousel-wrapper"
-              ref={carouselRef}
-              onMouseDown={handleDragStart}
-              onMouseUp={handleDragEnd}
-              onMouseLeave={handleDragEnd}
-            >
-              {slides.map((slide, index) => {
-                let position = "nextSlide";
-                if (index === currentIndex) position = "activeSlide";
-                if (
-                  index === currentIndex - 1 ||
-                  (currentIndex === 0 && index === slides.length - 1)
-                )
-                  position = "prevSlide";
-
-                return (
-                  <div className={`carousel-slide ${position}`} key={index}>
-                    <img src={slide} alt={`Slide ${index + 1}`} />
-                  </div>
-                );
-              })}
+          <div id="carouselContainer" className="swiper-container">
+            <div className="swiper-navigation-buttons">
+              <button className="swiper-button-prev">
+                <MdArrowBack />
+              </button>
+              <button className="swiper-button-next">
+                <MdArrowForward />
+              </button>
             </div>
+
+            <Swiper
+              grabCursor={true}
+              centeredSlides={true}
+              slidesPerView={2.3}
+              loop={true}
+              spaceBetween={30}
+              effect={"coverflow"}
+              autoplay={false}
+              navigation={{
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+              }}
+              coverflowEffect={{
+                rotate: 0,
+                depth: 700,
+                slideShadows: false,
+              }}
+              // onSlideChange={handleSlideChange}
+              onSlideChange={(swiper) => setActiveSlideIndex(swiper.realIndex)}
+              // pagination={{ clickable: true }}
+              modules={[Autoplay, Pagination, EffectCoverflow, Navigation]}
+            >
+              {shortVideosData?.shorts?.map((item, index) => (
+                <SwiperSlide key={index}>
+                  <div className="swiper-slide">
+
+                    <MicroLearningPlayer from='home-page' data={item} src={item?.urls} isActive={index === activeSlideIndex} />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
           </div>
         </div>
       </div>

@@ -282,7 +282,7 @@ const App = () => {
           <Route path="/learning/wallet" element={<Wallet />} />
           <Route path="/learning/about-us" element={<AboutUs />} />
           <Route path="/learning/contact-us" element={<Contact />} />
-          {/* <Route path="/learning/our-result" element={<OurResult />} /> */}
+          <Route path="/learning/our-result" element={<OurResult />} />
           <Route path="/learning/feed" element={<Feeds />} />
           <Route path="/learning/privacy-policy" element={<Privacy_Policy />} />
           <Route path="/learning/:slug" element={<CategoryAfterLogin />} />

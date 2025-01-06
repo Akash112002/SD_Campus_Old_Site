@@ -5,7 +5,7 @@ import { FaAngleRight } from "react-icons/fa6";
 import { FaAngleLeft } from "react-icons/fa6";
 import resultBanner from "../../../assets/resultBanner.png";
 import Testimonial from "./Testimonial";
-import thankYou from "../../../assets/thankyou.png";
+import thankYou from "../../../assets/contactUS/thankyou.png";
 
 const MainResultPage = () => {
   const settings = {
@@ -37,7 +37,15 @@ const MainResultPage = () => {
         </div>
         <div className="thanks-container">
           <div className="thanks-left">
-            <h2>We thanks our Students & Their Parents For Believeing Us !</h2>
+            <h2>
+              We thanks{" "}
+              <span style={{ color: "var(--primaryColor)" }}>Our Students</span>{" "}
+              &{" "}
+              <span style={{ color: "var(--primaryColor)" }}>
+                Their Parents
+              </span>{" "}
+              For Believeing Us !
+            </h2>
             <button>
               BE A PART OF SD CAMPUS NOW <FaAngleRight />
             </button>

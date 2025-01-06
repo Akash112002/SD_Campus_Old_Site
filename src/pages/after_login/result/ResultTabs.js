@@ -58,7 +58,7 @@ export default function ResultTabs() {
         <div className="result-tab-main">
           <div className="result-tab-upper">
             <h1>Our Results</h1>
-            <Box sx={{ minWidth: 120 }}>
+            {/* <Box sx={{ minWidth: 120 }}>
               <FormControl fullWidth>
                 <InputLabel id="demo-simple-select-label">Results</InputLabel>
                 <Select
@@ -75,7 +75,7 @@ export default function ResultTabs() {
                   <MenuItem value={30}>JNV School</MenuItem>
                 </Select>
               </FormControl>
-            </Box>
+            </Box> */}
           </div>{" "}
           <div className="result-tab-lower">
             {" "}

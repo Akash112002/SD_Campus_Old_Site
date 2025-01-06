@@ -17,6 +17,8 @@ import { CoursesData } from "../../../context/courses/Courses";
 import { CgMailReply } from "react-icons/cg";
 import ConfirmDialog from "./Confirmation";
 import { IoClose } from "react-icons/io5";
+import cmnt from "../../../assets/short-learning/cmnt.png";
+
 export default function CommentModal({ data, setShowReport, showReport }) {
   const [open, setOpen] = React.useState(false);
   const handleOpen = () => setOpen(true);
@@ -187,7 +189,8 @@ export default function CommentModal({ data, setShowReport, showReport }) {
         <Tooltip title="Comments" placement="right">
           <div className="micro-icon-container">
             {" "}
-            <FaRegComment className="micro-learning-icon" />
+            {/* <FaRegComment className="micro-learning-icon" /> */}
+            <img src={cmnt} className="cmnt-img-icon" />
           </div>
         </Tooltip>
       </div>

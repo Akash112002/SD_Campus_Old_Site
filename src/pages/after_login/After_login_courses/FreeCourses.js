@@ -6,6 +6,9 @@ import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
 import { MdOutlineLockClock } from "react-icons/md";
+import Access from "../../../components/Access/Access";
+import OfferingCourses from "../../../components/Offering_Courses/OfferingCourses";
+import JoinUs from "../../../components/Join_us/JoinUs";
 
 const FreeCourses = ({ from }) => {
   const {
@@ -74,31 +77,42 @@ const FreeCourses = ({ from }) => {
                             </span>{" "}
                           </p>
 
-                          {item?.daysLeft < 8 && item?.daysLeft > 0 && <p className="batch-expire-text">
-                            <span>
-                              <MdOutlineLockClock className="lock-timer" />
-                            </span>
-                            <span>Batch Expiring In {item?.daysLeft} Days</span>
-                          </p>}
-                          {item?.daysLeft < 1 && <p className="batch-expire-text">
-                            <span>
-                              <MdOutlineLockClock className="lock-timer" />
-                            </span>
-                            <span>Batch Expired </span>
-                          </p>}
+                          {item?.daysLeft < 8 && item?.daysLeft > 0 && (
+                            <p className="batch-expire-text">
+                              <span>
+                                <MdOutlineLockClock className="lock-timer" />
+                              </span>
+                              <span>
+                                Batch Expiring In {item?.daysLeft} Days
+                              </span>
+                            </p>
+                          )}
+                          {item?.daysLeft < 1 && (
+                            <p className="batch-expire-text">
+                              <span>
+                                <MdOutlineLockClock className="lock-timer" />
+                              </span>
+                              <span>Batch Expired </span>
+                            </p>
+                          )}
                         </div>
                         <div
                           onClick={() => {
                             if (from == "after-login") {
                               if (item?.daysLeft < 1) {
-                                navigate(`/learning/${item?.slug}/add-validity`)
+                                navigate(
+                                  `/learning/${item?.slug}/add-validity`
+                                );
                               } else {
-                                navigate(`/learning/my-courses/c/${item?.slug}`, {
-                                  state: {
-                                    id: item?.batchId,
-                                    slug: item?.slug,
-                                  },
-                                });
+                                navigate(
+                                  `/learning/my-courses/c/${item?.slug}`,
+                                  {
+                                    state: {
+                                      id: item?.batchId,
+                                      slug: item?.slug,
+                                    },
+                                  }
+                                );
                               }
                             } else {
                               navigate(`/my-courses/c/${item?.slug}`, {
@@ -110,7 +124,12 @@ const FreeCourses = ({ from }) => {
                             }
                           }}
                         >
-                          <button> {item?.daysLeft < 1 ? 'Extend Validity' : "Let's Study"}</button>
+                          <button>
+                            {" "}
+                            {item?.daysLeft < 1
+                              ? "Extend Validity"
+                              : "Let's Study"}
+                          </button>
                         </div>
                       </div>
                     ))
@@ -181,7 +200,15 @@ const FreeCourses = ({ from }) => {
             // from="course"
             /> */}
 
-
+            {!freeMycourses?.length == 0 && (
+              <div className="no-course-data">
+                {" "}
+                {/* <LearningSlide /> */}
+                <Access />
+                <OfferingCourses />
+                <JoinUs />
+              </div>
+            )}
           </Wrapper>
         </div>
       </div>

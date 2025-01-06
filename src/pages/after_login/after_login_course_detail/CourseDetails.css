@@ -419,6 +419,10 @@
   color: var(--primaryColor);
 }
 
+.no-course-data {
+  padding: 5rem;
+}
+
 @media (max-width: 1040px) {
   .course_details_data > div {
     width: 10rem;
@@ -456,11 +460,18 @@
   .validity-container > p {
     padding: 12px 2rem;
   }
+  .no-course-data {
+    padding: 1rem;
+  }
 }
 
 @media (max-width: 550px) {
   .course_details_title > h1 {
     font-size: 1.2rem;
+  }
+
+  .no-course-data {
+    padding: 0px;
   }
 
   .course_details_tabs > p {
