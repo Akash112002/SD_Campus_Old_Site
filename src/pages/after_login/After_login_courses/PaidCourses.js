@@ -36,7 +36,7 @@ const PaidCourses = ({ from }) => {
             {!loadingForMyCourse ? (
               from == "after-login" && (
                 <div className="mycourse_container">
-                  {paidMycourses?.length > 0 ? (
+                  {!paidMycourses?.length > 0 ? (
                     paidMycourses?.map((item, index) => (
                       <div className="mycourses_box" key={index}>
                         <img src={item?.banner} alt="cover" />
@@ -199,10 +199,16 @@ const PaidCourses = ({ from }) => {
             // slug={slug}
             // from="course"
             /> */}
-            {/* <LearningSlide /> */}
-            <Access />
-            {/* <OfferingCourses /> */}
-            <JoinUs />
+
+            {!paidMycourses?.length == 0 && (
+              <div className="no-course-data">
+                {" "}
+                <LearningSlide />
+                <Access />
+                <OfferingCourses />
+                <JoinUs />
+              </div>
+            )}
           </Wrapper>
         </div>
       </div>

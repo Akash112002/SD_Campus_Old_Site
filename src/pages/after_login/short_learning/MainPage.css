@@ -49,12 +49,12 @@
   margin-left: 10px;
 }
 
-.learning-box-right div {
+.learnin-box-right-inner {
   display: flex;
   align-items: center;
   flex-direction: column;
   gap: 5px;
-  color: var(--textGray);
+  color: #000;
   cursor: pointer;
 }
 

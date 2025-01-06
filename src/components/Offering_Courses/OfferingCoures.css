@@ -40,3 +40,15 @@
 .offering-courses-lower {
   padding: 1rem;
 }
+
+@media (max-width: 768px) {
+  .offering-courses-upper > div > h1 {
+    font-size: 1.3rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .offering-courses-lower {
+    padding: 0px;
+  }
+}

@@ -83,20 +83,6 @@ const Contact = () => {
           style={{ marginLeft: isSidebarExpanded ? "250px" : "100px" }}
         >
           <div className="contactus_wrapper">
-            {/* <p>
-                <a href="tel:+91 7428394524">+91 7428394524</a>
-              </p>
-
-              <h3
-                onClick={() => {
-                  window.open(
-                    `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
-                  );
-                }}
-              >
-                Whatsapp Us!
-              </h3> */}
-
             <div className="contactus_container">
               <div className="contactus_upper">
                 <div className="contactus_header">
@@ -126,7 +112,15 @@ const Contact = () => {
                 <div className="contactus-lower-left">
                   <h1>Have any question about the courses purchase</h1>
                   <p>our expert can answer all your questions.</p>
-                  <button>Chat on WhatsApp</button>
+                  <button
+                    onClick={() => {
+                      window.open(
+                        `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
+                      );
+                    }}
+                  >
+                    Chat on WhatsApp
+                  </button>
                   <p>
                     <a href="tel:+91 7428394524">
                       Call Uss <BiSolidPhoneCall />

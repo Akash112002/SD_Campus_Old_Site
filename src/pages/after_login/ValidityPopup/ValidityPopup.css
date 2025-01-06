@@ -307,6 +307,12 @@
   cursor: pointer;
 }
 
+.validity-modal-middle-content-inner {
+  padding: 5px;
+  height: 21rem;
+  overflow: scroll;
+}
+
 @media (max-width: 768px) {
   .plans-button,
   .validity-modal-middle {
@@ -369,6 +375,9 @@
   .keypoint {
     font-size: 0.8rem;
     padding: 10px;
+  }
+  .validity-modal-middle-content-inner {
+    height: 16rem;
   }
 }
 

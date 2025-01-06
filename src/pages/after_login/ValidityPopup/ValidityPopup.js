@@ -249,9 +249,7 @@ export default function ValidityModal({
 
             <div className="validity-modal-middle">
               <h2 style={{ fontSize: "1.2rem" }}>Package includes</h2>
-              <div
-                style={{ padding: "5px", height: "25rem", overflow: "scroll" }}
-              >
+              <div className="validity-modal-middle-content-inner">
                 <div className="validity-middle-inner">
                   {" "}
                   <div className="validity-middle-left">

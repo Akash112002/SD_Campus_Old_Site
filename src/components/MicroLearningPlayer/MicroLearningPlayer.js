@@ -27,6 +27,9 @@ import CommentModal from "../../pages/after_login/short_learning/CommentModal";
 import ReportBox from "../../pages/after_login/short_learning/ReportBox";
 import { pushToDataLayer } from "../../gtm/gtm";
 import { Tooltip } from "@mui/material";
+import { IoPlayOutline } from "react-icons/io5";
+import { MdBookmarkAdded } from "react-icons/md";
+import cmnt from "../../assets/short-learning/cmnt.png";
 
 const MicroLearningPlayer = (
   {
@@ -271,18 +274,18 @@ const MicroLearningPlayer = (
         </div>
 
         <div className="learning-box-right">
-          <div>
+          <div className="learnin-box-right-inner">
             {" "}
             <Tooltip title="Views" placement="right">
               <div className="micro-icon-container">
                 {" "}
-                <IoEyeOutline className="micro-learning-icon" />
+                <IoPlayOutline className="micro-learning-icon" />
               </div>
             </Tooltip>
             <p>{data?.views}</p>
           </div>
 
-          <div>
+          <div className="learnin-box-right-inner">
             {" "}
             {likeState?.id == data?.id && likeState?.liked ? (
               <Tooltip title="Unlike" placement="right">
@@ -323,7 +326,7 @@ const MicroLearningPlayer = (
             {likeState?.id == data?.id && <p>{likeState?.count}</p>}
           </div>
 
-          <div>
+          <div className="learnin-box-right-inner">
             {" "}
             {/* <FaRegComment className="micro-learning-icon" /> */}
             <CommentModal
@@ -334,7 +337,7 @@ const MicroLearningPlayer = (
             <p>{data?.commentCounts}</p>
           </div>
 
-          <div>
+          <div className="learnin-box-right-inner">
             <Tooltip title="Share" placement="right">
               <div className="micro-icon-container">
                 <PiShareFatLight
@@ -413,7 +416,7 @@ const MicroLearningPlayer = (
                     Facebook
                   </FacebookShareButton>
                 </div>
-                <div>
+                <div style={{ display: "flex" }}>
                   {" "}
                   Copy Link
                   <ContentCopyIcon
@@ -433,13 +436,14 @@ const MicroLearningPlayer = (
             onClick={() => {
               // navigate("/learning/saved-post/10");
             }}
+            className="learnin-box-right-inner"
           >
             {" "}
             {savedState?.id == data?.id && savedState?.saved ? (
               <Tooltip title="Unsave" placement="right">
                 <div className="micro-icon-container">
                   {" "}
-                  <MdBookmark
+                  <MdBookmarkAdded
                     onClick={() => {
                       setSavedState({ saved: false, id: data.id });
                       handleSaveOrUnsave(data?.id);
