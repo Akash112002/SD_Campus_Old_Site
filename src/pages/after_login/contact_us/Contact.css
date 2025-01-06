@@ -133,6 +133,9 @@
     gap: 2rem;
   }
 
+  .contactus_bottom {
+    gap: 1rem;
+  }
   .contactus_header > h1 {
     font-size: 1.3rem;
     margin-bottom: 10px;

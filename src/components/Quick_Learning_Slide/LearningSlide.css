@@ -104,6 +104,11 @@
   cursor: pointer;
 }
 
+.swiper-button-prev:after,
+.swiper-button-next:after {
+  display: none !important;
+}
+
 .swiper-button-prev:hover,
 .swiper-button-next:hover {
   background-color: rgba(0, 0, 0, 0.7);

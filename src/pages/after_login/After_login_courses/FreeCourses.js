@@ -9,6 +9,7 @@ import { MdOutlineLockClock } from "react-icons/md";
 import Access from "../../../components/Access/Access";
 import OfferingCourses from "../../../components/Offering_Courses/OfferingCourses";
 import JoinUs from "../../../components/Join_us/JoinUs";
+import LearningSlide from "../../../components/Quick_Learning_Slide/LearningSlide";
 
 const FreeCourses = ({ from }) => {
   const {
@@ -200,10 +201,10 @@ const FreeCourses = ({ from }) => {
             // from="course"
             /> */}
 
-            {!freeMycourses?.length == 0 && (
+            {freeMycourses?.length == 0 && (
               <div className="no-course-data">
                 {" "}
-                {/* <LearningSlide /> */}
+                <LearningSlide />
                 <Access />
                 <OfferingCourses />
                 <JoinUs />

@@ -1,9 +1,18 @@
-import React, { useState, useRef, useEffect, useContext } from "react";
+import React, { useState, useEffect, useContext } from "react";
 import "./LearningSlide.css";
-import { MdArrowBack, MdArrowForward, MdKeyboardArrowRight } from "react-icons/md";
+import {
+  MdArrowBack,
+  MdArrowForward,
+  MdKeyboardArrowRight,
+} from "react-icons/md";
 import { Swiper, SwiperSlide } from "swiper/react";
-// import { Autoplay, Pagination, EffectCoverflow } from "swiper";
-import { Pagination, Autoplay, EffectCoverflow, Navigation } from "swiper/modules";
+
+import {
+  Pagination,
+  Autoplay,
+  EffectCoverflow,
+  Navigation,
+} from "swiper/modules";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css";
@@ -14,20 +23,11 @@ import MicroLearningPlayer from "../MicroLearningPlayer/MicroLearningPlayer";
 import { useNavigate } from "react-router-dom";
 
 const LearningSlide = () => {
-  const slides = [
-    "https://via.placeholder.com/400x300?text=Slide+1",
-    "https://via.placeholder.com/400x300?text=Slide+2",
-    "https://via.placeholder.com/400x300?text=Slide+3",
-    "https://via.placeholder.com/400x300?text=Slide+4",
-    "https://via.placeholder.com/400x300?text=Slide+5",
-  ];
+  const { getShortVideos, shortVideosData } = useContext(CoursesData);
 
-
-  const { getShortVideos, shortVideosData } =
-    useContext(CoursesData);
-
-  useEffect(() => { getShortVideos({ page: 1, pageSize: 10 }) }, [])
-
+  useEffect(() => {
+    getShortVideos({ page: 1, pageSize: 10 });
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -45,11 +45,9 @@ const LearningSlide = () => {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-
-
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
 
-
+  const navigate = useNavigate();
 
   return (
     <>
@@ -61,12 +59,16 @@ const LearningSlide = () => {
             <p>Short Feel of Your Learning</p>
           </div>
 
-          <button >
+          <button
+            onClick={() => {
+              navigate("/learning/short-learning");
+            }}
+          >
             View All
             <MdKeyboardArrowRight />
           </button>
         </div>
-        <p ></p>
+        <p></p>
         <div className="learning-slide-lower">
           <div id="carouselContainer" className="swiper-container">
             <div className="swiper-navigation-buttons">
@@ -103,8 +105,12 @@ const LearningSlide = () => {
               {shortVideosData?.shorts?.map((item, index) => (
                 <SwiperSlide key={index}>
                   <div className="swiper-slide">
-
-                    <MicroLearningPlayer from='home-page' data={item} src={item?.urls} isActive={index === activeSlideIndex} />
+                    <MicroLearningPlayer
+                      from="home-page"
+                      data={item}
+                      src={item?.urls}
+                      isActive={index === activeSlideIndex}
+                    />
                   </div>
                 </SwiperSlide>
               ))}
