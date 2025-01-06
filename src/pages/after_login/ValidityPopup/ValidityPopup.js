@@ -91,7 +91,7 @@ export default function ValidityModal({
   const convertResponseToFeatures = (response) => {
     const allFeatures = {};
 
-    data.forEach((plan) => {
+    data?.forEach((plan) => {
       plan.features.forEach((feature) => {
         const { featureName, info, isEnable } = feature;
         if (!allFeatures[featureName]) {
@@ -105,7 +105,7 @@ export default function ValidityModal({
     });
 
 
-    data.forEach((plan) => {
+    data?.forEach((plan) => {
       Object.keys(allFeatures).forEach((featureName) => {
         const feature = plan.features.find(
           (f) => f.featureName === featureName
