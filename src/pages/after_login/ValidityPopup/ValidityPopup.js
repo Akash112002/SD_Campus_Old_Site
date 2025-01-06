@@ -241,7 +241,7 @@ export default function ValidityModal({
               })}
             </div>
 
-            {/* <div className="validity-modal-middle">
+            <div className="validity-modal-middle">
               <h2 style={{ fontSize: "1.2rem" }}>Package includes</h2>
               <div
                 style={{ padding: "5px", height: "25rem", overflow: "scroll" }}
@@ -319,8 +319,11 @@ export default function ValidityModal({
                   </div>
                 </div>
               </div>
-            </div> */}
+            </div>
 
+            {/* // TABLE DESIGN  */}
+
+            {/* 
             <div
               className="feature-table-container"
               style={{ height: "25rem", overflow: "scroll" }}
@@ -383,7 +386,9 @@ export default function ValidityModal({
                   ))}
                 </tbody>
               </table>
-            </div>
+            </div> */}
+
+            {/* // TABLE DESIGN END */}
 
             {course?.data?.demoVideo?.length > 0 && (
               <div style={{ padding: "0px 15px" }}>

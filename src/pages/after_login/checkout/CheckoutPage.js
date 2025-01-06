@@ -163,7 +163,6 @@ const CheckoutPage = () => {
       }
     }
   }, [course]);
-  console.log("selectedValidity", selectedValidity);
 
   return (
     <>

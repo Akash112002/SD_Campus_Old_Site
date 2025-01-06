@@ -44,7 +44,6 @@ const ReportBox = ({ setShowReport, showReport }) => {
   //submitting report
   const handleReport = () => {
     if (reason?.radioField !== -1) {
-      console.log(showReport);
       const reasonText = `${reason?.radioField}${
         reason?.textField !== "" ? "----Reason:-" : ""
       }${reason?.textField}`;

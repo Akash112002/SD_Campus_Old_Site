@@ -93,7 +93,7 @@ export default function CommunityDetail({
             {
               msg: msg,
               batchCommunityId: selectedCommunity,
-              batchId: batchId
+              batchId: batchId,
             },
             file
           );
@@ -206,7 +206,6 @@ export default function CommunityDetail({
     });
   }, [doubtOpen]);
 
-
   const handleReplyToComments = (item) => {
     setReplyComment(item);
   };
@@ -248,7 +247,7 @@ export default function CommunityDetail({
     deleteCommentBatchCommunity({
       batchCommunityId: selectedCommunity,
       commentId: item?.commentId,
-      batchId: batchId
+      batchId: batchId,
     });
   };
 
@@ -257,7 +256,7 @@ export default function CommunityDetail({
     deleteReplyCommentCommunity({
       batchCommunityId: selectedCommunity,
       replyCommentId: item?.replyId,
-      batchId: batchId
+      batchId: batchId,
     });
   };
 
@@ -284,12 +283,6 @@ export default function CommunityDetail({
   const handleRemoveImage = () => {
     setImage(null);
   };
-
-  console.log(
-    isEditComment?.show &&
-    !isEditComment?.replyComment &&
-    isEditComment?.data?.image
-  );
 
   return (
     <div className="doubt-detail">
