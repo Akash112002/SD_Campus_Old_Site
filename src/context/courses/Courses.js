@@ -1429,10 +1429,8 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3148,10 +3146,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3176,10 +3172,8 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${
-          process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
-          subCategorySlug ? subCategorySlug : ""
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3555,7 +3549,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   const [batchDoubtData, setBatchDoubtData] = useState();
-  const getDoubtsOfBatch = async (batchId) => {
+  const getDoubtsOfBatch = async (batchId, page, pageSize) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3575,8 +3569,8 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchId: batchId,
-            page: 1,
-            pageSize: 10,
+            page: page,
+            pageSize: pageSize,
           },
           headers: {
             "content-type": "application/json",
@@ -3592,7 +3586,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   const [myBatchDoubtData, setMyBatchDoubtData] = useState();
-  const getMyBatchDoubts = async (batchId) => {
+  const getMyBatchDoubts = async (batchId, page, pageSize) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3612,8 +3606,8 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchId: batchId,
-            page: 1,
-            pageSize: 10,
+            page: page,
+            pageSize: pageSize,
           },
           headers: {
             "content-type": "application/json",
@@ -3629,7 +3623,7 @@ export const CoursesDataContext = ({ children }) => {
       .catch((e) => console.log(e));
   };
   const [myCommunities, setMyBatchCommunitiesData] = useState();
-  const getBatchMyCommunities = async (batchId) => {
+  const getBatchMyCommunities = async (batchId, page, pageSize) => {
     const token = localStorage.getItem("token");
     const authToken = token;
     const config = {
@@ -3649,8 +3643,8 @@ export const CoursesDataContext = ({ children }) => {
         {
           params: {
             batchId: batchId,
-            page: 1,
-            pageSize: 10,
+            page: page,
+            pageSize: pageSize,
           },
           headers: {
             "content-type": "application/json",
@@ -4350,7 +4344,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           if (batchId !== "") {
-            getDoubtsOfBatch(batchId, 1, 10);
+            // getDoubtsOfBatch(batchId, 1, 10);
           } else {
             getDoubt(details?.batchDoubtId);
           }

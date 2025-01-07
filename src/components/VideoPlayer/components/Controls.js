@@ -135,6 +135,7 @@ const Controls = forwardRef(
       volume,
       onVolumeChange,
       onBookmark,
+      platform
     },
     ref
   ) => {
@@ -200,7 +201,7 @@ const Controls = forwardRef(
                 padding: "16px",
                 "pointer-events": "none",
                 cursor: "not-allowed",
-                background: '#191B23',
+                background: platform !== 'upload' ? '#191B23' : '#191b2380',
                 width: '100%'
               }}
             >
@@ -290,7 +291,7 @@ const Controls = forwardRef(
             style={{
               // height: '0px',
               padding: widthOfscreen < 426 ? "0px 10px" : "0px 18px",
-              backgroundColor: "#191B23",
+              backgroundColor: platform !== 'upload' ? "#191B23" : '#191b2380',
             }}
           >
             <Grid item xs={12}>

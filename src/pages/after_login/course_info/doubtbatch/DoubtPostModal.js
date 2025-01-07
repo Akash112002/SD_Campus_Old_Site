@@ -85,6 +85,14 @@ const DoubtPostModal = ({
     setIsExpanded(!isExpanded);
   };
 
+
+
+  const [likeState, setLikeState] = useState({
+    liked: data?.isLiked,
+    id: data?.id,
+    count: data?.likes,
+  });
+
   return (
     <div className="doubt-post-parent">
       {deleteHelperState?.data?.id == data?.id && (
@@ -264,18 +272,32 @@ const DoubtPostModal = ({
           </div>
         </div> */}
         <div className="doubt-like">
-          {data?.isLiked ? (
+          {likeState?.liked ? (
             <IoIosHeart
               className="doubt_icon heart"
-              onClick={() => handleLikeDislike(data?.id)}
+              onClick={() => {
+                setLikeState({
+                  liked: false,
+                  id: data.id,
+                  count: likeState?.count - 1,
+                });
+                handleLikeDislike(data?.id)
+              }}
             />
           ) : (
             <IoIosHeartEmpty
               className="doubt_icon"
-              onClick={() => handleLikeDislike(data?.id)}
+              onClick={() => {
+                setLikeState({
+                  liked: true,
+                  id: data.id,
+                  count: likeState?.count + 1,
+                });
+                handleLikeDislike(data?.id)
+              }}
             />
           )}
-          {data?.likes}{" "}
+          {likeState?.count}{" "}
         </div>
         <div
           className="doubt-comment"

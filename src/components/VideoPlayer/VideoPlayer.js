@@ -144,7 +144,7 @@ const format = (seconds) => {
 
 let count = 0;
 
-function VideoPlayer({ link, type, title, source }) {
+function VideoPlayer({ link, type, title, source, platform }) {
   const classes = useStyles();
   const [showControls, setShowControls] = useState(false);
   // const [count, setCount] = useState(0);
@@ -160,7 +160,7 @@ function VideoPlayer({ link, type, title, source }) {
     played: 0,
     duration: 0,
     playbackRate: 1.0,
-    volume: 20,
+    volume: 1,
     loop: false,
     seeking: false,
   });
@@ -345,8 +345,8 @@ function VideoPlayer({ link, type, title, source }) {
                   ? "400px"
                   : "620px"
                 : widthOfscreen < 787
-                ? "450px"
-                : "600px",
+                  ? "450px"
+                  : "600px",
             borderRadius: "10px",
             overflow: "hidden",
             // width: source == "knowmore" ? "40rem" : "100%",
@@ -381,6 +381,7 @@ function VideoPlayer({ link, type, title, source }) {
             logo={logo}
             type={type}
             title={title}
+            platform={platform}
             ref={controlsRef}
             onSeek={handleSeekChange}
             onSeekMouseDown={handleSeekMouseDown}

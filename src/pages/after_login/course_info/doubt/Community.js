@@ -136,7 +136,7 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
         {loading ? (
           <Loader />
         ) : (myCommunity ? myCommunities : batchDoubts)?.data?.communities
-            ?.length > 0 ? (
+          ?.length > 0 ? (
           (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.map(
             (item, index) => {
               return (
@@ -176,13 +176,13 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
           </div>
         )}
         {(myCommunity ? myCommunities : batchDoubts)?.data?.communities
-          ?.length > 6 && (
-          <div className="loader-infinite ">
-            <Button onClick={() => setPage(page + 1)}>
-              Show More <FaAngleDown />
-            </Button>{" "}
-          </div>
-        )}
+          ?.length > 5 && (
+            <div className="loader-infinite ">
+              <Button onClick={() => setPage(page + 1)}>
+                Show More <FaAngleDown />
+              </Button>{" "}
+            </div>
+          )}
         {/* <CommunityPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}

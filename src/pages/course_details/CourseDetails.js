@@ -524,9 +524,8 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${
-              isFixed ? "course_header_fix" : "course_details_lower_header"
-            }`}
+            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
+              }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -577,7 +576,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                parseInt(course?.data?.amount) > 0 ? (
+                  parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -875,7 +874,7 @@ const CourseDetails = ({ from_after }) => {
                           ecommerce: {},
                         });
                         handleOpen();
-                        setlectTitle("Demo viewo");
+                        setlectTitle("Demo video");
                         setDemoLink(item);
                       }}
                     >

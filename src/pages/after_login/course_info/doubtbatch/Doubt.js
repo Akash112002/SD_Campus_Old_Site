@@ -69,6 +69,30 @@ const Doubt = ({
     }
   }, [batchDoubtData, myBatchDoubtData]);
 
+
+  const [doubtData, setDoubtData] = useState()
+  const [myDoubtData, setMyDoubtData] = useState()
+
+  useEffect(() => {
+    if (batchDoubtData) {
+      if (page == 1) {
+
+        setDoubtData((prev) => ([...batchDoubtData?.data?.doubts]));
+      } else {
+        setDoubtData((prev) => ([...prev, ...batchDoubtData?.data?.doubts]));
+      }
+    }
+  }, [batchDoubtData])
+  useEffect(() => {
+    if (myBatchDoubtData) {
+      if (page == 1) {
+        setMyDoubtData((prev) => ([...myBatchDoubtData?.data?.doubts]))
+      } else {
+        setMyDoubtData((prev) => ([...prev, ...myBatchDoubtData?.data?.doubts]))
+      }
+    }
+
+  }, [myBatchDoubtData])
   //api call
   useEffect(() => {
     if (batchId) {
@@ -90,6 +114,8 @@ const Doubt = ({
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
 
+
+  console.log(doubtData)
   return (
     <>
       <Toaster />
@@ -153,9 +179,9 @@ const Doubt = ({
 
         {loading ? (
           <Loader />
-        ) : (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts
-            ?.length > 0 ? (
-          (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.map(
+        ) : (myDoubts ? myDoubtData : doubtData)
+          ?.length > 0 ? (
+          (myDoubts ? myDoubtData : doubtData)?.map(
             (item, index) => {
               return (
                 <>
@@ -194,14 +220,14 @@ const Doubt = ({
             </div>
           </div>
         )}
-        {(myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts?.length >
-          6 && (
-          <div className="loader-infinite ">
-            <Button onClick={() => setPage(page + 1)}>
-              Show More <FaAngleDown />
-            </Button>{" "}
-          </div>
-        )}
+        {(myDoubts ? batchDoubtData : myBatchDoubtData)?.length >
+          5 && (
+            <div className="loader-infinite ">
+              <Button onClick={() => setPage(page + 1)}>
+                Show More <FaAngleDown />
+              </Button>{" "}
+            </div>
+          )}
         {/* <CommunityPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}
@@ -217,7 +243,7 @@ const Doubt = ({
           {!prePurchase && (
             <DoubtModal
               show={
-                (myDoubts ? myBatchDoubtData : batchDoubtData)?.data?.doubts
+                (myDoubts ? myDoubtData : doubtData)
                   ?.length > 0
               }
               batchSlug={batchSlug}
