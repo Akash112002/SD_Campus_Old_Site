@@ -58,7 +58,7 @@ export default function MobileSidebar() {
     },
     { title: "Publication", nav: "https://sdpublication.com/" },
     { title: "Quick-Learning", nav: "/learning/short-learning" },
-    { title: "Our Result", nav: "/learning/our-result" },
+    // { title: "Our Result", nav: "/learning/our-result" },
     { title: "Refer Earn", nav: "/learning/refer" },
     { title: "Wallet", nav: "/learning/wallet" },
     { title: "Feeds", nav: "/learning/feed" },
