@@ -293,7 +293,7 @@ const SideBar = () => {
               <Tooltip title="Shishak" placement="right-end">Shishak</Tooltip>
             </Link>
           </li> */}
-                    <li
+                    {/* <li
                       style={{
                         borderBottom: index2 == 12 ? "2px solid #b042f5" : "",
                         background: index2 == 12 ? "#F2ECFF" : "",
@@ -315,7 +315,7 @@ const SideBar = () => {
                           Our Result
                         </Tooltip>
                       </Link>
-                    </li>
+                    </li> */}
                     <li
                       style={{
                         borderBottom: index2 == 7 ? "2px solid #b042f5" : "",
