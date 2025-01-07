@@ -13,6 +13,10 @@
   padding: 1rem;
 }
 
+.learning-slide-lower > div > .swiper-3d {
+  perspective: 2500px !important;
+}
+
 /* ----- slider css ------ */
 
 .carousel-container {
