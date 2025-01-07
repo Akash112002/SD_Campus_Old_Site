@@ -4295,7 +4295,7 @@ export const CoursesDataContext = ({ children }) => {
         }
         if (res?.data?.status) {
           if (batchId !== "") {
-            getBatchDoubts(batchId, 1, 10);
+            // getBatchDoubts(batchId, 1, 10);
           } else {
             getBatchCommunity(details?.batchCommunityId);
           }

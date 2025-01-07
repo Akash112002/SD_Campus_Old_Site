@@ -75,6 +75,32 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
   });
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
+
+
+
+  const [commuityData, setCommunityData] = useState()
+  const [myCommunityData, setMyCommunityData] = useState()
+
+  useEffect(() => {
+    if (batchDoubts) {
+      if (page == 1) {
+
+        setCommunityData((prev) => ([...batchDoubts?.data?.communities]));
+      } else {
+        setCommunityData((prev) => ([...prev, ...batchDoubts?.data?.communities]));
+      }
+    }
+  }, [batchDoubts])
+  useEffect(() => {
+    if (myCommunities) {
+      if (page == 1) {
+        setMyCommunityData((prev) => ([...myCommunities?.data?.communities]))
+      } else {
+        setMyCommunityData((prev) => ([...prev, ...myCommunities?.data?.communities]))
+      }
+    }
+
+  }, [myCommunities])
   return (
     <>
       <Toaster />
@@ -135,9 +161,9 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
 
         {loading ? (
           <Loader />
-        ) : (myCommunity ? myCommunities : batchDoubts)?.data?.communities
+        ) : (myCommunity ? myCommunityData : commuityData)
           ?.length > 0 ? (
-          (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.map(
+          (myCommunity ? myCommunityData : commuityData)?.map(
             (item, index) => {
               return (
                 <>
