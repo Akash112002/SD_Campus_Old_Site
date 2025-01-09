@@ -10,6 +10,17 @@ const DemoVideos = ({
   demoVideo,
   course,
 }) => {
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <>
       <div>
@@ -43,6 +54,7 @@ const DemoVideos = ({
                     type="Recorded"
                     title="Demo Videos"
                     platform="yt"
+                    showControls={controls}
                   />
                 )
                 //  <ReactPlayer

@@ -144,9 +144,9 @@ const format = (seconds) => {
 
 let count = 0;
 
-function VideoPlayer({ link, type, title, source, platform }) {
+function VideoPlayer({ link, type, title, source, platform, showControls }) {
   const classes = useStyles();
-  const [showControls, setShowControls] = useState(false);
+  // const [showControls, setShowControls] = useState(false);
   // const [count, setCount] = useState(0);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [timeDisplayFormat, setTimeDisplayFormat] = React.useState("normal");
@@ -237,7 +237,6 @@ function VideoPlayer({ link, type, title, source, platform }) {
 
   const toggleFullScreen = () => {
     screenful.toggle(playerContainerRef.current);
-    console.log("clickeddddd");
   };
 
   const handleMouseMove = () => {
@@ -315,6 +314,57 @@ function VideoPlayer({ link, type, title, source, platform }) {
     };
   }, []);
 
+
+
+  const [videoUrl, setVideoUrl] = useState(null);
+
+
+
+  useEffect(() => {
+
+    if (link) {
+      if (platform !== 'yt') {
+        const fetchVideoInChunks = async () => {
+          try {
+            const response = await fetch(link);
+            if (!response.ok) {
+              throw new Error("Failed to fetch video");
+            }
+
+
+            const reader = response.body.getReader();
+            const stream = new ReadableStream({
+              start(controller) {
+                function push() {
+                  reader.read().then(({ done, value }) => {
+                    if (done) {
+                      controller.close();
+                      return;
+                    }
+                    controller.enqueue(value);
+                    push();
+                  });
+                }
+                push();
+              },
+            });
+
+            const blob = await new Response(stream).blob();
+            const blobUrl = URL.createObjectURL(blob);
+            setVideoUrl(blobUrl);
+          } catch (error) {
+            console.error("Error loading video in chunks:", error);
+          }
+        };
+
+        fetchVideoInChunks();
+      }
+      else {
+        setVideoUrl(link)
+      }
+    }
+  }, [link]);
+
   return (
     <>
       {/* <AppBar position="fixed">
@@ -345,8 +395,8 @@ function VideoPlayer({ link, type, title, source, platform }) {
                   ? "400px"
                   : "620px"
                 : widthOfscreen < 787
-                ? "450px"
-                : "600px",
+                  ? "450px"
+                  : "600px",
             borderRadius: "10px",
             overflow: "hidden",
             // width: source == "knowmore" ? "40rem" : "100%",
@@ -356,7 +406,7 @@ function VideoPlayer({ link, type, title, source, platform }) {
             ref={playerRef}
             width="100%"
             height="100%"
-            url={link}
+            url={videoUrl}
             pip={pip}
             playing={playing}
             controls={false}
@@ -381,6 +431,7 @@ function VideoPlayer({ link, type, title, source, platform }) {
             logo={logo}
             type={type}
             title={title}
+            controls={showControls}
             platform={platform}
             ref={controlsRef}
             onSeek={handleSeekChange}

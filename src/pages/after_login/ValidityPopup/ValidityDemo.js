@@ -9,6 +9,8 @@ export default function ValidityDemo({
   demoVideo,
   handleCloseDemo,
 }) {
+
+
   return (
     <div>
       <Modal
@@ -26,7 +28,7 @@ export default function ValidityDemo({
             <IoClose className="validity-demo-close-btn" />
           </div>
 
-          <ReactPlayer url={demoVideo} width="100%" height="100%" />
+          <ReactPlayer url={demoVideo} width="100%" height="100%" playing={true} />
         </div>
       </Modal>
     </div>

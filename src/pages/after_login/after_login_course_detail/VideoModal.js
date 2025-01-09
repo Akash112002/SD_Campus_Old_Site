@@ -21,6 +21,17 @@ export default function VideoModal({ setOpen, open, link }) {
   const handleOpen = () => setOpen(true);
   const handleClose = () => setOpen(false);
 
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <div>
       <Modal
@@ -35,6 +46,7 @@ export default function VideoModal({ setOpen, open, link }) {
             type="Recorded"
             title="Demo Videos"
             platform="yt"
+            showControls={controls}
           />
         </Box>
       </Modal>

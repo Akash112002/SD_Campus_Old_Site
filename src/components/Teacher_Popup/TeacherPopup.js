@@ -31,6 +31,16 @@ const TeacherPopup = ({ data, setShowPopup }) => {
   const handleOpen = () => setShowDemoVideo(true);
   const handleClose = () => setShowDemoVideo(false);
 
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <>
       <div>
@@ -50,6 +60,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               type="Recorded"
               title="Demo Videos"
               platform="yt"
+              showControls={controls}
             />
           </div>
         </Modal>

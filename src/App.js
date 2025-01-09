@@ -85,7 +85,7 @@ import NoSavedPost from "./pages/after_login/short_learning/NoSavedPost";
 import ParticularVideo from "./pages/after_login/short_learning/ParticularVideo";
 import AddValidity from "./pages/after_login/checkout/AddValidity";
 import OurResult from "./pages/after_login/result/OurResult";
-import ChunkedVideoPlayer from "./pages/ChunkPlayer";
+
 
 
 const App = () => {
@@ -198,7 +198,7 @@ const App = () => {
       <div style={{ width: "100%" }}>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/chunk" element={<ChunkedVideoPlayer />} />
+
           <Route exact path="/login" element={<Login />} />
           <Route exact path="/name" element={<NameUpdate />} />
           <Route exact path="/signup" element={<Signup />} />

@@ -7,9 +7,18 @@ import {
 import VideoPlayer from "../../../../components/VideoPlayer/VideoPlayer";
 
 const Info = ({ course }) => {
-  console.log("courseeeee", course);
 
-  console.log(course?.featureVideo?.url);
+  const controls = {
+    volume: { volumeProgress: false, volumeLogo: true },
+    forward: false,
+    backward: false,
+    play: true,
+    progressBar: true,
+    settings: false,
+    expand: true
+
+  }
+
   return (
     <>
       <div>
@@ -19,8 +28,9 @@ const Info = ({ course }) => {
             link={course?.data?.featureVideo?.url}
             type="Recorded"
             title=""
-            // platform={course?.data?.featureVideo?.videoType}
-            platform="yt"
+            platform={course?.data?.featureVideo?.videoType}
+            showControls={controls}
+          // platform="yt"
           />
         </div>
         <div style={{ padding: "10px" }}>

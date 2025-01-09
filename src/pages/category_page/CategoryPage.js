@@ -237,6 +237,17 @@ const CategoryPage = ({ title, from }) => {
     }
   }, [slug, subCategorySlug]);
 
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <>
       <Modal
@@ -267,6 +278,7 @@ const CategoryPage = ({ title, from }) => {
                 type="Recorded"
                 title={lectTitle}
                 platform="yt"
+                showControls={controls}
               />
             </div>
           </Container>

@@ -171,6 +171,17 @@ const LiveLecture = ({ subjectData, from }) => {
     }
   }, [lectureComments]);
 
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <>
       <Toaster />
@@ -205,6 +216,7 @@ const LiveLecture = ({ subjectData, from }) => {
                           type={lectureDetails?.LiveOrRecorded}
                           title={lectureDetails?.lectureTitle}
                           platform="yt"
+                          showControls={controls}
                         />
 
                         {/* <h1 className="lecture_title">

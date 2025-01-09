@@ -399,7 +399,7 @@ export default function ValidityModal({
                         fontSize: "0.8rem",
                       }}
                       onClick={() => {
-                        setDemoVideo(course?.data?.demoVideo[0]);
+                        setDemoVideo(course?.data?.featureVideo?.url);
                         setShowDemoVideo(true);
                       }}
                     >

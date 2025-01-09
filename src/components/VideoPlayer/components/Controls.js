@@ -149,6 +149,7 @@ const Controls = forwardRef(
       onVolumeChange,
       onBookmark,
       platform,
+      controls
     },
     ref
   ) => {
@@ -189,7 +190,7 @@ const Controls = forwardRef(
     }, []);
 
     return (
-      <div ref={ref} className={classes.controlsWrapper} onClick={() => {}}>
+      <div ref={ref} className={classes.controlsWrapper} onClick={() => { }}>
         <Grid
           container
           direction="column"
@@ -209,8 +210,10 @@ const Controls = forwardRef(
                 padding: "16px",
                 // "pointer-events": "none",
                 // cursor: "not-allowed",
-                background: platform !== "upload" ? "#F2ECFF" : "#191b2380",
-                color: platform !== "upload" ? "#191b2380" : "#fff",
+                // background: platform !== "upload" ? "#F2ECFF" : "#191b2380",
+                background: "#F2ECFF",
+                // color: platform !== "upload" ? "#191b2380" : "#fff",
+                color: "#191b2380",
                 width: "100%",
                 display: "flex",
                 justifyContent: "space-between",
@@ -220,7 +223,8 @@ const Controls = forwardRef(
                 variant="h5"
                 style={{
                   // color: "#fff",
-                  color: platform !== "upload" ? "#242424" : "#fff",
+                  // color: platform !== "upload" ? "#242424" : "#fff",
+                  color: "#242424",
                   textTransform: "capitalize",
                   display: "flex",
                   alignItems: "center",
@@ -241,7 +245,7 @@ const Controls = forwardRef(
                 {title}
               </Typography>
 
-              {title == "" && (
+              {controls?.expand && title == "" && (
                 <AiOutlineExpandAlt
                   onClick={(e) => {
                     e.stopPropagation();
@@ -269,7 +273,7 @@ const Controls = forwardRef(
                         </Grid> */}
           </Grid>
 
-          {type == "Recorded" && widthOfscreen <= 427 && (
+          {controls?.backward && type == "Recorded" && widthOfscreen <= 427 && (
             <IconButton
               onClick={onRewind}
               // className={classes.controlIcons}
@@ -288,7 +292,7 @@ const Controls = forwardRef(
               />
             </IconButton>
           )}
-          <IconButton
+          {controls?.play && <IconButton
             style={{
               position: "absolute",
               top: "40%",
@@ -299,7 +303,7 @@ const Controls = forwardRef(
               color: "#000",
             }}
             onClick={onPlayPause}
-            // className={classes.bottomIcons}
+          // className={classes.bottomIcons}
           >
             {playing ? (
               <PauseIcon
@@ -318,8 +322,8 @@ const Controls = forwardRef(
                 }}
               />
             )}
-          </IconButton>
-          {type == "Recorded" && widthOfscreen < 427 && (
+          </IconButton>}
+          {controls?.forward && type == "Recorded" && widthOfscreen < 427 && (
             <IconButton
               onClick={onFastForward}
               aria-label="forward"
@@ -345,8 +349,10 @@ const Controls = forwardRef(
             style={{
               // height: '0px',
               padding: widthOfscreen < 426 ? "0px 10px" : "0px 18px",
-              backgroundColor: platform !== "upload" ? "#F2ECFF" : "#191b2380",
-              color: platform !== "upload" ? "#191b2380" : "#fff",
+              // backgroundColor: platform !== "upload" ? "#F2ECFF" : "#191b2380",
+              backgroundColor: "#F2ECFF",
+              // color: platform !== "upload" ? "#191b2380" : "#fff",
+              color: "#191b2380",
             }}
           >
             {/* <Grid item xs={12}>
@@ -386,7 +392,7 @@ const Controls = forwardRef(
                   {title !== "" && (
                     <>
                       {" "}
-                      {type == "Recorded" && widthOfscreen >= 427 && (
+                      {controls?.backward && type == "Recorded" && widthOfscreen >= 427 && (
                         <IconButton
                           onClick={onRewind}
                           className={classes.controlIcons}
@@ -398,7 +404,7 @@ const Controls = forwardRef(
                           />
                         </IconButton>
                       )}
-                      {type == "Recorded" && widthOfscreen >= 427 && (
+                      {controls?.play && type == "Recorded" && widthOfscreen >= 427 && (
                         <IconButton
                           onClick={onPlayPause}
                           className={classes.bottomIcons}
@@ -416,7 +422,7 @@ const Controls = forwardRef(
                           )}
                         </IconButton>
                       )}
-                      {type == "Recorded" && widthOfscreen >= 427 && (
+                      {controls?.forward && type == "Recorded" && widthOfscreen >= 427 && (
                         <IconButton
                           onClick={onFastForward}
                           className={classes.controlIcons}
@@ -443,7 +449,7 @@ const Controls = forwardRef(
                         </Typography>
                       </Button> */}
                       {/* // volume btn  */}
-                      <IconButton
+                      {controls?.volume?.volumeLogo && <IconButton
                         onClick={onMute}
                         // className={`${classes.bottomIcons} ${classes.volumeButton}`}
                         className={classes.controlIcons}
@@ -464,8 +470,8 @@ const Controls = forwardRef(
                             className={classes.controlIcons}
                           />
                         )}
-                      </IconButton>
-                      <Slider
+                      </IconButton>}
+                      {controls?.volume?.volumeProgress && <Slider
                         min={0}
                         max={100}
                         value={muted ? 0 : volume * 100}
@@ -475,7 +481,7 @@ const Controls = forwardRef(
                         style={{ width: widthOfscreen < 426 && 40 }}
                         onMouseDown={onSeekMouseDown}
                         onChangeCommitted={onVolumeSeekDown}
-                      />
+                      />}
                     </>
                   )}
                 </span>
@@ -483,7 +489,7 @@ const Controls = forwardRef(
             </Grid>
 
             <Grid item sx={{ position: "relative" }}>
-              {title == "" && (
+              {title == '' && controls?.volume?.volumeLogo && (
                 <IconButton
                   onClick={onMute}
                   // className={`${classes.bottomIcons} ${classes.volumeButton}`}
@@ -504,8 +510,18 @@ const Controls = forwardRef(
                   )}
                 </IconButton>
               )}
-
-              {title !== "" && (
+              {title == '' && controls?.volume?.volumeProgress && <Slider
+                min={0}
+                max={100}
+                value={muted ? 0 : volume * 100}
+                onChange={onVolumeChange}
+                aria-labelledby="input-slider"
+                className={classes.volumeSlider}
+                style={{ width: widthOfscreen < 426 && 40 }}
+                onMouseDown={onSeekMouseDown}
+                onChangeCommitted={onVolumeSeekDown}
+              />}
+              {controls?.settings && (
                 <IconButton
                   // onClick={() => setState({ ...state, muted: !state.muted })}
 
@@ -614,7 +630,7 @@ const Controls = forwardRef(
                 </Button>
               )} */}
 
-              {title !== "" && (
+              {controls?.expand && title !== "" && (
                 <IconButton
                   onClick={onToggleFullScreen}
                   className={classes.controlIcons}
@@ -626,7 +642,7 @@ const Controls = forwardRef(
               )}
             </Grid>
 
-            <Grid item xs={12}>
+            {controls?.progressBar && <Grid item xs={12}>
               <PrettoSlider
                 min={0}
                 max={100}
@@ -640,7 +656,7 @@ const Controls = forwardRef(
                 onChangeCommitted={type == "Live" ? "" : onSeekMouseUp}
                 onDuration={onDuration}
               />
-            </Grid>
+            </Grid>}
           </Grid>
         </Grid>
       </div>
