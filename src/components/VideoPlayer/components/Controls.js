@@ -19,6 +19,10 @@ import SettingsIcon from "@mui/icons-material/Settings";
 import "./Controls.css";
 import { Avatar } from "@mui/material";
 import { AiOutlineExpandAlt } from "react-icons/ai";
+import { RiForward10Fill } from "react-icons/ri";
+import { RiReplay10Fill } from "react-icons/ri";
+import { MdOutlineSettings } from "react-icons/md";
+import { MdSlowMotionVideo } from "react-icons/md";
 
 const useStyles = makeStyles((theme) => ({
   controlsWrapper: {
@@ -69,7 +73,7 @@ const useStyles = makeStyles((theme) => ({
 
   volumeSlider: {
     width: 80,
-    color: "#242424",
+    color: "var(--primaryColor)",
     top: 10,
     fontSize: "25px",
   },
@@ -78,11 +82,12 @@ const useStyles = makeStyles((theme) => ({
 const PrettoSlider = withStyles({
   root: {
     height: 8,
-    // marginTop: "20px",
+    marginTop: "-10px",
     // color: "#fff",
     color: "#505050",
     // top: "20px",
     padding: 0,
+    marginBottom: "1rem",
   },
   thumb: {
     height: 20,
@@ -287,7 +292,7 @@ const Controls = forwardRef(
                 background: "#191B23",
               }}
             >
-              <Replay10Icon
+              <RiReplay10Fill
                 fontSize={widthOfscreen > 760 ? "large" : "small"}
               />
             </IconButton>
@@ -336,7 +341,7 @@ const Controls = forwardRef(
                 background: "#191B23",
               }}
             >
-              <Forward10Icon
+              <RiForward10Fill
                 fontSize={widthOfscreen > 760 ? "large" : "small"}
               />
             </IconButton>
@@ -379,7 +384,7 @@ const Controls = forwardRef(
                     <Typography
                       variant="body1"
                       style={{
-                        fontSize: widthOfscreen < 427 ? "12px" : "20px",
+                        fontSize: widthOfscreen < 427 ? "12px" : "16px",
                       }}
                       className={classes.controlIcons}
                     >
@@ -398,7 +403,7 @@ const Controls = forwardRef(
                           className={classes.controlIcons}
                           aria-label="rewind"
                         >
-                          <Replay10Icon
+                          <RiReplay10Fill
                             fontSize={widthOfscreen > 760 ? "large" : "small"}
                             className={classes.controlIcons}
                           />
@@ -428,7 +433,7 @@ const Controls = forwardRef(
                           className={classes.controlIcons}
                           aria-label="forward"
                         >
-                          <Forward10Icon
+                          <RiForward10Fill
                             fontSize={widthOfscreen > 760 ? "large" : "small"}
                             className={classes.controlIcons}
                           />
@@ -456,17 +461,17 @@ const Controls = forwardRef(
                       >
                         {muted ? (
                           <VolumeMute
-                            fontSize={widthOfscreen > 760 ? "large" : "small"}
+                            fontSize={widthOfscreen > 760 ? "1rem" : "small"}
                             className={classes.controlIcons}
                           />
                         ) : volume > 0.5 ? (
                           <VolumeUp
-                            fontSize={widthOfscreen > 760 ? "large" : "small"}
+                            fontSize={widthOfscreen > 760 ? "1rem" : "small"}
                             className={classes.controlIcons}
                           />
                         ) : (
                           <VolumeDown
-                            fontSize={widthOfscreen > 760 ? "large" : "small"}
+                            fontSize={widthOfscreen > 760 ? "1rem" : "small"}
                             className={classes.controlIcons}
                           />
                         )}
@@ -549,7 +554,7 @@ const Controls = forwardRef(
                     </ul>
                   )}
 
-                  <SettingsIcon
+                  <MdSlowMotionVideo
                     fontSize={widthOfscreen > 760 ? "large" : "small"}
                     style={{ fontSize: widthOfscreen > 760 ? "" : "1.25rem" }}
                     className={classes.controlIcons}
@@ -635,8 +640,8 @@ const Controls = forwardRef(
                   onClick={onToggleFullScreen}
                   className={classes.controlIcons}
                 >
-                  <FullScreen
-                    fontSize={window.innerWidth > 760 ? "large" : "small"}
+                  <AiOutlineExpandAlt
+                    fontSize={window.innerWidth > 760 ? "1.7rem" : "1.2rem"}
                   />
                 </IconButton>
               )}
