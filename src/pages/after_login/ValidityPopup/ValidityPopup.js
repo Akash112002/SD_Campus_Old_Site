@@ -40,10 +40,6 @@ export default function ValidityModal({
 
   const [activeDuration, setActiveDuration] = useState(null); // State to track active column
 
-
-
-
-
   const handleDurationClick = (index) => {
     setActiveDuration(index); // Set the clicked duration as active
   };
@@ -76,7 +72,7 @@ export default function ValidityModal({
         block: "center",
       });
     }
-    setActiveDuration(selectedIndex)
+    setActiveDuration(selectedIndex);
   }, [selectedValidity, data]);
 
   const [demoVideo, setDemoVideo] = useState(false);
@@ -84,9 +80,7 @@ export default function ValidityModal({
   const handleCloseDemo = () => {
     setShowDemoVideo(false);
     setDemoVideo(false);
-
   };
-
 
   const convertResponseToFeatures = (response) => {
     const allFeatures = {};
@@ -104,13 +98,14 @@ export default function ValidityModal({
       });
     });
 
-
     data?.forEach((plan) => {
       Object.keys(allFeatures).forEach((featureName) => {
         const feature = plan.features.find(
           (f) => f.featureName === featureName
         );
-        allFeatures[featureName].available.push(feature ? feature.isEnable : false);
+        allFeatures[featureName].available.push(
+          feature ? feature.isEnable : false
+        );
       });
     });
 
@@ -118,14 +113,13 @@ export default function ValidityModal({
     return Object.values(allFeatures);
   };
 
-  const [features, setFeatures] = useState([])
+  const [features, setFeatures] = useState([]);
 
   useEffect(() => {
     if (data) {
       // setFeatures(convertResponseToFeatures(data))
     }
-  }, [data])
-
+  }, [data]);
 
   return (
     <div>
@@ -205,7 +199,7 @@ export default function ValidityModal({
                             "2px solid #fecd3d",
                         }}
                         onClick={() => {
-                          handleDurationClick(index)
+                          handleDurationClick(index);
                           setSelectedValidity(item);
                         }}
                       >
@@ -471,7 +465,7 @@ export default function ValidityModal({
             </div>
           </div>
         </div>
-      </Modal >
-    </div >
+      </Modal>
+    </div>
   );
 }

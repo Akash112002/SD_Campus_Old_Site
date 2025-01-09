@@ -158,6 +158,8 @@ const MainPage = () => {
   }, [inViewData]);
   //privacyPolicy
   const [shortLearningPolicy, setShortLearningPrivacyPolicy] = useState(false);
+
+  console.log("dataaa-", shortVideos);
   return (
     <>
       <HeadProvider>

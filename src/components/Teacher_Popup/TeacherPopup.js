@@ -45,7 +45,12 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               onClick={handleClose}
               className="video_popup_close"
             />
-            <VideoPlayer link={demoVideo} type="Recorded" title="Demo Videos" />
+            <VideoPlayer
+              link={demoVideo}
+              type="Recorded"
+              title="Demo Videos"
+              platform="yt"
+            />
           </div>
         </Modal>
       </div>

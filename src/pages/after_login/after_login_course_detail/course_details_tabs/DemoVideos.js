@@ -42,6 +42,7 @@ const DemoVideos = ({
                     link={demoVideo}
                     type="Recorded"
                     title="Demo Videos"
+                    platform="yt"
                   />
                 )
                 //  <ReactPlayer

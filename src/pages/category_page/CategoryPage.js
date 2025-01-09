@@ -96,12 +96,14 @@ const CategoryPage = ({ title, from }) => {
     setSelectedCategory,
     setSelectedCategoryId,
     setDropDownCategory,
-    getCTABanners
+    getCTABanners,
   } = useContext(CoursesData);
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 });
-    if (courses) { getCTABanners("category", selectedCategoryId); }
+    if (courses) {
+      getCTABanners("category", selectedCategoryId);
+    }
   }, [courses]);
   useEffect(() => {
     getAllCategory();
@@ -235,8 +237,6 @@ const CategoryPage = ({ title, from }) => {
     }
   }, [slug, subCategorySlug]);
 
-
-
   return (
     <>
       <Modal
@@ -262,7 +262,12 @@ const CategoryPage = ({ title, from }) => {
 
             <div className="playerDiv">
               {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
-              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
+              <VideoPlayer
+                link={demoLink}
+                type="Recorded"
+                title={lectTitle}
+                platform="yt"
+              />
             </div>
           </Container>
         </div>
@@ -379,9 +384,8 @@ const CategoryPage = ({ title, from }) => {
             </div>
           </div>
           <section className="course_cta">
-
             <div>
-              <UseModal from='category' courses={courses} />
+              <UseModal from="category" courses={courses} />
             </div>
           </section>
           <div className="bottom_header_wrapper">

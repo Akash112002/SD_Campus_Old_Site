@@ -286,7 +286,11 @@ const ShortLearningProfile = () => {
                             {/* <img src={item.poster} alt="poster" /> */}
                             <div className="black-shadow2"></div>
                             <div className="reel-detail">
-                              {" "}
+                              {/* <img
+                                src={video?.channel?.profile}
+                                alt="channel_logo"
+                              />{" "} */}
+                              img
                               <p>{item.title}</p>
                               <p
                                 style={{

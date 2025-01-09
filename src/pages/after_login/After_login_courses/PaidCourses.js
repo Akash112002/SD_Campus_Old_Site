@@ -200,7 +200,7 @@ const PaidCourses = ({ from }) => {
             // from="course"
             /> */}
 
-            {paidMycourses?.length == 0 && (
+            {!paidMycourses?.length == 0 && (
               <div className="no-course-data">
                 {" "}
                 <LearningSlide />
