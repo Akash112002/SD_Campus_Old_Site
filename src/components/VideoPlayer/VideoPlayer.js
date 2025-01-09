@@ -173,7 +173,6 @@ function VideoPlayer({ link, type, title, source, platform }) {
     playing,
     controls,
     light,
-
     muted,
     loop,
     playbackRate,
@@ -345,8 +344,8 @@ function VideoPlayer({ link, type, title, source, platform }) {
                   ? "400px"
                   : "620px"
                 : widthOfscreen < 787
-                  ? "450px"
-                  : "600px",
+                ? "450px"
+                : "600px",
             borderRadius: "10px",
             overflow: "hidden",
             // width: source == "knowmore" ? "40rem" : "100%",
