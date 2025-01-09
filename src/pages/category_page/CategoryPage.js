@@ -351,13 +351,21 @@ const CategoryPage = ({ title, from }) => {
                       {item && (
                         <a
                           href={
-                            item.link === "batch"
+                            !subCategorySlug ? (item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
                                 ? `${item.categoryDetails?.slug}`
                                 : item.link === "link"
                                   ? `${item.linkWith}`
-                                  : "#"
+                                  : "#")
+                              :
+                              (item.link === "batch"
+                                ? `/${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
+                                : item.link === "category"
+                                  ? `/${item.categoryDetails?.slug}`
+                                  : item.link === "link"
+                                    ? `${item.linkWith}`
+                                    : "#")
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
