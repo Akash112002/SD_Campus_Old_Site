@@ -38,9 +38,8 @@ const TeacherPopup = ({ data, setShowPopup }) => {
     play: true,
     progressBar: true,
     settings: true,
-    expand: true
-
-  }
+    expand: true,
+  };
   return (
     <>
       <div>

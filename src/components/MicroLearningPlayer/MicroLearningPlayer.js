@@ -213,7 +213,9 @@ const MicroLearningPlayer = (
           <video
             ref={videoRef}
             src={videoUrl}
-            className="main-micro-video"
+            className={
+              from == "home-page" ? "main-micro-video2" : "main-micro-video"
+            }
             muted={isMuted}
             loop
             playsInline

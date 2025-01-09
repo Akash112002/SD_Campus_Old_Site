@@ -104,7 +104,7 @@ const LearningSlide = () => {
             >
               {shortVideosData?.shorts?.map((item, index) => (
                 <SwiperSlide key={index}>
-                  <div className="swiper-slide2">
+                  <div className="swiper-slide">
                     <MicroLearningPlayer
                       from="home-page"
                       data={item}
