@@ -524,8 +524,9 @@ const CourseDetails = ({ from_after }) => {
           ></p>
 
           <div
-            className={`course_details_lower_header" ${isFixed ? "course_header_fix" : "course_details_lower_header"
-              }`}
+            className={`course_details_lower_header" ${
+              isFixed ? "course_header_fix" : "course_details_lower_header"
+            }`}
           >
             <div className="course_details_lower_left">
               {course?.data?.validities?.length > 0 && <h2>Select Validity</h2>}
@@ -576,7 +577,7 @@ const CourseDetails = ({ from_after }) => {
               <div>
                 {" "}
                 {parseInt(course?.data?.discount) > 0 &&
-                  parseInt(course?.data?.amount) > 0 ? (
+                parseInt(course?.data?.amount) > 0 ? (
                   <span className="details_batch_amount">
                     <span
                       style={{ color: "var(--dimBlack)", fontSize: "1.3rem" }}
@@ -613,7 +614,7 @@ const CourseDetails = ({ from_after }) => {
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
-                        localStorage.setItem('index', 1)
+                        localStorage.setItem("index", 1);
                         navigate("/learning/my-courses");
                       }, 1500);
                     } else {
@@ -843,7 +844,12 @@ const CourseDetails = ({ from_after }) => {
 
             <div className="playerDiv">
               {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
-              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
+              <VideoPlayer
+                link={demoLink}
+                type="Recorded"
+                title={lectTitle}
+                platform="yt"
+              />
             </div>
           </Container>
         </div>

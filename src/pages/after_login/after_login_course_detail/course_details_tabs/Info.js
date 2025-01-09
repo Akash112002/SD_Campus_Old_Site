@@ -18,8 +18,9 @@ const Info = ({ course }) => {
           <VideoPlayer
             link={course?.data?.featureVideo?.url}
             type="Recorded"
-            title="Feature Video"
-            platform={course?.data?.featureVideo?.videoType}
+            title=""
+            // platform={course?.data?.featureVideo?.videoType}
+            platform="yt"
           />
         </div>
         <div style={{ padding: "10px" }}>

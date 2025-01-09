@@ -30,7 +30,12 @@ export default function VideoModal({ setOpen, open, link }) {
         aria-describedby="modal-modal-description"
       >
         <Box sx={style}>
-          <VideoPlayer link={link} type="Recorded" title="Demo Videos" />
+          <VideoPlayer
+            link={link}
+            type="Recorded"
+            title="Demo Videos"
+            platform="yt"
+          />
         </Box>
       </Modal>
     </div>

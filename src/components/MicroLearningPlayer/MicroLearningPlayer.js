@@ -213,14 +213,7 @@ const MicroLearningPlayer = (
           <video
             ref={videoRef}
             src={videoUrl}
-            style={{
-              height: "100%",
-              width: "100%",
-              minHeight: "40rem",
-              objectFit: "contain",
-              borderRadius: "20px",
-              cursor: "pointer",
-            }}
+            className="main-micro-video"
             muted={isMuted}
             loop
             playsInline

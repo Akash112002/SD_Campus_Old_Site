@@ -237,6 +237,7 @@ function VideoPlayer({ link, type, title, source, platform }) {
 
   const toggleFullScreen = () => {
     screenful.toggle(playerContainerRef.current);
+    console.log("clickeddddd");
   };
 
   const handleMouseMove = () => {

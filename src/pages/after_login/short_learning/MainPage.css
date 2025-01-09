@@ -144,6 +144,10 @@
   .main-wrapper {
     padding: 8px;
   }
+
+  .micro-learning-icon {
+    color: #fff;
+  }
 }
 
 @media (max-width: 350px) {

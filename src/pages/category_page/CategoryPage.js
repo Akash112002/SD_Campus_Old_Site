@@ -96,12 +96,14 @@ const CategoryPage = ({ title, from }) => {
     setSelectedCategory,
     setSelectedCategoryId,
     setDropDownCategory,
-    getCTABanners
+    getCTABanners,
   } = useContext(CoursesData);
 
   useEffect(() => {
     getEbooks({ page: 1, size: 25 });
-    if (courses) { getCTABanners("category", selectedCategoryId); }
+    if (courses) {
+      getCTABanners("category", selectedCategoryId);
+    }
   }, [courses]);
   useEffect(() => {
     getAllCategory();
@@ -235,8 +237,6 @@ const CategoryPage = ({ title, from }) => {
     }
   }, [slug, subCategorySlug]);
 
-
-
   return (
     <>
       <Modal
@@ -262,7 +262,12 @@ const CategoryPage = ({ title, from }) => {
 
             <div className="playerDiv">
               {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
-              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
+              <VideoPlayer
+                link={demoLink}
+                type="Recorded"
+                title={lectTitle}
+                platform="yt"
+              />
             </div>
           </Container>
         </div>
@@ -354,10 +359,10 @@ const CategoryPage = ({ title, from }) => {
                             item.link === "batch"
                               ? `${item.categoryDetails?.slug}/${item.batchDetails?.slug}`
                               : item.link === "category"
-                                ? `${item.categoryDetails?.slug}`
-                                : item.link === "link"
-                                  ? `${item.linkWith}`
-                                  : "#"
+                              ? `${item.categoryDetails?.slug}`
+                              : item.link === "link"
+                              ? `${item.linkWith}`
+                              : "#"
                           }
                           target={item.link === "link" ? "_blank" : "_self"}
                         >
@@ -371,9 +376,8 @@ const CategoryPage = ({ title, from }) => {
             </div>
           </div>
           <section className="course_cta">
-
             <div>
-              <UseModal from='category' courses={courses} />
+              <UseModal from="category" courses={courses} />
             </div>
           </section>
           <div className="bottom_header_wrapper">
@@ -402,8 +406,9 @@ const CategoryPage = ({ title, from }) => {
                   </defs>
                 </svg>
                 <span
-                  className={`${from == "sub" ? "" : "primary_color sub-cat-navigation"
-                    }`}
+                  className={`${
+                    from == "sub" ? "" : "primary_color sub-cat-navigation"
+                  }`}
                   style={{ textTransform: "capitalize", cursor: "pointer" }}
                   onClick={() => {
                     // setIndex(-1);
@@ -440,9 +445,10 @@ const CategoryPage = ({ title, from }) => {
                       setSelectedCategoryId(currentCategory?.id);
                       setDropDownCategory(currentCategory?.slug);
                       navigate(
-                        `/learning/${currentCategory?.slug !== ""
-                          ? currentCategory?.slug
-                          : "category"
+                        `/learning/${
+                          currentCategory?.slug !== ""
+                            ? currentCategory?.slug
+                            : "category"
                         }`,
                         {
                           state: {
@@ -453,9 +459,10 @@ const CategoryPage = ({ title, from }) => {
                       );
                     } else {
                       navigate(
-                        `/${currentCategory?.slug !== ""
-                          ? currentCategory?.slug
-                          : "category"
+                        `/${
+                          currentCategory?.slug !== ""
+                            ? currentCategory?.slug
+                            : "category"
                         }`,
                         {
                           state: {
@@ -500,8 +507,8 @@ const CategoryPage = ({ title, from }) => {
                     {from !== "sub"
                       ? courses?.data?.batches[0]?.category?.title
                       : currentCategory?.subCategories?.filter((i) =>
-                        location?.state?.name == i.title ? i.title : ""
-                      )?.[0]?.title}
+                          location?.state?.name == i.title ? i.title : ""
+                        )?.[0]?.title}
                   </span>
                 )}
               </p>
@@ -514,8 +521,8 @@ const CategoryPage = ({ title, from }) => {
                       {from !== "sub"
                         ? courses?.data?.batches[0]?.category?.title
                         : currentCategory?.subCategories?.filter((i) =>
-                          location?.state?.name == i.title ? i.title : ""
-                        )?.[0]?.title}
+                            location?.state?.name == i.title ? i.title : ""
+                          )?.[0]?.title}
                     </span>
                   </h1>
                   {/* <button className="disappear-btn">Explore Now</button> */}
@@ -568,8 +575,9 @@ const CategoryPage = ({ title, from }) => {
                 </div>
               </div>
               <div
-                className={`${isFixed ? "bottom-category-fix" : "bottom-category-container"
-                  }`}
+                className={`${
+                  isFixed ? "bottom-category-fix" : "bottom-category-container"
+                }`}
               >
                 {" "}
                 <SubCategory data={currentCategory} />
@@ -601,8 +609,9 @@ const CategoryPage = ({ title, from }) => {
           </div>
 
           <div
-            className={`new-courses-upper-container ${isFixed ? "new-courses-upper-container-fixed" : ""
-              }`}
+            className={`new-courses-upper-container ${
+              isFixed ? "new-courses-upper-container-fixed" : ""
+            }`}
           >
             {" "}
             <div className="category_upper_part">
@@ -710,8 +719,8 @@ const CategoryPage = ({ title, from }) => {
                   filter == "all"
                     ? courses?.data?.batches
                     : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                    ? freeCoursesData
+                    : paidCoursesData
                 }
                 slug={slug}
                 from={from == "after-login" ? "after-login" : "course"}
