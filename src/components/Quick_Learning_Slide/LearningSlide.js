@@ -98,6 +98,7 @@ const LearningSlide = () => {
                 slideShadows: false,
               }}
               // onSlideChange={handleSlideChange}
+
               onSlideChange={(swiper) => setActiveSlideIndex(swiper.realIndex)}
               // pagination={{ clickable: true }}
               modules={[Autoplay, Pagination, EffectCoverflow, Navigation]}

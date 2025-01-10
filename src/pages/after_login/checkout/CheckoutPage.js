@@ -55,14 +55,14 @@ const CheckoutPage = () => {
         amount =
           verifyCouponResponse?.data?.couponType == "percentage"
             ? parseFloat(selectedValidity?.salePrice) -
-              parseFloat(
-                selectedValidity?.salePrice *
-                  (verifyCouponResponse?.data?.couponValue / 100)
-              )
+            parseFloat(
+              selectedValidity?.salePrice *
+              (verifyCouponResponse?.data?.couponValue / 100)
+            )
             : parseFloat(
-                selectedValidity?.salePrice -
-                  verifyCouponResponse?.data?.couponValue
-              );
+              selectedValidity?.salePrice -
+              verifyCouponResponse?.data?.couponValue
+            );
       } else {
         amount = parseFloat(selectedValidity?.salePrice);
       }
@@ -143,14 +143,23 @@ const CheckoutPage = () => {
 
   //validity
 
-  const [selectedValidity, setSelectedValidity] = useState({});
+  const [selectedValidity, setSelectedValidity] = useState('');
 
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-        setSelectedValidity(
-          course?.data?.validities[course?.data?.validities?.length - 1]
-        );
+
+        course?.data?.validities?.map((item, index) => {
+          if (item?.isRecommended) {
+            setSelectedValidity(item)
+          }
+        })
+        if (selectedValidity == '') {
+          setSelectedValidity(
+            course?.data?.validities[course?.data?.validities?.length - 1]
+          );
+        }
+
         if (location?.state?.selectedValidity) {
           setSelectedValidity(location?.state?.selectedValidity);
         }
@@ -300,7 +309,7 @@ const CheckoutPage = () => {
                             <p>
                               EXTRA{" "}
                               {verifyCouponResponse?.data?.couponType ==
-                              "percentage"
+                                "percentage"
                                 ? `${verifyCouponResponse?.data?.couponValue}%`
                                 : `₹${verifyCouponResponse?.data?.couponValue}`}{" "}
                               OFF APPLIED
@@ -308,10 +317,10 @@ const CheckoutPage = () => {
                             <p style={{ color: "green " }}>
                               - ₹{" "}
                               {verifyCouponResponse?.data?.couponType ==
-                              "percentage"
+                                "percentage"
                                 ? (selectedValidity?.salePrice *
-                                    verifyCouponResponse?.data?.couponValue) /
-                                  100
+                                  verifyCouponResponse?.data?.couponValue) /
+                                100
                                 : verifyCouponResponse?.data?.couponValue}
                             </p>
                           </div>
@@ -331,20 +340,20 @@ const CheckoutPage = () => {
                           {(verifyCouponResponse
                             ? verifyCouponResponse?.status
                             : verifyCouponResponse || couponReset) && (
-                            <p onClick={handleVerifyCouponCode}>Apply</p>
-                          )}
+                              <p onClick={handleVerifyCouponCode}>Apply</p>
+                            )}
                           {(verifyCouponResponse
                             ? verifyCouponResponse?.status
                             : verifyCouponResponse || !couponReset) && (
-                            <CancelIcon
-                              style={{ cursor: "pointer" }}
-                              onClick={() => {
-                                setCouponReset(true);
-                                setVerifyCouponResponse("");
-                                setCouponCode("");
-                              }}
-                            />
-                          )}
+                              <CancelIcon
+                                style={{ cursor: "pointer" }}
+                                onClick={() => {
+                                  setCouponReset(true);
+                                  setVerifyCouponResponse("");
+                                  setCouponCode("");
+                                }}
+                              />
+                            )}
                         </div>
 
                         <div className="select-validity">
@@ -385,27 +394,27 @@ const CheckoutPage = () => {
                               ? verifyCouponResponse?.data?.couponType ==
                                 "percentage"
                                 ? (
-                                    selectedValidity?.salePrice -
-                                    (selectedValidity?.salePrice *
-                                      verifyCouponResponse?.data?.couponValue) /
-                                      100
-                                  ).toFixed(2)
+                                  selectedValidity?.salePrice -
+                                  (selectedValidity?.salePrice *
+                                    verifyCouponResponse?.data?.couponValue) /
+                                  100
+                                ).toFixed(2)
                                 : selectedValidity?.salePrice -
-                                  verifyCouponResponse?.data?.couponValue
+                                verifyCouponResponse?.data?.couponValue
                               : selectedValidity?.salePrice) < 0
                               ? 0
                               : verifyCouponResponse?.status
-                              ? verifyCouponResponse?.data?.couponType ==
-                                "percentage"
-                                ? (
+                                ? verifyCouponResponse?.data?.couponType ==
+                                  "percentage"
+                                  ? (
                                     selectedValidity?.salePrice -
                                     (selectedValidity?.salePrice *
                                       verifyCouponResponse?.data?.couponValue) /
-                                      100
+                                    100
                                   ).toFixed(2)
-                                : selectedValidity?.salePrice -
+                                  : selectedValidity?.salePrice -
                                   verifyCouponResponse?.data?.couponValue
-                              : selectedValidity?.salePrice}
+                                : selectedValidity?.salePrice}
                           </p>
                         </div>
                         <button

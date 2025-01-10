@@ -134,14 +134,24 @@ const CourseDetails = ({ from, list }) => {
 
   //validity
 
-  const [selectedValidity, setSelectedValidity] = useState({});
+  const [selectedValidity, setSelectedValidity] = useState('');
 
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-        setSelectedValidity(
-          course?.data?.validities[course?.data?.validities?.length - 1]
-        );
+
+        course?.data?.validities?.map((item, index) => {
+          if (item?.isRecommended) {
+            setSelectedValidity(item)
+          }
+        })
+        if (selectedValidity == '') {
+          setSelectedValidity(
+            course?.data?.validities[course?.data?.validities?.length - 1]
+          );
+        }
+
+
         if (location?.state?.selectedValidity) {
           setSelectedValidity(location?.state?.selectedValidity);
         }

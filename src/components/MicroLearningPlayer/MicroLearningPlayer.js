@@ -79,7 +79,7 @@ const MicroLearningPlayer = (
   useEffect(() => {
     if (videoRef.current) {
       if (from == "home-page") {
-        if (isActive && inView) {
+        if (isActive) {
           videoRef.current.play().catch((error) => {
             console.error("Video play error:", error);
           });
@@ -108,7 +108,7 @@ const MicroLearningPlayer = (
         }
       }
     }
-  }, [inView]);
+  }, [inView, isActive]);
 
   useEffect(() => {
     if (isPlaying) {
@@ -265,6 +265,8 @@ const MicroLearningPlayer = (
             }}
             onClick={toggleMute}
           >
+
+
             <span style={{ color: "white", fontSize: "15px" }}>
               {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
             </span>
