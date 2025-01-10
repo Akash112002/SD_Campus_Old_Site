@@ -212,17 +212,21 @@ export default function ValidityModal({
                           />
                         )}
                       </button>
-                      <div class="custom-checkbox-container">
+                      <div class="custom-checkbox-container" onClick={() => {
+                        setSelectedValidity(item)
+                      }}>
                         <input
                           type="checkbox"
                           name="option"
                           value="1"
-                          id="customCheckbox"
+                          // id={`customCheckbox-${index}`}
+
                           class="custom-checkbox"
                           checked={
                             item?.validityId == selectedValidity.validityId ||
                             item?.validityId == selectedValidity?.id
                           }
+
                         />
                         <label
                           for="customCheckbox"
