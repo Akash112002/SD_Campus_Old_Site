@@ -46,26 +46,26 @@ const Channel = () => {
         "https://www.youtube.com/channel/UCXi36lfrMGc3oH-OFC_1EtA?sub_confirmation=1",
     },
     {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_store_logo_1721484971.jpg",
-      title: "SD Store",
-      subs: "6K+",
-      videos: "200+",
-      subLink: "https://www.youtube.com/@sdstore_official",
-    },
-    {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-      title: "SD Sainik School",
+      title: "SD Sainik & JNV School",
       subs: "6K+",
       videos: "500+",
       subLink: "https://www.youtube.com/@sdsainikschool",
     },
     {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-      title: "SD JNV School",
-      subs: "3K+",
-      videos: "230+",
-      subLink: "https://www.youtube.com/@SDJNVST",
+      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdpublication-logo.png",
+      title: "SD Publication",
+      subs: "6K+",
+      videos: "200+",
+      subLink: "https://www.youtube.com/@sdpublication",
     },
+    // {
+    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
+    //   title: "SD JNV School",
+    //   subs: "3K+",
+    //   videos: "230+",
+    //   subLink: "https://www.youtube.com/@SDJNVST",
+    // },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
       title: "SD Study Abroad",
@@ -100,11 +100,11 @@ const Channel = () => {
             >
               <img src={item.img} alt="img" loading="lazy" />
               <h2>{item.title}</h2>
-              <div className="subs_videos">
+              {/* <div className="subs_videos">
                 <p>
                   {item.subs} Subscribers | {item.videos} Videos
                 </p>
-              </div>
+              </div> */}
 
               <button>
                 <MdOutlineTouchApp className="channel_icon" />

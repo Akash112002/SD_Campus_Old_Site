@@ -77,11 +77,10 @@ const SideBar = () => {
       {!isSmallScreen && (
         <div
           style={{ top: "0" }}
-          className={`sidebar3 ${
-            isSidebarExpanded
-              ? "open open-responsive visible"
-              : "not-open-responsive"
-          }`}
+          className={`sidebar3 ${isSidebarExpanded
+            ? "open open-responsive visible"
+            : "not-open-responsive"
+            }`}
         >
           <div className="sidebar-wrapper">
             {isSidebarExpanded && (
@@ -244,7 +243,7 @@ const SideBar = () => {
                           style={{ color: index2 == 3 ? "#b042f5" : "#000" }}
                         />
                         <Tooltip title="Exams" placement="right-end">
-                          Exams <GoLinkExternal />
+                          Notifications <GoLinkExternal />
                         </Tooltip>
                       </Link>
                     </li>
@@ -265,10 +264,11 @@ const SideBar = () => {
                           className="drawer_icon"
                           style={{ color: index2 == 4 ? "#b042f5" : "#000" }}
                         />
-                        <Tooltip title="Publication" placement="right-end">
-                          Publication <GoLinkExternal />
+                        <Tooltip title="Books" placement="right-end">
+                          Books <GoLinkExternal />
                         </Tooltip>
                       </Link>
+                      <span className="new_feature"> New</span>
                     </li>
 
                     <Divider />
