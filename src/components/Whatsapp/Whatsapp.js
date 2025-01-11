@@ -38,7 +38,7 @@ const Whatsapp = () => {
             </button>
             <p className="call-on-wp">
               Or Call us <MdOutlineRingVolume />{" "}
-              <a href="+917428394519">+917428394519 </a>
+              <a href="tel:+917428394519">+917428394519 </a>
             </p>
             <div className="floating-icon">
               <img
