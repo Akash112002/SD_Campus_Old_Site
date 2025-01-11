@@ -26,7 +26,7 @@ const Refer = () => {
           </button>
         </div>
         <div className="refer_right_side" data-aos="fade-up">
-          <img src={giftimg} alt="gifrcard" />
+          <img src={giftimg} alt="gifrcard" loading="lazy" />
         </div>
       </div>
     </>

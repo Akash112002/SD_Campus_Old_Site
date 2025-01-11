@@ -33,17 +33,19 @@ const SavedPosts = ({ url }) => {
               savedShortVideosData?.shorts?.map((item, index) => {
                 return (
                   <>
-                    <div key={index} onClick={() => {
-                      navigate(`/learning/short-learning/short/${item?.id}`);
-                    }}
+                    <div
+                      key={index}
+                      onClick={() => {
+                        navigate(`/learning/short-learning/short/${item?.id}`);
+                      }}
                     >
                       <div className="reel-container">
                         {" "}
-                        <div className="main-page-img-container">
+                        <div className="saved-page-video-container">
                           {" "}
                           <video
                             src={item?.urls[2]?.url}
-                            style={{ borderRadius: "5px" }}
+                            className="saved-particular-video"
                           />
                           {/* <img src={item.poster} alt="poster" /> */}
                           <div className="black-shadow2"></div>
@@ -72,6 +74,8 @@ const SavedPosts = ({ url }) => {
                 style={{
                   display: "flex",
                   justifyContent: "center",
+                  flexDirection: "column",
+                  gap: "10px",
                   alignItems: "center",
                 }}
               >

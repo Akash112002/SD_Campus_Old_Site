@@ -21,7 +21,6 @@ const MicroLearning = () => {
       const index = shortVideosData?.shorts?.find(
         (video) => video.id == videoId
       );
-      console.log(index);
 
       if (index) {
         shortVideosData?.shorts?.map((video, i) =>
@@ -45,11 +44,11 @@ const MicroLearning = () => {
     }
   }, []);
 
-  useEffect(() => {
-    if (shortVideosData) {
-      console.log("data", shortVideosData);
-    }
-  }, [shortVideosData]);
+  // useEffect(() => {
+  //   if (shortVideosData) {
+  //     console.log("data", shortVideosData);
+  //   }
+  // }, [shortVideosData]);
 
   const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth <= 768);
 
@@ -66,22 +65,6 @@ const MicroLearning = () => {
   }, []);
   const [currentIndex, setCurrentIndex] = useState(videoId ?? -1);
   const [currentIndexNumber, setCurrentIndexNumber] = useState(0);
-  console.log("Current", currentIndex, currentIndexNumber);
-
-  // const handleSwipe = (direction) => {
-  //     if (direction === "UP" && currentIndex < shortVideosData?.shorts?.length - 1) {
-  //         const newIndex = currentIndex + 1;
-  //         setCurrentIndex(newIndex);
-  //         console.log('woker', `/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`)
-  //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
-  //     } else if (direction === "DOWN" && currentIndex > 0) {
-  //         const newIndex = currentIndex - 1;
-  //         setCurrentIndex(newIndex);
-  //         navigate(`/learning/micro-learning/${shortVideosData?.shorts?[newIndex].id}`);
-  //     }
-  // };
-
-  // console.log(currentIndex)
 
   // Update URL when the index changes
   useEffect(() => {

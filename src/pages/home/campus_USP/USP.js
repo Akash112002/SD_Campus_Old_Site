@@ -7,7 +7,7 @@ import { HiOutlineUsers } from "react-icons/hi2";
 import { SlScreenSmartphone } from "react-icons/sl";
 import { HiOutlineUserGroup } from "react-icons/hi2";
 import circleline from "../../../assets/circleline.png";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const USP = () => {
   const navigate = useNavigate();
@@ -48,7 +48,12 @@ const USP = () => {
           </button>
         </div>
         <div className="usp_right_side" data-aos="fade-up">
-          <img src={circleline} alt="circlepng" className="circle_line" />
+          <img
+            src={circleline}
+            alt="circlepng"
+            className="circle_line"
+            loading="lazy"
+          />
           <div className="circle_container">
             <h2>100%</h2>
             <p>Focus on student overall growth</p>

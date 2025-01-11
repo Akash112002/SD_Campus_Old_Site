@@ -10,6 +10,7 @@ import { Viewer } from "@react-pdf-viewer/core";
 import { defaultLayoutPlugin } from "@react-pdf-viewer/default-layout";
 import "@react-pdf-viewer/core/lib/styles/index.css";
 import "@react-pdf-viewer/default-layout/lib/styles/index.css";
+import dppIcon from "../../../../../../assets/dpp.png";
 
 const DPP = ({ subjectData }) => {
   const { dppsOfBatch, getDPPs } = useContext(CoursesData);
@@ -124,7 +125,10 @@ const DPP = ({ subjectData }) => {
                   width: "100%",
                 }}
               >
-                No DPP Available
+                <div className="no-dpp">
+                  <img src={dppIcon} alt="dpp" />
+                  <p>No DPP Available</p>
+                </div>
               </div>
             )}
           </div>

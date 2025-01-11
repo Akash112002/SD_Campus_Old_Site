@@ -14,7 +14,6 @@ import facility3 from "../../../../assets/centers/facility3.png";
 import facility4 from "../../../../assets/centers/facility4.png";
 import facility5 from "../../../../assets/centers/facility5.png";
 import facility6 from "../../../../assets/centers/facility6.png";
-
 import { Parents } from "./parents/Parents";
 import BookCounselling from "../../../course_details/book_counselling/BookCounselling";
 import header1 from "../../../../assets/centers/header1.png";
@@ -29,15 +28,6 @@ const CenterDetail = () => {
   let first = false;
   useEffect(() => {
     if (!first) {
-      // console.log({
-      //   event: "view_page",
-      //   page: 'Offline Center',
-      //   // current_stream_id: item?.id,
-
-      //   ecommerce: {
-
-      //   },
-      // })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -49,11 +39,7 @@ const CenterDetail = () => {
 
         ecommerce: {},
       });
-      // console.log({
-      //   event: "view_offline_centres",
-      //   // current_stream_id: item?.id,
 
-      // })
       pushToDataLayer({
         ecommerce: null, // Clear the previous ecommerce object.
       });
@@ -117,7 +103,7 @@ const CenterDetail = () => {
                 <div className="left_img_container">
                   <div className="header_img_wrapper">
                     {" "}
-                    <img src={header1} alt="header1" />
+                    <img src={header1} alt="header1" loading="lazy" />
                     <div className="header_img_info">
                       <p>Experience SD Campus Center</p>
                       <button>
@@ -130,10 +116,10 @@ const CenterDetail = () => {
               </div>
               <div className="center_header_right">
                 <div className="right_img_container">
-                  <img src={header2} alt="" />
-                  <img src={header3} alt="" />
-                  <img src={header2} alt="" />
-                  <img src={header4} alt="" />
+                  <img src={header2} alt="img" loading="lazy" />
+                  <img src={header3} alt="img" loading="lazy" />
+                  <img src={header2} alt="img" loading="lazy" />
+                  <img src={header4} alt="img" loading="lazy" />
                 </div>
               </div>
             </div>
@@ -156,7 +142,7 @@ const CenterDetail = () => {
             <div className="why_sd_container">
               {whySD.map((item, index) => (
                 <div className="sd_container_box" key={index}>
-                  <img src={item.img} alt="" />
+                  <img src={item.img} alt="img" loading="lazy" />
                   <h2>{item.title}</h2>
                 </div>
               ))}

@@ -52,9 +52,9 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
   useEffect(() => {
     setUserDetails((prev) => ({
       ...prev,
-      utm_campaign: course?.batchName || title || Cookies.get('utm_campaign'),
-      utm_source: course?.batchName || Cookies.get('utm_source'),
-      utm_medium: Cookies.get('utm_medium'),
+      utm_campaign: course?.batchName || title || Cookies.get("utm_campaign"),
+      utm_source: course?.batchName || Cookies.get("utm_source"),
+      utm_medium: Cookies.get("utm_medium"),
     }));
   }, [utm_campaign, utm_source, utm_medium]);
 
@@ -189,10 +189,15 @@ const CounsilingPopup = ({ course, from, setOpen, title }) => {
             </div>
           </div>
           <div className="coun-popup-right">
-            <img src={counsiling} alt="img" />
+            <img src={counsiling} alt="img" loading="lazy" />
             {/* <IoMdClose className="coun-close-icon" /> */}
           </div>
-          <img src={starImg} alt="starImg" className="star-img" />
+          <img
+            src={starImg}
+            alt="starImg"
+            className="star-img"
+            loading="lazy"
+          />
         </div>
       </div>
     </>

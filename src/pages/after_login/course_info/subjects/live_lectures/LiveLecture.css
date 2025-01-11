@@ -331,7 +331,7 @@
   width: 100%;
   overflow: hidden;
   aspect-ratio: 16/9;
-  pointer-events: none;
+  /* pointer-events: none; */
 }
 
 .yt-embed-holder iframe {

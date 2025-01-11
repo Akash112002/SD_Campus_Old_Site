@@ -244,6 +244,7 @@ const TestSeriesCategory = ({ getAllTestSeries, testSeries }) => {
             {testSeries?.data?.length > 0 ? (
               testSeries?.data?.map((item, index) => (
                 <Suspense
+                  key={index}
                   fallback={
                     <Stack spacing={1}>
                       <Skeleton variant="rounded" width={270} height={170} />

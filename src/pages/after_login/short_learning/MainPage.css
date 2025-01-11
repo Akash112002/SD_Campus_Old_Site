@@ -20,7 +20,6 @@
   height: 45rem;
   overflow-y: scroll;
   scroll-snap-type: y mandatory;
-  position: relative;
 }
 
 /* .learning-box {
@@ -34,7 +33,6 @@
 
 .learning-box {
   height: 100vh;
-
   scroll-snap-align: start;
 }
 
@@ -51,17 +49,18 @@
   margin-left: 10px;
 }
 
-.learning-box-right div {
+.learnin-box-right-inner {
   display: flex;
   align-items: center;
   flex-direction: column;
   gap: 5px;
-  color: var(--textGray);
+  color: #000;
   cursor: pointer;
 }
 
 .micro-learning-icon {
   font-size: 1.4rem;
+  color: #000;
 }
 
 .learnig-descrip {
@@ -74,21 +73,21 @@
   color: #fff;
 }
 
-.learnig-descrip>div>img {
+.learnig-descrip > div > img {
   width: 2rem;
   border-radius: 50%;
   height: 2rem;
   width: 2rem;
 }
 
-.learnig-descrip>div {
+.learnig-descrip > div {
   display: flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
 
-.learnig-descrip>div>h2 {
+.learnig-descrip > div > h2 {
   font-size: 1rem;
 }
 
@@ -101,52 +100,64 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  top: 0%;
-  left: 42%;
+  top: 0px;
+  left: 43%;
   cursor: pointer;
   margin-top: 5px;
+  z-index: 2000;
 }
 
-.up-arrow-container,
+.up-arrow-container img,
 .down-arrow-container img {
   width: 8rem;
-  z-index: 5000;
-}
-
-.up-arrow-container img {
-  width: 8rem;
-  z-index: 5000;
 }
 
 .down-arrow-container {
-  position: fixed;
+  position: absolute;
   display: flex;
   justify-content: center;
   align-items: center;
   bottom: 0px;
-  left: 52%;
+  left: 43%;
   cursor: pointer;
   margin-top: 5px;
 }
 
 @media (max-width: 768px) {
-  .up-arrow-container {
-    top: 2%;
-    left: 39%;
+  .learning-box {
+    margin-top: 1rem;
+    margin-bottom: 1rem;
   }
 
-  .up-arrow-container,
+  .up-arrow-container img,
   .down-arrow-container img {
-    width: 7rem;
-  }
-
-  .down-arrow-container {
-    bottom: 0px;
-    left: 40%;
+    display: none;
   }
 
   .main-wrapper {
     padding: 0rem 0rem;
     margin-top: -1rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .main-wrapper {
+    padding: 8px;
+  }
+
+  .micro-learning-icon {
+    color: #fff;
+  }
+}
+
+@media (max-width: 350px) {
+  .learning-box {
+    margin-top: 0;
+    margin-bottom: 0rem;
+  }
+
+  .learning-box {
+    height: 75vh;
+    scroll-snap-align: start;
   }
 }

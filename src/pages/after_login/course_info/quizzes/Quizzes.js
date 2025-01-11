@@ -8,6 +8,7 @@ import LockPopupModal from "../../after_login_course_detail/lock-popup/LockPopup
 import { TfiMenuAlt } from "react-icons/tfi";
 import { IoMdCheckmarkCircleOutline } from "react-icons/io";
 import { IoTimeOutline } from "react-icons/io5";
+import toast, { Toaster } from "react-hot-toast";
 
 const Quizzes = ({
   batchId,
@@ -38,8 +39,69 @@ const Quizzes = ({
     navigate(`/login?source=${window?.location?.href}`);
   }
 
+  function formatDateTime(dateString) {
+    const months = [
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "May",
+      "Jun",
+      "Jul",
+      "Aug",
+      "Sep",
+      "Oct",
+      "Nov",
+      "Dec",
+    ];
+
+    // Parse the date string into a Date object
+    const [datePart, timePart] = dateString.split(" ");
+    const [day, month, year] = datePart.split("-").map(Number);
+    const [hours, minutes] = timePart.split(":").map(Number);
+
+    const date = new Date(year, month - 1, day, hours, minutes);
+
+    // Format the output
+    const formattedDate = `${date.getDate()} ${months[date.getMonth()]} ${
+      date.getHours() % 12 || 12
+    }:${date.getMinutes().toString().padStart(2, "0")} ${
+      date.getHours() >= 12 ? "PM" : "AM"
+    }`;
+
+    return formattedDate;
+  }
+
+  function isCurrentTimeGreaterThan(givenDateTime) {
+    // Parse the given date-time string
+    const [datePart, timePart] = givenDateTime.split(" ");
+    const [day, month, year] = datePart.split("-").map(Number);
+    const [hours, minutes, seconds] = timePart.split(":").map(Number);
+
+    // Create a Date object for the given date-time
+    const givenDate = new Date(year, month - 1, day, hours, minutes, seconds);
+
+    // Get the current date and time
+    const currentDate = new Date();
+
+    // Compare the two dates
+    return currentDate >= givenDate;
+  }
+
+  const handleQuizStart = (item) => {
+    if (isCurrentTimeGreaterThan(item?.quiz_created_at)) {
+      navigate(`/quiz-description/${item?.id}/${slug}`);
+    } else {
+      toast.dismiss();
+      toast.error(
+        `Quiz will start at ${formatDateTime(item?.quiz_created_at)}`
+      );
+    }
+  };
+
   return (
     <>
+      <Toaster />
       <div className="quiz_wrapper">
         {prePurchase && (
           <LockPopupModal
@@ -92,6 +154,45 @@ const Quizzes = ({
                           <span>{item?.quiz_duration} Min</span>
                         </p>
                       </div>
+                      <div className="quiz_start">
+                        Start on :{" "}
+                        <span>
+                          <span
+                            style={{
+                              background: "rgba(246, 248, 249, 1)",
+                              borderRadius: "2px 0 0 2px",
+                            }}
+                          >
+                            {
+                              formatDateTime(item?.quiz_created_at)?.split(
+                                " "
+                              )[0]
+                            }{" "}
+                            {
+                              formatDateTime(item?.quiz_created_at)?.split(
+                                " "
+                              )[1]
+                            }
+                          </span>
+                          <span
+                            style={{
+                              background: "rgb(242, 236, 255)",
+                              borderRadius: "0 2px 2px 0",
+                            }}
+                          >
+                            {
+                              formatDateTime(item?.quiz_created_at)?.split(
+                                " "
+                              )[2]
+                            }{" "}
+                            {
+                              formatDateTime(item?.quiz_created_at)?.split(
+                                " "
+                              )[3]
+                            }
+                          </span>
+                        </span>
+                      </div>
                       <div className="quizz_lower">
                         {/* <p>
                         <strong>Medium :</strong>{" "}
@@ -103,28 +204,24 @@ const Quizzes = ({
                       </p> */}
 
                         <h4>{item?.quiz_title}</h4>
-                        {/* <p>
-                        <strong>StartAt :</strong> {item?.quiz_created_at}
-                      </p>
-                      <p>
-                        <strong>Negative Marking :</strong>{" "}
-                        {item?.is_negative == true ? item?.negativeMarks : "No"}
-                      </p> */}
 
-                        <NavLink
-                          to={`/quiz-description/${item?.id}/${slug}`}
-                          // to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US"
+                        <a
+                        // to={`/quiz-description/${item?.id}/${slug}`}
+                        // to="https://play.google.com/store/apps/details?id=com.sdcampus.app&hl=en_IN&gl=US"
                         >
                           <button
-                          // onClick={() => navigate(`/quiz-page/${item?._id}`)}
+                            onClick={() => {
+                              handleQuizStart(item);
+                            }}
+                            // navigate(`/quiz-page/${item?._id}`)}
                           >
                             Start Test
                           </button>
-                        </NavLink>
+                        </a>
                       </div>
                     </div>
                   ))
-                : "Test Not Found"}
+                : "No Quizzes Found"}
             </div>
           </div>
 

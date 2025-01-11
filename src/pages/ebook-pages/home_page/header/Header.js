@@ -93,7 +93,7 @@ const Header = ({ categoryId, from }) => {
     };
   }, []);
 
-  const [currentIndex, setCurrentIndex] = useState(-1)
+  const [currentIndex, setCurrentIndex] = useState(-1);
   return (
     <>
       <div className="header_wrapper">
@@ -105,7 +105,7 @@ const Header = ({ categoryId, from }) => {
                   className="cat_item"
                   // style={{ background: "red" }}
                   onMouseEnter={() => {
-                    setCurrentIndex(index)
+                    setCurrentIndex(index);
                     toggleDropdown({
                       cat: {
                         icon: item.icon,
@@ -114,11 +114,10 @@ const Header = ({ categoryId, from }) => {
                         metaTitle: item.metaTitle,
                       },
                       child: item.childCat,
-                    })
-                  }
-                  }
+                    });
+                  }}
                   onMouseLeave={() => {
-                    setCurrentIndex(-1)
+                    setCurrentIndex(-1);
                   }}
                   onClick={() => setIsOpen(!isOpen)}
                   key={index}
@@ -128,7 +127,6 @@ const Header = ({ categoryId, from }) => {
                     className="category_title"
                     id={`cat-item-${index}`}
                     onMouseLeave={() => {
-
                       function getPositionXY(element) {
                         let rect = document
                           .getElementById(`cat-item-${index}`)
@@ -229,6 +227,7 @@ const Header = ({ categoryId, from }) => {
                             <img
                               src={currentChildCat?.cat?.icon}
                               alt={currentChildCat?.cat?.title}
+                              loading="lazy"
                             />
                             {currentChildCat?.cat?.metaTitle !== "" && (
                               <p style={{ fontWeight: "500" }}>
@@ -248,13 +247,13 @@ const Header = ({ categoryId, from }) => {
             style={{ border: "1px solid #dfdfdf" }}
             className="header_line"
           ></p>
-        </div >
+        </div>
 
         <div className="header_bottom">
           <div className="header_bottom_banner" style={{ cursor: "pointer" }}>
             {from != "bookdetails" && banner?.data.length > 0 ? (
               <Slider {...settings}>
-                {banner?.data?.map((item, index) => {
+                {banner?.data?.map((item) => {
                   // console.log(item)
                   const encoded = btoa(item.linkWith?.id);
                   return (
@@ -263,7 +262,11 @@ const Header = ({ categoryId, from }) => {
                         <a
                           href={`/p/${item?.category?.slug}/${item?.linkWith.slug}`}
                         >
-                          <img src={item?.icon} alt={item?.title} />
+                          <img
+                            src={item?.icon}
+                            alt={item?.title}
+                            loading="lazy"
+                          />
                         </a>
                       ) : item.link === "category" ? (
                         <a
@@ -281,11 +284,19 @@ const Header = ({ categoryId, from }) => {
                             );
                           }}
                         >
-                          <img src={item?.icon} alt={item?.title} />
+                          <img
+                            src={item?.icon}
+                            alt={item?.title}
+                            loading="lazy"
+                          />
                         </a>
                       ) : (
                         <a href="#">
-                          <img src={item?.icon} alt={item?.title} />
+                          <img
+                            src={item?.icon}
+                            alt={item?.title}
+                            loading="lazy"
+                          />
                         </a>
                       )}
                     </div>
@@ -297,7 +308,7 @@ const Header = ({ categoryId, from }) => {
             )}
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

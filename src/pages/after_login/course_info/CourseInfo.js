@@ -7,6 +7,7 @@ import MultipleTabs from "../multiple_tabs/MultipleTabs";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 import { IoShareSocialOutline } from "react-icons/io5";
+import BatchExpire from "../../../components/Batch_Expire/BatchExpire";
 
 const CourseInfo = ({ from, test }) => {
   const location = useLocation();
@@ -30,10 +31,20 @@ const CourseInfo = ({ from, test }) => {
 
   //share modal
   const [showShareModal, setShowShareModal] = useState(false);
+
+  //expiry Modal
+  const [showExpiry, setShowExpiry] = useState(true);
+
   return (
     <>
       {from !== "after-login" && <Navbar />}
       {/* {from == 'after-login' && <SideBar />} */}
+      {showExpiry && myCourseByBatchId?.daysLeft < 8 && (
+        <BatchExpire setShowExpiry={setShowExpiry} data={myCourseByBatchId} />
+      )}
+      {/* {true && (
+        <BatchExpire setShowExpiry={setShowExpiry} data={myCourseByBatchId} />
+      )} */}
       <Wrapper>
         <div className="courseinfo_wrapper">
           <p style={{ fontWeight: "500" }}>

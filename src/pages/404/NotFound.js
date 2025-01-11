@@ -13,7 +13,12 @@ const NotFound404 = () => {
       <Navbar />
       <div className="NotFound404_parent">
         <div className="NotFound404_child">
-          <img src={not_found_404} style={{ height: 400 }} />
+          <img
+            src={not_found_404}
+            style={{ height: 400 }}
+            loading="lazy"
+            alt="img"
+          />
           <Button
             sx={{
               borderRadius: "20px",

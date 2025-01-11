@@ -5,6 +5,11 @@ import NotFound from "../../../components/NotFound/NotFound";
 import { useNavigate } from "react-router-dom";
 import { IoCalendarOutline } from "react-icons/io5";
 import { Skeleton, Stack } from "@mui/material";
+import Access from "../../../components/Access/Access";
+import JoinUs from "../../../components/Join_us/JoinUs";
+import { MdOutlineLockClock } from "react-icons/md";
+import OfferingCourses from "../../../components/Offering_Courses/OfferingCourses";
+import LearningSlide from "../../../components/Quick_Learning_Slide/LearningSlide";
 
 const PaidCourses = ({ from }) => {
   const {
@@ -25,7 +30,7 @@ const PaidCourses = ({ from }) => {
   let loaderArr = [1, 2, 3, 4];
   return (
     <>
-      <div>
+      <div className="after-login-mycourse-wrapper">
         <div className="new_courses_container">
           <Wrapper>
             {!loadingForMyCourse ? (
@@ -33,7 +38,7 @@ const PaidCourses = ({ from }) => {
                 <div className="mycourse_container">
                   {paidMycourses?.length > 0 ? (
                     paidMycourses?.map((item, index) => (
-                      <div className="mycourses_box">
+                      <div className="mycourses_box" key={index}>
                         <img src={item?.banner} alt="cover" />
                         <div className="mycourse_description">
                           <h2>
@@ -70,16 +75,44 @@ const PaidCourses = ({ from }) => {
                               </span>
                             </span>{" "}
                           </p>
+
+                          {item?.daysLeft < 8 && item?.daysLeft > 0 && (
+                            <p className="batch-expire-text">
+                              <span>
+                                <MdOutlineLockClock className="lock-timer" />
+                              </span>
+                              <span>
+                                Batch Expiring In {item?.daysLeft} Days
+                              </span>
+                            </p>
+                          )}
+                          {item?.daysLeft < 1 && (
+                            <p className="batch-expire-text">
+                              <span>
+                                <MdOutlineLockClock className="lock-timer" />
+                              </span>
+                              <span>Batch Expired </span>
+                            </p>
+                          )}
                         </div>
                         <div
                           onClick={() => {
                             if (from == "after-login") {
-                              navigate(`/learning/my-courses/c/${item?.slug}`, {
-                                state: {
-                                  id: item?.batchId,
-                                  slug: item?.slug,
-                                },
-                              });
+                              if (item?.daysLeft < 1) {
+                                navigate(
+                                  `/learning/${item?.slug}/add-validity`
+                                );
+                              } else {
+                                navigate(
+                                  `/learning/my-courses/c/${item?.slug}`,
+                                  {
+                                    state: {
+                                      id: item?.batchId,
+                                      slug: item?.slug,
+                                    },
+                                  }
+                                );
+                              }
                             } else {
                               navigate(`/my-courses/c/${item?.slug}`, {
                                 state: {
@@ -90,7 +123,12 @@ const PaidCourses = ({ from }) => {
                             }
                           }}
                         >
-                          <button>Let's Study</button>
+                          <button>
+                            {" "}
+                            {item?.daysLeft < 1
+                              ? "Extend Validity"
+                              : "Let's Study"}
+                          </button>
                         </div>
                       </div>
                     ))
@@ -104,6 +142,7 @@ const PaidCourses = ({ from }) => {
                 {loaderArr?.map((item, index) => {
                   return (
                     <Stack
+                      key={index}
                       direction="row"
                       sx={{ width: "100%", paddingLeft: "20px" }}
                     >
@@ -160,6 +199,16 @@ const PaidCourses = ({ from }) => {
             // slug={slug}
             // from="course"
             /> */}
+
+            {!paidMycourses?.length == 0 && (
+              <div className="no-course-data">
+                {" "}
+                <LearningSlide />
+                <Access />
+                <OfferingCourses />
+                <JoinUs />
+              </div>
+            )}
           </Wrapper>
         </div>
       </div>

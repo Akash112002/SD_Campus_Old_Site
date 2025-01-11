@@ -5,7 +5,7 @@ import "./NewAccordian.css";
 const faqs = [
   {
     question: "What courses do you offer?",
-    answer: `We offer courses across competitive exams like teaching, entrance, defence, and others`,
+    answer: `We offer courses across competitive exams like teaching, entrance, defence, and others.`,
   },
   {
     question: "How do I enroll in a course?",
@@ -142,7 +142,7 @@ const NewAccordian = ({ title, data }) => {
                 <h4 className="faq-title">
                   {title
                     ? "Have Any Questions?"
-                    : "Frequesntly Asked Questions"}
+                    : "Frequently Asked Questions"}
                 </h4>
                 {faqContent?.map((faq, index) => {
                   return (

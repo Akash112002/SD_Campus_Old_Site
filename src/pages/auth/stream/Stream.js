@@ -3,22 +3,21 @@ import "./Stream.css";
 import { CoursesData } from "../../../context/courses/Courses";
 import { NavLink, useNavigate, useSearchParams } from "react-router-dom";
 const Stream = () => {
-
   const [searchParams, setSearchParams] = useSearchParams();
-  const refer = searchParams.get('refer')
+  const refer = searchParams.get("refer");
   const navigate = useNavigate();
-  const { updateUserStream, updateUserlanguage, getAllCategory, category } = useContext(CoursesData);
+  const { updateUserStream, updateUserlanguage, getAllCategory, category } =
+    useContext(CoursesData);
   const [language, setLanguage] = useState("");
   const [streamList, setStreamList] = useState([]);
   const isLoggedIn = localStorage.getItem("isLoggedIn");
   useEffect(() => {
     if (isLoggedIn) {
-      getAllCategory()
+      getAllCategory();
     } else {
-      navigate(`/login?source=${window?.location?.href}`)
+      navigate(`/login?source=${window?.location?.href}`);
     }
-
-  }, [])
+  }, []);
 
   const handleStreammList = (data) => {
     setStreamList(data?.name);
@@ -41,11 +40,19 @@ const Stream = () => {
         <div className="lang_wrapper">
           <h2>Choose your medium</h2>
           <div className="lang_container">
-            <div className="english" style={{ border: language == 'en' ? '2px solid black' : '' }} onClick={() => setLanguage("en")}>
+            <div
+              className="english"
+              style={{ border: language == "en" ? "2px solid black" : "" }}
+              onClick={() => setLanguage("en")}
+            >
               <p className="lang">A</p>
               <p>English</p>
             </div>
-            <div className="hindi" style={{ border: language == 'hi' ? '2px solid black' : '' }} onClick={() => setLanguage("hi")}>
+            <div
+              className="hindi"
+              style={{ border: language == "hi" ? "2px solid black" : "" }}
+              onClick={() => setLanguage("hi")}
+            >
               <p className="lang">अ</p>
               <p>Hindi</p>
             </div>
@@ -59,12 +66,14 @@ const Stream = () => {
               <div
                 className="stream_box"
                 key={index}
-                style={{ border: item?.name == streamList ? '2px solid black' : '' }}
+                style={{
+                  border: item?.name == streamList ? "2px solid black" : "",
+                }}
                 onClick={() => {
                   handleStreammList(item);
                 }}
               >
-                <img src={item?.banner} alt="" />
+                <img src={item?.banner} alt="" loading="lazy" />
                 <p>{item?.name}</p>
               </div>
             ))}

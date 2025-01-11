@@ -8,9 +8,8 @@ import { useNavigate, useParams } from "react-router-dom";
 import ExamsBox from "../../../components/Exams_Box/ExamsBox";
 import Navbar from "../../../components/Navbar/Navbar";
 import Footer from "../../../components/Footer/Footer";
-import { HeadProvider, Title, Link, Meta } from 'react-head';
+import { HeadProvider, Title, Link, Meta } from "react-head";
 const JobPage = () => {
-
   const {
     latestBlogs,
     getLatestBlogs,
@@ -29,7 +28,8 @@ const JobPage = () => {
     getCourses(categorySlug, 2);
   }, []);
   // console.log("Per", courses)
-  const title = latestBlogs?.blogs[0]?.category?.title + ":" + latestBlogs?.blogs[0]?.title
+  const title =
+    latestBlogs?.blogs[0]?.category?.title + ":" + latestBlogs?.blogs[0]?.title;
   return (
     <>
       <HeadProvider>
@@ -38,23 +38,44 @@ const JobPage = () => {
         <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="https://www.sdcampus.com/site.webmanifest" />
         <Title>{title}</Title>
-        <Meta name="description" content={latestBlogs?.blogs?.map((item) => item.title)} />
-        <Meta name="keywords" content={latestBlogs?.blogs?.map((item) => item.title)} />
-        <Meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <Meta
+          name="description"
+          content={latestBlogs?.blogs?.map((item) => item.title)}
+        />
+        <Meta
+          name="keywords"
+          content={latestBlogs?.blogs?.map((item) => item.title)}
+        />
+        <Meta
+          name="robots"
+          content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+        />
         <Link rel="canonical" href={window.location.href} />
         <Meta property="og:locale" content="en_US" />
         <Meta property="og:site_name" content="SD Campus" />
         <Meta property="og:type" content="website" />
         <Meta property="og:title" content={title} />
-        <Meta property="og:description" content={latestBlogs?.blogs?.map((item) => item.title)} />
-        <Meta property="og:image" content={latestBlogs?.blogs[0]?.featuredImage} />
+        <Meta
+          property="og:description"
+          content={latestBlogs?.blogs?.map((item) => item.title)}
+        />
+        <Meta
+          property="og:image"
+          content={latestBlogs?.blogs[0]?.featuredImage}
+        />
         <Meta property="og:image:width" content="560" />
         <Meta property="og:image:height" content="292" />
         <Meta property="og:url" content={window.location.href} />
         <Meta name="twitter:card" content="summary_large_image" />
         <Meta name="twitter:title" content={title} />
-        <Meta name="twitter:description" content={latestBlogs?.blogs?.map((item) => item.title)} />
-        <Meta name=" twitter:image" content={latestBlogs?.blogs[0]?.featuredImage} />
+        <Meta
+          name="twitter:description"
+          content={latestBlogs?.blogs?.map((item) => item.title)}
+        />
+        <Meta
+          name=" twitter:image"
+          content={latestBlogs?.blogs[0]?.featuredImage}
+        />
       </HeadProvider>
 
       <Navbar />
@@ -89,7 +110,7 @@ const JobPage = () => {
         <p style={{ border: "1px solid #efefef" }}></p>
         <Wrapper>
           <div className="jobpage_lower_container">
-            <div className="jobpage_left" >
+            <div className="jobpage_left">
               {/* <Latest_Articles blog={particularCategoryBlogs} /> */}
               <ExamsBox
                 title={
@@ -127,16 +148,11 @@ const JobPage = () => {
                       })
                     }
                   >
-                    <img src={item.img} alt="" />
+                    <img src={item.img} alt="img" loading="lazy" />
                     <p>{item.title}</p>
                   </div>
                 ))}
               </div>
-
-              {/* <div className="blog_youtube">
-                <p>Youtube ─────────</p>
-                <ReactPlayer width={"100%"} height={300} url="video.mp4" />
-              </div> */}
 
               <div className="job_courses">
                 <p>Courses ─────────</p>

@@ -19,7 +19,7 @@ const UGC_Exam = ({ data, imgSrc }) => {
             </button>
           </div>
           <div className="ugc_net_right">
-            <img src={imgSrc} alt="ugcImg" />
+            <img src={imgSrc} alt="ugcImg" loading="lazy" />
           </div>
         </div>
       </div>

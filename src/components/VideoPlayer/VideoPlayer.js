@@ -144,10 +144,9 @@ const format = (seconds) => {
 
 let count = 0;
 
-function VideoPlayer({ link, type, title }) {
-  console.log(type)
+function VideoPlayer({ link, type, title, source, platform, showControls }) {
   const classes = useStyles();
-  const [showControls, setShowControls] = useState(false);
+  // const [showControls, setShowControls] = useState(false);
   // const [count, setCount] = useState(0);
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [timeDisplayFormat, setTimeDisplayFormat] = React.useState("normal");
@@ -161,7 +160,7 @@ function VideoPlayer({ link, type, title }) {
     played: 0,
     duration: 0,
     playbackRate: 1.0,
-    volume: 20,
+    volume: 1,
     loop: false,
     seeking: false,
   });
@@ -174,7 +173,6 @@ function VideoPlayer({ link, type, title }) {
     playing,
     controls,
     light,
-
     muted,
     loop,
     playbackRate,
@@ -316,6 +314,57 @@ function VideoPlayer({ link, type, title }) {
     };
   }, []);
 
+
+
+  const [videoUrl, setVideoUrl] = useState(null);
+
+
+
+  useEffect(() => {
+
+    if (link) {
+      if (platform !== 'yt') {
+        const fetchVideoInChunks = async () => {
+          try {
+            const response = await fetch(link);
+            if (!response.ok) {
+              throw new Error("Failed to fetch video");
+            }
+
+
+            const reader = response.body.getReader();
+            const stream = new ReadableStream({
+              start(controller) {
+                function push() {
+                  reader.read().then(({ done, value }) => {
+                    if (done) {
+                      controller.close();
+                      return;
+                    }
+                    controller.enqueue(value);
+                    push();
+                  });
+                }
+                push();
+              },
+            });
+
+            const blob = await new Response(stream).blob();
+            const blobUrl = URL.createObjectURL(blob);
+            setVideoUrl(blobUrl);
+          } catch (error) {
+            console.error("Error loading video in chunks:", error);
+          }
+        };
+
+        fetchVideoInChunks();
+      }
+      else {
+        setVideoUrl(link)
+      }
+    }
+  }, [link]);
+
   return (
     <>
       {/* <AppBar position="fixed">
@@ -338,6 +387,9 @@ function VideoPlayer({ link, type, title }) {
           className={classes.playerWrapper}
           style={{
             height:
+              // source == "knowmore"
+              //   ? "40rem"
+              //   :
               type == "Recorded"
                 ? widthOfscreen < 426
                   ? "400px"
@@ -345,15 +397,16 @@ function VideoPlayer({ link, type, title }) {
                 : widthOfscreen < 787
                   ? "450px"
                   : "600px",
-            // borderRadius: '20px',
+            borderRadius: "10px",
             overflow: "hidden",
+            // width: source == "knowmore" ? "40rem" : "100%",
           }}
         >
           <ReactPlayer
             ref={playerRef}
             width="100%"
             height="100%"
-            url={link}
+            url={videoUrl}
             pip={pip}
             playing={playing}
             controls={false}
@@ -378,6 +431,8 @@ function VideoPlayer({ link, type, title }) {
             logo={logo}
             type={type}
             title={title}
+            controls={showControls}
+            platform={platform}
             ref={controlsRef}
             onSeek={handleSeekChange}
             onSeekMouseDown={handleSeekMouseDown}
@@ -417,7 +472,11 @@ function VideoPlayer({ link, type, title }) {
                 }}
                 elevation={3}
               >
-                <img crossOrigin="anonymous" src={bookmark.image} />
+                <img
+                  crossOrigin="anonymous"
+                  src={bookmark.image}
+                  loading="lazy"
+                />
                 <Typography variant="body2" align="center">
                   bookmark at {bookmark.display}
                 </Typography>

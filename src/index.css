@@ -17,7 +17,6 @@
   --dimBlack: #333333;
   --textWhite: #ffffff;
   --textGray: #626262;
-
   --campPrimary: #27005d;
   --campSecondary: #ff0060;
   --sectionBg: #ebffcf;
@@ -71,7 +70,7 @@ body::-webkit-scrollbar {
 
 .after_login_channel_Container::-webkit-scrollbar {
   width: 1px;
-  height: 10px;
+  height: 3px;
   /* background: var(--primaryColor); */
 }
 
@@ -106,5 +105,9 @@ li {
 }
 
 .css-18rhzfs {
-  border-radius: 0px !important;
+  border-radius: 0 !important;
+}
+
+.makeStyles-playerWrapper-1 {
+  border-radius: 8px !important;
 }

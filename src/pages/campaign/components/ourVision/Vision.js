@@ -24,13 +24,13 @@ const Vision = () => {
               </p>
             </div>
             <div className="vision_right">
-              <img src={vissionImg} alt="vissionImg" />
+              <img src={vissionImg} alt="vissionImg" loading="lazy" />
             </div>
           </div>
           <div className="mission">
             <div className="mission_left">
               {" "}
-              <img src={MissionImg} alt="missionImg" />
+              <img src={MissionImg} alt="missionImg" loading="lazy" />
             </div>
             <div className="mission_right">
               {" "}

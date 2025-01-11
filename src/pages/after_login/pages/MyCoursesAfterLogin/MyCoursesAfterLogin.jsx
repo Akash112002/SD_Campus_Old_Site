@@ -22,7 +22,8 @@ const MyCoursesAfterLogin = () => {
   let data = localStorage?.getItem("reloadquiz-data");
   useEffect(() => {
     if (data) {
-      navigate("/learning/my-courses/1");
+      localStorage.setItem('index', 1)
+      navigate("/learning/my-courses");
       attemptQuiz(JSON.parse(data));
       localStorage?.removeItem("reloadquiz-data");
     }

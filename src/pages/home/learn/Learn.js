@@ -2,7 +2,7 @@ import React from "react";
 import "./Learn.css";
 import playstore from "../../../assets/playstore2.png";
 import mobile from "../../../assets/mobile.png";
-import { Navigate, useNavigate, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Learn = () => {
   const navigate = useNavigate();
@@ -26,11 +26,12 @@ const Learn = () => {
                   window.location.href =
                     "https://play.google.com/store/apps/details?id=com.sdcampus.app&pcampaignid=web_share";
                 }}
+                loading="lazy"
               />
             </div>
           </div>
           <div className="learn_right" data-aos="fade-up">
-            <img src={mobile} alt="mobile" />
+            <img src={mobile} alt="mobile" loading="lazy" />
           </div>
         </div>
       </div>

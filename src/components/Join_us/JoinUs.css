@@ -1,0 +1,16 @@
+.join_us2 {
+  width: 100%;
+  height: 180px;
+  border: 1px solid #eee;
+  border-radius: 10px;
+}
+
+.join_us2_title {
+  padding: 10px 20px;
+}
+
+.social_media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

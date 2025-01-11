@@ -22,8 +22,18 @@ const Testimonials = ({ data }) => {
               <div className="camp-testi-box" key={index}>
                 <div className="camp-testi-left">
                   <div className="testi-quote">
-                    <img className="upper-quote" src={upper} alt="upper" />
-                    <img className="lower-quote" src={lower} alt="lower" />
+                    <img
+                      className="upper-quote"
+                      src={upper}
+                      alt="upper"
+                      loading="lazy"
+                    />
+                    <img
+                      className="lower-quote"
+                      src={lower}
+                      alt="lower"
+                      loading="lazy"
+                    />
                   </div>
 
                   <div className="camp-testi-left-upper">

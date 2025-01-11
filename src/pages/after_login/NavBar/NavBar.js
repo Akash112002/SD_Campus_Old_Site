@@ -240,7 +240,7 @@ const NavBar = ({ from, width }) => {
             </div>
           </div> */}
 
-          <div className="notification-dropdown-container">
+          <div className="notification-dropdown-container" ref={popupRef}>
             <div className="menu_section" onClick={toggleVisibility}>
               <ul>
                 <li>
@@ -266,7 +266,7 @@ const NavBar = ({ from, width }) => {
             {isVisible && (
               <div
                 className="notification-dropdown"
-                onClick={handleClickOutside}
+                // onClick={handleClickOutside}
                 // ref={popupRef}
               >
                 <ul>
@@ -433,8 +433,10 @@ const NavBar = ({ from, width }) => {
                     }}
                     onClick={() => {
                       if (from == "after-login") {
-                        navigate("/learning/my-courses/1");
+                        localStorage.setItem("index", 1);
+                        navigate("/learning/my-courses");
                       } else {
+                        localStorage.setItem("index", 1);
                         navigate("/learning/my-courses");
                       }
                     }}

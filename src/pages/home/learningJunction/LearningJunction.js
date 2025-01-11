@@ -16,10 +16,10 @@ const LearningJunction = () => {
   ];
 
   const { getBlogs, blog } = useContext(CoursesData);
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   useEffect(() => {
     // getBlogs()
-  }, [])
+  }, []);
   return (
     <>
       <div className="junction_wrapper" data-aos="fade-right">
@@ -33,15 +33,15 @@ const LearningJunction = () => {
           </p>
         </div>
         <div className="learning_junction_container">
-          {blog?.map((item, index) => (<div className="junction_box" key={index}>
-            <img src={junction_details[0]?.img} alt="" />
-            {/* <img src={item.img} alt="" /> */}
-            <h1>{item.title?.rendered}</h1>
-            <h1>{item.description}</h1>
-            {/* <p>{item.description}</p> */}
-            {/* <button className="read_more_btn" onClick={() => { navigate(`/blog/${item?.id}`) }}>Read More ➜</button> */}
-            <button className="read_more_btn"  >Read More ➜</button>
-          </div>
+          {blog?.map((item, index) => (
+            <div className="junction_box" key={index}>
+              <img src={junction_details[0]?.img} alt="img" loading="lazy" />
+
+              <h1>{item.title?.rendered}</h1>
+              <h1>{item.description}</h1>
+
+              <button className="read_more_btn">Read More ➜</button>
+            </div>
           ))}
         </div>
         <NavLink to="/blog" target="_blank">

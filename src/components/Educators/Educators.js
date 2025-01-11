@@ -54,7 +54,7 @@ const Educators = ({ from, list }) => {
                     transition: "all 1s",
                   }}
                 >
-                  <img src={item.profilePhoto} alt="profile" />
+                  <img src={item.profilePhoto} alt="profile" loading="lazy" />
                   <div className="details">
                     <p className="name">
                       {item.name ? item?.name : item?.FullName}
@@ -89,6 +89,7 @@ const Educators = ({ from, list }) => {
                     src={item.profilePhoto}
                     alt="profile"
                     style={{ height: "10rem" }}
+                    loading="lazy"
                   />
                   <div className="details">
                     <p className="name">

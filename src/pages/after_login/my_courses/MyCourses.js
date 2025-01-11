@@ -89,7 +89,7 @@ const MyCourses = ({ from }) => {
                       key={index}
                       data-aos="fade-left"
                     >
-                      <img src={item?.banner} alt="cover" />
+                      <img src={item?.banner} alt="cover" loading="lazy" />
                       <div className="mycourse_description">
                         <h2>
                           {item.batchName?.slice(0, 10)}

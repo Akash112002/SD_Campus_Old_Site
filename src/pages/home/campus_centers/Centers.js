@@ -10,7 +10,7 @@ const Centers = () => {
     <>
       <div className="center_container">
         <div className="center-img">
-          <img alt="ceter" src={center} />
+          <img alt="center" src={center} loading="lazy" />
           <div className="center_upper">
             <h1>
               Explore SD <span>Campus Offline Centers</span>

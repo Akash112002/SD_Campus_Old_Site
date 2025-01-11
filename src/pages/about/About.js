@@ -32,7 +32,7 @@ const About = () => {
             </p>
           </div>
           <div className="about_right">
-            <img src={logo} alt="" />
+            <img src={logo} alt="about" loading="lazy" />
             <h1>SD CAMPUS</h1>
           </div>
         </div>

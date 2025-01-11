@@ -33,13 +33,18 @@ const OnlinePrepare = () => {
               target="_blank"
             >
               {" "}
-              <img src={storeIcon} />
+              <img src={storeIcon} alt="store" loading="lazy" />
             </NavLink>
           </div>
 
-          <img className="arrow-icon" src={arrrowIcon} />
+          <img
+            className="arrow-icon"
+            src={arrrowIcon}
+            alt="arrow"
+            loading="lazy"
+          />
           <div className="online_prepare_right">
-            <img src={appImg} />
+            <img src={appImg} alt="app" loading="lazy" />
           </div>
         </div>
       </div>

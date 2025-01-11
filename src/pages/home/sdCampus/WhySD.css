@@ -272,6 +272,10 @@
     gap: 1rem;
   }
 
+  .right_side > button {
+    font-size: 0.8rem;
+  }
+
   .phone {
     top: 12rem;
     left: 1.5rem;

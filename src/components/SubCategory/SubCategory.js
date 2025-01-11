@@ -84,23 +84,24 @@ const SubCategory = ({ data, from }) => {
   //navigation
   const containerRef = useRef(null);
   const handleArrowClick = (direction) => {
-    if (!data?.subCategories?.length) return;
+    if (!containerRef.current) return;
 
-    const newIndex = direction === "left" ? Math.max(index - 1, -1) : Math.min(index + 1, data.subCategories.length - 1);
-    setIndex(newIndex);
+    // Determine the scroll amount
+    const scrollAmount = containerRef.current.offsetWidth / 2; // Scroll half the container's width
 
-    const targetElement = containerRef.current.querySelectorAll(".sub_cat_parent > div")[newIndex + 1]; // +1 for "All"
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth", inline: "center" });
-    }
+    // Scroll left or right based on direction
+    containerRef.current.scrollBy({
+      left: direction === "left" ? -scrollAmount : scrollAmount,
+      behavior: "smooth",
+    });
   };
   const navigate = useNavigate();
   return (
     <>
-      <div className="category-left-icon" onClick={() => handleArrowClick("left")}>
+      {data?.subCategories?.length > 2 && <div className="category-left-icon" onClick={() => handleArrowClick("left")}>
         {" "}
         <FaCircleChevronLeft className="category-left-icon" />
-      </div>
+      </div>}
       {data?.subCategories?.length > 0 && (
         <div className={`sub_cat_parent ${isFixed ? "sub_cat_fixed" : ""}`} ref={containerRef}>
           <div
@@ -199,9 +200,9 @@ const SubCategory = ({ data, from }) => {
           })}
         </div>
       )}
-      <div className="category-right-icon" onClick={() => handleArrowClick("right")}>
+      {data?.subCategories?.length > 2 && <div className="category-right-icon" onClick={() => handleArrowClick("right")}>
         <FaCircleChevronRight />
-      </div>
+      </div>}
     </>
   );
 };

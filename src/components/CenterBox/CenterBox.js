@@ -40,7 +40,7 @@ const CenterBox = () => {
           {center_details.map((item, index) => (
             <div className="center_box" key={index}>
               <div className="center_box_upper">
-                <img src={item.img} alt="centerPic" />
+                <img src={item.img} alt="centerPic" loading="lazy" />
                 <div className="center_box_details">
                   <h2>{item.title}</h2>
                   <p>
