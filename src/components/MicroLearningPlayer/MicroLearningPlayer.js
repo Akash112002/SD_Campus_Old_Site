@@ -25,9 +25,25 @@ import { FaWhatsappSquare } from "react-icons/fa";
 import Menu from "../../pages/after_login/short_learning/Menu";
 import CommentModal from "../../pages/after_login/short_learning/CommentModal";
 import ReportBox from "../../pages/after_login/short_learning/ReportBox";
+import { pushToDataLayer } from "../../gtm/gtm";
+import { Tooltip } from "@mui/material";
+import { IoPlayOutline } from "react-icons/io5";
+import { MdBookmarkAdded } from "react-icons/md";
+import cmnt from "../../assets/short-learning/cmnt.png";
 
 const MicroLearningPlayer = (
-  { src, data, from, currentIndex, setCurrentIndexNumber, currInd },
+  {
+    setInViewData,
+    src,
+    data,
+    from,
+    currentIndex,
+    setCurrentIndexNumber,
+    currInd,
+    shortLearningPolicy,
+    setShortLearningPrivacyPolicy,
+    isActive,
+  },
   ref
 ) => {
   const [isPlaying, setIsPlaying] = useState(true);
@@ -62,24 +78,38 @@ const MicroLearningPlayer = (
 
   useEffect(() => {
     if (videoRef.current) {
-      if (inView) {
-        viewed({ shortId: data?.id });
-
-        if (currInd?.show) {
-          // setCurrentIndex(data?.id)
-          // setCurrentIndexNumber(currInd.ind)
+      if (from == "home-page") {
+        if (isActive) {
+          videoRef.current.play().catch((error) => {
+            console.error("Video play error:", error);
+          });
+          setIsPlaying(true);
+        } else {
+          videoRef.current.pause();
+          setIsPlaying(false);
         }
-        videoRef.current.play().catch((error) => {
-          console.error("Video play error:", error);
-        });
-        setIsPlaying(true);
       } else {
-        videoRef.current.pause();
+        if (inView) {
+          viewed({ shortId: data?.id });
 
-        setIsPlaying(false);
+          if (currInd?.show) {
+            setInViewData(data);
+            // setCurrentIndex(data?.id)
+            // setCurrentIndexNumber(currInd.ind)
+          }
+          videoRef.current.play().catch((error) => {
+            console.error("Video play error:", error);
+          });
+          setIsPlaying(true);
+        } else {
+          videoRef.current.pause();
+
+          setIsPlaying(false);
+        }
       }
     }
-  }, [inView]);
+  }, [inView, isActive]);
+
   useEffect(() => {
     if (isPlaying) {
       // setCurrentIndex(data?.id)
@@ -165,21 +195,27 @@ const MicroLearningPlayer = (
     fetchAndSetVideoUrl();
   }, []);
 
+  const [likeState, setLikeState] = useState({
+    liked: data?.isLiked,
+    id: data?.id,
+    count: data?.likes,
+  });
+  const [savedState, setSavedState] = useState({
+    saved: data?.isSaved,
+    id: data?.id,
+  });
+
   return (
     <>
       <ReportBox showReport={showReport} setShowReport={setShowReport} />
       <div ref={reff} className="micro-learning-wrapper">
-        <div style={{ width: "360px", position: "relative" }}>
+        <div className="micro-video-container">
           <video
             ref={videoRef}
             src={videoUrl}
-            style={{
-              height: "100%",
-              width: "100%",
-              objectFit: "contain",
-              borderRadius: "20px",
-              cursor: "pointer",
-            }}
+            className={
+              from == "home-page" ? "main-micro-video2" : "main-micro-video"
+            }
             muted={isMuted}
             loop
             playsInline
@@ -229,6 +265,8 @@ const MicroLearningPlayer = (
             }}
             onClick={toggleMute}
           >
+
+
             <span style={{ color: "white", fontSize: "15px" }}>
               {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
             </span>
@@ -246,143 +284,202 @@ const MicroLearningPlayer = (
           ></div>
         </div>
 
-        <div className="learning-box-right">
-          <div>
-            {" "}
-            <IoEyeOutline className="micro-learning-icon" />
-            <p>{data?.views}</p>
-          </div>
-
-          <div>
-            {" "}
-            {data?.isLiked ? (
-              <IoMdHeart
-                className="micro-learning-icon"
-                onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
-                style={{ color: "red" }}
-              />
-            ) : (
-              <IoMdHeartEmpty
-                onClick={() => handleLikeOrRemoveLikeOfShort(data?.id)}
-                className="micro-learning-icon"
-              />
-            )}
-            <p>{data?.likes}</p>
-          </div>
-
-          <div>
-            {" "}
-            {/* <FaRegComment className="micro-learning-icon" /> */}
-            <CommentModal
-              data={data}
-              showReport={showReport}
-              setShowReport={setShowReport}
-            />
-            <p>{data?.commentCounts}</p>
-          </div>
-
-          <div>
-            {" "}
-            <PiShareFatLight
-              className="micro-learning-icon"
-              onClick={() => {
-                if (!showShareModal) {
-                  setShowShareModal(true);
-                  setShowShareModalLink({
-                    url: data?.shareLink?.link,
-                    title: data?.shareLink?.text,
-                    id: data?.id,
-                  });
-                } else {
-                  setShowShareModal(false);
-                  setShowShareModalLink({ url: "", title: "", id: "" });
-                }
-              }}
-            />
-            <p>{data?.shareCount}</p>
-          </div>
-
-          {showShareModal && data.id == showShareModalLink?.id && (
-            <div className="share_modal2" style={{}}>
-              <CancelIcon
-                className="share_modal_cancel"
-                onClick={() => {
-                  setShowShareModal(false);
-                }}
-              />
-              {/* <div className="text_share_modal">{showShareModalLink}</div> */}
-              <div className="share_platforms">
-                <div>
+        {from !== "home-page" && (
+          <div className="learning-box-right">
+            <div className="learnin-box-right-inner">
+              {" "}
+              <Tooltip title="Views" placement="right">
+                <div className="micro-icon-container">
                   {" "}
-                  <WhatsappShareButton
-                    url={showShareModalLink?.url}
-                    title={showShareModalLink?.title}
-                    separator="Download Now : "
-                    className="Demo__some-network__share-button"
-                  >
-                    <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
-                    Whatsapp
-                  </WhatsappShareButton>
+                  <IoPlayOutline className="micro-learning-icon" />
                 </div>
-                <div>
-                  {" "}
-                  <TwitterShareButton
-                    url={showShareModalLink?.url}
-                    title={showShareModalLink?.title}
-                    separator=":"
-                    className="Demo__some-network__share-button"
-                  >
-                    <RiTwitterXFill className="link_share_icon " /> Twitter
-                  </TwitterShareButton>
-                </div>
-                <div>
-                  {" "}
-                  <FacebookShareButton
-                    url={showShareModalLink?.url}
-                    title={showShareModalLink?.title}
-                    separator=":"
-                    className="Demo__some-network__share-button"
-                  >
-                    <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
-                    Facebook
-                  </FacebookShareButton>
-                </div>
-                <div>
-                  {" "}
-                  Copy Link
-                  <ContentCopyIcon
-                    className="refer_icon refer_copy_icon"
+              </Tooltip>
+              <p>{data?.views}</p>
+            </div>
+
+            <div className="learnin-box-right-inner">
+              {" "}
+              {likeState?.id == data?.id && likeState?.liked ? (
+                <Tooltip title="Unlike" placement="right">
+                  <div className="micro-icon-container">
+                    {" "}
+                    <IoMdHeart
+                      className="micro-learning-icon"
+                      onClick={() => {
+                        setLikeState({
+                          liked: false,
+                          id: data.id,
+                          count: likeState?.count - 1,
+                        });
+                        handleLikeOrRemoveLikeOfShort(data?.id);
+                      }}
+                      style={{ color: "red" }}
+                    />
+                  </div>
+                </Tooltip>
+              ) : (
+                <Tooltip title="Like" placement="right">
+                  <div className="micro-icon-container">
+                    {" "}
+                    <IoMdHeartEmpty
+                      onClick={() => {
+                        setLikeState({
+                          liked: true,
+                          id: data.id,
+                          count: likeState?.count + 1,
+                        });
+                        handleLikeOrRemoveLikeOfShort(data?.id);
+                      }}
+                      className="micro-learning-icon"
+                    />
+                  </div>
+                </Tooltip>
+              )}
+              {likeState?.id == data?.id && <p>{likeState?.count}</p>}
+            </div>
+
+            <div className="learnin-box-right-inner">
+              {" "}
+              {/* <FaRegComment className="micro-learning-icon" /> */}
+              <CommentModal
+                data={data}
+                showReport={showReport}
+                setShowReport={setShowReport}
+              />
+              <p>{data?.commentCounts}</p>
+            </div>
+
+            <div className="learnin-box-right-inner">
+              <Tooltip title="Share" placement="right">
+                <div className="micro-icon-container">
+                  <PiShareFatLight
+                    className="micro-learning-icon "
                     onClick={() => {
-                      navigator.clipboard.writeText(showShareModalLink?.url);
-                      toast.dismiss();
-                      toast.success("Copied");
+                      if (!showShareModal) {
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event: "short_shared",
+                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                          url: data?.shareLink?.link,
+                          title: data?.shareLink?.text,
+                        });
+                        setShowShareModal(true);
+                        setShowShareModalLink({
+                          url: data?.shareLink?.link,
+                          title: data?.shareLink?.text,
+                          id: data?.id,
+                        });
+                      } else {
+                        setShowShareModal(false);
+                        setShowShareModalLink({ url: "", title: "", id: "" });
+                      }
                     }}
                   />
+                </div>{" "}
+              </Tooltip>
+
+              <p>{data?.shareCount}</p>
+            </div>
+
+            {showShareModal && data.id == showShareModalLink?.id && (
+              <div className="share_modal2" style={{}}>
+                <CancelIcon
+                  className="share_modal_cancel "
+                  onClick={() => {
+                    setShowShareModal(false);
+                  }}
+                />
+                {/* <div className="text_share_modal">{showShareModalLink}</div> */}
+                <div className="share_platforms">
+                  <div>
+                    {" "}
+                    <WhatsappShareButton
+                      url={showShareModalLink?.url}
+                      title={showShareModalLink?.title}
+                      separator="Download Now : "
+                      className="Demo__some-network__share-button"
+                    >
+                      <FaWhatsappSquare className="link_share_icon share_wp" />{" "}
+                      Whatsapp
+                    </WhatsappShareButton>
+                  </div>
+                  <div>
+                    {" "}
+                    <TwitterShareButton
+                      url={showShareModalLink?.url}
+                      title={showShareModalLink?.title}
+                      separator=":"
+                      className="Demo__some-network__share-button"
+                    >
+                      <RiTwitterXFill className="link_share_icon " /> Twitter
+                    </TwitterShareButton>
+                  </div>
+                  <div>
+                    {" "}
+                    <FacebookShareButton
+                      url={showShareModalLink?.url}
+                      title={showShareModalLink?.title}
+                      separator=":"
+                      className="Demo__some-network__share-button"
+                    >
+                      <FaFacebookSquare className="link_share_icon  share_fb" />{" "}
+                      Facebook
+                    </FacebookShareButton>
+                  </div>
+                  <div style={{ display: "flex" }}>
+                    {" "}
+                    Copy Link
+                    <ContentCopyIcon
+                      className="refer_icon refer_copy_icon"
+                      onClick={() => {
+                        navigator.clipboard.writeText(showShareModalLink?.url);
+                        toast.dismiss();
+                        toast.success("Copied");
+                      }}
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-
-          <div
-            onClick={() => {
-              // navigate("/learning/saved-post/10");
-            }}
-          >
-            {" "}
-            {data?.isSaved ? (
-              <MdBookmark
-                onClick={() => handleSaveOrUnsave(data?.id)}
-                className="micro-learning-icon"
-              />
-            ) : (
-              <MdOutlineBookmarkBorder
-                onClick={() => handleSaveOrUnsave(data?.id)}
-                className="micro-learning-icon"
-              />
             )}
-            <p>Save</p>
-          </div>
-          {/* <div>
+
+            <div
+              onClick={() => {
+                // navigate("/learning/saved-post/10");
+              }}
+              className="learnin-box-right-inner"
+            >
+              {" "}
+              {savedState?.id == data?.id && savedState?.saved ? (
+                <Tooltip title="Unsave" placement="right">
+                  <div className="micro-icon-container">
+                    {" "}
+                    <MdBookmarkAdded
+                      onClick={() => {
+                        setSavedState({ saved: false, id: data.id });
+                        handleSaveOrUnsave(data?.id);
+                      }}
+                      className="micro-learning-icon"
+                    />
+                  </div>
+                </Tooltip>
+              ) : (
+                <Tooltip title="Save" placement="right">
+                  <div className="micro-icon-container">
+                    <MdOutlineBookmarkBorder
+                      onClick={() => {
+                        setSavedState({ saved: true, id: data.id });
+                        handleSaveOrUnsave(data?.id);
+                      }}
+                      className="micro-learning-icon"
+                    />
+                  </div>
+                </Tooltip>
+              )}
+              <p>Save</p>
+            </div>
+            {/* <div>
             {" "}
             <BsThreeDots
               className="micro-learning-icon"
@@ -391,14 +488,19 @@ const MicroLearningPlayer = (
               }}
             />
           </div> */}
-          <div>
-            <Menu
-              showReport={showReport}
-              setShowReport={setShowReport}
-              data={data}
-            />
+            <div>
+              {from !== "home-page" && (
+                <Menu
+                  setShortLearningPrivacyPolicy={setShortLearningPrivacyPolicy}
+                  shortLearningPolicy={shortLearningPolicy}
+                  showReport={showReport}
+                  setShowReport={setShowReport}
+                  data={data}
+                />
+              )}
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );

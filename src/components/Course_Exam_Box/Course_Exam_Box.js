@@ -159,6 +159,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                         alt="posterImg"
                         height={150}
                         width={400}
+                        loading="lazy"
                       />
                       <div className="course_box_description">
                         <p
@@ -432,6 +433,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       alt="posterImg"
                       height={150}
                       width={400}
+                      loading="lazy"
                     />
                     <div className="course_box_description">
                       <h1>
@@ -578,14 +580,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 "utm_source",
                                 `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
                               );
-                              console.log(
-                                "utm_medium",
-                                `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
-                              );
-                              console.log(
-                                "utm_source",
-                                `${window.location.origin}/${item?.category?.slug}/${item?.batchSlug}`
-                              );
+
                               setDrawerOpen(true);
                               // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.batchSlug}`
                               // );
@@ -653,6 +648,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       alt="posterImg"
                       height={150}
                       width={400}
+                      loading="lazy"
                     />
                     <div className="course_box_description">
                       <h1>
@@ -780,14 +776,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                                 "utm_source",
                                 `${window.location.origin}/${item?.category?.slug}/${item?.slug}`
                               );
-                              console.log(
-                                "utm_medium",
-                                `${window.location.origin}/${item?.category?.slug}/${item?.slug}`
-                              );
-                              console.log(
-                                "utm_source",
-                                `${window.location.origin}/${item?.category?.slug}/${item?.slug}`
-                              );
+
                               setDrawerOpen(true);
                               // `/login?ref=${window.location.href}${item?.category?.slug}/${item?.slug}`
                               // );

@@ -95,6 +95,7 @@ export default function CommunityDetail({
             {
               msg: msg,
               batchDoubtId: selectedCommunity,
+              batchId: batchId,
             },
             file
           );
@@ -106,6 +107,7 @@ export default function CommunityDetail({
             msg: msg,
             commentId: replyComment?.commentId,
             batchCommunityId: selectedCommunity,
+            batchId: batchId,
           });
           setMsg("");
         }
@@ -217,7 +219,7 @@ export default function CommunityDetail({
     // console.log('me callled', particularBatchDoubtData)
     if (batchCommunityCommentsData) {
       if (replies?.show) {
-        batchCommunityCommentsData?.data?.comments?.map((item, index) => {
+        batchCommunityCommentsData?.data?.comments?.map((item) => {
           if (item?.commentId == replies?.id) {
             setReplies({ show: true, replies: item?.replies });
           }
@@ -245,14 +247,12 @@ export default function CommunityDetail({
     }
   }, [isEditComment]);
 
-
-
-
   //comment delete
   const handleCommentdelete = (item) => {
     deleteDoubtComment({
       batchCommunityId: selectedCommunity,
       commentId: item?.commentId,
+      batchId: batchId,
     });
   };
 
@@ -261,6 +261,7 @@ export default function CommunityDetail({
     deleteReplyCommentCommunity({
       batchCommunityId: selectedCommunity,
       replyCommentId: item?.replyId,
+      batchId: batchId,
     });
   };
 
@@ -287,7 +288,6 @@ export default function CommunityDetail({
   const handleRemoveImage = () => {
     setImage(null);
   };
-
 
   return (
     <div className="doubt-detail">
@@ -348,8 +348,8 @@ export default function CommunityDetail({
               {" "}
               <div className="post-title detail-post-title">
                 <p style={{ color: "var(--primaryColor)" }}>
-                  {particularBatchDoubtData?.data?.lectureName} |{" "}{particularBatchDoubtData?.data?.subject}
-
+                  {particularBatchDoubtData?.data?.lectureName} |{" "}
+                  {particularBatchDoubtData?.data?.subject}
                 </p>
                 {particularBatchDoubtData?.data?.desc !== "" && (
                   <p style={{ marginTop: "10px" }}>
@@ -528,7 +528,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-edit"
                                         onClick={() => {
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
                                           setIsEditComment({
                                             show: true,
                                             data: item,
@@ -548,7 +548,7 @@ export default function CommunityDetail({
                                       <Typography
                                         className="post-delete"
                                         onClick={() => {
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
                                           setDeleteHelperState({
                                             type: "comment",
                                             data: item,
@@ -571,7 +571,7 @@ export default function CommunityDetail({
                                       <Typography
                                         onClick={(e) => {
                                           e.stopPropagation();
-                                          setAnchorEl(null)
+                                          setAnchorEl(null);
 
                                           setShowReport({
                                             show: true,

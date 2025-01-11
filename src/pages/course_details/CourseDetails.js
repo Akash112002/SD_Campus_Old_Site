@@ -21,6 +21,7 @@ import { pushToDataLayer } from "../../gtm/gtm";
 import Cookies from "js-cookie";
 import TestimonialNew from "../home/testimonial/TestimonialNew";
 import lectureImg from "../../assets/lecture_default.jpg";
+import ValidityModal from "../after_login/ValidityPopup/ValidityPopup";
 
 const CourseDetails = ({ from_after }) => {
   const [fullContentVisible, setFullContentVisible] = useState(false);
@@ -58,6 +59,8 @@ const CourseDetails = ({ from_after }) => {
     storeProducts,
     getAllStoreProduct,
     setDrawerOpen,
+    getBatchPlan,
+    batchPlanData,
   } = useContext(CoursesData);
 
   useEffect(() => {
@@ -162,14 +165,25 @@ const CourseDetails = ({ from_after }) => {
 
   //validity
 
-  const [selectedValidity, setSelectedValidity] = useState({});
+  const [selectedValidity, setSelectedValidity] = useState('');
 
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-        setSelectedValidity(
-          course?.data?.validities[course?.data?.validities?.length - 1]
-        );
+
+        course?.data?.validities?.map((item, index) => {
+
+          if (item?.isRecommended) {
+
+            setSelectedValidity(item)
+          }
+        })
+        if (selectedValidity == '') {
+          setSelectedValidity(
+            course?.data?.validities[course?.data?.validities?.length - 1]
+          );
+        }
+
         if (location?.state?.selectedValidity) {
           setSelectedValidity(location?.state?.selectedValidity);
         }
@@ -187,31 +201,43 @@ const CourseDetails = ({ from_after }) => {
     window.scrollTo(0, 0);
   }, []);
 
-
   const handleBatchFeature = (data) => {
-
-    if (localStorage.getItem('isLoggedIn')) {
-      localStorage.setItem('index', 0)
+    if (localStorage.getItem("isLoggedIn")) {
+      localStorage.setItem("index", 0);
       navigate(`/learning/${slug}/${subCategorySlug}`, {
         state: {
           data: {
             value: 1,
-            type: data?.type
-          }
-        }
-      })
-    }
-    else {
-      Cookies.set(
-        "utm_medium",
-        window?.location?.href
-      );
-      Cookies.set(
-        "utm_source",
-        window?.location?.href
-      );
+            type: data?.type,
+          },
+        },
+      });
+    } else {
+      Cookies.set("utm_medium", window?.location?.href);
+      Cookies.set("utm_source", window?.location?.href);
       setDrawerOpen(true);
     }
+  };
+
+  //getBatchPlan
+  useEffect(() => {
+    if (course?.data?.id) {
+      getBatchPlan({ batchId: course.data.id });
+    }
+  }, [course]);
+
+  const [validityState, setValidityState] = useState(true);
+
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
   }
 
   return (
@@ -441,10 +467,13 @@ const CourseDetails = ({ from_after }) => {
 
                 <div className="course-detail-facility-container">
                   {course?.data?.batchFeatures.map((item, index) => (
-                    <div className="course-detail-facility-box" key={index} onClick={() => {
-
-                      handleBatchFeature({ type: item?.feature })
-                    }}>
+                    <div
+                      className="course-detail-facility-box"
+                      key={index}
+                      onClick={() => {
+                        handleBatchFeature({ type: item?.feature });
+                      }}
+                    >
                       <img src={item.icon} alt="icon" />
                       <p>
                         {item.feature == "lecture" && "Live & Recorded Classes"}
@@ -532,18 +561,38 @@ const CourseDetails = ({ from_after }) => {
                       key={index}
                       style={{
                         background:
-                          item?.id == selectedValidity?.id &&
+                          (item?.id == selectedValidity?.id ||
+                            item?.id == selectedValidity?.validityId) &&
                           "var(--primaryColor)",
-                        color: item?.id == selectedValidity?.id && "white",
+                        color:
+                          (item?.id == selectedValidity?.id ||
+                            item?.id == selectedValidity?.validityId) &&
+                          "white",
                       }}
                       onClick={() => {
                         setSelectedValidity(item);
+                        setValidityState(true);
                       }}
                     >
                       {item?.month} Months
                     </p>
                   );
                 })}
+                <div>
+                  {batchPlanData && batchPlanData?.length > 1 && (
+                    <ValidityModal
+                      setValidityState={setValidityState}
+                      validityState={validityState}
+                      freePurchaseCourses={freePurchaseCourses}
+                      handleClickOpen={handleClickOpen}
+                      data={batchPlanData}
+                      course={course}
+                      setSelectedValidity={setSelectedValidity}
+                      selectedValidity={selectedValidity}
+                      from="pre-login"
+                    />
+                  )}
+                </div>
               </div>
             </div>
             <div className="course_details_lower_right tab-phone">
@@ -587,7 +636,8 @@ const CourseDetails = ({ from_after }) => {
                     if (course?.data?.amount == 0) {
                       freePurchaseCourses(course?.data?.id);
                       setTimeout(() => {
-                        navigate("/learning/my-courses/1");
+                        localStorage.setItem("index", 1);
+                        navigate("/learning/my-courses");
                       }, 1500);
                     } else {
                       setFrom("");
@@ -692,6 +742,8 @@ const CourseDetails = ({ from_after }) => {
       <div className="discount_banner">
         <Wrapper>
           <DiscountBanner
+            setSelectedValidity={setSelectedValidity}
+            batchPlanData={batchPlanData}
             emiInstallment={emiInstallment}
             course={course?.data}
             selectedValidity={selectedValidity}
@@ -699,6 +751,7 @@ const CourseDetails = ({ from_after }) => {
             setOpen={setOpen}
             open={open}
             from={from}
+            data={course}
           />
         </Wrapper>
       </div>
@@ -813,7 +866,13 @@ const CourseDetails = ({ from_after }) => {
 
             <div className="playerDiv">
               {/* <ReactPlayer width={"100%"} height={300} url={demoLink} /> */}
-              <VideoPlayer link={demoLink} type="Recorded" title={lectTitle} />
+              <VideoPlayer
+                link={demoLink}
+                type="Recorded"
+                title={lectTitle}
+                platform="yt"
+                showControls={controls}
+              />
             </div>
           </Container>
         </div>
@@ -844,7 +903,7 @@ const CourseDetails = ({ from_after }) => {
                           ecommerce: {},
                         });
                         handleOpen();
-                        setlectTitle("Demo viewo");
+                        setlectTitle("Demo video");
                         setDemoLink(item);
                       }}
                     >

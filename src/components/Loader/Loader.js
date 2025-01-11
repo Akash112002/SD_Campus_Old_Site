@@ -21,7 +21,7 @@ const Loader = () => {
           }}
         >
           {/* <CircularProgress color="secondary" /> */}
-          <img src={logo} className="loader-logo" />
+          <img src={logo} className="loader-logo" loading="lazy" />
           <div className="loader"></div>
         </div>
       )}

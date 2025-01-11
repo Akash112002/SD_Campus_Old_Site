@@ -5,7 +5,7 @@ import OutlinedInput from "@mui/material/OutlinedInput";
 import InputLabel from "@mui/material/InputLabel";
 import FormControl from "@mui/material/FormControl";
 import { CoursesData } from "../../../context/courses/Courses";
-import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import EditIcon from "@mui/icons-material/Edit";
 
 const UpdateUserProfile = ({ userData, handleClose }) => {
@@ -34,15 +34,6 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
   const [isEdit, setIsEdit] = useState(true);
   return (
     <div>
-      {/* <div className="login_left">
-                <img
-                    src={login_bg}
-                    style={{ objectFit: "cover", height: "100%", width: "100%" }}
-                />
-            </div> */}
-      {/* <Toaster /> */}
-
-      {/* <img src={logo} alt="logo" /> */}
       <Typography
         className="login_right_title"
         sx={{
@@ -52,8 +43,6 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
           gap: "20px",
         }}
       >
-        {/* <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
-                <br /> */}
         <span>Personal Information</span>
         <p onClick={() => setIsEdit(!isEdit)} style={{ cursor: "pointer" }}>
           <EditIcon />
@@ -79,7 +68,7 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
                 name="FullName"
                 value={userDetails?.FullName}
                 onChange={(e) => handleChange(e)}
-              // label="number"
+                // label="number"
               />
             </>
           )}
@@ -103,7 +92,7 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
                 name="email"
                 value={userDetails?.email}
                 onChange={(e) => handleChange(e)}
-              // label="number"
+                // label="number"
               />
             </>
           )}
@@ -115,7 +104,6 @@ const UpdateUserProfile = ({ userData, handleClose }) => {
           <span>{userData?.phoneNumber}</span>
         </Typography>
       </div>
-      {/* <p className="login_forgetPassword">Forgot Password?</p> */}
 
       {!isEdit && (
         <Button className="save_change_btn" onClick={handleSubmit}>

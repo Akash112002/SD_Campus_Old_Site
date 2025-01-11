@@ -51,12 +51,12 @@ const CategoryPopup = ({ setShowPopups }) => {
             />
           </div>
           <div className="emailnoti-lower">
-            {/* <img src={emailIcon} alt="icon" /> */}
+            {/* <img src={emailIcon} alt="icon" loading="lazy"/> */}
             <div className="category-list">
               {category?.data?.map((item, index) => {
-                console.log(selectedStream);
-                console.log(item?.name);
-                console.log(item?.name == selectedStream);
+                // console.log(selectedStream);
+                // console.log(item?.name);
+                // console.log(item?.name == selectedStream);
                 return (
                   <p
                     onClick={() => {

@@ -91,11 +91,11 @@ export default function CourseDetailsTabs({
       </Box>
       <CustomTabPanel value={value} index={0}>
         <Info course={course} />
-        <Validity
+        {/* <Validity
           course={course}
           setSelectedValidity={setSelectedValidity}
           selectedValidity={selectedValidity}
-        />
+        /> */}
       </CustomTabPanel>
       {/* <CustomTabPanel value={value} index={1}>
         <Validity

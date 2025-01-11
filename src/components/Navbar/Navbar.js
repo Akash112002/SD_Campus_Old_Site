@@ -177,7 +177,7 @@ const Navbar = ({ from, campaign }) => {
           </div>
           <div className="logo">
             <NavLink className="title" to="/">
-              <img src={logo} alt="logo"></img>
+              <img src={logo} alt="logo" loading="lazy"></img>
             </NavLink>
           </div>
           <div className="explore_exam_btn">
@@ -275,28 +275,7 @@ const Navbar = ({ from, campaign }) => {
               ))}
             </ul>
           </div>
-          <div className="gift_container">
-            <NavLink
-              to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
-              target="_blank"
-            >
-              <img
-                src={giftIcon}
-                alt="gifticon"
-                height="28px"
-                onClick={() => {
-                  pushToDataLayer({
-                    ecommerce: null, // Clear the previous ecommerce object.
-                  });
-                  pushToDataLayer({
-                    event: "view_application",
-                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
-                    ecommerce: {},
-                  });
-                }}
-              />
-            </NavLink>
-          </div>
+
           <NavLink
             to={
               token
@@ -326,11 +305,33 @@ const Navbar = ({ from, campaign }) => {
                 style={{ fontSize: "16px" }}
               >
                 {" "}
-                Publication
+                Books
               </span>
             </div>
           </NavLink>
-
+          <div className="gift_container">
+            <NavLink
+              to="https://play.google.com/store/apps/details?id=com.sdcampus.app&utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp"
+              target="_blank"
+            >
+              <img
+                src={giftIcon}
+                alt="gifticon"
+                height="28px"
+                onClick={() => {
+                  pushToDataLayer({
+                    ecommerce: null, // Clear the previous ecommerce object.
+                  });
+                  pushToDataLayer({
+                    event: "view_application",
+                    isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                    ecommerce: {},
+                  });
+                }}
+                loading="lazy"
+              />
+            </NavLink>
+          </div>
           <LoginDrawer />
           {!isLoggedIn && (
             <div
@@ -372,7 +373,7 @@ const Navbar = ({ from, campaign }) => {
                   onClick={handleClick}
                   className=""
                   sx={{ height: 35, width: 35, cursor: "pointer" }}
-                  src={details.profilePhoto ?? avatar}
+                  src={details?.profilePhoto ?? avatar}
                 />{" "}
               </div>
               {/* <div className="login_signup" onClick={() => handleLogout()}>
@@ -456,7 +457,8 @@ const Navbar = ({ from, campaign }) => {
                         isLoggedIn: localStorage?.getItem("isLoggedIn"),
                         ecommerce: {},
                       });
-                      navigate("/learning/my-courses/1");
+                      localStorage.setItem("index", 1);
+                      navigate("/learning/my-courses");
                     }}
                   >
                     <BiBookReader />

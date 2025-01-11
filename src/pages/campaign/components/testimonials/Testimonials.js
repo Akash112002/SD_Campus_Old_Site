@@ -55,12 +55,18 @@ const Testimonials = () => {
               <div className="testi_box_left">
                 <div className="left_img">
                   {" "}
-                  <img src={testiImg} alt="testimonial" className="testi_img" />
+                  <img
+                    src={testiImg}
+                    alt="testimonial"
+                    className="testi_img"
+                    loading="lazy"
+                  />
                   <img
                     src={playbtn}
                     alt="playbtn"
                     className="testi_play_btn"
                     onClick={handleOpen}
+                    loading="lazy"
                   />
                 </div>
 

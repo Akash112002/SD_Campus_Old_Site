@@ -63,7 +63,7 @@ const AboutJNV = () => {
           </Modal>
         </div>
         <div className="about_jnv_right">
-          <img src={jnvImg} alt="" />
+          <img src={jnvImg} alt="" loading="lazy" />
         </div>
       </div>
     </>

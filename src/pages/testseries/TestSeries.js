@@ -33,7 +33,6 @@ const TestSeries = () => {
     // setSelectedCategory("");
   }, []);
 
-  // console.log(testSeries)
   return (
     <>
       <Navbar />
@@ -66,7 +65,11 @@ const TestSeries = () => {
               <div className="exams">
                 <div className="exams_left_side">
                   <span className="exams_upper_side">
-                    <img src={delhipoliceicon} alt="delhipolice" />
+                    <img
+                      src={delhipoliceicon}
+                      alt="delhipolice"
+                      loading="lazy"
+                    />
                     <p>Delhi Police Constable</p>
                   </span>
                   <span className="exams_lower_side">
@@ -75,7 +78,7 @@ const TestSeries = () => {
                 </div>
                 <div className="exams_right_side">
                   <span className="exams_upper_side">
-                    <img src={sscicon} alt="delhipolice" />
+                    <img src={sscicon} alt="delhipolice" loading="lazy" />
                     <p>SSC GD Constable</p>
                   </span>
                   <span className="exams_lower_side">
@@ -89,6 +92,7 @@ const TestSeries = () => {
                 src={courseBanner}
                 alt="banner"
                 className="test_series_banner"
+                loading="lazy"
               />
             </div>
           </div>

@@ -10,7 +10,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import FormControl from "@mui/material/FormControl";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
-import { createBrowserHistory } from 'history';
+import { createBrowserHistory } from "history";
 import { Toaster } from "react-hot-toast";
 import { CoursesData } from "../../../context/courses/Courses";
 
@@ -18,7 +18,7 @@ const history = createBrowserHistory();
 const Signup = () => {
   const navigate = useNavigate();
   const { register, signup } = useContext(CoursesData);
-  const location = useLocation()
+  const location = useLocation();
   const [userDetails, setUserDetails] = useState({
     // FullName: "",
     // email: "",
@@ -45,7 +45,6 @@ const Signup = () => {
     signup(userDetails, location?.state?.from);
   };
 
-
   const handleGoogleSignIn = (token) => {
     // const token = localStorage.getItem("token");
     // const authToken = token;
@@ -58,38 +57,37 @@ const Signup = () => {
     const data = {
       FullName: token?.name,
       email: token?.email,
-      fcmToken: '',
-      profile: token?.picture
-    }
+      fcmToken: "",
+      profile: token?.picture,
+    };
     // console.log(token)
     // console.log(data)
     axios
       .post(
         // `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/googleSign`,
         `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/webContains/googleSign`,
-        data, config
+        data,
+        config
       )
       .then((res) => {
         // console.log(res)
         if (res?.data?.status) {
-          localStorage.setItem('token', res?.data?.data?.accessToken)
-          localStorage.setItem('isLoggedIn', true)
-          localStorage.setItem('userDetails', JSON.stringify(res?.data?.data))
+          localStorage.setItem("token", res?.data?.data?.accessToken);
+          localStorage.setItem("isLoggedIn", true);
+          localStorage.setItem("userDetails", JSON.stringify(res?.data?.data));
 
           var previousPageURL = document.referrer;
           if (previousPageURL && previousPageURL.indexOf("/login") === -1) {
-            history('/');
+            history("/");
           } else {
-            history.go(-1)
+            history.go(-1);
           }
 
           // navigate('/')
         }
       })
       .catch((e) => console.log(e));
-  }
-
-
+  };
 
   // console.log(userDetails)
   return (
@@ -106,12 +104,13 @@ const Signup = () => {
         <div className="login_right">
           <img src={logo} alt="logo" />
           <Typography className="login_right_title">
-            <span style={{ color: "#6e6e6e", fontSize: "25px" }}>Welcome to</span>{" "}
+            <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
+              Welcome to
+            </span>{" "}
             <br />
             <span>SD Campus</span>
           </Typography>
           <div className="login_right_input_container">
-
             {/* <FormControl variant="outlined">
               <InputLabel>Name</InputLabel>
               <OutlinedInput

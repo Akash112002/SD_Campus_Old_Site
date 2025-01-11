@@ -40,43 +40,45 @@ const Accordian = ({ data, staticData }) => {
 
   return (
     <>
-      {staticData ? ques_and_ans.map((items, index) => (
-        <Accordion key={index}>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls="panel1a-content"
-            id="panel1a-header"
-            style={{ height: "60px" }}
-          >
-            <h3 style={{ fontWeight: "600" }} className="accordian_ques">
-              {items.question}
-            </h3>
-          </AccordionSummary>
-          <AccordionDetails>
-            <p style={{ fontWeight: "500" }} className="accordian_ans">
-              {items.answer}
-            </p>
-          </AccordionDetails>
-        </Accordion>
-      )) : data?.map((items, index) => (
-        <Accordion key={index}>
-          <AccordionSummary
-            expandIcon={<ExpandMoreIcon />}
-            aria-controls="panel1a-content"
-            id="panel1a-header"
-            style={{ height: "60px" }}
-          >
-            <h3 style={{ fontWeight: "600" }} className="accordian_ques">
-              {items.question}
-            </h3>
-          </AccordionSummary>
-          <AccordionDetails>
-            <p style={{ fontWeight: "500" }} className="accordian_ans">
-              {items.answer}
-            </p>
-          </AccordionDetails>
-        </Accordion>
-      ))}
+      {staticData
+        ? ques_and_ans.map((items, index) => (
+            <Accordion key={index}>
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                aria-controls="panel1a-content"
+                id="panel1a-header"
+                style={{ height: "60px" }}
+              >
+                <h3 style={{ fontWeight: "600" }} className="accordian_ques">
+                  {items.question}
+                </h3>
+              </AccordionSummary>
+              <AccordionDetails>
+                <p style={{ fontWeight: "500" }} className="accordian_ans">
+                  {items.answer}
+                </p>
+              </AccordionDetails>
+            </Accordion>
+          ))
+        : data?.map((items, index) => (
+            <Accordion key={index}>
+              <AccordionSummary
+                expandIcon={<ExpandMoreIcon />}
+                aria-controls="panel1a-content"
+                id="panel1a-header"
+                style={{ height: "60px" }}
+              >
+                <h3 style={{ fontWeight: "600" }} className="accordian_ques">
+                  {items.question}
+                </h3>
+              </AccordionSummary>
+              <AccordionDetails>
+                <p style={{ fontWeight: "500" }} className="accordian_ans">
+                  {items.answer}
+                </p>
+              </AccordionDetails>
+            </Accordion>
+          ))}
     </>
   );
 };

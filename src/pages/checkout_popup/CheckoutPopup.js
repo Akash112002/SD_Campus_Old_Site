@@ -21,17 +21,30 @@ function SimpleDialog(props) {
   };
 
   return (
-    <Dialog onClose={handleClose} open={open} className="checkout_wrapper">
+    <Dialog
+      onClose={handleClose}
+      open={open}
+      className="checkout_wrapper"
+      style={{ padding: "15px" }}
+    >
       <div className="dialogbox_header">
         <h2 className="checkout_title">Checkout</h2>
         <CloseIcon onClick={onClickClose} className="close_btn" />
       </div>
 
+      <p style={{ border: "1px solid #dfdfdf" }}></p>
+
       <div className="popup_wrapper">
-        <StepperBox coupon={props?.coupon}
-          selectedValidity={props?.selectedValidity} course={props?.course}
-          makePayment={props?.makePayment} from={props?.from}
-          emiInstallment={props.emiInstallment} />
+        <StepperBox
+          coupon={props?.coupon}
+          selectedValidity={props?.selectedValidity}
+          course={props?.course}
+          makePayment={props?.makePayment}
+          from={props?.from}
+          emiInstallment={props.emiInstallment}
+          setValidityState={props.setValidityState}
+          validityState={props.validityState}
+        />
       </div>
     </Dialog>
   );
@@ -43,11 +56,21 @@ SimpleDialog.propTypes = {
   selectedValue: PropTypes.string.isRequired,
 };
 
-const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, selectedValidity }) => {
+const CheckoutPopup = ({
+  course,
+  payModal,
+  setOpen,
+  open,
+  from,
+  emiInstallment,
+  selectedValidity,
+  validityState,
+  setValidityState,
+}) => {
   // const [open, setOpen] = React.useState(payModal ? payModal : false);
   const [selectedValue, setSelectedValue] = React.useState(emails[1]);
   // console.log('line45', course)
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   // const handleClickOpen = () => {
   //   if (localStorage.getItem('isLoggedIn')) { setOpen(true); }
   //   else (navigate(`/login?ref=${window.location.href}`))
@@ -58,37 +81,33 @@ const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, 
     setSelectedValue(value);
   };
 
-  const { getCoupons, coupon, initiatePayment, freePurchaseCourses } = useContext(CoursesData);
+  const { getCoupons, coupon, initiatePayment, freePurchaseCourses } =
+    useContext(CoursesData);
 
-  useEffect(() => {
-
-  }, [])
+  useEffect(() => {}, []);
 
   useEffect(() => {
     getCoupons();
   }, []);
   // console.log(coupon)
   const makePayment = () => {
-    let amount = 100
-
-    const dataForGenerate = {
-      products: ['6517bf8396ca3c9d6cbc7236'],
-      totalAmount: amount.toFixed(2),
-      // totalAmount: 1.1,
-      // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
-      couponId: null,
-      // couponId: "657697aab5400554eec28060",
-      // addressId: addressId?.id,
-      addressId: null,
-    };
-
-
-    // if (addressId !== "") {
-    initiatePayment(dataForGenerate);
+    // let amount = 100;
+    // const dataForGenerate = {
+    //   products: ["6517bf8396ca3c9d6cbc7236"],
+    //   totalAmount: amount.toFixed(2),
+    //   // totalAmount: 1.1,
+    //   // couponId: verifyCouponResponse?.status ? verifyCouponResponse?.data?.id : null,
+    //   couponId: null,
+    //   // couponId: "657697aab5400554eec28060",
+    //   // addressId: addressId?.id,
+    //   addressId: null,
+    // };
+    // // if (addressId !== "") {
+    // initiatePayment(dataForGenerate);
     // } else {
     // toast.error("Select Address");
     // }
-  }
+  };
   return (
     <>
       <div className="checkout_wrapper">
@@ -115,6 +134,8 @@ const CheckoutPopup = ({ course, payModal, setOpen, open, from, emiInstallment, 
           onClose={handleClose}
           course={course}
           selectedValidity={selectedValidity}
+          setValidityState={setValidityState}
+          validityState={validityState}
           coupon={coupon}
           from={from}
         />

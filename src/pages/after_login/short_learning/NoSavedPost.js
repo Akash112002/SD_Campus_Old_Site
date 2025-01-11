@@ -29,8 +29,11 @@ const NoSavedPost = () => {
             <div className="saved-post-container">
               <div className="saved-box">
                 <div className="saved-box-upper">
-                  <IoMdArrowRoundBack onClick={() => navigate(-1)}
-                  /><p> All Saved Posts</p>
+                  <IoMdArrowRoundBack
+                    onClick={() => navigate(-1)}
+                    style={{ cursor: "pointer" }}
+                  />
+                  <p> All Saved Posts</p>
                 </div>
                 <p style={{ border: "1px solid #dfdfdf" }}></p>
 
@@ -41,7 +44,7 @@ const NoSavedPost = () => {
             </div>
           </div>
         </div>
-      </div >
+      </div>
     </>
   );
 };

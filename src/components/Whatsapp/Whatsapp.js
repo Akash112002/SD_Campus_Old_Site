@@ -23,7 +23,7 @@ const Whatsapp = () => {
                 <p>Confused?? Give a Call and Talk to Our Counsellor</p>
               </div>
               <div className="wp_popup_right">
-                <img src={wpSupport} alt="wp" />
+                <img src={wpSupport} alt="wp" loading="lazy" />
               </div>
             </div>
 
@@ -38,15 +38,25 @@ const Whatsapp = () => {
             </button>
             <p className="call-on-wp">
               Or Call us <MdOutlineRingVolume />{" "}
-              <a href="+917428394519">+917428394519 </a>
+              <a href="tel:+917428394519">+917428394519 </a>
             </p>
             <div className="floating-icon">
-              <img onClick={togglePopup} src={closeIcon} alt="wp_icon" />
+              <img
+                onClick={togglePopup}
+                src={closeIcon}
+                alt="wp_icon"
+                loading="lazy"
+              />
             </div>
           </div>
         ) : (
           <div className="floating-icon">
-            <img onClick={togglePopup} src={wpIcon} alt="wp_icon" />
+            <img
+              onClick={togglePopup}
+              src={wpIcon}
+              alt="wp_icon"
+              loading="lazy"
+            />
           </div>
         )}
       </div>

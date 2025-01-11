@@ -44,16 +44,19 @@ const ReportBox = ({ setShowReport, showReport }) => {
   //submitting report
   const handleReport = () => {
     if (reason?.radioField !== -1) {
-      console.log(showReport);
-      const reasonText = `${reason?.radioField}${reason?.textField !== "" ? "----Reason:-" : ""
-        }${reason?.textField}`;
+      const reasonText = `${reason?.radioField}${
+        reason?.textField !== "" ? "----Reason:-" : ""
+      }${reason?.textField}`;
 
       if (showReport?.type == "post") {
         reportDoubt({ id: showReport?.data?.id, reason: reasonText });
         setReason({ radioField: -1, textField: "" });
       }
       if (showReport?.type == "comment") {
-        reportDoubtComment({ id: showReport?.data?.commentId, reason: reasonText });
+        reportDoubtComment({
+          id: showReport?.data?.commentId,
+          reason: reasonText,
+        });
         setReason({ radioField: -1, textField: "" });
       }
       if (showReport?.type == "replyComment") {
@@ -65,7 +68,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
       }
       setShowReport({ show: false, type: "", data: "" });
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Please Choose A Specific Reason...");
     }
   };
@@ -82,7 +85,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
       >
         <div className="report-wrapper" style={style}>
           <div className="report-upper">
-            <h1>Select Report</h1>
+            <h1>Report</h1>
             <IoClose
               className="report-close"
               onClick={() => setShowReport({ show: false, type: "", data: "" })}

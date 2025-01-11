@@ -9,11 +9,9 @@ import { useParams } from "react-router-dom";
 import LectureVideos from "../../../../components/LectureVideos/LectureVideos";
 
 const BeforePurchaseClass = ({ setShow, setSubjectId, setValue, show }) => {
-
   //context
   const { getSubjectDetailsOfBatch, prePurchaseSubject } =
     useContext(CoursesData);
-
 
   //batchSlug
   const { subCategorySlug } = useParams();
@@ -36,15 +34,14 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue, show }) => {
         <h1>
           <IoArrowBack
             onClick={() => {
-              setValue(1)
+              setValue(1);
               setShow({
                 classes: false,
                 home: true,
                 lecture: false,
-                show: show.type
-              })
-            }
-            }
+                show: show.type,
+              });
+            }}
             className="back-arrow-btn"
           />{" "}
           Go back{" "}
@@ -58,7 +55,12 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue, show }) => {
             onClick={(e) => {
               e.stopPropagation();
 
-              setShow({ classes: false, home: false, lecture: true, type: show?.type });
+              setShow({
+                classes: false,
+                home: false,
+                lecture: true,
+                type: show?.type,
+              });
             }}
           >
             {prePurchaseSubject?.data?.map((item, index) => (
@@ -67,7 +69,7 @@ const BeforePurchaseClass = ({ setShow, setSubjectId, setValue, show }) => {
                 className="before_class_box"
                 onClick={() => setSubjectId(item?.id)}
               >
-                <img src={item.icon} alt="icon" />
+                <img src={item.icon} alt="icon" loading="lazy" />
                 <h2>{item.title}</h2>
                 {/* <p>4 Chapters</p  > */}
               </div>

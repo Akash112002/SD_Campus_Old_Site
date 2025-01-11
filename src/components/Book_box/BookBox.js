@@ -145,7 +145,7 @@ const BookBox = ({ books }) => {
                         : item?.title}
                       ...
                     </p>
-                    <p className="book-tag">{item.tag}</p>
+                    {/* <p className="book-tag">{item.tag}</p> */}
                     <div className="price_details">
                       <p>
                         ₹{item?.salePrice}

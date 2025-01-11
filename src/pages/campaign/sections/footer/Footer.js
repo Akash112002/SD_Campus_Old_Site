@@ -16,7 +16,7 @@ const Footer = () => {
         <Wrapper>
           <div className="footer_down2">
             <div className="descrip3">
-              <img src={logo} alt="logo" />
+              <img src={logo} alt="logo" loading="lazy" />
               <p>
                 SD Campus is Student's First Choice Learning Platform in India.
                 We ensures your comprehensive exam preparation for Defence,

@@ -22,6 +22,7 @@ import { Divider } from "@mui/material";
 import logo from "../../assets/logo.png";
 import { PlayLesson } from "@mui/icons-material";
 import homeIcon from "../../assets/svg-icons/Learning.svg";
+import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 
 const SideBar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -92,6 +93,7 @@ const SideBar = () => {
                       alt="logo"
                       className="sidebarlogo"
                       onClick={() => navigate("/")}
+                      loading="lazy"
                     />
                   </div>
                   <p
@@ -111,7 +113,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Home");
                         localStorage.setItem("index", 0);
-                        navigate("/learning/home/0");
+                        navigate("/learning/home");
                       }}
                     >
                       <Link style={{ color: index2 == 0 ? "#b042f5" : "#000" }}>
@@ -142,7 +144,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("My Courses");
                         localStorage.setItem("index", 1);
-                        navigate("/learning/my-courses/1");
+                        navigate("/learning/my-courses");
                       }}
                     >
                       <Link style={{ color: index2 == 1 ? "#b042f5" : "#000" }}>
@@ -165,8 +167,8 @@ const SideBar = () => {
                       }}
                       onClick={() => {
                         setPage("Short Learning");
-                        localStorage.setItem("index", 10);
-                        navigate("/learning/short-learning/6");
+                        localStorage.setItem("index", 6);
+                        navigate("/learning/short-learning");
                       }}
                     >
                       {" "}
@@ -241,7 +243,7 @@ const SideBar = () => {
                           style={{ color: index2 == 3 ? "#b042f5" : "#000" }}
                         />
                         <Tooltip title="Exams" placement="right-end">
-                          Exams <GoLinkExternal />
+                          Notifications <GoLinkExternal />
                         </Tooltip>
                       </Link>
                     </li>
@@ -262,10 +264,11 @@ const SideBar = () => {
                           className="drawer_icon"
                           style={{ color: index2 == 4 ? "#b042f5" : "#000" }}
                         />
-                        <Tooltip title="Publication" placement="right-end">
-                          Publication <GoLinkExternal />
+                        <Tooltip title="Books" placement="right-end">
+                          Books <GoLinkExternal />
                         </Tooltip>
                       </Link>
+                      <span className="new_feature"> New</span>
                     </li>
 
                     <Divider />
@@ -291,6 +294,29 @@ const SideBar = () => {
               <Tooltip title="Shishak" placement="right-end">Shishak</Tooltip>
             </Link>
           </li> */}
+                    {/* <li
+                      style={{
+                        borderBottom: index2 == 12 ? "2px solid #b042f5" : "",
+                        background: index2 == 12 ? "#F2ECFF" : "",
+                        borderRadius: "5px",
+                      }}
+                      onClick={() => {
+                        setPage("Our Result");
+                        localStorage.setItem("index", 12);
+                        navigate("/learning/our-result");
+                      }}
+                    >
+                      <Link style={{ color: index2 == 12 ? "#b042f5" : "#000" }}>
+                        {" "}
+                        <HiOutlineClipboardDocumentList
+                          className="drawer_icon"
+                          style={{ color: index2 == 12 ? "#b042f5" : "#000" }}
+                        />
+                        <Tooltip title="Result" placement="right-end">
+                          Our Result
+                        </Tooltip>
+                      </Link>
+                    </li> */}
                     <li
                       style={{
                         borderBottom: index2 == 7 ? "2px solid #b042f5" : "",
@@ -300,7 +326,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Refer and Earn");
                         localStorage.setItem("index", 7);
-                        navigate("/learning/refer/7");
+                        navigate("/learning/refer");
                       }}
                     >
                       <Link style={{ color: index2 == 7 ? "#b042f5" : "#000" }}>
@@ -323,7 +349,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Wallet");
                         localStorage.setItem("index", 8);
-                        navigate("/learning/wallet/8");
+                        navigate("/learning/wallet");
                       }}
                     >
                       <Link style={{ color: index2 == 8 ? "#b042f5" : "#000" }}>
@@ -346,7 +372,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Feed");
                         localStorage.setItem("index", 9);
-                        navigate("/learning/feed/9");
+                        navigate("/learning/feed");
                       }}
                     >
                       <Link style={{ color: index2 == 9 ? "#b042f5" : "#000" }}>
@@ -368,7 +394,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Contact Us");
                         localStorage.setItem("index", 10);
-                        navigate("/learning/contact-us/10");
+                        navigate("/learning/contact-us");
                       }}
                     >
                       <Link
@@ -393,7 +419,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("About Us");
                         localStorage.setItem("index", 11);
-                        navigate("/learning/about-us/11");
+                        navigate("/learning/about-us");
                       }}
                     >
                       <Link
@@ -438,6 +464,7 @@ const SideBar = () => {
                       alt="logo"
                       className="sidebarlogo"
                       onClick={() => navigate("/")}
+                      loading="lazy"
                     />
                   </div>{" "}
                   <p
@@ -452,7 +479,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Home");
                         localStorage.setItem("index", 0);
-                        navigate("/learning/home/0");
+                        navigate("/learning/home");
                       }}
                     >
                       <Tooltip title="Home" placement="right-end">
@@ -472,7 +499,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("My Courses");
                         localStorage.setItem("index", 1);
-                        navigate("/learning/my-courses/1");
+                        navigate("/learning/my-courses");
                       }}
                     >
                       <Tooltip title="My Courses" placement="right-end">
@@ -601,7 +628,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Refer And Earn");
                         localStorage.setItem("index", 7);
-                        navigate("/learning/refer/7");
+                        navigate("/learning/refer");
                       }}
                     >
                       <Tooltip title="Refer & Earn" placement="right-end">
@@ -621,7 +648,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Wallet");
                         localStorage.setItem("index", 8);
-                        navigate("/learning/wallet/8");
+                        navigate("/learning/wallet");
                       }}
                     >
                       <Tooltip title="Wallet" placement="right-end">
@@ -641,7 +668,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Feed");
                         localStorage.setItem("index", 9);
-                        navigate("/learning/feed/9");
+                        navigate("/learning/feed");
                       }}
                     >
                       <Tooltip title="Feeds" placement="right-end">
@@ -659,7 +686,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("Contact Us");
                         localStorage.setItem("index", 10);
-                        navigate("/learning/contact-us/10");
+                        navigate("/learning/contact-us");
                       }}
                     >
                       <Tooltip title="Contact us" placement="right-end">
@@ -679,7 +706,7 @@ const SideBar = () => {
                       onClick={() => {
                         setPage("About Us");
                         localStorage.setItem("index", 11);
-                        navigate("/learning/about-us/11");
+                        navigate("/learning/about-us");
                       }}
                     >
                       <Tooltip title="About us" placement="right-end">

@@ -172,7 +172,7 @@ const TopEducators = ({ from, list }) => {
                     transition: "all 0.5s",
                   }}
                 >
-                  <img src={item?.profilePhoto} alt="profile" />
+                  <img src={item?.profilePhoto} alt="profile" loading="lazy" />
                   <div
                     className="details"
                     style={{
@@ -219,7 +219,11 @@ const TopEducators = ({ from, list }) => {
                 >
                   <div>
                     {/* {item?.qualification} */}
-                    <img src={item?.profilePhoto} alt="profile" />
+                    <img
+                      src={item?.profilePhoto}
+                      alt="profile"
+                      loading="lazy"
+                    />
                   </div>
 
                   <div className="details">
@@ -229,11 +233,7 @@ const TopEducators = ({ from, list }) => {
                     <p className="sub">
                       {item?.subject.toString().split(",")[0]}
                     </p>
-                    {/* <p className="std_count">10 Selections</p>
-                <p className="sub">
-                  {item.subject.toString().slice(0, 29)}{" "}
-                  {item.subject.toString()?.length > 30 ? "..." : ""}
-                </p> */}
+
                     <button
                       onClick={() => {
                         pushToDataLayer({

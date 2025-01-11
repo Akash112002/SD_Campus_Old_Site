@@ -84,18 +84,18 @@ const Home = ({ from, todayClasses }) => {
     },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-      title: "SD Sainik School",
+      title: "SD Sainik & JNV School",
       subs: "6K+",
       videos: "500+",
       subLink: "https://www.youtube.com/@sdsainikschool",
     },
-    {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-      title: "SD JNV School",
-      subs: "3K+",
-      videos: "230+",
-      subLink: "https://www.youtube.com/@SDJNVST",
-    },
+    // {
+    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
+    //   title: "SD JNV School",
+    //   subs: "3K+",
+    //   videos: "230+",
+    //   subLink: "https://www.youtube.com/@SDJNVST",
+    // },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
       title: "SD Study Abroad",
@@ -168,12 +168,13 @@ const Home = ({ from, todayClasses }) => {
                     `/learning/home/${dropdownCategory == ""
                       ? courses?.data?.batches?.[0]?.category?.slug
                       : dropdownCategory
-                    }/view-more/0`, {
-                    state: {
-                      category: courses?.data?.batches?.[0]?.category?.title
-                      , dropdownCategory: dropdownCategory
+                    }/view-more/0`,
+                    {
+                      state: {
+                        category: courses?.data?.batches?.[0]?.category?.title,
+                        dropdownCategory: dropdownCategory,
+                      },
                     }
-                  }
                   )
                 }
               >

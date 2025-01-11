@@ -28,7 +28,7 @@ const ExamsBox = ({ blog, title, category, slug, from }) => {
                   }
                 })}
               >
-                <img src={item?.featuredImage} alt="bookimg" className="exam_box_img" />
+                <img src={item?.featuredImage} alt="bookimg" className="exam_box_img" loading="lazy"/>
                 <h2>{item.title.length > 40 ? `${item.title.substring(0, 40)}...` : item.title}</h2>
                 <button className="exam_box_btn">Read More</button>
               </div>

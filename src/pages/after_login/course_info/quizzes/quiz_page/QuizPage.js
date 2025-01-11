@@ -178,7 +178,8 @@ const QuizPage = () => {
       getQuestionsByQuizId(quizId);
     }
     if (localStorage?.getItem("reloadquiz-data")) {
-      navigate("/learning/my-courses/1");
+      localStorage.setItem('index', 1)
+      navigate("/learning/my-courses");
     }
   }, [quizId]);
 
@@ -324,7 +325,7 @@ const QuizPage = () => {
       //   console.log('Async action completed');
       // });
       // Action to perform when the page is reloaded after confirmation
-      // navigate('/learning/my-courses/1')
+
       let data = { quizId: quizId, timeLeft: time?.minutes, ans_res: ans_res };
       localStorage?.setItem("reloadquiz-data", JSON.stringify(data));
       console.log("Page reloaded after confirmation");

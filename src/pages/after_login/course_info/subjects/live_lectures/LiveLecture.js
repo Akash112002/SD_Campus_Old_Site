@@ -135,7 +135,6 @@ const LiveLecture = ({ subjectData, from }) => {
     socket.on(
       "receive-message",
       (message, name, userIconUrl, batchName, batchId) => {
-
         arrivalMessage(message, name, userIconUrl, batchName, batchId);
         setNameOfUser(name);
         setIconIfUser(userIconUrl);
@@ -172,6 +171,17 @@ const LiveLecture = ({ subjectData, from }) => {
     }
   }, [lectureComments]);
 
+
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true
+
+  }
   return (
     <>
       <Toaster />
@@ -205,6 +215,8 @@ const LiveLecture = ({ subjectData, from }) => {
                           link={lectureDetails?.link}
                           type={lectureDetails?.LiveOrRecorded}
                           title={lectureDetails?.lectureTitle}
+                          platform="yt"
+                          showControls={controls}
                         />
 
                         {/* <h1 className="lecture_title">

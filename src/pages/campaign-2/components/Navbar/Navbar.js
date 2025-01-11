@@ -38,7 +38,7 @@ const Navbar = () => {
         <Wrapper>
           <nav>
             <div className="nav_left_side">
-              <img src={logo} alt="logo"></img>
+              <img src={logo} alt="logo" loading="lazy"></img>
             </div>
 
             <div className="nav_right_side">

@@ -80,7 +80,27 @@
   .floating-icon > img {
     position: fixed;
     bottom: 1rem;
-    right: 1.8rem;
-    width: 3.5rem;
+    right: 1rem;
+    width: 3.2rem;
+  }
+
+  .wp_popup_left > h2 {
+    font-size: 1.1rem;
+  }
+
+  .wp_popup_left > p {
+    font-size: 0.8rem;
+  }
+
+  .wp_popup_right > img {
+    width: 4rem;
+  }
+  .popup {
+    padding: 15px;
+    width: 85%;
+    justify-content: center;
+  }
+  .call-on-wp {
+    font-size: 0.9rem;
   }
 }

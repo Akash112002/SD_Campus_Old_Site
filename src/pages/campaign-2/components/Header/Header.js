@@ -129,11 +129,11 @@ const Header = ({ data, img }) => {
           counselling_number: details?.phoneNumber,
         });
       } else {
-        toast.dismiss()
+        toast.dismiss();
         toast.error("Pls provide Name and mobile number");
       }
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Please Verify Your Number");
     }
   };
@@ -170,13 +170,13 @@ const Header = ({ data, img }) => {
               </div>
 
               <div className="header-facilities-container">
-                { }
+                {}
                 <div className="header-facilities">
                   {" "}
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img1} alt="icon" />
+                      <img src={data?.img1} alt="icon" loading="lazy" />
                     </span>
 
                     <p>{data?.text1}</p>
@@ -184,14 +184,14 @@ const Header = ({ data, img }) => {
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img2} alt="icon" />
+                      <img src={data?.img2} alt="icon" loading="lazy" />
                     </span>
                     <p>{data?.text2}</p>
                   </div>
                   <div>
                     <span>
                       {" "}
-                      <img src={data?.img3} alt="icon" />
+                      <img src={data?.img3} alt="icon" loading="lazy" />
                     </span>
                     <p>{data?.text3}</p>
                   </div>
@@ -199,13 +199,18 @@ const Header = ({ data, img }) => {
                     <div>
                       <span>
                         {" "}
-                        <img src={data?.img4} alt="icon" />
+                        <img src={data?.img4} alt="icon" loading="lazy" />
                       </span>
                       <p>{data?.text4}</p>
                     </div>
                   )}
                 </div>{" "}
-                <img src={img.img} alt="teachers" className="group-laptop " />
+                <img
+                  src={img.img}
+                  alt="teachers"
+                  className="group-laptop "
+                  loading="lazy"
+                />
               </div>
             </div>
             <div className="camp-header-right">
@@ -243,7 +248,11 @@ const Header = ({ data, img }) => {
                       </option>
                       {category?.data?.length > 0 &&
                         category?.data?.map((item, index) => {
-                          return <option value={item?.id}>{item?.name}</option>;
+                          return (
+                            <option value={item?.id} key={index}>
+                              {item?.name}
+                            </option>
+                          );
                         })}
                     </select>
                     {categorySelected &&
@@ -264,7 +273,11 @@ const Header = ({ data, img }) => {
                               ?.filter((i) => i.id == categorySelected)[0]
                               .subCategories?.map((item, index) => {
                                 return (
-                                  <option onClick={() => { }} value={item?.id}>
+                                  <option
+                                    onClick={() => {}}
+                                    value={item?.id}
+                                    key={index}
+                                  >
                                     {item?.title}
                                   </option>
                                 );
@@ -280,14 +293,14 @@ const Header = ({ data, img }) => {
                       placeholder="Enter Your City* "
                       required
                       name="city"
-                    // onClick={handleOtp}
+                      // onClick={handleOtp}
                     />
                     <input
                       type="text"
                       placeholder="Enter Your State* "
                       required
                       name="state"
-                    // onClick={handleOtp}
+                      // onClick={handleOtp}
                     />
                     {/* <select required onChange={handleChange} name="state">
                       <option value="" disabled selected>
@@ -328,18 +341,16 @@ const Header = ({ data, img }) => {
                   >
                     SUBMIT
                   </button>
-
-                  {/* 
-                  {verifyOtpData?.status ? <button className="input-sub-btn" >FORM SUBMITTED</button> : <button className="input-sub-btn" onClick={() => {
-                    toast.error('Please verify your number')
-                  }}>SUBMIT</button>} */}
                 </div>
-                {/* <button onClick={handleCTA}>Submit</button> */}
-                {/* <p>*30 Seat Remaning Only*</p> */}
               </div>
             </div>
           </div>
-          <img src={img.img} alt="teachers" className=" group-phone " />
+          <img
+            src={img.img}
+            alt="teachers"
+            className=" group-phone "
+            loading="lazy"
+          />
         </Wrapper>
       </div>
     </>

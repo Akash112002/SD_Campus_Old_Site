@@ -31,7 +31,7 @@ import NamePopup from "../../components/NamePopup/NamePopup";
 import PushNoti from "../../components/NotificationPopup/PushNoti";
 import { pushToDataLayer } from "../../gtm/gtm";
 import CategoryPopup from "../../components/CategoryPopup/CategoryPopup";
-import { useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import Cookies from "js-cookie";
 import NewAccordian from "../../components/Accordian/NewAccordian";
 import TestimonialNew from "./testimonial/TestimonialNew";
@@ -130,6 +130,38 @@ const HomePage = () => {
   let utm_campaign = searchParams.get("utm_campaign");
   let utm_source = searchParams.get("utm_source");
   let utm_medium = searchParams.get("utm_medium");
+
+  //deep linking
+  let route = searchParams.get("route");
+
+  const navigate = useNavigate()
+  useEffect(() => {
+
+    //batch
+    if (route == 'batchbyid') {
+      let slug = searchParams.get("slug")
+      navigate(`/${slug}`);
+    }
+
+    //quick-learning video
+    if (route == 'quicklearningById') {
+      let rootId = searchParams.get("rootId")
+      navigate(`/learning/short-learning/short/${rootId}`);
+    }
+
+    //quick learning channel
+    if (route == 'quicklearningChannel') {
+      let rootId = searchParams.get("rootId")
+      navigate(`/learning/learning-profile/${rootId}`);
+    }
+
+    //feed
+    if (route == 'feedById') {
+      let rootId = searchParams.get("rootId")
+      navigate(`/learning/feed-details/${rootId}`);
+    }
+
+  }, [route])
 
   useEffect(() => {
     if (utm_campaign) {
@@ -272,7 +304,7 @@ const HomePage = () => {
 
         <section className="course_cta">
           <div>
-            <UseModal></UseModal>
+            <UseModal from='home' />
           </div>
         </section>
 

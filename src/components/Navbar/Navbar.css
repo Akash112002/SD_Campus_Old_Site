@@ -119,6 +119,7 @@
 
   .css-3bmhjh-MuiPaper-root-MuiPopover-paper p {
     font-size: 0.9rem !important;
+    text-align: center;
   }
 }
 
@@ -130,6 +131,7 @@
 
   .navbar-username-text {
     font-size: 0.6rem !important;
+    text-align: center;
   }
 
   .css-3bmhjh-MuiPaper-root-MuiPopover-paper {

@@ -198,7 +198,11 @@ const Ebook_Details = ({ from, ebooks }) => {
             />
             <div className="ebook_detail_left" data-aos="fade-left">
               <div className="ebook_img_container">
-                <img src={specificEbook?.featuredImage} alt="mainimg" />
+                <img
+                  src={specificEbook?.featuredImage}
+                  alt="mainimg"
+                  loading="lazy"
+                />
                 {/* <div className="ebook_lower_img">
                   <img src={bookImg} alt="mainimg" />
                   <img src={bookImg} alt="mainimg" />
@@ -450,7 +454,7 @@ const Ebook_Details = ({ from, ebooks }) => {
                       <div className="review_lower">
                         {ebookReviews?.reviews?.map((item, index) => {
                           return (
-                            <div className="review_container">
+                            <div className="review_container" key={index}>
                               <span className="review_user">
                                 <img src={item?.user?.profilePhoto} />{" "}
                                 {item?.user?.name}

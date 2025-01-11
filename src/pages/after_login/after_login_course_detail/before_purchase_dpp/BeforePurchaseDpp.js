@@ -17,9 +17,15 @@ import dppIcon from "../../../../assets/dpp.png";
 import toast from "react-hot-toast";
 import LockPopupModal from "../lock-popup/LockPopup";
 import lockLecture from "../../../../assets/lock-lec.png";
-import './BeforePurchaseDPP.css'
+import "./BeforePurchaseDPP.css";
 
-const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selectedValidity }) => {
+const BeforePurchaseDpp = ({
+  subjectId,
+  setLockModal,
+  lockModal,
+  course,
+  selectedValidity,
+}) => {
   const { subCategorySlug } = useParams();
   const { prePurchaseDpp, getDppDetails } = useContext(CoursesData);
   const [isOpen, setIsOpen] = useState(false);
@@ -59,14 +65,17 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
   const [selectedPdf, setSelectedPdf] = useState(-1);
   const defaultLayoutPluginInstance = defaultLayoutPlugin();
 
-
-
   return (
     <>
       <div className="dpp_wrapper">
         <Wrapper>
-
-          <LockPopupModal setLockModal={setLockModal} lockModal={lockModal} text='dpp' selectedValidity={selectedValidity} course={course} />
+          <LockPopupModal
+            setLockModal={setLockModal}
+            lockModal={lockModal}
+            text="dpp"
+            selectedValidity={selectedValidity}
+            course={course}
+          />
           {prePurchaseDpp?.data?.length > 0 ? (
             <div className="dpp_download_container">
               {prePurchaseDpp?.data?.length > 0 ? (
@@ -77,7 +86,7 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
 
                     <div className="dpp_box" key={index}>
                       <div className="dpp_left">
-                        <img src={pdfIcon} alt="icon" />
+                        <img src={pdfIcon} alt="icon" loading="lazy" />
                         <div>
                           <p className="dpp_title">
                             {item?.res[0]?.resource_title}
@@ -99,7 +108,7 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
                                 onClick={closeModal}
                               />
                               {item.res[0].file.fileLoc &&
-                                item.res[0].file.fileLoc !== "" ? (
+                              item.res[0].file.fileLoc !== "" ? (
                                 <Viewer
                                   fileUrl={item.res[0].file.fileLoc}
                                   plugins={[defaultLayoutPluginInstance]}
@@ -113,12 +122,11 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
                         <span
                           style={{ cursor: "pointer", marginLeft: "20px" }}
                           onClick={() => {
-
                             if (index == 0) {
                               setSelectedPdf(index);
                               openModal();
                             } else {
-                              setLockModal(true)
+                              setLockModal(true);
                               // toast('Puchase Batch')
                             }
                           }}
@@ -128,8 +136,11 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
                               src={lockLecture}
                               alt="playbtn"
                               className="lock-icon"
+                              loading="lazy"
                             />
-                          ) : <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />}
+                          ) : (
+                            <RemoveRedEyeIcon sx={{ color: "#b142f5" }} />
+                          )}
                         </span>
                       </div>
                     </div>
@@ -162,7 +173,7 @@ const BeforePurchaseDpp = ({ subjectId, setLockModal, lockModal, course, selecte
               }}
             >
               <div className="no-dpp">
-                <img src={dppIcon} alt="dpp" />
+                <img src={dppIcon} alt="dpp" loading="lazy" />
                 <p>No DPP Available</p>
               </div>
             </div>

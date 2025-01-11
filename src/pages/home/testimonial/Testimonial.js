@@ -17,10 +17,6 @@ const Testimonial = () => {
   return (
     <>
       <div className="testimonial_wrapper" data-aos="fade-up">
-        {/* <p className="primary_color testi">
-          <span style={{ marginRight: "10px" }}>━━━ </span>
-          TESTIMONIAL
-        </p> */}
         {testimonial?.data?.length > 0 && (
           <h1 data-aos="fade-up" className="testi-h1">
             What Our Students <span>Say?</span>
@@ -32,7 +28,7 @@ const Testimonial = () => {
               <div className="testimonial_box">
                 <p className="testimonial_description">{item?.message}</p>
                 <div className="testi_desctip">
-                  <img src={item?.photo} alt="img" />
+                  <img src={item?.photo} alt="img" loading="lazy" />
                   <div className="testimonial_lower_descrip">
                     <p className="student_name">{item?.studentName}</p>
                     <p className="bio">
@@ -58,8 +54,18 @@ const Testimonial = () => {
                     </div>
                   </div>
                 </div>
-                <img src={upperquote} alt="quote" className="upper_quote" />
-                <img src={lowerquote} alt="quote" className="lower_quote" />
+                <img
+                  src={upperquote}
+                  alt="quote"
+                  className="upper_quote"
+                  loading="lazy"
+                />
+                <img
+                  src={lowerquote}
+                  alt="quote"
+                  className="lower_quote"
+                  loading="lazy"
+                />
               </div>
             </div>
           ))}

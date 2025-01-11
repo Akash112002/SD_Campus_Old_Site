@@ -50,7 +50,7 @@ const HeroSection = ({ imgSrc }) => {
             </div>
           </div>
           <div className="c2_herosection_right">
-            <img src={imgSrc} alt="herosecImg" />
+            <img src={imgSrc} alt="herosecImg" loading="lazy" />
           </div>
         </div>
       </Wrapper>

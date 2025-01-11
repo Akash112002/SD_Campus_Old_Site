@@ -83,20 +83,16 @@ const NavBar = () => {
       <nav className="navbar">
         <div className="left_section">
           <div className="hamburger" onClick={() => setOpenMenu(!menuOpen)}>
-            <img src={hamburgerMenu} alt="hamburgermenu" />
+            <img src={hamburgerMenu} alt="hamburgermenu" loading="lazy" />
           </div>
           <div className="logo">
             <NavLink className="title" to="/">
-              <img src={logo} alt="logo"></img>
+              <img src={logo} alt="logo" loading="lazy"></img>
             </NavLink>
           </div>
         </div>
 
         <div className="right_section">
-          {/* <div className="exams_search">
-            <SearchIcon />
-          </div> */}
-
           <div className="menu_section">
             <ul className={menuOpen ? "open" : ""}>
               {menuOptions.map((item, index) => (
@@ -128,15 +124,11 @@ const NavBar = () => {
                 Exams <MdOutlineArrowDropDown />
               </li>
 
-              {/* <li className="nested_menu">
-                <Dropdown_Job_Menu />
-              </li> */}
-
               {isMenuOpen && (
                 <div className="dropdown_menus" onMouseLeave={handleLeave}>
                   {categoryBlogs?.map((item, index) => {
                     return (
-                      <div className="menu-items">
+                      <div className="menu-items" key={index}>
                         <p>{item.title}</p>
                         {item.data.map((item2, index2) => {
                           return (

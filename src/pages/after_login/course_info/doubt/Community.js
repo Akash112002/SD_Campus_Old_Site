@@ -22,10 +22,10 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
   const [page, setPage] = useState(1);
 
   //type of posts
-  const [myCommunity, setMyCommunities] = useState(false)
+  const [myCommunity, setMyCommunities] = useState(false);
   const handleClick = (type) => {
-    setMyCommunities(type)
-  }
+    setMyCommunities(type);
+  };
 
   //Edit
   const [isEdit, setIsEdit] = useState({ show: false, data: {} });
@@ -41,7 +41,8 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
   const [doubtPrivacyPolicy, setDoubtPrivacyPolicy] = useState(false);
 
   //context
-  const { getBatchDoubts, batchDoubts, getBatchMyCommunities, myCommunities } = useContext(CoursesData);
+  const { getBatchDoubts, batchDoubts, getBatchMyCommunities, myCommunities } =
+    useContext(CoursesData);
 
   //report
   const [showReport, setShowReport] = useState({ show: false, type: "" });
@@ -74,30 +75,67 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
   });
   const [imgopen, setImgopen] = useState(false);
   const [imgsrc, setImgsrc] = useState(-1);
+
+
+
+  const [commuityData, setCommunityData] = useState()
+  const [myCommunityData, setMyCommunityData] = useState()
+
+  useEffect(() => {
+    if (batchDoubts) {
+      if (page == 1) {
+
+        setCommunityData((prev) => ([...batchDoubts?.data?.communities]));
+      } else {
+        setCommunityData((prev) => ([...prev, ...batchDoubts?.data?.communities]));
+      }
+    }
+  }, [batchDoubts])
+  useEffect(() => {
+    if (myCommunities) {
+      if (page == 1) {
+        setMyCommunityData((prev) => ([...myCommunities?.data?.communities]))
+      } else {
+        setMyCommunityData((prev) => ([...prev, ...myCommunities?.data?.communities]))
+      }
+    }
+
+  }, [myCommunities])
   return (
     <>
       <Toaster />
 
       <div className="doubt-container">
-        {!prePurchase && <> <Chip label="All Posts" onClick={() => handleClick(false)} sx={{
-          background: !myCommunity ? "var(--primaryColor)" : 'none',
-          border: myCommunity && "1px solid var(--primaryColor)",
+        {!prePurchase && (
+          <>
+            {" "}
+            <Chip
+              label="All Posts"
+              onClick={() => handleClick(false)}
+              sx={{
+                background: !myCommunity ? "var(--primaryColor)" : "none",
+                border: myCommunity && "1px solid var(--primaryColor)",
 
-          color: !myCommunity ? "#fff" : 'var(--primaryColor)',
-          mr: 1
+                color: !myCommunity ? "#fff" : "var(--primaryColor)",
+                mr: 1,
+              }}
+            />
+            <Chip
+              label="My Posts"
+              onClick={() => handleClick(true)}
+              sx={{
+                background: myCommunity ? "var(--primaryColor)" : "none",
+                border: !myCommunity && "1px solid var(--primaryColor)",
 
-        }} />
-          < Chip label="My Posts" onClick={() => handleClick(true)} sx={{
-            background: myCommunity ? "var(--primaryColor)" : "none",
-            border: !myCommunity && "1px solid var(--primaryColor)",
-
-            color: myCommunity ? "#fff" : 'var(--primaryColor)',
-          }} /></>}
+                color: myCommunity ? "#fff" : "var(--primaryColor)",
+              }}
+            />
+          </>
+        )}
         {!prePurchase && (
           <CommunityDetail
             setImgsrc={setImgsrc}
             setImgopen={setImgopen}
-
             deleteHelperState={deleteHelperState}
             setDeleteHelperState={setDeleteHelperState}
             setShowReport={setShowReport}
@@ -123,31 +161,35 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
 
         {loading ? (
           <Loader />
-        ) : (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 0 ? (
-          (myCommunity ? myCommunities : batchDoubts)?.data?.communities?.map((item, index) => {
-            return (
-              <>
-                <CommunityPostModal
-                  setLockModal={setLockModal}
-                  setImgsrc={setImgsrc}
-                  setImgopen={setImgopen}
-                  deleteHelperState={deleteHelperState}
-                  setDeleteHelperState={setDeleteHelperState}
-                  prePurchase={prePurchase}
-                  setShowReport={setShowReport}
-                  setIsEdit={setIsEdit}
-                  setOpen={setOpen}
-                  isEdit={isEdit}
-                  helperState={helperState}
-                  setHelperState={setHelperState}
-                  batchId={batchId}
-                  data={item}
-                  setSelectedCommunity={setSelectedCommunity}
-                  setDoubtOpen={setDoubtOpen}
-                />
-              </>
-            );
-          })
+        ) : (myCommunity ? myCommunityData : commuityData)
+          ?.length > 0 ? (
+          (myCommunity ? myCommunityData : commuityData)?.map(
+            (item, index) => {
+              return (
+                <>
+                  <CommunityPostModal
+                    key={index}
+                    setLockModal={setLockModal}
+                    setImgsrc={setImgsrc}
+                    setImgopen={setImgopen}
+                    deleteHelperState={deleteHelperState}
+                    setDeleteHelperState={setDeleteHelperState}
+                    prePurchase={prePurchase}
+                    setShowReport={setShowReport}
+                    setIsEdit={setIsEdit}
+                    setOpen={setOpen}
+                    isEdit={isEdit}
+                    helperState={helperState}
+                    setHelperState={setHelperState}
+                    batchId={batchId}
+                    data={item}
+                    setSelectedCommunity={setSelectedCommunity}
+                    setDoubtOpen={setDoubtOpen}
+                  />
+                </>
+              );
+            }
+          )
         ) : (
           <div className="create-doubt-container">
             <div className="create-doubt">
@@ -159,13 +201,14 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
             </div>
           </div>
         )}
-        {(myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 6 && (
-          <div className="loader-infinite ">
-            <Button onClick={() => setPage(page + 1)}>
-              Show More <FaAngleDown />
-            </Button>{" "}
-          </div>
-        )}
+        {(myCommunity ? myCommunities : batchDoubts)?.data?.communities
+          ?.length > 5 && (
+            <div className="loader-infinite ">
+              <Button onClick={() => setPage(page + 1)}>
+                Show More <FaAngleDown />
+              </Button>{" "}
+            </div>
+          )}
         {/* <CommunityPostModal doubtOpen={doubtOpen} setDoubtOpen={setDoubtOpen} batchId={batchId} /> */}
 
         {/* <h3>No Doubt Found</h3> */}
@@ -180,7 +223,10 @@ const Doubt = ({ batchId, batchSlug, prePurchase, setLockModal }) => {
         <div>
           {!prePurchase && (
             <CommunityModal
-              show={(myCommunity ? myCommunities : batchDoubts)?.data?.communities?.length > 0}
+              show={
+                (myCommunity ? myCommunities : batchDoubts)?.data?.communities
+                  ?.length > 0
+              }
               batchSlug={batchSlug}
               batchId={batchId}
               open={open}

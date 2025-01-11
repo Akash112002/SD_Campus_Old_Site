@@ -21,6 +21,7 @@ import { FaWhatsappSquare } from "react-icons/fa";
 import { TbShare3 } from "react-icons/tb";
 import { HeadProvider, Title } from "react-head";
 import { IoMdArrowRoundBack } from "react-icons/io";
+import { pushToDataLayer } from "../../../gtm/gtm";
 
 const ShortLearningProfile = () => {
   //channel id from url
@@ -158,6 +159,21 @@ const ShortLearningProfile = () => {
                   <div className="short-left">
                     <div className="short-left-img">
                       <img src={channelProfileData?.profile} alt="logo" />
+                      <TbShare3
+                        className="learning-share-btn mobile-profile-share"
+                        onClick={() => {
+                          if (!showShareModal) {
+                            setShowShareModal(true);
+                            setShowShareModalLink({
+                              url: channelProfileData?.shareLink?.link,
+                              title: channelProfileData?.shareLink?.text,
+                            });
+                          } else {
+                            setShowShareModal(false);
+                            setShowShareModalLink({ url: "", title: "" });
+                          }
+                        }}
+                      />
                     </div>
                   </div>
                   <div className="short-right">
@@ -167,6 +183,7 @@ const ShortLearningProfile = () => {
                         dangerouslySetInnerHTML={{
                           __html: channelProfileData?.description,
                         }}
+                        style={{ fontSize: "1.1rem" }}
                       ></div>
                       {/* 
                       <span
@@ -216,9 +233,18 @@ const ShortLearningProfile = () => {
                     </button>
                   </div>
                   <TbShare3
-                    className="learning-share-btn"
+                    className="learning-share-btn laptop-profile-share"
                     onClick={() => {
                       if (!showShareModal) {
+                        pushToDataLayer({
+                          ecommerce: null, // Clear the previous ecommerce object.
+                        });
+                        pushToDataLayer({
+                          event: "short_channel_shared",
+                          isLoggedIn: localStorage?.getItem("isLoggedIn"),
+                          url: channelProfileData?.shareLink?.link,
+                          title: channelProfileData?.shareLink?.text,
+                        });
                         setShowShareModal(true);
                         setShowShareModalLink({
                           url: channelProfileData?.shareLink?.link,
@@ -260,7 +286,11 @@ const ShortLearningProfile = () => {
                             {/* <img src={item.poster} alt="poster" /> */}
                             <div className="black-shadow2"></div>
                             <div className="reel-detail">
-                              {" "}
+                              {/* <img
+                                src={video?.channel?.profile}
+                                alt="channel_logo"
+                              />{" "} */}
+                              <img src={item.channel.profile} alt="logo" />{" "}
                               <p>{item.title}</p>
                               <p
                                 style={{

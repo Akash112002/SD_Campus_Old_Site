@@ -31,8 +31,10 @@ import {
   MdOutlinePhone,
   MdOutlineShoppingCartCheckout,
   MdPlayLesson,
+  MdSlowMotionVideo,
 } from "react-icons/md";
 import { PiBookBookmark } from "react-icons/pi";
+import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 
 export default function MobileSidebar() {
   const [state, setState] = React.useState({
@@ -43,8 +45,8 @@ export default function MobileSidebar() {
   });
 
   const upper_menus = [
-    { title: "Home", nav: "/learning/home/0" },
-    { title: "My Courses", nav: "/learning/my-courses/1" },
+    { title: "Home", nav: "/learning/home" },
+    { title: "My Courses", nav: "/learning/my-courses" },
 
     {
       title: "Exams",
@@ -54,13 +56,14 @@ export default function MobileSidebar() {
       title: "Test Series",
       nav: "https://blog.sdcampus.com/?utm_source=campuswebsite&utm_medium=refer&utm_campaign=shareapp",
     },
-    { title: "Publication", nav: "https://sdpublication.com/" },
-    { title: "Short-Learning", nav: "https://sdpublication.com/" },
-    { title: "Refer Earn", nav: "/learning/refer/7" },
-    { title: "Wallet", nav: "/learning/wallet/8" },
-    { title: "Feeds", nav: "/learning/feed/9" },
-    { title: "Contact US", nav: "/learning/contact-us/10" },
-    { title: "About US", nav: "/learning/about-us/11" },
+    { title: "Books", nav: "https://sdpublication.com/" },
+    { title: "Quick-Learning", nav: "/learning/short-learning" },
+    // { title: "Our Result", nav: "/learning/our-result" },
+    { title: "Refer Earn", nav: "/learning/refer" },
+    { title: "Wallet", nav: "/learning/wallet" },
+    { title: "Feeds", nav: "/learning/feed" },
+    { title: "Contact US", nav: "/learning/contact-us" },
+    { title: "About US", nav: "/learning/about-us" },
   ];
 
   const lower_menus = [
@@ -116,12 +119,13 @@ export default function MobileSidebar() {
                 {index === 2 && <PendingActionsIcon />}
                 {index === 3 && <PiBookBookmark />}
                 {index === 4 && <MdOutlineShoppingCartCheckout />}
-                {index === 5 && <MdPlayLesson />}
-                {index === 6 && <LocalAtmIcon />}
-                {index === 7 && <MdOutlinePayments />}
-                {index === 8 && <IoReceiptOutline />}
-                {index === 9 && <MdOutlinePhone />}
-                {index === 10 && <MdOutlineErrorOutline />}
+                {index === 5 && <MdSlowMotionVideo />}
+                {index === 6 && <HiOutlineClipboardDocumentList />}
+                {index === 7 && <LocalAtmIcon />}
+                {index === 8 && <MdOutlinePayments />}
+                {index === 9 && <IoReceiptOutline />}
+                {index === 10 && <MdOutlinePhone />}
+                {index === 11 && <MdOutlineErrorOutline />}
               </ListItemIcon>
               <span
                 style={{ display: "flex", alignItems: "center", gap: "10px" }}
@@ -131,7 +135,11 @@ export default function MobileSidebar() {
                 <ListItemIcon>
                   {(item?.title == "Exams" ||
                     item?.title == "Test Series" ||
-                    item?.title == "Publication") && <GoLinkExternal />}
+                    item?.title == "Books") && <GoLinkExternal />}
+
+                  {item.title == "Quick-Learning" && (
+                    <span className="new_feature"> New</span>
+                  )}
                 </ListItemIcon>
               </span>
             </ListItemButton>

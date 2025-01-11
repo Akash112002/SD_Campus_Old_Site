@@ -11,7 +11,6 @@ import AccountCircleIcon from "@mui/icons-material/AccountCircle";
 
 import Popover from "@mui/material/Popover";
 import Typography from "@mui/material/Typography";
-
 import Search_Popup from "../../../../components/Search_Popup/Search_Popup.js";
 import { Badge } from "@mui/material";
 import { FaCaretDown } from "react-icons/fa";
@@ -149,7 +148,7 @@ const Navbar = () => {
               <div className="nav_left_side">
                 {/* <NavLink to={`${process.env.REACT_APP_URL}`}> */}
                 <NavLink to={`/`}>
-                  <img src={logo} alt="logo" />
+                  <img src={logo} alt="logo" loading="lazy" />
                 </NavLink>
               </div>
               <div className="nav_mid">
@@ -159,20 +158,20 @@ const Navbar = () => {
                     setIsOpen(!isOpen);
                     setIsClicked(!isClicked);
                   }}
-                // style={{
-                //   border: isClicked
-                //     ? "2px solid var(--primaryColor)"
-                //     : "2px solid gray ",
-                // }}
+                  // style={{
+                  //   border: isClicked
+                  //     ? "2px solid var(--primaryColor)"
+                  //     : "2px solid gray ",
+                  // }}
                 >
                   <input
                     type="search"
                     placeholder="Search for Product"
                     name="search"
                     autoComplete="off"
-                  // onKeyDown={handleKeyPress}
-                  // onChange={(e) => handleSearchChange(e)}
-                  // onChange={(e) => setSearchText(e.target.value)}
+                    // onKeyDown={handleKeyPress}
+                    // onChange={(e) => handleSearchChange(e)}
+                    // onChange={(e) => setSearchText(e.target.value)}
                   />
                   <div className="search_icon_container">
                     {" "}
@@ -192,36 +191,7 @@ const Navbar = () => {
                       size={22}
                       onClick={() => setOpenSearchInput((prev) => !prev)}
                     />
-                    {/* <NavLink
-                      to="/wishlist"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        color: "#000",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          gap: "2px",
-                        }}
-                        class="phone_menu_icon"
-                      >
-                        <Badge
-                          badgeContent={wishlist?.data?.length}
-                          color="secondary"
-                        >
-                          <AiOutlineHeart
-                            style={{ cursor: "pointer" }}
-                            className="nav_icon"
-                          />
-                        </Badge>
 
-                        <p className="wishlist_text">Wishlist</p>
-                      </div>
-                    </NavLink> */}
                     <NavLink
                       to="/cart"
                       style={{
@@ -247,42 +217,13 @@ const Navbar = () => {
                         <p className="cart_text primary_color">Cart</p>
                       </div>
                     </NavLink>
-                    {/* <NavLink
-                      to="/orders"
-                      style={{
-                        display: "flex",
-                        alignItems: "center",
-                        color: "#000",
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: "flex",
-                          flexDirection: "column",
-                          alignItems: "center",
-                          gap: "2px",
-                        }}
-                        class="phone_menu_icon"
-                      >
-                        <Badge
-                          badgeContent={storeOrders?.data?.length}
-                          color="secondary"
-                        >
-                          <LuPackage
-                            className="nav_icon"
-                            style={{ cursor: "pointer", color: "#000" }}
-                          />{" "}
-                        </Badge>
-                        <p className="orders_text">Orders</p>
-                      </div>
-                    </NavLink> */}
                   </div>
                   {/* {isLoggedIn ? <button className="login_btn" onClick={handleLogout}>Logout</button> : <button className="login_btn">Login</button>} */}
                   {!isLoggedIn && (
                     <div onClick={handleExamClick}>
                       <div
                         className="login_signup"
-                      // className="hover_menu"
+                        // className="hover_menu"
                       >
                         <p
                           style={{
@@ -292,7 +233,9 @@ const Navbar = () => {
                             color: "var(--primaryColor)",
                           }}
                         >
-                          <NavLink to={`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=${window.location.href}`}>
+                          <NavLink
+                            to={`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=${window.location.href}`}
+                          >
                             <span
                               className=" login"
                               onMouseEnter={handleHover}
@@ -486,7 +429,7 @@ const Navbar = () => {
                   type="search"
                   placeholder="Search for Product"
                   onKeyDown={handleKeyPress}
-                //   onChange={(e) => handleSearchChange(e)}
+                  //   onChange={(e) => handleSearchChange(e)}
                 />
               </div>
             </div>

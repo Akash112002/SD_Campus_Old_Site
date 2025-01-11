@@ -34,13 +34,15 @@
 }
 
 .checkout_left_upper > h1 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 600;
   width: 70%;
 }
 
 .checkout_left_upper > p {
   font-weight: 600;
+  font-size: 1.2rem;
+  color: var(--primaryColor);
 }
 
 .checkbox_container {
@@ -84,11 +86,11 @@
 }
 
 .checkout_product_amount > p {
-  color: var(--textGray);
+  color: #000;
 }
 
 .checkout_product_discount > p {
-  color: var(--textGray);
+  color: #000;
 }
 
 .checkout_payment_lower {
@@ -151,9 +153,21 @@
   }
 
   .checkout_left_upper > h1 {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   .checkout_payment_box > h2 {
-    font-size: 1.2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 550px) {
+  .checkout_wrapper2 {
+    padding: 15px;
+  }
+
+  .checkout_left_upper > p {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--primaryColor);
   }
 }

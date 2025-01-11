@@ -1,6 +1,6 @@
 import React, { useContext, useEffect, useState } from "react";
 import "./Wallet.css";
-import referImg from "../../../assets/refercoin.png";
+import coinImg from "../../../assets/coinImg.png";
 import pointsImg from "../../../assets/earnpoints.png";
 import earnMoneyImg from "../../../assets/earnmoney.png";
 import { FaCaretRight } from "react-icons/fa";
@@ -34,32 +34,6 @@ const Wallet = () => {
     }
   };
 
-  const reward = [
-    {
-      icon: earnMoneyImg,
-      via: "SIGNUP",
-      date: "15 Nov 2023",
-      amount: "+₹50",
-    },
-    {
-      icon: earnMoneyImg,
-      via: "SIGNUP",
-      date: "15 Nov 2023",
-      amount: "+₹50",
-    },
-    {
-      icon: earnMoneyImg,
-      via: "SIGNUP",
-      date: "15 Nov 2023",
-      amount: "+₹50",
-    },
-    {
-      icon: earnMoneyImg,
-      via: "SIGNUP",
-      date: "15 Nov 2023",
-      amount: "+₹50",
-    },
-  ];
   const { setSidebarExpanded, isSidebarExpanded, withdrawalRequest } =
     useContext(CoursesData);
 
@@ -90,7 +64,6 @@ const Wallet = () => {
 
   return (
     <>
-
       <HeadProvider>
         <Title>Wallet - SD Campus </Title>
       </HeadProvider>
@@ -121,15 +94,9 @@ const Wallet = () => {
                   ) : (
                     "Wallet amount should be greator than 300 for withdrawl"
                   )}
-                  {/* <div className="wallet_descrip">
-                <IoMdInformationCircleOutline className="wallet_info_icon"/>
-                <p>
-                  If your wallet has 300 coins will be redeemable to UPI ID.{" "}
-                </p>
-              </div> */}
                 </div>
 
-                <img src={referImg} alt="referCoin" />
+                <img src={coinImg} alt="referCoin" loading="lazy" />
               </div>
               {isOpen && (
                 <div className="modal-wrapper" onClick={handleOverlayClick}>
@@ -189,7 +156,7 @@ const Wallet = () => {
                           >
                             {item?.action == "add"
                               ? "Reward Added"
-                              : "Amount Withdrawl"}
+                              : "Amount Withdrawal"}
                           </p>
                           <p className="reward_via">Via {item?.reason}</p>
                           <p className="reward_date">

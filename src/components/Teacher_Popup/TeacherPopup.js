@@ -1,13 +1,10 @@
 import React, { useState } from "react";
 import "./TeacherPopup.css";
-import ReactPlayer from "react-player";
 import { PiGraduationCapLight } from "react-icons/pi";
 import { MdOutlineClose } from "react-icons/md";
 import { FaSquareCheck } from "react-icons/fa6";
 import { IoIosPlayCircle } from "react-icons/io";
 import VideoPlayer from "../VideoPlayer/VideoPlayer";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Modal from "@mui/material/Modal";
 
 const style = {
@@ -34,6 +31,15 @@ const TeacherPopup = ({ data, setShowPopup }) => {
   const handleOpen = () => setShowDemoVideo(true);
   const handleClose = () => setShowDemoVideo(false);
 
+  const controls = {
+    volume: { volumeProgress: true, volumeLogo: true },
+    forward: true,
+    backward: true,
+    play: true,
+    progressBar: true,
+    settings: true,
+    expand: true,
+  };
   return (
     <>
       <div>
@@ -48,7 +54,13 @@ const TeacherPopup = ({ data, setShowPopup }) => {
               onClick={handleClose}
               className="video_popup_close"
             />
-            <VideoPlayer link={demoVideo} type="Recorded" title="Demo Videos" />
+            <VideoPlayer
+              link={demoVideo}
+              type="Recorded"
+              title="Demo Videos"
+              platform="yt"
+              showControls={controls}
+            />
           </div>
         </Modal>
       </div>
@@ -62,6 +74,7 @@ const TeacherPopup = ({ data, setShowPopup }) => {
                 alt=""
                 style={{ height: "120px" }}
                 className="faculty_pupupimg"
+                loading="lazy"
               />
             </div>
             <div className="popup_mid">

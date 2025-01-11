@@ -243,7 +243,10 @@ const FeedDetails = () => {
                           allComments?.map((item, index) => {
                             return (
                               <>
-                                <div className="feed_post_main_cmnts">
+                                <div
+                                  className="feed_post_main_cmnts"
+                                  key={index}
+                                >
                                   {" "}
                                   {/* <RxAvatar className="feed_detail_icon" /> */}
                                   <Avatar src={item?.user?.profileIcon} />
@@ -331,7 +334,7 @@ const FeedDetails = () => {
                                   item?.replies?.map((replyItem, index) => {
                                     return (
                                       <>
-                                        <div className="reply_cmnt">
+                                        <div className="reply_cmnt" key={index}>
                                           {/* <RxAvatar className="feed_detail_icon" /> */}
                                           <Avatar
                                             src={replyItem?.user?.profileIcon}
@@ -424,7 +427,7 @@ const FeedDetails = () => {
                         )}
                         {!commentsLoading &&
                           (page <
-                            Math.ceil(postComments?.comments?.count / 10) ? (
+                          Math.ceil(postComments?.comments?.count / 10) ? (
                             <p
                               className="read-more"
                               onClick={() => {

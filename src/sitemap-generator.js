@@ -7,9 +7,6 @@ require("babel-register")({
 const router = require("./sitemap-routes").default;
 const Sitemap = require("react-router-sitemap").default;
 
-let batch_url = [];
-let cate_urls = [];
-let exams_cate_blog_urls = [];
 const getSiteMap = async () => {
   // setLoading(true)
 

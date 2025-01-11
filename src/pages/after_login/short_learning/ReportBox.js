@@ -28,6 +28,10 @@ const ReportBox = ({ setShowReport, showReport }) => {
   //handling input
   const handleChange = (e) => {
     const { name, value } = e.target;
+    if (value == 'Other') {
+      setShowTellUsMore(true)
+    }
+
     if (name == "option") {
       setReason({
         radioField: value,
@@ -45,7 +49,6 @@ const ReportBox = ({ setShowReport, showReport }) => {
   //submitting report
   const handleReport = () => {
     if (reason?.radioField !== -1) {
-
       const reasonText = `${reason?.radioField}${reason?.textField !== "" ? "----Reason:-" : ""
         }${reason?.textField}`;
 
@@ -66,13 +69,16 @@ const ReportBox = ({ setShowReport, showReport }) => {
       }
       setShowReport({ show: false, type: "", data: "" });
     } else {
-      toast.dismiss()
+      toast.dismiss();
       toast.error("Please Choose A Specific Reason...");
     }
   };
   const handleClose = () => {
     setShowReport({ show: false, type: "", data: "" });
   };
+
+  //tell us more input
+  const [showTellUsMore, setShowTellUsMore] = useState(false)
   return (
     <>
       <Modal
@@ -83,7 +89,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
       >
         <div className="report-wrapper" style={style}>
           <div className="report-upper">
-            <h1>Select Report</h1>
+            <h1>Report</h1>
             <IoClose
               className="report-close"
               onClick={() => setShowReport({ show: false, type: "", data: "" })}
@@ -94,7 +100,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
           <div className="report-lower-box">
             <div className="report-options">
               {" "}
-              <div>
+              <div onClick={() => { setShowTellUsMore(false) }}>
                 <label>
                   <p>Harrasment or hateful speech</p>{" "}
                   <input
@@ -105,7 +111,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
                   />
                 </label>
               </div>
-              <div>
+              <div onClick={() => { setShowTellUsMore(false) }}>
                 <label>
                   {" "}
                   <p>Violence or physical harm</p>
@@ -117,7 +123,7 @@ const ReportBox = ({ setShowReport, showReport }) => {
                   />
                 </label>
               </div>
-              <div>
+              <div onClick={() => { setShowTellUsMore(false) }}>
                 <label>
                   <p>Suspicious, spam, or fake</p>
                   <input
@@ -128,8 +134,8 @@ const ReportBox = ({ setShowReport, showReport }) => {
                   />
                 </label>
               </div>
-              <div>
-                <label>
+              <div onClick={() => { setShowTellUsMore(false) }}>
+                <label >
                   <p>Adult content</p>
                   <input
                     type="radio"
@@ -139,27 +145,27 @@ const ReportBox = ({ setShowReport, showReport }) => {
                   />
                 </label>
               </div>
-              <div>
-                <label>
+              <div onClick={() => { setShowTellUsMore(true) }}>
+                <label >
                   {" "}
                   <p>Other</p>
                   <input
                     type="radio"
                     name="option"
                     onChange={handleChange}
-                    value="5"
+                    value="Other"
                   />
                 </label>
               </div>
             </div>
-            <div className="report-input-box">
+            {showTellUsMore && <div className="report-input-box">
               <input
                 type="text"
                 name="reason"
                 onChange={handleChange}
                 placeholder="Tell us more about the issue."
               />
-            </div>
+            </div>}
 
             <p style={{ border: "1px solid #dfdfdf" }}></p>
             <div className="report-btn">

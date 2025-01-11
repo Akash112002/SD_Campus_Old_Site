@@ -7,7 +7,8 @@ import { useNavigate } from "react-router-dom";
 const AfterLogin = () => {
   const navigate = useNavigate();
   useEffect(() => {
-    navigate("/learning/home/0");
+    localStorage.setItem('index', 0)
+    navigate("/learning/home");
   }, []);
   return (
     <>

@@ -13,7 +13,7 @@ const Community = () => {
           <div className="community_container">
             <div className="community_left_side" data-aos="fade-right">
               <div className="community_box">
-                <img src={communityImg} alt="communityImg" />
+                <img src={communityImg} alt="communityImg" loading="lazy" />
                 <h3>Sainik School</h3>
                 <p>
                   The Batch is Completely based on the DSSSB CDP.The best
@@ -25,19 +25,31 @@ const Community = () => {
             <div className="community_right_side" data-aos="fade-left">
               <div>
                 <div className="community_right">
-                  <img src={communityRightImg} alt="communityImg" />
+                  <img
+                    src={communityRightImg}
+                    alt="communityImg"
+                    loading="lazy"
+                  />
                   <h3>Live UGC NET/BPSC PGT Psychology 2023</h3>
                 </div>
               </div>
               <div>
                 <div className="community_right">
-                  <img src={communityRightImg} alt="communityImg" />
+                  <img
+                    src={communityRightImg}
+                    alt="communityImg"
+                    loading="lazy"
+                  />
                   <h3>Live UGC NET/BPSC PGT Psychology 2023</h3>
                 </div>
               </div>
               <div>
                 <div className="community_right">
-                  <img src={communityRightImg} alt="communityImg" />
+                  <img
+                    src={communityRightImg}
+                    alt="communityImg"
+                    loading="lazy"
+                  />
                   <h3>Live UGC NET/BPSC PGT Psychology 2023</h3>
                 </div>
               </div>
