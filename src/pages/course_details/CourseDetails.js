@@ -759,13 +759,13 @@ const CourseDetails = ({ from_after }) => {
           <Wrapper>
             <div className="related-exambook-upper">
               <h1>
-                Realated{" "}
+                Related{" "}
                 <span style={{ color: "var(--primaryColor)" }}>Exam Books</span>
               </h1>
               <p
                 onClick={() => {
                   window.open(
-                    `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                    `https://sdpublication.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
                   );
                 }}
               >

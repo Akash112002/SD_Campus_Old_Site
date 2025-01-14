@@ -748,7 +748,7 @@ const CategoryPage = ({ title, from }) => {
               <Wrapper>
                 <div className="related-exambook-upper">
                   <h1>
-                    Realated{" "}
+                    Related{" "}
                     <span style={{ color: "var(--primaryColor)" }}>
                       Exam Books
                     </span>
