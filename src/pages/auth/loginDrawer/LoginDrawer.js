@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import "./LoginDrawer.css";
 import toast, { Toaster } from "react-hot-toast";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
@@ -6,14 +6,7 @@ import TagManager from "react-gtm-module";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import slideImg from "../../../assets/slide.png";
 //
-import {
-  Button,
-  Drawer,
-  TextField,
-  IconButton,
-  Typography,
-  Box,
-} from "@mui/material";
+import { Drawer, TextField, IconButton, Typography, Box } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import { AiOutlineEdit } from "react-icons/ai";
 import { CoursesData } from "../../../context/courses/Courses";
@@ -138,10 +131,7 @@ const LoginDrawer = () => {
       <HeadProvider>
         <Link rel="icon" href="https://www.sdcampus.com/favicon.ico" />
         <Meta name="viewport" content="width=device-width,initial-scale=1" />
-        <Link
-          rel="apple-touch-icon"
-          href="https://www.sdcampus.com/logo.png"
-        />
+        <Link rel="apple-touch-icon" href="https://www.sdcampus.com/logo.png" />
         <Link rel="manifest" href="./site.webmanifest" />
         <Title>
           SD Campus: India’s Most Affordable Ed-tech Platform for School and

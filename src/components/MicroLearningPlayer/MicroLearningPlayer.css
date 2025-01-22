@@ -94,10 +94,71 @@
   z-index: 100;
 }
 
+.play-pause-btn {
+  position: absolute;
+  color: #fff;
+  font-size: 48px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 20px;
+  cursor: pointer;
+  top: 40%;
+  right: 40%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOut 0.3s ease-in-out;
+}
+
+.play-pause-btn2 {
+  position: absolute;
+  color: #fff;
+  font-size: 48px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 20px;
+  cursor: pointer;
+  top: 40%;
+  right: 40%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeInOut 0.3s ease-in-out;
+}
+
+.sound-toggle-btn {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+  padding: 20px;
+  cursor: pointer;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 1030px) {
   .main-micro-video2 {
     max-width: 200px;
     min-height: 330px;
+  }
+
+  .play-pause-btn2 {
+    font-size: 45px;
+    padding: 20px;
+    cursor: pointer;
+    top: 40%;
+    left: 20%;
+    width: 60px;
+    height: 60px;
   }
 }
 
@@ -105,11 +166,34 @@
   .main-micro-video2 {
     max-width: 250px;
   }
+
+  .play-pause-btn2 {
+    font-size: 45px;
+    padding: 20px;
+    cursor: pointer;
+    top: 40%;
+    left: 40%;
+    width: 60px;
+    height: 60px;
+  }
+
+  .micro-video-container {
+    width: 260px;
+  }
 }
 
 @media (max-width: 550px) {
   .black-shadow {
     width: 100%;
+  }
+
+  .main-micro-video2 {
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .learning-slide-lower {
+    padding: 0;
   }
 
   .main-micro-video {

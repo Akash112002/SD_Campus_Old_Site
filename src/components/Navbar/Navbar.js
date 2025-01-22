@@ -406,7 +406,7 @@ const Navbar = ({ from, campaign }) => {
                 horizontal: "left",
               }}
               sx={{ padding: "10px" }}
-              style={{ marginLeft: "2.5rem", marginTop: "0.5rem" }}
+              style={{ marginTop: "0.5rem" }}
             >
               {isLoggedIn !== null && (
                 <>

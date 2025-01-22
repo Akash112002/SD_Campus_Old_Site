@@ -38,7 +38,7 @@ const CategoryAfterLogin = () => {
         >
           <div className="offering_courses_wrapper category-after-login">
             <div>
-              <h1>
+              <h1 style={{ padding: "1em 7rem" }}>
                 Offering Courses {location?.state?.name}
                 {/* {dropdownCategory !== ""
                                     ? courses?.data?.batches
