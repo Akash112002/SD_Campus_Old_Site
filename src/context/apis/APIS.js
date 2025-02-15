@@ -1,1 +1,1 @@
-export const GET_COURSES = '/webContains/getAllBatchesDetails'
+export const GET_COURSES = "/webContains/getAllBatchesDetails";

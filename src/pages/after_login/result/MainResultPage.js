@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext, useEffect } from "react";
 import "slick-carousel/slick/slick.css";
 import Slider from "react-slick";
 import { FaAngleRight } from "react-icons/fa6";
@@ -6,8 +6,9 @@ import { FaAngleLeft } from "react-icons/fa6";
 import resultBanner from "../../../assets/resultBanner.png";
 import Testimonial from "./Testimonial";
 import thankYou from "../../../assets/contactUS/thankyou.png";
+import { CoursesData } from "../../../context/courses/Courses";
 
-const MainResultPage = () => {
+const MainResultPage = ({ newCategory, year }) => {
   const settings = {
     infinite: true,
     autoplay: true,
@@ -17,21 +18,36 @@ const MainResultPage = () => {
     prevArrow: <CustomPrevArrow />,
     nextArrow: <CustomNextArrow />,
   };
+
+  const {
+    setSelectedCategory,
+    setSelectedCategoryId,
+    selectedCategoryId,
+    setDropDownCategory,
+    getResultBanner,
+    getSuccessStory,
+    successStory,
+    resultBanner,
+    dropdownCategory,
+  } = useContext(CoursesData);
+
+  useEffect(() => {
+    getSuccessStory(newCategory, year);
+    getResultBanner(newCategory, year);
+  }, [newCategory, year]);
   return (
     <>
       <div style={{ marginTop: "1.5rem" }}>
         {" "}
-        <div>
-          <Slider {...settings}>
-            <div className="banner-result">
-              <img src={resultBanner} alt="img" loading="lazy" />
-            </div>
-
-            <div className="banner-result">
-              <img src={resultBanner} alt="img" loading="lazy" />
-            </div>
-          </Slider>
-        </div>
+        {resultBanner?.map((item, index) => (
+          <div key={index}>
+            <Slider {...settings}>
+              <div className="banner-result">
+                <img src="" alt="img" loading="lazy" />
+              </div>
+            </Slider>
+          </div>
+        ))}
         <div>
           <Testimonial />
         </div>
