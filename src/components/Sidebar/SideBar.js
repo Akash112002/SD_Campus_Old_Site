@@ -395,7 +395,7 @@ const SideBar = () => {
                         borderRadius: "5px",
                       }}
                       onClick={() => {
-                        setPage("Contact Us");
+                        setPage("Help & Support");
                         localStorage.setItem("index", 10);
                         navigate("/learning/contact-us");
                       }}
@@ -408,8 +408,8 @@ const SideBar = () => {
                           className="drawer_icon"
                           style={{ color: index2 == 10 ? "#b042f5" : "#000" }}
                         />
-                        <Tooltip title="Contact us" placement="right-end">
-                          Contact US
+                        <Tooltip title="Help & Support" placement="right-end">
+                          Help & Support
                         </Tooltip>
                       </Link>
                     </li>
@@ -687,12 +687,12 @@ const SideBar = () => {
                     </li>
                     <li
                       onClick={() => {
-                        setPage("Contact Us");
+                        setPage("Help & Support");
                         localStorage.setItem("index", 10);
                         navigate("/learning/contact-us");
                       }}
                     >
-                      <Tooltip title="Contact us" placement="right-end">
+                      <Tooltip title="Help & Support" placement="right-end">
                         {" "}
                         <Link
                           style={{ color: index2 == 10 ? "#b042f5" : "#000" }}

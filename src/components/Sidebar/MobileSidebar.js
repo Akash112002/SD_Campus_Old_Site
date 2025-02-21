@@ -62,7 +62,7 @@ export default function MobileSidebar() {
     { title: "Refer Earn", nav: "/learning/refer" },
     { title: "Wallet", nav: "/learning/wallet" },
     { title: "Feeds", nav: "/learning/feed" },
-    { title: "Contact US", nav: "/learning/contact-us" },
+    { title: "Help & Support", nav: "/learning/contact-us" },
     { title: "About US", nav: "/learning/about-us" },
   ];
 

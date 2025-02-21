@@ -84,6 +84,14 @@ const Contact = () => {
         >
           <div className="contactus_wrapper">
             <div className="contactus_container">
+              <div className="contactus_mid">
+                <div className="mid-header">
+                  <h2>Recommended Videos</h2>
+                  <p>View All</p>
+                </div>
+                <p style={{ border: "1px solid #dfdfdf" }}></p>
+                <div className="mid-lower"></div>
+              </div>
               <div className="contactus_upper">
                 <div className="contactus_header">
                   <h1>Need Help</h1>
@@ -108,6 +116,7 @@ const Contact = () => {
                   ))}{" "}
                 </div>
               </div>
+
               <div className="contactus_lower">
                 <div className="contactus-lower-left">
                   <h1>Have any question about the courses purchase</h1>
