@@ -170,9 +170,7 @@ const Footer = () => {
                   loading="lazy"
                 />
                 <p>
-                  We understand that every student has different needs and
-                  capabilities, which is why we create such a wonderful and
-                  unique curriculum that is the best fit for every student.
+                  The mission is to provide the best, most affordable education, making learning easier and accessible for everyone.
                 </p>
                 <img
                   src={playstore}
@@ -246,15 +244,16 @@ const Footer = () => {
 
                 <div className="other_courses1">
                   <h3>Latest Online Coaching</h3>
+                  <NavLink to="/school-entrance-exams/sainik-school">
+                    <p>Sainik School</p>
+                  </NavLink>
+                  <NavLink to="/school-entrance-exams/jnv-school">
+                    <p>JNV School</p>
+                  </NavLink>
                   <NavLink to="/tet-online-coaching">
                     <p>Teaching Online</p>
                   </NavLink>
-                  <NavLink to="/school-entrance-exams">
-                    <p>Sainik School</p>
-                  </NavLink>
-                  <NavLink to="/school-entrance-exams">
-                    <p>JNV School</p>
-                  </NavLink>
+
                 </div>
 
                 <div className="policies1">

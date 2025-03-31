@@ -16,6 +16,7 @@ import helpIcon8 from "../../../assets/contactUS/8.png";
 import support from "../../../assets/contactUS/support.png";
 import { MdKeyboardArrowRight } from "react-icons/md";
 import { BiSolidPhoneCall } from "react-icons/bi";
+import toast from "react-hot-toast";
 
 const Contact = () => {
   const { isSidebarExpanded } = useContext(CoursesData);
@@ -68,7 +69,7 @@ const Contact = () => {
   return (
     <>
       <HeadProvider>
-        <Title>Contact Us - SD Campus </Title>
+        <Title>Help & Support - SD Campus </Title>
       </HeadProvider>
       <NavBar from="after-login" width={isSidebarExpanded ? 250 : 93} />
       <div>
@@ -84,6 +85,14 @@ const Contact = () => {
         >
           <div className="contactus_wrapper">
             <div className="contactus_container">
+              {/* <div className="contactus_mid">
+                <div className="mid-header">
+                  <h2>Recommended Videos</h2>
+                  <p>View All</p>
+                </div>
+                <p style={{ border: "1px solid #dfdfdf" }}></p>
+                <div className="mid-lower"></div>
+              </div> */}
               <div className="contactus_upper">
                 <div className="contactus_header">
                   <h1>Need Help</h1>
@@ -91,7 +100,9 @@ const Contact = () => {
                 </div>
                 <p style={{ border: "1px solid #efefef" }}></p>
 
-                <div className="contactus_bottom">
+                <div className="contactus_bottom" onClick={() =>
+                  alert("Coming soon...")
+                }>
                   {needHelp.map((item, index) => (
                     <div
                       className="help-box"
@@ -108,6 +119,7 @@ const Contact = () => {
                   ))}{" "}
                 </div>
               </div>
+
               <div className="contactus_lower">
                 <div className="contactus-lower-left">
                   <h1>Have any question about the courses purchase</h1>
@@ -115,16 +127,16 @@ const Contact = () => {
                   <button
                     onClick={() => {
                       window.open(
-                        `https://api.whatsapp.com/send/?phone=+917428186291&text=Hi&type=phone_number&app_absent=0`
+                        `https://api.whatsapp.com/send/?phone=917428394519&text=Hi&type=phone_number&app_absent=0`
                       );
                     }}
                   >
                     Chat on WhatsApp
                   </button>
                   <p>
-                    <a href="tel:+91 7428394524">
+                    <a href="tel:917428394519">
                       Call Uss <BiSolidPhoneCall />
-                      +91 7428394524
+                      917428394519
                     </a>
                   </p>
                 </div>

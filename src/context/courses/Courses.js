@@ -55,6 +55,8 @@ export const CoursesDataContext = ({ children }) => {
   const [coupon, setCoupon] = useState();
   const [lectures, setLectures] = useState();
   const [banner, setBanner] = useState();
+  const [resultBanner, setResultBanner] = useState();
+  const [successStory, setSuccessStory] = useState();
   const [loading, setLoading] = useState(false);
   const [loadingForMyCourse, setLoadingForMyCourse] = useState(false);
   // const [blog, setBlog] = useState();
@@ -1429,8 +1431,10 @@ export const CoursesDataContext = ({ children }) => {
     };
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }${GET_COURSES}?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -1852,6 +1856,86 @@ export const CoursesDataContext = ({ children }) => {
           }
         } else {
           setBanner(res?.data);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const getResultBanner = async (categoryId, resultYear) => {
+    let category = null;
+    if (categoryId && categoryId !== "") {
+      category = categoryId;
+    } else {
+      category = "";
+    }
+
+    let year = null;
+    if (resultYear && resultYear !== "") {
+      year = resultYear;
+    } else {
+      year = "";
+    }
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/getResultBanner?category=${category}&year=${year}`,
+
+        config,
+        {}
+      )
+      .then((res) => {
+        if (res?.data?.data?.length == 0 && categoryId) {
+          setResultBanner(res?.data?.data);
+        } else {
+          setResultBanner([]);
+        }
+      })
+      .catch((e) => console.log(e));
+  };
+
+  const getSuccessStory = async (categoryId, resultYear) => {
+    let category = null;
+    if (categoryId && categoryId !== "") {
+      category = categoryId;
+    } else {
+      category = "";
+    }
+
+    let year = null;
+    if (resultYear && resultYear !== "") {
+      year = resultYear;
+    } else {
+      year = "";
+    }
+
+    const token = localStorage.getItem("token");
+    const authToken = token;
+    const config = {
+      headers: {
+        "content-type": "application/json",
+        Authorization: `Bearer ${authToken}`,
+      },
+    };
+    axios
+      .get(
+        `${process.env.REACT_APP_PRODUCTION_LIVE_URL}/user/successStories?category=${category}&year=${year}`,
+
+        config,
+        {}
+      )
+      .then((res) => {
+        if (res?.data?.data?.length == 0 && categoryId) {
+          setSuccessStory(res?.data?.data);
+        } else {
+          setSuccessStory([]);
         }
       })
       .catch((e) => console.log(e));
@@ -3146,8 +3230,10 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/paidCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -3172,8 +3258,10 @@ export const CoursesDataContext = ({ children }) => {
 
     axios
       .get(
-        `${process.env.REACT_APP_PRODUCTION_LIVE_URL
-        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${subCategorySlug ? subCategorySlug : ""
+        `${
+          process.env.REACT_APP_PRODUCTION_LIVE_URL
+        }/webContains/freeCourses?categorySlug=${stream}&subCategorySlug=${
+          subCategorySlug ? subCategorySlug : ""
         }&limit=${limit}`,
         config
       )
@@ -5434,6 +5522,10 @@ export const CoursesDataContext = ({ children }) => {
     getCoupons: getCoupons,
     getLecturesByBatchId: getLecturesByBatchId,
     getBanner: getBanner,
+    resultBanner: resultBanner,
+    successStory: successStory,
+    getResultBanner: getResultBanner,
+    getSuccessStory: getSuccessStory,
     register: register,
     postCTA: postCTA,
     // getBlog: getBlog,

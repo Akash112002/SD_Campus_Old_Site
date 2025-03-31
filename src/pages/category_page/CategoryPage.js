@@ -148,9 +148,9 @@ const CategoryPage = ({ title, from }) => {
     // getCourses(location?.state?.name);
     getFAQs({ type: "category", id: selectedCategoryId });
     if (slug && !subCategorySlug) {
-      getCourses(slug, 8, "CategoryPage");
+      getCourses(slug, 100, "CategoryPage");
     } else if (subCategorySlug) {
-      getCourses(slug, 8, "CategoryPage", subCategorySlug);
+      getCourses(slug, 100, "CategoryPage", subCategorySlug);
     }
 
     // getAllTestSeries(slug);
@@ -545,7 +545,7 @@ const CategoryPage = ({ title, from }) => {
                   {/* <button className="disappear-btn">Explore Now</button> */}
                 </div>
 
-                <div className="bottom_header_lower">
+                {/* <div className="bottom_header_lower">
                   <div className="course_details_option_container">
                     <a href="#liveclasses">
                       <div className="option_box">
@@ -589,7 +589,7 @@ const CategoryPage = ({ title, from }) => {
                   <div className="bottom_header_upper disappear-btn-2">
                     <button>Explore Now</button>
                   </div>
-                </div>
+                </div> */}
               </div>
               <div
                 className={`${isFixed ? "bottom-category-fix" : "bottom-category-container"
@@ -598,7 +598,7 @@ const CategoryPage = ({ title, from }) => {
                 {" "}
                 <SubCategory data={currentCategory} />
                 {/* <CategoryTabs /> */}
-                <div className="filter-category filter-cat-laptop-view">
+                {/* <div className="filter-category filter-cat-laptop-view">
                   <p
                     onClick={() => handleTypeChange("all")}
                     className={filter == "all" ? "active-filter" : ""}
@@ -619,7 +619,7 @@ const CategoryPage = ({ title, from }) => {
                   >
                     Paid Courses
                   </p>
-                </div>
+                </div> */}
               </div>
             </Wrapper>
           </div>
@@ -631,7 +631,7 @@ const CategoryPage = ({ title, from }) => {
             {" "}
             <div className="category_upper_part">
               <Wrapper>
-                <div className="filter-category filter-cat-tab-view">
+                {/* <div className="filter-category filter-cat-tab-view">
                   <p
                     onClick={() => handleTypeChange("all")}
                     className={filter == "all" ? "active-filter" : ""}
@@ -652,7 +652,7 @@ const CategoryPage = ({ title, from }) => {
                   >
                     Paid Courses
                   </p>
-                </div>
+                </div> */}
                 {/* <div className="search_sort">
                 
                   <Select
@@ -719,7 +719,7 @@ const CategoryPage = ({ title, from }) => {
                         }
                       }}
                     >
-                      <p>View All</p>
+                      <p>View all</p>
                     </div>
                   )}
                 </div>
@@ -748,7 +748,7 @@ const CategoryPage = ({ title, from }) => {
               <Wrapper>
                 <div className="related-exambook-upper">
                   <h1>
-                    Realated{" "}
+                    Related{" "}
                     <span style={{ color: "var(--primaryColor)" }}>
                       Exam Books
                     </span>
@@ -756,7 +756,7 @@ const CategoryPage = ({ title, from }) => {
                   <p
                     onClick={() => {
                       window.open(
-                        `https://sdpublication.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                        `https://sdpublication.com/product/${storeProducts?.data1?.products?.[0]?.category?.slug}`
                       );
                     }}
                   >

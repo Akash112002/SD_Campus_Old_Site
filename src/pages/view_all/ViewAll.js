@@ -12,7 +12,7 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import Banner from "../home/banner/Banner";
 import { HeadProvider, Title, Link, Meta } from "react-head";
 import Loader from "../../components/Loader/Loader";
-
+import NewAccordian from "../../components/Accordian/NewAccordian";
 const ViewAll = () => {
   const {
     loading,
@@ -23,6 +23,9 @@ const ViewAll = () => {
     getFreeCourses,
     getBanner,
     banner,
+    faq,
+    getFAQs,
+    selectedCategoryId,
     getPaidCourses,
     paidCoursesData,
     freeCoursesData,
@@ -34,11 +37,12 @@ const ViewAll = () => {
   useEffect(() => {
     if (["", null, undefined].includes(subCategorySlug)) {
       getCourses(slug);
+      getFAQs({ type: "category", id: selectedCategoryId });
     } else {
       getCourses(slug, 100, "CategoryPage", subCategorySlug);
     }
     // getCourses(slug );
-    getAllTestSeries(slug);
+    // getAllTestSeries(slug);
     setTimeout(() => {
       if (window.innerWidth < 450) {
         getBanner(
@@ -59,16 +63,18 @@ const ViewAll = () => {
   const handleTypeChange = (type) => {
     if (type == "free") {
       setFilter("free");
-
-      getFreeCourses(slug, limit);
+      getCourses(slug, 100, "CategoryPage", subCategorySlug);
+      // getFreeCourses(slug, limit);
     }
     if (type == "paid") {
       setFilter("paid");
-      getPaidCourses(slug, limit);
+      // getPaidCourses(slug, limit);
+      getCourses(slug, 100, "CategoryPage", subCategorySlug);
     }
     if (type == "all") {
       setFilter("all");
-      getCourses(slug, limit);
+      getCourses(slug, 100, "CategoryPage", subCategorySlug);
+      // getCourses(slug, limit);
     }
   };
   // console.log("CC", courses)
@@ -184,7 +190,7 @@ const ViewAll = () => {
                 {"  "}
               </p>
 
-              <div className="search_sort">
+              {/* <div className="search_sort">
                 <Select sx={{ height: "25px", width: "100px" }} value={filter}>
                   <MenuItem value="all" onClick={() => handleTypeChange("all")}>
                     All
@@ -204,7 +210,7 @@ const ViewAll = () => {
                     Paid Courses
                   </MenuItem>
                 </Select>
-              </div>
+              </div> */}
             </div>
 
             <div className="new_courses_for_you" data-aos="fade-right">
@@ -214,8 +220,8 @@ const ViewAll = () => {
                     filter == "all"
                       ? courses?.data?.batches
                       : filter == "free"
-                      ? freeCoursesData
-                      : paidCoursesData
+                        ? freeCoursesData
+                        : paidCoursesData
                   }
                   slug={slug}
                   from="course"
@@ -226,7 +232,11 @@ const ViewAll = () => {
                 <Testimonial />
               </div>
               <div style={{ marginBottom: "2rem" }}>
-                <Faq />
+                <Wrapper>
+                  {" "}
+                  {/* <Faq data={faq} staticData={false} /> */}
+                  {faq?.length > 0 && <NewAccordian data={faq} />}
+                </Wrapper>
               </div>
             </div>
           </Wrapper>

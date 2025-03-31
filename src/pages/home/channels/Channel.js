@@ -59,13 +59,13 @@ const Channel = () => {
       videos: "200+",
       subLink: "https://www.youtube.com/@sdpublication",
     },
-    // {
-    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-    //   title: "SD JNV School",
-    //   subs: "3K+",
-    //   videos: "230+",
-    //   subLink: "https://www.youtube.com/@SDJNVST",
-    // },
+    {
+      img: "https://yt3.googleusercontent.com/ctSSQSbyPye3ANtIbD8ll6joj7APgRdZ5vBmpniZdEUTtaYiC-1j5W3K6xEGkU4mCcdecJrkiRs=s160-c-k-c0x00ffffff-no-rj",
+      title: "SD Campus Sainik & JNV School English",
+      subs: "5K+",
+      videos: "230+",
+      subLink: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
+    },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
       title: "SD Study Abroad",

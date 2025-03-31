@@ -140,15 +140,11 @@ const CourseDetails = ({ from, list }) => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
 
-        course?.data?.validities?.map((item, index) => {
-          if (item?.isRecommended) {
-            setSelectedValidity(item)
-          }
-        })
-        if (selectedValidity == '') {
-          setSelectedValidity(
-            course?.data?.validities[course?.data?.validities?.length - 1]
-          );
+        const isRecommendedIndex = course?.data?.validities?.findIndex((item) => item?.isRecommended)
+        if (isRecommendedIndex == -1) {
+          setSelectedValidity(course?.data?.validities[0])
+        } else {
+          setSelectedValidity(course?.data?.validities[isRecommendedIndex])
         }
 
 

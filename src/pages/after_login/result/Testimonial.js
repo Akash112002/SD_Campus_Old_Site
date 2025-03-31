@@ -83,23 +83,27 @@ const Testimonial = () => {
           </div>
         </div>
 
-        <div className="result-testi-container2">
-          <div className="result-testi-slider">
-            {resultTesti.map((item, index) => (
-              <div className="result-testi-slider-box" key={index}>
-                <p>{item.descrip}</p>
-                <div className="camp-testi-left-lower">
-                  <img src={item.icon} alt="user" />
+        <div className="result-testi-lower-container">
+          <div className="result-testi-container2">
+            <div className="result-testi-slider">
+              {resultTesti.map((item, index) => (
+                <div className="result-testi-slider-box" key={index}>
+                  <p>{item.descrip}</p>
+                  <img src={item.img} alt="user" className="video-img" />
 
-                  <div>
-                    <h2>{item.title}</h2>
-                    <div className="testi-rank2">
-                      Rank - {item.rank} | {item.course}
+                  <div className="camp-testi-left-lower">
+                    <img src={item.icon} alt="user" />
+
+                    <div>
+                      <h2>{item.title}</h2>
+                      <div className="testi-rank2">
+                        Rank - {item.rank} | {item.course}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

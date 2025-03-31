@@ -16,16 +16,16 @@
   padding: 1rem;
 }
 
-.offering-courses-upper>div>h1 {
+.offering-courses-upper > div > h1 {
   font-size: 1.4rem;
 }
 
-.offering-courses-upper>div>p {
+.offering-courses-upper > div > p {
   color: var(--textGray);
   font-size: 0.9rem;
 }
 
-.offering-courses-upper>button {
+.offering-courses-upper > button {
   padding: 10px 1rem;
   border: none;
   display: flex;
@@ -43,7 +43,7 @@
 }
 
 @media (max-width: 768px) {
-  .offering-courses-upper>div>h1 {
+  .offering-courses-upper > div > h1 {
     font-size: 1.3rem;
   }
 }
@@ -51,5 +51,23 @@
 @media (max-width: 550px) {
   .offering-courses-lower {
     padding: 0px;
+  }
+
+  .offering-courses-upper > div > h1 {
+    font-size: 1rem;
+    width: 90%;
+  }
+
+  .offering-courses-upper > div > p {
+    font-size: 0.8rem;
+    width: 70%;
+  }
+
+  .offering-courses-upper > button {
+    padding: 10px;
+
+    width: 5rem;
+
+    font-size: 0.7rem;
   }
 }

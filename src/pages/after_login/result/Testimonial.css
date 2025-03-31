@@ -101,6 +101,10 @@
   color: var(--textGray);
 }
 
+.video-img {
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .result-testi-upper > h1 {
     font-size: 1.4rem;

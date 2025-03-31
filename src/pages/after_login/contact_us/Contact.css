@@ -59,7 +59,28 @@
 .help-box > p {
   font-size: 0.9rem;
 }
+.contactus_mid {
+  width: 100%;
+  margin-top: 2rem;
+  border: 1px solid #efefef;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  justify-content: space-between;
+}
 
+.contactus_mid > .mid-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mid-header > p {
+  color: var(--primaryColor);
+  cursor: pointer;
+}
 .contactus_lower {
   width: 100%;
   margin-top: 2rem;
@@ -109,7 +130,7 @@
 }
 
 .contactus-lower-right > img {
-  width: 25rem;
+  width: 20rem;
 }
 
 @media (max-width: 768px) {

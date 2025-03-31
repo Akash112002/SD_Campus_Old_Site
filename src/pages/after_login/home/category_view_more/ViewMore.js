@@ -5,7 +5,7 @@ import NavBar from "../../NavBar/NavBar";
 import { CoursesData } from "../../../../context/courses/Courses";
 import { useLocation, useParams } from "react-router-dom";
 import CourseExamBox from "../../../../components/Course_Exam_Box/Course_Exam_Box";
-
+import { Divider } from "@mui/material";
 const ViewMore = () => {
   const { setSidebarExpanded, isSidebarExpanded, getCourses, courses } =
     useContext(CoursesData);
@@ -41,6 +41,7 @@ const ViewMore = () => {
           >
             <div className="viewmore-upper">
               <h1>Offering Courses {location.state.category !== '' && `for ${location.state.category}`}</h1>
+              <Divider />
               <CourseExamBox
                 from="after-login"
                 courses={courses?.data?.batches}
