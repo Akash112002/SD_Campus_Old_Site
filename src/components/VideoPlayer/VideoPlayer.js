@@ -145,6 +145,7 @@ const format = (seconds) => {
 let count = 0;
 
 function VideoPlayer({ link, type, title, source, platform, showControls }) {
+  console.log("LINK", link)
   const classes = useStyles();
   // const [showControls, setShowControls] = useState(false);
   // const [count, setCount] = useState(0);

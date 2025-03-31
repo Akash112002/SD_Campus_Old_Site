@@ -10,7 +10,10 @@
 
 .quality_course_box {
   width: 300px;
-  box-shadow: 1px 2px 10px 1px rgba(63, 63, 63, 0.1);
+  /* box-shadow: 1px 2px 10px 1px rgba(63, 63, 63, 0.1); */
+  border-top: 1px solid var(--primaryColor);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  /* background: linear-gradient(0deg, #fff, #fff, #4c68ca); */
   border-radius: 10px;
   -webkit-border-radius: 10px;
   -moz-border-radius: 10px;
@@ -24,6 +27,26 @@
   transform: scale(1.03);
 }
 
+.__batch__badge {
+  position: absolute;
+  font-weight: 600;
+  color: #fff;
+  font-size: 14px;
+  left: -2.5%;
+  top: -1%;
+  text-transform: capitalize;
+  opacity: 1;
+}
+
+.__batch__badge>img {
+  height: 20px;
+}
+
+.validty_feature_strip>img {
+  width: 100%;
+  border-radius: 2px;
+}
+
 .course_box_upper {
   display: flex;
   justify-content: space-between;
@@ -32,13 +55,13 @@
   padding: 6px 15px;
 }
 
-.course_box_upper > h1 {
+.course_box_upper>h1 {
   font-size: 0.9rem !important;
   font-weight: 700;
   width: 80%;
 }
 
-.quality_course_box > img {
+.quality_course_box>img {
   width: 100%;
   padding: 7px;
   object-fit: fill;
@@ -67,7 +90,7 @@
   padding: 10px;
 }
 
-.course_box_description > p {
+.course_box_description>p {
   display: flex;
   font-size: 0.8rem;
   color: var(--textGray);
@@ -90,7 +113,7 @@
   font-weight: 600;
 }
 
-.course_price > span {
+.course_price>span {
   font-size: 0.9rem;
   color: var(--textGray);
 }
@@ -109,7 +132,7 @@
   width: 100%;
 }
 
-.courses_btns > .explore_now {
+.courses_btns>.explore_now {
   padding: 12px;
   outline: none;
   border: none;
@@ -126,7 +149,7 @@
   width: 100%;
 }
 
-.courses_btns > .buy_now {
+.courses_btns>.buy_now {
   padding: 10px;
   outline: none;
   border: none;
@@ -172,6 +195,30 @@
     height: 85vh;
     flex-direction: column;
     overflow-y: auto;
+  }
+
+  .__batch__badge {
+    position: absolute;
+    font-weight: 600;
+    color: #fff;
+    font-size: 14px;
+    left: -2.5%;
+    top: -1%;
+    text-transform: capitalize;
+    opacity: 1;
+  }
+
+  .__batch__badge>img {
+    height: 20px;
+  }
+
+  .course_box_upper {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 5px;
+    align-items: center;
+    padding: 6px 15px;
   }
 }
 
@@ -223,7 +270,7 @@
   width: 8rem;
 }
 
-.share_platforms > div {
+.share_platforms>div {
   display: flex;
   align-items: center;
   gap: 10px;
