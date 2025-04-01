@@ -320,12 +320,36 @@
   .validity-modal-middle {
     padding: 13px 12px;
   }
+
+  .validity-modal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35rem;
+    background: #17171c;
+    color: #fff;
+    border-radius: 10px;
+    outline: none !important;
+  }
 }
 
 @media (max-width: 550px) {
   .validity-modal-container {
     border-radius: 8px;
     width: 25rem;
+  }
+
+  .validity-modal-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 35rem;
+    background: #17171c;
+    color: #fff;
+    border-radius: 10px;
+    outline: none !important;
   }
 
   .validity-middle-right h2 {
