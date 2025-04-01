@@ -123,14 +123,14 @@ export default function ValidityModal({
 
   return (
     <div>
-      <ValidityDemo
+      {/* <ValidityDemo
         setDemoVideo={setDemoVideo}
         setShowDemoVideo={setShowDemoVideo}
         showDemoVideo={showDemoVideo}
         demoVideo={demoVideo}
         handleCloseDemo={handleCloseDemo}
-      />
-      {/* <Modal
+      /> */}
+      <Modal
         open={showDemoVideo}
         onClose={handleCloseDemo}
         aria-labelledby="modal-modal-title"
@@ -145,10 +145,11 @@ export default function ValidityModal({
             source="knowmore"
             link={demoVideo}
             type="Recorded"
-            title="Demo Videos"
+            title="Batch fearure video"
+            platform="yt"
           />
         </div>
-      </Modal> */}
+      </Modal>
       {from !== "checkout" && from !== "pre-login" && (
         <div
           onClick={handleOpen}
@@ -316,75 +317,6 @@ export default function ValidityModal({
                 </div>
               </div>
             </div>
-
-            {/* // TABLE DESIGN  */}
-
-            {/* 
-            <div
-              className="feature-table-container"
-              style={{ height: "25rem", overflow: "scroll" }}
-            >
-              <table className="feature-table">
-                <thead>
-                  <tr>
-                    <th>Features</th>
-                    {data?.map((item, index) => (
-                      <th
-                        key={index}
-                        // className={activeDuration === index ? "active" : ""}
-                        className={activeDuration === index ? "active-column" : ""}
-                        style={{ borderBottom: 'none' }}
-                        onClick={() => {
-                          setSelectedValidity(item)
-                          handleDurationClick(index)
-                        }}
-                      >
-                        {item?.month}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {features.map((feature, index) => (
-                    <tr key={index}>
-                      <td>
-                        {" "}
-                        <div className="feature-text">
-                          <p> {feature.name}</p>
-
-                          {feature?.tooltip !== '' && <Tooltip
-                            title={feature.tooltip}
-                            arrow
-                            placement="right"
-                          >
-                            <IconButton style={{ fontSize: "15px" }}>
-                              <IoIosInformationCircleOutline className="info-validiy-icon" />
-                            </IconButton>
-                          </Tooltip>}
-                        </div>
-                      </td>
-                      {
-                        feature.available.map((isAvailable, subIndex) => (
-                          <td
-                            className={
-                              activeDuration === subIndex ? "active-column" : ""
-                            }
-                          >
-                            {isAvailable ? (
-                              <span className="checkmark">✔</span>
-                            ) : (
-                              <span className="crossmark">✘</span>
-                            )}
-                          </td>
-                        ))
-                      }
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div> */}
-
-            {/* // TABLE DESIGN END */}
 
             {course?.data?.demoVideo?.length > 0 && (
               <div style={{ padding: "0px 15px" }}>

@@ -22,7 +22,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_campaign', 'sdcampusweb')
                 Cookies.set('utm_source', 'Free_Courses-home_page')
                 Cookies.set('utm_medium', 'Free_Courses-home_page')
-                navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_courses`);
+                navigate(`/login?ref=${window.location.origin}/learning${window?.location?.pathname}&utm_source=home-page_free_courses&utm_medium=try_free_learning&utm_campaign=campuswebsite_homepage`);
               }
 
             }}
@@ -42,7 +42,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_source', 'Free_Live_Classes-home_page')
                 Cookies.set('utm_medium', 'Free_Live_Classes-home_page')
                 navigate(
-                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_live_classes`
+                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&utm_source=home-page_free_live_classes&utm_medium=free_live_classes&utm_campaign=campuswebsite_homepage`
                 );
               }
             }}
@@ -75,7 +75,7 @@ const FreeLearning = () => {
                 Cookies.set('utm_source', 'Free_Notes-home_page')
                 Cookies.set('utm_medium', 'Free_Notes-home_page')
                 navigate(
-                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&source=home-page_free_notes`
+                  `/login?ref=${window.location.origin}/learning${window?.location?.pathname}&utm_source=home-page_free_notes&utm_medium=free_notes&utm_campaign=campuswebsite_homepage`
                 );
               }
             }}

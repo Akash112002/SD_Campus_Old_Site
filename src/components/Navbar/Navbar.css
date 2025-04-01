@@ -94,9 +94,9 @@
     display: none;
   }
 
-  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+  /* .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
     margin-left: -1.5rem !important;
-  }
+  } */
 }
 
 @media (max-width: 500px) {
@@ -113,9 +113,9 @@
     font-size: 0.9rem !important;
   }
 
-  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+  /* .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
     margin-left: -2rem !important;
-  }
+  } */
 
   .css-3bmhjh-MuiPaper-root-MuiPopover-paper p {
     font-size: 0.9rem !important;
@@ -134,9 +134,9 @@
     text-align: center;
   }
 
-  .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
+  /* .css-3bmhjh-MuiPaper-root-MuiPopover-paper {
     margin-left: -2.5rem !important;
-  }
+  } */
 }
 
 .nav_store {

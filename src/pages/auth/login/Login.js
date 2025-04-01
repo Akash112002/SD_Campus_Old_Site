@@ -15,7 +15,6 @@ import logo from "../../../assets/logo.png";
 const Login = () => {
   const navigate = useNavigate();
   var previousPageURL = document.referrer;
-  // console.log('PreviosLogin', previousPageURL)
 
   const [searchParams, setSearchParams] = useSearchParams();
   const ref = searchParams.get("ref");
@@ -118,7 +117,7 @@ const Login = () => {
 
           <Typography className="login_right_title">
             <span style={{ color: "#6e6e6e", fontSize: "25px" }}>
-              Welcome to
+              Welcome To
             </span>{" "}
             <br />
             <span>SD Campus</span>

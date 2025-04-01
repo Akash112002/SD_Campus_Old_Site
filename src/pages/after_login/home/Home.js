@@ -15,7 +15,7 @@ import { MdOutlineRingVolume } from "react-icons/md";
 import support from "../../../assets/support.png";
 import { NavLink } from "react-router-dom";
 import toast, { Toaster } from "react-hot-toast";
-import { Tooltip } from "@mui/material";
+import { Divider, Tooltip } from "@mui/material";
 import { WhatsappShareButton } from "react-share";
 import { CoursesData } from "../../../context/courses/Courses";
 import { useNavigate } from "react-router-dom";
@@ -89,13 +89,13 @@ const Home = ({ from, todayClasses }) => {
       videos: "500+",
       subLink: "https://www.youtube.com/@sdsainikschool",
     },
-    // {
-    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sdcampus_logo.png",
-    //   title: "SD JNV School",
-    //   subs: "3K+",
-    //   videos: "230+",
-    //   subLink: "https://www.youtube.com/@SDJNVST",
-    // },
+    {
+      img: "https://yt3.googleusercontent.com/ctSSQSbyPye3ANtIbD8ll6joj7APgRdZ5vBmpniZdEUTtaYiC-1j5W3K6xEGkU4mCcdecJrkiRs=s160-c-k-c0x00ffffff-no-rj",
+      title: "SD Sainik & JNV School English",
+      subs: "5K+",
+      videos: "230+",
+      subLink: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
+    },
     {
       img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
       title: "SD Study Abroad",
@@ -178,11 +178,11 @@ const Home = ({ from, todayClasses }) => {
                   )
                 }
               >
-                View More
+                View all
               </p>
             </div>
           </div>
-
+          <Divider />
           <div>
             <CourseExamBox
               from="after-login"

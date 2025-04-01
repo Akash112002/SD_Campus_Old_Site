@@ -224,23 +224,9 @@ const MicroLearningPlayer = (
           {/* Pause/Play Icon */}
           {!isPlaying && (
             <div
-              style={{
-                position: "absolute",
-                color: "white",
-                fontSize: "48px",
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
-                borderRadius: "50%",
-                padding: "20px",
-                cursor: "pointer",
-                top: "40%",
-                right: "40%",
-                width: "70px",
-                height: "70px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                animation: "fadeInOut 0.3s ease-in-out",
-              }}
+              className={
+                from == "home-page" ? "play-pause-btn2" : "play-pause-btn"
+              }
               onClick={handleVideoClick}
             >
               <FaPlay style={{ marginLeft: "5px" }} />
@@ -248,26 +234,10 @@ const MicroLearningPlayer = (
           )}
 
           {/* Top-right sound toggle */}
-          <div
-            style={{
-              position: "absolute",
-              top: 20,
-              right: 20,
-              background: "rgba(0, 0, 0, 0.5)",
-              borderRadius: "50%",
-              //   padding: "10px",
-              cursor: "pointer",
-              height: "40px",
-              width: "40px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-            onClick={toggleMute}
-          >
-
-
-            <span style={{ color: "white", fontSize: "15px" }}>
+          <div className="sound-toggle-btn" onClick={toggleMute}>
+            <span
+              style={{ color: "white", fontSize: "15px", marginTop: "3px" }}
+            >
               {isMuted ? <HiSpeakerXMark /> : <HiSpeakerWave />}
             </span>
           </div>

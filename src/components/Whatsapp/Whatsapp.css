@@ -82,6 +82,7 @@
     bottom: 1rem;
     right: 1rem;
     width: 3.2rem;
+    z-index: 500;
   }
 
   .wp_popup_left > h2 {

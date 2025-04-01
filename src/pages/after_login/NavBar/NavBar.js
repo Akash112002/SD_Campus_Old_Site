@@ -391,7 +391,7 @@ const NavBar = ({ from, width }) => {
                 vertical: "bottom",
                 horizontal: "left",
               }}
-              style={{ marginLeft: "2.5rem", marginTop: "0.5rem" }}
+              style={{ marginTop: "0.5rem" }}
             >
               {isLoggedIn !== null && (
                 <>

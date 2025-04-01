@@ -43,8 +43,7 @@ const BookBox = ({ books }) => {
 
     if (localStorage.getItem("isLoggedIn")) {
       window.open(
-        `https://store.sdcampus.com/cart/${
-          item?.id
+        `https://sdpublication.com/cart/${item?.id
         }?token=${localStorage.getItem("token")}`
       );
       // window.open(
@@ -69,7 +68,7 @@ const BookBox = ({ books }) => {
         //   `http://localhost:3001/cart?token=${localStorage.getItem("token")}`
         // );
         window.open(
-          `https://store.sdcampus.com/cart?token=${localStorage.getItem(
+          `https://sdpublication.com/cart?token=${localStorage.getItem(
             "token"
           )}`
         );
@@ -80,8 +79,7 @@ const BookBox = ({ books }) => {
         //   )}`
         // );
         window.open(
-          `https://store.sdcampus.com/cart/${
-            item?.id
+          `https://sdpublication.com/cart/${item?.id
           }?token=${localStorage.getItem("token")}`
         );
       }
@@ -112,14 +110,14 @@ const BookBox = ({ books }) => {
             <div key={index}>
               <div
                 onClick={() => {
-                  window.open(`https://store.sdcampus.com/p/${item?.slug}`);
+                  window.open(`https://sdpublication.com/product/${item?.slug}`);
                 }}
                 //   key={index + 1}
                 className="book_box"
-                //   style={{
-                //     translate: `${size}px 0px`,
-                //     transition: "all 1s",
-                //   }}
+              //   style={{
+              //     translate: `${size}px 0px`,
+              //     transition: "all 1s",
+              //   }}
               >
                 <Checkbox
                   icon={<FavoriteBorder />}
@@ -193,7 +191,7 @@ const BookBox = ({ books }) => {
                         if (e?.target.innerText == "Go To Bag") {
                           if (localStorage?.getItem("isLoggedIn")) {
                             window.open(
-                              `https://store.sdcampus.com/cart?token=${localStorage.getItem(
+                              `https://sdpublication.com/cart?token=${localStorage.getItem(
                                 "token"
                               )}`
                             );
@@ -208,11 +206,11 @@ const BookBox = ({ books }) => {
                         ? addToCartList?.includes(item?.id)
                           ? "Go To Bag"
                           : item?.isAddToCart
-                          ? "Go To Bag"
-                          : "Add To Cart"
+                            ? "Go To Bag"
+                            : "Add To Cart"
                         : item?.isAddToCart
-                        ? "Go To Bag"
-                        : "Add To Cart"}
+                          ? "Go To Bag"
+                          : "Add To Cart"}
                     </button>
                     <button
                       className="book_box_buynow"

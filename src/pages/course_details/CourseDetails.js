@@ -170,20 +170,12 @@ const CourseDetails = ({ from_after }) => {
   useEffect(() => {
     if (course) {
       if (course?.data?.validities?.length > 0) {
-
-        course?.data?.validities?.map((item, index) => {
-
-          if (item?.isRecommended) {
-
-            setSelectedValidity(item)
-          }
-        })
-        if (selectedValidity == '') {
-          setSelectedValidity(
-            course?.data?.validities[course?.data?.validities?.length - 1]
-          );
+        const isRecommendedIndex = course?.data?.validities?.findIndex((item) => item?.isRecommended)
+        if (isRecommendedIndex == -1) {
+          setSelectedValidity(course?.data?.validities[0])
+        } else {
+          setSelectedValidity(course?.data?.validities[isRecommendedIndex])
         }
-
         if (location?.state?.selectedValidity) {
           setSelectedValidity(location?.state?.selectedValidity);
         }
@@ -767,13 +759,13 @@ const CourseDetails = ({ from_after }) => {
           <Wrapper>
             <div className="related-exambook-upper">
               <h1>
-                Realated{" "}
+                Related{" "}
                 <span style={{ color: "var(--primaryColor)" }}>Exam Books</span>
               </h1>
               <p
                 onClick={() => {
                   window.open(
-                    `https://store.sdcampus.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
+                    `https://sdpublication.com/c/${storeProducts?.data1?.products?.[0]?.category?.slug}`
                   );
                 }}
               >

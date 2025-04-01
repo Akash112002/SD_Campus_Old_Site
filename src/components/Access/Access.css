@@ -82,3 +82,21 @@
   /* word-wrap: break-word; */
   /* white-space: normal; */
 }
+
+@media (max-width: 550px) {
+  .access-upper > h1 {
+    font-size: 1.1rem;
+  }
+
+  .access-box-lower > h2 {
+    font-size: 1rem;
+  }
+
+  .access-upper > p {
+    font-size: 0.8rem;
+  }
+
+  .access-box-upper > img {
+    width: 2.5rem;
+  }
+}
