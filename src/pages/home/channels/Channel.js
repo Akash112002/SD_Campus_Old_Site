@@ -66,13 +66,13 @@ const Channel = () => {
       videos: "230+",
       subLink: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
     },
-    {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
-      title: "SD Study Abroad",
-      subs: "1.5K+",
-      videos: "120+",
-      subLink: "https://www.youtube.com/@sdstudyabroad",
-    },
+    // {
+    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
+    //   title: "SD Study Abroad",
+    //   subs: "1.5K+",
+    //   videos: "120+",
+    //   subLink: "https://www.youtube.com/@sdstudyabroad",
+    // },
   ];
 
   return (

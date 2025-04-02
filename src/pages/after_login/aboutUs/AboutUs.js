@@ -73,26 +73,10 @@ const AboutUs = () => {
               <div className="about-us-descrip">
                 {" "}
                 <p data-aos="fade-left">
-                  Welcome to SD Empire – a hub dedicated to education, growth,
-                  and empowerment. Our ventures – SD Campus, SD School, SD
-                  Abroad, SD Media, SD Publication, SD Library, and SD Hostels –
-                  shape a brighter future. Join us in creating a global network
-                  of educational and creative endeavors, making a positive
-                  impact. Explore our offerings for competitive exam prep,
-                  nurturing education, studying abroad, inspiring content,
-                  knowledge-packed publications, resourceful library, and
-                  comfortable hostels. Our commitment to integrity, innovation,
-                  and inclusivity fosters continuous learning. Join our family –
-                  students, seekers, creatives – let's build a world where
-                  dreams come true. Embrace Empowerment, Education, Excellence
-                  with SD Empire.
+                  SD Empire began its journey in 2018 with SD Publication and SD Campus offline centers, driven by a vision to transform education through academic excellence and holistic development. Dedicated to nurturing future leaders with integrity and dedication, SD Empire has grown into a beacon of hope for students across India.
                 </p>
                 <p data-aos="fade-left">
-                  SD Campus aims at providing quality content to every child for
-                  free. Live classes, video lectures, test series, lecturewise
-                  notes, topicwise assignment with best questions, dynamic
-                  exercise and much more. Almost 90% content on this App is for
-                  free and will always be.
+                  In 2024, SD Campus expanded into the digital realm, breaking barriers of geography and accessibility. Supported by a passionate team of experts, SD Empire stands by its motto: "Our Efforts & Your Success" emphasizing the organization's commitment to every student's journey.
                 </p>
                 <p data-aos="fade-left">
                   The place where unshakeable dedication and academic
