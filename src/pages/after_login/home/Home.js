@@ -96,13 +96,13 @@ const Home = ({ from, todayClasses }) => {
       videos: "230+",
       subLink: "https://www.youtube.com/@SDCampusSainikJNVSchoolEnglish",
     },
-    {
-      img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
-      title: "SD Study Abroad",
-      subs: "1.5K+",
-      videos: "120+",
-      subLink: "https://www.youtube.com/@sdstudyabroad",
-    },
+    // {
+    //   img: "https://d1mbj426mo5twu.cloudfront.net/assets/sd_study_abroad_1718430048.jpg",
+    //   title: "SD Study Abroad",
+    //   subs: "1.5K+",
+    //   videos: "120+",
+    //   subLink: "https://www.youtube.com/@sdstudyabroad",
+    // },
   ];
   const title =
     "🌟 Exciting news! Discovered SD Campus App - top-notch courses & online bookstore. 📚 Join using my code ODCTZOOI  for exclusive benefits! Let's boost our learning journey together! 🚀 ";
