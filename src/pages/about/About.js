@@ -12,7 +12,7 @@ const About = () => {
     {
       title: " Batch Lectures & Notes from India ‘s best Educator",
       descrip:
-        "The teaching faculty sd Campus is highly skilled and experienced. Their teaching methods emphasize conceptual clarity and practical problem-solving.",
+        "The teaching faculty of SD Campus is highly skilled and experienced. Their teaching methods emphasize conceptual clarity and practical problem-solving.",
     },
     {
       title: " Focused Content",
@@ -22,7 +22,7 @@ const About = () => {
     {
       title: "Engaging and Simplified Teaching",
       descrip:
-        "SD Campus his team use simple language, humor, and relatable examples to explain complex topics, making learning enjoyable and effective.",
+        "SD Campus their team use simple language, humor, and relatable examples to explain complex topics, make learning enjoyable and effective.",
     },
     {
       title: "Variety of Resources",
