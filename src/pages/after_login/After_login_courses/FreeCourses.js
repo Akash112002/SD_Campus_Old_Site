@@ -47,10 +47,10 @@ const FreeCourses = ({ from }) => {
                             {item.batchName?.slice(0, 30)}
                             {item.batchName?.length > 30 ? ".." : ""}
                           </h2>
-                          <p>
+                          {/* <p>
                             Targeted Batch for {item?.categoryDetails?.title}
-                          </p>
-                          <p>
+                          </p> */}
+                          {/* <p>
                             <span
                               style={{
                                 display: "flex",
@@ -76,7 +76,7 @@ const FreeCourses = ({ from }) => {
                                 </span>
                               </span>
                             </span>{" "}
-                          </p>
+                          </p> */}
 
                           {item?.daysLeft < 8 && item?.daysLeft > 0 && (
                             <p className="batch-expire-text">
