@@ -48,7 +48,7 @@ const PaidCourses = ({ from }) => {
                           <p>
                             Targeted Batch for {item?.categoryDetails?.title}
                           </p>
-                          <p>
+                          {/* <p>
                             <span
                               style={{
                                 display: "flex",
@@ -74,7 +74,7 @@ const PaidCourses = ({ from }) => {
                                 </span>
                               </span>
                             </span>{" "}
-                          </p>
+                          </p> */}
 
                           {item?.daysLeft < 8 && item?.daysLeft > 0 && (
                             <p className="batch-expire-text">
