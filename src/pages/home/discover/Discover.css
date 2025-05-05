@@ -68,6 +68,8 @@
 .explore_courses_wrapper {
   margin-top: 2rem;
   display: flex;
+  padding-left: 3.5rem;
+  padding-right: 3rem;
   justify-content: center;
   flex-direction: column;
   align-items: center;
@@ -75,10 +77,10 @@
 }
 
 .explore_course_container {
-  width: 100%;
+  width: 80%;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+  /* gap: 2rem 1rem; */
   justify-content: flex-start;
   align-items: center;
   transition: height 0.5s ease;
@@ -86,7 +88,7 @@
 
 .explore_course_box {
   cursor: pointer;
-  width: 300px;
+  width: 450px;
   box-shadow: 1px 2px 10px 1px rgba(0, 0, 0, 0.1);
   border-radius: 10px;
   -webkit-border-radius: 10px;
@@ -95,7 +97,7 @@
   -o-border-radius: 10px;
   display: flex;
   justify-content: space-between;
-  gap: 1rem;
+  /* gap: 1rem; */
   align-items: center;
   transition: height 0.5s ease;
   transition: 0.4s all ease;
@@ -234,16 +236,26 @@
   -ms-border-radius: 10px 80px 80px 10px;
   -o-border-radius: 10px 80px 80px 10px;
 }
+@media (max-width: 1024px) {
+  .explore_course_container {
+    width: 100%;
+  }
+  .explore_course_box {
+    width: 420px;
+  }
+}
+
 
 @media (max-width: 768px) {
   .explore_course_container {
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
     gap: 1rem;
     margin-left: 1.5rem;
   }
 
   .explore_course_box {
-    width: 340px;
+    width: 300px;
   }
 
   .explore_course_left > img {

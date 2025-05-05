@@ -12,7 +12,7 @@ const Explore = ({ category, setSelectedCategory }) => {
 
   const navigate = useNavigate();
 
-  const visibleItems = showAll ? category : category?.slice(0, 4);
+  const visibleItems = showAll ? category : category?.slice(0, 2);
 
   const toggleShowAll = () => {
     setShowAll(!showAll);
