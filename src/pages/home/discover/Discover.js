@@ -2,6 +2,7 @@ import React, { useContext, useState } from "react";
 import "./Discover.css";
 import "slick-carousel/slick/slick.css";
 import { FaArrowRightLong } from "react-icons/fa6";
+import { FaExternalLinkAlt } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { CoursesData } from "../../../context/courses/Courses";
 
@@ -12,7 +13,7 @@ const Explore = ({ category, setSelectedCategory }) => {
 
   const navigate = useNavigate();
 
-  const visibleItems = showAll ? category : category?.slice(0, 4);
+  const visibleItems = showAll ? category : category?.slice(0, 2);
 
   const toggleShowAll = () => {
     setShowAll(!showAll);
@@ -74,11 +75,14 @@ const Explore = ({ category, setSelectedCategory }) => {
                       ))}
                   </div>
 
-                  <div className="explore_category_btn">
-                    <p>Explore Category</p>
-                    <div className="explore_icon_container">
-                      <FaArrowRightLong className="explore_icon" />
-                    </div>
+                  <div className="explore_category_container">
+                    <button className="explore_category_btn">
+                      <p className="explore_icon_container">Explore Category</p>
+                      <div className="explore_icon_container">
+                        
+                        <FaExternalLinkAlt className="explore_icon" />
+                      </div>
+                    </button>
                   </div>
                 </div>
               </div>
