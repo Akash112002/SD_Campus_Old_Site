@@ -291,7 +291,17 @@ export default function ValidityModal({
                             border: "1px solid #17171c;",
                           }}
                         >
-                          <h2> {item?.month} Months</h2>
+                          <div>
+                          {item?.month > 0 && (
+                            <p>
+                              {item.month === 12
+                                ? `Till Exam (${item.month} Month)`
+                                : `${item.month} Months (Achiever)`}
+                            </p>
+                          )}
+                          </div>
+                          <div>
+                          {" "}
                           <span className="validity-img-container">
                             {item?.features?.map((i, ind) => (
                               <>
@@ -310,6 +320,7 @@ export default function ValidityModal({
                               </>
                             ))}
                           </span>
+                          </div>
                         </div>
                       );
                     })}

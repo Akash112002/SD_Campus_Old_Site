@@ -1,6 +1,6 @@
 {
   "name": "sdcampus-website",
-  "version": "2.2.6",
+  "version": "2.2.7",
   "private": true,
   "scripts": {
     "start": "react-scripts start",
