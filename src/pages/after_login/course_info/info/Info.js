@@ -38,6 +38,11 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
 
   const [showShareModalLink, setShowShareModalLink] = useState("");
 
+  const newNumber = '7428394524';
+
+  const updatedDescription = data?.description?.replace(/\b\d{10}\b/, newNumber);
+
+
   return (
     <>
       <Toaster />
@@ -106,6 +111,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                       event: "download_course_planner",
                       batchName: data?.batchName,
                     });
+                    window.open(data?.planner?.fileLoc, '_blank');
                   }}
                   className="planner-laptop"
                 >
@@ -114,7 +120,7 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                     style={{ color: "var(--primaryColor)" }}
                   />
                   <a
-                    href={data?.planner?.fileLoc}
+                    // href={data?.planner?.fileLoc}
                     download={data?.planner?.fileLoc}
                   >
                     {" "}
@@ -152,13 +158,13 @@ const Info = ({ data, setShowShareModal, showShareModal }) => {
                 {/* <img src={data?.banner} alt="poster" /> */}
 
                 <div className="info_description ">
-                  <p>Start Date : {data?.startingDate}</p>
-                  <p> Duration : {data?.duration} Days </p>
+                  {/* <p>Start Date : {data?.startingDate}</p>
+                  <p> Duration : {data?.duration} Days </p> */}
                   <p>Batch Details:</p>
 
                   <div
                     className="course_description"
-                    dangerouslySetInnerHTML={{ __html: data?.description }}
+                    dangerouslySetInnerHTML={{ __html: updatedDescription?.replace(/For more information or to enroll/gi, 'For any query or support') }}
                   />
                   <div className="phone_btn" style={{ padding: "0px" }}>
                     <button
