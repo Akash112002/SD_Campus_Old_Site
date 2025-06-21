@@ -66,6 +66,15 @@ const ApplyCoupon = ({
   //new validity date
   const addMonthsToDate = (monthsToAdd) => {
     const currentDate = new Date();
+    if (monthsToAdd == "5") {
+      // If the validity is 5 days, set the date to 5 days from now
+      currentDate.setDate(currentDate.getDate() + 5);
+      return currentDate.toLocaleDateString("en-US", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      }).replace(/\s+/g, ""); // Format to remove separators like commas
+    }
     currentDate.setMonth(currentDate.getMonth() + monthsToAdd);
 
     const options = { day: "2-digit", month: "short", year: "numeric" };
@@ -118,7 +127,9 @@ const ApplyCoupon = ({
             <div className="validity2">
               <p>
                 <span style={{ color: "var(--textGray)" }}>
-                  Batch Valid for {selectedValidity?.month} months Till{" "}
+                  Batch Valid for {selectedValidity?.month} {
+                        (selectedValidity?.month == '5') ? "days" : "Months"
+                      } Till{" "}
                   <span style={{ color: "black" }}>
                     {addMonthsToDate(selectedValidity?.month)}
                   </span>

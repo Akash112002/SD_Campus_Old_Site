@@ -296,6 +296,8 @@ export default function ValidityModal({
                             <p>
                               {item.month === 12
                                 ? `Till Exam (${item.month} Month)`
+                                : item.month === 5
+                                ? `${item.month} Days`
                                 : `${item.month} Months (Achiever)`}
                             </p>
                           )}
