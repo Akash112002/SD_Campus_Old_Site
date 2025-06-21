@@ -566,7 +566,9 @@ const CourseDetails = ({ from_after }) => {
                         setValidityState(true);
                       }}
                     >
-                      {item?.month} Months
+                      {item?.month} {
+                        (item?.month == '5') ? "days" : "Months"
+                      }
                     </p>
                   );
                 })}
