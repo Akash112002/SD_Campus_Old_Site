@@ -4,6 +4,7 @@ import { CoursesData } from "../../../context/courses/Courses";
 import LocalOfferIcon from "@mui/icons-material/LocalOffer";
 import toast, { Toaster } from "react-hot-toast";
 import { MdOutlineSyncAlt } from "react-icons/md";
+// import { CoursesData } from "../../../context/courses/Courses";
 // import { padding } from "@mui/system";
 
 const ApplyCoupon = ({
@@ -17,6 +18,8 @@ const ApplyCoupon = ({
   validityState,
 }) => {
   const [couponReset, setCouponReset] = useState(true);
+  
+  const withBookPrice = 1500;
   const {
     // addToCart,
     // cart,
@@ -29,6 +32,8 @@ const ApplyCoupon = ({
     verifyCoupon,
     // setPrice,
     // course?.amount,
+    setWithBook,
+    withBook,
     setEmiInstallment,
     emiInstallment,
     setVerifyCouponResponse,
@@ -84,6 +89,10 @@ const ApplyCoupon = ({
     return formattedDate.replace(/\s+/g, "");
   };
 
+  useEffect(() => {
+    console.log("withBook", withBook);
+  }, [withBook]);
+
   return (
     <>
       <Toaster />
@@ -128,8 +137,8 @@ const ApplyCoupon = ({
               <p>
                 <span style={{ color: "var(--textGray)" }}>
                   Batch Valid for {selectedValidity?.month} {
-                        (selectedValidity?.month == '5') ? "days" : "Months"
-                      } Till{" "}
+                    (selectedValidity?.month == '5') ? "days" : "Months"
+                  } Till{" "}
                   <span style={{ color: "black" }}>
                     {addMonthsToDate(selectedValidity?.month)}
                   </span>
@@ -240,13 +249,32 @@ const ApplyCoupon = ({
                       - ₹{" "}
                       {verifyCouponResponse?.data?.couponType == "percentage"
                         ? (selectedValidity?.salePrice *
-                            verifyCouponResponse?.data?.couponValue) /
-                          100
+                          verifyCouponResponse?.data?.couponValue) /
+                        100
                         : verifyCouponResponse?.data?.couponValue}
                     </p>
                   </div>
                 )}
               </div>
+              {/* <label className=" hover:bg-accent/50 flex items-start gap-3 rounded-lg border p-3 has-[[aria-checked=true]]:border-blue-600 has-[[aria-checked=true]]:bg-blue-50 dark:has-[[aria-checked=true]]:border-blue-900 dark:has-[[aria-checked=true]]:bg-blue-950">
+                <input
+                  type="checkbox"
+                  name="withBook"
+                  value={withBook??0}
+                  id="toggle-2"
+                  checked={withBook}
+                  onChange={(e) => {
+                    setWithBook(e.target.checked);
+                  }}
+                  className="data-[state=checked]:border-blue-600 data-[state=checked]:bg-blue-600 data-[state=checked]:text-white dark:data-[state=checked]:border-blue-700 dark:data-[state=checked]:bg-blue-700"
+                />
+                <div className="grid gap-1.5 font-normal">
+                  <p className="text-sm leading-none font-medium">With Book</p>
+                  <p className="text-muted-foreground text-sm">
+                    If you need book then check the checkbox (+₹{withBookPrice})
+                  </p>
+                </div>
+              </label> */}
               <div style={{ width: "100%" }}>
                 {" "}
                 <p
@@ -258,30 +286,29 @@ const ApplyCoupon = ({
                     ₹
                     {from !== "emi"
                       ? (verifyCouponResponse?.status
-                          ? verifyCouponResponse?.data?.couponType ==
-                            "percentage"
-                            ? (
-                                selectedValidity?.salePrice -
-                                (selectedValidity?.salePrice *
-                                  verifyCouponResponse?.data?.couponValue) /
-                                  100
-                              ).toFixed(2)
-                            : selectedValidity?.salePrice -
-                              verifyCouponResponse?.data?.couponValue
-                          : selectedValidity?.salePrice) < 0
-                        ? 0
-                        : verifyCouponResponse?.status
                         ? verifyCouponResponse?.data?.couponType == "percentage"
                           ? (
+                            selectedValidity?.salePrice -
+                            (selectedValidity?.salePrice *
+                              verifyCouponResponse?.data?.couponValue) /
+                            100
+                          ).toFixed(2)
+                          : selectedValidity?.salePrice -
+                          verifyCouponResponse?.data?.couponValue
+                        : selectedValidity?.salePrice) < 0
+                        ? 0
+                        : verifyCouponResponse?.status
+                          ? verifyCouponResponse?.data?.couponType == "percentage"
+                            ? (
                               selectedValidity?.salePrice -
                               (selectedValidity?.salePrice *
                                 verifyCouponResponse?.data?.couponValue) /
-                                100
+                              100
                             ).toFixed(2)
-                          : selectedValidity?.salePrice -
+                            : selectedValidity?.salePrice -
                             verifyCouponResponse?.data?.couponValue
-                        : selectedValidity?.salePrice
-                      : emiInstallment.toFixed(1)}
+                          : selectedValidity?.salePrice + (withBook ? withBookPrice : 0)
+                      : (emiInstallment.toFixed(1) + (withBook ? withBookPrice : 0))}
                   </p>
                 </span>
               </div>
