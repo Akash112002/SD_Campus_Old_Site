@@ -24,8 +24,9 @@ const TodayClasses = ({ todayClasses }) => {
   const navigate = useNavigate();
   const handleTodayClass = (item) => {
     const d = new Date();
+    const currDateObj = new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" });
     const curr_date = new Date();
-
+console.log("curr_date", curr_date);
     const startDate = parseDate(item?.starting_date);
     const endDate = parseDate(item?.ending_date);
     pushToDataLayer({

@@ -39,7 +39,7 @@ export const CoursesDataContext = ({ children }) => {
 
   //sidebar login
   const [isDrawerOpen, setDrawerOpen] = useState(false);
-
+  const [withBook, setWithBook] = useState(false);
   const [courses, setCourses] = useState();
   const [course, setCourse] = useState();
   const [testSeries, setTestSeries] = useState();
@@ -5701,6 +5701,8 @@ export const CoursesDataContext = ({ children }) => {
     showPopups,
     setDrawerOpen,
     isDrawerOpen,
+    withBook,
+    setWithBook,
     createCampaign,
     createCampaignData,
     verifyOtpData,
