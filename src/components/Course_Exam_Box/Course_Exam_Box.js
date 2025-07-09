@@ -172,7 +172,7 @@ const CourseExamBox = ({ courses, slug, from, filter, source }) => {
                       <img
                         src={item.banner}
                         alt="posterImg"
-                        height={150}
+                        height={323}
                         width={400}
                         loading="lazy"
                       />
