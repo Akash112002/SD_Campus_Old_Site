@@ -278,6 +278,9 @@ const App = () => {
           />
           <Route
             path="/learning/learning-profile/:channelId"
+
+
+            
             element={<ShortLearningProfile />}
           />
           <Route path="/learning/saved-post" element={<NoSavedPost />} />
